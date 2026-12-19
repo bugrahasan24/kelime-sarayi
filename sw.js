@@ -1,6 +1,6 @@
 // Kelime Sarayı: works offline after the first visit.
-const V = 'kelime-sarayi-v2';
-const CORE = ['./', 'index.html', 'words6.json', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png'];
+const V = 'kelime-sarayi-v3';
+const CORE = ['./', 'index.html', 'words6.json', 'phrases.json', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
@@ -12,7 +12,8 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   const fonts = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
-  if (url.origin !== location.origin && !fonts) return;
+  const covers = url.hostname === 'd8j0ntlcm91z4.cloudfront.net';
+  if (url.origin !== location.origin && !fonts && !covers) return;
   // Pages: network first so updates arrive; everything else: cache first.
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(V).then(x => x.put('index.html', c)); return r; })
