@@ -1659,6 +1659,9 @@ if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
 }
 
 </script>
+<div id="rotw" aria-hidden="true"><div><img src="img/tilo-think.webp" alt=""><b>Telefonu dik tut</b><span>Uygulama dikey ekranda kullanılır.</span></div></div>
+<style>#rotw{display:none}@media (orientation:landscape) and (max-height:540px) and (pointer:coarse){#rotw{display:flex;position:fixed;inset:0;z-index:99999;background:var(--bg,#faf6f1);color:var(--ink,#2b2420);align-items:center;justify-content:center;text-align:center;font:700 18px/1.3 system-ui,sans-serif}#rotw img{width:110px;height:110px;display:block;margin:0 auto 10px}#rotw span{display:block;font-weight:500;font-size:15px;opacity:.7;margin-top:4px}}</style>
+<script>try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('portrait').catch(function(){})}catch(e){}</script>
 <script type="module" src="fb.js"></script>
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
