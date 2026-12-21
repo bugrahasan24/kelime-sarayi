@@ -1,8 +1,8 @@
 // Kelime Sarayı: works offline after the first visit.
 // Core files are cached at install; sounds, pictures and books are cached the first time they are used.
-const V = 'kelime-sarayi-v4';
+const V = 'kelime-sarayi-v5';
 const MEDIA = 'kelime-sarayi-media-v1';
-const CORE = ['./', 'index.html', 'words6.json', 'phrases.json', 'books.json', 'a/idx.json', 'manifest.webmanifest',
+const CORE = ['./', 'index.html', 'words6.json', 'phrases.json', 'books.json', 'a/idx.json', 'fb.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png',
   'img/tilo-wave.webp', 'img/tilo-cheer.webp', 'img/tilo-think.webp', 'img/tilo-read.webp', 'img/tilo-star.webp', 'img/tilo-sleep.webp'];
 self.addEventListener('install', e => {
@@ -23,8 +23,8 @@ self.addEventListener('fetch', e => {
       .catch(() => caches.match('index.html')));
     return;
   }
-  // Data files: network first, cached copy when offline.
-  if (/\.json$/.test(url.pathname) && url.origin === location.origin) {
+  // Data and script files: network first, cached copy when offline.
+  if (/\.(json|js)$/.test(url.pathname) && url.origin === location.origin) {
     e.respondWith(fetch(req).then(r => { if (r.ok) { const c = r.clone(); caches.open(V).then(x => x.put(req, c)); } return r; })
       .catch(() => caches.match(req)));
     return;
