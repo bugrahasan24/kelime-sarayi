@@ -11,4 +11,6 @@ A1 Başlangıç'tan C2 Ustalık'a 6000 İngilizce kelime, 1000 günlük cümle, 
 
 Telefona kurmak için yayındaki adresi açıp tarayıcı menüsünden **Ana ekrana ekle** (iPhone: Safari > Paylaş) ya da **Uygulamayı yükle** (Android: Chrome) seç. İlk açılıştan sonra internetsiz çalışır; ilerleme telefonda saklanır. Sesler ve resimler ilk kullanıldıklarında telefona kaydedilir.
 
-Lig rakipleri şimdilik sanal karakterlerdir; e-posta hesapları ve arkadaşlarla canlı yarışma, Firebase bağlandığında açılacak.
+- **Hesap:** Profil > Ayarlar > Hesap bölümünden e-posta ya da Google ile giriş yapılır (Firebase Authentication, `fb.js`).
+
+Lig rakipleri şimdilik sanal karakterlerdir; arkadaşlarla canlı yarışma ve cihazlar arası eşitleme Firestore eklenince açılacak.

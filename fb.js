@@ -84,7 +84,7 @@ ${reg ? '' : '<button class="btn wide" data-act="fbreset" style="box-shadow:none
 
 async function run(fn, ok) {
   setErr(''); busy(true);
-  try { await fn(); if (ok) KS.toast(ok); KS.closeSheet(); }
+  try { await fn(); if (ok) KS.toast(ok); KS.closeSheet(); refresh(); }
   catch (e) { setErr(msg(e)); }
   finally { busy(false); }
 }
