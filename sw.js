@@ -1,13 +1,15 @@
 // TiloTalk: works offline after the first visit.
 // Core files are cached at install; sounds, pictures and books are cached the first time they are used.
-const V = 'tilotalk-v34';
+const V = 'tilotalk-v35';
 const MEDIA = 'tilotalk-media-v2';
 const CORE = ['./', 'index.html', 'words6.json', 'phrases.json', 'dialogs.json', 'gram.json', 'books.json', 'a/idx.json', 'fb.js', 'live.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png',
   'img/tilo-wave.webp', 'img/tilo-w-plain.webp', 'img/tilo-cheer.webp', 'img/tilo-think.webp', 'img/tilo-read.webp', 'img/tilo-star.webp', 'img/tilo-sleep.webp'];
-// Moving Tilo clips for the result screens: fetched ahead so they start without a wait. A failure here is harmless.
+// Moving Tilo clips for the result screens and the league emblems: fetched ahead so they start without a wait. A failure here is harmless.
 const WARM = ['wave', 'cheer', 'trophy', 'dance', 'think', 'sad', 'heart', 'fire'].map(p => `img/tilof-${p}.webp`)
-  .concat(['cheer', 'trophy', 'dance'].map(p => `img/tilom-${p}.webp`));
+  .concat(['cheer', 'trophy', 'dance'].map(p => `img/tilom-${p}.webp`))
+  // the league emblem is in the top bar of every page
+  .concat(Array.from({ length: 18 }, (_, k) => `img/ld/${k}.webp`));
 const warm = () => caches.open(MEDIA).then(c => Promise.all(WARM.map(u => c.match(u).then(h => h || c.add(u)).catch(() => {}))));
 self.addEventListener('install', e => {
   // straight from the server, never from the browser's own ten-minute cache
