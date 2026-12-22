@@ -6,7 +6,7 @@ Tilki Tilo ile A1 Başlangıç'tan C2 Usta'ya İngilizce: 8.684 kelime ve 2.018 
 - **Dersler:** kelime, cümle, diyalog ve gramer dersleri. Kartı sağa kaydır "Öğrendim", sola kaydır "Tekrar edeceğim"; ardından kısa test ve en fazla 30 puan. Bir ders bitmeden sonrakine geçilmez.
 - **Seviyeler:** her seviye sınavla açılır. Ayarlardaki serbest modla tüm seviyeler açılır ve can sistemi kapanır.
 - **Gramer:** 97 konu, her biri 8–13 kaydırmalı sayfa: kural, tablo, bol örnek (seslendirmeli) ve sık yapılan hatalar. Sonda 12 soruluk test: boşluk doldurma, çeviri, doğru/yanlış, dinleme, hatayı bulma, sıralama ve yazma. Ana sayfada her gün sıradaki konu.
-- **Puan ve lig:** puanlar derslerden, oyunlardan ve kitaplardan gelir. 30 kişilik haftalık ligler Pirinç Ligi 3'ten Elmas Ligi 1'e uzanır; yükselme ve düşme hatları canlı hesaplanır.
+- **Puan ve lig:** puanlar derslerden, oyunlardan ve kitaplardan gelir. 30 kişilik haftalık ligler Pirinç III'ten Elmas I'e uzanır; yükselme ve düşme hatları canlı hesaplanır.
 - **Konuşma ve dinleme:** "Şu an konuşamıyorum" ve "Şu an dinleyemiyorum" düğmeleri o soruyu başka bir alıştırmayla değiştirir.
 - **Oyunlar:** 14 oyun, her gün farklı bir "Günün oyunu", yıldız ve rekorlar. Eş Bul ve Yıldırım 60 saniye sürer.
 - **Kitaplar:** her seviyeden 5 kitap. Altı çizili kelimeye dokununca anlamı küçük bir kutuda çıkar.
