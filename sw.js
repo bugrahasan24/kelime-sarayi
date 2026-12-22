@@ -1,8 +1,8 @@
-// Kelime Sarayı: works offline after the first visit.
+// TiloTalk: works offline after the first visit.
 // Core files are cached at install; sounds, pictures and books are cached the first time they are used.
-const V = 'kelime-sarayi-v6';
-const MEDIA = 'kelime-sarayi-media-v1';
-const CORE = ['./', 'index.html', 'words6.json', 'phrases.json', 'books.json', 'a/idx.json', 'fb.js', 'manifest.webmanifest',
+const V = 'tilotalk-v9';
+const MEDIA = 'tilotalk-media-v2';
+const CORE = ['./', 'index.html', 'words6.json', 'phrases.json', 'dialogs.json', 'books.json', 'a/idx.json', 'fb.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png',
   'img/tilo-wave.webp', 'img/tilo-cheer.webp', 'img/tilo-think.webp', 'img/tilo-read.webp', 'img/tilo-star.webp', 'img/tilo-sleep.webp'];
 self.addEventListener('install', e => {
@@ -10,7 +10,7 @@ self.addEventListener('install', e => {
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== MEDIA).map(k => caches.delete(k))))
-    .then(() => caches.open(MEDIA)).then(c => c.delete('img/b/b1-4.webp')).then(() => self.clients.claim()));
+    .then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const req = e.request;
@@ -31,7 +31,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   // Sounds and pictures (large, rarely change): cache first in their own cache.
-  const media = url.origin === location.origin && /\/(a|img)\//.test(url.pathname);
+  const media = url.origin === location.origin && /\/(a|ab|img)\//.test(url.pathname);
   const store = media ? MEDIA : V;
   e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => {
     if (r.ok || r.type === 'opaque') { const c = r.clone(); caches.open(store).then(x => x.put(req, c)); }
