@@ -67,7 +67,8 @@ export function createLive({ db, KS, getUser, openLogin }) {
   async function phraseQs(level, n) {
     const P = (await loadPH()).p, idx = P.map((x, k) => k), lv = idx.filter(k => P[k][3] === level), qs = [];
     for (const k of pickN(lv.length >= n ? lv : idx, n)) {
-      const d = qs.length % 2, f = d ? 0 : 1, same = shuffle(idx.filter(j => j !== k && P[j][2] === P[k][2] && P[j][f] !== P[k][f])).slice(0, 3).map(j => P[j][f]);
+      const d = qs.length % 2, f = d ? 0 : 1, no = new Set([P[k][f]]);
+      const same = shuffle(idx.filter(j => j !== k && P[j][2] === P[k][2] && P[j][0] !== P[k][0] && P[j][1] !== P[k][1])).filter(j => !no.has(P[j][f]) && no.add(P[j][f])).slice(0, 3).map(j => P[j][f]);
       if (same.length === 3) qs.push(d ? mc(P[k][1], 'İngilizcesi hangisi?', P[k][0], same) : mc(P[k][0], 'Türkçesi hangisi?', P[k][1], same));
     }
     return qs;
