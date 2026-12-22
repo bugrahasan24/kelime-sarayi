@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#faf6f1">
 <title>TiloTalk</title>
-<meta name="description" content="TiloTalk: tilki Tilo ile A1 Başlangıç’tan C2 Ustalık’a İngilizce. 7200 kelime, 2000 günlük cümle, 48 diyalog, A1–C2 tüm gramer konuları, 30 sesli kitap, seviye tespit sınavı, kaydırmalı kartlar, oyunlar ve lig.">
+<meta name="description" content="TiloTalk: tilki Tilo ile A1 Başlangıç’tan C2 Usta’ya İngilizce. 7200 kelime, 2000 günlük cümle, 48 diyalog, A1–C2 tüm gramer konuları, 30 sesli kitap, seviye tespit sınavı, kaydırmalı kartlar, oyunlar ve lig.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -925,6 +925,15 @@ html.kbd .qp{min-height:80px;padding:10px 14px}
 .bdgr img{width:min(84px,calc(var(--ah)*.115));height:auto;aspect-ratio:1;display:block;margin:0 auto 4px;object-fit:contain}
 .bdgr b{font-size:13px;font-weight:900;line-height:1.2;display:block}
 
+/* listening microphone: the ring follows the voice */
+.big-say.mic{position:relative;isolation:isolate}
+.big-say.mic.on::before,.big-say.mic.on::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--co);opacity:.2;z-index:-1;transform:scale(calc(1.05 + var(--lv,0)*.13));transition:transform .09s linear}
+.big-say.mic.on::after{opacity:.12;transform:scale(calc(1.1 + var(--lv,0)*.26))}
+.big-say.mic.wait .i{animation:mwt 1s ease-in-out infinite alternate}
+@keyframes mwt{to{opacity:.35}}
+.heard.hagn{animation:shake .3s}
+@media (prefers-reduced-motion:reduce){.big-say.mic.wait .i,.heard.hagn{animation:none}}
+
 </style>
 </head>
 <body>
@@ -1023,7 +1032,7 @@ function rotFix(){const h=document.documentElement,Wv=innerWidth,Hv=innerHeight,
  if(was!==ROT)requestAnimationFrame(()=>scGo(y))}
 const DAY=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
 const L6=['A1','A2','B1','B2','C1','C2'];
-const LVN={A1:'Başlangıç',A2:'Temel',B1:'Orta',B2:'Orta Üstü',C1:'İleri',C2:'Ustalık'};
+const LVN={A1:'Başlangıç',A2:'Temel',B1:'Orta',B2:'Orta Üstü',C1:'İleri',C2:'Usta'};
 const LVE={A1:'Beginner',A2:'Elementary',B1:'Intermediate',B2:'Upper Intermediate',C1:'Advanced',C2:'Proficiency'};
 const POS={i:'isim',f:'fiil',s:'sıfat',z:'zarf',zm:'zamir',e:'edat',b:'bağlaç','ü':'ünlem',d:'kalıp',sy:'sayı',t:'tanımlık',y:'yardımcı fiil'};
 const LS=[null,{n:'Tekrar edeceğim',s:'Tekrar',c:'l1'},{n:'Emin değilim',s:'Emin değilim',c:'l2'},{n:'Öğrendim',s:'Öğrendim',c:'l3'}];
@@ -1776,15 +1785,44 @@ function save(){saveLocal();clearTimeout(saveT);saveT=setTimeout(push,1200)}
 function flush(){if(!S)return;saveLocal();clearTimeout(saveT);push()}
 
 /* ---------- sync (db) ---------- */
+/* phone app microphone: the app itself listens and understands (k1/ear.js, on the device); opened once, it stays open until the exercise ends */
 function webDict(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;let rec=null;const P=[],F=[],T=[],emit=(a,x)=>a.forEach(f=>{try{f(x)}catch(e){}});
- return{onPartial:f=>P.push(f),onFinal:f=>F.push(f),onState:f=>T.push(f),
+ return{re:true,onPartial:f=>P.push(f),onFinal:f=>F.push(f),onState:f=>T.push(f),
   start(){return new Promise((ok,no)=>{try{if(rec)try{rec.abort()}catch(e){}const r=rec=new SR();r.lang='en-US';r.interimResults=true;r.continuous=false;r.maxAlternatives=3;let st=false;
    r.onstart=()=>{st=true;emit(T,{state:'listening'});ok()};
    r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)emit(F,{text:[...x].map(a=>a.transcript).join(' ')});else emit(P,{text:x[0].transcript})}};
    r.onerror=e=>{const c=/not-allowed|service-not-allowed/.test(e.error)?'not_granted':/no-speech|aborted/.test(e.error)?'dismissed':e.error;if(!st)no({code:c})};
-   r.onend=()=>{if(rec===r)rec=null;emit(T,{state:'idle',reason:'stopped'})};r.start()}catch(e){no({code:'error'})}})},
+   r.onend=()=>{if(rec===r)rec=null;emit(T,{state:'idle',reason:'ended'})};r.start()}catch(e){no({code:'error'})}})},
   stop(){return new Promise(ok=>{const r=rec;if(!r)return ok();r.addEventListener('end',()=>ok(),{once:true});setTimeout(ok,1500);try{r.stop()}catch(e){ok()}})}}}
-const use=n=>Promise.resolve(n==='dictation'?webDict():null);
+function earDict(){const web=webDict(),AX=window.AudioContext||window.webkitAudioContext;
+ let simd=false;try{simd=WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]))}catch(e){}
+ if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.Worker&&window.DecompressionStream&&AX&&simd))return web;
+ const F=[],T=[],V=[],Q=[],emit=(a,x)=>a.forEach(f=>{try{f(x)}catch(e){}});
+ let wk=null,rdy=null,ctx=null,st=null,src=null,node=null,opening=null,mod=null,want=-1,gen=0;
+ const D={ear:true,re:false,onFinal:f=>{F.push(f);if(web)web.onFinal(x=>{if(!D.ear)f(x)})},onPartial:f=>{if(web)web.onPartial(x=>{if(!D.ear)f(x)})},onState:f=>{T.push(f);if(web)web.onState(x=>{if(!D.ear)f(x)})},onLevel:f=>V.push(f),onLoad:f=>Q.push(f)};
+ const boot=()=>{if(wk)return wk;wk=new Worker('k1/ear.js');return wk};
+ D.warm=()=>rdy||(rdy=new Promise((ok,no)=>{const w=boot();w.onmessage=e=>{const m=e.data;
+   if(m.t==='load')emit(Q,m.p);else if(m.t==='ready'){emit(Q,null);ok()}else if(m.t==='fail')no(new Error(m.m));else if(m.t==='lv')emit(V,m.v);
+   else if(m.t==='busy')emit(T,{state:'busy'});else if(m.t==='none')emit(T,{state:'listening'});else if(m.t==='res'&&m.i===want)emit(F,{text:m.h||'',ok:m.ok})};
+  w.onerror=()=>no(new Error('worker'));w.postMessage({t:'init'})}).catch(e=>{rdy=null;if(wk){wk.terminate();wk=null}close();throw e}));
+ const live=()=>!!(st&&node&&st.getAudioTracks().some(t=>t.readyState==='live'));
+ function close(){gen++;opening=null;if(st)st.getTracks().forEach(t=>{t.onended=null;t.stop()});try{src&&src.disconnect();node&&node.disconnect()}catch(e){}if(node)node.onaudioprocess=null;st=src=node=null;if(MICO){MICO=false;mediaSession()}if(ctx)ctx.suspend().catch(()=>{})}
+ function open(){if(live()){if(ctx.state!=='running')ctx.resume().catch(()=>{});return Promise.resolve()}if(opening)return opening;
+  close();const g=gen;MICO=true;mediaSession();if(!ctx||ctx.state==='closed'){ctx=new AX();mod=null}ctx.resume().catch(()=>{});const w=boot();
+  return opening=(async()=>{const s=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:false,noiseSuppression:true,autoGainControl:true}});
+   if(g!==gen){s.getTracks().forEach(t=>t.stop());throw{code:'stopped'}}st=s;s.getAudioTracks().forEach(t=>{t.onended=()=>{close();emit(T,{state:'idle',reason:'lost'})}});
+   if(ctx.state!=='running')await Promise.race([ctx.resume(),new Promise(r=>setTimeout(r,600))]).catch(()=>{});
+   src=ctx.createMediaStreamSource(s);let n=null;
+   if(ctx.audioWorklet)try{await(mod||(mod=ctx.audioWorklet.addModule('k1/mic.js')));if(g!==gen)throw{code:'stopped'};n=new AudioWorkletNode(ctx,'tilo-mic',{numberOfInputs:1,numberOfOutputs:1});const c=new MessageChannel();n.port.postMessage(c.port1,[c.port1]);w.postMessage({t:'port',sr:ctx.sampleRate,port:c.port2},[c.port2])}catch(e){if(e&&e.code)throw e;mod=null;n=null}
+   if(!n){n=ctx.createScriptProcessor(2048,1,1);w.postMessage({t:'rate',sr:ctx.sampleRate});n.onaudioprocess=e=>{if(wk)wk.postMessage({t:'pcm',x:e.inputBuffer.getChannelData(0).slice()})}}
+   node=n;src.connect(n);n.connect(ctx.destination);opening=null})().catch(e=>{if(g===gen)close();const n=e&&e.name;throw e&&e.code&&typeof e.code==='string'?e:{code:/NotAllowed|Security/.test(n)?'not_granted':/NotFound|Overconstrained/.test(n)?'no_mic':'error'}})}
+ D.start=async o=>{if(!D.ear)return web.start(o);want=o.i;const m=open(),e=D.warm();e.catch(()=>{});await m;
+  try{await e}catch(x){close();if(web){D.ear=false;D.re=true;return web.start(o)}throw{code:'offline'}}
+  if(want!==o.i)throw{code:'stopped'};if(!live())throw{code:'stopped'};wk.postMessage({t:'go',i:o.i,skip:o.skip||120});emit(T,{state:'listening'})};
+ D.stop=()=>{if(!D.ear)return web.stop();want=-1;if(wk)wk.postMessage({t:'stop'});const was=!!(st||opening);close();if(was)emit(T,{state:'idle',reason:'stopped'});return Promise.resolve()};
+ D.mute=on=>{if(D.ear&&wk&&MICO)wk.postMessage({t:'mute',on:!!on})};
+ return D}
+const use=n=>Promise.resolve(n==='dictation'?earDict():null);
 const dpath=k=>`data/users/${UID}/${k}`;
 function bucketData(st,k){if(k==='m'){const{w,upd,...m}=st;return{upd:st.upd.m,m:JSON.stringify(m)}}const b=+k.slice(1),out=[];for(const[i,v]of Object.entries(st.w))if(Math.floor(i/1000)===b)out.push(i+':'+v.join(','));return{upd:st.upd[k],s:out.join(';')}}
 function applyBucket(st,k,d){if(k==='m'){try{const m=JSON.parse(d.m||'{}');const set={...st.set,...(m.set||{})};Object.assign(st,m);st.set=set}catch(e){}st.upd.m=d.upd||0;return}
@@ -1974,7 +2012,7 @@ const ACH=[
  ['b1','B1 Orta','B1 kelime derslerinin hepsini bitir','lv/B1',()=>lvDone('B1')],
  ['b2','B2 Orta Üstü','B2 kelime derslerinin hepsini bitir','lv/B2',()=>lvDone('B2')],
  ['c1','C1 İleri','C1 kelime derslerinin hepsini bitir','lv/C1',()=>lvDone('C1')],
- ['c2','C2 Ustalık','C2 kelime derslerinin hepsini bitir','lv/C2',()=>lvDone('C2')]];
+ ['c2','C2 Usta','C2 kelime derslerinin hepsini bitir','lv/C2',()=>lvDone('C2')]];
 function checkAch(){if(!S||!W.length)return;for(const[id,n,,,f]of ACH){let ok=false;try{ok=f()}catch(e){}if(!S.ach[id]&&ok){S.ach[id]=DAY();touch();S.achq.push(id);new Image().src='img/'+ACH.find(a=>a[0]===id)[3]+'.webp'}}lvAuto();if(S.achq.length&&CUR==='home')setTimeout(celebrate,350)}
 
 /* ---------- audio: recorded voice sprites + tts fallback ---------- */
@@ -1983,7 +2021,8 @@ let AC=null,SAMPLE=null;
 function actx(){if(AC&&AC.state==='closed')AC=null;if(AC)return AC;const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{AC=new C({sampleRate:24000})}catch(e){try{AC=new C()}catch(e2){AC=null}}return AC}
 /* iOS: play through the media channel so the silent switch does not mute speech */
 const SILMP3='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA/+M4wAAAAAAAAAAAAEluZm8AAAAPAAAACQAAA2AAVVVVVVVVVVVVVVVqampqampqampqaoCAgICAgICAgICAlZWVlZWVlZWVlZWqqqqqqqqqqqqqqsDAwMDAwMDAwMDA1dXV1dXV1dXV1dXq6urq6urq6urq6v//////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQCYAAAAAAAAANgUN8OnAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+MYxAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVV/+MYxDsAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVV/+MYxHYAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVV/+MYxLEAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVV/+MYxMQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVV/+MYxMQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV/+MYxMQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV/+MYxMQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV/+MYxMQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';let SILA=null;const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-function mediaSession(){try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}
+let MICO=false;/* microphone open: the phone must allow recording and playing together */
+function mediaSession(){try{const t=MICO?'play-and-record':'playback';if(navigator.audioSession&&navigator.audioSession.type!==t)navigator.audioSession.type=t}catch(e){}
  if(navigator.audioSession||!IOS)return;try{if(!SILA){SILA=new Audio(SILMP3);SILA.loop=true;SILA.setAttribute('playsinline','');SILA.preload='auto'}if(SILA.paused&&!document.hidden){const p=SILA.play();if(p&&p.catch)p.catch(()=>{})}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){try{SILA&&SILA.pause()}catch(e){}}else{try{if(AC&&AC.state!=='running')AC.resume().catch(()=>{})}catch(e){}}});
 async function acReady(){let c=actx();if(!c)return null;if(c.state==='running')return c;try{await Promise.race([c.resume(),new Promise(r=>setTimeout(r,700))])}catch(e){}
@@ -2015,7 +2054,7 @@ async function spPlay(k,i,fb){const tok=++spTok;mediaSession();const ix=await sp
 function enVoices(){try{return speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang))}catch(e){return[]}}
 const hasAudio=()=>!!TTS||DEVOK||SP.ok;
 function checkVoices(){if(!('speechSynthesis' in window))return;const ok=enVoices().length>0;if(ok!==DEVOK){DEVOK=ok;refreshCaps()}}
-function spkFx(on){if(SPB&&SPB.isConnected)SPB.classList.toggle('on',on)}
+function spkFx(on){micMute(on);if(SPB&&SPB.isConnected)SPB.classList.toggle('on',on)}
 function stopTTS(){try{if(TTS)Promise.resolve(TTS.stop()).catch(()=>{})}catch(e){}try{if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}}
 function stopSpeak(){spTok++;spStop();stopTTS();spkFx(false)}
 function devSpeak(t,rate){try{const u=new SpeechSynthesisUtterance(t),vs=enVoices(),acc=S.set.acc,m=v=>v.lang.replace('_','-')===acc;u.voice=vs.find(v=>m(v)&&/natural|premium|enhanced|neural|google|samantha|daniel/i.test(v.name))||vs.find(m)||vs[0]||null;u.lang=acc;u.rate=rate||S.set.rate;u.onstart=()=>spkFx(true);u.onend=u.onerror=()=>spkFx(false);speechSynthesis.cancel();try{speechSynthesis.resume()}catch(_){}setTimeout(()=>{try{speechSynthesis.speak(u)}catch(_){}},40)}catch(e){}}
@@ -2026,7 +2065,7 @@ function ttsSpeak(t,again){const o={language:'en',rate:Math.min(1.5,Math.max(.7,
   else if(c==='busy'&&!again)setTimeout(()=>{if(TTS)ttsSpeak(t,1)},500);
   else if((c==='rate_limited'||c==='busy')&&DEVOK)devSpeak(t)})}
 function synth(t){spTok++;spStop();if(S.set.voice==='device'&&DEVOK)return devSpeak(t);if(TTS)return ttsSpeak(t);if(DEVOK)devSpeak(t)}
-function micYield(f){if(MIC&&MIC.on&&DICT){MIC.on=false;micUI();DICT.stop().catch(()=>{}).then(f);return true}return false}
+function micYield(f){if(MIC&&MIC.on&&DICT){if(micKeep()){micMute(true);return false}MIC.on=false;micUI();DICT.stop().catch(()=>{}).then(f);return true}return false}
 /* speak(text): recorded voice when the text is a known word or phrase */
 function speak(t){t=plain(t).trim();if(!t)return;if(micYield(()=>speak(t)))return;
  if(useRec()){const k=t.toLowerCase();if(IDX.has(k))return spPlay('w',IDX.get(k),()=>synth(t));const pi=PHIDX.get(t)??PHIDX.get(k);if(pi!=null)return spPlay('p',pi,()=>synth(t))}
@@ -2036,26 +2075,43 @@ function speakP(i){const p=PH&&PH.p[i];if(!p)return;if(micYield(()=>speakP(i)))r
 function speakD(i){const ln=dlLine(i);if(!ln)return;if(micYield(()=>speakD(i)))return;if(useRec())return spPlay('d',i,()=>synth(ln[1]));synth(ln[1])}
 function dlLine(i){if(!DL)return null;for(let k=DL.length-1;k>=0;k--)if(DLOFF[k]<=i){return DL[k].l[i-DLOFF[k]]||null}return null}
 function speakLong(t){t=plain(t).trim();if(!t)return;if(micYield(()=>speakLong(t)))return;spTok++;spStop();if(S.set.voice!=='device'&&TTS)return ttsSpeak(t);if(DEVOK)return devSpeak(t,Math.min(1,S.set.rate));if(TTS)ttsSpeak(t)}
-/* ---------- mic ---------- */
-const inSay=()=>CUR==='oyun'&&G&&G.s&&!G.over;
-function micUI(){$$('.mic').forEach(b=>b.classList.toggle('on',!!(MIC&&MIC.on&&+b.dataset.i===MIC.i)))}
+/* ---------- mic ----------
+   HF (hands-free): after one tap the app keeps listening, word after word, until the exercise ends or the mic is tapped again */
+let HF=0,MUT=0,MTM=0,MRE=0;
+const inSay=()=>CUR==='oyun'&&G&&G.s&&!G.over,SAYT=3;
+/* the word that has to be said right now, if any */
+const sayI=()=>inSay()?(G.s.res==null?G.s.list[G.s.k]:null):CUR==='ders'&&G&&G.mode==='lesson'&&G.phase==='test'&&G.q&&G.q.kind==='say'&&!G.q.done?G.q.i:null;
+const micKeep=()=>!!(DICT&&(DICT.ear||DICT.active));
+function micSt(i){const m=MIC&&MIC.i===i?MIC:null;return m&&m.wait?(m.ld!=null?`Hazırlanıyor… %${m.ld}`:'Mikrofon açılıyor…'):m&&m.on?(m.busy?'Bir saniye…':'Dinliyorum, söyle'):HF?'Dinlemem için dokun':'Bir kez dokun, sonra hep dinlerim'}
+function micUI(){const on=!!(MIC&&(MIC.on||MIC.wait));$$('.mic').forEach(b=>{const me=on&&+b.dataset.i===MIC.i;b.classList.toggle('on',me);b.classList.toggle('wait',me&&!!MIC.wait);if(!me)b.style.removeProperty('--lv')});const e=$('#micst'),i=sayI();if(e&&i!=null)e.textContent=micSt(i)}
+function micLv(v){$$('.mic.on').forEach(b=>b.style.setProperty('--lv',v.toFixed(2)))}
 function micOut(i,h,c){$$(`[data-mres="${i}"]`).forEach(e=>{e.className='mres '+(c||'');e.innerHTML=h})}
-function micOff(){if(MIC&&MIC.on&&DICT)DICT.stop().catch(()=>{});MIC=null}
-function micGo(i){if(!DICT||!W[i])return;
- if(MIC&&MIC.on){const same=MIC.i===i;MIC.on=false;micUI();DICT.stop().catch(()=>{});if(same)return}
- if(inSay()&&G.s.res!=null)return;
- stopSpeak();MIC={i,on:true,done:false};micUI();if(!inSay())micOut(i,'Dinliyorum…');
- let p;try{p=DICT.start()}catch(e){p=Promise.reject(e)}
- Promise.resolve(p).catch(e=>{const c=e&&e.code;if(MIC&&MIC.i===i){MIC.on=false;micUI();if(!MIC.done)micOut(i,'')}
-  if(c==='not_granted'){DICT=null;MIC=null;toast('Mikrofon izni verilmedi');refreshCaps()}else if(c!=='dismissed')toast('Mikrofon açılamadı')})}
-function micHeard(text,fin){if(!MIC||MIC.done)return;const i=MIC.i;
- if(G&&G.mode==='lesson'&&G.q&&G.q.kind==='say'&&!G.q.done&&G.q.i===i){G.q.heard=text;if(!fin){const h=$('#heard');if(h)h.textContent=text;return}MIC.done=true;MIC.on=false;micUI();DICT.stop().catch(()=>{});answer(sayMatch(text,W[i][0]));return}
- if(inSay()){if(fin)evalSay(text);else{G.s.heard=text;const h=$('#heard');if(h)h.textContent=text}return}
+function micOff(){const m=MIC;MIC=null;if(DICT&&(m&&(m.on||m.wait)||MICO||(DICT.active&&DICT.active())))DICT.stop().catch(()=>{});micUI()}
+/* the app's own voice must not count as the answer */
+function micMute(on){clearTimeout(MTM);if(on){MUT=Date.now()+8000;MTM=setTimeout(()=>micMute(false),8000)}else MUT=MUT&&DICT&&DICT.active?Date.now()+1100:0;if(DICT&&DICT.mute)DICT.mute(on);if(!on&&HF)setTimeout(autoMic,220)}
+function micGo(i){if(!DICT||!W[i])return;if(inSay()&&G.s.res!=null)return;
+ if(MIC&&(MIC.on||MIC.wait)){const same=MIC.i===i;micOff();if(same){HF=0;micUI();micOut(i,'');return}}
+ if(sayI()===i)HF=1;MRE=0;stopSpeak();micStart(i)}
+function autoMic(){const i=sayI();if(!HF||i==null||!DICT||document.hidden||!$('#sheet').hidden||(MIC&&MIC.i===i&&(MIC.on||MIC.wait)))return;micStart(i)}
+function micStart(i,skip){const m=MIC={i,on:false,wait:true,done:false,busy:false};micUI();if(sayI()!==i)micOut(i,'Mikrofon açılıyor…');
+ let p;try{p=DICT.start(DICT.ear?{i,skip}:{language:'en'})}catch(e){p=Promise.reject(e)}
+ Promise.resolve(p).then(()=>{if(MIC!==m||m.done)return;m.wait=false;m.on=true;micUI();if(sayI()!==i)micOut(i,'Dinliyorum…')}).catch(e=>{if(MIC!==m)return;const c=e&&e.code;m.on=m.wait=false;HF=0;micUI();if(!m.done)micOut(i,'');
+  if(c==='not_granted'){if(DICT&&DICT.ear)toast('Mikrofon izni yok. Ayarlardan izin verip yeniden dokun');else{DICT=null;MIC=null;toast('Mikrofon izni verilmedi');refreshCaps()}}
+  else if(c==='offline')toast('Ses tanıma inemedi. İnternete bağlanıp yeniden dokun');else if(c==='no_mic')toast('Mikrofon bulunamadı');else if(!['dismissed','stopped','no_gesture'].includes(c))toast('Mikrofon açılamadı')})}
+function micHeard(text,fin,r){if(!MIC||MIC.done||Date.now()<MUT)return;const i=MIC.i,h=$('#heard');text=String(text||'').trim();if(!text&&!(r&&r.ok!=null))return;
+ if(sayI()===i){if(!fin){if(h)h.textContent=text;return}
+  const t=inSay()?G.s:G.q,ok=r&&r.ok!=null?r.ok:sayMatch(text,W[i][0]);MRE=0;
+  if(!ok&&(t.tr=(t.tr||0)+1)<SAYT){buzz(15);t.heard=text?`“${text}” duydum, bir daha söyle`:'Tam duyamadım, bir daha söyle';if(h){h.textContent=t.heard;h.classList.remove('hagn');void h.offsetWidth;h.classList.add('hagn')}if(DICT.ear)micStart(i,60);return}
+  MIC.done=true;MIC.on=false;micUI();if(!micKeep())DICT.stop().catch(()=>{});
+  if(inSay())evalSay(ok?W[i][0]:text,ok);else{G.q.heard=ok?W[i][0]:text;if(DICT.ear)DICT.stop();answer(ok)}return}
  if(!fin){micOut(i,esc(text));return}
  MIC.done=true;MIC.on=false;micUI();DICT.stop().catch(()=>{});
- const ok=sayMatch(text,W[i][0]);micOut(i,ic(ok?'check':'x')+`<span>${esc(text)}</span>`,ok?'good':'bad');
+ const ok=r&&r.ok!=null?r.ok:sayMatch(text,W[i][0]);micOut(i,ic(ok?'check':'x')+`<span>${esc(ok&&r?W[i][0]:text||'Anlaşılmadı, yeniden dene')}</span>`,ok?'good':'bad');
  if(ok){S.st.spk++;touch();save();checkAch();sfx('ok')}else sfx('no')}
-function micState(st){if(!MIC)return;const was=MIC.on;MIC.on=st==='listening';micUI();if(!MIC.on&&!MIC.done&&!inSay())micOut(MIC.i,'');if(inSay()&&was!==MIC.on)rGame();else if(G&&G.mode==='lesson'&&G.q&&G.q.kind==='say'&&!G.q.done&&was!==MIC.on)rerender()}
+function micState(st,why){if(!MIC||MIC.done)return;if(st==='listening'){MIC.on=true;MIC.wait=MIC.busy=false}else if(st==='busy')MIC.busy=true;
+ else if(st==='idle'){const was=MIC.on;MIC.on=MIC.busy=false;if(['viewer_stopped','not_granted','time_limit','unavailable','lost'].includes(why))HF=0;if(was&&HF&&DICT&&DICT.re&&sayI()===MIC.i){if(++MRE>4)HF=0;else setTimeout(autoMic,300)}if(sayI()!==MIC.i)micOut(MIC.i,'')}
+ micUI()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(MIC&&(MIC.on||MIC.wait)||MICO)micOff()}else if(HF)setTimeout(autoMic,500)});
 /* ---------- sfx + haptics ---------- */
 function sfx(type){if(!S||!S.set.sfx)return;try{const c=actx();if(!c)return;if(c.state==='suspended')c.resume();const t=c.currentTime,notes={ok:[880,1318.5],no:[233,185],lvl:[523.3,659.3,784,1046.5],tap:[660],swR:[740,988],swL:[392]}[type]||[660];notes.forEach((f,k)=>{const o=c.createOscillator(),g=c.createGain(),s=t+k*.08;o.type=type==='no'||type==='swL'?'triangle':'sine';o.frequency.value=f;const v=type.startsWith('sw')?.05:type==='no'?.08:.1;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.012);g.gain.exponentialRampToValueAtTime(.0001,s+.36);o.connect(g);g.connect(c.destination);o.start(s);o.stop(s+.4)})}catch(e){}}
 function buzz(ms){if(S&&S.set.hap&&navigator.vibrate)try{navigator.vibrate(ms||12)}catch(e){}}
@@ -2161,7 +2217,7 @@ function qPrompt(q){
   return `${q.tag?`<p class="qtag">${q.tag}</p>`:''}${q.ph}${q.say&&hasAudio()&&q.sayBtn!==0?`<div style="margin-top:8px"><button class="ib sm co" data-act="qsay" aria-label="Dinle">${ic('sound')}</button></div>`:''}${q.sub?`<p class="q-sub">${q.sub}</p>`:''}`}
  if(q.kind==='ord')return `${q.tag?`<p class="qtag">${q.tag}</p>`:''}${q.ph}<p class="q-sub">Kelimeleri doğru sıraya diz</p>`;
  const w=W[q.i];
- if(q.kind==='say')return `${qWord(w[0])}${w[5]?`<p class="q-sub">${oknHTML(w[5])} · ${esc(w[1])}</p>`:''}<div style="margin:20px 0 6px"><button class="big-say mic ${MIC&&MIC.on&&MIC.i===q.i?'on':''}" data-act="mic" data-i="${q.i}" aria-label="Söyle">${ic('mic')}</button></div><p class="q-sub">${MIC&&MIC.on&&MIC.i===q.i?'Dinliyorum…':'Mikrofona dokun ve kelimeyi söyle'}</p><p class="heard" id="heard">${esc(q.heard||'')}</p><div class="row hints${q.done?' gho':''}">${sayBtn(w[0],'',q.i)}${NOSPK}</div>`;
+ if(q.kind==='say')return `${qWord(w[0])}${w[5]?`<p class="q-sub">${oknHTML(w[5])} · ${esc(w[1])}</p>`:''}<div style="margin:20px 0 6px"><button class="big-say mic ${MIC&&(MIC.on||MIC.wait)&&MIC.i===q.i?'on':''}" data-act="mic" data-i="${q.i}" aria-label="Söyle">${ic('mic')}</button></div><p class="q-sub" id="micst">${q.done?'&nbsp;':micSt(q.i)}</p><p class="heard" id="heard">${esc(q.heard||'')}</p><div class="row hints${q.done?' gho':''}">${sayBtn(w[0],'',q.i)}${NOSPK}</div>`;
  if(q.kind==='en2tr')return `${qWord(w[0])}${w[5]?`<p class="q-sub">${oknHTML(w[5])}</p>`:''}<p class="q-sub">Türkçe anlamı hangisi?</p>`;
  if(q.kind==='tr2en')return `${qWord(w[1],'tr',38)}<p class="q-sub">İngilizcesi hangisi?</p>`;
  if(q.kind==='listen')return `<button class="big-say" data-act="say" data-i="${q.i}" aria-label="Kelimeyi yeniden dinle">${ic('sound')}</button><p class="q-sub">Dinle ve anlamını seç</p>${G.mode!=='lesson'?'':`<div class="row hints${q.done?' gho':''}">${NOLIS}</div>`}`;
@@ -2302,7 +2358,7 @@ const QRANK={en2tr:0,listen:1,tr2en:2,def:3,sent:4,say:5};
 function startTest(){const n=Math.min(G.ids.length,+S.set.tq||6);let ks=Object.keys(QK).filter(k=>S.set.lq[k]);if(!canListen())ks=ks.filter(k=>k!=='listen');if(!ks.length)ks=['en2tr'];
  const order=[...G.ids.filter(i=>G.marks[i]===1),...shuffle(G.ids.filter(i=>G.marks[i]!==1))].slice(0,n);
  let qs=shuffle(order).map((i,k)=>{let kind=ks[(k+rnd(ks.length))%ks.length];if(!OKK[kind](i))kind='en2tr';return makeQ(kind,i)});
- if(canSpeak()&&qs.length>=4){const k=qs.findIndex(q=>q.kind!=='listen'&&/^[a-z' -]+$/i.test(W[q.i][0]));if(k>=0)qs[k]={kind:'say',i:qs[k].i}}
+ if(canSpeak()&&qs.length>=4){const k=qs.findIndex(q=>q.kind!=='listen'&&/^[a-z' -]+$/i.test(W[q.i][0]));if(k>=0){qs[k]={kind:'say',i:qs[k].i};if(DICT.warm)DICT.warm().catch(()=>{})}}
  qs.sort((a,b)=>(QRANK[a.kind]??3)-(QRANK[b.kind]??3));
  G.qs=qs;G.phase='test';G.qi=0;G.q=G.qs[0];G.pool=G.ids;resPre();rerender()}
 const resPose=st=>st===3?(G.j%2?'dance':'trophy'):st===2?'cheer':'heart';
@@ -2681,7 +2737,7 @@ function startGame(id,dur){const g=GAMES.find(x=>x.id===id);if(!g)return;if(!nee
  let pool=poolIdx(S.pool);
  if(pool.length<8){const l=curLevel();pool=(LORD[l]||[]).slice(0,Math.max(40,(curLesson(l)+1)*LES));if(S.pool!=='ogrendik'||learnedN())toast('Az kelime var; '+l+' kelimeleriyle oynuyorsun')}
  G={mode:'game',rid:g.id,g,pool,n:S.set.qn,k:0,ok:0,bad:0,combo:0,miss:[],used:new Set(),q:null,over:false};if(!RM)setTimeout(()=>{if(G&&!G.over)animPre('cheer')},1500);
- if(g.sp==='match'){if(MDUR.includes(dur))initMatch(dur);else G.pick=1}else if(g.sp==='blitz')initBlitz();else if(g.sp==='say')initSay();else{G.q=null;nextQ();return go('oyun')}
+ if(g.sp==='match'){if(MDUR.includes(dur))initMatch(dur);else G.pick=1}else if(g.sp==='blitz')initBlitz();else if(g.sp==='say'){initSay();if(DICT&&DICT.warm)DICT.warm().catch(()=>{})}else{G.q=null;nextQ();return go('oyun')}
  go('oyun')}
 function stopTimers(){if(G){clearInterval(G.tick);clearTimeout(G.tm)}micOff()}
 function quitGame(){stopTimers();G=null;go('oyunlar')}
@@ -2691,7 +2747,7 @@ function endGame(){stopTimers();G.over=true;const n=G.ok+G.bad,acc=n?G.ok/n:0,sp
  else{const sc=sp==='blitz'||sp==='say'?G.ok:Math.round(acc*100);if(sc>(rec.best||0)){rec.best=sc;nb=true}G.newBest=nb&&rec.plays>1}
  S.g[G.rid]=rec;G.hpg=0;if(!freeMode()&&n>=5&&acc>=.6&&hpNow()<HPMAX){hpGain(1);G.hpg=1}if(n>=5&&G.bad===0)S.st.perfect++;dqInc('game',1);G.gain=st>=2?gameStar():0;touch();save();checkAch();if(st===3)confetti();sfx('lvl');rGame()}
 function gHead(label,pc){return `<div class="lhead"><button class="ib sm" data-act="quitg" aria-label="Kapat">${ic('x')}</button>${pc!=null?`<div class="bar"><i style="width:${pc}%"></i></div>`:'<div class="grow"></div>'}<span class="cnt">${label}</span></div>`}
-function rGame(){const el=$('#view');if(!G||G.mode!=='game'||CUR!=='oyun')return;el.innerHTML=gameHTML();onRes();if(G.q&&!G.over&&!G.g.sp)afterQ()}
+function rGame(){const el=$('#view');if(!G||G.mode!=='game'||CUR!=='oyun')return;el.innerHTML=gameHTML();onRes();if(G.q&&!G.over&&!G.g.sp)afterQ();if(HF&&G.s)autoMic()}
 function gameHTML(){return `<div class="ls gm${G&&G.over?' over':''}">${gameInner()}</div>`}
 function gameInner(){const g=G.g;
  if(G.over){const ms=[...new Set(G.miss)],tm=g.sp==='match',ph=g.sp==='phr';
@@ -2707,7 +2763,7 @@ function gameInner(){const g=G.g;
   const m=G.m,left=Math.max(0,m.end-Date.now());
   return `${gHead(`<span class="timer" id="mt">${Math.ceil(left/1000)}</span> sn`,left/m.dur/10)}<div class="gz"><p class="mscr"><b id="mok">${G.ok}</b> eşleşme<span id="mcb"></span></p><div class="match">${['mL','mR'].map(sd=>`<div class="mcol">${m[sd].map((i,k)=>mTile(sd,k)).join('')}</div>`).join('')}</div></div>`}
  if(g.sp==='blitz'){const c=G.b.cur,left=Math.max(0,G.b.end-Date.now()),fx=G.b.fx||'',ls=G.b.ls;G.b.fx='';return `${gHead(`<span class="timer" id="btx">${Math.ceil(left/1000)}</span> sn`,left/600)}<div class="gz"><div class="card blitz ${fx}"><div class="bsc"><span class="g">${ic('check')}${G.ok}</span><span class="r">${ic('x')}${G.bad}</span></div><div class="bmid">${qWord(W[c.i][0],'',52)}<span class="eq">=</span>${qWord(W[c.j][1],'tr co',44)}</div><p class="blm">${ls!=null?`${esc(W[ls][0])} = <b>${esc(W[ls][1])}</b>`:''}</p></div><div class="yn"><button class="btn no" data-act="bN">${ic('x')}Yanlış</button><button class="btn ok" data-act="bY">${ic('check')}Doğru</button></div></div>`}
- if(g.sp==='say'){const s=G.s,i=s.list[s.k],w=W[i],on=!!(MIC&&MIC.on&&MIC.i===i);return `${gHead(`${s.k+1}/${s.list.length}`,s.k/s.list.length*100)}<div class="qz k-say"><div class="qp">${qWord(w[0])}<p class="q-sub">${oknHTML(w[5])} · ${esc(w[1])}</p><div style="margin:22px 0 6px"><button class="big-say mic ${on?'on':''}" data-act="mic" data-i="${i}" aria-label="Söyle">${ic('mic')}</button></div><p class="q-sub">${on?'Dinliyorum…':s.res==null?'Dokun ve söyle':'&nbsp;'}</p><p class="heard" id="heard">${esc(s.heard)}</p><div class="row hints${s.res==null?'':' gho'}">${sayBtn(w[0],'',i)}<button class="chip" data-act="snext">Geç</button></div></div></div>${s.res!=null?sfb(s.res,w,i):''}`}
+ if(g.sp==='say'){const s=G.s,i=s.list[s.k],w=W[i],on=!!(MIC&&(MIC.on||MIC.wait)&&MIC.i===i);return `${gHead(`${s.k+1}/${s.list.length}`,s.k/s.list.length*100)}<div class="qz k-say"><div class="qp">${qWord(w[0])}<p class="q-sub">${oknHTML(w[5])} · ${esc(w[1])}</p><div style="margin:22px 0 6px"><button class="big-say mic ${on?'on':''}" data-act="mic" data-i="${i}" aria-label="Söyle">${ic('mic')}</button></div><p class="q-sub" id="micst">${s.res==null?micSt(i):'&nbsp;'}</p><p class="heard" id="heard">${esc(s.heard)}</p><div class="row hints${s.res==null?'':' gho'}">${sayBtn(w[0],'',i)}<button class="chip" data-act="snext">Geç</button></div></div></div>${s.res!=null?sfb(s.res,w,i):''}`}
  if(g.sp==='phr'){const q=G.q,p=PH.p[q.k];return `${gHead(`${Math.min(G.k+1,G.n)}/${G.n}`,G.k/G.n*100)}<div class="qz k-mc"><div class="qp"><p class="q-sent">${esc(p[0])}</p><div style="margin-top:10px">${sayP(q.k,'co')}</div><p class="q-sub">Türkçesi hangisi?</p></div><div class="opts">${q.opts.map((k,j)=>`<button class="opt ${q.done?(k===q.k?'right':k===q.pick?'wrong':'dim'):''}" data-act="phans" data-j="${j}" ${q.done?'disabled':''}><span class="k">${LTR[j]}</span><span>${esc(PH.p[k][1])}</span></button>`).join('')}</div></div>${q.done?phfb(q,p):''}`}
  return `${gHead(`${Math.min(G.k+1,G.n)}/${G.n}`,G.k/G.n*100)}${qView(G.q)}`}
 const sfb=(ok,w,i)=>fbP(ok,ok?'Doğru!':'Biraz daha',`<p><b>${esc(w[0])}</b> · ${oknHTML(w[5])}</p>`,'snext',sayBtn(w[0],'',i));
@@ -2742,8 +2798,8 @@ function nextBlitz(){const i=G.pool[rnd(G.pool.length)];let j=i;if(Math.random()
 function blitzAns(v){if(!G||G.over||!G.b)return;const c=G.b.cur,ok=v===(c.i===c.j);if(ok){G.ok++;G.combo++;if(G.combo>S.st.cmb)S.st.cmb=G.combo;sfx('ok');G.b.fx='fy';G.b.ls=null}else{G.bad++;G.combo=0;G.miss.push(c.i);sfx('no');buzz(30);gameResult(c.i,false);G.b.fx='fn';G.b.ls=c.i}activity();nextBlitz();rGame()}
 function initSay(){const list=shuffle([...G.pool]).filter(i=>/^[a-z' -]+$/i.test(W[i][0])).slice(0,10);G.s={list:list.length?list:G.pool.slice(0,10),k:0,heard:'',res:null};G.n=G.s.list.length}
 function sayMatch(text,word){const t=String(text||'').toLowerCase(),target=clean(word);if(clean(t).includes(target))return true;return t.split(/[^a-z']+/).some(tok=>tok&&lev(clean(tok),target)<=(target.length>6?2:1))}
-function evalSay(text){const s=G&&G.s;if(!s||s.res!=null)return;const i=s.list[s.k],ok=sayMatch(text,W[i][0]);s.res=ok;s.heard=text;PT=Date.now();if(MIC){MIC.done=true;MIC.on=false}if(ok){G.ok++;S.st.spk++;sfx('ok');studied(i)}else{G.bad++;G.miss.push(i);sfx('no')}activity();if(DICT)DICT.stop().catch(()=>{});rGame();const k=s.k;if(ok)G.tm=setTimeout(()=>{if(G&&G.s===s&&s.k===k&&s.res)sayNext()},NEXT)}
-function sayNext(){const s=G&&G.s;if(!s)return;micOff();s.k++;s.heard='';s.res=null;if(s.k>=s.list.length)return endGame();rGame()}
+function evalSay(text,ok){const s=G&&G.s;if(!s||s.res!=null)return;const i=s.list[s.k];if(ok==null)ok=sayMatch(text,W[i][0]);s.res=ok;s.heard=text;PT=Date.now();if(MIC){MIC.done=true;MIC.on=false}if(ok){G.ok++;S.st.spk++;sfx('ok');studied(i)}else{G.bad++;G.miss.push(i);sfx('no')}activity();rGame();const k=s.k,nx=()=>{if(G&&G.s===s&&s.k===k&&s.res!=null)sayNext()};clearTimeout(G.tm);if(ok)G.tm=setTimeout(nx,NEXT);else{setTimeout(()=>{if(G&&G.s===s&&s.k===k&&hasAudio())speakW(i)},550);if(HF)G.tm=setTimeout(nx,4200)}}
+function sayNext(){const s=G&&G.s;if(!s)return;clearTimeout(G.tm);stopSpeak();if(HF&&micKeep())MIC=null;else micOff();s.k++;s.tr=0;s.heard='';s.res=null;if(s.k>=s.list.length)return endGame();rGame()}
 function missAdd(){if(!G||G.added)return;for(const i of new Set(G.miss))markList(i,1);G.added=1;save();toast('Hatalı kelimeler “Tekrar edeceğim” listesine eklendi');rGame()}
 /* live room (needs the phone app with accounts) */
 function rLive(){if(FB&&FB.render)try{return FB.render()}catch(e){}
@@ -2910,7 +2966,7 @@ function route(){const raw=(location.hash||'#home').slice(1),parts=raw.split('/'
 const onRes=()=>document.documentElement.classList.toggle('onres',!!$('#view .res'));
 function refreshView(){const v=$('#view');if(!v||!S)return;v.innerHTML=ROUTES[CUR]();v.className='view';onRes();after()}
 function rerender(){const v=$('#view');if(!v||!S)return;v.innerHTML=ROUTES[CUR]();onRes();after()}
-function after(){if(CUR==='ders'||CUR==='tekrar'){if(G&&(G.phase==='cards'||(G.mode==='review'&&!G.over)))afterSwipe();else if(G&&G.phase==='chat')afterChat();else afterQ()}else if(CUR==='onb')afterOnb();else if(CUR==='oyun'){if(G&&G.q&&!G.over&&!G.g.sp)afterQ()}else if(CUR==='ogren')afterLearn();else if(CUR==='kitap')afterReader();
+function after(){if(HF)autoMic();if(CUR==='ders'||CUR==='tekrar'){if(G&&(G.phase==='cards'||(G.mode==='review'&&!G.over)))afterSwipe();else if(G&&G.phase==='chat')afterChat();else afterQ()}else if(CUR==='onb')afterOnb();else if(CUR==='oyun'){if(G&&G.q&&!G.over&&!G.g.sp)afterQ()}else if(CUR==='ogren')afterLearn();else if(CUR==='kitap')afterReader();
  const pn=$('#pname');if(pn)pn.addEventListener('change',()=>{S.prof.name=pn.value.trim().slice(0,24);touch();save();top()})}
 function refreshCaps(){if(!S||!W.length)return;if($('#sheet').hidden)rerender()}
 addEventListener('hashchange',route);
@@ -2986,7 +3042,7 @@ async function loadWords(){const r=await fetch('words6.json');if(!r.ok)throw new
  const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}return JSON.parse(new TextDecoder().decode(buf))}
 function initCaps(){
  use('tts').then(t=>{if(!t)return;TTS=t;try{t.onState(({state})=>spkFx(state==='speaking'))}catch(e){}refreshCaps()});
- use('dictation').then(d=>{if(!d)return;DICT=d;try{d.onPartial(({text})=>micHeard(text,false));d.onFinal(({text})=>micHeard(text,true));d.onState(({state})=>micState(state))}catch(e){}refreshCaps()});
+ use('dictation').then(d=>{if(!d)return;DICT=d;try{d.onPartial(({text})=>micHeard(text,false));d.onFinal(x=>micHeard(x.text,true,x));d.onState(({state,reason})=>micState(state,reason));if(d.onLevel){d.onLevel(micLv);d.onLoad(p=>{if(MIC&&MIC.wait){MIC.ld=p;micUI()}})}}catch(e){}refreshCaps()});
  use('sample').then(s=>{if(s)SAMPLE=s});
  initSync()}
 window.KS={plSeq:l=>plSeq(l),get S(){return S},set S(v){S=ensure(norm(v))},get W(){return W},get G(){return G},set G(v){G=v},L6,LVN,LVIDX:()=>LVIDX,LORD:()=>LORD,esc,ic,fmt,shuffle,rnd,toast,sfx,buzz,confetti,save,touchAll,addStars,checkAch,speak,speakW,sayBtn,plain,distract,stars,mas,avImg,

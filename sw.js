@@ -1,6 +1,6 @@
 // TiloTalk: works offline after the first visit.
 // Core files are cached at install; sounds, pictures and books are cached the first time they are used.
-const V = 'tilotalk-v17';
+const V = 'tilotalk-v18';
 const MEDIA = 'tilotalk-media-v2';
 const CORE = ['./', 'index.html', 'words6.json', 'phrases.json', 'dialogs.json', 'books.json', 'a/idx.json', 'fb.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png',
@@ -31,13 +31,13 @@ self.addEventListener('fetch', e => {
     return;
   }
   // Data and script files: network first, cached copy when offline.
-  if (/\.(json|js)$/.test(url.pathname) && url.origin === location.origin) {
+  if (/\.(json|js)$/.test(url.pathname) && !/\/k1\//.test(url.pathname) && url.origin === location.origin) {
     e.respondWith(fetch(req).then(r => { if (r.ok) { const c = r.clone(); caches.open(V).then(x => x.put(req, c)); } return r; })
       .catch(() => caches.match(req)));
     return;
   }
-  // Sounds and pictures (large, rarely change): cache first in their own cache.
-  const media = url.origin === location.origin && /\/(a|ab|img)\//.test(url.pathname);
+  // Sounds, pictures and the in-app listener in k1/ (large, rarely change): cache first in their own cache.
+  const media = url.origin === location.origin && /\/(a|ab|img|k1)\//.test(url.pathname);
   const store = media ? MEDIA : V;
   e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => {
     if (r.ok || r.type === 'opaque') { const c = r.clone(); caches.open(store).then(x => x.put(req, c)); }
