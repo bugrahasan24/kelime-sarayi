@@ -1,12 +1,14 @@
-// TiloTalk: Firebase Authentication (e-posta/şifre ve Google ile giriş).
+// TiloTalk: Firebase Authentication (e-posta/şifre ve Google ile giriş) ve yarışma odası (Firestore, live.js).
 // index.html bu dosyayı window.KSFB üzerinden tanır: KSFB.init(KS) çağrılınca
-// KS.FB ayarlanır, Profil > Ayarlar > Hesap ekranı buradaki accountHTML()'i gösterir.
+// KS.FB ayarlanır, Profil > Ayarlar > Hesap ekranı buradaki accountHTML()'i, Yarışma odası render()'ı gösterir.
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
 import {
   getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword,
   sendPasswordResetEmail, sendEmailVerification, signOut, updateProfile,
-  GoogleAuthProvider, signInWithPopup, setPersistence, browserLocalPersistence
+  GoogleAuthProvider, signInWithPopup, setPersistence, browserLocalPersistence, connectAuthEmulator
 } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
+import { getFirestore, connectFirestoreEmulator } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+import { createLive } from './live.js';
 
 // Web uygulaması yapılandırması. Bu değerler gizli değildir; erişimi Firebase kuralları korur.
 const firebaseConfig = {
@@ -22,8 +24,25 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 auth.languageCode = 'tr';
 setPersistence(auth, browserLocalPersistence).catch(() => {});
+const db = getFirestore(app);
 
-let KS = null, user = null, started = false;
+// Yalnızca geliştirme: http://localhost:…/?emu ile yerel Firebase emülatörlerine bağlanır.
+if (location.hostname === 'localhost' && new URLSearchParams(location.search).has('emu')) {
+  connectAuthEmulator(auth, 'http://localhost:9099', { disableWarnings: true });
+  connectFirestoreEmulator(db, 'localhost', 8080);
+}
+
+// Davet bağlantısı (?oda=KOD): kodu sakla, adres çubuğundan kaldır; giriş ve ilk açılış bitince katılınır.
+{
+  const u = new URL(location.href), c = u.searchParams.get('oda');
+  if (c) {
+    sessionStorage.setItem('tt_oda', c);
+    u.searchParams.delete('oda'); u.hash = 'canli';
+    history.replaceState(null, '', u.pathname + u.search + u.hash);
+  }
+}
+
+let KS = null, user = null, started = false, live = null;
 
 const ERR = {
   'auth/invalid-email': 'E-posta adresi geçersiz.',
@@ -115,22 +134,18 @@ const act = {
   fbout: async () => { try { await signOut(auth); KS.toast('Çıkış yapıldı'); } catch (e) { KS.toast(msg(e)); } }
 };
 
-// Yarışma odası henüz bulut veritabanı gerektirdiği için kapalı kalır; mesajı hesaba göre güncellenir.
-function render() {
-  const { ic, mas } = KS;
-  return `<div class="row" style="margin:2px 0 12px;flex-wrap:nowrap"><button class="ib sm" data-act="go" data-h="oyunlar" aria-label="Geri">${ic('back')}</button><h1 class="h1" style="margin:0">Yarışma odası</h1></div>
-<div class="card" style="text-align:center">${mas('cheer', '')}<h2 style="font-size:21px;font-weight:900;margin-top:6px">Arkadaşlarınla yarış</h2>
-<p class="muted" style="margin:6px 0 14px">Oda kur, bağlantıyı paylaş; 10 kişiye kadar aynı anda aynı soruları çözün.</p>
-<div class="btns"><button class="btn pri wide" disabled>${ic('trophy')}Oda kur</button><button class="btn wide" disabled>${ic('link')}Bağlantıyla katıl</button></div>
-<p class="muted" style="font-size:13.5px;margin-top:12px">${user ? 'Hesabın hazır. Yarışma odaları yakında açılacak.' : 'Yarışmalar hesapla çalışacak. Profil &gt; Ayarlar &gt; Hesap bölümünden giriş yapabilirsin.'}</p></div>`;
-}
+function render() { return live ? live.render() : ''; }
 
 const FB = { ready: true, accountHTML, act, render, auth, get user() { return user; } };
 
 function init(ks) {
   if (started || !ks) return;
-  started = true; KS = ks; KS.FB = FB;
-  onAuthStateChanged(auth, u => { user = u; refresh(); });
+  started = true; KS = ks;
+  live = createLive({ db, KS, getUser: () => user, openLogin: () => openSheet('giris') });
+  Object.assign(act, live.act);
+  KS.FB = FB;
+  onAuthStateChanged(auth, u => { user = u; refresh(); live.onUser(u); });
+  addEventListener('hashchange', () => live.pending());
   refresh();
 }
 

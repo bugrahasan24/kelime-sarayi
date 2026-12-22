@@ -18,4 +18,6 @@ Telefona kurmak için yayındaki adresi açıp tarayıcı menüsünden **Ana ekr
 
 - **Hesap:** Profil > Ayarlar > Hesap bölümünden e-posta ya da Google ile giriş yapılır (Firebase Authentication, `fb.js`).
 
-Lig rakipleri gerçek kişiler değil, uygulamanın oluşturduğu sanal oyunculardır; arkadaşlarla canlı yarışma ve cihazlar arası eşitleme Firestore eklenince açılacak.
+- **Yarışma odası:** Oyunlar > Yarışma odası. Giriş yapan biri tür (kelime, cümle ya da gramer konusu), seviye ve soru sayısını (10/20/30) seçip oda kurar; kodu ya da bağlantıyı paylaşır. 10 kişiye kadar herkes aynı soruları aynı anda çözer, sıralama canlı güncellenir (Firestore, `live.js`; kurallar `firestore.rules`).
+
+Lig rakipleri gerçek kişiler değil, uygulamanın oluşturduğu sanal oyunculardır. Cihazlar arası eşitleme henüz yok.
