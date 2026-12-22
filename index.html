@@ -1856,6 +1856,13 @@ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if
 /* mascot + avatars */
 const MASP=['wave','cheer','think','read','sleep','star','sad','wow','listen','speak','teach','run','heart','trophy','dance','fire'];
 const mas=(p,c='')=>`<img class="mas ${c}" src="img/tilo-${p}.webp" alt="" draggable="false">`;
+/* hareketli Tilo: önce sabit poz görünür, hareketli klip yüklenince yerine geçer */
+const ANI=new Set(['wave','dance','cheer','sad','trophy','fire','think','heart']);
+const anOk=p=>!RM&&ANI.has(p);
+const masA=(p,c='')=>anOk(p)?`<img class="mas ${c}" src="img/tilo-${p}.webp" data-anim="img/tiloa-${p}.webp" alt="" draggable="false">`:mas(p,c);
+function animEl(el){const u=el.getAttribute('data-anim');if(!u)return;el.removeAttribute('data-anim');const i=new Image();i.decoding='async';i.onload=()=>{if(el.isConnected)el.src=u};i.src=u}
+function animUp(r){if(!r)return;if(r.nodeType!==1)return;if(r.hasAttribute&&r.hasAttribute('data-anim'))animEl(r);r.querySelectorAll&&r.querySelectorAll('img[data-anim]').forEach(animEl)}
+try{new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)animUp(n)}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
 const AVN=15;
 const avSrc=k=>`img/av${(k|0)%AVN}.webp`;
 const avImg=k=>k==null||k<0?`<span class="avnone">${ic('user')}</span>`:`<img src="${avSrc(k)}" alt="" draggable="false">`;
@@ -2081,17 +2088,17 @@ function rLesRes(){const r=G.res,n=G.qs.length,t=G.t,l=G.l,more=G.j+1<ltN(t,l);
  const kp=G.kind==='w'||G.kind==='p'?`<div class="kp"><div><b style="color:var(--ok)">${r.learned}</b><span>Öğrendim</span></div><div><b style="color:var(--l1)">${r.again}</b><span>Tekrar</span></div><div><b>${G.ok}/${n}</b><span>Doğru</span></div></div>`
   :`<div class="kp"><div><b style="color:var(--ok)">${G.ok}</b><span>Doğru</span></div><div><b style="color:var(--no)">${G.bad}</b><span>Hata</span></div><div><b>${G.kind==='g'?'%'+G.sc:r.gain?'+'+r.gain:'0'}</b><span>${G.kind==='g'?'Puan':'Yıldız'}</span></div></div>`;
  const back=G.from==='ogren'?`<button class="btn soft wide" data-act="grback">Gramer konularına dön</button>`:`<button class="btn soft wide" data-act="home">Ana sayfaya dön</button>`;
- return `<div class="ls res9"><div class="res">${mas(pose,'pop')}<h2>${title}</h2><p class="muted">${l} · ${LVN[l]} · ${esc(name)}</p>${stars(r.st)}
+ return `<div class="ls res9"><div class="res">${masA(pose,'pop')}<h2>${title}</h2><p class="muted">${l} · ${LVN[l]} · ${esc(name)}</p>${stars(r.st)}
  <p class="muted" style="font-weight:800">${r.gain?`+${r.gain} yıldız kazandın`:r.prev>=r.st&&r.prev?'Bu dersten daha önce '+r.prev+' yıldız almıştın':''}</p>${kp}
  ${G.kind==='g'&&!r.passed?`<p class="muted" style="font-size:14px">Dersi geçmek için en az %60 gerekiyor. Konu anlatımına bir daha bakıp yeniden dene.</p>`:r.st<3?`<p class="muted" style="font-size:14px">3 yıldız için testi hatasız bitir</p>`:''}
  <div class="btns">${more&&r.passed&&G.from!=='ogren'?`<button class="btn pri wide" data-act="lesnext">${ic('play')}Sonraki ders</button>`:''}<button class="btn wide" data-act="lesagain">${ic('repeat')}Dersi tekrarla</button>${back}</div></div></div>`}
-function rNoHp(){return `<div class="ls res9"><div class="res">${mas('sad','pop')}<h2>Canın bitti</h2><p class="muted" style="margin:6px 0 4px">Bu dersi yarıda bıraktık. ${G.kind==='g'?'Konu anlatımı her zaman açık.':'Kartlarda öğrendiklerin kayıtlı.'}</p><p class="muted" style="font-size:14px">Sonraki can ${hpWait()} içinde dolar.</p>
+function rNoHp(){return `<div class="ls res9"><div class="res">${masA('sad','pop')}<h2>Canın bitti</h2><p class="muted" style="margin:6px 0 4px">Bu dersi yarıda bıraktık. ${G.kind==='g'?'Konu anlatımı her zaman açık.':'Kartlarda öğrendiklerin kayıtlı.'}</p><p class="muted" style="font-size:14px">Sonraki can ${hpWait()} içinde dolar.</p>
  <div class="hpr">${Array.from({length:HPMAX},()=>`<span>${HEART}</span>`).join('')}</div>
  <div class="btns"><button class="btn pri wide" data-act="hprev">${ic('repeat')}Kelime tekrarı yap · +1 can</button><button class="btn wide" data-act="gofree">${ic('gear')}Serbest modu aç</button><button class="btn soft wide" data-act="home">Ana sayfaya dön</button></div></div></div>`}
 /* review */
 function rReview(){if(!G||G.mode!=='review')return home();if(G.over)return rRevRes();return rSwipe()}
 function endReview(){G.over=1;const n=G.ids.length;G.gain=n>=8?gameStar():0;G.hpg=0;if(!freeMode()&&n>=5&&hpNow()<HPMAX){hpGain(1);G.hpg=1}checkAch();save();rerender();sfx('lvl')}
-function rRevRes(){const n=G.ids.length;return `<div class="ls res9"><div class="res">${mas(G.ok>=G.no?'cheer':'think','pop')}<h2>Tekrar bitti</h2><p class="muted">${n} kelime gözden geçirildi${G.hpg?' · +1 can':''}</p>
+function rRevRes(){const n=G.ids.length;return `<div class="ls res9"><div class="res">${masA(G.ok>=G.no?'cheer':'think','pop')}<h2>Tekrar bitti</h2><p class="muted">${n} kelime gözden geçirildi${G.hpg?' · +1 can':''}</p>
  <div class="kp"><div><b style="color:var(--ok)">${G.ok}</b><span>Hatırladım</span></div><div><b style="color:var(--l1)">${G.no}</b><span>Tekrar</span></div><div><b>${G.gain?'+'+G.gain:'0'}</b><span>Yıldız</span></div></div>
  <div class="btns">${reviewN()?`<button class="btn pri wide" data-act="review">${ic('repeat')}Devam et (${reviewN()})</button>`:''}<button class="btn soft wide" data-act="home">Ana sayfaya dön</button></div></div></div>`}
 function quitSession(){if(!G)return go('home');const m=G.mode,from=G.from;stopSpeak();micOff();G=null;if(from==='ogren'){go('ogren');return}if(from==='onb'){go('home');return}go(m==='review'||m==='lesson'?'home':'oyunlar')}
@@ -2105,7 +2112,7 @@ function hpGain(n){if(freeMode())return;hpNow();S.hp.n=Math.min(HPMAX,S.hp.n+n);
 function hpWait(){const ms=Math.max(0,S.hp.t+HPMS-Date.now()),m=Math.max(1,Math.ceil(ms/6e4));return m+' dk'}
 const HEART='<svg class="i hrt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6s-7.6-4.6-9.3-9.4C1.6 8 3.4 4.6 6.8 4.3c2.1-.2 3.9 1 5.2 2.8 1.3-1.8 3.1-3 5.2-2.8 3.4.3 5.2 3.7 4.1 6.9-1.7 4.8-9.3 9.4-9.3 9.4z"/></svg>';
 function hpPill(){const n=hpNow();return `<button class="pill hp${!freeMode()&&!n?' zero':''}" data-act="hpinfo" aria-label="Can: ${freeMode()?'sınırsız':n}">${HEART}<b id="hpc">${freeMode()?'∞':n}</b></button>`}
-function hpSheet(){SH=null;const n=hpNow();sheet(`${shX()}<div style="text-align:center">${mas(n?'heart':'sad','big')}<h2 style="font-size:23px;font-weight:900;margin-top:4px">${n?`${n} canın var`:'Canın kalmadı'}</h2>
+function hpSheet(){SH=null;const n=hpNow();sheet(`${shX()}<div style="text-align:center">${masA(n?'heart':'sad','big')}<h2 style="font-size:23px;font-weight:900;margin-top:4px">${n?`${n} canın var`:'Canın kalmadı'}</h2>
  <p class="muted" style="margin:6px 0 14px">Derste her yanlış cevap 1 can götürür. ${n<HPMAX?`Sonraki can ${hpWait()} içinde dolar; her 30 dakikada 1 can gelir.`:'Canların dolu.'}</p>
  <div class="hpr">${Array.from({length:HPMAX},(_,k)=>`<span class="${k<n?'on':''}">${HEART}</span>`).join('')}</div>
  <div class="btns">${n>=HPMAX?`<button class="btn pri wide" data-act="closesheet">${ic('check')}Tamam</button>`:reviewN()>=1?`<button class="btn pri wide" data-act="hprev">${ic('repeat')}Kelime tekrarı yap · +1 can</button>`:`<button class="btn pri wide" data-act="game" data-g="karisik">${ic('target')}Hızlı test oyna · +1 can</button>`}<button class="btn wide" data-act="gofree">${ic('gear')}Serbest modu aç (can sınırı yok)</button></div></div>`)}
@@ -2141,7 +2148,7 @@ function plSeq(l){if(PLS[l])return PLS[l];if(!PH||!DL)return[];const ps=[];PH.p.
  return PLS[l]=out}
 function needData(){const ps=[];if(!PH)ps.push(loadPH());if(!DL)ps.push(loadDL());return Promise.all(ps)}
 /* Tilo reactions + combo */
-function tiloSay(pose,txt,ms){const old=$('#tsay');if(old)old.remove();const e=document.createElement('div');e.id='tsay';e.className='tsay';e.innerHTML=`<img src="img/tilo-${pose}.webp" alt=""><span>${esc(txt)}</span>`;document.body.append(e);requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('on')));clearTimeout(tiloSay.t);tiloSay.t=setTimeout(()=>{e.classList.remove('on');setTimeout(()=>e.remove(),320)},ms||1800)}
+function tiloSay(pose,txt,ms){const old=$('#tsay');if(old)old.remove();const e=document.createElement('div');e.id='tsay';e.className='tsay';e.innerHTML=`<img src="img/tilo-${pose}.webp"${anOk(pose)?` data-anim="img/tiloa-${pose}.webp"`:''} alt=""><span>${esc(txt)}</span>`;document.body.append(e);requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('on')));clearTimeout(tiloSay.t);tiloSay.t=setTimeout(()=>{e.classList.remove('on');setTimeout(()=>e.remove(),320)},ms||1800)}
 const CMB={3:['wow','3’te 3! Harika gidiyorsun'],5:['fire','5 kombo! Alev aldın'],8:['dance','8 kombo! Durdurulamazsın'],10:['trophy','10 kombo! Efsanesin'],15:['star','15 kombo! İnanılmaz'],20:['cheer','20 kombo! Rekor peşindesin']};
 function comboFx(ok,c){if(ok){const m=CMB[c];if(m){tiloSay(m[0],m[1]);buzz(18)}}else if(c>=3)tiloSay('sad','Kombo bozuldu, sorun değil!')}
 const cmbChip=()=>G&&G.combo>=2?`<span class="cmb">${ic('flame')}${G.combo}</span>`:'';
@@ -2218,7 +2225,7 @@ function grTest(){const t=G.topic,qs=t.q.slice(0,8).map((x,k)=>grQ(t,k,k<3?'Kola
 /* ---------- first run: avatar + name, then placement test or start from zero ---------- */
 let OB={step:1,av:-1,name:''};
 function rOnb(){if(OB.step===1)return `<div class="onb">
- <div class="onh">${mas('wave','big bob')}<h1>TiloTalk’a hoş geldin!</h1><p class="muted">Ben Tilo. Birlikte İngilizce öğreneceğiz. Önce seni tanıyayım.</p></div>
+ <div class="onh">${masA('wave','big bob')}<h1>TiloTalk’a hoş geldin!</h1><p class="muted">Ben Tilo. Birlikte İngilizce öğreneceğiz. Önce seni tanıyayım.</p></div>
  <label class="lbl" for="obn">Adın</label><input id="obn" class="search obn" maxlength="24" placeholder="Adını yaz" value="${esc(OB.name)}" autocomplete="off">
  <p class="lbl" style="margin:18px 0 8px">Avatarını seç</p><div class="avg">${Array.from({length:AVN},(_,k)=>`<button data-act="obav" data-v="${k}" aria-pressed="${OB.av===k}" aria-label="Avatar ${k+1}">${avImg(k)}</button>`).join('')}</div>
  <div class="chbar"><button class="btn pri wide" id="obgo" data-act="obnext" ${OB.av<0||!OB.name.trim()?'disabled':''}>Devam</button><p class="muted obh" id="obh">${OB.av<0&&!OB.name.trim()?'Adını yaz ve bir avatar seç':OB.av<0?'Bir avatar seç':!OB.name.trim()?'Adını yaz':'Hazırsın!'}</p></div></div>`;
@@ -2250,7 +2257,7 @@ function startLvx(l){const k=L6.indexOf(l);if(k<1)return;const pl=L6[k-1];stopSp
  const all=shuffle(qs);all.forEach(q=>q.tag=`${l} seviye sınavı`);G=newG({kind:'lvx',t:'kelime',l,j:0,hp:false,ids:[],qs:all,phase:'test',xl:l});G.qi=0;G.q=all[0];go('ders')}
 function lvxFinish(){const n=G.qs.length,need=Math.ceil(n*.8);G.pass=G.ok>=need;G.need=need;if(G.pass){unlockTo(G.xl);S.ui.lg=G.xl;addStars(3)}G.phase='res';touch();save();checkAch();if(G.pass)confetti();sfx('lvl');rerender()}
 function rLvxRes(){const l=G.xl,n=G.qs.length;
- return `<div class="ls res9"><div class="res">${G.pass?lvImg(l,'big pop'):mas('think','pop')}<h2>${G.pass?l+' seviyesi açıldı!':'Az kaldı'}</h2><p class="muted">${G.ok}/${n} doğru · geçmek için ${G.need}</p>
+ return `<div class="ls res9"><div class="res">${G.pass?lvImg(l,'big pop'):masA('think','pop')}<h2>${G.pass?l+' seviyesi açıldı!':'Az kaldı'}</h2><p class="muted">${G.ok}/${n} doğru · geçmek için ${G.need}</p>
  ${G.pass?'<p class="muted" style="font-weight:800">+3 yıldız kazandın</p>':`<p class="muted" style="font-size:14.5px">${L6[L6.indexOf(l)-1]} derslerine devam et, sonra yeniden dene.</p>`}
  <div class="btns">${G.pass?`<button class="btn pri wide" data-act="home">${ic('play')}${l} derslerine başla</button>`:`<button class="btn pri wide" data-act="lesagain">${ic('repeat')}Yeniden dene</button><button class="btn soft wide" data-act="home">Ana sayfaya dön</button>`}</div></div></div>`}
 
@@ -2385,7 +2392,7 @@ function rGame(){const el=$('#view');if(!G||G.mode!=='game'||CUR!=='oyun')return
 function gameHTML(){return `<div class="ls gm${G&&G.over?' over':''}">${gameInner()}</div>`}
 function gameInner(){const g=G.g;
  if(G.over){const ms=[...new Set(G.miss)],tm=g.sp==='match',ph=g.sp==='phr';
-  return `<div class="res">${mas(G.stars>=2?'cheer':G.stars?'think':'sad','pop')}<h2>${['Pratik şart','İyi gidiyorsun','Çok iyi','Muhteşem'][G.stars]}</h2><p class="muted">${g.n}${G.newBest?' · yeni rekor!':''}${G.hpg?' · +1 can':''}</p>
+  return `<div class="res">${masA(G.stars>=2?'cheer':G.stars?'think':'sad','pop')}<h2>${['Pratik şart','İyi gidiyorsun','Çok iyi','Muhteşem'][G.stars]}</h2><p class="muted">${g.n}${G.newBest?' · yeni rekor!':''}${G.hpg?' · +1 can':''}</p>
   <div class="kp"><div><b>${tm?G.time.toFixed(1).replace('.',','):G.ok}</b><span>${tm?'saniye':'doğru'}</span></div><div><b>${G.bad}</b><span>hata</span></div><div><b style="color:var(--am)">${G.gain?'+1':'0'}</b><span>yıldız</span></div></div>
   ${!G.gain&&G.stars>=2?'<p class="muted" style="font-size:13.5px">Bugünkü oyun yıldızlarını topladın</p>':''}
   ${ph&&G.pm.length?`<div class="rw">${[...new Set(G.pm)].slice(0,6).map(k=>`<div class="prw"><div class="tx"><b>${esc(PH.p[k][0])}</b><span>${esc(PH.p[k][1])}</span></div>${sayP(k)}</div>`).join('')}</div>`:''}
@@ -2416,7 +2423,7 @@ function missAdd(){if(!G||G.added)return;for(const i of new Set(G.miss))markList
 /* live room (needs the phone app with accounts) */
 function rLive(){if(FB&&FB.render)try{return FB.render()}catch(e){}
  return `<div class="row" style="margin:2px 0 12px;flex-wrap:nowrap"><button class="ib sm" data-act="go" data-h="oyunlar" aria-label="Geri">${ic('back')}</button><h1 class="h1" style="margin:0">Yarışma odası</h1></div>
- <div class="card" style="text-align:center">${mas('cheer','')}<h2 style="font-size:21px;font-weight:900;margin-top:6px">Arkadaşlarınla yarış</h2><p class="muted" style="margin:6px 0 14px">Oda kur, bağlantıyı paylaş; 10 kişiye kadar aynı anda aynı soruları çözün. En hızlı ve en doğru olan kazanır.</p>
+ <div class="card" style="text-align:center">${masA('cheer','')}<h2 style="font-size:21px;font-weight:900;margin-top:6px">Arkadaşlarınla yarış</h2><p class="muted" style="margin:6px 0 14px">Oda kur, bağlantıyı paylaş; 10 kişiye kadar aynı anda aynı soruları çözün. En hızlı ve en doğru olan kazanır.</p>
  <div class="btns"><button class="btn pri wide" data-act="livenew" ${FB&&FB.ready?'':'disabled'}>${ic('trophy')}Oda kur</button><button class="btn wide" data-act="livejoin" ${FB&&FB.ready?'':'disabled'}>${ic('link')}Bağlantıyla katıl</button></div>
  ${FB&&FB.ready?'':'<p class="muted" style="font-size:13.5px;margin-top:12px">Yarışmalar e-posta hesabıyla çalışır. Hesaplar açıldığında burası etkinleşecek.</p>'}</div>`}
 
@@ -2650,6 +2657,7 @@ window.KS={plSeq:l=>plSeq(l),get S(){return S},set S(v){S=ensure(norm(v))},get W
  set FB(v){FB=v},get FB(){return FB},refresh:()=>{ensure(S);applySet();renderDock();top();refreshView()},route,go,sheet,closeSheet,curLevel,get CUR(){return CUR},stat:k=>{S.st[k]=(S.st[k]||0)+1;touch();save();checkAch()}};
 rotFix();addEventListener('resize',rotFix);
 {const rt=()=>{rotFix();setTimeout(rotFix,250);setTimeout(rotFix,700)};addEventListener('orientationchange',rt);try{screen.orientation&&screen.orientation.addEventListener('change',rt)}catch(e){}}
+function greetTxt(){const h=new Date().getHours(),n=S.prof&&S.prof.name?', '+S.prof.name:'';return (h<5?'İyi geceler':h<12?'Günaydın':h<18?'İyi günler':'İyi akşamlar')+n+'! Bugün de öğrenelim mi?'}
 async function start(data){
  S=loadLocal();if(data&&data.S&&data.S.v===2&&((data.S.stars||0)>=(S.stars||0)))S=norm(data.S);applySet();
  let d;try{d=await loadWords()}catch(e){const t=$('#bootTxt');if(t)t.textContent='Kelimeler yüklenemedi. Sayfayı yenilemeyi dene.';return}
@@ -2659,6 +2667,7 @@ async function start(data){
  if(S.dv!==6){toV6(S)}if(!S.v8)toV8(S);ensure(S);if(!S.v9)toV9(S);if(!S.gd0)S.gd0=DAY();saveLocal();
  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
  const bt=$('#boot');if(bt)bt.remove();top();route();
+ if(S.onb&&CUR==='home'){S.ui=S.ui||{};if(S.ui.gday!==DAY()){S.ui.gday=DAY();saveLocal();setTimeout(()=>{if(CUR==='home')tiloSay('wave',greetTxt(),2800)},900)}}
  try{window.claude&&window.claude.hot&&window.claude.hot.snapshot&&window.claude.hot.snapshot(()=>({S}))}catch(e){}
  if('speechSynthesis' in window)try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=checkVoices;setTimeout(checkVoices,1500)}catch(e){}
  initCaps();if(window.KSFB&&window.KSFB.init)try{window.KSFB.init(window.KS)}catch(e){}
