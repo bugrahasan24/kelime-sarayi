@@ -23,7 +23,7 @@ const plainT = x => String(x || '').replace(/<[^>]+>/g, '').replace(/[*_]/g, '')
 export function createLive({ db, KS, getUser, openLogin }) {
   let R = null;        // aktif oda
   const C = { mode: 'kelime', lvl: null, topic: '', n: 20 }; // oda kurarken seçilenler
-  let tick = 0, nextT = 0;
+  let tick = 0, nextT = 0, busy = false;
   const QT = () => (R && R.room && R.room.qt) || 15000;
 
   const W = () => KS.W;
@@ -179,6 +179,11 @@ export function createLive({ db, KS, getUser, openLogin }) {
 
   async function create() {
     if (!me()) return openLogin();
+    if (busy) return;
+    busy = true; KS.toast('Oda kuruluyor…');
+    try { await createRoom(); } finally { busy = false; }
+  }
+  async function createRoom() {
     const c = { ...C, lvl: C.lvl || KS.curLevel() };
     let code = '', qs;
     try { qs = await buildQs(c); } catch (e) { qs = []; }
@@ -198,6 +203,12 @@ export function createLive({ db, KS, getUser, openLogin }) {
 
   async function join(raw) {
     if (!me()) { sessionStorage.setItem('tt_oda', raw); return openLogin(); }
+    if (busy) return;
+    busy = true;
+    const b = document.querySelector('[data-act="lvjoin"]'); if (b) b.disabled = true;
+    try { await joinRoom(raw); } finally { busy = false; if (b) b.disabled = false; }
+  }
+  async function joinRoom(raw) {
     const m = String(raw || '').toUpperCase().match(/(?:ODA=)?([A-Z0-9]{6})\s*$/) || String(raw || '').toUpperCase().match(/ODA=([A-Z0-9]{6})/);
     if (!m) return setJErr('Oda kodu 6 harf ve rakamdan oluşur.');
     const code = m[1];
