@@ -1,6 +1,6 @@
 // TiloTalk: works offline after the first visit.
 // Core files are cached at install; sounds, pictures and books are cached the first time they are used.
-const V = 'tilotalk-v14';
+const V = 'tilotalk-v15';
 const MEDIA = 'tilotalk-media-v2';
 const CORE = ['./', 'index.html', 'words6.json', 'phrases.json', 'dialogs.json', 'books.json', 'a/idx.json', 'fb.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png',
@@ -15,8 +15,8 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== MEDIA).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
-  // clips from the previous version are no longer used
-  e.waitUntil(caches.open(MEDIA).then(c => c.keys().then(rs => Promise.all(rs.filter(r => /\/tiloa-/.test(r.url)).map(r => c.delete(r))))).then(warm).catch(() => {}));
+  // clips and small badge pictures from earlier versions are no longer used
+  e.waitUntil(caches.open(MEDIA).then(c => c.keys().then(rs => Promise.all(rs.filter(r => /\/tiloa-|\/img\/bd\//.test(r.url)).map(r => c.delete(r))))).then(warm).catch(() => {}));
 });
 self.addEventListener('fetch', e => {
   const req = e.request;
