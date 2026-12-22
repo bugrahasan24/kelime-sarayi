@@ -2,6 +2,8 @@ rules_version = '2';
 // TiloTalk yarışma odaları.
 // rooms/{kod}: odayı kuran yazar; giriş yapmış herkes kodu biliyorsa okuyabilir (liste alınamaz).
 // rooms/{kod}/players/{uid}: herkes yalnızca kendi kaydını yazar; puan sadece artabilir.
+// queue/{seviye}: bire bir eşleşmede o seviyede bekleyen tek kişi. Herkes yalnızca kendini yazar;
+// eşleşen kişi bekleyeni kuyruktan siler.
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
@@ -47,6 +49,19 @@ service cloud.firestore {
           && request.resource.data.ok <= request.resource.data.k;
         allow delete: if signedIn() && (request.auth.uid == uid || room(code).host == request.auth.uid);
       }
+    }
+
+    match /queue/{lvl} {
+      allow get: if signedIn() && lvl in ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+      allow list: if false;
+      allow create, update: if signedIn()
+        && lvl in ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'code', 'name', 'av', 'at'])
+        && request.resource.data.code is string && request.resource.data.code.matches('^[A-Z0-9]{6}$')
+        && request.resource.data.name is string && request.resource.data.name.size() <= 24
+        && request.resource.data.at is int;
+      allow delete: if signedIn();
     }
 
     match /{document=**} {

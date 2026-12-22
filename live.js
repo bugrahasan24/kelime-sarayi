@@ -1,8 +1,10 @@
-// TiloTalk yarışma odası: Firestore ile canlı, 10 kişiye kadar.
+// TiloTalk yarışma odası (Firestore ile canlı, 10 kişiye kadar) ve bire bir eşleşme (düello).
 // Veri: rooms/{KOD} (oyunu kuran, seviye, sorular, durum) ve rooms/{KOD}/players/{uid} (ad, avatar, puan).
 // Soruları odayı kuran telefon üretir ve odaya yazar; herkes aynı soruları aynı sırayla görür.
+// Düello: queue/{seviye} o seviyede bekleyen tek kişiyi tutar. "Rakip bul"a basan, bekleyen biri varsa
+// onu kuyruktan atomik olarak alır (transaction) ve bekleyenin seçtiği kodla odayı kurar; yoksa kendisi bekler.
 import {
-  doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, onSnapshot, serverTimestamp
+  doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, onSnapshot, serverTimestamp, runTransaction
 } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
 
 const NS = [10, 20, 30]; // seçilebilen soru sayıları
@@ -12,6 +14,9 @@ const MAX = 10;        // odadaki en fazla kişi
 const NEXT = 1300;     // cevaptan sonra bekleme (ms)
 const CH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const LTR = ['A', 'B', 'C', 'D'];
+const DN = 10;          // düello soru sayısı
+const DQT = 10000;      // düello soru süresi (ms)
+const STALE = 20000;    // bu kadar süredir haber vermeyen bekleyen kişi kuyruktan sayılmaz (ms)
 
 // Cümle ve gramer verileri ilk ihtiyaçta yüklenir (service worker önbelleğe alır).
 let PHD = null, GMD = null;
@@ -30,7 +35,11 @@ export function createLive({ db, KS, getUser, openLogin }) {
   const me = () => getUser();
   const roomRef = c => doc(db, 'rooms', c);
   const plRef = (c, u) => doc(db, 'rooms', c, 'players', u);
-  const onLive = () => KS.CUR === 'canli';
+  const onLive = () => KS.CUR === 'canli' || KS.CUR === 'duel';
+  const newCode = () => Array.from({ length: 6 }, () => CH[Math.floor(Math.random() * CH.length)]).join('');
+  const qRef = l => doc(db, 'queue', l);
+  let M = null;        // düello araması: { level, t0, code, un, hb, phase }
+  let DL = null;       // düello için seçilen seviye
   const refresh = () => { if (onLive()) try { KS.refresh(); } catch (e) {} };
   const myName = () => (KS.S.prof.name || (me() && (me().displayName || (me().email || '').split('@')[0])) || 'Oyuncu').slice(0, 24);
   const myAv = () => (KS.S.prof.av == null ? -1 : KS.S.prof.av | 0);
@@ -87,6 +96,14 @@ export function createLive({ db, KS, getUser, openLogin }) {
     return [...mine, ...rest].slice(0, n);
   }
 
+  // Düello: aynı seviyeden karışık, hepsi şıklı sorular.
+  async function duelQs(level) {
+    const g = await grammarQs(level, '', 3).catch(() => []);
+    const p = await phraseQs(level, 3).catch(() => []);
+    const w = wordQs(level, DN - g.length - p.length);
+    return shuffle([...w, ...p, ...g]).slice(0, DN);
+  }
+
   async function buildQs(c) {
     if (c.mode === 'cumle') return phraseQs(c.lvl, c.n);
     if (c.mode === 'gramer') return grammarQs(c.lvl, c.topic, c.n);
@@ -95,6 +112,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
 
   function stop() {
     clearInterval(tick); clearTimeout(nextT); tick = 0;
+    if (M) stopSearch(true);
     if (R) R.un.forEach(u => { try { u(); } catch (e) {} });
     R = null;
   }
@@ -117,6 +135,10 @@ export function createLive({ db, KS, getUser, openLogin }) {
       const m = mine();
       if (m && cur.k < 0 && cur.room && cur.room.state === 'play') begin();
       hostFinish();
+      if (cur.room && cur.room.mode === 'duel' && cur.room.state === 'lobby' && cur.room.host === me().uid && cur.players.length >= 2 && !cur.starting) {
+        cur.starting = true;
+        updateDoc(roomRef(code), { state: 'play', startAt: serverTimestamp() }).catch(() => { cur.starting = false; });
+      }
       if (cur.room && cur.room.state === 'play' && cur.k >= 0 && cur.k < cur.room.qs.length) paintBoard(); else refresh();
     }));
   }
@@ -168,13 +190,22 @@ export function createLive({ db, KS, getUser, openLogin }) {
     nextT = setTimeout(() => {
       if (R !== cur) return;
       R.k = k;
-      if (done) { award(); refresh(); } else showQ();
+      if (done) {
+        award();
+        if (R.room.mode === 'duel') { // rakip oyunu yarıda bırakırsa sonucu yine göster
+          const o = opp(), wait = o && !o.done ? (R.room.qs.length - (o.k || 0)) * (QT() + NEXT) + 5000 : 0;
+          R.oppDeadline = Date.now() + wait;
+          if (wait) setTimeout(() => { if (R === cur) refresh(); }, wait + 100);
+        }
+        refresh();
+      } else showQ();
     }, NEXT);
   }
 
   function award() {
     if (R.awarded) return; R.awarded = true;
     try { KS.addStars(R.ok, 'live'); KS.stat('live'); KS.save(); } catch (e) {}
+    R.awardOk = R.ok;
   }
 
   async function create() {
@@ -192,13 +223,81 @@ export function createLive({ db, KS, getUser, openLogin }) {
     const topic = c.mode === 'gramer' ? (t ? plainT(t.t) : 'Karışık konular') : '';
     try {
       for (let t = 0; t < 6; t++) {
-        code = Array.from({ length: 6 }, () => CH[Math.floor(Math.random() * CH.length)]).join('');
+        code = newCode();
         if (!(await getDoc(roomRef(code))).exists()) break;
       }
       await setDoc(roomRef(code), { host: me().uid, hostName: myName(), mode: c.mode, level: c.lvl, topic, n: qs.length, qt: QTS[c.mode], qs, state: 'lobby', createdAt: serverTimestamp() });
       await setDoc(plRef(code, me().uid), { name: myName(), av: myAv(), score: 0, ok: 0, k: 0, done: false });
       watch(code); refresh();
     } catch (e) { KS.toast(errMsg(e)); }
+  }
+
+  /* ---------- düello: eşleşme ---------- */
+  const opp = () => R && R.players.find(p => p.id !== me().uid);
+
+  function stopSearch(silent) {
+    if (!M) return;
+    const m = M; M = null;
+    clearInterval(m.hb); clearInterval(m.tick); clearTimeout(m.to); m.un.forEach(u => { try { u(); } catch (e) {} });
+    if (m.code) runTransaction(db, async tx => { // hâlâ kuyruktaysak çık
+      const s = await tx.get(qRef(m.level));
+      if (s.exists() && s.data().uid === me().uid) tx.delete(qRef(m.level));
+    }).catch(() => {});
+    if (!silent) refresh();
+  }
+
+  async function search() {
+    if (!me()) return openLogin();
+    if (M) return;
+    stop();
+    const level = DL || KS.curLevel(), uid = me().uid;
+    M = { level, t0: Date.now(), code: null, un: [], hb: 0, phase: 'search' };
+    const cur = M;
+    refresh();
+    let res;
+    try {
+      res = await runTransaction(db, async tx => {
+        const s = await tx.get(qRef(level)), d = s.exists() ? s.data() : null;
+        if (d && d.uid !== uid && Date.now() - d.at < STALE) { tx.delete(qRef(level)); return { match: d }; }
+        const code = newCode();
+        tx.set(qRef(level), { uid, code, name: myName(), av: myAv(), at: Date.now() });
+        return { code };
+      });
+    } catch (e) { if (M === cur) { M = null; KS.toast(errMsg(e)); refresh(); } return; }
+    if (M !== cur) { if (res.code) { cur.code = res.code; M = cur; stopSearch(true); } return; }
+    if (res.match) return hostDuel(cur, res.match);
+    // bekle: biri bizi bulunca bu kodla oda kurar
+    cur.code = res.code;
+    cur.hb = setInterval(() => updateDoc(qRef(level), { at: Date.now() }).catch(() => {}), 5000);
+    cur.un.push(onSnapshot(roomRef(res.code), async s => {
+      if (M !== cur || !s.exists()) return;
+      const r = s.data();
+      if (r.state !== 'lobby' || r.mode !== 'duel') return;
+      clearInterval(cur.hb); cur.un.forEach(u => { try { u(); } catch (e) {} }); cur.un = [];
+      try {
+        await setDoc(plRef(res.code, uid), { name: myName(), av: myAv(), score: 0, ok: 0, k: 0, done: false });
+        M = null; watch(res.code); refresh();
+      } catch (e) { M = null; search(); }
+    }, () => {}));
+  }
+
+  // Bekleyen kişiyi bulduk: onun kodunda odayı kur, katılmasını bekle, gelince başlat.
+  async function hostDuel(cur, d) {
+    cur.phase = 'found'; cur.opp = d; refresh();
+    try {
+      const qs = await duelQs(cur.level);
+      if (qs.length < 6) throw new Error('qs');
+      await setDoc(roomRef(d.code), { host: me().uid, hostName: myName(), mode: 'duel', level: cur.level, topic: '', n: qs.length, qt: DQT, qs, state: 'lobby', createdAt: serverTimestamp() });
+      await setDoc(plRef(d.code, me().uid), { name: myName(), av: myAv(), score: 0, ok: 0, k: 0, done: false });
+    } catch (e) { if (M === cur) { M = null; KS.toast('Eşleşme kurulamadı. Tekrar deneniyor…'); search(); } return; }
+    if (M !== cur) { updateDoc(roomRef(d.code), { state: 'closed' }).catch(() => {}); return; }
+    M = null; watch(d.code, true); refresh();
+    const code = d.code, r0 = R;
+    setTimeout(() => { // rakip 12 saniyede bağlanamazsa odayı kapat, yeniden ara
+      if (R !== r0 || !R.room || R.room.state !== 'lobby') return;
+      updateDoc(roomRef(code), { state: 'closed' }).catch(() => {});
+      stop(); KS.toast('Rakip bağlanamadı. Yeniden aranıyor…'); search();
+    }, 12000);
   }
 
   async function join(raw) {
@@ -250,15 +349,54 @@ export function createLive({ db, KS, getUser, openLogin }) {
   }
 
   /* ---------- görünüm ---------- */
-  const head = t => `<div class="row" style="margin:2px 0 12px;flex-wrap:nowrap"><button class="ib sm" data-act="${R && R.room && R.room.state === 'play' && R.k < R.room.qs.length ? 'lvleave' : 'go'}" data-h="oyunlar" aria-label="Geri">${KS.ic('back')}</button><h1 class="h1" style="margin:0">${t}</h1></div>`;
+  const head = t => `<div class="row" style="margin:2px 0 12px;flex-wrap:nowrap"><button class="ib sm" data-act="${R && R.room && R.room.state === 'play' && R.k < R.room.qs.length ? 'lvleave' : R && R.room && R.room.mode === 'duel' ? 'lvback' : 'go'}" data-h="oyunlar" aria-label="Geri">${KS.ic('back')}</button><h1 class="h1" style="margin:0">${t}</h1></div>`;
   const av = (a, s = 40) => `<span style="width:${s}px;height:${s}px;border-radius:50%;overflow:hidden;flex:none;display:inline-flex;align-items:center;justify-content:center;background:var(--line)">${KS.avImg(a)}</span>`;
   const row = (p, i, me1) => `<div class="sr2"${me1 ? ' style="background:var(--line)"' : ''}><b style="width:22px;text-align:center">${i + 1}</b>${av(p.av, 36)}<span class="tx"><b>${KS.esc(p.name)}${me1 ? ' (sen)' : ''}</b>${p.done ? '<small>Bitirdi</small>' : R.room.state === 'play' ? `<small>${p.k || 0}/${R.room.qs.length}</small>` : ''}</span><b style="color:var(--am)">${p.score || 0}</b></div>`;
   const place = p => 1 + R.players.filter(x => (x.score || 0) > (p.score || 0)).length;
   const board = (lim) => { const s = sorted(), uid = me().uid; let l = s.map(p => [p, place(p) - 1]); if (lim) { l = l.filter(([p, i]) => i < lim || p.id === uid); } return l.map(([p, i]) => row(p, i, p.id === uid)).join(''); };
-  function paintBoard() { const el = document.getElementById('lsb'); if (el) el.innerHTML = board(3); }
+  // Düelloda sıralama yerine iki kişilik skor çubuğu.
+  function vs() {
+    const m = mine() || { name: myName(), av: myAv(), score: R.score, k: R.k }, o = opp(), n = R.room.qs.length;
+    const side = (p, right) => `<div style="display:flex;align-items:center;gap:8px;flex:1;min-width:0;${right ? 'flex-direction:row-reverse;text-align:right' : ''}">${av(p ? p.av : -1, 40)}<span style="min-width:0"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${KS.esc(p ? p.name : '…')}</b><small class="muted">${p ? (p.done ? 'Bitirdi' : (p.k || 0) + '/' + n) : ''}</small></span><b style="font-size:20px;color:var(--am);margin:0 4px">${p ? p.score || 0 : 0}</b></div>`;
+    return `<div class="sr2" style="gap:6px">${side(m, false)}<b class="muted" style="flex:none">VS</b>${side(o, true)}</div>`;
+  }
+  function paintBoard() { const el = document.getElementById('lsb'); if (el) el.innerHTML = R.room.mode === 'duel' ? vs() : board(3); }
+
+  function renderDuel() {
+    const { ic, esc } = KS;
+    const hd = t => `<div class="row" style="margin:2px 0 12px;flex-wrap:nowrap"><button class="ib sm" data-act="${M ? 'dlcancel' : 'go'}" data-h="oyunlar" aria-label="Geri">${ic('back')}</button><h1 class="h1" style="margin:0">${t}</h1></div>`;
+    if (!me()) return `${hd('Rakip bul')}<div class="card" style="text-align:center">${KS.mas('cheer', '')}<h2 style="font-size:21px;font-weight:900;margin-top:6px">Bire bir yarış</h2>
+<p class="muted" style="margin:6px 0 14px">Seninle aynı seviyedeki biriyle eşleşmek için önce giriş yap.</p>
+<div class="btns"><button class="btn pri wide" data-act="fbopen">${ic('user')}Giriş yap ya da hesap aç</button></div></div>`;
+    if (M) {
+      const sec = Math.floor((Date.now() - M.t0) / 1000);
+      if (M.phase === 'found') return `${hd('Rakip bul')}<div class="card" style="text-align:center">${KS.mas('cheer', 'pop')}<h2 style="font-size:21px;font-weight:900;margin-top:6px">Rakip bulundu!</h2>
+<div style="display:flex;justify-content:center;align-items:center;gap:10px;margin:10px 0">${av(myAv(), 52)}<b class="muted">VS</b>${av(M.opp.av, 52)}</div><p style="font-weight:900;margin:0">${esc(M.opp.name)}</p><p class="muted">Sorular hazırlanıyor…</p></div>`;
+      if (!M.tick) M.tick = setInterval(() => { const e = document.getElementById('dlsec'); if (!M) return; if (e) e.textContent = Math.floor((Date.now() - M.t0) / 1000); }, 1000);
+      return `${hd('Rakip bul')}<div class="card" style="text-align:center">${KS.mas('think', 'bob')}<h2 style="font-size:21px;font-weight:900;margin-top:6px">Rakip aranıyor…</h2>
+<p class="muted" style="margin:6px 0 2px">${esc(M.level)} seviyesindeki oyuncular aranıyor · <span id="dlsec">${sec}</span> sn</p>
+<p class="muted" style="font-size:13.5px;margin:0 0 14px">Uygulamayı açık tut; biri bulunduğunda oyun kendiliğinden başlar.</p>
+<div class="btns"><button class="btn soft wide" data-act="dlcancel">Aramayı bırak</button></div></div>`;
+    }
+    if (R && R.room && R.room.mode === 'duel') {
+      const r = R.room;
+      if (r.state === 'closed') return `${hd('Rakip bul')}<div class="card" style="text-align:center">${KS.mas('think', '')}<h2 style="font-size:20px;font-weight:900">Rakip ayrıldı</h2><p class="muted" style="margin:6px 0 14px">Yeni bir rakip bulabilirsin.</p><div class="btns"><button class="btn pri wide" data-act="dlfind">${ic('bolt')}Yeni rakip bul</button></div></div>`;
+      if (r.state === 'lobby') { const o = opp(); return `${hd('Rakip bul')}<div class="card" style="text-align:center">${KS.mas('cheer', 'pop')}<h2 style="font-size:21px;font-weight:900;margin-top:6px">Rakip bulundu!</h2>
+<div style="display:flex;justify-content:center;align-items:center;gap:10px;margin:10px 0">${av(myAv(), 52)}<b class="muted">VS</b>${av(o ? o.av : -1, 52)}</div><p style="font-weight:900;margin:0">${esc(o ? o.name : r.hostName || '')}</p><p class="muted">Oyun başlıyor…</p></div>`; }
+    }
+    if (R && R.room) return null; // oyun ve sonuç: ortak görünüm
+    const cl = DL || KS.curLevel();
+    return `${hd('Rakip bul')}<div class="card" style="text-align:center">${KS.mas('cheer', '')}<h2 style="font-size:21px;font-weight:900;margin-top:6px">Bire bir yarış</h2>
+<p class="muted" style="margin:6px 0 4px">Çevrimiçi biriyle eşleş. Rakibin seninle aynı seviyede olur; ikiniz de aynı ${DN} şıklı soruyu çözersiniz: kelime, cümle ve gramer karışık. Her soru için ${DQT / 1000} saniyen var.</p>
+<p class="muted" style="font-size:13.5px;font-weight:800;margin:12px 0 8px">Seviye</p>
+<div class="chips" style="justify-content:center;margin:0">${KS.L6.map(l => `<button class="chip" data-act="dllvl" data-v="${l}" aria-pressed="${l === cl}">${l}</button>`).join('')}</div>
+<p class="muted" style="font-size:13px;margin:8px 0 14px">${cl === KS.curLevel() ? 'Şu anki seviyen seçili.' : 'Sadece bu seviyeyi seçenlerle eşleşirsin.'}</p>
+<div class="btns"><button class="btn pri wide" data-act="dlfind">${ic('bolt')}Rakip bul</button></div></div>`;
+  }
 
   function render() {
     const { ic, esc } = KS;
+    if (KS.CUR === 'duel') { const d = renderDuel(); if (d != null) return d; }
     if (!me()) return `${head('Yarışma odası')}<div class="card" style="text-align:center">${KS.mas('cheer', '')}<h2 style="font-size:21px;font-weight:900;margin-top:6px">Arkadaşlarınla yarış</h2>
 <p class="muted" style="margin:6px 0 14px">Yarışmak için önce giriş yap. Hesabın yoksa birkaç saniyede açabilirsin.</p>
 <div class="btns"><button class="btn pri wide" data-act="fbopen">${ic('user')}Giriş yap ya da hesap aç</button></div></div>`;
@@ -309,10 +447,23 @@ ${host && R.players.length < 2 ? '<p class="muted" style="font-size:13.5px;text-
 <div style="height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:-4px 0 10px"><div id="lbar" style="height:100%;width:${q.done ? 0 : left / QT() * 100}%;background:var(--am);transition:width .2s linear"></div></div>
 <div class="qz k-mc"><div class="qp"><p class="q-sent" style="${big ? 'font-size:30px;' : ''}font-weight:900">${esc(qd.p)}</p><p class="q-sub">${esc(qd.s)} · <span id="ltm">${Math.ceil(left / 1000)}</span> sn</p></div><div class="opts">${opts}</div></div>
 ${q.done ? `<p style="text-align:center;font-weight:900;margin:10px 0;color:${q.ok ? 'var(--ok)' : 'var(--no)'}">${q.ok ? `Doğru! +${q.gain}` : q.pick < 0 ? 'Süre doldu' : 'Yanlış'}</p>` : ''}
-<div class="grp" id="lsb" style="margin-top:12px">${board(3)}</div>`;
+<div class="grp" id="lsb" style="margin-top:12px">${r.mode === 'duel' ? vs() : board(3)}</div>`;
     }
 
     // sonuç
+    if (r.mode === 'duel') {
+      const o = opp(), mp = mine() || { score: R.score }, gone = o && !o.done && R.oppDeadline && Date.now() > R.oppDeadline;
+      const fin = !o || o.done || gone || r.state === 'done';
+      const ms = mp.score || R.score, os = o ? o.score || 0 : 0;
+      const res = !fin ? 'Bitirdin! Rakibin bekleniyor…' : gone ? (ms > os ? 'Rakibin ayrıldı, kazandın!' : 'Rakibin oyunu bitirmedi') : ms > os ? 'Kazandın!' : ms < os ? 'Kaybettin' : 'Berabere';
+      if (fin && ms > os && !R.winAward) { R.winAward = true; try { KS.addStars(3, 'live'); KS.save(); } catch (e) {} }
+      return `${head('Sonuç')}<div class="res" style="text-align:center">${KS.mas(fin && ms > os ? 'trophy' : fin && ms < os ? 'think' : 'cheer', 'pop')}
+<h2>${res}</h2>
+<div class="kp"><div><b>${R.ok}</b><span>doğru</span></div><div><b>${n - R.ok}</b><span>hata</span></div><div><b style="color:var(--am)">${R.score}</b><span>yarışma puanı</span></div></div>
+<p class="muted" style="font-size:13.5px">Doğru cevap başına 1 puan${fin && ms > os ? ', kazandığın için 3 puan daha' : ''} hesabına eklendi.</p></div>
+<div class="grp">${vs()}</div>
+<div class="btns" style="margin-top:14px"><button class="btn pri wide" data-act="dlfind">${ic('bolt')}Yeni rakip bul</button><button class="btn soft wide" data-act="lvback">Oyunlara dön</button></div>`;
+    }
     const s = sorted(), all = r.state === 'done' || R.players.every(p => p.done);
     const mp = s.find(p => p.id === me().uid), rank = mp ? place(mp) : s.length, tie = mp && s.some(p => p !== mp && (p.score || 0) === (mp.score || 0));
     const pose = all && rank === 1 && s.length > 1 ? 'trophy' : 'cheer';
@@ -352,7 +503,10 @@ ${q.done ? `<p style="text-align:center;font-weight:900;margin:10px 0;color:${q.
     lvans: b => answer(+b.dataset.j),
     lvleave: async () => { await leave(); },
     lvreset: () => { stop(); refresh(); },
-    lvback: () => { stop(); KS.go('oyunlar'); }
+    lvback: () => { stop(); KS.go('oyunlar'); },
+    dlfind: () => { stop(); search(); },
+    dlcancel: () => { stopSearch(); KS.go('oyunlar'); },
+    dllvl: b => { DL = b.dataset.v; refresh(); }
   };
 
   // Bağlantıyla gelindiyse: giriş ve ilk açılış bitince odaya katıl.
