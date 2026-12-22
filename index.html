@@ -1156,7 +1156,8 @@ html.full .tsay{display:none}
 .gdb .i{width:19px;height:19px;color:color-mix(in srgb,var(--gb) 80%,#1b1030);fill:currentColor}
 .gday.lv .gdb .i{fill:none}
 .gday em{font-style:normal;font-size:13px;font-weight:900;margin-top:8px;text-shadow:0 1px 2px rgb(0 0 0/.2)}
-.gday>img{flex:none;width:min(47%,196px);aspect-ratio:1;object-fit:contain;margin:-8px 6px -8px 4px;filter:drop-shadow(0 6px 8px rgb(20 10 30/.22))}
+.gim{display:block;aspect-ratio:1;background:url(img/games1.webp) 0 0/500% 300% no-repeat}
+.gday>.gim{flex:none;width:min(47%,196px);margin:-8px 6px -8px 4px;filter:drop-shadow(0 6px 8px rgb(20 10 30/.22))}
 /* game cards */
 .gks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .gk{display:flex;flex-direction:column;min-width:0;padding:7px 7px 12px;border-radius:26px;background:var(--card);text-align:left;box-shadow:var(--sh1),0 4px 0 var(--line);transition:transform .1s,box-shadow .1s}
@@ -1164,7 +1165,7 @@ html.full .tsay{display:none}
 .gk:active{transform:translateY(3px);box-shadow:var(--sh1),0 1px 0 var(--line)}
 .gka{position:relative;display:grid;place-items:center;height:134px;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 46%,rgb(255 255 255/.55),rgb(255 255 255/.12) 44%,rgb(255 255 255/0) 45%),radial-gradient(circle at 12% 88%,rgb(255 255 255/.2) 0 16px,transparent 17px),radial-gradient(circle at 92% 14%,rgb(255 255 255/.22) 0 22px,transparent 23px),linear-gradient(160deg,var(--ga),var(--gb))}
 :root[data-theme=night] .gka{background:radial-gradient(circle at 50% 46%,rgb(255 255 255/.34),rgb(255 255 255/.08) 44%,rgb(255 255 255/0) 45%),radial-gradient(circle at 12% 88%,rgb(255 255 255/.12) 0 16px,transparent 17px),radial-gradient(circle at 92% 14%,rgb(255 255 255/.13) 0 22px,transparent 23px),linear-gradient(160deg,color-mix(in srgb,var(--ga) 88%,#1b1030),color-mix(in srgb,var(--gb) 88%,#1b1030))}
-.gka img{width:128px;height:128px;object-fit:contain;filter:drop-shadow(0 4px 5px rgb(20 10 30/.2))}
+.gka .gim{width:128px;filter:drop-shadow(0 4px 5px rgb(20 10 30/.2))}
 .gkc{float:right;display:inline-flex;align-items:center;gap:3px;height:21px;padding:0 7px 0 5px;border-radius:11px;background:var(--col);color:var(--co);font-size:11.5px;font-weight:900;letter-spacing:0;white-space:nowrap}
 .gkc .i{width:13px;height:13px;stroke-width:2.8}
 .gkt{flex:1;display:flex;flex-direction:column;padding:10px 7px 0;min-width:0}
@@ -1176,7 +1177,7 @@ html.full .tsay{display:none}
 .gk.wd{grid-column:1/-1;flex-direction:row;align-items:stretch;padding:7px}
 .gk.wd .gka{width:46%;flex:none}.gk.wd .gkt{padding:8px 10px 6px 14px}.gk.wd .gkt b{font-size:19px}
 .gpn{text-align:center;font-size:13px;margin-top:16px}
-@media(max-width:370px){.gka{height:118px}.gka img{width:114px;height:114px}.gkt b{font-size:15.5px}.gday b{font-size:22px}.gkf .stars.xs svg{width:16px;height:16px}.gkf em{font-size:12.5px}}
+@media(max-width:370px){.gka{height:118px}.gka .gim{width:114px}.gkt b{font-size:15.5px}.gday b{font-size:22px}.gkf .stars.xs svg{width:16px;height:16px}.gkf em{font-size:12.5px}}
 @media(min-width:700px){.gks{grid-template-columns:repeat(4,1fr)}.gk.wd{grid-column:span 2}}
 
 </style>
@@ -3317,15 +3318,17 @@ function gStar(g){const r=S.g[g.id];if(!r)return -1;const b=g.sp==='match'?mBest
 function gRec(g){const b=g.sp==='match'?mBest():(S.g[g.id]||{}).best||0;return b?g.sp==='match'?b+' eş':g.sp==='blitz'||g.sp==='say'?b+' doğru':'%'+b:''}
 /* colours of the pictures: [light, deep], chosen so that the character stands out */
 const GCOL={es:['#93ead6','#2bb39b'],yildirim:['#b0a4ff','#6b57e0'],anlamsec:['#c0ec9a','#5cba4b'],ingsec:['#a3d5ff','#4699ec'],tanimsec:['#ffc9ae','#ff8263'],cagrisim:['#d6bcff','#9269ea'],dinle:['#ffe99c','#ffbf33'],soyle:['#ffbad6','#ea669d'],yaz:['#a9deff','#44a2ea'],karma:['#a5bbff','#5270e4'],bosluk:['#aeefce','#38b87c'],bilmece:['#e3bcff','#a963e4'],kalip:['#9ae7ec','#2fb0c0'],karisik:['#ffdf98','#ffa72c'],canli:['#8d9bff','#4a53d2']};
+const GPIC='es yildirim anlamsec ingsec tanimsec cagrisim dinle soyle yaz karma bosluk bilmece kalip karisik canli'.split(' ');
 const GSEC=[['Zamana karşı',['es','yildirim']],['Kelime avı',['anlamsec','ingsec','tanimsec','cagrisim']],['Dinle ve konuş',['dinle','soyle']],['Yaz ve tamamla',['yaz','karma','bosluk','bilmece']],['Cümleler ve karışık',['kalip','karisik']]];
-const gSt=id=>`--ga:${GCOL[id][0]};--gb:${GCOL[id][1]}`,gImg=(id,lz=1)=>`<img src="img/g/${id}.webp" alt="" ${lz?'loading="lazy" ':''}draggable="false">`;
+const gSt=id=>`--ga:${GCOL[id][0]};--gb:${GCOL[id][1]}`,/* all game pictures share one file, five in a row */
+ gImg=id=>{const k=GPIC.indexOf(id);return `<span class="gim" style="background-position:${k%5*25}% ${(k/5|0)*50}%"></span>`};
 const gSec=g=>g.sp==='match'||g.sp==='blitz'?`<span class="gkc">${ic('clock')}60 sn</span>`:'';
 function gmCard(g,wide){const n=gStar(g),rc=gRec(g);return `<button class="gk${wide?' wd':''}" data-act="game" data-g="${g.id}" style="${gSt(g.id)}"><span class="gka">${gImg(g.id)}</span><span class="gkt"><b>${g.n}${gSec(g)}</b><small>${g.d}</small><span class="gkf">${stars(Math.max(0,n),'xs')}${rc?`<em>${rc}</em>`:''}</span></span></button>`}
 /* a different game is on the banner every day */
 function gDay(gs){const l=gs.filter(g=>g.id!=='karisik');return l[(DAY()*5+3)%l.length]}
 function rGames(){const p=S.pool||'ogrendik',gs=GAMES.filter(needOK),left=gameLeft(),got=GMAX-left,d=gDay(gs),rc=gRec(d);
  return `<div class="gph"><h1 class="h1">Oyunlar</h1><span class="gpp${left?'':' ok'}" role="img" aria-label="Bugün oyunlardan ${got} puan aldın, en fazla ${GMAX}"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle class="p" cx="18" cy="18" r="15" pathLength="100" stroke-dasharray="${got/GMAX*100} 100"/></svg>${ic(left?'star':'check')}<span><b>${got}<small>/${GMAX}</small></b><i>bugünkü puan</i></span></span></div>
- <button class="gday" data-act="game" data-g="${d.id}" style="${gSt(d.id)}"><span class="gdt"><span class="gdl">Günün oyunu</span><b>${d.n}</b><small>${d.d}</small><span class="gdb">${ic('play')}Oyna</span>${rc?`<em>Rekorun ${rc}</em>`:''}</span>${gImg(d.id,0)}</button>
+ <button class="gday" data-act="game" data-g="${d.id}" style="${gSt(d.id)}"><span class="gdt"><span class="gdl">Günün oyunu</span><b>${d.n}</b><small>${d.d}</small><span class="gdb">${ic('play')}Oyna</span>${rc?`<em>Rekorun ${rc}</em>`:''}</span>${gImg(d.id)}</button>
  <h3 class="h2">Hangi kelimelerle?</h3><div class="chips">${POOLS.map(([k,n])=>`<button class="chip" data-act="pool" data-p="${k}" aria-pressed="${k===p}">${esc(n)}<small>${fmt(poolIdx(k).length)}</small></button>`).join('')}</div>
  ${GSEC.map(([t,ids])=>{const l=ids.map(id=>gs.find(g=>g.id===id)).filter(Boolean);return l.length?`<h3 class="h2">${t}</h3><div class="gks">${l.map((g,k)=>gmCard(g,l.length%2&&k===l.length-1)).join('')}</div>`:''}).join('')}
  <h3 class="h2">Birlikte oyna</h3><button class="gday lv" data-act="go" data-h="canli" style="${gSt('canli')}"><span class="gdt"><b>Yarışma odası</b><small>Arkadaşlarınla aynı anda, 10 kişiye kadar yarış</small><span class="gdb">${ic('trophy')}Odaya git</span></span>${gImg('canli')}</button>
