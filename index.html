@@ -2841,7 +2841,13 @@ const HEART='<svg class="i hrt" viewBox="0 0 24 24" aria-hidden="true"><path d="
 function hpPill(){const n=hpNow();return `<button class="tp hp${!freeMode()&&!n?' zero':''}" data-act="hpinfo" aria-label="Can: ${freeMode()?'sınırsız':n}">${HEART}<span><b class="hpc">${freeMode()?'∞':n}</b><i>${freeMode()?'sınırsız':n>=HPMAX?'can dolu':'+1: '+hpWait()}</i></span></button>`}
 /* a review of five words or a good quick test brings one heart back */
 const HPRV=5,hpBtn=()=>`<button class="btn pri wide" data-act="hprev">${reviewN()>=HPRV?ic('repeat')+'Kelime tekrarı yap · +1 can':ic('target')+'Hızlı test oyna · +1 can'}</button>`;
-function hpSheet(){SH=null;const n=hpNow();sheet(`${shX()}<div style="text-align:center">${masA(n?'heart':'sad','big')}<h2 style="font-size:23px;font-weight:900;margin-top:4px">${n?`${n} canın var`:'Canın kalmadı'}</h2>
+function hpSheet(){SH=null;const n=hpNow();
+ /* free mode is on: the heart offers the way back */
+ $('#toasts').textContent=''; // a message still showing would cover the buttons
+ if(freeMode())return sheet(`${shX()}<div style="text-align:center">${masA('heart','big')}<h2 style="font-size:23px;font-weight:900;margin-top:4px">Serbest mod açık</h2>
+ <p class="muted" style="margin:6px 0 14px">Can sınırın yok: yanlış cevaplar can götürmez, tüm seviyeler açık. Kapatırsan can sınırı geri gelir ve henüz açmadığın seviyeler kilitlenir. İlerlemen silinmez.</p>
+ <div class="btns"><button class="btn pri wide" data-act="closesheet">${ic('check')}Tamam</button><button class="btn wide" data-act="freeoff">${ic('lock')}Serbest modu kapat</button></div></div>`);
+ sheet(`${shX()}<div style="text-align:center">${masA(n?'heart':'sad','big')}<h2 style="font-size:23px;font-weight:900;margin-top:4px">${n?`${n} canın var`:'Canın kalmadı'}</h2>
  <p class="muted" style="margin:6px 0 14px">Derste her yanlış cevap 1 can götürür. ${n<HPMAX?`Sonraki can ${hpWait()} içinde dolar; her 30 dakikada 1 can gelir.`:'Canların dolu.'}</p>
  <div class="hpr">${Array.from({length:HPMAX},(_,k)=>`<span class="${k<n?'on':''}">${HEART}</span>`).join('')}</div>
  <div class="btns">${n>=HPMAX?`<button class="btn pri wide" data-act="closesheet">${ic('check')}Tamam</button>`:hpBtn()}<button class="btn wide" data-act="gofree">${ic('gear')}Serbest modu aç (can sınırı yok)</button></div></div>`)}
@@ -3841,7 +3847,7 @@ const ACT={
  play:()=>{const t=ltype(),l=curLevel();ltStart(t,l,ltSel(t,l))},ltsw:b=>{S.ui.lt=b.dataset.v;touch();save();sfx('tap');refreshView()},
  lesnext:()=>{const{t,l,j}=G;S.ui.lj[ljKey(t,l)]=j+1;ltStart(t,l,j+1)},lesagain:()=>{if(G.kind==='lvx')return startLvx(G.xl);if(G.kind==='place')return startPlace(G.from);const{t,l,j,from}=G;if(G.kind==='g'&&from==='ogren')return startGr(l,j,'ogren');ltStart(t,l,j)},
  hpinfo:()=>hpSheet(),hprev:()=>{closeSheet();if(reviewN()>=HPRV)startReview();else startGame('karisik')},gofree:()=>{closeSheet();const g=CUR==='ders'&&G;if(g){g.hp=false;if(g.phase==='nohp')g.phase='test'}setFree(1);if(g&&g.phase==='test'&&g.q&&g.q.done)lesNext()},
- qgo:b=>{const f=QGO[b.dataset.q];if(f)f()},rsdel:()=>{S.rsm=null;touch();save();sfx('tap');refreshView()},free:()=>setFree(!S.set.free),
+ qgo:b=>{const f=QGO[b.dataset.q];if(f)f()},rsdel:()=>{S.rsm=null;touch();save();sfx('tap');refreshView()},free:()=>setFree(!S.set.free),freeoff:()=>{closeSheet();setFree(0)},
  place:()=>{closeSheet();startPlace(CUR==='onb'?'onb':'')},lvx:b=>{closeSheet();startLvx(b.dataset.l)},
  idk:()=>{if(G&&G.kind==='place')answer(false)},nolis:()=>noListen(),nospk:()=>noSpeak(),qsay:b=>{SPB=b;qSpeak(G&&G.q)},opick:b=>ordPick(+b.dataset.k),ounpick:b=>ordUnpick(+b.dataset.k),ocheck:()=>ordCheck(),
  sayd:b=>{SPB=b;speakD(+b.dataset.i)},dlnext:()=>dlNext(),dltest:()=>startDlTest(),grtest:()=>{if(G&&G.hp&&!freeMode()&&hpNow()<=0){hpSheet();return}grTest();rerender();scGo(0)},grback:()=>{G=null;go('ogren')},grnext:()=>grGo(1),grprev:()=>grGo(-1),grretry:()=>{const{l,j,from}=G;if(from!=='ogren'&&!freeMode()&&hpNow()<=0){hpSheet();return}startGr(l,j,from,{test:1})},sayg:b=>{SPB=b;speakG(+b.dataset.n,b.dataset.t)},tapw:b=>tapPick(+b.dataset.k),
