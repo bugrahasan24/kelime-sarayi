@@ -8,6 +8,7 @@ Tilki Tilo ile A1 Başlangıç'tan C2 Usta'ya İngilizce: 7200 kelime (her seviy
 - **Gramer:** 97 konu, her biri 8–13 kaydırmalı sayfa: kural, tablo, bol örnek (seslendirmeli) ve sık yapılan hatalar. Sonda 12 soruluk test: boşluk doldurma, çeviri, doğru/yanlış, dinleme, hatayı bulma, sıralama ve yazma. Ana sayfada her gün sıradaki konu.
 - **Puan ve lig:** puanlar derslerden, oyunlardan ve kitaplardan gelir. 30 kişilik haftalık ligler Tahta Ligi 3'ten Elmas Ligi 1'e uzanır; yükselme ve düşme hatları canlı hesaplanır.
 - **Konuşma ve dinleme:** "Şu an konuşamıyorum" ve "Şu an dinleyemiyorum" düğmeleri o soruyu başka bir alıştırmayla değiştirir.
+- **Oyunlar:** 14 oyun, her gün farklı bir "Günün oyunu", yıldız ve rekorlar. Eş Bul ve Yıldırım 60 saniye sürer.
 - **Kitaplar:** her seviyeden 5 kitap. Altı çizili kelimeye dokununca anlamı küçük bir kutuda çıkar.
 - **Profilim:** puanlar, görevler, rozetler, puanla açılan 20 kıyafetlik Tilo dolabı; lig alt sekmede. Profil resmi kendi fotoğrafın olabilir (yalnızca cihazda saklanır).
 - **Seri:** üstteki aleve basınca açılır; canlı takvim, tam hafta, seri hedefi, seri koruması ve seri sandıkları.
