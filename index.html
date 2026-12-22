@@ -2458,7 +2458,7 @@ let HPV=-1;
 function top(){if(!S)return;const el=$('#topIn');if(!el)return;HPV=hpNow();
  el.innerHTML=`${flPill()}${hpPill()}<span class="pill st" title="Puan">${ic('star')}<b>${fmt(S.stars)}</b></span><a class="av" href="#ayarlar" aria-label="Ayarlar">${myAv()}<span class="avg9">${ic('gear')}</span></a>`}
 const TABS=[['home','Ana Sayfa','home'],['ogren','Öğren','cards'],['oyunlar','Oyunlar','dice'],['kitaplar','Kitaplar','book'],['lig','Lig','trophy'],['profil','Profilim','user']];
-const TABOF={home:'home',seri:'home',ogren:'ogren',oyunlar:'oyunlar',kitaplar:'kitaplar',lig:'lig',profil:'profil',ayarlar:'profil',tekrar:'home',liste:'ogren',kitap:'kitaplar',canli:'oyunlar'};
+const TABOF={home:'home',seri:'home',ogren:'ogren',oyunlar:'oyunlar',kitaplar:'kitaplar',lig:'lig',profil:'profil',ayarlar:'profil',tekrar:'home',liste:'ogren',kitap:'kitaplar',canli:'oyunlar',duel:'oyunlar'};
 function renderDock(){const d=$('#dock');if(!d)return;const on=TABOF[CUR]||'';d.innerHTML=TABS.map(([id,n,i])=>`<a href="#${id}" class="${on===id?'on':''}" ${on===id?'aria-current="page"':''}>${ic(i)}<span>${n}</span></a>`).join('')}
 /* ---------- bottom sheet ---------- */
 function sheet(html,cls){const b=$('#shBody');b.innerHTML=html;$('.sh').className='sh'+(cls?' '+cls:'');const was=$('#sheet').hidden;$('#sheet').hidden=false;document.body.style.overflow='hidden';if(was)setTimeout(()=>{const x=$('.sh-x');if(x)x.focus({preventScroll:true})},30)}
@@ -3340,7 +3340,7 @@ function rGames(){const p=S.pool||'ogrendik',gs=GAMES.filter(needOK),left=gameLe
  <button class="gday" data-act="game" data-g="${d.id}" style="${gSt(d.id)}"><span class="gdt"><span class="gdl">Günün oyunu</span><b>${d.n}</b><small>${d.d}</small><span class="gdb">${ic('play')}Oyna</span>${rc?`<em>Rekorun ${rc}</em>`:''}</span>${gImg(d.id)}</button>
  <h3 class="h2">Hangi kelimelerle?</h3><div class="chips">${POOLS.map(([k,n])=>`<button class="chip" data-act="pool" data-p="${k}" aria-pressed="${k===p}">${esc(n)}<small>${fmt(poolIdx(k).length)}</small></button>`).join('')}</div>
  ${GSEC.map(([t,ids])=>{const l=ids.map(id=>gs.find(g=>g.id===id)).filter(Boolean);return l.length?`<h3 class="h2">${t}</h3><div class="gks">${l.map((g,k)=>gmCard(g,l.length%2&&k===l.length-1)).join('')}</div>`:''}).join('')}
- <h3 class="h2">Birlikte oyna</h3><button class="gday lv" data-act="go" data-h="canli" style="${gSt('canli')}"><span class="gdt"><b>Yarışma odası</b><small>Arkadaşlarınla aynı anda, 10 kişiye kadar yarış</small><span class="gdb">${ic('trophy')}Odaya git</span></span>${gImg('canli')}</button>
+ <h3 class="h2">Birlikte oyna</h3><button class="gday lv" data-act="go" data-h="duel" style="${gSt('canli')}"><span class="gdt"><b>Rakip bul</b><small>Seviyendeki biriyle bire bir, soru başına 10 saniye</small><span class="gdb">${ic('bolt')}Eşleş</span></span>${gImg('canli')}</button><button class="gday lv" data-act="go" data-h="canli" style="${gSt('canli')};margin-top:10px"><span class="gdt"><b>Yarışma odası</b><small>Arkadaşlarınla aynı anda, 10 kişiye kadar yarış</small><span class="gdb">${ic('trophy')}Odaya git</span></span>${gImg('canli')}</button>
  <p class="muted gpn">Her doğru cevap 1 puan, çok iyi geçen oyuna +5 puan. ${left?`Bugün oyunlardan ${left} puan daha alabilirsin.`:'Bugünkü oyun puanlarının hepsini topladın.'}</p>`}
 function startGame(id){const g=GAMES.find(x=>x.id===id);if(!g)return;if(!needOK(g)){toast(g.need==='dict'?'Bu oyun için mikrofon gerekiyor':'Bu oyun için ses gerekiyor');return}
  stopSpeak();
@@ -3594,7 +3594,7 @@ function confirmSheet(title,txt,act,btn){SH=null;sheet(`<h2 style="font-size:22p
 
 /* ---------- router ---------- */
 const IMM=['ders','tekrar','oyun','onb'];
-const ROUTES={home:home,ogren:rLearn,oyunlar:rGames,kitaplar:rBooks,lig:rLeague,seri:rSeri,profil:rProfile,ayarlar:rSettings,onb:rOnb,ders:rLesson,tekrar:rReview,oyun:()=>G&&G.mode==='game'?gameHTML():rGames(),kitap:rReader,canli:rLive};
+const ROUTES={home:home,ogren:rLearn,oyunlar:rGames,kitaplar:rBooks,lig:rLeague,seri:rSeri,profil:rProfile,ayarlar:rSettings,onb:rOnb,ders:rLesson,tekrar:rReview,oyun:()=>G&&G.mode==='game'?gameHTML():rGames(),kitap:rReader,canli:rLive,duel:rLive};
 function go(h){if(location.hash==='#'+h)route();else location.hash=h}
 function route(){const raw=(location.hash||'#home').slice(1),parts=raw.split('/');let r=parts[0]||'home';if(!ROUTES[r])r='home';
  if(r==='profil'&&parts[1]){r=parts[1]==='lig'?'lig':parts[1]==='ayar'?'ayarlar':'profil';history.replaceState(null,'','#'+r)}

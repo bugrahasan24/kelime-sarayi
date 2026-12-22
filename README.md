@@ -19,6 +19,7 @@ Telefona kurmak için yayındaki adresi açıp tarayıcı menüsünden **Ana ekr
 
 - **Hesap:** Profil > Ayarlar > Hesap bölümünden e-posta ya da Google ile giriş yapılır (Firebase Authentication, `fb.js`).
 
+- **Rakip bul:** Oyunlar > Birlikte oyna > Rakip bul. Aynı seviyeyi seçen çevrimiçi biriyle bire bir eşleşilir; ikisi de aynı 10 şıklı soruyu (kelime, cümle ve gramer karışık) soru başına 10 saniyede çözer. Eşleşme `queue/{seviye}` belgesiyle, Firestore transaction'ı ile yapılır.
 - **Yarışma odası:** Oyunlar > Yarışma odası. Giriş yapan biri tür (kelime, cümle ya da gramer konusu), seviye ve soru sayısını (10/20/30) seçip oda kurar; kodu ya da bağlantıyı paylaşır. 10 kişiye kadar herkes aynı soruları aynı anda çözer, sıralama canlı güncellenir (Firestore, `live.js`; kurallar `firestore.rules`).
 
 Lig rakipleri gerçek kişiler değil, uygulamanın oluşturduğu sanal oyunculardır. Cihazlar arası eşitleme henüz yok.
