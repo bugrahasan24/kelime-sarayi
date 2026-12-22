@@ -767,7 +767,7 @@ html.imm main{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:c
 .fbx{position:fixed;left:0;right:0;bottom:0;z-index:40;max-width:560px;margin:0 auto}
 .fbx .fb{position:static;display:block;margin:0;padding:18px 18px calc(16px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;box-shadow:0 -10px 30px -14px rgb(0 0 0/.25);max-height:calc(var(--ah)*.62);overflow:auto}
 .fbh{display:flex;align-items:center;gap:12px;min-height:40px}
-.fbh b{flex:1;font-size:23px;font-weight:900;line-height:1.15}
+.fbh b{flex:1;font-size:25px;font-weight:900;line-height:1.15}
 .fbi{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--ok);flex:none}
 .fb.bad .fbi{background:var(--no)}
 .fbi .i{width:20px;height:20px;stroke-width:3.4}
@@ -850,6 +850,10 @@ html.kbd .qp{min-height:80px;padding:10px 14px}
 /* the panel lies over the choices, so it must be opaque in both themes */
 .fbx .fb.good{background:linear-gradient(var(--okl),var(--okl)),var(--card)}
 .fbx .fb.bad{background:linear-gradient(var(--nol),var(--nol)),var(--card)}
+.fbx .fb{animation:pnl .26s cubic-bezier(.2,.8,.3,1)}
+@keyframes pnl{from{transform:translateY(100%)}to{transform:none}}
+.fbi{animation:fbi .34s cubic-bezier(.3,1.6,.5,1) .12s both}
+@keyframes fbi{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
 
 </style>
 </head>
@@ -2110,6 +2114,8 @@ function qBody(q){
 function qView(q){if(!q.t0)q.t0=Date.now();const k=q.kind;
  return `<div class="qz k-${q.opts?'mc':k}"><div class="qp">${qPrompt(q)}</div>${qBody(q)}</div>${q.done?fbHTML(q):''}`}
 const OKT=['Harika, doğru!','Çok iyi, doğru!','Süper, doğru!','Aynen böyle, doğru!'];
+/* the panel stays until "Devam"; PT = when it opened, so a double tap on a choice cannot close it at once */
+let PT=0;
 const fbP=(ok,ti,tx,act,snd)=>`<div class="fbx"><div class="fb ${ok?'good':'bad'}"><div class="fbh"><span class="fbi">${ic(ok?'check':'x')}</span><b>${ti}</b>${snd||''}</div><div class="fbt">${tx}</div><button class="btn ${ok?'ok':'pri'} wide" data-act="${act}">Devam</button></div></div>`;
 const fbL=(b,small,pre,mine)=>`<p>${pre||''}<b>${esc(b)}</b></p>${mine?`<small class="me">${esc(mine)}</small>`:''}${small?`<small>${esc(small)}</small>`:''}`;
 const fbMe=(j,t)=>j>=0&&t?`Seçtiğin: ${LTR[j]} · ${t}`:'';
@@ -2130,7 +2136,7 @@ function answer(ok,near){const q=G.q;if(!q||q.done)return;q.done=true;q.ok=ok;q.
  else{G.bad++;const c=G.combo;G.combo=0;if(wq)G.miss.push(q.i);sfx('no');buzz(30);if(G.hp){hpLose();G.lost=(G.lost||0)+1}comboFx(false,c)}
  dqInc('ok',ok?1:0);activity();
  if(G.mode==='lesson'){if(G.kind==='w'&&wq)lesAns(q,ok)}else if(wq)gameResult(q.i,ok);
- save();rerender();if(ok&&!near){clearTimeout(G.tm);G.tm=setTimeout(()=>{if(G&&G.q===q)nextQ()},1200)}}
+ PT=Date.now();save();rerender()}
 function answerMC(j){const q=G&&G.q;if(!q||q.done)return;if(q.kind==='mc'){if(j>=q.o.length)return;q.pick=j;answer(j===q.a);return}if(!q.opts)return;q.pick=q.opts[j];answer(q.pick===q.i)}
 const clean=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[^a-z]/g,'');
 function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
@@ -2577,7 +2583,7 @@ function gameInner(){const g=G.g;
 const sfb=(ok,w,i)=>fbP(ok,ok?'Doğru!':'Biraz daha',`<p><b>${esc(w[0])}</b> · ${oknHTML(w[5])}</p>`,'snext',sayBtn(w[0],'',i));
 const phfb=(q,p)=>fbP(q.ok,q.ok?(q.okt||(q.okt=OKT[rnd(OKT.length)])):'Yanlış',fbL(p[1],p[0],q.ok?'':`Doğru cevap: <b>${LTR[q.opts.indexOf(q.k)]}</b> · `,q.pick!=null&&!q.ok?fbMe(q.opts.indexOf(q.pick),PH.p[q.pick][1]):''),'phnext',sayP(q.k));
 function nextPhQ(first){if(G.k>=G.n)return endGame();const n=PH.p.length;let k,t=0;do{k=rnd(n)}while(G.used.has(k)&&t++<50);G.used.add(k);const cat=PH.p[k][2],o=[k];for(let t2=0;t2<300&&o.length<4;t2++){const c=rnd(n);if(!o.includes(c)&&PH.p[c][1]!==PH.p[k][1]&&(PH.p[c][2]===cat||t2>120))o.push(c)}G.q={k,opts:shuffle(o),t0:Date.now()};if(!first)rGame();if(S.set.auto)setTimeout(()=>{if(G&&G.q&&G.q.k===k)speakP(k)},first?400:100)}
-function phAns(j){const q=G&&G.q;if(!q||q.done)return;q.pick=q.opts[j];q.done=true;q.ok=q.pick===q.k;G.k++;activity();if(q.ok){G.ok++;G.combo++;sfx('ok');dqInc('ph',1)}else{G.bad++;G.combo=0;G.pm.push(q.k);sfx('no');buzz(30)}save();rGame();if(q.ok){clearTimeout(G.tm);G.tm=setTimeout(()=>{if(G&&G.q===q)nextPhQ()},1200)}}
+function phAns(j){const q=G&&G.q;if(!q||q.done)return;q.pick=q.opts[j];q.done=true;q.ok=q.pick===q.k;G.k++;activity();if(q.ok){G.ok++;G.combo++;sfx('ok');dqInc('ph',1)}else{G.bad++;G.combo=0;G.pm.push(q.k);sfx('no');buzz(30)}PT=Date.now();save();rGame()}
 /* matching against the clock: six fixed slots per side, solved pairs are replaced two at a time */
 const MSL=6;
 function mTile(sd,k,cls){const m=G.m,i=m[sd][k],t=i==null?'':W[i][sd==='mL'?0:1],c=cls!=null?cls:m.sel[sd]===k?'sel':'';return `<button class="tile ${c}${i==null?' mt':''}${t.length>22?' lg':''}" data-act="${sd}" data-k="${k}" ${i==null?'disabled':''}>${esc(t)}</button>`}
@@ -2606,7 +2612,7 @@ function nextBlitz(){const i=G.pool[rnd(G.pool.length)];let j=i;if(Math.random()
 function blitzAns(v){if(!G||G.over||!G.b)return;const c=G.b.cur,ok=v===(c.i===c.j);if(ok){G.ok++;G.combo++;if(G.combo>S.st.cmb)S.st.cmb=G.combo;sfx('ok');G.b.fx='fy';G.b.ls=null}else{G.bad++;G.combo=0;G.miss.push(c.i);sfx('no');buzz(30);gameResult(c.i,false);G.b.fx='fn';G.b.ls=c.i}activity();nextBlitz();rGame()}
 function initSay(){const list=shuffle([...G.pool]).filter(i=>/^[a-z' -]+$/i.test(W[i][0])).slice(0,10);G.s={list:list.length?list:G.pool.slice(0,10),k:0,heard:'',res:null};G.n=G.s.list.length}
 function sayMatch(text,word){const t=String(text||'').toLowerCase(),target=clean(word);if(clean(t).includes(target))return true;return t.split(/[^a-z']+/).some(tok=>tok&&lev(clean(tok),target)<=(target.length>6?2:1))}
-function evalSay(text){const s=G&&G.s;if(!s||s.res!=null)return;const i=s.list[s.k],ok=sayMatch(text,W[i][0]);s.res=ok;s.heard=text;if(MIC){MIC.done=true;MIC.on=false}if(ok){G.ok++;S.st.spk++;sfx('ok');studied(i)}else{G.bad++;G.miss.push(i);sfx('no')}activity();if(DICT)DICT.stop().catch(()=>{});rGame()}
+function evalSay(text){const s=G&&G.s;if(!s||s.res!=null)return;const i=s.list[s.k],ok=sayMatch(text,W[i][0]);s.res=ok;s.heard=text;PT=Date.now();if(MIC){MIC.done=true;MIC.on=false}if(ok){G.ok++;S.st.spk++;sfx('ok');studied(i)}else{G.bad++;G.miss.push(i);sfx('no')}activity();if(DICT)DICT.stop().catch(()=>{});rGame()}
 function sayNext(){const s=G&&G.s;if(!s)return;micOff();s.k++;s.heard='';s.res=null;if(s.k>=s.list.length)return endGame();rGame()}
 function missAdd(){if(!G||G.added)return;for(const i of new Set(G.miss))markList(i,1);G.added=1;save();toast('Hatalı kelimeler “Tekrar edeceğim” listesine eklendi');rGame()}
 /* live room (needs the phone app with accounts) */
@@ -2825,7 +2831,7 @@ const ACT={
 document.addEventListener('mousedown',e=>{const a=document.activeElement;if(a&&a.id==='spell'&&e.target.closest('.qz button'))e.preventDefault()});
 /* a late tap on "Devam" must not answer the question that has just appeared under the finger */
 const QTAP=new Set(['ans','phans','opick','ounpick','ocheck','lt','unlt','anaclr','spell','hint','nolis','nospk','mic']);
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=ACT[b.dataset.act]||(window.KSFB&&window.KSFB.act&&window.KSFB.act[b.dataset.act]);if(!f)return;e.preventDefault();unlockAudio();if(QTAP.has(b.dataset.act)&&G&&G.q&&Date.now()-(G.q.t0||0)<350)return;f(b,e)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=ACT[b.dataset.act]||(window.KSFB&&window.KSFB.act&&window.KSFB.act[b.dataset.act]);if(!f)return;e.preventDefault();unlockAudio();if(QTAP.has(b.dataset.act)&&G&&G.q&&Date.now()-(G.q.t0||0)<350)return;if(b.closest('.fbx')&&/next$|^nextq$/.test(b.dataset.act)&&Date.now()-PT<350)return;f(b,e)});
 document.addEventListener('click',e=>{if(WP&&!e.target.closest('.wpop')&&!e.target.closest('.w'))wpClose()});
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
 document.addEventListener('pointerdown',()=>unlockAudio(),{once:true,capture:true});
