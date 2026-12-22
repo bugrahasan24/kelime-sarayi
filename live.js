@@ -209,7 +209,11 @@ export function createLive({ db, KS, getUser, openLogin }) {
     R.awardOk = R.ok;
   }
 
+  // Birlikte oynamak TiloTalk Pro ile: değilse planları gösterir.
+  const noPro = () => KS.pro === false && (KS.proAsk('birlikte'), true);
+
   async function create() {
+    if (noPro()) return;
     if (!me()) return openLogin();
     if (busy) return;
     busy = true; KS.toast('Oda kuruluyor…');
@@ -302,6 +306,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
   }
 
   async function join(raw) {
+    if (noPro()) return;
     if (!me()) { sessionStorage.setItem('tt_oda', raw); return openLogin(); }
     if (busy) return;
     busy = true;
@@ -350,7 +355,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
   }
 
   /* ---------- görünüm ---------- */
-  const head = t => `<div class="row" style="margin:2px 0 12px;flex-wrap:nowrap"><button class="ib sm" data-act="${R && R.room && R.room.state === 'play' && R.k < R.room.qs.length ? 'lvleave' : R && R.room && R.room.mode === 'duel' ? 'lvback' : 'go'}" data-h="oyunlar" aria-label="Geri">${KS.ic('back')}</button><h1 class="h1" style="margin:0">${t}</h1></div>`;
+  const head = t => `<div class="row" style="margin:2px 0 12px;flex-wrap:nowrap"><button class="ib sm" data-act="${R && R.room && R.room.state === 'play' && R.k < R.room.qs.length ? 'lvleave' : R && R.room && R.room.mode === 'duel' ? 'lvback' : 'go'}" data-h="home" aria-label="Geri">${KS.ic('back')}</button><h1 class="h1" style="margin:0">${t}</h1></div>`;
   const av = (a, s = 40) => `<span style="width:${s}px;height:${s}px;border-radius:50%;overflow:hidden;flex:none;display:inline-flex;align-items:center;justify-content:center;background:var(--line)">${KS.avImg(a)}</span>`;
   const row = (p, i, me1) => `<div class="sr2"${me1 ? ' style="background:var(--line)"' : ''}><b style="width:22px;text-align:center">${i + 1}</b>${av(p.av, 36)}<span class="tx"><b>${KS.esc(p.name)}${me1 ? ' (sen)' : ''}</b>${p.done ? '<small>Bitirdi</small>' : R.room.state === 'play' ? `<small>${p.k || 0}/${R.room.qs.length}</small>` : ''}</span><b style="color:var(--am)">${p.score || 0}</b></div>`;
   const place = p => 1 + R.players.filter(x => (x.score || 0) > (p.score || 0)).length;
@@ -365,7 +370,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
 
   function renderDuel() {
     const { ic, esc } = KS;
-    const hd = t => `<div class="row" style="margin:2px 0 12px;flex-wrap:nowrap"><button class="ib sm" data-act="${M ? 'dlcancel' : 'go'}" data-h="oyunlar" aria-label="Geri">${ic('back')}</button><h1 class="h1" style="margin:0">${t}</h1></div>`;
+    const hd = t => `<div class="row" style="margin:2px 0 12px;flex-wrap:nowrap"><button class="ib sm" data-act="${M ? 'dlcancel' : 'go'}" data-h="home" aria-label="Geri">${ic('back')}</button><h1 class="h1" style="margin:0">${t}</h1></div>`;
     if (!me()) return `${hd('Rakip bul')}<div class="card" style="text-align:center">${KS.mas('cheer', '')}<h2 style="font-size:21px;font-weight:900;margin-top:6px">Bire bir yarış</h2>
 <p class="muted" style="margin:6px 0 14px">Seninle aynı seviyedeki biriyle eşleşmek için önce giriş yap.</p>
 <div class="btns"><button class="btn pri wide" data-act="fbopen">${ic('user')}Giriş yap ya da hesap aç</button></div></div>`;
@@ -463,7 +468,7 @@ ${q.done ? `<p style="text-align:center;font-weight:900;margin:10px 0;color:${q.
 <div class="kp"><div><b>${R.ok}</b><span>doğru</span></div><div><b>${n - R.ok}</b><span>hata</span></div><div><b style="color:var(--am)">${R.score}</b><span>yarışma puanı</span></div></div>
 <p class="muted" style="font-size:13.5px">Doğru cevap başına 1 puan${fin && ms > os ? ', kazandığın için 3 puan daha' : ''} hesabına eklendi.</p></div>
 <div class="grp">${vs()}</div>
-<div class="btns" style="margin-top:14px"><button class="btn pri wide" data-act="dlfind">${ic('bolt')}Yeni rakip bul</button><button class="btn soft wide" data-act="lvback">Oyunlara dön</button></div>`;
+<div class="btns" style="margin-top:14px"><button class="btn pri wide" data-act="dlfind">${ic('bolt')}Yeni rakip bul</button><button class="btn soft wide" data-act="lvback">Ana sayfaya dön</button></div>`;
     }
     const s = sorted(), all = r.state === 'done' || R.players.every(p => p.done);
     const mp = s.find(p => p.id === me().uid), rank = mp ? place(mp) : s.length, tie = mp && s.some(p => p !== mp && (p.score || 0) === (mp.score || 0));
@@ -473,7 +478,7 @@ ${q.done ? `<p style="text-align:center;font-weight:900;margin:10px 0;color:${q.
 <div class="kp"><div><b>${R.ok}</b><span>doğru</span></div><div><b>${n - R.ok}</b><span>hata</span></div><div><b style="color:var(--am)">${R.score}</b><span>yarışma puanı</span></div></div>
 <p class="muted" style="font-size:13.5px">Doğru cevap başına 1 puan hesabına eklendi.</p></div>
 <h3 class="h2">Sıralama</h3><div class="grp">${board()}</div>
-<div class="btns" style="margin-top:14px"><button class="btn pri wide" data-act="lvreset">${ic('repeat')}Yeni oda</button><button class="btn soft wide" data-act="lvback">Oyunlara dön</button></div>`;
+<div class="btns" style="margin-top:14px"><button class="btn pri wide" data-act="lvreset">${ic('repeat')}Yeni oda</button><button class="btn soft wide" data-act="lvback">Ana sayfaya dön</button></div>`;
   }
 
   function joinSheet() {
@@ -490,7 +495,7 @@ ${q.done ? `<p style="text-align:center;font-weight:900;margin:10px 0;color:${q.
 
   const act = {
     livenew: () => create(),
-    livejoin: () => { if (!me()) return openLogin(); joinSheet(); },
+    livejoin: () => { if (noPro()) return; if (!me()) return openLogin(); joinSheet(); },
     lvjoin: () => join((document.getElementById('ljCode') || {}).value || ''),
     lvlvl: b => { C.lvl = b.dataset.v; C.topic = ''; refresh(); },
     lvmode: b => { C.mode = b.dataset.v; C.topic = ''; refresh(); },
@@ -504,9 +509,9 @@ ${q.done ? `<p style="text-align:center;font-weight:900;margin:10px 0;color:${q.
     lvans: b => answer(+b.dataset.j),
     lvleave: async () => { await leave(); },
     lvreset: () => { stop(); refresh(); },
-    lvback: () => { stop(); KS.go('oyunlar'); },
-    dlfind: () => { stop(); search(); },
-    dlcancel: () => { stopSearch(); KS.go('oyunlar'); },
+    lvback: () => { stop(); KS.go('home'); },
+    dlfind: () => { if (noPro()) return; stop(); search(); },
+    dlcancel: () => { stopSearch(); KS.go('home'); },
     dllvl: b => { DL = b.dataset.v; refresh(); }
   };
 
@@ -514,6 +519,7 @@ ${q.done ? `<p style="text-align:center;font-weight:900;margin:10px 0;color:${q.
   function pending() {
     const c = sessionStorage.getItem('tt_oda');
     if (!c || !KS.S || !KS.S.onb) return;
+    if (KS.pro === false) { sessionStorage.removeItem('tt_oda'); return; } // sayfa zaten Pro bilgisini gösteriyor
     if (!me()) { if (!pending.asked) { pending.asked = 1; KS.toast('Odaya katılmak için önce giriş yap'); openLogin(); } return; }
     sessionStorage.removeItem('tt_oda');
     join(c);
