@@ -153,7 +153,6 @@ html.imm main{padding-bottom:calc(20px + env(safe-area-inset-bottom));padding-to
 .go-l{color:var(--co);font-weight:900;font-size:14.5px;display:inline-flex;align-items:center;gap:4px}
 .go-l .i{width:17px;height:17px}
 .lgc{display:flex;gap:14px;align-items:center;width:100%;text-align:left}
-.lgc .shd{width:74px;height:74px}
 .bar{height:9px;border-radius:9px;background:var(--card3);overflow:hidden}
 .bar i{display:block;height:100%;border-radius:9px;background:var(--co)}
 
@@ -385,12 +384,10 @@ html.imm main{padding-bottom:calc(20px + env(safe-area-inset-bottom));padding-to
 .ach span{font-size:11px;font-weight:800;line-height:1.2;color:var(--mut)}
 .ach.lock{opacity:.45}.ach.lock .co{background:var(--card3);color:var(--dim)}
 .lgh{text-align:center}
-.lgh>.shd{width:148px;height:148px;margin:0 auto}
 .lgh h2{font-size:24px;font-weight:900;margin-top:6px}
 .tiers{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:14px 0 0}
 .tiers>span{opacity:.38;text-align:center;min-width:0}
 .tiers>span.on,.tiers>span.cur{opacity:1}
-.tiers .shd{width:38px;height:38px;margin:0 auto}
 .tiers small{display:block;font-size:12px;font-weight:800;color:var(--mut);margin-top:3px}
 .tiers .cur small{color:var(--co);font-weight:900}
 .steps{display:flex;gap:6px;justify-content:center;margin-top:12px}
@@ -1211,12 +1208,24 @@ html.full .tsay{display:none}
 @media(min-width:700px){.gks{grid-template-columns:repeat(4,1fr)}.gk.wd{grid-column:span 2}}
 
 /* leagues still ahead: an empty place in the shape of their crest; the crest of your league drops into its place */
+/* crest pictures are 1.9 x 1.6 shield widths with the shield always in the same place; the empty sides are taken back with negative margins */
+.shd{width:calc(var(--s)*1.9);height:calc(var(--s)*1.6);margin:0 calc(var(--s)*(var(--r) - 1.9)/2)}
+.lgc{gap:12px}.lgc .shd{--s:52px;margin-top:-12px;margin-bottom:-2px}
+.lgc .l4,.lgc .l5{margin-left:calc(var(--s)*(var(--r) - 1.9)/2 - 8px)}
+.lgc .lgs1{font-size:13.5px}.lgc .lgs1 b{white-space:nowrap}
+@media(max-width:374px){.lgc{gap:8px}.lgc .shd{--s:44px}.lgc .lgs1{font-size:13px}.lgc .muted{font-size:12px!important}}
+.lgh>.shd{--s:112px;margin:-14px auto 0}
+.lgh>.l0,.lgh>.l1{margin-top:-30px}
+.lgh>.l5{margin-top:0}
+.tiers{grid-template-columns:1fr 1fr 1fr 1.5fr 1.58fr 1.9fr;gap:6px;margin-top:10px}
 .tiers>span{position:relative;opacity:1!important}
-.tiers .shd,.tiers .hole{width:min(46px,100%);height:auto;aspect-ratio:1;display:block;margin:0 auto}
-.hole{background:url(img/lv/h.webp) 0 0/500% 200% no-repeat}
+.tiers .shd,.tiers .hole{--w:calc(190%/var(--r));width:var(--w);max-width:none;height:auto;aspect-ratio:19/16;display:block;margin:0 0 0 calc((100% - var(--w))/2)}
+.tiers small{white-space:nowrap;margin-top:2px;margin-inline:-6px;font-size:11.5px}
+.hole{background:url(img/lc/h.webp) 0 0/500% 200% no-repeat}
 :root[data-theme=night] .hole{background-position-y:100%}
-.tiers .cur .hole{position:absolute;left:0;right:0;top:0}
+.tiers .cur .hole{position:absolute;left:0;top:0}
 .tiers .cur .shd{position:relative;animation:lgin .55s cubic-bezier(.3,1.35,.5,1) .15s both}
+@media(max-width:340px){.tiers{gap:4px}.tiers small{font-size:10px}}
 @keyframes lgin{from{transform:translateY(-16px) scale(1.5);opacity:0}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.tiers .cur .shd{animation:none}}
 /* settings on one page */
@@ -1331,8 +1340,8 @@ const LVE={A1:'Beginner',A2:'Elementary',B1:'Intermediate',B2:'Upper Intermediat
 const POS={i:'isim',f:'fiil',s:'sıfat',z:'zarf',zm:'zamir',e:'edat',b:'bağlaç','ü':'ünlem',d:'kalıp',sy:'sayı',t:'tanımlık',y:'yardımcı fiil'};
 const LS=[null,{n:'Tekrar edeceğim',s:'Tekrar',c:'l1'},{n:'Emin değilim',s:'Emin değilim',c:'l2'},{n:'Öğrendim',s:'Öğrendim',c:'l3'}];
 const INT=[0,1,3,7,14,30,60,120];
-/* leagues: six materials (they wear the level crests), three steps each: 3 → 2 → 1 */
-const LEAG=[['Tahta','A1'],['Bronz','A2'],['Gümüş','B1'],['Altın','B2'],['Platin','C1'],['Elmas','C2']];
+/* leagues: six materials around one and the same shield, three steps each: 3 → 2 → 1. The third value is the width of the whole crest in shield widths (wreath, wings) */
+const LEAG=[['Pirinç','A1',1],['Bronz','A2',1],['Gümüş','B1',1],['Altın','B2',1.5],['Platin','C1',1.58],['Elmas','C2',1.9]];
 const LGN=30,LGU=[15,15,10,10,5,3],LGD=[3,3,5,5,7,10];
 const lgUp=t=>t>=17?0:LGU[Math.floor(t/3)],lgDn=t=>t<=0?0:LGD[Math.floor(t/3)];
 const tierName=t=>LEAG[Math.floor(t/3)][0]+' Ligi '+(3-t%3),tierTo=t=>tierName(t)+['’e','’ye','’e'][t%3];
@@ -2505,9 +2514,9 @@ function emblem(l,st,cls=''){const c=`var(--${l})`,id='e'+l+st+rnd(1e6);
  const crown=st>=4?`<path d="M21 9l5 5 6-8 6 8 5-5-2 11H23z" fill="#ffc94a" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/>`:'';
  const ring=st>=1?`<path d="M32 17l15 6v12c0 9-6 16-15 20-9-4-15-11-15-20V23z" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>`:'';
  return `<svg class="emb ${cls}" viewBox="0 0 64 64" aria-label="${l} ${LVN[l]}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity=".08"/></linearGradient></defs>${laurel}<path d="M32 ${st>=4?13:9}l19 7.5v14c0 12-8 20.5-19 25.5-11-5-19-13.5-19-25.5v-14z" fill="${st?c:'var(--card3)'}" stroke="${c}" stroke-width="2"/><path d="M32 ${st>=4?13:9}l19 7.5v14c0 12-8 20.5-19 25.5-11-5-19-13.5-19-25.5v-14z" fill="url(#${id})"/>${ring}<text x="32" y="42" text-anchor="middle" font-family="Nunito,system-ui" font-weight="900" font-size="15" fill="${st?'#fff':c}">${l}</text>${star}${crown}</svg>`}
-/* league crest: the level crest of the same material with its Roman numeral (III, II, I) carved or raised in it: lgart/crest.py.
-   no=0 → the plain crest of the league, without a step */
-function shield(t,cls='',no=1){const[nm,l]=LEAG[Math.min(5,Math.floor(t/3))];return `<img class="shd ${cls}" src="img/${no?'lg/'+t:'lv/'+l}.webp" alt="${no?tierName(t):nm+' Ligi'}" draggable="false">`}
+/* league crest with its Roman numeral (III, II, I); no=0 → plain. The shield has the same size in all of them (build/v12/crest2.py):
+   --s is the width of the shield, --r the width of the crest in shield widths */
+function shield(t,cls='',no=1){const k=Math.min(5,Math.floor(t/3));return `<img class="shd l${k} ${cls}" style="--r:${LEAG[k][2]}" src="img/lc/${no?t:'p'+k}.webp" width="361" height="304" alt="${no?tierName(t):LEAG[k][0]+' Ligi'}" draggable="false">`}
 /* ---------- top bar + dock ---------- */
 const WDN=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
 let HPV=-1;
@@ -3323,7 +3332,7 @@ function bookCard(){if(!BK){loadBooks().then(()=>{if(CUR==='home'){const e=$('#n
  const b=nextBook();if(!b)return '<div id="nbk"></div>';const p=bookProg(b);
  return `<div id="nbk"><h3 class="h2">Sıradaki kitap</h3><button class="card nb" data-act="book" data-b="${b.id}"><span class="cv"><img src="img/b/${b.id}.webp" alt="" loading="lazy"></span><span class="grow"><b>${esc(b.t)}</b><span class="tags"><span class="tag lv" style="background:var(--${b.l})">${b.l}</span><span class="tag">~${Math.max(5,Math.round(b.n/150))} dk</span>${p?`<span class="tag">%${p}</span>`:''}</span><span class="muted" style="font-size:14px;display:block">${esc(b.s)}</span><span class="go-l">${p?'Devam et':'Oku'}${ic('next')}</span></span></button></div>`}
 function leagueCard(){const bd=board(),x=lgLines(bd),ov=lgPassed(bd);
- return `<h3 class="h2">Lig</h3><button class="card lgc" data-act="go" data-h="lig">${shield(x.t)}<span class="grow"><b class="lgt">${tierName(x.t)} · ${x.rk}. sıra</b><span class="lgs1">${lgStatus(x)}</span>${ov.length?`<span class="lgo">${esc(ov[0].n)}${ov.length>1?' ve '+(ov.length-1)+' kişi':''} seni geçti</span>`:''}<span class="muted" style="font-size:13px;display:block">${weekLeft()} kaldı</span></span>${ic('next')}</button>`}
+ return `<h3 class="h2">Lig</h3><button class="card lgc" data-act="go" data-h="lig">${shield(x.t)}<span class="grow"><b class="lgt">${tierName(x.t)}</b><span class="lgs1">${lgStatus(x)}</span>${ov.length?`<span class="lgo">${esc(ov[0].n)}${ov.length>1?' ve '+(ov.length-1)+' kişi':''} seni geçti</span>`:''}<span class="muted" style="font-size:13px;display:block">${x.rk}. sıra · ${weekLeft()} kaldı</span></span>${ic('next')}</button>`}
 
 /* ---------- learn: words / phrases / grammar ---------- */
 const exHTML=s=>esc(s).replace(/\*([^*]+)\*/g,'<b>$1</b>');
@@ -3676,7 +3685,7 @@ function rLeague(){const bd=board(),ov=lgPassed(bd),x=lgLines(bd);lgSee(bd);cons
  const sub=!x.p?'İlk puanını kazan, sıralamaya gir.':U&&!x.need?`Yükselme hattının ${fmt(x.p-x.up)} puan üstündesin.`:x.safe?`Düşme bölgesindesin. Çıkmak için ${fmt(x.safe)} puan daha gerekiyor.`:U?`Şu an ${fmt(x.up)} puan yükselmeye yetiyor.`:`Düşme hattının ${fmt(x.p-x.dn)} puan üstündesin.`;
  const row=(r,k)=>`<div class="lbr ${r.me?'me':''} ${k<U?'zu':''} ${k>=LGN-D?'zd':''}"${r.me?' id="lgme"':''}><span class="n">${k+1}</span><span class="a">${r.me?myAv():avImg(r.av)}</span><span class="nm">${esc(r.n)}</span>${lgToday(r)?`<span class="td"><i>bugün </i>+${fmt(lgToday(r))}</span>`:''}<span class="s">${ic('star')}${fmt(r.p)}</span></div>`;
  return `<h1 class="h1">Lig</h1><div class="card lgh">${shield(t)}<h2>${tierName(t)}</h2><p class="muted" style="font-weight:800">Haftanın bitmesine ${weekLeft()}</p>
- <div class="tiers" role="img" aria-label="6 ligden ${d+1}. sıradaki: ${LEAG[d][0]} Ligi">${LEAG.map((q,k)=>{const h=k?`<i class="hole" style="background-position-x:${(k-1)*25}%"></i>`:'';return k>d?`<span>${h}</span>`:`<span class="${k<d?'on':'cur'}">${k===d?h:''}${shield(k*3,'',0)}<small>${q[0]}</small></span>`}).join('')}</div>
+ <div class="tiers" role="img" aria-label="6 ligden ${d+1}. sıradaki: ${LEAG[d][0]} Ligi">${LEAG.map((q,k)=>{const h=k?`<i class="hole" style="--r:${q[2]};background-position-x:${(k-1)*25}%"></i>`:'';return k>d?`<span>${h}</span>`:`<span class="${k<d?'on':'cur'}">${k===d?h:''}${shield(k*3,'',0)}<small>${q[0]}</small></span>`}).join('')}</div>
  <div class="steps" aria-hidden="true">${[3,2,1].map((n,k)=>`<i class="${k<t%3?'on':k===t%3?'cur':''}">${LEAG[d][0]} ${n}</i>`).join('')}</div></div>
  <button class="card lgst ${U&&!x.need&&x.p?'ok':x.safe?'no':''}" data-act="lgme"><span class="rk">${x.rk}.</span><span class="grow"><b>${lgStatus(x)}</b><small>${sub}</small>${U?`<span class="bar"><i style="width:${pc}%"></i></span>`:''}</span></button>
  ${last?`<p class="muted" style="text-align:center;font-size:13.5px;margin:10px 0 0">Geçen hafta ${last.rank}. oldun${last.mv>0?' ve yükseldin':last.mv<0?' ve düştün':''}.</p>`:''}${ov.length?`<p class="lgo" style="text-align:center;margin-top:10px">Sen yokken seni geçen: ${ov.map(r=>esc(r.n)).slice(0,3).join(', ')}${ov.length>3?' ve '+(ov.length-3)+' kişi':''}</p>`:''}
