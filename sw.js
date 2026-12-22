@@ -1,8 +1,8 @@
 // TiloTalk: works offline after the first visit.
 // Core files are cached at install; sounds, pictures and books are cached the first time they are used.
-const V = 'tilotalk-v19';
+const V = 'tilotalk-v20';
 const MEDIA = 'tilotalk-media-v2';
-const CORE = ['./', 'index.html', 'words6.json', 'phrases.json', 'dialogs.json', 'books.json', 'a/idx.json', 'fb.js', 'manifest.webmanifest',
+const CORE = ['./', 'index.html', 'words6.json', 'phrases.json', 'dialogs.json', 'gram.json', 'books.json', 'a/idx.json', 'fb.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png',
   'img/tilo-wave.webp', 'img/tilo-cheer.webp', 'img/tilo-think.webp', 'img/tilo-read.webp', 'img/tilo-star.webp', 'img/tilo-sleep.webp'];
 // Moving Tilo clips for the result screens: fetched ahead so they start without a wait. A failure here is harmless.

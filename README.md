@@ -1,14 +1,15 @@
 # TiloTalk
 
-Tilki Tilo ile A1 Başlangıç'tan C2 Ustalık'a İngilizce: 7200 kelime (her seviyede 1200), 2000 günlük cümle, 48 diyalog, A1–C2 tüm gramer konuları ve 30 sesli kitap.
+Tilki Tilo ile A1 Başlangıç'tan C2 Usta'ya İngilizce: 7200 kelime (her seviyede 1200), 2000 günlük cümle, 48 diyalog, A1–C2 tüm gramer konuları ve 30 sesli kitap.
 
 - **İlk açılış:** isim ve avatar seçilir, ardından seviye tespit sınavına girilir ya da en baştan başlanır.
-- **Dersler:** kelime, cümle, diyalog ve gramer dersleri. Kartı sağa kaydır "Öğrendim", sola kaydır "Tekrar edeceğim"; ardından kısa test ve en fazla 3 yıldız. Bir ders bitmeden sonrakine geçilmez.
+- **Dersler:** kelime, cümle, diyalog ve gramer dersleri. Kartı sağa kaydır "Öğrendim", sola kaydır "Tekrar edeceğim"; ardından kısa test ve en fazla 30 puan. Bir ders bitmeden sonrakine geçilmez.
 - **Seviyeler:** her seviye sınavla açılır. Ayarlardaki serbest modla tüm seviyeler açılır ve can sistemi kapanır.
-- **Gramer:** her konuda kolaydan zora 10 soruluk mini test; ana sayfada her gün sıradaki konu.
+- **Gramer:** 97 konu, her biri 8–13 kaydırmalı sayfa: kural, tablo, bol örnek (seslendirmeli) ve sık yapılan hatalar. Sonda 12 soruluk test: boşluk doldurma, çeviri, doğru/yanlış, dinleme, hatayı bulma, sıralama ve yazma. Ana sayfada her gün sıradaki konu.
+- **Puan ve lig:** puanlar derslerden, oyunlardan ve kitaplardan gelir. 30 kişilik haftalık ligler Tahta Ligi 3'ten Elmas Ligi 1'e uzanır; yükselme ve düşme hatları canlı hesaplanır.
 - **Konuşma ve dinleme:** "Şu an konuşamıyorum" ve "Şu an dinleyemiyorum" düğmeleri o soruyu başka bir alıştırmayla değiştirir.
 - **Kitaplar:** her seviyeden 5 kitap. Altı çizili kelimeye dokununca anlamı küçük bir kutuda çıkar.
-- **Profilim:** yıldızlar, görevler, rozetler, Tilo aksesuarları; lig alt sekmede.
+- **Profilim:** puanlar, görevler, rozetler, Tilo aksesuarları; lig alt sekmede.
 - **Ses:** kelimeler, cümleler, diyaloglar ve kitaplar doğal bir insan sesiyle. Telefon sessize alınsa da çalar.
 - Gündüz ve gece teması. Uygulama her zaman dikey durur: telefon yan çevrilse de ekran dönmez, yakınlaştırma kapalıdır.
 
@@ -16,4 +17,4 @@ Telefona kurmak için yayındaki adresi açıp tarayıcı menüsünden **Ana ekr
 
 - **Hesap:** Profil > Ayarlar > Hesap bölümünden e-posta ya da Google ile giriş yapılır (Firebase Authentication, `fb.js`).
 
-Lig rakipleri şimdilik sanal karakterlerdir; arkadaşlarla canlı yarışma ve cihazlar arası eşitleme Firestore eklenince açılacak.
+Lig rakipleri gerçek kişiler değil, uygulamanın oluşturduğu sanal oyunculardır; arkadaşlarla canlı yarışma ve cihazlar arası eşitleme Firestore eklenince açılacak.
