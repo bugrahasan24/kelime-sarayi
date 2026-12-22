@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#faf6f1">
 <title>TiloTalk</title>
-<meta name="description" content="TiloTalk: tilki Tilo ile A1 Başlangıç’tan C2 Usta’ya İngilizce. 7200 kelime, 2000 günlük cümle, 48 diyalog, A1–C2 tüm gramer konuları, 30 sesli kitap, seviye tespit sınavı, kaydırmalı kartlar, oyunlar ve lig.">
+<meta name="description" content="TiloTalk: tilki Tilo ile A1 Başlangıç’tan C2 Usta’ya İngilizce. 8.684 kelime, 2.018 günlük cümle, 48 diyalog, A1–C2 tüm gramer konuları, 30 sesli kitap, seviye tespit sınavı, kaydırmalı kartlar, oyunlar ve lig.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -268,6 +268,7 @@ html.imm main{padding-bottom:calc(20px + env(safe-area-inset-bottom));padding-to
 .wr{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:16px;background:var(--card);box-shadow:var(--sh1);text-align:left;width:100%}
 :root[data-theme=night] .wr{border:1px solid var(--line)}
 .wr .e{font-size:24px;width:34px;text-align:center;flex:none}
+.wr .e.e2{font-size:13px;white-space:nowrap}
 .wr .tx{flex:1;min-width:0}
 .wr .tx b{display:block;font-size:16.5px;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wr .tx span{display:block;font-size:14px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -2005,20 +2006,20 @@ const GORD=['be','pron','dem','art','poss','havegot','there','imp','ps','freq','
 GR.sort((a,b)=>GORD.indexOf(a.id)-GORD.indexOf(b.id));
 
 /* ---------- state ---------- */
-const DEF=()=>({v:2,dv:6,v8:1,v9:1,pt:1,xp:0,stars:0,sd:{},days:{},best:0,ach:{},w:{},g:{},pool:'ogrendik',mig:1,lm:1,
- ui:{lg:'A1',lt:'kelime',lj:{},ot:'kelime',pt:'genel',stab:'gorunum',dlv:'all',dst:'all',dcat:'',pcat:'all',gsel:'',bl:'A1',bk:''},vis:{},fl:0,achq:[],td:{d:0,ids:[]},wd:{},
+const DEF=()=>({v:2,dv:6,v8:1,v9:1,pt:1,ov:23,pv:23,fw:{},fp:{},xp:0,stars:0,sd:{},days:{},best:0,ach:{},w:{},g:{},pool:'ogrendik',mig:1,lm:1,
+ ui:{lg:'A1',lt:'kelime',lj:{},ot:'kelime',pt:'genel',stab:'gorunum',dlv:'all',dst:'all',dcat:'',pcat:'all',plv:'all',gsel:'',bl:'A1',bk:''},vis:{},fl:0,achq:[],td:{d:0,ids:[]},wd:{},
  st:{ans:0,ok:0,rev:0,spk:0,cmb:0,perfect:0,night:0,early:0,les:0,lesw:0,ph:0,gr:0,live:0,books:0,cards:0,lis:0,nhrow:0,nhbest:0,gorev:0,gard:0,frzu:0},
  les:{},les8:{},pl:{},dlg:{},ph:{},phq:{},gr:{},gd:{},gd0:0,books:{},frz:0,frzd:{},dq:{d:0,c:{},got:{}},gs:{d:0,n:0,r:0},
  hp:{n:5,t:0},unl:{A1:1},place:{done:0,lv:''},onb:0,wr:{on:'',own:[],v:0},chs:{},skip:{lis:0,spk:0},
  lg:{w:0,t:0,p:0,last:null},prof:{name:'',av:-1,img:''},
  set:{theme:'auto',font:100,voice:'holden',auto:1,rate:.9,acc:'en-US',sfx:1,hap:1,tq:6,dl:1,lq:{en2tr:1,tr2en:1,listen:1,def:1,sent:1,say:1},frzon:1,qn:10,tts:'',free:0,emo:1},
- upd:{m:0,pic:0,b0:0,b1:0,b2:0,b3:0,b4:0,b5:0,b6:0,b7:0}});
+ upd:{m:0,pic:0,b0:0,b1:0,b2:0,b3:0,b4:0,b5:0,b6:0,b7:0,b8:0}});
 function ensure(st){const d=DEF();st.ui={...d.ui,...(st.ui||{})};st.ui.lj=st.ui.lj||{};st.vis=st.vis||{};st.td=st.td&&Array.isArray(st.td.ids)?st.td:d.td;st.wd=st.wd||{};
  st.set={...d.set,...(st.set||{})};st.set.lq={...d.set.lq,...(st.set.lq||{})};st.les=st.les||{};st.les8=st.les8||{};st.ph=st.ph||{};st.gr=st.gr||{};st.books=st.books||{};st.frzd=st.frzd||{};st.frz=st.frz||0;
  st.dq=st.dq&&st.dq.c?st.dq:d.dq;st.gs=st.gs&&st.gs.d!=null?st.gs:d.gs;st.st={...d.st,...(st.st||{})};st.upd={...d.upd,...(st.upd||{})};st.days=st.days||{};st.sd=st.sd||{};st.ach=st.ach||{};st.g=st.g||{};st.w=st.w||{};
  st.pl=st.pl||{};st.dlg=st.dlg||{};st.phq=st.phq||{};st.gd=st.gd||{};st.gd0=st.gd0||DAY();st.hp={...d.hp,...(st.hp||{})};st.unl={A1:1,...(st.unl||{})};st.place={...d.place,...(st.place||{})};st.wr={...d.wr,...(st.wr||{})};st.skip={...d.skip,...(st.skip||{})};
- st.lg={...d.lg,...(st.lg||{})};st.prof={...d.prof,...(st.prof||{})};st.prof.img=picOk(st.prof.img);if(!Array.isArray(st.wr.own))st.wr.own=[];st.chs=st.chs||{};if(typeof st.stars!=='number')st.stars=0;return st}
-function norm(s){if(!s||s.v!==2)return DEF();const o=ensure({...DEF(),...s});o.dv=s.dv||0;o.lm=s.lm||0;o.v8=s.v8||0;o.v9=s.v9||0;o.pt=s.pt||0;return toPt(o)}
+ st.lg={...d.lg,...(st.lg||{})};st.prof={...d.prof,...(st.prof||{})};st.prof.img=picOk(st.prof.img);if(!Array.isArray(st.wr.own))st.wr.own=[];st.chs=st.chs||{};st.fw=st.fw||{};st.fp=st.fp||{};if(typeof st.stars!=='number')st.stars=0;return st}
+function norm(s){if(!s||s.v!==2)return DEF();const o=ensure({...DEF(),...s});o.dv=s.dv||0;o.lm=s.lm||0;o.v8=s.v8||0;o.v9=s.v9||0;o.pt=s.pt||0;o.ov=s.ov||0;o.pv=s.pv||0;return toPt(o)}
 /* stars became points: one old star is ten points */
 function toPt(st){if(st.pt)return st;const X=10;st.stars=(+st.stars||0)*X;for(const d in st.sd||{})st.sd[d]=(+st.sd[d]||0)*X;
  if(st.lg){st.lg.p=(+st.lg.p||0)*X;delete st.lg.bh}if(st.gs)st.gs.n=Math.min(GMAX,(+st.gs.n||0)*20);if(st.dq&&st.dq.c&&st.dq.c.star)st.dq.c.star*=X;st.pt=1;return st}
@@ -2040,8 +2041,21 @@ function toV9(st){if(st.v9)return st;const used=st.stars>0||Object.keys(st.w||{}
   for(const[i,v]of Object.entries(st.w)){const w=W[+i];if(v[0]>0&&w){const k=L6.indexOf(w[2]);if(k>hi)hi=k}}
   for(let k=0;k<=hi;k++)st.unl[L6[k]]=1;if(st.prof.av==null||st.prof.av<0)st.prof.av=0}
  else st.prof.av=-1;st.gd0=DAY();st.v9=1;return ensure(st)}
+/* v23: every word and phrase moved to its right level and the order inside the levels changed. Finished lessons are kept:
+   their words come first in the new order (S.fw, S.fp for phrases) and count as finished lessons of the level they are in now */
+let WD={};
+function toV23(st){if(st.ov===23||!WD.ol)return st;const nw=new Set(WD.new||[]),od=oldOrder(),g={};
+ nw.forEach(i=>delete st.w[i]);
+ for(const l of L6){const d=st.les8[l]||{};Object.keys(d).map(Number).sort((a,b)=>a-b).forEach(j=>od[l].slice(j*LES,(j+1)*LES).forEach(i=>{if(nw.has(i)||!d[j])return;const L=W[i][2];(g[L]||(g[L]=[])).push([i,d[j]])}))}
+ st.fw={};st.les8={};
+ for(const L in g){st.fw[L]=g[L].map(x=>x[0]);st.les8[L]=doneMap(g[L].map(x=>x[1]),(LVIDX[L]||[]).length)}
+ for(const l of L6)delete st.ui.lj[l];st.ov=23;return st}
+/* stars of the finished items → {lesson: stars}: full lessons only */
+function doneMap(a,all){const n=nLes(all),c=a.length>=all?n:Math.min(Math.floor(a.length/LES),n-1),o={};for(let j=0;j<c;j++){const x=a.slice(j*LES,j===n-1?a.length:(j+1)*LES);o[j]=Math.max(1,Math.round(x.reduce((p,q)=>p+q,0)/x.length))}return o}
+/* bring any older progress (this device, a backup, another device) up to date; needs the words */
+function upg(){if(S.dv!==6)toV6(S);if(!S.v8)toV8(S);ensure(S);if(!S.v9)toV9(S);toV23(S);buildOrder();PLS={}}
 const dirty=new Set();let saveT=0;
-const BKS=['m','pic','b0','b1','b2','b3','b4','b5','b6','b7'],LBK=['m','b0','b1','b2','b3','b4'];
+const BKS=['m','pic','b0','b1','b2','b3','b4','b5','b6','b7','b8'],LBK=['m','b0','b1','b2','b3','b4'];
 function touch(i){const k=i==null?'m':'b'+Math.floor(i/1000);S.upd[k]=Date.now();dirty.add(k)}
 function touchAll(){BKS.forEach(k=>{S.upd[k]=Date.now();dirty.add(k)})}
 function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -2090,7 +2104,7 @@ const use=n=>Promise.resolve(n==='dictation'?earDict():null);
 const dpath=k=>`data/users/${UID}/${k}`;
 /* the picture has its own record, so that ordinary progress never carries it along */
 function bucketData(st,k){if(k==='pic')return{upd:st.upd.pic||0,img:st.prof.img||''};if(k==='m'){const{w,upd,...m}=st,{img,...pr}=st.prof;m.prof=pr;return{upd:st.upd.m,m:JSON.stringify(m)}}const b=+k.slice(1),out=[];for(const[i,v]of Object.entries(st.w))if(Math.floor(i/1000)===b)out.push(i+':'+v.join(','));return{upd:st.upd[k],s:out.join(';')}}
-function applyBucket(st,k,d){if(k==='pic'){st.prof.img=picOk(d.img);st.upd.pic=d.upd||0;return}if(k==='m'){try{const m=JSON.parse(d.m||'{}');const set={...st.set,...(m.set||{})},img=st.prof.img;Object.assign(st,m);st.set=set;st.prof={...st.prof,img};if(!m.pt){st.pt=0;toPt(st)}}catch(e){}st.upd.m=d.upd||0;return}
+function applyBucket(st,k,d){if(k==='pic'){st.prof.img=picOk(d.img);st.upd.pic=d.upd||0;return}if(k==='m'){try{const m=JSON.parse(d.m||'{}');const set={...st.set,...(m.set||{})},img=st.prof.img;Object.assign(st,m);st.set=set;st.prof={...st.prof,img};if(!m.pt){st.pt=0;toPt(st)}if(!m.ov){st.ov=0;st.fw={}}if(!m.pv){st.pv=0;st.fp={}}}catch(e){}st.upd.m=d.upd||0;return}
  const b=+k.slice(1);for(const i of Object.keys(st.w))if(Math.floor(i/1000)===b)delete st.w[i];
  for(const p of String(d.s||'').split(';')){if(!p)continue;const[i,v]=p.split(':');st.w[i]=v.split(',').map(Number)}st.upd[k]=d.upd||0}
 function setSync(s){syncState=s;const el=$('#syncTxt');if(el)el.textContent=syncText()}
@@ -2116,7 +2130,7 @@ async function initSync(){
    if(sn.exists){const d=sn.data()||{};if((d.upd||0)>(S.upd[k]||0)){applyBucket(S,k,d);changed=true}else if((d.upd||0)<(S.upd[k]||0)&&!fc(sn))dirty.add(k)}
    else if(!fc(sn)&&S.upd[k])dirty.add(k)});
   synced=true;
-  if(changed){ensure(S);S.dv=6;if(!S.v8){S.v8=0;toV8(S)}saveLocal();applySet();top();refreshView()}
+  if(changed){ensure(S);S.dv=6;upg();saveLocal();applySet();top();refreshView()}
   visit();setSync('bulut');push();
  }catch(e){clearTimeout(to);visit();setSync('hata')}
 }
@@ -2235,7 +2249,7 @@ const ACH=[
  ['b1000','Binlik','1000 kelime öğren','bl/b1000',()=>learnedN()>=1000],
  ['b3000','Hazine','3000 kelime öğren','bl/b3000',()=>learnedN()>=3000],
  ['w4000','Kütüphane','4000 kelime öğren','bl/w4000',()=>learnedN()>=4000],
- ['b6000','Kelime Sarayı','7200 kelimenin hepsini öğren','bl/b6000',()=>learnedN()>=W.length],
+ ['b6000','Kelime Sarayı','Bütün kelimeleri öğren','bl/b6000',()=>learnedN()>=W.length],
  ['usta500','Sağlam hafıza','500 kelimeyi ustalık kutusuna taşı','bl/usta500',()=>masterN()>=500],
  ['ders1','İlk ders','İlk dersini bitir','bl/ders1',()=>S.st.les>=1],
  ['ders10','Ders kurdu','10 ders bitir','bl/ders10',()=>S.st.les>=10],
@@ -2263,7 +2277,7 @@ const ACH=[
  ['ph200','Konuşkan','200 cümle öğren','bl/ph200',()=>phN()>=200],
  ['ph500','Hatip','500 cümle öğren','bl/ph500',()=>phN()>=500],
  ['kalp','Kalp koruyucu','5 dersi hiç can kaybetmeden bitir','bl/kalp',()=>S.st.nhbest>=5],
- ['ph2000','Dünya vatandaşı','2000 cümlenin hepsini öğren','bl/ph2000',()=>PH?phN()>=PH.p.length:phN()>=2018],
+ ['ph2000','Dünya vatandaşı','Bütün günlük cümleleri öğren','bl/ph2000',()=>PH?phN()>=PH.p.length:phN()>=2018],
  ['gramer1','Gramer çırağı','1 gramer konusunda %80 üstü al','bl/gramer1',()=>grN(80)>=1],
  ['gramer5','Gramerci','5 gramer konusunda %80 üstü al','bl/gramer5',()=>grN(80)>=5],
  ['gr30','Kural ustası','30 gramer konusunda %80 üstü al','bl/gr30',()=>grN(80)>=30],
@@ -2314,20 +2328,24 @@ async function acReady(){let c=actx();if(!c)return null;if(c.state==='running')r
 function unlockAudio(){mediaSession();const c=actx();if(!c)return;try{if(c.state!=='running')c.resume().catch(()=>{});const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0)}catch(e){}}
 const SP={idx:null,idxP:null,buf:new Map(),wait:new Map(),src:null,ok:true};
 function spIdx(){if(SP.idx)return SP.idx;SP.idx=fetch('a/idx.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{SP.ok=true;return j}).catch(()=>{SP.idx=null;SP.fail=(SP.fail||0)+1;if(SP.fail>2)SP.ok=false;return null});return SP.idx}
+function spFile(n){return fetch('a/'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})}
 function spBuf(name){if(SP.buf.has(name)){const b=SP.buf.get(name);SP.buf.delete(name);SP.buf.set(name,b);return Promise.resolve(b)}
  if(SP.wait.has(name))return SP.wait.get(name);
  const c=actx();if(!c)return Promise.resolve(null);
- const p=fetch('a/'+name+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>new Promise((res,rej)=>{try{const q=c.decodeAudioData(ab,res,rej);if(q&&q.then)q.then(res,rej)}catch(e){rej(e)}}))
-  .then(b=>{SP.buf.set(name,b);while(SP.buf.size>6)SP.buf.delete(SP.buf.keys().next().value);SP.wait.delete(name);return b})
+ const p=spFile(name).then(ab=>new Promise((res,rej)=>{try{const q=c.decodeAudioData(ab,res,rej);if(q&&q.then)q.then(res,rej)}catch(e){rej(e)}}))
+  .then(b=>{SP.buf.set(name,b);while(SP.buf.size>5)SP.buf.delete(SP.buf.keys().next().value);SP.wait.delete(name);return b})
   .catch(()=>{SP.wait.delete(name);return null});
  SP.wait.set(name,p);return p}
-const spName=(k,i)=>k==='w'?'w'+String(Math.floor(i/100)).padStart(2,'0'):k==='d'?'d'+Math.floor(i/60):k==='g'?'g'+Math.floor(i/100):'p'+Math.floor(i/100);
-function spPrefetch(k,ids){if(!useRec())return;spIdx();const s=new Set(ids.map(i=>spName(k,i)));[...s].slice(0,2).forEach(n=>spBuf(n))}
+/* words (n00…) and phrases (q00…) are packed in lesson order, so one lesson needs one pack; idx.json says which */
+const p2=n=>String(n).padStart(2,'0');
+const spName=(k,i,ix)=>k==='d'?'d'+Math.floor(i/60):k==='g'?'g'+Math.floor(i/100):(k==='w'?'n':'q')+p2(ix[k][i][2]);
+/* the packs of the first cards are decoded now, the others only downloaded, a little later */
+function spPrefetch(k,ids){if(!useRec())return;spIdx().then(ix=>{if(!ix)return;const s=[...new Set(ids.filter(i=>ix[k][i]).map(i=>spName(k,i,ix)))];s.slice(0,2).forEach(n=>spBuf(n));s.slice(2,10).forEach((n,j)=>setTimeout(()=>{if(!SP.buf.has(n)&&!SP.wait.has(n))spFile(n).catch(()=>{})},1200+j*600))})}
 const useRec=()=>S&&S.set.voice==='holden'&&SP.ok;
 function spStop(){if(SP.src){try{SP.src.onended=null;SP.src.stop()}catch(e){}SP.src=null}}
 let spTok=0;
 async function spPlay(k,i,fb){const tok=++spTok;mediaSession();const ix=await spIdx();const e=ix&&ix[k]&&ix[k][i];if(!e)return fb();
- const b=await spBuf(spName(k,i));if(tok!==spTok)return;if(!b)return fb();
+ const b=await spBuf(spName(k,i,ix));if(tok!==spTok)return;if(!b)return fb();
  const c=await acReady();if(tok!==spTok)return;if(!c)return fb();
  spStop();stopTTS();
  const rate=Math.min(1.15,Math.max(.8,+S.set.rate||1));const s=c.createBufferSource();s.buffer=b;s.playbackRate.value=rate>.97&&rate<1.03?1:rate;
@@ -2580,12 +2598,18 @@ function noSpeak(){micOff();S.skip.spk=Date.now()+3600e3;touch();save();swapQs(q
 function swapQs(f){if(!G)return;if(G.q&&!G.q.done){const n=f(G.q);if(n!==G.q){G.q=n;if(G.qs)G.qs[G.qi]=n}}if(G.qs)for(let k=G.qi+1;k<G.qs.length;k++)G.qs[k]=f(G.qs[k])}
 
 /* ---------- lessons: swipe cards + short test (words, sentences, dialogs, grammar) ---------- */
-function buildOrder(){L6.forEach((l,j)=>{const src=LVIDX[l]||[],out=[];let x=(j+1)*104729+7;for(let b=0;b<src.length;b+=100){const a=src.slice(b,b+100);for(let i=a.length-1;i>0;i--){x=(x*1103515245+12345)%2147483648;const k=x%(i+1);[a[i],a[k]]=[a[k],a[i]]}out.push(...a)}LORD[l]=out})}
+/* order inside a level: the finished words first, then the mixed order that comes with the word file */
+function buildOrder(){const od=WD.ord||shufOrder(LVIDX);for(const l of L6){const f=(S&&S.fw&&S.fw[l]||[]).filter(i=>W[i]&&W[i][2]===l),s=new Set(f);LORD[l]=[...s,...(od[l]||[]).filter(i=>!s.has(i))]}}
+const oldOrder=()=>{const o={};L6.forEach((l,k)=>{o[l]=[];for(let i=0;i<WD.ol.length;i++)if(+WD.ol[i]===k)o[l].push(i)});return shufOrder(o)};
+/* the order used before v23 */
+function shufOrder(ix){const R={};L6.forEach((l,j)=>{const src=ix[l]||[],out=[];let x=(j+1)*104729+7;for(let b=0;b<src.length;b+=100){const a=src.slice(b,b+100);for(let i=a.length-1;i>0;i--){x=(x*1103515245+12345)%2147483648;const k=x%(i+1);[a[i],a[k]]=[a[k],a[i]]}out.push(...a)}R[l]=out});return R}
+/* a rest of less than five joins the last lesson */
+const nLes=n=>Math.max(1,Math.round(n/LES));
 const lesDone=l=>S.les8[l]||(S.les8[l]={});
-const lesN=l=>Math.ceil((LORD[l]||[]).length/LES)||100;
+const lesN=l=>(LORD[l]||[]).length?nLes(LORD[l].length):100;
 const lesCount=l=>Object.keys(S.les8[l]||{}).length;
 function curLesson(l){const d=S.les8[l]||{},n=lesN(l);for(let j=0;j<n;j++)if(!d[j])return j;return n-1}
-const lesWords=(l,j)=>(LORD[l]||[]).slice(j*LES,(j+1)*LES);
+const lesWords=(l,j)=>(LORD[l]||[]).slice(j*LES,j===lesN(l)-1?1e9:(j+1)*LES);
 function curLevel(){if(L6.includes(S.ui.lg))return S.ui.lg;for(const l of L6)if(lvUnlocked(l)&&lesCount(l)<lesN(l))return l;return'A1'}
 function selLesson(l){return ltSel('kelime',l)}
 function lesTime(){return Math.max(3,Math.round((LES*14+(+S.set.tq||6)*9)/60))}
@@ -2725,18 +2749,30 @@ function ltCount(t,l){const n=ltN(t,l);let c=0;for(let j=0;j<n;j++)if(ltDone(t,l
 function ltSel(t,l){const j=S.ui.lj[ljKey(t,l)],n=ltN(t,l),cur=ltCur(t,l);if(j!=null&&j>=0&&j<n&&(freeMode()||j<=cur))return j;return cur}
 const ltOpen=(t,l,j)=>freeMode()||(lvUnlocked(l)&&j<=ltCur(t,l));
 function ltTitle(t,l,j){if(t==='kelime')return 'Ders '+(j+1);if(t==='cumle'){const x=plSeq(l)[j];return x&&x.t==='d'?'Diyalog: '+x.d.t:'Cümle dersi '+(plSeq(l).slice(0,j+1).filter(y=>y.t==='p').length||1)}const x=grTopics(l)[j];return x?x.t:'Gramer'}
-function ltSub(t,l,j){if(t==='kelime')return `${LES} kelime · ~${lesTime()} dk`;if(t==='cumle'){const x=plSeq(l)[j];if(!x)return 'Yükleniyor…';return x.t==='d'?`${x.d.l.length} replik · ${x.d.f==='kiki'?'Kiki':'Lumi'} ile sohbet`:`${x.ids.length} günlük cümle · 10 soru`}const x=grTopics(l)[j];return x?x.s:''}
+function ltSub(t,l,j){if(t==='kelime')return `${lesWords(l,j).length||LES} kelime · ~${lesTime()} dk`;if(t==='cumle'){const x=plSeq(l)[j];if(!x)return 'Yükleniyor…';return x.t==='d'?`${x.d.l.length} replik · ${x.d.f==='kiki'?'Kiki':'Lumi'} ile sohbet`:`${x.ids.length} günlük cümle · 10 soru`}const x=grTopics(l)[j];return x?x.s:''}
 function ltStart(t,l,j){if(!lvUnlocked(l)){lockSheet(l);return}if(!ltOpen(t,l,j)){toast('Önce '+ltTitle(t,l,ltCur(t,l))+' bitmeli');return}
  if(t!=='gramer'&&!freeMode()&&hpNow()<=0){hpSheet();return}
  if(t==='kelime')return startLesson(l,j);if(t==='cumle')return startPl(l,j);return startGr(l,j)}
 /* sentence lesson sequence: 10 phrases per lesson, a dialog after every few */
 let DL=null,DLP=null,DLOFF=[],PLS={};
 function loadDL(){if(DL)return Promise.resolve(DL);return DLP=DLP||fetch('dialogs.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{DL=d;let o=0;DLOFF=d.map(x=>{const s=o;o+=x.l.length;return s});PLS={};return DL}).catch(e=>{DLP=null;throw e})}
-function plSeq(l){if(PLS[l])return PLS[l];if(!PH||!DL)return[];const ps=[];PH.p.forEach((p,k)=>{if(p[3]===l)ps.push(k)});
- const les=[];for(let b=0;b<ps.length;b+=10)les.push({t:'p',ids:ps.slice(b,b+10)});
+function plSeq(l){if(!PH||!DL)return[];if(S.pv!==23&&PH.ol)plMig();if(PLS[l])return PLS[l];
+ const f=(S.fp[l]||[]).filter(k=>PH.p[k]&&PH.p[k][3]===l),s=new Set(f),ps=[...s];(PH.ord&&PH.ord[l]||PH.p.map((p,k)=>k)).forEach(k=>{if(PH.p[k][3]===l&&!s.has(k))ps.push(k)});
+ const les=[],n=nLes(ps.length);for(let b=0;b<n;b++)les.push({t:'p',ids:ps.slice(b*10,b===n-1?1e9:(b+1)*10)});
+ return PLS[l]=plMix(l,les)}
+function plMix(l,les){
  const ds=DL.map((d,k)=>({d,k})).filter(x=>x.d.lv===l),out=[],every=Math.max(1,Math.ceil(les.length/(ds.length||1)));let di=0;
  les.forEach((x,i)=>{out.push(x);if((i+1)%every===0&&di<ds.length){const y=ds[di++];out.push({t:'d',d:y.d,k:y.k})}});while(di<ds.length){const y=ds[di++];out.push({t:'d',d:y.d,k:y.k})}
- return PLS[l]=out}
+ return out}
+/* v23, once: finished sentence lessons follow their phrases to the levels they are in now, finished dialogs stay finished */
+function plMig(){const g={},dd={};
+ L6.forEach((l,q)=>{const d=S.pl[l]||{};if(!Object.keys(d).length)return;const ps=[],les=[];for(let k=0;k<PH.ol.length;k++)if(+PH.ol[k]===q)ps.push(k);
+  for(let b=0;b<ps.length;b+=10)les.push({t:'p',ids:ps.slice(b,b+10)});
+  plMix(l,les).forEach((x,j)=>{if(!d[j])return;if(x.t==='d')dd[x.d.id]=d[j];else x.ids.forEach(k=>{const L=PH.p[k][3];(g[L]||(g[L]=[])).push([k,d[j]])})})});
+ S.pv=23;S.fp={};S.pl={};PLS={};for(const L in g)S.fp[L]=g[L].map(x=>x[0]);
+ for(const l of L6){delete S.ui.lj['c'+l];const o={},all=PH.p.filter(p=>p[3]===l).length,m=g[l]?doneMap(g[l].map(x=>x[1]),all):{};let n=0;
+  plSeq(l).forEach((x,j)=>{const st=x.t==='d'?dd[x.d.id]:m[n++];if(st)o[j]=st});if(Object.keys(o).length)S.pl[l]=o}
+ touch();save()}
 function needData(){const ps=[];if(!PH)ps.push(loadPH());if(!DL)ps.push(loadDL());return Promise.all(ps)}
 /* Tilo reactions + combo */
 function tiloSay(pose,txt,ms){const old=$('#tsay');if(old)old.remove();const e=document.createElement('div');e.id='tsay';e.className='tsay';e.innerHTML=`<img ${anOk(pose)?anA(pose):`src="img/tilo-${pose}.webp"`} alt=""><span>${esc(txt)}</span>`;document.body.append(e);requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('on')));clearTimeout(tiloSay.t);tiloSay.t=setTimeout(()=>{e.classList.remove('on');setTimeout(()=>e.remove(),320)},ms||1800)}
@@ -2912,12 +2948,12 @@ function grQ(t,k,tag){const[s,o,a,tr]=t.q[k],opts=o.split('|'),ord=shuffle(opts.
    three parts like real placement tests: vocabulary, grammar, everyday phrases */
 const EXS=['Kelime bilgisi','Gramer','Günlük kalıplar'];
 /* f|i|s = verbs|nouns|adjectives; choices always come from the same group, so meanings never overlap */
-const EXW={A1:'eat buy sleep read run walk write forget carry learn|house water friend morning bread milk door brother window school|happy cold tired expensive hungry angry heavy quiet small boring',
-A2:'invite explain suggest receive destroy improve avoid prevent repair complain apologize|village roof dust accident lawyer adventure appointment shadow danger childhood|dangerous empty confident disappointed soft upset regular sudden',
-B1:'attend reduce refuse recommend measure permit install confirm compete|signature victim patience scholarship border punishment enemy fuel reward wound|reliable temporary innocent honest fake blind sharp typical reasonable',
-B2:'abandon obey consume accomplish imply insist justify fold|shortage outcome drought negotiation compassion misunderstanding recipe nephew ladder curtain|genuine adequate inevitable flexible exhausted cruel cautious suspicious absurd',
-C1:'deprive alleviate provoke resemble relinquish neglect squander crave|scrutiny negligence fatigue intuition contempt itinerary obsession injustice|resilient feasible tedious eloquent superficial lucrative impartial coherent abundant',
-C2:'undermine deter hinder lament vindicate placate exacerbate revoke eradicate loathe prolong rectify|conundrum resentment solitude novice pretext discrepancy solace vicinity humility apathy|ubiquitous meticulous ephemeral superfluous tenacious audacious gullible impeccable intricate futile reckless'};
+const EXW={A1:'eat buy sleep read run walk write forget carry learn|house water friend morning bread milk door brother window school|happy cold tired expensive hungry angry quiet small boring easy',
+A2:'invite borrow suggest receive destroy improve avoid prevent repair complain|village roof accident lawyer adventure appointment danger bridge wallet|dangerous empty heavy soft regular sudden noisy lazy',
+B1:'attend reduce recommend measure permit install confirm compete insist abandon|victim border punishment enemy fuel reward shadow ladder curtain childhood|reliable temporary innocent honest fake blind sharp exhausted cruel disappointed',
+B2:'obey accomplish imply justify deprive postpone resemble|shortage outcome drought compassion signature patience scholarship wound|genuine adequate inevitable flexible cautious suspicious abundant stubborn',
+C1:'alleviate provoke relinquish neglect squander crave exaggerate prolong rectify eradicate|scrutiny negligence fatigue intuition contempt itinerary obsession resentment solitude apathy|resilient feasible tedious eloquent superficial lucrative impartial coherent fragile reckless',
+C2:'hinder lament vindicate placate revoke emulate loiter embezzle rebuke implore|conundrum pretext solace calamity dearth hindsight penchant quagmire brevity|ubiquitous meticulous ephemeral superfluous tenacious audacious gullible impeccable aloof lucid'};
 /* reply: line, right answer, three answers that do not fit */
 const EXR={A1:[
 ['Excuse me, what time is it?','It\'s half past two.','It\'s three pounds.','I\'m ten years old.','It\'s sunny and warm.'],
@@ -3033,12 +3069,12 @@ C2:[
 ['Herkesin bildiği ama kimsenin açmadığı konuyu dile getiriyorsun.','It\'s the elephant in the room.','It\'s six of one and half a dozen of the other.','Rome wasn\'t built in a day.','Curiosity killed the cat.'],
 ['Eski kırgınlığın artık geride kaldığını söylüyorsun.','That\'s water under the bridge.','That\'s a moot point.','Money doesn\'t grow on trees.','We\'re back to square one.']]};
 /* phrase meaning: the choices are the meanings of the other phrases in the row */
-const EXP={A1:['I think so.','You\'re right.','Don\'t worry about it.','Wait a minute.','I\'m busy right now.','It\'s time for lunch.','I can\'t find my shoes.','I overslept.','The shop is closed.','Put on your coat, it\'s cold.','I\'m learning to swim.'],
-A2:['I\'m on my way.','It\'s almost done.','I\'m proud of you.','I\'m feeling better now.','It\'s not your fault.','I haven\'t decided yet.','Could you do me a favor?','My phone is on silent.','I miss my family.','I need a day off.','It was easier than I expected.','I don\'t agree with you.'],
+const EXP={A1:['I think so.','You\'re right.','Don\'t worry about it.','Wait a minute.','I\'m busy right now.','It\'s time for lunch.','I can\'t find my shoes.','I miss my family.','The shop is closed.','Put on your coat, it\'s cold.','I\'m learning to swim.'],
+A2:['I\'m on my way.','It\'s almost done.','I\'m proud of you.','I\'m feeling better now.','It\'s not your fault.','I haven\'t decided yet.','Could you do me a favor?','My phone is on silent.','I couldn\'t sleep last night.','I need a day off.','I need some fresh air.','Where did you put the remote?'],
 B1:['I\'m getting used to it.','We\'re running out of time.','I can always count on you.','I\'m so relieved!','Make sure you lock the door.','What if it rains?','There\'s a power cut.','Could you keep an eye on my bag?','I didn\'t mean to hurt you.','We get along really well.','The restaurant is fully booked.'],
 B2:['I\'m swamped with work.','I take after my father.','I\'m fed up with this.','It\'s a piece of cake.','I\'ve been meaning to call you.','I\'m getting my car fixed.','By the time you arrive, I\'ll be gone.','I couldn\'t care less.','I\'m on a tight budget.','We hit it off straight away.','I\'ve got a splitting headache.','I could eat a horse.'],
 C1:['I\'m over the moon!','Once in a blue moon.','I can\'t put my finger on it.','I\'m in two minds about it.','We don\'t always see eye to eye.','It\'s raining cats and dogs.','I\'d like to brush up on my French.','We had a falling-out.','I\'m living from hand to mouth.','I tend to put things off until the last minute.','Hit the nail on the head.','She let the cat out of the bag.'],
-C2:['I\'m keeping my head above water.','It\'s been one of those days.','He\'s the spitting image of his father.','I\'m on the mend.','I\'m on tenterhooks.','We\'re cutting it fine with the deadline.','I splashed out on a new coat.','It really hit the spot.','We\'re tightening our belts this year.','I\'m at a loose end today.','Let\'s not split hairs.','He\'s a jack of all trades.']};
+C2:['I\'m keeping my head above water.','Still waters run deep.','He\'s the spitting image of his father.','I\'m on the mend.','I\'m on tenterhooks.','We\'re cutting it fine with the deadline.','I splashed out on a new coat.','It really hit the spot.','He\'d bend over backwards for his friends.','I\'m at a loose end today.','Let\'s not split hairs.','He\'s a jack of all trades.']};
 let EXI=null;
 /* a line's Turkish and its recording, from the phrase and dialog data */
 function exL(s){if(PH&&PHIDX.has(s)){const k=PHIDX.get(s);return{tr:PH.p[k][1],sayp:k}}
@@ -3256,16 +3292,17 @@ function rLearn(){const t=OT.some(x=>x[0]===S.ui.ot)?S.ui.ot:'kelime';
  const tabs=`<div class="subtabs"><div class="seg" role="tablist">${OT.map(([k,n])=>`<button role="tab" data-act="ot" data-v="${k}" aria-pressed="${k===t}" aria-selected="${k===t}">${n}</button>`).join('')}</div></div>`;
  return tabs+`<div id="otb">${t==='kelime'?rWords():t==='cumle'?rPhr():rGram()}</div>`}
 function afterLearn(){const q=$('#dq');if(q)q.addEventListener('input',e=>{D.q=e.target.value;D.n=60;const b=$('#dl');if(b){b.innerHTML=wordRows();const m=$('#dmore');if(m)m.hidden=dFilter().length<=D.n;const c=$('#dcnt');if(c)c.textContent=fmt(dFilter().length)+' kelime'}});
- const p=$('#pq');if(p)p.addEventListener('input',e=>{PQ.q=e.target.value;PQ.n=60;const b=$('#pl');if(b)b.innerHTML=phRows()})}
+ const p=$('#pq');if(p)p.addEventListener('input',e=>{PQ.q=e.target.value;PQ.n=60;const b=$('#pl');if(b)b.innerHTML=phRows();const c=$('#pcnt');if(c)c.textContent=fmt(phFilter().length)+' cümle'})}
 /* words */
 const DST=[['all','Hepsi'],['l1','Tekrar edeceğim'],['l2','Emin değilim'],['l3','Öğrendim'],['fav','Favoriler']];
 function dFilter(){const q=D.q.trim(),ql=q.toLocaleLowerCase('tr'),qe=q.toLowerCase(),o=[],st=S.ui.dst,lv=S.ui.dlv;
- for(let i=0;i<W.length;i++){const w=W[i];if(lv!=='all'&&w[2]!==lv)continue;const v=S.w[i];
+ /* same mixed order as the lessons */
+ for(const i of lv==='all'?L6.flatMap(l=>LORD[l]||[]):LORD[lv]||[]){const w=W[i],v=S.w[i];
   if(st==='fav'){if(!(v&&v[4]))continue}else if(st!=='all'&&(v&&v[5]||0)!==+st.slice(1))continue;
   if(q&&!(w[0].toLowerCase().includes(qe)||w[1].toLocaleLowerCase('tr').includes(ql)))continue;o.push(i)}
- if(q){const sc=i=>{const e=W[i][0].toLowerCase(),t=W[i][1].toLocaleLowerCase('tr');return e===qe||t===ql?0:e.startsWith(qe)||t.startsWith(ql)?1:2};o.sort((a,b)=>sc(a)-sc(b)||a-b)}return o}
+ if(q){const sc=i=>{const e=W[i][0].toLowerCase(),t=W[i][1].toLocaleLowerCase('tr');return e===qe||t===ql?0:e.startsWith(qe)||t.startsWith(ql)?1:2};o.sort((a,b)=>sc(a)-sc(b))}return o}
 function dots(i){const m=mastery(i);return `<span class="dots" aria-label="Ustalık ${m}/5">${[0,1,2,3,4].map(k=>`<i class="${k<m?'on':''}"></i>`).join('')}</span>`}
-function wRow(i){const w=W[i];return `<div class="wr"><button class="grow row" style="gap:12px;flex-wrap:nowrap;text-align:left" data-act="open" data-i="${i}">${S.set.emo?`<span class="e">${w[6]||'•'}</span>`:''}<span class="tx"><b>${esc(w[0])}</b><span>${esc(w[1])}</span></span></button>${dots(i)}${sayBtn(w[0],'',i)}</div>`}
+function wRow(i){const w=W[i];return `<div class="wr"><button class="grow row" style="gap:12px;flex-wrap:nowrap;text-align:left" data-act="open" data-i="${i}">${S.set.emo?`<span class="e${/\u20e3.+\u20e3/.test(w[6])?' e2':''}">${w[6]||'•'}</span>`:''}<span class="tx"><b>${esc(w[0])}</b><span>${esc(w[1])}</span></span></button>${dots(i)}${sayBtn(w[0],'',i)}</div>`}
 function wordRows(){const o=dFilter();return o.slice(0,D.n).map(wRow).join('')||`<div class="empty">${mas('think')}<p>Bu filtrede kelime yok.</p></div>`}
 function rWords(){const c=S.ui.dcat;if(c&&CAT[c])return rCat(c);
  const n1=listN(1),n2=listN(2),n3=listN(3),tot=n1+n2+n3,o=dFilter();
@@ -3287,17 +3324,19 @@ function rCat(c){const rows=CAT[c]||[],nm=(DCAT.find(x=>x[0]===c)||[,''])[1];
   const sub=vb?(c==='ps'?r[2]:'is '+r[3]):r[2]||'';
   return `<div class="wr">${r[3]&&!vb?`<span class="e"><span style="display:inline-block;width:22px;height:22px;border-radius:7px;background:${esc(r[3])};box-shadow:inset 0 0 0 1px rgb(0 0 0/.08)"></span></span>`:''}<button class="grow tx" style="text-align:left" ${i>=0?`data-act="open" data-i="${i}"`:''}><b>${esc(r[0])}${sub?` <span class="dim" style="display:inline;font-weight:700">· ${esc(sub)}</span>`:''}</b><span>${esc(r[1])}</span></button>${sayBtn(r[0])}</div>`}).join('')}</div>`}
 /* phrases */
-function loadPH(){if(PH)return Promise.resolve(PH);return PHP=PHP||fetch('phrases.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{PH={p:d.p,c:d.c};PHIDX=new Map();d.p.forEach((p,k)=>{PHIDX.set(p[0],k);PHIDX.set(p[0].toLowerCase(),k)});return PH}).catch(e=>{PHP=null;throw e})}
-function phFilter(){const c=S.ui.pcat||'all',q=PQ.q.trim(),qe=q.toLowerCase(),ql=q.toLocaleLowerCase('tr'),o=[];
- for(let k=0;k<PH.p.length;k++){const p=PH.p[k];if(c==='ok'){if(!S.ph[k])continue}else if(c!=='all'&&p[2]!==c)continue;if(q&&!(p[0].toLowerCase().includes(qe)||p[1].toLocaleLowerCase('tr').includes(ql)))continue;o.push(k)}return o}
+function loadPH(){if(PH)return Promise.resolve(PH);return PHP=PHP||fetch('phrases.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{PH={p:d.p,c:d.c,ord:d.ord,ol:d.ol};PLS={};PHIDX=new Map();d.p.forEach((p,k)=>{PHIDX.set(p[0],k);PHIDX.set(p[0].toLowerCase(),k)});return PH}).catch(e=>{PHP=null;throw e})}
+function phFilter(){const c=S.ui.pcat||'all',lv=S.ui.plv||'all',od=PH.ord?(lv==='all'?L6:[lv]).flatMap(l=>PH.ord[l]||[]):PH.p.map((p,k)=>k),q=PQ.q.trim(),qe=q.toLowerCase(),ql=q.toLocaleLowerCase('tr'),o=[];
+ for(const k of od){const p=PH.p[k];if(lv!=='all'&&p[3]!==lv)continue;if(c==='ok'){if(!S.ph[k])continue}else if(c!=='all'&&p[2]!==c)continue;if(q&&!(p[0].toLowerCase().includes(qe)||p[1].toLocaleLowerCase('tr').includes(ql)))continue;o.push(k)}return o}
 function phRow(k){const p=PH.p[k],ok=!!S.ph[k];return `<div class="prw"><div class="tx"><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>${sayP(k)}<button class="ib sm ck${ok?' on':''}" data-act="phok" data-k="${k}" aria-pressed="${ok}" aria-label="Öğrendim">${ic('check')}</button></div>`}
 function phRows(){const o=phFilter();return o.slice(0,PQ.n).map(phRow).join('')+(o.length>PQ.n?`<div class="more"><button class="btn" data-act="pmore">Daha fazla göster</button></div>`:'')||`<div class="empty">${mas('think')}<p>Cümle bulunamadı.</p></div>`}
 function rPhr(){if(!PH){loadPH().then(()=>{if(CUR==='ogren'&&S.ui.ot==='cumle')refreshView()}).catch(()=>{const b=$('#otb');if(b)b.innerHTML='<p class="empty">Cümleler yüklenemedi. İnterneti kontrol edip yeniden dene.</p>'});return '<p class="empty">Yükleniyor…</p>'}
  const c=S.ui.pcat||'all',done=Object.keys(S.ph).length;
  return `<div class="card row sp" style="flex-wrap:nowrap"><div><b style="font-size:22px;font-weight:900">${fmt(done)}<span class="muted" style="font-size:15px"> / ${fmt(PH.p.length)}</span></b><div class="muted" style="font-size:13.5px;font-weight:800">cümle öğrenildi</div></div><button class="btn pri sm" data-act="game" data-g="kalip">${ic('chat')}Kalıp Avı</button></div>
  <input id="pq" class="search" type="search" placeholder="Cümle ara" aria-label="Cümle ara" autocomplete="off" value="${esc(PQ.q)}" style="margin:14px 0 10px">
+ <div class="chips">${[['all','Tüm seviyeler'],...L6.map(l=>[l,l+' '+LVN[l]])].map(([k,n])=>`<button class="chip" data-act="plv" data-v="${k}" aria-pressed="${k===(S.ui.plv||'all')}">${n}</button>`).join('')}</div>
  <div class="chips">${[['all','Tümü'],...PH.c,['ok','Öğrendiklerim']].map(([k,n])=>`<button class="chip" data-act="pcat" data-v="${k}" aria-pressed="${k===c}">${esc(n)}</button>`).join('')}</div>
- <div class="rows" id="pl">${phRows()}</div>`}
+ <p class="muted" id="pcnt" style="font-size:13px;font-weight:800;margin:4px 4px 8px">${fmt(phFilter().length)} cümle</p><div class="rows" id="pl">${phRows()}</div>`}
+function phSel(k,b){S.ui[k]=b.dataset.v;PQ.n=60;touch();save();const p=$('#pl');if(!p)return;p.innerHTML=phRows();$$(`[data-act="${k}"]`).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const c=$('#pcnt');if(c)c.textContent=fmt(phFilter().length)+' cümle'}
 function phOk(k){if(S.ph[k])delete S.ph[k];else{S.ph[k]=DAY();S.st.ph++;dqInc('ph',1);activity();checkAch()}touch();save();const b=$(`[data-act="phok"][data-k="${k}"]`);if(b){const on=!!S.ph[k];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}}
 /* grammar */
 let GQ=null;
@@ -3438,7 +3477,9 @@ function lemma(t){let w=t.toLowerCase().replace(/[’]/g,"'");if(IDX.has(w))retu
  if(w.endsWith('er')){c.push(w.slice(0,-2),w.slice(0,-1));if(/(.)\1er$/.test(w))c.push(w.slice(0,-3))}if(w.endsWith('est')){c.push(w.slice(0,-3),w.slice(0,-2))}
  if(w.endsWith('ly')){c.push(w.slice(0,-2));if(w.endsWith('ily'))c.push(w.slice(0,-3)+'y')}
  for(const x of c)if(x.length>1&&IDX.has(x))return IDX.get(x);return -1}
-function isKey(i,bl){const wl=L6.indexOf(W[i][2]),b=L6.indexOf(bl);if(b===0)return wl>0||LORD.A1&&(i>=6000||(i%1000)>=350);return wl>=b}
+/* underlined words: at or above the book's level; in A1 books everything but the most basic and the small function words */
+const FNP=new Set(['e','zm','b','t','y']);
+function isKey(i,bl){const wl=L6.indexOf(W[i][2]),b=L6.indexOf(bl);if(b===0)return wl>0||i>=350&&!FNP.has(W[i][3]);return wl>=b}
 function paraHTML(p,bl,pi){return `<p data-p="${pi}">`+esc(p).replace(/[A-Za-z]+(?:['’][A-Za-z]+)?/g,m=>{const i=lemma(m);return i<0?m:`<span class="w${isKey(i,bl)?' k':''}" data-i="${i}">${m}</span>`})+'</p>'}
 function openBook(id){loadBooks().then(()=>{if(!bookOf(id))return;BKR={id};go('kitap/'+id)}).catch(()=>toast('Kitap yüklenemedi'))}
 let BKR=null;
@@ -3484,7 +3525,7 @@ function rdChunk(id,c,p){const ch=BAM.map[id];if(!ch||c>=ch.length){rdStop();toa
   BA.addEventListener('timeupdate',()=>{if(!RA||!BA)return;const t=BA.currentTime;let k=0;for(let j=0;j<RA.ts.length;j++)if(t+.15>=RA.ts[j])k=j;const pi=RA.a+k;if(pi!==RA.shown){RA.shown=pi;RA.pi=pi;rdMark(pi)}});
   BA.addEventListener('ended',()=>{if(RA&&CUR==='kitap')rdChunk(RA.id,RA.c+1,null)});
   BA.addEventListener('error',()=>{if(RA){const r=RA;rdStop();toast('Kayıtlı ses açılamadı; cihaz sesiyle okunuyor');SPB=$('#rdplay');const p=$(`#rdt p[data-p="${r.pi}"]`);if(p)speakLong(p.textContent)}})}
- RA.shown=null;BA.src='ab/'+nm+'.mp3';const off=Math.max(0,(ts[(p!=null?p:a)-a]||0)-.05);
+ RA.shown=null;BA.src='ab/'+(BAM.f&&BAM.f[nm]||nm)+'.mp3';const off=Math.max(0,(ts[(p!=null?p:a)-a]||0)-.05);
  const st=()=>{try{BA.currentTime=off}catch(e){}BA.play().catch(()=>{rdStop()})};
  if(off>0)BA.addEventListener("loadedmetadata",st,{once:true});else st();if(off>0)BA.load();
  try{if('mediaSession' in navigator&&window.MediaMetadata){const b=bookOf(id);navigator.mediaSession.metadata=new MediaMetadata({title:b?b.t:'TiloTalk',artist:'TiloTalk',album:b?b.l+' kitapları':''})}}catch(e){}
@@ -3580,7 +3621,7 @@ function rSettings(){const t=STB.some(x=>x[0]===S.ui.stab)?S.ui.stab:'ders';
  <div class="gl">Kelime kartları</div><div class="grp">${swR('emo','Kelime görselleri','Kartlarda ve kelime listesinde kelimenin resmini göster','spark','t-am')}</div>`;
  if(t==='ses'){const vs=[['holden','Doğal ses'],['device','Cihaz sesi'],...(TTS?[['claude','Claude sesi']]:[])];
   b=`<div class="gl">Seslendirme</div><div class="grp">${optR('voice','Ses','sound','t-co',vs)}${swR('auto','Otomatik seslendir','Kart açılınca kelimeyi oku','ear','t-sky')}<div class="sr2"><span class="ti t-am">${ic('bolt')}</span><span class="tx"><b>Konuşma hızı</b><small>${(+S.set.rate).toFixed(2).replace('.',',')}×</small></span><input class="rng" type="range" min="0.7" max="1.2" step="0.05" value="${S.set.rate}" data-k="rate" aria-label="Konuşma hızı"></div>${optR('acc','Aksan (cihaz sesi)','chat','t-lav',[['en-US','ABD'],['en-GB','İngiltere']])}</div>
-  <p class="muted" style="font-size:12.5px;margin:8px 6px">Doğal ses: 7200 kelime, 2000 günlük cümle, gramer örnekleri, diyaloglar ve kitaplar için kayıtlı ses. Telefon sessize alınsa da çalar. Kelime kartlarındaki örnek cümleler cihazın sesiyle okunur.</p>
+  <p class="muted" style="font-size:12.5px;margin:8px 6px">Doğal ses: bütün kelimeler, günlük cümleler, gramer örnekleri, diyaloglar ve kitaplar için kayıtlı ses. Telefon sessize alınsa da çalar. Kelime kartlarındaki örnek cümleler cihazın sesiyle okunur.</p>
   ${DICT&&DICT.ear?`<div class="gl">Mikrofon</div><div class="grp"><div class="sr2"><span class="ti t-co">${ic('mic')}</span><span class="tx"><b>TiloTalk mikrofonu</b><small>Sesini uygulamanın kendisi dinler ve anlar, ses kaydı telefonundan çıkmaz. Yalnızca konuşma sorusunda, sen söylerken açılır. O sırada iPhone ekranın üstünde bir mikrofon işareti gösterir; bu Apple’ın gizlilik işaretidir, uygulamalar kapatamaz.</small></span></div></div>`:''}
   <div class="gl">Efektler</div><div class="grp">${swR('sfx','Ses efektleri','','spark','t-am')}${swR('hap','Titreşim','','bolt','t-ok')}</div>`}
  if(t==='hesap')b=`<div class="gl">Profil</div><div class="grp"><div class="sr2"><span class="ti t-co">${ic('user')}</span><span class="tx"><b>Adın</b></span><input id="pname" class="search" style="width:52%;height:40px;padding-left:12px;background-image:none" maxlength="24" placeholder="Adını yaz" value="${esc(S.prof.name)}" aria-label="Adın"></div><button class="sr2" data-act="avpick"><span class="ti t-lav">${ic('brush')}</span><span class="tx"><b>Profil resmi</b><small>Fotoğrafını koy ya da karakter seç</small></span>${ic('next')}</button></div>
@@ -3645,7 +3686,7 @@ const ACT={
  open:b=>{wpClose();openWord(+b.dataset.i)},mark:b=>setMark(+b.dataset.i,+b.dataset.k),fav:b=>toggleFav(+b.dataset.i),
  ot:b=>{S.ui.ot=b.dataset.v;touch();save();refreshView()},dst:b=>{S.ui.dst=b.dataset.v;D.n=60;touch();save();refreshView()},dlv:b=>{S.ui.dlv=b.dataset.v;D.n=60;touch();save();refreshView()},
  dcat:b=>{S.ui.dcat=b.dataset.v;touch();save();refreshView();scGo(0)},dmore:()=>{D.n+=60;const d=$('#dl');if(d)d.innerHTML=wordRows();const m=$('#dmore');if(m)m.hidden=dFilter().length<=D.n},
- pcat:b=>{S.ui.pcat=b.dataset.v;PQ.n=60;touch();save();const p=$('#pl');if(p){p.innerHTML=phRows();$$('[data-act="pcat"]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}},pmore:()=>{PQ.n+=60;const p=$('#pl');if(p)p.innerHTML=phRows()},phok:b=>phOk(+b.dataset.k),
+ pcat:b=>phSel('pcat',b),plv:b=>phSel('plv',b),pmore:()=>{PQ.n+=60;const p=$('#pl');if(p)p.innerHTML=phRows()},phok:b=>phOk(+b.dataset.k),
  gopen:b=>{S.ui.gsel=b.dataset.id;GQ=null;touch();save();refreshView();scGo(0)},gback:()=>{S.ui.gsel='';GQ=null;touch();save();refreshView()},gquiz:b=>{const l=b.dataset.l,j=+b.dataset.j;if(l&&j>=0)startGr(l,j,'ogren',{c:+b.dataset.c||0,test:!!b.dataset.q})},glv:b=>{S.ui.glv=b.dataset.v;touch();save();refreshView()},
  pool:b=>{S.pool=b.dataset.p;touch();save();refreshView()},
  bl:b=>{S.ui.bl=b.dataset.v;touch();save();refreshView()},rdplay:()=>rdPlay(),book:b=>openBook(b.dataset.b),bookdone:b=>bookDone(b.dataset.b),rdsay:()=>rdSay(),wpadd:b=>{const i=+b.dataset.i;markList(i,1);save();toast('“Tekrar edeceğim” listesine eklendi');const x=b.querySelector('use');if(x)x.setAttribute('href','#i-check')},
@@ -3655,11 +3696,11 @@ const ACT={
  setv:b=>{const k=b.dataset.k;let v=b.dataset.v;if(/^\d+$/.test(v))v=+v;S.set[k]=v;touch();save();if(k==='theme')applySet();if(k==='voice'){stopSpeak();setTimeout(()=>speak('hello'),80)}refreshView()},
  lgme:()=>{const e=$('#lgme');if(e)e.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})},avpick:()=>avPick(),avset:b=>{S.prof.av=+b.dataset.v;if(S.prof.img){S.prof.img='';touchPic()}touch();save();closeSheet();top();refreshView()},
  export:()=>exportData(),import:()=>{SH=null;sheet(`${shX()}<h2 style="font-size:22px;font-weight:900">Yedekten yükle</h2><p class="muted">Yedek metnini yapıştır. Mevcut ilerlemenin yerine geçer.</p><textarea id="impT" aria-label="Yedek metni"></textarea><div class="btns"><button class="btn pri wide" data-act="doimport">Yükle</button></div>`)},
- doimport:()=>{try{const s=norm(JSON.parse($('#impT').value));if(!s.xp&&!s.stars&&!Object.keys(s.w).length)throw 0;S=s;if(S.dv!==6)toV6(S);if(!S.v8)toV8(S);ensure(S);if(!S.v9)toV9(S);wrMig();touchAll();save();applySet();top();closeSheet();toast('Yedek yüklendi');route()}catch(e){toast('Bu metin geçerli bir yedek değil')}},
+ doimport:()=>{try{const s=norm(JSON.parse($('#impT').value));if(!s.xp&&!s.stars&&!Object.keys(s.w).length)throw 0;S=s;upg();wrMig();touchAll();save();applySet();top();closeSheet();toast('Yedek yüklendi');route()}catch(e){toast('Bu metin geçerli bir yedek değil')}},
  lesreset:()=>confirmSheet('Ders ilerlemesi sıfırlansın mı?','Biten derslerin kayıtları silinir. Kelimeler, listeler ve toplam puanın kalır.','dolesreset','Sıfırla'),
- dolesreset:()=>{S.les8={};S.ui.lj={};touch();save();closeSheet();toast('Ders ilerlemesi sıfırlandı');refreshView()},
+ dolesreset:()=>{S.les8={};S.fw={};S.ui.lj={};buildOrder();touch();save();closeSheet();toast('Ders ilerlemesi sıfırlandı');refreshView()},
  reset:()=>confirmSheet('Tüm ilerleme sıfırlansın mı?','Listeler, puanlar, seri, dersler, lig ve rozetler silinir. Ayarların kalır. Geri alınamaz.','doreset','Evet, sıfırla'),
- doreset:()=>{const set=S.set,prof=S.prof;S=DEF();S.set=set;S.prof=prof;S.onb=1;S.v9=1;S.gd0=DAY();touchAll();visit();save();top();closeSheet();toast('İlerleme sıfırlandı');go('home')},
+ doreset:()=>{const set=S.set,prof=S.prof;S=DEF();S.set=set;S.prof=prof;S.onb=1;S.v9=1;S.gd0=DAY();buildOrder();PLS={};touchAll();visit();save();top();closeSheet();toast('İlerleme sıfırlandı');go('home')},
  livenew:()=>{if(FB&&FB.act&&FB.act.livenew)FB.act.livenew()},livejoin:()=>{if(FB&&FB.act&&FB.act.livejoin)FB.act.livejoin()}
 };
 /* buttons of a typing question must not steal the focus: the keyboard would close and the button would jump away */
@@ -3688,14 +3729,14 @@ document.addEventListener('keydown',e=>{const k=e.key;
  if(inQ&&G.q){const n=optKey(k);if(!G.q.done&&(G.q.opts||G.q.kind==='mc')&&n>=0){answerMC(n);return}if(!G.q.done&&G.q.kind==='ord'&&k==='Enter'){e.preventDefault();ordCheck();return}if(G.q.done&&(k==='Enter'||k===' ')){e.preventDefault();nextQ();return}if(G.q.kind==='ana'&&!G.q.done){if(k==='Backspace'){anaUndo();return}const t=G.q.tiles.findIndex(x=>!x.u&&x.c===k.toLowerCase());if(t>=0)anaPick(t)}}});
 /* ---------- boot ---------- */
 async function loadWords(){const r=await fetch('words6.json');if(!r.ok)throw new Error(String(r.status));const tot=+r.headers.get('content-length')||0;if(!r.body||!r.body.getReader)return r.json();
- const rd=r.body.getReader(),parts=[];let got=0;for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;const b=$('#bootBar');if(b)b.style.width=(tot?Math.min(100,got/tot*100):Math.min(96,got/31000))+'%'}
+ const rd=r.body.getReader(),parts=[];let got=0;for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;const b=$('#bootBar');if(b)b.style.width=(tot?Math.min(100,got/tot*100):Math.min(96,got/32000))+'%'}
  const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}return JSON.parse(new TextDecoder().decode(buf))}
 function initCaps(){
  use('tts').then(t=>{if(!t)return;TTS=t;try{t.onState(({state})=>spkFx(state==='speaking'))}catch(e){}refreshCaps()});
  use('dictation').then(d=>{if(!d)return;DICT=d;try{d.onPartial(({text})=>micHeard(text,false));d.onFinal(x=>micHeard(x.text,true,x));d.onState(({state,reason})=>micState(state,reason));if(d.onLevel){d.onLevel(micLv);d.onLoad(p=>{if(MIC&&MIC.wait){MIC.ld=p;micUI()}})}}catch(e){}refreshCaps()});
  use('sample').then(s=>{if(s)SAMPLE=s});
  initSync()}
-window.KS={plSeq:l=>plSeq(l),GR:()=>GR,get S(){return S},set S(v){S=ensure(norm(v))},get W(){return W},get G(){return G},set G(v){G=v},L6,LVN,LVIDX:()=>LVIDX,LORD:()=>LORD,esc,ic,fmt,shuffle,rnd,toast,sfx,buzz,confetti,save,touchAll,addStars,checkAch,speak,speakW,sayBtn,plain,distract,stars,mas,avImg,
+window.KS={plSeq:l=>plSeq(l),GR:()=>GR,get S(){return S},set S(v){S=ensure(norm(v));if(W.length)upg()},get W(){return W},get G(){return G},set G(v){G=v},L6,LVN,LVIDX:()=>LVIDX,LORD:()=>LORD,esc,ic,fmt,shuffle,rnd,toast,sfx,buzz,confetti,save,touchAll,addStars,checkAch,speak,speakW,sayBtn,plain,distract,stars,mas,avImg,
  set FB(v){FB=v},get FB(){return FB},refresh:()=>{ensure(S);applySet();renderDock();top();refreshView()},route,go,sheet,closeSheet,curLevel,get CUR(){return CUR},stat:k=>{S.st[k]=(S.st[k]||0)+1;touch();save();checkAch()}};
 rotFix();addEventListener('resize',rotFix);
 /* iPhone home-screen app: the system blurs a strip under the status bar, so headers start a little lower */
@@ -3709,10 +3750,9 @@ function greetTxt(){const h=new Date().getHours(),n=S.prof&&S.prof.name?', '+S.p
 async function start(data){
  S=loadLocal();if(data&&data.S&&data.S.v===2&&((data.S.stars||0)>=(S.stars||0)))S=norm(data.S);applySet();
  let d;try{d=await loadWords()}catch(e){const t=$('#bootTxt');if(t)t.textContent='Kelimeler yüklenemedi. Sayfayı yenilemeyi dene.';return}
- W=d.w;OM=d.om||[];
+ W=d.w;OM=d.om||[];WD={ord:d.ord,ol:d.ol,new:d.new};
  W.forEach((w,i)=>{const k=w[0].toLowerCase();if(!IDX.has(k))IDX.set(k,i)});
- LVIDX={};for(const l of L6)LVIDX[l]=[];W.forEach((w,i)=>{if(LVIDX[w[2]])LVIDX[w[2]].push(i)});buildOrder();
- if(S.dv!==6){toV6(S)}if(!S.v8)toV8(S);ensure(S);if(!S.v9)toV9(S);if(!S.gd0)S.gd0=DAY();wrMig();DNOW=DAY();saveLocal();
+ LVIDX={};for(const l of L6)LVIDX[l]=[];W.forEach((w,i)=>{if(LVIDX[w[2]])LVIDX[w[2]].push(i)});upg();if(!S.gd0)S.gd0=DAY();wrMig();DNOW=DAY();saveLocal();
  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
  const bt=$('#boot');if(bt)bt.remove();top();route();
  if(S.onb&&CUR==='home'){S.ui=S.ui||{};if(S.ui.gday!==DAY()){S.ui.gday=DAY();saveLocal();setTimeout(()=>{if(CUR==='home')tiloSay('wave',greetTxt(),2800)},900)}
