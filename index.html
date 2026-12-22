@@ -854,6 +854,60 @@ html.kbd .qp{min-height:80px;padding:10px 14px}
 @keyframes pnl{from{transform:translateY(100%)}to{transform:none}}
 .fbi{animation:fbi .34s cubic-bezier(.3,1.6,.5,1) .12s both}
 @keyframes fbi{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+/* streak flame */
+.flm{display:block;overflow:visible}
+.pill.fl{padding:0 11px 0 8px;gap:6px}
+.pill.fl .flm{height:25px;width:auto;flex:none}
+.pill.fl b,.srt{color:var(--fb)}
+:root[data-theme=night] .pill.fl b,:root[data-theme=night] .srt{color:var(--fa)}
+.pill.fl:active{transform:scale(.95)}
+.pill.fl.off .flm,.tlb.off .flm,.srb.off .flm{filter:grayscale(1);opacity:.5}
+.pill.fl.off b{color:var(--mut)!important}
+.tlb{background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--sh1);display:flex;align-items:center;gap:12px;text-align:left;min-width:0}
+:root[data-theme=night] .tlb{border:1px solid var(--line)}
+.tlb .flm{width:46px;height:46px;margin:-3px}
+.srs{text-align:center;padding-bottom:4px}
+.srb{width:158px;height:158px;margin:4px auto 0}
+.flm.big{width:100%;height:100%}
+.flm.big .fli{transform-box:fill-box;transform-origin:50% 100%;animation:flk 1.5s ease-in-out infinite}
+@keyframes flk{0%,100%{transform:scale(1)}30%{transform:scale(.95,1.07)}65%{transform:scale(1.05,.95)}}
+.srn{font-size:22px;font-weight:900;line-height:1.1;margin-top:6px}
+.srn b{font-size:44px;font-weight:900;letter-spacing:-1px}
+.srt{font-size:19px;font-weight:900;margin:4px 0 2px}
+.srp{background:var(--card2);border-radius:18px;padding:12px 14px 14px;margin:14px 0;font-size:14.5px;font-weight:700;text-align:left}
+.srp .bar{height:12px;margin-top:9px}
+.srg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.srf{border-radius:16px;padding:8px 2px 9px;background:var(--card);border:2px solid var(--line);min-width:0}
+.srf .flm{width:54px;height:54px;margin:0 auto 5px}
+.srf b{display:block;font-size:13px;font-weight:900;line-height:1.2}
+.srf small{display:block;font-size:11px;font-weight:800;color:var(--mut);line-height:1.2;margin-top:1px}
+.srf.lk .flm{filter:grayscale(1);opacity:.38}
+.srf.lk b,.srf.lk small{opacity:.75}
+.srf.now{border-color:var(--co);background:var(--col)}
+.srw{font-size:13px;margin-top:12px}
+.evo h2{font-size:26px;font-weight:900;margin-top:8px}
+.evo .srt{font-size:22px}
+.evo .btn{margin-top:18px;min-height:56px;font-size:17.5px;border-radius:20px}
+.evw{position:relative;width:210px;height:210px;margin:14px auto 0}
+.evw span{position:absolute;inset:0}
+.evr{position:absolute;inset:-26px;border-radius:50%;animation:evr .7s ease .72s both}
+.ev0{animation:ev0 .85s ease-in both}
+.ev1{animation:ev1 .7s cubic-bezier(.3,1.55,.5,1) .78s both}
+@keyframes ev0{0%{transform:scale(.72)}20%,50%{transform:scale(.72) rotate(-5deg)}35%,65%{transform:scale(.72) rotate(5deg)}85%{transform:scale(.95);opacity:1}to{transform:scale(.2);opacity:0}}
+@keyframes ev1{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}
+@keyframes evr{from{transform:scale(.3);opacity:0}to{transform:none;opacity:.75}}
+@media(prefers-reduced-motion:reduce){.ev0{display:none}.evr{opacity:.75}}
+@media(max-width:380px){.pill.fl{padding:0 9px 0 6px;gap:4px}.srf .flm{width:48px;height:48px}}
+/* the week row takes whatever room the pills leave */
+.top-in>.pill,.top-in>.av{flex:none}
+.week{container-type:inline-size;justify-content:center;gap:2px}
+.wd{flex:1 1 0;width:auto;min-width:0;max-width:28px}
+.wd i{width:min(20px,calc(100% - 3px));height:auto;aspect-ratio:1}
+.wd.on i::after{width:40%;height:40%}
+.wd em{font-style:normal}.wd u{display:none;text-decoration:none}
+@container (max-width:168px){.wd em{display:none}.wd u{display:block}.wd.now i{box-shadow:0 0 0 1.5px var(--bg),0 0 0 3px var(--col)}}
+.srz{margin:8px 0 0}
+.srz .pill{font-size:14px}
 
 </style>
 </head>
@@ -1666,7 +1720,7 @@ GR.sort((a,b)=>GORD.indexOf(a.id)-GORD.indexOf(b.id));
 
 /* ---------- state ---------- */
 const DEF=()=>({v:2,dv:6,v8:1,v9:1,xp:0,stars:0,sd:{},days:{},best:0,ach:{},w:{},g:{},pool:'ogrendik',mig:1,lm:1,
- ui:{lg:'A1',lt:'kelime',lj:{},ot:'kelime',pt:'genel',stab:'gorunum',dlv:'all',dst:'all',dcat:'',pcat:'all',gsel:'',bl:'A1',bk:''},vis:{},td:{d:0,ids:[]},wd:{},
+ ui:{lg:'A1',lt:'kelime',lj:{},ot:'kelime',pt:'genel',stab:'gorunum',dlv:'all',dst:'all',dcat:'',pcat:'all',gsel:'',bl:'A1',bk:''},vis:{},fl:0,td:{d:0,ids:[]},wd:{},
  st:{ans:0,ok:0,rev:0,spk:0,cmb:0,perfect:0,night:0,early:0,les:0,lesw:0,ph:0,gr:0,live:0,books:0,cards:0,lis:0,nhrow:0,nhbest:0,gorev:0,gard:0,frzu:0},
  les:{},les8:{},pl:{},dlg:{},ph:{},phq:{},gr:{},gd:{},gd0:0,books:{},frz:0,frzd:{},dq:{d:0,c:{},got:{}},gs:{d:0,n:0},
  hp:{n:5,t:0},unl:{A1:1},place:{done:0,lv:''},onb:0,wr:{on:''},skip:{lis:0,spk:0},
@@ -2043,8 +2097,8 @@ function shield(t,cls=''){const d=Math.min(5,Math.floor(t/3)),[nm,c]=LEAG[d],r=R
 /* ---------- top bar + dock ---------- */
 const WDN=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
 function top(){if(!S)return;const el=$('#topIn');if(!el)return;const t=DAY(),ws=weekStart(t);
- let wk='';for(let k=0;k<7;k++){const d=ws+k,on=S.days[d]>0,fz=!on&&S.frzd[d];wk+=`<span class="wd${on?' on':''}${fz?' fz':''}${d===t?' now':''}"><i></i>${WDN[k]}</span>`}
- el.innerHTML=`<span class="pill fl" title="Günlük seri">${ic('flame')}<b>${streak()}</b></span><div class="week" aria-label="Bu haftaki girişlerin">${wk}</div>${S.frz?`<span class="pill fz" title="Seri koruması">${ic('snow')}${S.frz}</span>`:''}<span class="pill st" title="Yıldız">${ic('star')}<b>${fmt(S.stars)}</b></span><a class="av" href="#ayarlar" aria-label="Ayarlar">${avImg(S.prof.av)}<span class="avg9">${ic('gear')}</span></a>`}
+ let wk='';for(let k=0;k<7;k++){const d=ws+k,on=S.days[d]>0,fz=!on&&S.frzd[d];wk+=`<span class="wd${on?' on':''}${fz?' fz':''}${d===t?' now':''}"><i></i><em>${WDN[k]}</em><u aria-hidden="true">${WDN[k][0]}</u></span>`}
+ el.innerHTML=`${flPill()}<div class="week" aria-label="Bu haftaki girişlerin">${wk}</div><span class="pill st" title="Yıldız">${ic('star')}<b>${fmt(S.stars)}</b></span><a class="av" href="#ayarlar" aria-label="Ayarlar">${avImg(S.prof.av)}<span class="avg9">${ic('gear')}</span></a>`}
 const TABS=[['home','Ana Sayfa','home'],['ogren','Öğren','cards'],['oyunlar','Oyunlar','dice'],['kitaplar','Kitaplar','book'],['lig','Lig','trophy'],['profil','Profilim','user']];
 const TABOF={home:'home',ogren:'ogren',oyunlar:'oyunlar',kitaplar:'kitaplar',lig:'lig',profil:'profil',ayarlar:'profil',tekrar:'home',liste:'ogren',kitap:'kitaplar',canli:'oyunlar'};
 function renderDock(){const d=$('#dock');if(!d)return;const on=TABOF[CUR]||'';d.innerHTML=TABS.map(([id,n,i])=>`<a href="#${id}" class="${on===id?'on':''}" ${on===id?'aria-current="page"':''}>${ic(i)}<span>${n}</span></a>`).join('')}
@@ -2393,6 +2447,46 @@ function grTest(){const t=G.topic,qs=t.q.slice(0,8).map((x,k)=>grQ(t,k,k<3?'Kola
  pk.forEach(([e,tr])=>qs.push(mkOrd(e,tr,{tag:'Zor'})));while(qs.length<10&&t.q.length>qs.length)qs.push(grQ(t,qs.length%t.q.length,'Zor'));
  G.qs=qs;G.phase='test';resPre();G.qi=0;G.q=qs[0];G.k=0;G.ok=0;G.bad=0;G.combo=0}
 
+/* ---------- streak flame: grows at 1, 2, 3 weeks, 1, 3, 6 months and 1 year ---------- */
+/* d = days, l = label, n = name, h = halo, a/b = body gradient (top, bottom), i = inner flame, c = core, p = body path */
+const FLM=[
+ {v:'20 20 32 42',d:1,l:'Başlangıç',n:'Kıvılcım',h:'#ffd9c7',a:'#ffa56b',b:'#ff7a55',i:'#ffd08a',c:'#fff6e2',p:'M37 22c1 9 12 13 12 25a13 13 0 0 1-26 0c0-7 4-10 6-16 2 3 3 5 5 6 3-4 4-9 3-15z',k:[36,57,.56]},
+ {v:'16 10 40 56',d:7,l:'1 hafta',n:'Alev',h:'#ffcbb8',a:'#ff8f4d',b:'#ff5a4a',i:'#ffc15e',c:'#fff4d6',p:'M38 12c1 12 16 18 16 34a18 18 0 0 1-36 0c0-9 5-14 7-22 3 3 5 6 6 9 5-5 8-12 7-21z',k:[36,61,.58]},
+ {v:'13 5 46 62',d:14,l:'2 hafta',n:'Harlı alev',h:'#ffe3a6',a:'#ffc02e',b:'#ff7a1a',i:'#ffe27a',c:'#fffbe6',p:'M36 7c2 10 10 14 12 22 2-2 3-5 3-9 5 7 7 15 6 23a21 21 0 0 1-42 0c-1-8 1-16 6-23 0 4 1 7 3 9 2-8 10-12 12-22z',k:[36,62,.56]},
+ {v:'12 3 48 65',d:21,l:'3 hafta',n:'Kor alev',h:'#ffc4de',a:'#ff6fae',b:'#d92b7f',i:'#ff9fcb',c:'#fff0f7',p:'M39 5c0 9 4 12 8 17 2-2 3-4 3-7 6 8 9 17 8 26a22 22 0 0 1-44 2c-1-6 0-10 3-14 1 2 2 3 4 4-1-13 11-16 18-28z',k:[36,63,.55],x:'sp'},
+ {v:'10 1 52 65',d:30,l:'1 ay',n:'Mor alev',h:'#dccdff',a:'#a98bff',b:'#6a3fe0',i:'#cdb6ff',c:'#f7f2ff',p:'M36 3c1 9 8 13 11 20 3-3 4-7 4-12 7 8 10 19 9 30a24 24 0 0 1-48 0c-1-11 2-22 9-30 0 5 1 9 4 12 3-7 10-11 11-20z',k:[36,64,.55],x:'sp2'},
+ {v:'10 0 52 66',d:90,l:'3 ay',n:'Yıldızlı alev',h:'#bfe6ff',a:'#4fc4ff',b:'#1668e0',i:'#9be2ff',c:'#f0fbff',p:'M38 2c-1 8 4 11 7 16 2-2 3-5 3-9 4 4 6 8 7 13 1-1 2-3 2-5 4 8 5 16 4 24a25 25 0 0 1-50 0c-1-8 0-16 4-24 0 2 1 4 2 5 1-5 3-9 7-13 0 3 1 5 2 7 5-4 9-8 12-14z',k:[36,64,.55],x:'star'},
+ {v:'3 3 66 57',d:180,l:'6 ay',n:'Kanatlı alev',h:'#b9f3dc',a:'#3fdca4',b:'#0b8f78',i:'#a4f5d3',c:'#f1fff9',p:'M36 5c1 8 7 12 9 18 3-3 4-6 4-10 5 7 7 16 6 26a19.500 19.500 0 0 1-38 0c-1-10 1-19 6-26 0 4 1 7 4 10 2-6 8-10 9-18z',k:[36,56,.55],x:'wing'},
+ {v:'3 0 66 63',d:365,l:'1 yıl',n:'Efsane alev',h:'#ffe9a8',a:'#ffd23d',b:'#ff3d6e',i:'#ffe98c',c:'#ffffff',p:'M36 15c1 7 7 10 9 16 3-2 4-5 4-9 5 6 7 13 6 21a19.500 19.500 0 0 1-38 0c-1-8 1-15 6-21 0 4 1 7 4 9 2-6 8-9 9-16z',k:[36,60,.55],x:'king'}];
+const flStage=n=>{let k=0;FLM.forEach((f,i)=>{if(n>=f.d)k=i});return k};
+let FLID=0;
+function flame(k,cls='',sm){const f=FLM[k],id='fl'+(++FLID),[cx,by,s]=f.k,st4='M0-5.500 1.500-1.500 5.500 0 1.500 1.500 0 5.500-1.500 1.500-5.500 0-1.500-1.500z';
+ const at=(x,y,r,c)=>`<path d="${st4}" transform="translate(${x} ${y}) scale(${r})" fill="${c}"/>`,dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+ let bk='',fr='';
+ if(f.x==='sp'&&!sm)fr=dot(12,17,2.600,f.a)+dot(61,10,2,f.a)+dot(7,29,1.700,f.i);
+ if(f.x==='sp2'&&!sm)fr=dot(9,14,2.600,f.a)+dot(63,14,2.600,f.a)+dot(5,27,1.700,f.i)+dot(67,27,1.700,f.i);
+ if(f.x==='star'&&!sm)fr=at(8,16,1,'#ffd24a')+at(64,16,1,'#ffd24a')+at(5,33,.6,f.i)+at(67,33,.6,f.i);
+ const wing=(c1,c2)=>`${[1,-1].map(m=>`<g transform="translate(36 0) scale(${sm?m*.8:m} ${sm?.96:1})"><path d="M14 44C15 28 24 17 39 13c1 7-1 12-5 16 2 0 3 1 4 2-2 6-5 9-10 11 2 0 3 1 4 2-4 6-11 9-19 7z" fill="${c1}" stroke="${c1}" stroke-width="2" stroke-linejoin="round"/><path d="M20 34c3-6 7-10 13-13M20 42c4-3 7-5 11-7" fill="none" stroke="${c2}" stroke-width="2" stroke-linecap="round" opacity=".85"/></g>`).join('')}`;
+ if(f.x==='wing')bk=wing('#7be8c4','#fff');
+ if(f.x==='king'){bk=wing('#ffc53a','#fff3c4');fr=`<path d="M25 15l-2-12 7 5 6-7 6 7 7-5-2 12z" fill="#ffc21f" stroke="#fff" stroke-width="1.600" stroke-linejoin="round"/>`+dot(36,11,1.900,'#ff3d6e')+(sm?'':at(4,6,.8,'#ffc21f')+at(68,6,.8,'#ffc21f')+at(12,60,.55,'#ffc21f')+at(60,60,.55,'#ffc21f'))}
+ return `<svg class="flm ${cls}" viewBox="${sm?f.v:f.x==='wing'||f.x==='king'?'-6 -3 84 76':'-1 -3 74 74'}"${sm?` style="aspect-ratio:${f.v.split(' ').slice(2).join('/')}"`:''} aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${f.a}"/><stop offset="1" stop-color="${f.b}"/></linearGradient></defs>${bk}${sm?'':`<path d="${f.p}" fill="${f.h}" stroke="${f.h}" stroke-width="7" stroke-linejoin="round"/>`}<path d="${f.p}" fill="url(#${id})"/><g class="fli"><path d="${f.p}" fill="${f.i}" transform="translate(${cx} ${by}) scale(${s}) translate(${-cx} ${-(k===0?60:k===1?64:k===6?59:k===7?62:65)})"/>${f.x==='star'?`<path d="M36 ${by-21}l2.900 6 6.600.900-4.800 4.600 1.200 6.500-5.900-3.100-5.900 3.100 1.200-6.500-4.800-4.600 6.600-.900z" fill="#fff" stroke="#fff" stroke-width="1.500" stroke-linejoin="round"/>`:`<path d="M36 ${by-19}c4 5 7 8 7 12a7 7 0 0 1-14 0c0-4 3-7 7-12z" fill="${f.c}" transform="translate(0 ${k===0?1:0})"/>`}</g>${fr}</svg>`}
+/*UI*/
+const flV=k=>`--fa:${FLM[k].a};--fb:${FLM[k].b}`;
+const flPill=()=>{const n=streak(),k=flStage(n);return `<button class="pill fl${n?'':' off'}" style="${flV(k)}" data-act="seri" aria-label="Günlük serin ${n} gün, ayrıntıları aç">${flame(k,'',1)}<b>${n}</b></button>`};
+const flDays=k=>k?FLM[k].l:'1. gün';
+function seriSheet(){SH=null;const n=streak(),k=n?flStage(n):0,nx=FLM[k+1],b=Math.max(S.best,n),t=act(DAY());
+ const from=k?FLM[k].d:0,pc=nx?Math.round((n-from)/(nx.d-from)*100):100;
+ sheet(`${shX()}<div class="srs"><div class="srb ${n?'':'off'}">${flame(k,'big')}</div><div class="srn"><b>${n}</b> günlük seri</div><p class="srt" style="${flV(k)}">${n?FLM[k].n:'Alevin seni bekliyor'}</p>
+  <p class="muted">${!n?'Bugün bir soru cevapla, ilk kıvılcımı yak.':t?'Bugün tamam, alevin yanıyor.':'Bugün bir soru cevapla, serin sürsün.'}</p><p class="srz"><span class="pill fz">${ic('snow')}Seri koruması ${S.frz}/2</span></p>
+  ${nx?`<div class="srp"><div class="row sp"><span>Sıradaki: <b>${nx.n}</b></span><b>${nx.d-n} gün kaldı</b></div><div class="bar"><i style="width:${Math.max(3,pc)}%;background:linear-gradient(90deg,${FLM[k].a},${nx.b})"></i></div></div>`:'<div class="srp" style="text-align:center"><b>En güçlü aleve ulaştın!</b></div>'}
+  <div class="srg">${FLM.map((f,j)=>`<div class="srf ${b>=f.d?'':'lk'} ${n&&j===k?'now':''}">${flame(j)}<b>${flDays(j)}</b><small>${f.n}</small></div>`).join('')}</div>
+  <p class="muted srw">En uzun serin ${b} gün.<br>Koruma, kaçırdığın bir günü kurtarır. Seri bozulursa alev kıvılcıma döner, yeniden büyütebilirsin.</p></div>`)}
+/* the flame has grown since the last visit to a normal page: celebrate it there, never in the middle of a lesson */
+function flCheck(){if(!S||!S.onb||IMM.includes(CUR)||!$('#sheet').hidden)return;const n=streak(),k=n?flStage(n):0,o=S.fl||0;if(k===o)return;S.fl=k;touch();save();if(k<o)return;
+ SH=null;const f=FLM[k],nx=FLM[k+1];
+ sheet(`<div class="srs evo"><div class="evw"><i class="evr" style="background:radial-gradient(circle,${f.h} 0,transparent 68%)"></i><span class="ev0">${flame(o,'big')}</span><span class="ev1">${flame(k,'big')}</span></div><h2>Alevin evrimleşti!</h2><p class="srt" style="${flV(k)}">${f.n}</p><p class="muted">${f.l} boyunca serini korudun. ${nx?`Sıradaki alev ${nx.l} sonunda: ${nx.n}.`:'Bundan büyüğü yok, sen bir efsanesin.'}</p><button class="btn pri wide" data-act="closesheet">Devam</button></div>`);
+ setTimeout(()=>{sfx('lvl');buzz(30);confetti()},RM?0:750)}
+
 /* ---------- first run: avatar + name, then placement test or start from zero ---------- */
 let OB={step:1,av:-1,name:''};
 function rOnb(){if(OB.step===1)return `<div class="onb">
@@ -2702,7 +2796,7 @@ function rProfile(){const l=topLv(),active=Object.keys(S.days).filter(d=>S.days[
  const head=`<div class="ph"><button class="pav" data-act="avpick" aria-label="Profil resmini değiştir">${avImg(S.prof.av)}<span class="ed">${ic('pen')}</span></button><div class="grow"><h2>${esc(S.prof.name||'Kelime avcısı')}</h2><div class="lvn">${lvImg(l)}<span>${l} · ${LVN[l]}</span></div><div class="sm">${tierName(S.lg.t)} Ligi · ${active} gün aktif · ${got} rozet</div></div><button class="ib sm" data-act="go" data-h="ayarlar" aria-label="Ayarlar">${ic('gear')}</button></div>`;
  return head+pStats()+pQuest()+pLevels()+pWard()+pBadges()}
 function pStats(){const acc=S.st.ans?Math.round(S.st.ok/S.st.ans*100):0;
- return `<div class="tl4" style="margin-top:14px"><div><span class="ti t-am">${ic('star')}</span><span><b>${fmt(S.stars)}</b><span>yıldız</span></span></div><div><span class="ti t-co">${ic('flame')}</span><span><b>${streak()}</b><span>gün seri</span></span></div><div><span class="ti t-ok">${ic('check')}</span><span><b>${fmt(learnedN())}</b><span>kelime</span></span></div><div><span class="ti t-sky">${ic('play')}</span><span><b>${fmt(S.st.les)}</b><span>ders</span></span></div><div><span class="ti t-lav">${ic('chat')}</span><span><b>${fmt(phN())}</b><span>cümle</span></span></div><div><span class="ti t-am">${ic('abc')}</span><span><b>${grN(60)}</b><span>gramer konusu</span></span></div></div>
+ return `<div class="tl4" style="margin-top:14px"><div><span class="ti t-am">${ic('star')}</span><span><b>${fmt(S.stars)}</b><span>yıldız</span></span></div><button class="tlb${streak()?'':' off'}" data-act="seri"><span class="ti">${flame(flStage(streak()))}</span><span><b>${streak()}</b><span>gün seri</span></span></button><div><span class="ti t-ok">${ic('check')}</span><span><b>${fmt(learnedN())}</b><span>kelime</span></span></div><div><span class="ti t-sky">${ic('play')}</span><span><b>${fmt(S.st.les)}</b><span>ders</span></span></div><div><span class="ti t-lav">${ic('chat')}</span><span><b>${fmt(phN())}</b><span>cümle</span></span></div><div><span class="ti t-am">${ic('abc')}</span><span><b>${grN(60)}</b><span>gramer konusu</span></span></div></div>
  <div class="card" style="margin-top:12px"><div class="row sp"><span class="lbl">Doğruluk</span><b>%${acc}</b></div><div class="bar" style="margin-top:8px"><i style="width:${acc}%;background:var(--ok)"></i></div><p class="muted" style="font-size:13px;margin-top:6px">${fmt(S.st.ok)} doğru / ${fmt(S.st.ans)} cevap · en uzun kombo ${S.st.cmb||0}</p></div>`}
 function pQuest(){const d=dqToday(),qs=dqList();
  return `<h3 class="h2">Bugünün görevleri</h3><div class="card"><div class="qs">${qs.map(q=>{const v=Math.min(q.goal,dqVal(q)),ok=v>=q.goal;return `<div class="q1 ${ok?'done':''}"><span class="ti ${ok?'t-ok':q.tone}">${ic(ok?'check':q.ic)}</span><div class="tx"><b>${q.n}</b><div class="bar"><i style="width:${v/q.goal*100}%"></i></div></div><small>${v}/${q.goal}</small></div>`}).join('')}</div>
@@ -2776,7 +2870,7 @@ function route(){const raw=(location.hash||'#home').slice(1),parts=raw.split('/'
  if(r!=='kitap'&&BA&&!BA.paused)rdStop();
  if(!IMM.includes(r)&&G){stopTimers();G=null}
  const prev=CUR;CUR=r;wpClose();if(!$('#sheet').hidden){$('#sheet').hidden=true;document.body.style.overflow='';SH=null}
- document.documentElement.classList.toggle('imm',IMM.includes(r));renderDock();refreshView();if(prev!==r||r==='kitap')scGo(0)}
+ document.documentElement.classList.toggle('imm',IMM.includes(r));renderDock();refreshView();if(prev!==r||r==='kitap')scGo(0);setTimeout(flCheck,650)}
 const onRes=()=>document.documentElement.classList.toggle('onres',!!$('#view .res'));
 function refreshView(){const v=$('#view');if(!v||!S)return;v.innerHTML=ROUTES[CUR]();v.className='view';onRes();after()}
 function rerender(){const v=$('#view');if(!v||!S)return;v.innerHTML=ROUTES[CUR]();onRes();after()}
@@ -2788,7 +2882,7 @@ addEventListener('pagehide',flush);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();else if(S&&W.length){visit();top()}});
 /* ---------- actions ---------- */
 const ACT={
- home:()=>{stopTimers();G=null;go('home')},go:b=>go(b.dataset.h),closesheet:()=>closeSheet(),
+ home:()=>{stopTimers();G=null;go('home')},go:b=>go(b.dataset.h),closesheet:()=>closeSheet(),seri:()=>seriSheet(),
  lvl:b=>{S.ui.lg=b.dataset.l;touch();save();sfx('tap');refreshView()},
  lesj:b=>{const t=ltype(),l=curLevel(),n=ltN(t,l),j=ltSel(t,l)+(+b.dataset.d);if(j<0||j>=n)return;if(+b.dataset.d>0&&!ltOpen(t,l,j)){buzz(30);toast(lvUnlocked(l)?'Önce “'+ltTitle(t,l,j-1)+'” bitmeli':l+' seviyesi kilitli');return}S.ui.lj[ljKey(t,l)]=j;touch();save();refreshView()},
  play:()=>{const t=ltype(),l=curLevel();ltStart(t,l,ltSel(t,l))},ltsw:b=>{S.ui.lt=b.dataset.v;touch();save();sfx('tap');refreshView()},
