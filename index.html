@@ -3618,21 +3618,30 @@ function rBooks(){if(!BK){loadBooks().then(()=>{if(CUR==='kitaplar')refreshView(
  <div class="seg" role="tablist" style="margin-bottom:14px">${L6.map(x=>`<button role="tab" data-act="bl" data-v="${x}" aria-pressed="${x===l}">${x}</button>`).join('')}</div>
  <p class="muted" style="font-size:14px;margin:0 4px 12px">${LVN[l]} seviyesi · altı çizili kelimelere dokun, anlamı hemen çıksın</p>
  <div class="bg">${bs.map(b=>{const p=bookProg(b),d=S.books[b.id]&&S.books[b.id].d;return `<button class="bk" data-act="book" data-b="${b.id}"><span class="cv"><img src="img/b/${b.id}.webp" alt="" loading="lazy">${d?`<span class="done">${ic('check')}</span>`:''}${p&&!d?`<span class="pg"><i style="width:${p}%"></i></span>`:''}</span><b>${esc(b.t)}</b><small>${esc(b.tt)} · ~${Math.max(5,Math.round(b.n/150))} dk</small></button>`}).join('')}</div>`}
-/* lemma lookup for tap-to-translate */
-function lemma(t){let w=t.toLowerCase().replace(/[’]/g,"'");if(IDX.has(w))return IDX.get(w);if(IRR[w]&&IDX.has(IRR[w]))return IDX.get(IRR[w]);
- w=w.replace(/'s$|'re$|'ll$|'ve$|'d$|n't$/,'');if(IDX.has(w))return IDX.get(w);
- const c=[];if(w.endsWith('ies'))c.push(w.slice(0,-3)+'y');if(w.endsWith('es'))c.push(w.slice(0,-2));if(w.endsWith('s'))c.push(w.slice(0,-1));
- if(w.endsWith('ied'))c.push(w.slice(0,-3)+'y');if(w.endsWith('ed')){c.push(w.slice(0,-2),w.slice(0,-1));if(/(.)\1ed$/.test(w))c.push(w.slice(0,-3))}
- if(w.endsWith('ing')){c.push(w.slice(0,-3),w.slice(0,-3)+'e');if(/(.)\1ing$/.test(w))c.push(w.slice(0,-4))}
- if(w.endsWith('er')){c.push(w.slice(0,-2),w.slice(0,-1));if(/(.)\1er$/.test(w))c.push(w.slice(0,-3))}if(w.endsWith('est')){c.push(w.slice(0,-3),w.slice(0,-2))}
- if(w.endsWith('ly')){c.push(w.slice(0,-2));if(w.endsWith('ily'))c.push(w.slice(0,-3)+'y')}
+/* tap-to-translate: which dictionary entry a word of a story belongs to.
+   LX: forms whose own entry would be the wrong one here (found is "kurmak" there) or that have none; '' = no meaning rather than a wrong one */
+const LX=Object.assign(Object.create(null),{found:'find',arms:'arm',left:'leave',thought:'think',standing:'stand',trying:'try',fixed:'fix',failed:'fail',agreed:'agree',written:'write',known:'know',being:'be',broke:'break',expected:'expect',given:'give',mixed:'mix',removed:'remove',passing:'pass',combined:'combine',damaging:'damage',damaged:'damage',spoken:'speak',paid:'pay',lay:'lie',used:'use',closed:'close',moving:'move',connected:'connect',developed:'develop',prepared:'prepare',means:'mean',filling:'fill',revealing:'reveal',living:'live',lives:'live',leaves:'leaf',
+ chosen:'choose',shown:'show',drawn:'draw',forgotten:'forget',sung:'sing',woven:'weave',knelt:'kneel',crept:'creep',thrown:'throw',flown:'fly',lain:'lie',rebuilt:'rebuild',overheard:'overhear',grandchildren:'grandchild',calves:'calf',fishermen:'fisherman',"won't":'will',"can't":'can',according:'according to',
+ colour:'color',colours:'color',coloured:'color',colourful:'colorful',neighbour:'neighbor',neighbours:'neighbor',practised:'practice',apologised:'apologize',analysed:'analyze',analysing:'analyze',organisers:'organizer',organised:'organize',organisation:'organization',organisations:'organization',jewellery:'jewelry',scrutinised:'scrutinize',metre:'meter',metres:'meter',realised:'realize',
+ wound:'',mating:'',stretcher:'',widower:'',tanker:''});
+/* the text just before the word (and for "used to" the one after it) decides: "my team lost" is kaybetmek, "we were lost" is kaybolmuş */
+const LC=Object.assign(Object.create(null),{lost:[/\b(had|had not|team|you|she|they)$/,'lose'],covered:[/(\bit|realised,)$/,'cover'],hidden:[/\bhave$/,'hide'],broken:[/\b(had|had not been)$/,'break'],rose:[/(\b(sun|shape|that|Okoro)|slowly,)$/,'rise'],thought:[/\bhuman$/,'thought'],paid:[/\ba$/,'paid'],lives:[/\b(our|their|and)$/,'life'],living:[/\b(small|the)$/,'living room'],crossing:[/\bferries$/,'cross'],painting:[/\b(while|to|started|stopped)$/,'paint']});
+function lemma(t,b='',a=''){const g=x=>IDX.has(x)?IDX.get(x):-1;let w=t.toLowerCase().replace(/[’]/g,"'");if(w==='used'&&/^ to\b/.test(a))return g('used to');
+ for(const s of [w,w.replace(/'(s|re|ll|ve|d|m)$|n't$/,'')]){const c=LC[s];if(c&&c[0].test(b))return g(c[1]);if(s in LX)return LX[s]?g(LX[s]):-1;if(IDX.has(s))return IDX.get(s);if(IRR[s]&&IDX.has(IRR[s]))return IDX.get(IRR[s]);w=s}
+ /* cared: care before car; stopped: stop; added: add before ad */
+ const c=[],e=(n,d='')=>w.slice(0,-n)+d,D=/(.)\1(ed|ing|er|est)$/.test(w);
+ if(/ies$/.test(w))c.push(e(3,'y'));if(/s$/.test(w))c.push(e(1));if(/es$/.test(w))c.push(e(2));if(/ied$/.test(w))c.push(e(3,'y'));
+ if(/ed$/.test(w))c.push(...(D?[e(2),e(3)]:[e(1),e(2)]));
+ if(/ing$/.test(w))c.push(...(D?[e(3),e(4)]:[e(3,'e'),e(3)]));
+ if(/(er|est)$/.test(w)){const n=/er$/.test(w)?2:3;c.push(...(D?[e(n),e(n+1)]:[e(n),e(n-1)]));if(/i(er|est)$/.test(w))c.push(e(n+1,'y'))}
+ if(/ily$/.test(w))c.push(e(3,'y'));if(/ly$/.test(w))c.push(e(2));
  for(const x of c)if(x.length>1&&IDX.has(x))return IDX.get(x);return -1}
 /* underlined words: at or above the book's level; in A1 books everything but the most basic and the small function words */
 const FNP=new Set(['e','zm','b','t','y']);
 function isKey(i,bl){const wl=L6.indexOf(W[i][2]),b=L6.indexOf(bl);if(b===0)return wl>0||i>=350&&!FNP.has(W[i][3]);return wl>=b}
 /* every spoken word is a .ru (the reading voice lights it up); known words inside are .w (tap for the meaning) */
-function paraHTML(p,bl,pi){const w=u=>{let o='',k=0;u.replace(/[A-Za-z]+(?:['’][A-Za-z]+)?/g,(m,x)=>{const i=lemma(m);o+=esc(u.slice(k,x))+(i<0?esc(m):`<span class="w${isKey(i,bl)?' k':''}" data-i="${i}">${esc(m)}</span>`);k=x+m.length});return o+esc(u.slice(k))};
- return `<p data-p="${pi}">`+p.split(/(\s+|[—–])/).map(u=>/[A-Za-z0-9]/.test(u)?`<span class="ru">${w(u)}</span>`:esc(u)).join('')+'</p>'}
+function paraHTML(p,bl,pi){let n=0;const w=u=>{let o='',k=0;u.replace(/[A-Za-z]+(?:['’][A-Za-z]+)?/g,(m,x)=>{const q=n+x,i=lemma(m,p.slice(Math.max(0,q-24),q).trim(),p.slice(q+m.length,q+m.length+4));o+=esc(u.slice(k,x))+(i<0?esc(m):`<span class="w${isKey(i,bl)?' k':''}" data-i="${i}">${esc(m)}</span>`);k=x+m.length});n+=u.length;return o+esc(u.slice(k))};
+ return `<p data-p="${pi}">`+p.split(/(\s+|[—–])/).map(u=>/[A-Za-z0-9]/.test(u)?`<span class="ru">${w(u)}</span>`:(n+=u.length,esc(u))).join('')+'</p>'}
 function openBook(id){loadBooks().then(()=>{if(!bookOf(id))return;BKR={id};go('kitap/'+id)}).catch(()=>toast('Kitap yüklenemedi'))}
 let BKR=null;
 function rReader(){const id=(BKR&&BKR.id)||location.hash.split('/')[1],b=bookOf(id);if(!b){if(!BK){loadBooks().then(()=>{if(CUR==='kitap')refreshView()});return '<p class="empty">Yükleniyor…</p>'}return rBooks()}
