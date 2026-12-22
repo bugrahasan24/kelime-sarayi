@@ -613,8 +613,9 @@ html.imm main{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:c
 .hero9 .ltsw button{height:36px;padding:0 12px;border-radius:999px;background:rgb(255 255 255/.2);color:#fff;font-weight:900;font-size:14px;display:inline-flex;align-items:center;gap:6px}
 .hero9 .ltsw button .i{width:17px;height:17px}
 .hero9 .ltsw button[aria-pressed=true]{background:#fff;color:var(--hc);box-shadow:0 3px 0 rgb(0 0 0/.12)}
-.hero9 .htx{min-height:120px;padding-right:112px}
-.hero9 .htilo{position:absolute;right:-12px;top:-8px;width:128px;height:128px;pointer-events:none;animation:tbob 3.4s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgb(0 0 0/.18))}
+.hero9 .htx{min-height:130px;padding-right:120px}
+/* the shared frame of the clothes leaves room for hats above and wings at the sides: 147px shows Tilo as big as 128px did before */
+.hero9 .htilo{position:absolute;right:-19px;top:-10px;width:147px;height:147px;pointer-events:none;animation:tbob 3.4s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgb(0 0 0/.18))}
 .hero9 .lbl{color:rgb(255 255 255/.88);margin-top:4px}
 .hero9 h2{font-size:23px;font-weight:900;margin:2px 0 0;line-height:1.2;letter-spacing:-.2px}
 .hero9 .sub{font-size:14px;opacity:.93;margin-top:3px;line-height:1.35}
@@ -725,7 +726,7 @@ html.imm main{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:c
 .achs9,.ward{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .ach9,.wi{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;background:var(--card);border-radius:18px;padding:10px 6px 10px;box-shadow:var(--sh1);color:var(--ink);border:2px solid transparent}
 .ach9 img{width:66px;height:66px;object-fit:contain}
-.wi img{width:80px;height:80px;object-fit:contain}
+.wi img{width:94px;height:94px;margin:-8px 0 0;object-fit:contain}
 .ach9 b,.wi b{font-size:13px;font-weight:900;line-height:1.2;margin-top:2px}
 .ach9 small,.wi small{font-size:11px;color:var(--mut);line-height:1.25;font-weight:700}
 .ach9.lock img,.wi.lock img{filter:grayscale(1);opacity:.35}
@@ -740,7 +741,7 @@ html.imm main{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:c
 .rdpl.on{background:var(--ink);color:var(--bg)}
 .rd .txt p{transition:background .3s,box-shadow .3s;border-radius:12px}
 .rd .txt p.rdon{background:color-mix(in srgb,var(--co) 13%,transparent);box-shadow:0 0 0 7px color-mix(in srgb,var(--co) 13%,transparent)}
-@media (max-width:360px){.hero9 .htx{padding-right:92px}.hero9 .htilo{width:108px;height:108px}.hero9 .ltsw button{padding:0 10px;font-size:13px}}
+@media (max-width:360px){.hero9 .htx{min-height:118px;padding-right:100px}.hero9 .htilo{width:124px;height:124px;top:-8px}.hero9 .ltsw button{padding:0 10px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){.hero9 .htilo{animation:none}}
 #shBody .mas.big{width:132px;height:132px;margin:0 auto 4px;display:block;position:static}
 .msgs>*{scroll-margin-bottom:100px}
@@ -1107,7 +1108,7 @@ html.ios.rot .srh{padding-top:10px}
 @media(max-width:380px){.srx .num{font-size:70px}.srx .srb{width:136px;height:136px}.gn{width:38px}.gn .flm{height:36px}.gl1{margin-top:15px}.srrow>img{width:72px;height:72px}.srrow{gap:11px;padding:12px}.srst>div{padding:9px 7px;gap:7px}.srst small{font-size:11.5px}}
 /* ================= wardrobe ================= */
 .wnx{display:flex;align-items:center;gap:14px;padding:10px 16px 10px 10px}
-.wnx img{width:92px;height:92px;object-fit:contain;flex:none}
+.wnx img{width:104px;height:104px;margin:-8px 0 0;object-fit:contain;flex:none}
 .wnx small{display:block;font-size:13px;font-weight:800;color:var(--mut)}
 .wnx .grow>b{display:block;font-size:19px;font-weight:900;line-height:1.2}
 .wnx .bar{height:12px;margin:8px 0 6px}
@@ -1117,6 +1118,7 @@ html.ios.rot .srh{padding-top:10px}
 .wgl{margin:16px 4px 8px}
 .wc9{display:inline-flex;align-items:center;gap:3px;font-size:13px;font-weight:900;color:var(--mut)}
 .wc9 .i{width:14px;height:14px}
+.wc9.lv .i{color:var(--mut);fill:none}
 .wi.lock img{opacity:.45}
 /* ================= own picture ================= */
 .phl{position:relative;cursor:pointer}
@@ -2397,7 +2399,7 @@ const ACH=[
  ['b2','B2 Orta Üstü','B2 kelime derslerinin hepsini bitir','lv/B2',()=>lvDone('B2')],
  ['c1','C1 İleri','C1 kelime derslerinin hepsini bitir','lv/C1',()=>lvDone('C1')],
  ['c2','C2 Usta','C2 kelime derslerinin hepsini bitir','lv/C2',()=>lvDone('C2')]];
-function checkAch(){if(!S||!W.length)return;for(const[id,n,,,f]of ACH){let ok=false;try{ok=f()}catch(e){}if(!S.ach[id]&&ok){S.ach[id]=DAY();touch();S.achq.push(id);{const p=ACH.find(a=>a[0]===id)[3];if(!/^lv\//.test(p))new Image().src='img/'+p+'.webp'}}}wrCheck();lvAuto();if(S.achq.length&&CUR==='home')setTimeout(celebrate,350)}
+function checkAch(){if(!S||!W.length)return;for(const[id,n,,,f]of ACH){let ok=false;try{ok=f()}catch(e){}if(!S.ach[id]&&ok){S.ach[id]=DAY();touch();S.achq.push(id);{const p=ACH.find(a=>a[0]===id)[3];if(!/^lv\//.test(p))new Image().src='img/'+p+'.webp'}}}lvAuto();wrCheck();if(S.achq.length&&CUR==='home')setTimeout(celebrate,350)}
 
 /* ---------- audio: recorded voice sprites + tts fallback ---------- */
 const plain=s=>String(s||'').replace(/[*_]/g,'');
@@ -2906,22 +2908,29 @@ const cmbChip=()=>G&&G.combo>=2?`<span class="cmb">${ic('flame')}${G.combo}</spa
 /* "şu an dinleyemiyorum / konuşamıyorum" */
 const canListen=()=>hasAudio()&&!(S.skip.lis>Date.now()),canSpeak=()=>!!DICT&&S.set.lq.say!==0&&!(S.skip.spk>Date.now());
 /* wardrobe */
-const LVC={A1:'Okul çantası',A2:'Bisiklet kaskı',B1:'Kâşif şapkası',B2:'Kaykay',C1:'Mezuniyet kepi',C2:'Büyücü cübbesi'};
-/* [id, name, picture, points]: from simple to splendid. The first ones come within days, then every step is a little longer
-   than the one before; at a usual pace (about 90 points a day) nine are open after a month and all twenty after eight months */
-const WR=[['','Seviye kıyafeti','',0],
- ['sun','Güneş gözlüğü','acc-sun',100],['flower','Çiçek tacı','acc-flower',250],['lvA1',LVC.A1,'lv-A1',450],['lvA2',LVC.A2,'lv-A2',700],['cowboy','Kovboy','acc-cowboy',1000],['chef','Aşçı','acc-chef',1400],['lvB1','Kâşif','lv-B1',1900],
- ['gent','Beyefendi','acc-gent',2500],['lvB2','Kaykaycı','lv-B2',3200],['pirate','Korsan','acc-pirate',4000],['detective','Dedektif','acc-detective',4900],['lvC1','Mezun','lv-C1',5900],['ninja','Ninja','acc-ninja',7000],['astro','Astronot','acc-astro',8300],
- ['hero','Süper kahraman','acc-hero',9800],['lvC2','Büyücü','lv-C2',11500],['knight','Şövalye','acc-knight',13500],['crown','Kral','acc-crown',16000],['dragon','Ejderha zırhı','acc-dragon',19000],['galaxy','Galaksi pelerini','acc-galaxy',22500]];
-const WRG=[['Günlük kıyafetler',1],['Özel kıyafetler',9],['Efsane kıyafetler',15]];
-const wrOk=x=>!x[0]||S.stars>=x[3]||S.wr.own.includes(x[0]),wrNext=()=>WR.find(x=>!wrOk(x));
+/* [id, name, picture, points, level]. Plain Tilo is always there; the clothes of a level are free and come when the level is opened.
+   The others open with points, from simple to splendid, every step a little longer than the one before: at a usual pace
+   (about 90 points a day) the first ones come within days, seven are open after a month and all after eight months.
+   All pictures are cut from one shared frame, so Tilo has the same size in all of them */
+const WR=[['','Sade Tilo','w-plain',0],
+ ['lvA2','Bisiklet kaskı','w-A2',0,'A2'],['lvB1','Kâşif','w-B1',0,'B1'],['lvB2','Kaykaycı','w-B2',0,'B2'],['lvC1','Mezun','w-C1',0,'C1'],['lvC2','Büyücü','w-C2',0,'C2'],
+ ['sun','Güneş gözlüğü','w-sun',100],['flower','Çiçek tacı','w-flower',250],['lvA1','Okul çantası','w-bag',450],['cowboy','Kovboy','w-cowboy',750],['chef','Aşçı','w-chef',1100],['gent','Beyefendi','w-gent',1700],
+ ['pirate','Korsan','w-pirate',2600],['detective','Dedektif','w-detective',3700],['ninja','Ninja','w-ninja',5200],['astro','Astronot','w-astro',7000],['hero','Süper kahraman','w-hero',9200],['knight','Şövalye','w-knight',11800],
+ ['crown','Kral','w-crown',14800],['dragon','Ejderha zırhı','w-dragon',18300],['galaxy','Galaksi pelerini','w-galaxy',22500]];
+const WRG=[['Seviye kıyafetleri',0],['Günlük kıyafetler',6],['Özel kıyafetler',12],['Efsane kıyafetler',18]];
+/* free mode opens the lessons of all levels, not their clothes: those follow the levels really reached */
+const wrOk=x=>!x[0]||S.wr.own.includes(x[0])||(x[4]?!!S.unl[x[4]]:S.stars>=x[3]),wrNext=()=>WR.find(x=>!x[4]&&!wrOk(x));
 const wrAll=()=>WR.every(wrOk);
 /* clothes opened under the older rules stay open */
 const WRO={sun:()=>S.stars>=500,chef:()=>S.st.les>=10,gent:()=>S.stars>=1000,cowboy:()=>S.best>=7,flower:()=>phN()>=50,pirate:()=>S.st.books>=5,astro:()=>grN(60)>=20,crown:()=>S.stars>=10000};
-function wrMig(){if(!S||S.wr.v)return;const used=S.stars>0||S.st.les>0||Object.keys(S.w).length>0;S.wr.own=WR.filter(x=>x[0]&&(S.stars>=x[3]||used&&(x[0].startsWith('lv')?S.unl[x[0].slice(2)]:WRO[x[0]]&&WRO[x[0]]()))).map(x=>x[0]);S.wr.v=1;touch()}
-/* newly reached: remembered, and shown on the home page like a new badge */
-function wrCheck(){if(!S.wr.v)return;for(const x of WR)if(x[0]&&S.stars>=x[3]&&!S.wr.own.includes(x[0])){S.wr.own.push(x[0]);S.achq.push('w:'+x[0]);touch();new Image().src=`img/tilo-${x[2]}.webp`}}
-function tiloOf(l){const w=S.wr.on&&WR.find(x=>x[0]===S.wr.on);return w&&wrOk(w)?w[2]:'lv-'+l}
+function wrMig(){if(!S||S.wr.v>=2)return;const used=S.stars>0||S.st.les>0||Object.keys(S.w).length>0,first=!S.wr.v;
+ S.wr.own=WR.filter(x=>x[0]&&(wrOk(x)||first&&used&&(x[0]==='lvA1'||WRO[x[0]]&&WRO[x[0]]()))).map(x=>x[0]);
+ /* "Seviye kıyafeti" used to follow the level: keep the clothes of the level reached on */
+ if(!S.wr.on){const t=WR.filter(x=>x[4]&&S.unl[x[4]]).pop();if(t)S.wr.on=t[0]}
+ S.wr.v=2;touch()}
+/* newly reached: remembered, and shown on the home page like a new badge. Tilo puts the clothes of a new level on by himself, unless he wears something chosen */
+function wrCheck(){if(!S.wr.v)return;for(const x of WR)if(x[0]&&!S.wr.own.includes(x[0])&&wrOk(x)){S.wr.own.push(x[0]);S.achq.push('w:'+x[0]);const o=WR.find(y=>y[0]===(S.wr.on||''));if(x[4]&&(!o||!o[0]||o[4]))S.wr.on=x[0];touch();new Image().src=`img/tilo-${x[2]}.webp`}}
+function tiloOf(){const w=S.wr.on&&WR.find(x=>x[0]===S.wr.on);return w&&wrOk(w)?w[2]:WR[0][2]}
 /* daily grammar topic, in teaching order */
 function dayTopic(){if(typeof GR==='undefined'||!GR.length)return null;const k=((DAY()-(S.gd0||DAY()))%GR.length+GR.length)%GR.length;return GR[k]}
 /* locked level sheet */
@@ -3261,7 +3270,7 @@ function flCheck(){if(!S||!S.onb||IMM.includes(CUR)||!$('#sheet').hidden||$('#bd
 const PST={'öğren':'öğrendin','taşı':'taşıdın',bitir:'bitirdin',topla:'topladın',yap:'yaptın',kullan:'kullandın','çalış':'çalıştın',al:'aldın','geç':'geçtin',tamamla:'tamamladın','doğru':'doğru yaptın',et:'ettin',oyna:'oynadın','çık':'çıktın','ulaş':'ulaştın',katıl:'katıldın',giydir:'giydirdin','aç':'açtın'};
 const achDone=d=>d.replace(/\S+$/,w=>PST[w]||w);
 /* [id, name, text, picture, 1 = clothes] */
-const bdItem=id=>{if(!id.startsWith('w:'))return ACH.find(a=>a[0]===id);const w=WR.find(x=>x[0]===id.slice(2));return w&&[id,w[1],fmt(w[3])+' puana ulaştın. Tilo’nun dolabından giydirebilirsin.',`tilo-${w[2]}`,1]};
+const bdItem=id=>{if(!id.startsWith('w:'))return ACH.find(a=>a[0]===id);const w=WR.find(x=>x[0]===id.slice(2));return w&&[id,w[1],w[4]?w[4]+' seviyesini açtın, kıyafeti ücretsiz geldi.'+(S.wr.on===w[0]?' Tilo hemen giydi!':' Dolaptan giydirebilirsin.'):fmt(w[3])+' puana ulaştın. Tilo’nun dolabından giydirebilirsin.',`tilo-${w[2]}`,1]};
 const bdTxt=a=>a[4]===1?a[2]:achDone(a[2]);
 let BDT=0,BDS=0,BDN=[];
 function bdShow(){if(!S||!S.onb||CUR!=='home'||!$('#sheet').hidden||WP||$('#bdg'))return false;
@@ -3387,7 +3396,7 @@ function home(){const t=ltype(),l=curLevel(),lk=!lvUnlocked(l);
  const hero=`<section class="hero9" data-l="${l}">
  <div class="hh"><span class="hcr">${lvImg(l,'pop')}</span><span class="grow"><b class="hlv">${l} · ${LVN[l]}</b><small>${LVE[l]}${lk?' · kilitli':''}</small></span></div>
  <div class="ltsw" role="group" aria-label="Ders türü">${LTY.map(([k,nm,icn])=>`<button data-act="ltsw" data-v="${k}" aria-pressed="${k===t}">${ic(icn)}${nm}</button>`).join('')}</div>
- <div class="htx"><img class="htilo" src="img/tilo-${tiloOf(l)}.webp" alt="" draggable="false"><div class="lbl">${lk?'Bu seviye kilitli':done>=n?'Hepsi tamam! İstediğini tekrar et':rs?'Yarım kalan '+unit:j<ltCur(t,l)?'Tekrar':'Sıradaki '+unit}</div>
+ <div class="htx"><img class="htilo" src="img/tilo-${tiloOf()}.webp" alt="" draggable="false"><div class="lbl">${lk?'Bu seviye kilitli':done>=n?'Hepsi tamam! İstediğini tekrar et':rs?'Yarım kalan '+unit:j<ltCur(t,l)?'Tekrar':'Sıradaki '+unit}</div>
  <h2>${esc(ltTitle(t,l,j))}</h2><div class="sub">${esc(rs||ltSub(t,l,j))}</div>${rs?`<button class="rsx" data-act="rsdel">Baştan başla</button>`:''}${st?stars(st,'sm hs'):''}</div>
  <div class="meta"><span>${done}/${n} ${unit} tamam</span><span>${extra}</span></div><div class="prog"><i style="width:${n?done/n*100:0}%"></i></div>
  <div class="go"><button class="nav" data-act="lesj" data-d="-1" ${j<=0?'disabled':''} aria-label="Önceki ${unit}">${ic('back')}</button><button class="play" data-act="play">${lk?`<span class="pi">${ic('lock')}</span>Kilidi aç`:`<span class="pi">${ic('play')}</span>${rs?'Devam et':t==='gramer'?'Konuyu aç':'Derse başla'}`}</button><button class="nav${nextOpen||j>=n-1?'':' lk'}" data-act="lesj" data-d="1" ${j>=n-1?'disabled':''} aria-label="${nextOpen?'Sonraki '+unit:'Sonraki '+unit+' kilitli'}">${ic(nextOpen||j>=n-1?'next':'lock')}</button></div>${up?`<button class="lvup" data-act="lvl" data-l="${up}">${up} · ${LVN[up]} seviyesine geç${ic('next')}</button>`:''}</section>`;
@@ -3765,18 +3774,18 @@ function weekStars(){const t=DAY(),ws=weekStart(t);let mx=1;const v=[];for(let k
  return `<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:110px">${v.map((n,k)=>`<div style="display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end"><small style="font-weight:900;font-size:12px;color:var(--mut)">${n||''}</small><i style="display:block;width:100%;max-width:26px;border-radius:8px;background:${ws+k===t?'var(--co)':'var(--col)'};height:${Math.max(4,n/mx*72)}px"></i><small style="font-size:11px;font-weight:800;color:${ws+k===t?'var(--co)':'var(--dim)'}">${WDN[k]}</small></div>`).join('')}</div><p class="muted" style="font-size:13px;margin-top:8px">Bu hafta ${fmt(S.lg.p)} puan</p>`}
 function pLevels(){return `<h3 class="h2">Seviyeler</h3><div class="card">${L6.map(l=>{const u=lvUnlocked(l),n=lvSeen(l),tot=(LVIDX[l]||[]).length||1000,p=Math.round(n/tot*100);
  return `<div class="lvr ${u?'':'lk'}">${lvImg(l)}<div class="tx"><b>${l} · ${LVN[l]}${u?'':` <span class="lkt">${ic('lock')}kilitli</span>`}</b><small>${fmt(n)}/${fmt(tot)} kelime · ${lesCount(l)}/${lesN(l)} ders · ${grTopics(l).filter(x=>grStars(S.gr[x.id])).length}/${grTopics(l).length} gramer</small><div class="bar"><i style="width:${p}%;background:var(--${l})"></i></div></div>${u?`<span class="pc">%${p}</span>`:`<button class="btn sm" data-act="lvx" data-l="${l}">Sınav</button>`}</div>`}).join('')}</div>`}
-function pWard(){const on=S.wr.on||'',n=WR.filter(wrOk).length-1,x=wrNext(),lk=x?WR.indexOf(x):0,p=lk>1?WR[lk-1][3]:0;
- const tile=w=>{const[id,nm,img,c]=w,ok=wrOk(w);return `<button class="wi ${ok?'':'lock'}" data-act="wear" data-v="${id}" aria-pressed="${ok&&id===on}" aria-label="${esc(nm)}${ok?'':' (kilitli: '+fmt(c)+' puan)'}"><img src="img/tilo-${img||'lv-'+topLv()}.webp" alt="" loading="lazy" draggable="false"><b>${esc(nm)}</b><small>${ok?(id===on?'Giyiyor':id?'Giy':'Seviyene göre değişir'):`<span class="wc9">${ic('star')}${fmt(c)}</span>`}</small></button>`};
+function pWard(){const cur=WR.find(x=>x[0]===(S.wr.on||'')),on=cur&&wrOk(cur)?cur[0]:'',n=WR.filter(wrOk).length-1,x=wrNext(),lk=x?WR.indexOf(x):0,p=x&&lk>WRG[1][1]?WR[lk-1][3]:0;
+ const tile=w=>{const[id,nm,img,c,lv]=w,ok=wrOk(w);return `<button class="wi ${ok?'':'lock'}" data-act="wear" data-v="${id}" aria-pressed="${ok&&id===on}" aria-label="${esc(nm)}${ok?'':lv?` (kilitli: ${lv} seviyesi açılınca ücretsiz)`:' (kilitli: '+fmt(c)+' puan)'}"><img src="img/tilo-${img}.webp" alt="" loading="lazy" draggable="false"><b>${esc(nm)}</b><small>${ok?(id===on?'Giyiyor':'Giy'):lv?`<span class="wc9 lv">${ic('lock')}${lv} açılınca</span>`:`<span class="wc9">${ic('star')}${fmt(c)}</span>`}</small></button>`};
  return `<h3 class="h2">Tilo’nun dolabı <small>${n}/${WR.length-1}</small></h3>
  ${x?`<div class="card wnx"><img src="img/tilo-${x[2]}.webp" alt=""><div class="grow"><small>Sıradaki kıyafet</small><b>${esc(x[1])}</b><div class="bar"><i style="width:${Math.max(3,Math.min(100,(S.stars-p)/(x[3]-p)*100))}%"></i></div><span>${ic('star')}<b>${fmt(x[3]-S.stars)} puan</b> kaldı</span></div></div>`:''}
- ${WRG.map(([t,a],k)=>`<div class="lbl wgl">${t}</div><div class="ward">${k?'':tile(WR[0])}${WR.slice(a,(WRG[k+1]||[0,99])[1]).map(tile).join('')}</div>`).join('')}
- <p class="muted" style="font-size:12.5px;margin:8px 4px 0">Kıyafetler topladığın puana göre açılır, puanın harcanmaz. Seçtiğin kıyafet ana sayfada görünür.</p>`}
+ ${WRG.map(([t,a],k)=>`<div class="lbl wgl">${t}${k?'':' · ücretsiz'}</div><div class="ward">${WR.slice(a,(WRG[k+1]||[0,99])[1]).map(tile).join('')}</div>`).join('')}
+ <p class="muted" style="font-size:12.5px;margin:8px 4px 0">Seviye kıyafetleri ücretsizdir, yeni seviye açtıkça gelir. Diğerleri topladığın puana göre açılır, puanın harcanmaz. Seçtiğin kıyafet ana sayfada görünür.</p>`}
 function pBadges(){const got=ACH.filter(a=>S.ach[a[0]]).length;
  return `<h3 class="h2">Rozetler <small>${got}/${ACH.length}</small></h3><div class="achs9">${ACH.map(([id,n,d,img])=>`<button class="ach9 ${S.ach[id]?'':'lock'}" data-act="achx" data-id="${id}" aria-label="${esc(n)}: ${esc(d)}${S.ach[id]?'':' (kilitli)'}">${achPic(img,'',' loading="lazy" draggable="false"')}<b>${esc(n)}</b><small>${esc(d)}</small></button>`).join('')}</div>`}
 function achSheet(id){const a=ACH.find(x=>x[0]===id);if(!a)return;const[,n,d,img]=a,got=S.ach[id];SH=null;
  const when=got?new Date((got)*864e5).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}):'';
  sheet(`${shX()}<div style="text-align:center">${achPic(img,`achbig ${got?'pop':'lock'}`)}<h2 style="font-size:23px;font-weight:900;margin-top:6px">${esc(n)}</h2><p class="muted" style="margin:6px 0 4px;font-size:16px">${esc(got?achDone(d):d)}</p><p style="font-weight:800;color:${got?'var(--ok)':'var(--dim)'};margin-top:8px">${got?'Kazandın · '+when:'Henüz kazanılmadı'}</p></div>`)}
-function wear(id){const w=WR.find(x=>x[0]===id);if(!w)return;if(!wrOk(w)){toast(w[1]+' için '+fmt(w[3]-S.stars)+' puan daha topla');return}S.wr.on=id;if(id)S.st.gard=(S.st.gard||0)+1;touch();save();checkAch();sfx('tap');tiloSay(w[2]||'lv-'+topLv(),id?w[1]+' çok yakıştı!':'Seviyemin kıyafetini giydim!');refreshView()}
+function wear(id){const w=WR.find(x=>x[0]===id);if(!w)return;if(!wrOk(w)){toast(w[4]?w[4]+' seviyesi açılınca ücretsiz gelir. Dersleri bitir veya sınavı geç.':w[1]+' için '+fmt(w[3]-S.stars)+' puan daha topla');return}S.wr.on=id;if(id)S.st.gard=(S.st.gard||0)+1;touch();save();checkAch();sfx('tap');tiloSay(w[2],id?w[1]+' çok yakıştı!':'Sade halim de güzel!');refreshView()}
 /* ---------- league tab ---------- */
 function rLeague(){const bd=board(),ov=lgPassed(bd),x=lgLines(bd);lgSee(bd);const{t,U,D}=x,d=Math.floor(t/3),last=S.lg.last,pc=U?Math.min(100,x.p/x.up*100):100;
  const sub=!x.p?'İlk puanını kazan, sıralamaya gir.':U&&!x.need?`Yükselme hattının ${fmt(x.p-x.up)} puan üstündesin.`:x.safe?`Düşme bölgesindesin. Çıkmak için ${fmt(x.safe)} puan daha gerekiyor.`:U?`Şu an ${fmt(x.up)} puan yükselmeye yetiyor.`:`Düşme hattının ${fmt(x.p-x.dn)} puan üstündesin.`;

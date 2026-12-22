@@ -1,10 +1,10 @@
 // TiloTalk: works offline after the first visit.
 // Core files are cached at install; sounds, pictures and books are cached the first time they are used.
-const V = 'tilotalk-v32';
+const V = 'tilotalk-v33';
 const MEDIA = 'tilotalk-media-v2';
 const CORE = ['./', 'index.html', 'words6.json', 'phrases.json', 'dialogs.json', 'gram.json', 'books.json', 'a/idx.json', 'fb.js', 'live.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png',
-  'img/tilo-wave.webp', 'img/tilo-cheer.webp', 'img/tilo-think.webp', 'img/tilo-read.webp', 'img/tilo-star.webp', 'img/tilo-sleep.webp'];
+  'img/tilo-wave.webp', 'img/tilo-w-plain.webp', 'img/tilo-cheer.webp', 'img/tilo-think.webp', 'img/tilo-read.webp', 'img/tilo-star.webp', 'img/tilo-sleep.webp'];
 // Moving Tilo clips for the result screens: fetched ahead so they start without a wait. A failure here is harmless.
 const WARM = ['wave', 'cheer', 'trophy', 'dance', 'think', 'sad', 'heart', 'fire'].map(p => `img/tilof-${p}.webp`)
   .concat(['cheer', 'trophy', 'dance'].map(p => `img/tilom-${p}.webp`));
@@ -17,7 +17,7 @@ self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== MEDIA).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
   // clips, small badge pictures and sound packs from earlier versions are no longer used
-  e.waitUntil(caches.open(MEDIA).then(c => c.keys().then(rs => Promise.all(rs.filter(r => /\/tiloa-|\/games1\.webp|\/img\/l[gvc]\/|\/img\/bd\/|\/a\/w\d\d\.mp3|\/a\/p\d+\.mp3|\/ab\/(a1-1-[0123]|a1-2-[234]|a1-3-[23]|a1-4-[02]|a1-5-[01234]|a2-1-1|a2-2-[0124]|a2-3-[023]|a2-4-[0123]|a2-5-[0123]|b1-2-[23]|b1-3-[23]|b1-4-[02]|b1-5-[01]|c2-2-1)\.mp3/.test(r.url)).map(r => c.delete(r))))).then(warm).catch(() => {}));
+  e.waitUntil(caches.open(MEDIA).then(c => c.keys().then(rs => Promise.all(rs.filter(r => /\/tiloa-|\/tilo-(acc|lv)-|\/games1\.webp|\/img\/l[gvc]\/|\/img\/bd\/|\/a\/w\d\d\.mp3|\/a\/p\d+\.mp3|\/ab\/(a1-1-[0123]|a1-2-[234]|a1-3-[23]|a1-4-[02]|a1-5-[01234]|a2-1-1|a2-2-[0124]|a2-3-[023]|a2-4-[0123]|a2-5-[0123]|b1-2-[23]|b1-3-[23]|b1-4-[02]|b1-5-[01]|c2-2-1)\.mp3/.test(r.url)).map(r => c.delete(r))))).then(warm).catch(() => {}));
 });
 // Newest version first; when the network is dead or very slow, the stored copy opens at once and is renewed behind the scenes.
 let SLOW = 3500; // after one slow answer the next files wait less
