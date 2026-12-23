@@ -1018,7 +1018,12 @@ html.kbd .qp{min-height:80px;padding:10px 14px}
 .tp{position:relative;flex:none;display:flex;align-items:center;gap:6px;height:44px;border-radius:14px;transition:transform .1s}
 .tp:active{transform:scale(.95)}
 .tp b{font-size:16px;font-weight:900;line-height:1;letter-spacing:-.2px;color:var(--ink);white-space:nowrap}
-.tp.lg .shd{--s:calc(40px - 13px*(var(--r) - 1));flex:none}
+.tp.lg{gap:5px}.tp.lg .shd{--s:calc(27px + 3.4px*(var(--r) - 1));flex:none;max-width:none}
+/* brass and bronze have nothing above the shield: lift them to the line of the name */
+:is(.tp.l0,.tp.l1) .shd{transform:translateY(-2.5px)}
+/* the name in the metal of the league */
+.tp.l0 b{color:#8a6414}.tp.l1 b{color:#9a4f1e}.tp.l2 b{color:#5f6b7a}.tp.l3 b{color:#9c6200}.tp.l4 b{color:#3b7390}.tp.l5 b{color:#2f6cb3}
+:root[data-theme=night] :is(.tp.l0 b){color:#e3c478}:root[data-theme=night] :is(.tp.l1 b){color:#f0a777}:root[data-theme=night] :is(.tp.l2 b){color:#ccd4de}:root[data-theme=night] :is(.tp.l3 b){color:#ffd04a}:root[data-theme=night] :is(.tp.l4 b){color:#a8dcf0}:root[data-theme=night] :is(.tp.l5 b){color:#93c6ff}
 .stb{stroke:none}.tp .stb{width:26px;height:26px;flex:none;filter:drop-shadow(0 2px 2px rgb(140 80 0/.28))}.tp.st b{color:#b56a00}:root[data-theme=night] .tp.st b{color:#ffd04a}
 .tp.st.up .stb{animation:stup .55s ease}@keyframes stup{0%{transform:none}35%{transform:scale(1.32) rotate(-14deg)}70%{transform:scale(.96) rotate(5deg)}100%{transform:none}}
 .tp.hp b{color:#e3264f}
@@ -1296,7 +1301,8 @@ html.onres.tson .toasts{top:calc(92px + env(safe-area-inset-top))}
 @media(max-width:374px){.lvrs .lkt{font-size:0;gap:0}.lvrs .lvr .tx small{font-size:11px;letter-spacing:-.1px}.lvrs .btn.sm{padding-left:12px;padding-right:12px}}.lvrs .btn.sm{padding-top:7px;padding-bottom:7px}
 .ach9 .hole{width:66px;height:56px;margin:5px 0;background-size:500% 200%}.achbig.hole{width:170px;height:143px;filter:none}
 
-@media(max-width:350px){.top-in{padding:0 14px;gap:6px}.tp{gap:4px}.tp b{font-size:15px}.tp.lg .shd{--s:calc(37px - 14px*(var(--r) - 1))}.tp .stb{width:24px;height:24px}.tp .hrt{width:25px;height:23px}}
+@media(max-width:380px){.top-in{padding:0 15px}.tp{gap:5px}.tp.lg .shd{--s:calc(27px + .6px*(var(--r) - 1))}}
+@media(max-width:350px){.top-in{padding:0 12px;gap:6px}.tp{gap:3px}.tp.lg{gap:4px}.tp b{font-size:15px}.tp.lg .shd{--s:calc(25px - 1.6px*(var(--r) - 1))}.tp.lg b{font-size:14px}.tp .fw .flm{height:28px}.tp .stb{width:24px;height:24px}.tp .hrt{width:25px;height:23px}}
 /* sentences | idioms */
 .pseg{margin-bottom:12px}.pseg+.card .btn{white-space:nowrap;flex:none}
 #otb h3.h2{justify-content:flex-start}#otb h3.h2 small{margin-left:auto}
@@ -3042,8 +3048,9 @@ const WDN=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
 /* hearts and the minutes until the next one, as shown in the top bar */
 let HPV='';const hpKey=()=>{const n=hpNow();return n<HPMAX?n+' '+hpWait():n+''};
 function top(){if(!S)return;const el=$('#topIn');if(!el)return;HPV=hpKey();
- /* league badge, streak, points, hearts: one row with equal gaps */
- el.innerHTML=`<button class="tp lg" data-act="go" data-h="lig" aria-label="${tierName(S.lg.t)} ligi, sıralamayı aç">${shield(S.lg.t)}</button>${flPill()}${stPill()}${hpPill()}`}
+ /* league badge with the name of the league (its step I, II, III stands on the shield), streak, points, hearts: one row with equal gaps */
+ const lk=Math.floor(S.lg.t/3);
+ el.innerHTML=`<button class="tp lg l${lk}" data-act="go" data-h="lig" aria-label="${tierName(S.lg.t)} ligi, sıralamayı aç">${shield(S.lg.t)}<b>${LEAG[lk][0]}</b></button>${flPill()}${stPill()}${hpPill()}`}
 const TABS=[['home','Ana Sayfa','home'],['ogren','Öğren','cards'],['oyunlar','Oyunlar','dice'],['kitaplar','Kitaplar','book'],['lig','Lig','trophy'],['profil','Profilim','user']];
 const TABOF={home:'home',seri:'home',ogren:'ogren',oyunlar:'oyunlar',kitaplar:'kitaplar',lig:'lig',profil:'profil',ayarlar:'profil',sahip:'profil',tekrar:'home',liste:'ogren',kitap:'kitaplar',canli:'home',duel:'home',pro:'home'};
 function renderDock(){const d=$('#dock');if(!d)return;const on=TABOF[CUR]||'';d.innerHTML=TABS.map(([id,n,i])=>`<a href="#${id}" class="${on===id?'on':''}" ${on===id?'aria-current="page"':''}>${ic(i)}<span>${n}</span></a>`).join('')}
@@ -3422,8 +3429,8 @@ let HTID=0;const heart=()=>{const g='ht'+(++HTID),p='M12 20.6s-7.6-4.6-9.3-9.4C1
 /* a raised star, smooth and round like the heart: dark edge below, light from the top left */
 const STP=(()=>{const f=[...Array(10)].map((_,k)=>{const r=k%2?5.1:9.3,a=-Math.PI/2+k*Math.PI/5;return(12+r*Math.cos(a)).toFixed(2)+' '+(12.2+r*Math.sin(a)).toFixed(2)});return 'M'+f.join('L')+'z'})();
 const starB=()=>{const g='sb'+(++HTID);return `<svg class="i stb" viewBox=".5 .9 23 22.700" aria-hidden="true"><defs><radialGradient id="${g}" cx=".36" cy=".26" r=".86"><stop offset="0" stop-color="#ffe88f"/><stop offset=".45" stop-color="#ffc92e"/><stop offset="1" stop-color="#f59b00"/></radialGradient></defs><g stroke-width="4" stroke-linejoin="round"><path d="${STP}" transform="translate(0 1.700)" fill="#c27100" stroke="#c27100"/><path d="${STP}" fill="#ffc42a" stroke="#ffc42a"/></g><path d="${STP}" fill="none" stroke="url(#${g})" stroke-width="4" stroke-linejoin="round"/><path d="${STP}" fill="url(#${g})"/><path d="M8.900 8.200c.8-.2 1.300-.7 1.600-1.400l.9-2.100" fill="none" stroke="#fff" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><ellipse cx="17.600" cy="10.300" rx="1.500" ry=".7" transform="rotate(-6 17.600 10.300)" fill="#fff" opacity=".5"/></svg>`};
-/* 12.450 → 12,4 B, so that the row stays short */
-const fmtK=n=>n<10000?fmt(n):n<1e6?(Math.floor(n/100)/10).toLocaleString('tr-TR')+' B':(Math.floor(n/1e5)/10).toLocaleString('tr-TR')+' M';
+/* 12.450 → 12,4 B, so that the row stays short; from 100 B on without the decimal */
+const fmtK=n=>n<10000?fmt(n):n>=1e5&&n<1e6?Math.floor(n/1e3)+' B':n<1e6?(Math.floor(n/100)/10).toLocaleString('tr-TR')+' B':(Math.floor(n/1e5)/10).toLocaleString('tr-TR')+' M';
 let STV=null;function stPill(){const n=S.stars||0,up=STV!=null&&n>STV;STV=n;return `<button class="tp st${up?' up':''}" data-act="go" data-h="profil" aria-label="${fmt(n)} puan, profilini aç">${starB()}<b>${fmtK(n)}</b></button>`}
 function hpPill(){const n=hpNow(),z=hpInf();return `<button class="tp hp${!z&&!n?' zero':''}" data-act="hpinfo" aria-label="Can: ${z?'sınırsız':n}">${heart()}<b class="hpc${z?' inf':''}">${z?'∞':n}</b></button>`}
 /* a review of five words or a good quick test brings one heart back; without the two (the owner closed them) the only way is to wait */
@@ -4655,7 +4662,7 @@ const proRow=(t,k)=>`<button class="prrw" data-act="${k==null?'gopro':'prosh'}"$
 /* reading is a quest only while there is a book left to read */
 const readOk=()=>{if(dqToday().c.read>0)return true;const all=isPro()||!cfg().p.kitap,dn=Object.keys(S.books).filter(id=>S.books[id]&&S.books[id].d&&(all||cfg().bk.includes(id))).length;return dn<(all?BKT:cfg().bk.length)};
 /* ---------- the owner's switch: five taps on the version line, then the owner's code; only its salted hash is stored here ---------- */
-const VER='36',OWN={s:'c3afee7c979f35c8',p:'aafd145f27458f48',h:'4c92b4237b138f8c4b315a991df80a622719a72230c16ec4372e39616d175ebf',n:600000};
+const VER='37',OWN={s:'c3afee7c979f35c8',p:'aafd145f27458f48',h:'4c92b4237b138f8c4b315a991df80a622719a72230c16ec4372e39616d175ebf',n:600000};
 let VT=[],OWT=0,OWW='';
 function verTap(){const n=Date.now();VT=VT.filter(t=>n-t<4000);VT.push(n);if(VT.length>=5){VT=[];ownSheet()}}
 /* why = 'gonder': the code is asked once more before the settings go out to everybody */
