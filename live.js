@@ -124,12 +124,12 @@ export function createLive({ db, KS, getUser, openLogin }) {
     const cur = R;
     cur.un.push(onSnapshot(roomRef(code), s => {
       if (R !== cur) return;
-      if (!s.exists()) { cur.room = { state: 'closed' }; return refresh(); }
+      if (!s.exists()) { cur.room = { state: 'closed' }; askDone(); return refresh(); }
       const prev = cur.room && cur.room.state;
       cur.room = s.data();
       if (cur.room.state === 'play' && cur.k < 0) begin();
-      if (prev !== cur.room.state) refresh();
-    }, () => { if (R === cur) { cur.room = { state: 'closed' }; refresh(); } }));
+      if (prev !== cur.room.state) { askDone(); refresh(); }
+    }, () => { if (R === cur) { cur.room = { state: 'closed' }; askDone(); refresh(); } }));
     cur.un.push(onSnapshot(collection(db, 'rooms', code, 'players'), s => {
       if (R !== cur) return;
       cur.players = s.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -164,7 +164,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
     R.q = { t0: Date.now(), pick: null, done: false };
     refresh();
     const q = R.room.qs[R.k];
-    if (KS.S.set.auto && q && q.w >= 0) setTimeout(() => { if (R && R.q && !R.q.done && R.room.qs[R.k] === q) try { KS.speakW(q.w); } catch (e) {} }, 250);
+    if (KS.S.set.auto && q && q.w >= 0) setTimeout(() => { if (R && R.q && !R.q.done && !asking() && R.room.qs[R.k] === q) try { KS.speakW(q.w); } catch (e) {} }, 250);
     tick = setInterval(() => {
       if (!R || !R.q || R.q.done) return;
       const left = Math.max(0, QT() - (Date.now() - R.q.t0));
@@ -192,7 +192,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
       if (R !== cur) return;
       R.k = k;
       if (done) {
-        award();
+        askDone(); award();
         if (R.room.mode === 'duel') { // rakip oyunu yarıda bırakırsa sonucu yine göster
           const o = opp(), wait = o && !o.done ? (R.room.qs.length - (o.k || 0)) * (QT() + NEXT) + 5000 : 0;
           R.oppDeadline = Date.now() + wait;
@@ -347,6 +347,20 @@ export function createLive({ db, KS, getUser, openLogin }) {
     } catch (e) {}
   }
 
+  /* ---------- yarış sürerken çıkmak: önce üzgün Tilo sorar ---------- */
+  const playing = () => !!(R && R.room && R.room.state === 'play' && R.k >= 0 && R.k < R.room.qs.length);
+  const asking = () => document.querySelector('#sheet:not([hidden]) .qt9');
+  let goTo = '';
+  function askLeave(to) {
+    if (!playing()) return;
+    if (!KS.quitAsk) return leave();
+    goTo = to || '';
+    const all = R.room.host === me().uid && R.room.mode !== 'duel' && R.players.length > 1;
+    KS.quitAsk(all ? 'Odayı sen kurdun. Şimdi çıkarsan yarış herkes için biter.' : 'Yarış sürüyor. Şimdi çıkarsan bu yarıştan puan alamazsın.', 'Oyuna devam et', 'Oyunu sonlandır', 'lvquit');
+  }
+  // Pencere açıkken yarış biterse sorulacak bir şey kalmaz.
+  const askDone = () => { if (asking() && !playing()) KS.closeSheet(); };
+
   async function share() {
     const url = link(R.code), text = `TiloTalk yarışma odama katıl! Oda kodu: ${R.code}`;
     try { if (navigator.share) { await navigator.share({ title: 'TiloTalk yarışma odası', text, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
@@ -355,7 +369,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
   }
 
   /* ---------- görünüm ---------- */
-  const head = t => `<div class="row" style="margin:2px 0 12px;flex-wrap:nowrap"><button class="ib sm" data-act="${R && R.room && R.room.state === 'play' && R.k < R.room.qs.length ? 'lvleave' : R && R.room && R.room.mode === 'duel' ? 'lvback' : 'go'}" data-h="home" aria-label="Geri">${KS.ic('back')}</button><h1 class="h1" style="margin:0">${t}</h1></div>`;
+  const head = t => `<div class="row" style="margin:2px 0 12px;flex-wrap:nowrap"><button class="ib sm" data-act="${playing() ? 'lvleave' : R && R.room && R.room.mode === 'duel' ? 'lvback' : 'go'}" data-h="home" aria-label="${playing() ? 'Oyundan çık' : 'Geri'}">${KS.ic(playing() ? 'x' : 'back')}</button><h1 class="h1" style="margin:0">${t}</h1></div>`;
   const av = (a, s = 40) => `<span style="width:${s}px;height:${s}px;border-radius:50%;overflow:hidden;flex:none;display:inline-flex;align-items:center;justify-content:center;background:var(--line)">${KS.avImg(a)}</span>`;
   const row = (p, i, me1) => `<div class="sr2"${me1 ? ' style="background:var(--line)"' : ''}><b style="width:22px;text-align:center">${i + 1}</b>${av(p.av, 36)}<span class="tx"><b>${KS.esc(p.name)}${me1 ? ' (sen)' : ''}</b>${p.done ? '<small>Bitirdi</small>' : R.room.state === 'play' ? `<small>${p.k || 0}/${R.room.qs.length}</small>` : ''}</span><b style="color:var(--am)">${p.score || 0}</b></div>`;
   const place = p => 1 + R.players.filter(x => (x.score || 0) > (p.score || 0)).length;
@@ -507,7 +521,8 @@ ${q.done ? `<p style="text-align:center;font-weight:900;margin:10px 0;color:${q.
       try { await updateDoc(roomRef(R.code), { state: 'play', startAt: serverTimestamp() }); } catch (e) { KS.toast(errMsg(e)); }
     },
     lvans: b => answer(+b.dataset.j),
-    lvleave: async () => { await leave(); },
+    lvleave: async () => { if (playing()) askLeave(); else await leave(); },
+    lvquit: async () => { const to = goTo; KS.closeSheet(); const p = leave(); if (to) KS.go(to); await p; },
     lvreset: () => { stop(); refresh(); },
     lvback: () => { stop(); KS.go('home'); },
     dlfind: () => { if (noPro()) return; stop(); search(); },
@@ -527,5 +542,5 @@ ${q.done ? `<p style="text-align:center;font-weight:900;margin:10px 0;color:${q.
 
   function onUser(u) { if (!u) stop(); pending(); }
 
-  return { render, act, onUser, pending };
+  return { render, act, onUser, pending, playing, askLeave };
 }

@@ -1377,6 +1377,8 @@ html.onres.tson .toasts{top:calc(92px + env(safe-area-inset-top))}
 .qtl{display:block;width:100%;min-height:54px;margin-top:10px;font-size:17px;font-weight:900;color:var(--no)}
 :root:not([data-theme=night]) .qtl{color:#d12f36}
 .qtl:active{opacity:.6}
+/* a short message never covers the buttons of this sheet (in a live race it would sit at the bottom) */
+html:has(#sheet:not([hidden]) .qts) .toasts{bottom:auto;top:calc(14px + env(safe-area-inset-top))}
 @media (prefers-reduced-motion:reduce){.qtm,.qtm svg{animation:none}}
 
 </style>
@@ -3601,6 +3603,9 @@ document.addEventListener('visibilitychange',()=>clkHold(1,document.hidden));
 /* the short pause before the next question */
 function gNext(f,ms){const g=G;clearTimeout(g.tm);g.tf=f;if(!QT)g.tm=setTimeout(()=>{g.tf=null;f()},ms)}
 function leave(){CUR==='oyun'?quitGame():quitSession()}
+/* the sheet itself. The live races (live.js) use it too, there with their own two actions */
+const qtSheet=(t,a,b,no,yes)=>{tsOff();sheet(`<div class="qt9"><div class="qtm">${mas('sad')}<svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 .8C5 3.6.8 6.9.8 10.3A5.2 5.1 0 0 0 11.2 10.3C11.2 6.9 7 3.6 6 .8Z"/><path d="M3.3 10.6a2.7 2.7 0 0 0 2 2.5"/></svg></div><h2>${t}</h2><button class="btn pri wide" data-act="${no}">${a}</button><button class="qtl" data-act="${yes}">${b}</button></div>`,'qts');
+ setTimeout(()=>{const x=$('.qt9 .btn');if(x&&!$('#sheet').hidden)x.focus({preventScroll:true})},30)};
 /* his picture is fetched when a lesson or a game opens, so that it is there at once */
 let QTP=null;const sadPre=()=>{if(!QTP){QTP=new Image();QTP.src='img/tilo-sad.webp'}};
 /* was the learner typing when the finger went down on the X? Then the keyboard comes back afterwards */
@@ -3609,9 +3614,8 @@ function askQuit(){const g=G;if(QT)return closeSheet();if(!running())return leav
  /* a card is just flying away: ask when it has landed */
  if(g.busy){setTimeout(()=>{if(G===g&&!QT&&running())askQuit()},260);return}
  const[t,a,b]=QTX[g.kind==='place'||g.kind==='lvx'?'exam':g.mode],s=$('#spell'),w=!!s&&(document.activeElement===s||Date.now()-SPF<900);if(w){s.blur();const h=document.documentElement;h.classList.remove('kbd');h.style.removeProperty('--ah')}
- QT={w};clearTimeout(g.tm);clkHold(2,1);stopSpeak();micOff();tsOff();SH=null;
- sheet(`<div class="qt9"><div class="qtm">${mas('sad')}<svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 .8C5 3.6.8 6.9.8 10.3A5.2 5.1 0 0 0 11.2 10.3C11.2 6.9 7 3.6 6 .8Z"/><path d="M3.3 10.6a2.7 2.7 0 0 0 2 2.5"/></svg></div><h2>${t}</h2><button class="btn pri wide" data-act="quitno">${a}</button><button class="qtl" data-act="quityes">${b}</button></div>`,'qts');
- setTimeout(()=>{const x=$('.qt9 .btn');if(QT&&x)x.focus({preventScroll:true})},30)}
+ QT={w};clearTimeout(g.tm);clkHold(2,1);stopSpeak();micOff();SH=null;
+ qtSheet(t,a,b,'quitno','quityes')}
 /* "devam et", a tap beside the sheet, Esc or the phone's back button: everything goes on where it stopped */
 function askEnd(){const w=QT&&QT.w,g=G,q=g&&g.q;QT=null;if(!g)return;clkHold(2,0);if(g.tf)return gNext(g.tf,NEXT);if(!running()||!q||q.done)return;
  if(w){const s=$('#spell');if(s)s.focus({preventScroll:true})}
@@ -4153,7 +4157,7 @@ async function instGo(){if(BIP){const p=BIP;BIP=null;try{await p.prompt()}catch(
  SH=null;sheet(`${shX()}<div style="text-align:center"><img class="insti" src="icons/tilo-192.png" alt=""><h2 style="font-size:23px;font-weight:900">TiloTalk’u telefonuna yükle</h2></div><ol class="insts">${st.map((x,k)=>`<li><i>${k+1}</i><span>${x}</span></li>`).join('')}</ol><div class="btns"><button class="btn pri wide" data-act="closesheet">Tamam</button></div>`)}
 
 /* ---------- router ---------- */
-const IMM=['ders','tekrar','oyun','onb'];
+const IMM=['ders','tekrar','oyun','onb'],LVR=['canli','duel'];
 const ROUTES={home:home,ogren:rLearn,oyunlar:rGames,kitaplar:rBooks,lig:rLeague,seri:rSeri,profil:rProfile,ayarlar:rSettings,onb:rOnb,ders:rLesson,tekrar:rReview,oyun:()=>G&&G.mode==='game'?gameHTML():rGames(),kitap:rReader,canli:rLive,duel:rLive,pro:rPro};
 /* the page a game, a review or a lesson was opened from */
 let BACK='home';
@@ -4164,6 +4168,8 @@ function go(h){NAV=1;if(location.hash==='#'+h)route();else location.hash=h}
 function route(){const raw=(location.hash||'#home').slice(1),parts=raw.split('/'),own=NAV;let r=parts[0]||'home';if(!ROUTES[r])r='home';NAV=0;
  /* the phone's back button or gesture in the middle of a lesson or a game: it closes an open sheet, otherwise Tilo asks */
  if(!own&&running()&&PMODE[r]!==G.mode){try{history.pushState(null,'','#'+CUR)}catch(e){NAV=1;location.hash=CUR}if($('#sheet').hidden)askQuit();else closeSheet();return}
+ /* the same in a live race: the back button and the bottom menu ask first */
+ if(LVR.includes(CUR)&&!LVR.includes(r)&&window.KSFB&&KSFB.playing&&KSFB.playing()){try{history.pushState(null,'','#'+CUR)}catch(e){NAV=1;location.hash=CUR}if($('#sheet').hidden)KSFB.askLeave(r);else closeSheet();return}
  if(r==='profil'&&parts[1]){r=parts[1]==='lig'?'lig':parts[1]==='ayar'?'ayarlar':'profil';history.replaceState(null,'','#'+r)}
  if(!S.onb&&r!=='onb'&&!(r==='ders'&&G&&G.kind==='place')){r='onb';history.replaceState(null,'','#onb')}
  if(r==='onb'&&S.onb){r='home';history.replaceState(null,'','#home')}
@@ -4172,7 +4178,7 @@ function route(){const raw=(location.hash||'#home').slice(1),parts=raw.split('/'
  if(r==='kitap'&&parts[1])BKR={id:parts[1]};
  if(r!=='kitap'&&BA&&!BA.paused)rdStop();
  if(!IMM.includes(r)&&G){stopTimers();G=null}
- const prev=CUR;if(IMM.includes(r)&&!IMM.includes(prev)){BACK=prev;sadPre()}CUR=r;wpClose();if(!$('#sheet').hidden){$('#sheet').hidden=true;document.body.style.overflow='';SH=null}if(QT)askEnd();
+ const prev=CUR;if(IMM.includes(r)&&!IMM.includes(prev)){BACK=prev;sadPre()}else if(LVR.includes(r))sadPre();CUR=r;wpClose();if(!$('#sheet').hidden){$('#sheet').hidden=true;document.body.style.overflow='';SH=null}if(QT)askEnd();
  if(r!=='seri')SRM=null;document.documentElement.classList.toggle('imm',IMM.includes(r));document.documentElement.classList.toggle('full',r==='seri'||r==='pro');renderDock();refreshView();if(prev!==r||r==='kitap')scGo(0);if(r!=='home')bdClose(1);setTimeout(celebrate,650)}
 const onRes=()=>document.documentElement.classList.toggle('onres',!!$('#view .res'));
 function refreshView(){const v=$('#view');if(!v||!S)return;v.innerHTML=ROUTES[CUR]();v.className='view';onRes();after()}
@@ -4267,7 +4273,7 @@ function initCaps(){
  use('sample').then(s=>{if(s)SAMPLE=s});
  initSync()}
 window.KS={plSeq:l=>plSeq(l),get pro(){return isPro()},proAsk:k=>proSheet(k),GR:()=>GR,get S(){return S},set S(v){S=ensure(norm(v));if(W.length)upg()},get W(){return W},get G(){return G},set G(v){G=v},L6,LVN,LVIDX:()=>LVIDX,LORD:()=>LORD,esc,ic,fmt,shuffle,rnd,toast,sfx,buzz,confetti,save,touchAll,addStars,checkAch,speak,speakW,sayBtn,plain,distract,stars,mas,avImg,
- set FB(v){FB=v},get FB(){return FB},refresh:()=>{ensure(S);applySet();renderDock();top();refreshView()},route,go,sheet,closeSheet,curLevel,get CUR(){return CUR},stat:k=>{S.st[k]=(S.st[k]||0)+1;touch();save();checkAch()}};
+ set FB(v){FB=v},get FB(){return FB},refresh:()=>{ensure(S);applySet();renderDock();top();refreshView()},route,go,sheet,closeSheet,quitAsk:(t,a,b,yes)=>qtSheet(t,a,b,'closesheet',yes),curLevel,get CUR(){return CUR},stat:k=>{S.st[k]=(S.st[k]||0)+1;touch();save();checkAch()}};
 rotFix();addEventListener('resize',rotFix);
 /* iPhone home-screen app: the system blurs a strip under the status bar, so headers start a little lower */
 if(navigator.standalone===true)document.documentElement.classList.add('ios');

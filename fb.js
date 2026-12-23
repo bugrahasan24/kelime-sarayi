@@ -149,6 +149,7 @@ function init(ks) {
   refresh();
 }
 
-window.KSFB = { init, act };
+// playing: canlı yarış sürüyor mu? askLeave: çıkmadan önce üzgün Tilo sorar (index.html geri tuşunda ve alt menüde kullanır).
+window.KSFB = { init, act, playing: () => !!(live && live.playing()), askLeave: to => live && live.askLeave(to) };
 // index.html KSFB.init'i açılışın sonunda çağırır; bu dosya daha geç yüklenirse kendimiz başlatırız.
 if (window.KS && window.KS.S && window.KS.W && window.KS.W.length) init(window.KS);
