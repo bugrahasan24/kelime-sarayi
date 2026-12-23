@@ -4370,7 +4370,7 @@ function rLvxRes(){const l=G.xl,n=G.qs.length;
    Nobody gets into the app before the three boxes are ticked, neither with an account nor as a guest. S.izn = {v: version of the texts, t: when,
    a: 1 = explicit consent to keep the account's data on servers abroad}. That one is asked for only where an account is opened: a guest needs none.
    The texts say what the app really does. When something changes there (a new service, new data), change the text and raise IZV: everybody is asked again */
-const IZV=1,IZD='23 Aralık 2026';
+const IZV=2,IZD='23 Aralık 2026';
 const izOk=()=>!!(S.izn&&S.izn.v>=IZV),izA=()=>izOk()&&!!S.izn.a;
 const IZL=[['g','<b>Gizlilik Politikası</b>’nı okudum, kabul ediyorum','gizlilik','Gizlilik Politikası'],['k','<b>KVKK Aydınlatma Metni</b>’ni okudum','kvkk','KVKK Aydınlatma Metni'],['s','<b>Kullanım Koşulları</b>’nı okudum, kabul ediyorum','kosul','Kullanım Koşulları']],
  IZA=['a','E-posta adresimin ve ilerlememin <b>yurt dışındaki sunucularda</b> saklanmasına açık rızam var','riza','Açık Rıza Metni'];
@@ -5222,7 +5222,7 @@ function confirmSheet(title,txt,act,btn){SH=null;sheet(`<h2 style="font-size:22p
    It has its own key outside the progress, so that a backup or another account never carries it.
    S.set.pro is switched by the owner alone; in a store build the purchase sets it. A person the owner gave a code to has gfOn() */
 const BK1='a1-1',BKT=30,PCK='tilotalk-pro';
-const PCD={t:0,s:0,p:{A2:0,B1:0,B2:0,C1:0,C2:1,cumle:1,deyim:1,diyalog:1,gramer:1,kitap:1,duel:1,canli:1,can:1,kostum:1,serbest:0,sinav:0,tekrar:0,yanlis:0},g:[],q:[],bk:[BK1],pr:{hafta:79.99,ay:199.99,yil:999.99,omur:2499.99,aile:1499.99},off:[],pop:{on:1,d:1},cl:[],vs:{ad:'',ep:''}};
+const PCD={t:0,s:0,p:{A2:0,B1:0,B2:0,C1:0,C2:1,cumle:1,deyim:1,diyalog:1,gramer:1,kitap:1,duel:1,canli:1,can:1,kostum:1,serbest:0,sinav:0,tekrar:0,yanlis:0},g:[],q:[],bk:[BK1],pr:{hafta:79.99,ay:199.99,yil:999.99,omur:2499.99,aile:1499.99},off:[],pop:{on:1,d:1},cl:[],vs:{ad:'Buğra Hasan GÜÇLÜ',ep:'bugrahasan24@gmail.com'}};
 /* question kinds the owner can close; English → Turkish is the base and always stays */
 const QKP=[['tr2en','Türkçe → İngilizce','swap'],['listen','Dinleme','ear'],['sent','Boşluk doldurma','quote'],['ana','Harf dizme','shuffle'],['pair','Eşleştirme','link'],['ord','Cümle dizme','list'],['say','Konuşma','mic']];
 const isPro=()=>!!S&&(!!S.set.pro||!S.set.own&&!!gfOn());
@@ -5236,7 +5236,7 @@ function pcNorm(c){const d=JSON.parse(JSON.stringify(PCD)),o=c&&typeof c==='obje
  for(const k in d.pr){const n=Math.round(+pr[k]*100)/100;if(n>0&&n<1e6)d.pr[k]=n}
  d.off=ls(o.off,x=>x in d.pr,d.off);if(d.off.length>=PLANS.length)d.off=[];
  if(Array.isArray(o.cl))d.cl=[...new Set(o.cl.filter(x=>Number.isInteger(x)&&x>=0&&x<GFN*3))];
- const vs=o.vs||{};d.vs.ad=String(vs.ad||'').replace(/\s+/g,' ').trim().slice(0,80);d.vs.ep=epOk(vs.ep);
+ const vs=o.vs||{};/* left empty: the name and address above */d.vs.ad=String(vs.ad||'').replace(/\s+/g,' ').trim().slice(0,80)||d.vs.ad;d.vs.ep=epOk(vs.ep)||d.vs.ep;
  if(o.pop){d.pop.on=o.pop.on?1:0;if([1,3,7].includes(+o.pop.d))d.pop.d=+o.pop.d}
  return d}
 const cfg=()=>{if(!PCF){let c=null;try{c=JSON.parse(localStorage.getItem(PCK)||'null')}catch(e){}PCF=pcNorm(c)}return PCF};
@@ -5352,7 +5352,7 @@ const proBan=()=>PRB().length?`<button class="prbn" data-act="gopro"><img src="i
 const proRow=(t,k)=>`<button class="prrw" data-act="${k==null?'gopro':'prosh'}"${k==null?'':` data-k="${k}"`}>${proTag()}<span>${t}</span>${ic('next')}</button>`;
 /* reading is a quest only while there is a book left to read */
 const readOk=()=>{if(dqToday().c.read>0)return true;const all=isPro()||!cfg().p.kitap,dn=Object.keys(S.books).filter(id=>S.books[id]&&S.books[id].d&&(all||cfg().bk.includes(id))).length;return dn<(all?BKT:cfg().bk.length)};
-const VER='45';
+const VER='46';
 
 /* ---------- the owner's page (#sahip): what belongs to Pro, the prices, the offer window ----------
    a switch that is on means "only in Pro". Every change works at once on this device; "Herkese gönder" puts it on the server (fb.js),
