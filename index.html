@@ -1565,6 +1565,12 @@ html:has(#sheet:not([hidden]) .qts) .toasts{bottom:auto;top:calc(14px + env(safe
 .kdq{display:flex;align-items:center;gap:14px;margin-top:16px;padding:12px;border-radius:18px;background:var(--card2)}.kdq .qr9{width:104px;height:104px;flex:none;border-radius:10px}.kdq p{font-size:14px;font-weight:700;line-height:1.4;color:var(--mut)}.kdq b{display:block;color:var(--ink);font-size:15.500px;font-weight:900}
 .kdx{display:block;margin:12px auto 0;padding:9px 16px;font-size:14px;font-weight:800;color:var(--no)}
 .kis{padding:0 14px 0 0;gap:6px}.kis>.i{width:18px;height:18px;color:var(--mut)}.kisb{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:10px 0 10px 14px;text-align:left;color:var(--ink)}
+.kust{display:flex;align-items:center;justify-content:center;gap:5px;font-weight:800;color:var(--ink)}.kust .i{width:16px;height:16px;color:var(--ok)}.kdx.k2{color:var(--mut);margin-bottom:-8px}.kdx[hidden]{display:none}
+.vrk.v4{grid-template-columns:repeat(4,1fr);gap:7px}.vrk.v4 button{min-height:46px;font-size:14px;padding:0 2px}.inl{margin-top:16px}.inn{font-size:13px;margin:6px 4px 0}
+.inp2{display:flex;align-items:center;gap:4px;margin-top:8px;padding:0 14px;height:48px;border-radius:16px;border:2.5px solid var(--line);background:var(--card);font-weight:900}.inp2 span{flex:1;font-size:14px;font-weight:700;color:var(--mut)}.inp2 i{font-style:normal;color:var(--mut)}.inp2 input{width:42px;border:0;background:none;color:var(--ink);font:inherit;font-size:18px;text-align:right;outline:none}.inp2:focus-within{border-color:var(--lav)}
+.inps{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}.kav.ky{font-size:12.5px;letter-spacing:-.3px}
+.dsc{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:12px}.dsc .ti{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}.dsc b{display:block;font-weight:900;line-height:1.25}.dsc small{display:block;font-size:13px;font-weight:700;color:var(--mut);line-height:1.35}
+.pln .pp s,.pp9p s{font-size:12px;font-weight:700;color:var(--mut);line-height:1.1;white-space:nowrap}.pln .pp s{display:block}
 .kis .tx b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kis.off .kav{opacity:.5}
 .kav{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--lavl);color:var(--lav);font-size:15px;font-weight:900}
 /* on the home screen: the page, the card on the home page */
@@ -4880,7 +4886,7 @@ function rSettings(){const sec=(n,b)=>`<section class="stg"><h2>${n}</h2>${b}</s
  const veri=`<div class="grp"><button class="sr2" data-act="export"><span class="ti t-sky">${ic('down')}</span><span class="tx"><b>Yedeği kopyala</b><small>Tüm ilerlemen panoya kopyalanır</small></span></button><button class="sr2" data-act="import"><span class="ti t-ok">${ic('up')}</span><span class="tx"><b>Yedekten yükle</b></span></button></div>
  <div class="gl">Sıfırlama</div><div class="grp"><button class="sr2" data-act="lesreset"><span class="ti t-co">${ic('repeat')}</span><span class="tx"><b>Ders ilerlemesini sıfırla</b><small>Kelime, cümle ve gramer dersleri baştan başlar; listelerin kalır</small></span></button><button class="sr2" data-act="reset"><span class="ti t-co">${ic('x')}</span><span class="tx"><b style="color:var(--no)">Tüm ilerlemeyi sıfırla</b><small>Geri alınamaz</small></span></button></div>`;
  /* Pro: everybody sees the page, only the owner's device has the switch */
- const pro=`<div class="grp">${S.set.own?`<button class="sr2" role="switch" aria-checked="${isPro()}" data-act="protog"><span class="ti t-am">${ic('crown')}</span><span class="tx"><b>Pro sürüm</b><small>${isPro()?'Açık: her şey kullanılabilir':'Kapalı: ücretsiz sürümü görüyorsun'}. Bu anahtar yalnızca sende var.</small></span><span class="sw"></span></button><button class="sr2" data-act="own" data-k="ver"><span class="ti t-lav">${ic('gift')}</span><span class="tx"><b>Birine Pro ver</b><small>Kod oluştur, istediğin kişiye gönder</small></span>${ic('next')}</button><button class="sr2" data-act="go" data-h="sahip"><span class="ti t-sky">${ic('gear')}</span><span class="tx"><b>Pro ayarları</b><small>Kişiler, Pro’daki bölümler, fiyatlar</small></span>${ic('next')}</button>`:''}<button class="sr2" data-act="gopro"><span class="ti t-lav">${ic('spark')}</span><span class="tx"><b>${isPro()?'Pro’nun içindekiler':'Pro’ya geç'}</b><small>${isPro()?gfOn()&&!S.set.own&&!S.set.pro?gfTx(gfOn()):'Neler açık, bir bak':proLine()}</small></span>${ic('next')}</button>${S.set.own||isPro()&&!(gfOn()||{}).e?'':`<button class="sr2" data-act="kod"><span class="ti t-am">${ic('gift')}</span><span class="tx"><b>Kodum var</b><small>${isPro()?'Yeni kodunu yaz, süren uzasın':'Pro kodunu yaz, hemen açılsın'}</small></span>${ic('next')}</button>`}</div>`;
+ const pro=`<div class="grp">${S.set.own?`<button class="sr2" role="switch" aria-checked="${isPro()}" data-act="protog"><span class="ti t-am">${ic('crown')}</span><span class="tx"><b>Pro sürüm</b><small>${isPro()?'Açık: her şey kullanılabilir':'Kapalı: ücretsiz sürümü görüyorsun'}. Bu anahtar yalnızca sende var.</small></span><span class="sw"></span></button><button class="sr2" data-act="own" data-k="ver"><span class="ti t-lav">${ic('gift')}</span><span class="tx"><b>Birine Pro ver</b><small>Kod oluştur, istediğin kişiye gönder</small></span>${ic('next')}</button><button class="sr2" data-act="go" data-h="sahip"><span class="ti t-sky">${ic('gear')}</span><span class="tx"><b>Pro ayarları</b><small>Kişiler, Pro’daki bölümler, fiyatlar</small></span>${ic('next')}</button>`:''}<button class="sr2" data-act="gopro"><span class="ti t-lav">${ic('spark')}</span><span class="tx"><b>${isPro()?'Pro’nun içindekiler':'Pro’ya geç'}</b><small>${isPro()?gfOn()&&!S.set.own&&!S.set.pro?gfTx(gfOn()):'Neler açık, bir bak':proLine()}</small></span>${ic('next')}</button>${S.set.own||isPro()&&!(gfOn()||{}).e?'':`<button class="sr2" data-act="kod"><span class="ti t-am">${ic('gift')}</span><span class="tx"><b>Kodum var</b><small>${isPro()?'Yeni kodunu yaz, süren uzasın':'Pro ya da indirim kodunu yaz'}</small></span>${ic('next')}</button>`}</div>`;
  return hd+instRow()+sec('TiloTalk Pro',pro)+sec('Hesap',hes)+sec('Ders',ders)+sec('Görünüm',gor)+sec('Ses',ses)+sec('Yedek ve sıfırlama',veri)+`<button class="verl" data-act="ver">TiloTalk · sürüm ${VER}</button>`}
 /* what free mode opens for this learner */
 const freeTx=()=>{const lk=proLvs().filter(need);return lk.length?lvSpan(freeLvs())+' dersleri':'Tüm seviyeler ve dersler'};
@@ -4954,8 +4960,10 @@ const AILE=6,tl=n=>'₺'+n.toLocaleString('tr-TR',{minimumFractionDigits:2,maxim
 let PRP='yil';
 const prSel=()=>{const v=plans();if(!v.some(p=>p[0]===PRP))PRP=(v.find(p=>p[0]==='yil')||v.find(p=>p[0]==='ay')||v[0])[0];return PRP};
 /* how much a year is cheaper than twelve single months, in percent; only said while the monthly plan is on offer */
-const yilOff=()=>cfg().off.includes('ay')?0:Math.max(0,Math.round((1-prOf('yil')/12/prOf('ay'))*100));
-function planTx(id){const pr=prOf(id),y=yilOff();return{hafta:'Kısa süre denemek için',ay:'İstediğin zaman bırak',yil:`Ayda ${tl(pr/12)}${y?` · aylığa göre %${y} ucuz`:''}`,omur:'Bir kez öde, hep senin olsun',aile:`${AILE} kişiye kadar · kişi başı ayda ${tl(pr/12/AILE)}`}[id]}
+const yilOff=()=>cfg().off.includes('ay')?0:Math.max(0,Math.round((1-prNow('yil')/12/prNow('ay'))*100));
+/* the price after this learner's discount code; the old one stands beside it with a line through it */
+const prNow=id=>{const d=dsc();return d&&d.p.includes(id)?Math.round(prOf(id)*(100-d.y))/100:prOf(id)},prWas=id=>prNow(id)<prOf(id)?`<s>${tl(prOf(id))}</s>`:'';
+function planTx(id){const pr=prNow(id),y=yilOff();return{hafta:'Kısa süre denemek için',ay:'İstediğin zaman bırak',yil:`Ayda ${tl(pr/12)}${y?` · aylığa göre %${y} ucuz`:''}`,omur:'Bir kez öde, hep senin olsun',aile:`${AILE} kişiye kadar · kişi başı ayda ${tl(pr/12/AILE)}`}[id]}
 const prCta=()=>{const p=planOf(prSel());return p[0]==='aile'?'Aile planıyla devam et':p[1]+' planla devam et'};
 function plPick(v){PRP=v;sfx('tap');$$('[data-act=prpl]').forEach(x=>x.setAttribute('aria-checked',String(x.dataset.v===v)));$$('.prcta').forEach(x=>{x.textContent=prCta()})}
 const PRNO='Satın alma, TiloTalk App Store’a gelince açılacak. Şu an ödeme alınmıyor.';
@@ -4972,11 +4980,11 @@ function rPro(){const p=isPro(),g=p&&!S.set.own&&!S.set.pro?gfOn():null,B=PRB(),
  return `<div class="prpg"><div class="srh"><button class="ib sm" data-act="back" aria-label="Geri">${ic('back')}</button><h1>TiloTalk Pro</h1><span style="width:36px"></span></div>
  <section class="prh">${prArt('')}<h2>${p?'Pro sürüm açık':B.length?'İngilizcenin tamamı sende olsun':'Şu an her şey ücretsiz'}</h2><p>${p?g&&g.e?`Bütün dersler, kitaplar ve yarışmalar ${dTx(g.e)} tarihine kadar sende.`:'Bütün dersler, kitaplar ve yarışmalar sende.':B.length?'Kesintisiz öğren, bütün bölümleri aç.':'Bütün bölümleri kullanabilirsin.'}</p></section>
  ${B.length?`<div class="card prb">${B.map(([i,t,n,d])=>`<div><span class="ti ${t}">${ic(i)}</span><span class="tx"><b>${n}</b><small>${d}</small></span></div>`).join('')}</div>`:''}
- ${buy?`<h3 class="h2">Planını seç<button class="kdl" data-act="kod">Kodum var</button></h3><div class="plns" role="radiogroup" aria-label="Pro planları">${plans().map(([id,n,per])=>`<button class="pln" role="radio" data-act="prpl" data-v="${id}" aria-checked="${id===PRP}"><span class="rd9"></span><span class="tx"><b>${n}${id==='yil'&&yilOff()?'<em>En avantajlı</em>':''}</b><small>${planTx(id)}</small></span><span class="pp"><b>${tl(prOf(id))}</b><small>${per?'/ '+per:'tek ödeme'}</small></span></button>`).join('')}</div>
+ ${buy?`<h3 class="h2">Planını seç<button class="kdl" data-act="kod">Kodum var</button></h3> ${dscRow()}<div class="plns" role="radiogroup" aria-label="Pro planları">${plans().map(([id,n,per])=>`<button class="pln" role="radio" data-act="prpl" data-v="${id}" aria-checked="${id===PRP}"><span class="rd9"></span><span class="tx"><b>${n}${id==='yil'&&yilOff()?'<em>En avantajlı</em>':''}</b><small>${planTx(id)}</small></span><span class="pp">${prWas(id)}<b>${tl(prNow(id))}</b><small>${per?'/ '+per:'tek ödeme'}</small></span></button>`).join('')}</div>
  <div class="prbar"><button class="btn pri wide" data-act="prbuy"><span class="prcta">${prCta()}</span></button><p>${PRNO}</p></div>`:''}
  ${B.length?`<h3 class="h2">Ücretsiz ve Pro</h3><div class="card prtb"><div class="hd9"><span></span><b>Ücretsiz</b><b>Pro</b></div>${prTab().map(([n,a,b])=>`<div><span>${n}</span><span class="c9${a?'':' no'}">${cell(a)}</span><span class="c9 p9">${cell(b)}</span></div>`).join('')}</div>`:''}
  ${buy?`<p class="muted prn">Abonelikler seçtiğin sürenin sonunda yenilenir, istediğin zaman iptal edebilirsin. Ömür boyu plan bir kez ödenir. Fiyatlar ülkene göre değişebilir.</p>`:''}</div>`}
-function proBuy(){const id=prSel(),P=planOf(id);SH=null;sheet(`${shX()}<div style="text-align:center">${mas('heart','big')}<h2 style="font-size:23px;font-weight:900;margin-top:4px">Az kaldı!</h2><p class="muted" style="margin:6px 0 16px">${P[1]} plan (${tl(prOf(id))}${P[2]?' / '+P[2]:''}) TiloTalk App Store’a geldiğinde buradan alınabilecek. Şu an ödeme alınmıyor.</p><div class="btns"><button class="btn pri wide" data-act="closesheet">Tamam</button></div></div>`)}
+function proBuy(){const id=prSel(),P=planOf(id);SH=null;sheet(`${shX()}<div style="text-align:center">${mas('heart','big')}<h2 style="font-size:23px;font-weight:900;margin-top:4px">Az kaldı!</h2><p class="muted" style="margin:6px 0 16px">${P[1]} plan (${tl(prNow(id))}${P[2]?' / '+P[2]:''}) TiloTalk App Store’a geldiğinde buradan alınabilecek.${prWas(id)?' İndirimin bu cihazda saklı.':''} Şu an ödeme alınmıyor.</p><div class="btns"><button class="btn pri wide" data-act="closesheet">Tamam</button></div></div>`)}
 /* a locked part was tapped: title, line, Tilo's pose for the page version */
 const PRS={'':['TiloTalk Pro',()=>'Kesintisiz öğren, bütün bölümleri aç.','cheer'],
  cumle:['Cümleler Pro’da',()=>`${nPH()} günlük cümle ve deyim seni bekliyor. Öğrendiğin kelimeleri cümle içinde kullanmaya başla.`,'speak'],
@@ -5007,7 +5015,7 @@ function proPop(k){const x=prs(k),B=PRB(),pl=plans(),v=['hafta','ay','yil','omur
  if(S.ui.pop!==DAY()){S.ui.pop=DAY();touch();save()}
  SH=null;$('#toasts').textContent='';sheet(`<button class="ib sm pp9x" data-act="closesheet" aria-label="Kapat">${ic('x')}</button><div class="pp9h">${prArt(k)}<span class="pp9k">${ic('crown')}TiloTalk Pro</span></div>
  <div class="pp9b"><h2>${k?x[0]:'İngilizcenin tamamı sende olsun'}</h2><p>${x[1]()}</p>${L.length?`<ul class="pp9l">${L.map(b=>`<li><span class="ti ${b[1]}">${ic(b[0])}</span>${b[2]}</li>`).join('')}</ul>`:''}
- <div class="pp9p n${v.length}" role="radiogroup" aria-label="Pro planları">${v.map(([id,n,per,mo])=>`<button role="radio" data-act="prpl" data-v="${id}" aria-checked="${id===PRP}">${id==='yil'&&yilOff()?'<em>En avantajlı</em>':''}<span>${n}</span><b>${tl(prOf(id))}</b><small>${mo>1?'ayda '+tl(prOf(id)/mo/(id==='aile'?AILE:1))+(id==='aile'?' / kişi':''):per?'/ '+per:'tek ödeme'}</small></button>`).join('')}</div>
+ <div class="pp9p n${v.length}" role="radiogroup" aria-label="Pro planları">${v.map(([id,n,per,mo])=>`<button role="radio" data-act="prpl" data-v="${id}" aria-checked="${id===PRP}">${id==='yil'&&yilOff()?'<em>En avantajlı</em>':''}<span>${n}</span>${prWas(id)}<b>${tl(prNow(id))}</b><small>${mo>1?'ayda '+tl(prNow(id)/mo/(id==='aile'?AILE:1))+(id==='aile'?' / kişi':''):per?'/ '+per:'tek ödeme'}</small></button>`).join('')}</div>
  <button class="btn pri wide prbtn" data-act="prbuy"><span class="prcta">${prCta()}</span></button><p class="pp9n">${PRNO}</p><div class="pp9f"><button data-act="closesheet">Şimdi değil</button><button data-act="kod">Kodum var</button><button data-act="gopro">Pro’yu incele</button></div></div>`,'pps')}
 const proSheet=k=>proPop(k);
 /* what the home page has to say by itself: news for the owner, the end of a gift, or the offer. The offer comes at most once in cfg().pop.d days,
@@ -5024,7 +5032,7 @@ const proBan=()=>PRB().length?`<button class="prbn" data-act="gopro"><img src="i
 const proRow=(t,k)=>`<button class="prrw" data-act="${k==null?'gopro':'prosh'}"${k==null?'':` data-k="${k}"`}>${proTag()}<span>${t}</span>${ic('next')}</button>`;
 /* reading is a quest only while there is a book left to read */
 const readOk=()=>{if(dqToday().c.read>0)return true;const all=isPro()||!cfg().p.kitap,dn=Object.keys(S.books).filter(id=>S.books[id]&&S.books[id].d&&(all||cfg().bk.includes(id))).length;return dn<(all?BKT:cfg().bk.length)};
-const VER='40';
+const VER='41';
 
 /* ---------- the owner's page (#sahip): what belongs to Pro, the prices, the offer window ----------
    a switch that is on means "only in Pro". Every change works at once on this device; "Herkese gönder" puts it on the server (fb.js),
@@ -5047,13 +5055,14 @@ const owNet=()=>!!(FB&&FB.sendCfg);
 function owTop(){const c=cfg(),net=owNet(),un=c.t>c.s,d=c.s?new Date(c.s).toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';
  const[t,s,i]=un?['Değişikliklerin bu cihazda',net?'Herkes görsün istiyorsan gönder.':'Herkese göndermek için telefondaki TiloTalk uygulamasını kullan.','clock']:c.s?['Herkese gönderildi',d,'check']:['Uygulamanın hazır ayarları','Bir şeyi değiştirince önce yalnızca bu cihazda geçerli olur.','check'];
  return `<div class="card ows${un?' un':''}"><div class="row"><span class="ti ${un?'t-am':'t-ok'}">${ic(i)}</span><span class="grow"><b>${t}</b><small>${s}</small></span></div>${un&&net?`<button class="btn pri wide prbtn" data-act="own" data-k="yolla" ${OWB?'disabled':''}>${OWB?'Gönderiliyor…':'Herkese gönder'}</button>`:''}</div>`}
-function rOwn(){const c=cfg(),p=c.p;if(!BK)loadBooks().then(()=>{if(CUR==='sahip'&&OWO==='b')owDraw()}).catch(()=>{});
+function rOwn(){const c=cfg(),p=c.p;setTimeout(()=>{kusAll();indLoad()});if(!BK)loadBooks().then(()=>{if(CUR==='sahip'&&OWO==='b')owDraw()}).catch(()=>{});
  const part=([k,i,t,n,d])=>owRow('p:'+k,p[k],owTi(i,t),n,d()),sec=(h,x,note='')=>`<section class="stg"><h2>${h}</h2>${note?`<p class="muted own">${note}</p>`:''}${x}</section>`,
  bks=(BK||[]).map(b=>b.id),nb=BKT-c.bk.length;
  return `<div class="owp"><div class="row owb"><button class="ib sm" data-act="go" data-h="ayarlar" aria-label="Ayarlara dön">${ic('back')}</button><h1 class="h1">Pro ayarları</h1></div>
  ${owTop()}
  <div class="grp"><button class="sr2" role="switch" aria-checked="${isPro()}" data-act="protog">${owTi('crown','t-am')}<span class="tx"><b>Pro sürüm</b><small>${isPro()?'Şu an Pro kullanıcı gibi görüyorsun':'Şu an ücretsiz kullanıcı gibi görüyorsun'}</small></span><span class="sw"></span></button></div>
  ${sec('Kişilere Pro ver',kisSec())}
+ ${sec('İndirim kodları',indSec())}
  <p class="muted own k">Aşağıdaki bir anahtar açıksa o bölüm yalnızca Pro’da olur, kapalıysa herkes kullanır.</p>
  ${sec('Dersler ve alanlar',`<div class="grp">${OWA.map(part).join('')}</div>`)}
  ${sec('Can ve kostümler',`<div class="grp">${OWX.map(part).join('')}</div>`)}
@@ -5071,7 +5080,7 @@ function owDraw(k){const y=SCR()?SCR().scrollTop:scrollY;refreshView();scGo(y);c
 function owSet(f,k){const c=cfg();f(c);c.t=Math.max(Date.now(),c.t+1);PCF=pcNorm(c);pcSave();sfx('tap');top();owDraw(k)}
 const owFlip=(a,x)=>a.includes(x)?a.filter(y=>y!==x):[...a,x];
 function ownDo(b){if(!S.set.own)return;const k=b.dataset.k,i=k.indexOf(':'),a=i<0?k:k.slice(0,i),x=k.slice(i+1),c=cfg();
- if(a[0]==='v')return verDo(a,x);
+ if(a[0]==='v')return verDo(a,x);if(a[0]==='i')return indDo(a,x);
  if(a==='p')return owSet(c=>{c.p[x]=c.p[x]?0:1},k);
  if(a==='g'||a==='q')return owSet(c=>{c[a]=owFlip(c[a],x)},k);
  if(a==='b')return owSet(c=>{c.bk=owFlip(c.bk,x)},k);
@@ -5112,21 +5121,50 @@ const kodTx=c=>'TILO-'+c.slice(0,5).toUpperCase()+'-'+c.slice(5).toUpperCase(),i
 /* ---------- Pro as a gift, on the device of the person who got the code: i number, c code, t first day, e end (0 = none), x its end was announced ---------- */
 let GFD=null;
 const gfAll=()=>{if(!GFD){const d=lsG(GFK);GFD=(d&&Array.isArray(d.g)?d.g:[]).filter(x=>x&&Number.isInteger(x.i)&&x.i>=0&&x.i<GFN*3&&x.t>0)}return GFD};
-const gfKind=i=>Math.floor(i/GFN),gfOk=x=>(!x.e||Date.now()<x.e)&&!cfg().cl.includes(x.i);
+const gfKind=i=>Math.floor(i/GFN),gfOk=x=>!x.r&&(!x.e||Date.now()<x.e)&&!cfg().cl.includes(x.i);
 /* the one that lasts longest */
 const gfOn=()=>{let b=null;for(const x of gfAll())if(gfOk(x)&&(!b||b.e&&(!x.e||x.e>b.e)))b=x;return b};
 const dTx=t=>new Date(t).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}),gfTx=g=>g.e?dTx(g.e)+' tarihine kadar':'Süresiz';
-/* the days start with the first use on this device; a second code is added to what is left of the first */
-function gfOpen(i,c){const a=gfAll(),o=a.find(x=>x.i===i),on=gfOn(),d=GFT[gfKind(i)][1],n=Date.now();
- if(cfg().cl.includes(i))return'kapali';if(o)return gfOk(o)?'acik':'bitti';if(on&&!on.e)return'suresiz';
- a.push({i,c,t:n,e:d?Math.max(n,on?on.e:0)+d*864e5:0});lsS(GFK,{g:a});return'ok'}
+/* why a code cannot be opened here, as far as this device knows; '' = ask the server */
+function gfNo(i){const o=gfAll().find(x=>x.i===i&&!x.r),on=gfOn();return cfg().cl.includes(i)?'kapali':o?gfOk(o)?'acik':'bitti':on&&!on.e?'suresiz':''}
+/* the days start with the first use; a second code is added to what is left of the first */
+function gfOpen(i,c,t){const on=gfOn(),d=GFT[gfKind(i)][1],n=t||Date.now(),a=GFD=gfAll().filter(x=>x.i!==i);
+ a.push({i,c,t:n,e:d?Math.max(n,on?on.e:0)+d*864e5:0,o:1});lsS(GFK,{g:a});return'ok'}
+/* ---------- every code works once ----------
+   The first device that opens a code writes its own mark on the server (kodlar/<hash of the code>, firestore.rules); nobody can write it a second time.
+   o:1 = this device holds the mark · r:1 = the owner freed the code and another device took it · q:1 = opened before codes were single-use and
+   already marked by somebody else: it stays open.
+   On an iPhone Safari and the app on the home screen are two devices, and so is the window inside another app: there the code waits (BKK) and
+   is used up only in the app, or in this browser when the person says so */
+const CHK='tilotalk-cihaz',BKK='tilotalk-bekle',UYK='tilotalk-uyari';
+const sha=async t=>hx(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t))),kodId=c=>sha('tilotalk-kullan-'+c),indId=c=>sha('tilotalk-indirim-'+c);
+let DVI='';
+async function devId(){if(!DVI){DVI=lsG(CHK)||'';if(!DVI){DVI=hx(crypto.getRandomValues(new Uint8Array(16)));lsS(CHK,DVI)}}return sha('tilotalk-cihaz-'+DVI)}
+/* fb.js comes a little after the page */
+async function fbWait(){if(!PWA)return null;for(let k=0;k<100&&!(FB&&FB.kodAl);k++)await new Promise(f=>setTimeout(f,120));return FB&&FB.kodAl?FB:null}
+const kodSplit=()=>phWeb()&&(isIOS()||insEnv()==='andic'),kodHold=()=>S.set.own?null:lsG(BKK);
+async function gfTake(i,c,here){const no=gfNo(i);if(no)return no;const F=await fbWait();if(!F)return PWA?'net':'claude';const h=await kodId(c),d=await devId();
+ if(!here&&kodSplit()){const b=await F.kodBak(h,d);if(b.r==='dolu')return'kullanildi';if(b.r!=='ok'){lsS(BKK,{c,i});return'bekle'}}
+ const r=await F.kodAl(h,d);if(r.r==='dolu')return'kullanildi';if(r.r!=='ok')return r.r;try{localStorage.removeItem(BKK)}catch(e){}return gfOpen(i,c,r.t)}
+/* now and then, when the owner's settings are read: is the mark still this device's? */
+async function kodCheck(){if(!S||S.set.own||!FB||!FB.kodAl)return;let ch=0;try{const d=await devId();
+  for(const x of gfAll().filter(x=>x.c&&gfOk(x)&&!x.q)){if(!x.o&&kodSplit())continue;const h=await kodId(x.c),r=x.o?await FB.kodBak(h,d):await FB.kodAl(h,d);
+   if(r.r==='dolu'){x[x.o?'r':'q']=1;ch=1}else if(!x.o&&r.r==='ok'){x.o=1;ch=1}}
+  if(ch)lsS(GFK,{g:gfAll()});
+  const w=kodHold();if(w&&(await FB.kodBak(await kodId(w.c),d)).r==='dolu'){localStorage.removeItem(BKK);ch=1}
+  const n=dsc();if(n){const r=await FB.indBak(n.h);if(['yok','kapali','bitti'].includes(r.r)){dscSet(null);ch=1}}
+ }catch(e){}if(ch&&!IMM.includes(CUR)&&$('#sheet').hidden){top();refreshView();if(CUR==='home')popCheck()}}
+/* "open it in this browser" on the page of the waiting code */
+function kodHere(){SH=null;sheet(`${shX()}<div class="gf9">${mas('think')}<h2>Bu tarayıcıda açılsın mı?</h2><p class="muted">Kod tek kullanımlık. Burada açarsan ana ekrana eklediğin uygulamada açılmaz.</p></div><div class="btns"><button class="btn pri wide" data-act="closesheet">Uygulamada açacağım</button><button class="btn soft wide" id="khB" data-act="kodhere2">Bu tarayıcıda aç</button></div>`)}
+async function kodHere2(){const w=kodHold(),b=$('#khB');if(!w||!b||b.disabled)return;b.disabled=true;b.textContent='Bakılıyor…';const r=await gfTake(w.i,w.c,1);closeSheet();
+ if(r==='ok'){save();history.replaceState(null,'','#indir');top();refreshView();return gfHi()}if(r==='kullanildi')try{localStorage.removeItem(BKK)}catch(e){}refreshView();toast(KDM[r])}
 let GHM=null;
 async function gfFind(c){if(!GHM){const b=atob(GH);GHM=new Map();for(let i=0;i<GFN*3;i++)GHM.set(b.slice(i*8,i*8+8),i)}
  const i=GHM.get(String.fromCharCode(...await pbk(c,GS,GSN,64)));return i===undefined?-1:i}
 /* it ran out or the owner closed it: said once, on the home page */
 const gfOver=()=>isPro()||S.set.own?null:gfAll().find(x=>!x.x&&!gfOk(x));
-function gfBye(){gfAll().forEach(x=>{if(!gfOk(x))x.x=1});lsS(GFK,{g:gfAll()});S.ui.pop=DAY();touch();save();SH=null;
- sheet(`${shX()}<div class="gf9">${mas('wave')}<h2>Pro süren doldu</h2><p class="muted">İlerlemen olduğu gibi duruyor. Ücretsiz derslere, oyunlara ve lige devam edebilirsin.</p></div><div class="btns"><button class="btn pri wide" data-act="closesheet">Devam et</button><button class="btn soft wide" data-act="gopro">Pro’yu incele</button></div>`)}
+function gfBye(){const mv=(gfOver()||{}).r;gfAll().forEach(x=>{if(!gfOk(x))x.x=1});lsS(GFK,{g:gfAll()});S.ui.pop=DAY();touch();save();SH=null;
+ sheet(`${shX()}<div class="gf9">${mas('wave')}<h2>${mv?'Pro başka bir telefona geçti':'Pro süren doldu'}</h2><p class="muted">${mv?'Kodun başka bir telefonda açıldı. ':''}İlerlemen olduğu gibi duruyor. Ücretsiz derslere, oyunlara ve lige devam edebilirsin.</p></div><div class="btns"><button class="btn pri wide" data-act="closesheet">Devam et</button><button class="btn soft wide" data-act="gopro">Pro’yu incele</button></div>`)}
 function gfHi(){const g=gfOn();if(!g)return;confetti();sfx('lvl');SH=null;
  sheet(`${shX()}<div class="gf9">${prArt('')}<h2>Pro sürümün açıldı!</h2><p class="muted">Bütün dersler, kitaplar ve yarışmalar sende. ${g.e?dTx(g.e)+' tarihine kadar kullanabilirsin.':'Süresi yok, hep açık.'}</p></div><div class="btns"><button class="btn pri wide prbtn" data-act="closesheet">Harika!</button></div>`)}
 
@@ -5136,22 +5174,24 @@ let VT=[],OWT=0,OWW='',OWC=null;
 /* the owner's code, remembered on the owner's own device: k is the key the codes for other people are made with */
 const owc=()=>OWC||(OWC=lsG(OWK)||{}),ownHash=async(c,s=OWN.s)=>hx(await pbk(c,s,OWN.n));
 /* what this device could hand over to the app on the home screen */
-const kodMine=()=>S.set.own?owc().c||'':(gfOn()||{}).c||'';
+const kodMine=()=>{if(S.set.own)return owc().c||'';const w=kodHold(),g=gfOn();return w?w.c:g&&!g.o&&!g.q?g.c||'':''};
 /* five taps on the version line open the same field */
 function verTap(){const n=Date.now();VT=VT.filter(t=>n-t<4000);VT.push(n);if(VT.length>=5){VT=[];ownSheet()}}
 /* why = 'gonder': before the settings go out to everybody · 'ver': before the first code for another person · 'kapat': a code that is not on the list */
-const KDT={'':['Kodunu yaz','Kodun varsa Pro sürüm hemen açılır.'],gonder:['Sahip kodun','Ayarları herkese göndermek için sahip kodunu bir kez daha yaz.'],ver:['Sahip kodun','Başkalarına Pro verebilmek için sahip kodunu bir kez yaz. Bu cihaz onu hatırlar.'],kapat:['Kodu kapat','Kapatmak istediğin Pro kodunu yaz.']},
- KDM={yanlis:'Kod yanlış. Harfleri kontrol edip yeniden dene.',acik:'Bu kod bu cihazda zaten açık.',bitti:'Bu kodun süresi doldu.',kapali:'Bu kod kapatılmış.',suresiz:'Pro sürümün zaten süresiz açık.',sahip:'Bu bir hediye kodu. Sende Pro zaten var.',hata:'Bu tarayıcıda kontrol edilemedi. Sayfayı yenileyip dene.'};
+const KDT={'':['Kodunu yaz','Pro kodunu ya da indirim kodunu yaz.'],gonder:['Sahip kodun','Ayarları herkese göndermek için sahip kodunu bir kez daha yaz.'],ver:['Sahip kodun','Başkalarına Pro verebilmek için sahip kodunu bir kez yaz. Bu cihaz onu hatırlar.'],kapat:['Kodu kapat','Kapatmak istediğin Pro kodunu yaz.'],ind:['Sahip kodun','İndirim kodlarını yönetebilmek için sahip kodunu bir kez yaz. Bu cihaz onu hatırlar.']},
+ KDM={yanlis:'Kod yanlış. Harfleri kontrol edip yeniden dene.',acik:'Bu kod bu cihazda zaten açık.',bitti:'Bu kodun süresi doldu.',kapali:'Bu kod kapatılmış.',suresiz:'Pro sürümün zaten süresiz açık.',sahip:'Bu bir hediye kodu. Sende Pro zaten var.',hata:'Bu tarayıcıda kontrol edilemedi. Sayfayı yenileyip dene.',
+ kullanildi:'Bu kod daha önce kullanılmış. Her kod tek kullanımlıktır.',net:'Kodu açmak için internet gerekiyor. Bağlantını kontrol edip yeniden dene.',rules:'Kod şu an açılamıyor. Biraz sonra yeniden dene.',claude:'Pro kodları telefondaki TiloTalk uygulamasında açılır.',
+ indkap:'Bu indirim kodu artık geçerli değil.',indbit:'Bu indirim kodunun süresi doldu.',inddol:'Bu indirim kodunun kullanım hakkı doldu.',indapp:'Bu kod bir kez kullanılabiliyor. Onu ana ekrana eklediğin uygulamada yaz.',indsahip:'Bu bir indirim kodu. Sende Pro zaten var.'};
 function ownSheet(why){OWW=why||'';const[t,d]=KDT[OWW];SH=null;sheet(`${shX()}<h2 style="font-size:22px;font-weight:900">${t}</h2><p class="muted" style="margin:4px 0 12px">${d}</p><input id="ownC" class="search kdin" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" aria-label="Kod" placeholder="Kod"><p class="kder" id="ownE" role="alert" hidden></p><div class="btns" style="margin-top:12px"><button class="btn pri wide" id="ownB" data-act="ownok">${OWW==='kapat'?'Kapat':'Aç'}</button></div>`);setTimeout(()=>{const e=$('#ownC');if(e)e.focus()},80)}
 /* 'own' the owner · 'ok' Pro opened · otherwise a key of KDM */
-async function kodTry(c){try{if(isGf(c)){const i=await gfFind(c);return i<0?'yanlis':S.set.own?'sahip':gfOpen(i,c)}
-  if(await ownHash(c)!==OWN.h)return'yanlis'}catch(e){return'hata'}
+async function kodTry(c,raw){try{if(isGf(c)){const i=await gfFind(c);return i<0?'yanlis':S.set.own?'sahip':await gfTake(i,c)}
+  if(await ownHash(c)!==OWN.h)return raw?await indTake(raw):'yanlis'}catch(e){return'hata'}
  S.set.own=1;if(owc().c!==c)lsS(OWK,OWC={c});return'own'}
 async function ownOk(){const e=$('#ownC'),b=$('#ownB'),m=$('#ownE');if(!e||!b||b.disabled)return;const c=kodNorm(e.value),why=OWW,tx=b.textContent;if(!c)return;b.disabled=true;b.textContent='Bakılıyor…';m.hidden=true;
- let r;if(why==='kapat'){try{const i=isGf(c)?await gfFind(c):-1;r=i<0?'yanlis':(kisShut(i,c),'')}catch(x){r='hata'}}else r=await kodTry(c);
+ let r;if(why==='kapat'){try{const i=isGf(c)?await gfFind(c):-1;r=i<0?'yanlis':(kisShut(i,c),'')}catch(x){r='hata'}}else r=await kodTry(c,why?'':e.value);
  if(OWT>4)await new Promise(f=>setTimeout(f,Math.min(30000,OWT*2000)));if(r==='yanlis')OWT++;else if(r!=='hata')OWT=0;
- if(!r||r==='own'||r==='ok'){if(b.isConnected)closeSheet();if(!r)return;if(r==='ok'){save();top();refreshView();return gfHi()}
-  if(why==='gonder')return ownSend(await ownHash(c,OWN.p));if(why==='ver'){touch();save();return verSheet()}return ownIn()}
+ if(!r||['own','ok','bekle','ind'].includes(r)){if(b.isConnected)closeSheet();if(!r)return;if(r==='bekle'){KDR='';return go('indir')}if(r==='ind'){top();refreshView();return indHi()}if(r==='ok'){save();top();refreshView();return gfHi()}
+  if(why==='gonder')return ownSend(await ownHash(c,OWN.p));if(why==='ver'||why==='ind'){touch();save();if(why==='ver')return verSheet();INL=null;if(CUR==='sahip')owDraw();return indSheet()}return ownIn()}
  if(!b.isConnected)return;b.disabled=false;b.textContent=tx;m.textContent=r==='sahip'&&why?'Bu bir hediye kodu, sahip kodunu yaz.':KDM[r];m.hidden=false;e.select();buzz(30)}
 /* the owner is in: Pro is on at once */
 function ownIn(){S.set.own=1;S.set.pro=1;touch();save();sfx('tap');top();toast('Sahip girişi tamam, Pro sürüm açık');if(S.onb&&CUR!=='indir')go('ayarlar');else refreshView()}
@@ -5175,10 +5215,13 @@ async function phFit(h){const s=[Math.min(screen.width,screen.height),Math.max(s
 const kodWrap=async c=>kodMix(c)+await phFit(Math.floor(Date.now()/36e5)),kodFits=async x=>{const h=Math.floor(Date.now()/36e5);for(const k of[h,h-1])if(await phFit(k)===x)return true;return false};
 function kodRoute(r,x){const w=r==='indir',app=APP(),my=kodMine(),c=!w?kodNorm(x):/^[a-z0-9]{12}$|^[a-z0-9]{14}$/.test(x)?kodMix(x.slice(0,-4),1):'';
  if(w&&!app&&c&&c===my)return'indir';
- const kn=!!c&&(c===my||app&&gfAll().some(g=>g.c===c));if(kn&&!w&&!phWeb())setTimeout(()=>toast(KDM.acik),$('#boot')?1600:0);
+ const kn=!!c&&(c===my||gfAll().some(g=>g.c===c&&(app&&!(g.r&&!w)||gfOk(g))));if(kn&&!w&&!phWeb())setTimeout(()=>toast(KDM.acik),$('#boot')?1600:0);
  if(c&&!kn){KDL=c;KDR='';(w&&!app?kodFits(x.slice(-4)).catch(()=>false):Promise.resolve(true)).then(ok=>{if(ok)return kodGo(c);KDL='';if(CUR==='indir')refreshView()})}
  const to=phWeb()?'indir':S.onb?'home':'onb';history.replaceState(null,'','#'+to);return to}
-async function kodGo(c){const r=await kodTry(c);KDL='';KDR=r;if(r==='own'){S.set.pro=1;touch();save()}
+async function kodGo(c){const r=await kodTry(c);KDL='';KDR=r;
+ /* the installed iPhone app starts with the same address every time: a used code is said once */
+ if(r==='kullanildi'&&APP()){if(lsG(UYK)===c)return;lsS(UYK,c)}
+if(r==='own'){S.set.pro=1;touch();save()}
  top();if(CUR==='indir'){if(r==='ok'){confetti();sfx('lvl')}return refreshView()}
  const im=IMM.includes(CUR);if($('#sheet').hidden&&!(im&&G))refreshView();
  setTimeout(()=>{if(r==='own')toast('Sahip girişi tamam, Pro sürüm açık');else if(r!=='ok')toast(KDM[r]);else if(im||!$('#sheet').hidden)toast('Pro sürümün açıldı');else gfHi()},$('#boot')?1600:0)}
@@ -5191,7 +5234,7 @@ function kisFree(k){const u=new Set([...kisL().map(x=>x[0]),...cfg().cl]),h=GFN/
 async function owKey(){const o=owc();if(!o.c)return'';if(!o.k){o.k=hx(await pbk(o.c,OWG,OWN.n));lsS(OWK,o)}return o.k}
 async function kodOf(i){const k=await owKey();if(!k)return'';const key=await crypto.subtle.importKey('raw',Uint8Array.from(k.match(/../g),x=>parseInt(x,16)),{name:'HMAC',hash:'SHA-256'},false,['sign']),b=[...new Uint8Array(await crypto.subtle.sign('HMAC',key,new TextEncoder().encode('tilotalk-pro-'+i)))].slice(0,8);
  let s='';for(let j=0;j<10;j++){let r=0;for(let q=0;q<8;q++){const v=r*256+b[q];b[q]=Math.floor(v/31);r=v%31}s+=KAL[r]}return s}
-function verSheet(){if(!owc().c)return ownSheet('ver');SH=null;sheet(`${shX()}<h2 style="font-size:22px;font-weight:900">Birine Pro ver</h2><p class="muted" style="margin:4px 0 14px">Adını yaz, süreyi seç. Çıkan kodu gönderince Pro onun telefonunda açılır.</p>
+function verSheet(){if(!owc().c)return ownSheet('ver');SH=null;sheet(`${shX()}<h2 style="font-size:22px;font-weight:900">Birine Pro ver</h2><p class="muted" style="margin:4px 0 14px">Adını yaz, süreyi seç. Çıkan kod tek kullanımlıktır: ilk açan telefonda çalışır, başkasında açılmaz.</p>
  <label class="lbl" for="verN">Kim için?</label><input id="verN" class="search kdnm" maxlength="24" placeholder="Adını yaz" autocomplete="off" enterkeyhint="done"><p class="kder" id="verE" role="alert" hidden></p>
  <div class="lbl" style="margin-top:14px">Ne kadar süreyle?</div><div class="vrk" role="radiogroup" aria-label="Süre">${GFT.map(([n],k)=>`<button role="radio" data-act="own" data-k="vsure:${k}" aria-checked="${k===VRK}">${n}</button>`).join('')}</div>
  <div class="btns"><button class="btn pri wide prbtn" id="verB" data-act="own" data-k="vok">Kod oluştur</button></div>`)}
@@ -5199,14 +5242,23 @@ async function verOk(){const e=$('#verN'),b=$('#verB'),m=$('#verE');if(!e||!b||b
  const i=kisFree(VRK);if(i<0){m.textContent='Bu süre için hazır kod kalmadı, başka bir süre seç.';m.hidden=false;return}
  b.disabled=true;b.textContent='Hazırlanıyor…';let c='';try{c=await kodOf(i)}catch(x){}if(!c){b.disabled=false;b.textContent='Kod oluştur';m.textContent=KDM.hata;m.hidden=false;return}
  kisL().unshift([i,n,DAY()]);touch();save();sfx('lvl');if(CUR==='sahip')owDraw();if(b.isConnected)verDone(i,c)}
-const verMsg=(i,c)=>`Sana ${GFT[gfKind(i)][2]} TiloTalk Pro hediye ediyorum 🎁\n\n1. Bağlantıyı aç: ${APPU}#kod/${c}\n2. TiloTalk’u telefonuna ekle.\n\nPro kendiliğinden açılır. Kod sorarsa: ${kodTx(c)}`;
+const verMsg=(i,c)=>`Sana ${GFT[gfKind(i)][2]} TiloTalk Pro hediye ediyorum 🎁\n\n1. Bağlantıyı aç: ${APPU}#kod/${c}\n2. TiloTalk’u telefonuna ekle.\n\nPro kendiliğinden açılır. Kod sorarsa: ${kodTx(c)}\nKod tek kullanımlık ve sana özel.`;
 async function verDone(i,c){const x=kisOf(i);if(!x)return;if(!owc().c)return ownSheet('ver');try{c=c||await kodOf(i)}catch(e){}if(!c)return toast(KDM.hata);VRC=[i,c];const g=GFT[gfKind(i)],sh=PWA&&!!navigator.share;SH=null;
- sheet(`${shX()}<div class="kdh"><h2>${esc(x[1])} için kod</h2><p class="muted">${g[1]?g[0]+' geçerli. Süre, kodu ilk kullandığı gün başlar.':'Süresiz geçerli.'}</p></div>
+ sheet(`${shX()}<div class="kdh"><h2>${esc(x[1])} için kod</h2><p class="muted">${g[1]?g[0]+' geçerli. Süre, kodu ilk kullandığı gün başlar.':'Süresiz geçerli.'}</p><p class="kust" id="kust">${kusTx(i)}</p></div>
  <button class="kdb" data-act="own" data-k="vkopya" aria-label="Kodu kopyala: ${kodTx(c)}"><b>${kodTx(c)}</b>${ic('copy')}</button>
  <div class="btns">${sh?`<button class="btn pri wide prbtn" data-act="own" data-k="vgonder">${ic('share')}Kodu gönder</button>`:`<a class="btn pri wide prbtn" href="https://wa.me/?text=${encodeURIComponent(verMsg(i,c))}" target="_blank" rel="noopener">${ic('share')}WhatsApp’tan gönder</a>`}<button class="btn soft wide" data-act="own" data-k="vmesaj">Mesajı kopyala</button></div>
  <div class="kdq">${qrSvg(APPU+'#kod/'+c)}<p><b>Yanında mı?</b> Telefonunun kamerasını bu kareye tutsun.</p></div>
- <button class="kdx" data-act="own" data-k="vsil:${i}">Listeden sil</button>`,'kds')}
-const kisRow=x=>{const on=kisOn(x),n=esc(x[1]),k=x[0];return `<div class="sr2 owr kis${on?'':' off'}"><button class="kisb" data-act="own" data-k="vkod:${k}" aria-label="${n}, kodu göster"><span class="kav">${esc([...x[1]][0].toLocaleUpperCase('tr'))}</span><span class="tx"><b>${n}</b><small>${on?GFT[gfKind(k)][0]+' · '+dSh(x[2]):'Kapalı'}</small></span></button>${owNet()?`<button class="owv" role="switch" aria-checked="${on}" data-act="own" data-k="vkap:${k}" aria-label="${n} için Pro açık"><span class="sw"></span></button>`:ic('next')}</div>`};
+ <button class="kdx k2" id="kures" data-act="own" data-k="vres:${i}" ${KUS[i]?'':'hidden'}>Yeniden kullanıma aç</button><button class="kdx" data-act="own" data-k="vsil:${i}">Listeden sil</button>`,'kds');
+ if(owNet()){await kusOne(i,c);const e=$('#kust'),b=$('#kures');if(e&&VRC&&VRC[0]===i){e.innerHTML=kusTx(i);b.hidden=!KUS[i]}if(CUR==='sahip')owQuiet()}}
+/* KUS: number → day of the first use, 0 = not used yet; asked from the server */
+const KUS={};let KUL=0;
+const kusTx=i=>KUS[i]===undefined?owNet()?'&nbsp;':'':KUS[i]?`${ic('check')}Kullanıldı · ${dTx(KUS[i])}`:'Henüz kullanılmadı';
+async function kusOne(i,c){try{const r=await FB.kodBak(await kodId(c||await kodOf(i)),'');if(r.r==='yok')KUS[i]=0;else if(r.r==='dolu')KUS[i]=r.t}catch(e){}}
+async function kusAll(){if(Date.now()-KUL<8000||!owNet()||!FB.kodBak||!owc().c)return;KUL=Date.now();const o=JSON.stringify(KUS);await owKey();await Promise.all(kisL().filter(x=>!x[3]).map(x=>kusOne(x[0])));if(CUR==='sahip'&&o!==JSON.stringify(KUS))owQuiet()}
+/* news from the server never takes the field away from under the finger */
+const owQuiet=()=>{const a=document.activeElement;if(!(a&&a.tagName==='INPUT'&&a.closest('#view')))owDraw()};
+async function kusRes(i){const r=await FB.kodSil(await kodId(await kodOf(i)),owProof);if(r.r!=='ok')return owErr(r.r,'ver');KUS[i]=0;closeSheet();if(CUR==='sahip')owDraw();toast('Kod yeniden bir kez kullanılabilir')}
+const kisRow=x=>{const on=kisOn(x),n=esc(x[1]),k=x[0];return `<div class="sr2 owr kis${on?'':' off'}"><button class="kisb" data-act="own" data-k="vkod:${k}" aria-label="${n}, kodu göster"><span class="kav">${esc([...x[1]][0].toLocaleUpperCase('tr'))}</span><span class="tx"><b>${n}</b><small>${on?GFT[gfKind(k)][0]+' · '+(KUS[k]===undefined?dSh(x[2]):KUS[k]?'Kullanıldı':'Henüz kullanılmadı'):'Kapalı'}</small></span></button>${owNet()?`<button class="owv" role="switch" aria-checked="${on}" data-act="own" data-k="vkap:${k}" aria-label="${n} için Pro açık"><span class="sw"></span></button>`:ic('next')}</div>`};
 /* the part of the owner's page */
 function kisSec(){const l=kisL().filter(x=>!x[3]),n=l.filter(kisOn).length;return `<div class="grp"><button class="sr2" data-act="own" data-k="ver">${owTi('gift','t-lav')}<span class="tx"><b>Birine Pro ver</b><small>${n?n+' kişiye verdin':'Adını yaz, kodu gönder, Pro açılsın'}</small></span>${ic('next')}</button>${l.map(kisRow).join('')}${owNet()?`<button class="sr2" data-act="own" data-k="vbas">${owTi('lock','t-co')}<span class="tx"><b>Bir kodu kapat</b><small>Listede olmayan bir kod için</small></span>${ic('next')}</button>`:''}</div>${l.length?`<p class="muted own" style="margin-top:10px">${owNet()?'Birinin Pro’sunu kapatınca “Herkese gönder”e de bas; onun telefonunda uygulama açılınca kapanır.':'Verdiğin Pro’yu kapatmak için telefondaki uygulamada Pro ayarları > Bir kodu kapat bölümüne kodunu yaz.'}</p>`:''}`}
 /* closes a code by its number; it joins the list when it is not there yet */
@@ -5216,12 +5268,66 @@ function verDo(a,x){const i=+x;
  if(a==='ver')return verSheet();if(a==='vok')return verOk();if(a==='vbas')return ownSheet('kapat');
  if(a==='vsure'){VRK=i;sfx('tap');$$('.vrk button').forEach((b,k)=>b.setAttribute('aria-checked',String(k===i)));return}
  if(a==='vkod')return verDone(i);
+ if(a==='vres')return confirmSheet('Yeniden kullanıma açılsın mı?','Kişi telefonunu değiştirdiyse aynı kodu yeni telefonunda bir kez daha açabilir. Eski telefondaki Pro, yenisi açılınca kapanır.','kures2','Yeniden aç'),VRC=[i];
  if(a==='vkap')return owSet(c=>{c.cl=owFlip(c.cl,i)},'vkap:'+i);
  if(a==='vsil'){const p=kisOf(i);if(!p)return;return confirmSheet(`${esc(p[1])} silinsin mi?`,owNet()?'Kodu da kapanır. Onun telefonunda kapanması için ardından “Herkese gönder”e bas.':'Listeden çıkar. Onun Pro’su açık kalır.','kissil','Sil'),VRC=[i]}
  if(!VRC||!VRC[1])return;const[n,c]=VRC;
  if(a==='vkopya')return copyTx(kodTx(c),'Kod kopyalandı');if(a==='vmesaj')return copyTx(verMsg(n,c),'Mesaj kopyalandı');
  if(a==='vgonder')return navigator.share({text:verMsg(n,c)}).catch(()=>{})}
 function kisDel(){const i=VRC&&VRC[0],p=kisOf(i);closeSheet();if(!p)return;p[3]=1;touch();save();if(owNet()&&!cfg().cl.includes(i))owSet(c=>{c.cl=[...c.cl,i]});else if(CUR==='sahip')owDraw()}
+
+/* ---------- discount codes ----------
+   On the learner's device: {c code, h hash, y percent, p plans, b end (0 = none)} under its own key. The purchase itself is not open yet, so a code
+   changes the prices that are shown; a store build has to pass it on to the offer codes of the store */
+const DSK='tilotalk-indirim';let DSC;
+const dscGet=()=>DSC===undefined?DSC=lsG(DSK):DSC,dsc=()=>{const d=S&&S.set.own?null:dscGet();return d&&Array.isArray(d.p)&&d.y>0&&d.y<=90&&(!d.b||Date.now()<d.b)?d:null};
+function dscSet(d){DSC=d;if(d)lsS(DSK,d);else try{localStorage.removeItem(DSK)}catch(e){}}
+/* capitals and digits only, Turkish letters without their marks */
+const TRM={ı:'I',i:'I',İ:'I',ş:'S',Ş:'S',ğ:'G',Ğ:'G',ü:'U',Ü:'U',ö:'O',Ö:'O',ç:'C',Ç:'C'},indNorm=s=>String(s).replace(/[ıiİşŞğĞüÜöÖçÇ]/g,x=>TRM[x]).toUpperCase().replace(/[^A-Z0-9]/g,'');
+async function indTake(raw){const c=indNorm(raw);if(c.length<4||c.length>20)return'yanlis';const F=await fbWait();if(!F)return PWA?'net':'yanlis';const h=await indId(c),b=await F.indBak(h),no={yok:'yanlis',kapali:'indkap',bitti:'indbit',dolu:'inddol'};
+ if(b.r!=='ok')return no[b.r]||b.r;if(S.set.own)return'indsahip';if(b.x.m&&kodSplit()&&!S.ui.nb)return'indapp';
+ const r=await F.indAl(h,await devId());if(r.r!=='ok')return no[r.r]||r.r;dscSet({c,h,y:r.x.y,p:r.x.p,b:r.x.b});return'ind'}
+const indPl=p=>p.length===PLANS.length?'Bütün planlarda':andTx(PLANS.filter(x=>p.includes(x[0])).map(x=>x[1]))+(p.length>1?' planlarında':' planında');
+const dscRow=()=>{const d=dsc();return d?`<div class="card dsc"><span class="ti t-ok">${ic('gift')}</span><span class="grow"><b>%${d.y} indirimin var</b><small>${indPl(d.p)}${d.b?' · '+dTx(d.b)+' tarihine kadar':''}</small></span><button class="indx" data-act="dscx" aria-label="İndirimi kaldır">${ic('x')}</button></div>`:''};
+function indHi(){const d=dsc();if(!d)return;confetti();sfx('lvl');SH=null;sheet(`${shX()}<div class="gf9">${prArt('')}<h2>%${d.y} indirimin hazır!</h2><p class="muted">${indPl(d.p)} geçerli${d.b?', '+dTx(d.b)+' tarihine kadar':''}. Satın alma açıldığında indirimli fiyatı göreceksin.</p></div><div class="btns"><button class="btn pri wide prbtn" data-act="gopro">Planları gör</button></div>`)}
+/* the owner's side. INL: the list from the server, null = not asked yet, a word = why there is none */
+let INL=null,INB=0,INA=0,INF=null,INC='';
+const INM=[['1 kişi',1],['10 kişi',10],['100 kişi',100],['Sınırsız',0]],IND=[['1 hafta',7],['1 ay',30],['3 ay',90],['Süresiz',0]],INY=[10,20,30,50];
+async function owProof(){const c=owc().c;return c?ownHash(c,OWN.p):''}
+function owErr(r,why){if(r==='login'){toast('Bunun için önce hesabına giriş yap');if(FB.login)FB.login()}else if(r==='code')ownSheet(why);else if(r==='rules')ownRules(1);else toast('Olmadı. İnterneti kontrol edip yeniden dene.')}
+async function indLoad(){if(INB||INL!==null&&Date.now()-INA<8000||!FB||!FB.indList||!FB.user||!owc().c)return;INB=1;const o=JSON.stringify(INL),r=await FB.indList(owProof);INB=0;INA=Date.now();if(r.r==='ok')INL=r.v.sort((a,b)=>b.t-a.t);else if(!Array.isArray(INL))INL=r.r;if(CUR==='sahip'&&o!==JSON.stringify(INL))owQuiet()}
+const indSt=x=>!x.a?'Kapalı':x.b&&Date.now()>=x.b?'Süresi doldu':x.m&&x.n>=x.m?'Kullanım hakkı doldu':'',indN=x=>x.m?`${x.n}/${x.m} kullanıldı`:`${fmt(x.n)} kez kullanıldı`;
+function indSec(){if(!FB||!FB.indList)return`<div class="grp"><div class="sr2">${owTi('gift','t-am')}<span class="tx"><b>İndirim kodu oluştur</b><small>Telefondaki TiloTalk uygulamasında, internet varken kullanılır</small></span></div></div>`;
+ const l=Array.isArray(INL)?INL:[];return `<div class="grp"><button class="sr2" data-act="own" data-k="iyeni">${owTi('gift','t-am')}<span class="tx"><b>İndirim kodu oluştur</b><small>${!FB.user?'Önce hesabına giriş yap':INL==='rules'?'Firebase kuralları eksik':INL==='net'?'Kodların yüklenemedi, internetini kontrol et':'Yüzdeyi, planları ve süreyi sen seç'}</small></span>${ic('next')}</button>${l.map(x=>{const st=indSt(x);return `<div class="sr2 owr kis${st?' off':''}"><button class="kisb" data-act="own" data-k="ikod:${x.h}" aria-label="${esc(x.k)}, ayrıntılar"><span class="kav ky">%${x.y}</span><span class="tx"><b>${esc(x.k)}</b><small>${st||indN(x)}</small></span></button><button class="owv" role="switch" aria-checked="${!!x.a}" data-act="own" data-k="iac:${x.h}" aria-label="${esc(x.k)} açık"><span class="sw"></span></button></div>`}).join('')}</div>`}
+const indRnd=()=>[...crypto.getRandomValues(new Uint8Array(8))].map(x=>KAL[x%KAL.length].toUpperCase()).join('');
+function indSheet(){if(!FB.user)return owErr('login');if(!owc().c)return ownSheet('ind');INF={y:20,m:1,d:30,p:PLANS.map(x=>x[0])};SH=null;
+ const rg=(k,a,v,n)=>`<div class="vrk v4" role="radiogroup" aria-label="${n}">${a.map(([t,x])=>`<button role="radio" data-act="own" data-k="${k}:${x}" aria-checked="${x===v}">${t}</button>`).join('')}</div>`;
+ sheet(`${shX()}<h2 style="font-size:22px;font-weight:900">İndirim kodu oluştur</h2>
+ <label class="lbl" for="inK" style="display:block;margin-top:14px">Kod</label><input id="inK" class="search kdnm" maxlength="24" value="${indRnd()}" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done"><p class="muted inn">Hazır kodu kullan ya da YAZ20 gibi kendi kodunu yaz.</p>
+ <div class="lbl inl">İndirim</div>${rg('iy',INY.map(y=>['%'+y,y]),20,'İndirim')}<label class="inp2"><span>Başka bir oran</span><i>%</i><input id="inY" inputmode="numeric" maxlength="2" value="20" autocomplete="off" enterkeyhint="done" aria-label="İndirim yüzdesi"></label>
+ <div class="lbl inl">Kaç kişi kullanabilir?</div>${rg('im',INM,1,'Kaç kişi')}
+ <div class="lbl inl">Ne kadar süre geçerli?</div>${rg('id',IND,30,'Süre')}
+ <div class="lbl inl">Hangi planlarda?</div><div class="inps">${PLANS.map(([id,n])=>`<button class="chip" data-act="own" data-k="ip:${id}" aria-pressed="true">${n}</button>`).join('')}</div>
+ <p class="kder" id="inE" role="alert" hidden></p><div class="btns"><button class="btn pri wide prbtn" id="inB" data-act="own" data-k="iok">Kodu oluştur</button></div>`)}
+async function indMake(){const b=$('#inB'),m=$('#inE');if(!b||b.disabled||!INF)return;const er=t=>{m.textContent=t;m.hidden=false;b.disabled=false;b.textContent='Kodu oluştur';buzz(30)},k=indNorm($('#inK').value),y=Math.round(+$('#inY').value);
+ if(k.length<4||k.length>20)return er('Kod 4 ile 20 harf ya da rakam olmalı.');if(isGf(k.toLowerCase()))return er('Bu kod Pro kodlarına benziyor. Bir harf ekle ya da çıkar.');if(!(y>=5&&y<=90))return er('İndirim %5 ile %90 arasında olmalı.');if(!INF.p.length)return er('En az bir plan seç.');
+ m.hidden=true;b.disabled=true;b.textContent='Oluşturuluyor…';const t=Date.now(),x={k,y,p:PLANS.map(p=>p[0]).filter(p=>INF.p.includes(p)),b:INF.d?t+INF.d*864e5:0,m:INF.m,t},h=await indId(k),r=await FB.indNew(h,x,owProof);
+ if(r.r==='ok'&&r.v==='var')return er('Bu kod zaten var, başka bir kod yaz.');if(r.r!=='ok'){er(r.r==='net'?'Oluşturulamadı. İnterneti kontrol edip yeniden dene.':'');if(r.r!=='net')owErr(r.r,'ind');return}
+ INL=[{h,...x,n:0,a:true},...(Array.isArray(INL)?INL:[])];sfx('lvl');if(CUR==='sahip')owDraw();if(b.isConnected)indShow(h)}
+const indOf=h=>Array.isArray(INL)?INL.find(x=>x.h===h):null,indMsg=x=>`TiloTalk Pro’da %${x.y} indirim 🎁\n\nİndirim kodun: ${x.k}\n${indPl(x.p)} geçerli${x.b?', '+dTx(x.b)+' tarihine kadar':''}.\n\nTiloTalk’ta Ayarlar > Kodum var bölümüne yaz: ${APPU}`;
+function indShow(h){const x=indOf(h);if(!x)return;INC=h;const st=indSt(x);SH=null;sheet(`${shX()}<div class="kdh"><h2>%${x.y} indirim kodu</h2><p class="muted">${indPl(x.p)}${x.b?', '+dTx(x.b)+' tarihine kadar':', süresiz'}. ${x.m===1?'Tek kullanımlık':x.m?`En çok ${x.m} kişi`:'Herkes kullanabilir'}.</p><p class="kust">${st||indN(x)}</p></div>
+ <button class="kdb" data-act="own" data-k="ikopya" aria-label="Kodu kopyala: ${esc(x.k)}"><b>${esc(x.k)}</b>${ic('copy')}</button>
+ <div class="btns">${navigator.share?`<button class="btn pri wide prbtn" data-act="own" data-k="igonder">${ic('share')}Kodu gönder</button>`:`<a class="btn pri wide prbtn" href="https://wa.me/?text=${encodeURIComponent(indMsg(x))}" target="_blank" rel="noopener">${ic('share')}WhatsApp’tan gönder</a>`}<button class="btn soft wide" data-act="own" data-k="imesaj">Mesajı kopyala</button></div>
+ <button class="kdx" data-act="own" data-k="isil">Kodu sil</button>`,'kds')}
+async function indDel2(){const h=INC;closeSheet();const r=await FB.indDel(h,owProof);if(r.r!=='ok')return owErr(r.r,'ind');INL=INL.filter(x=>x.h!==h);if(CUR==='sahip')owDraw();toast('İndirim kodu silindi')}
+async function indFlip(h){const x=indOf(h);if(!x)return;x.a=!x.a;sfx('tap');owDraw('iac:'+h);const r=await FB.indSet(h,x.a,owProof);if(r.r!=='ok'){x.a=!x.a;if(CUR==='sahip')owDraw('iac:'+h);owErr(r.r,'ind')}}
+function indDo(a,x){const pick=(k,v)=>{INF[k]=v;sfx('tap');$$(`[data-k^="${a}:"]`).forEach(b=>b.setAttribute('aria-checked',String(b.dataset.k===a+':'+v)))};
+ if(a==='iyeni')return indSheet();if(a==='iok')return indMake();if(a==='ikod')return indShow(x);if(a==='iac')return indFlip(x);
+ if(a==='iy'){pick('y',+x);$('#inY').value=x;return}if(a==='im')return pick('m',+x);if(a==='id')return pick('d',+x);
+ if(a==='ip'){INF.p=owFlip(INF.p,x);sfx('tap');const b=$(`[data-k="ip:${x}"]`);if(b)b.setAttribute('aria-pressed',String(INF.p.includes(x)));return}
+ const c=indOf(INC);if(!c)return;if(a==='ikopya')return copyTx(c.k,'Kod kopyalandı');if(a==='imesaj')return copyTx(indMsg(c),'Mesaj kopyalandı');if(a==='igonder')return navigator.share({text:indMsg(c)}).catch(()=>{});
+ if(a==='isil')return confirmSheet(`${esc(c.k)} silinsin mi?`,'Kodu daha önce yazanların indirimi de kalkar.','indsil2','Sil')}
+document.addEventListener('input',e=>{if(e.target.id!=='inY')return;const v=e.target.value=e.target.value.replace(/\D/g,'');$$('[data-k^="iy:"]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.k==='iy:'+v)))});
 
 /* salted slow hashes (first 8 bytes) of the 600 Pro codes; made by build/v24/kodlar.mjs. The codes themselves stand nowhere in the app */
 const OWG='9d1a2548f63008fc',GS='9165f4919884fb11',GSN=300000,GH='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';
@@ -5286,8 +5392,8 @@ const inSt=a=>`<ol class="ins9">${a.map(([t,m],k)=>`<li><i>${k+1}</i><div><p>${t
 const inQR=t=>`<div class="card inq">${qrSvg(APPU)}<p>${t}</p><b>${APPU.replace(/^https?:\/\/|\/$/g,'')}</b></div>`;
 /* the app on the home screen starts empty: what was learnt here goes along as a copy */
 const inYed=()=>`<div class="card iny"><span class="ti t-ok">${ic('copy')}</span><span class="grow"><b>İlerlemen de gelsin</b><small>Yedeğini kopyala, ilk açılışta “Daha önce kullandım”a yapıştır.</small></span><button class="btn soft sm" data-act="export">Kopyala</button></div>`;
-function rInd(){const e=insEnv(),ph=isIOS()||isAnd(),my=kodMine(),own=!!S.set.own,g=own?null:gfOn(),ok=!!my&&PWA,prg=hasPrg(),url=APPU+(my?'#kod/'+my:ph?'#indir':'');
- const[t,d]=INS?['TiloTalk telefonunda!','Ana ekranındaki simgesine dokunup aç.']:KDL?['Kodun açılıyor…','Bir saniye, kodunu kontrol ediyorum.']:ok&&phWeb()?['Pro sürümün açıldı!',(g&&g.e?`${dTx(g.e)} tarihine kadar geçerli. `:'')+'Şimdi TiloTalk’u telefonuna ekle, Pro orada da açık gelir.']:['TiloTalk’u telefonuna indir','Ana ekranında kendi simgesiyle durur, tam ekran açılır. Ücretsiz.'];
+function rInd(){const e=insEnv(),ph=isIOS()||isAnd(),my=kodMine(),own=!!S.set.own,g=own?null:gfOn(),wt=!!kodHold(),ok=PWA&&(own?!!my:!!g),prg=hasPrg(),url=APPU+(my?'#kod/'+my:ph?'#indir':'');
+ const[t,d]=INS?['TiloTalk telefonunda!','Ana ekranındaki simgesine dokunup aç.']:KDL?['Kodun açılıyor…','Bir saniye, kodunu kontrol ediyorum.']:wt&&phWeb()?['Kodun hazır!',e==='andic'||e==='iosic'?'Kod tek kullanımlık. Sayfayı tarayıcıda aç, Pro orada devam etsin.':'Kod tek kullanımlık. TiloTalk’u ana ekranına ekle, Pro orada kendiliğinden açılır.']:ok&&phWeb()?['Pro sürümün açıldı!',(g&&g.e?`${dTx(g.e)} tarihine kadar geçerli. `:'')+(my||isAnd()?'Şimdi TiloTalk’u telefonuna ekle, Pro orada da açık gelir.':'Kodun bu tarayıcıda kullanıldı, Pro burada açık.')]:['TiloTalk’u telefonuna indir','Ana ekranında kendi simgesiyle durur, tam ekran açılır. Ücretsiz.'];
  let b='';
  if(INS)b='';
  else if(e==='claude')b=ph?`<ol class="ins9 bt">${[...(prg?[['<b>Yedeğini kopyala</b><small>İlerlemen de telefona gelsin</small>',`<button class="btn soft sm" data-act="export">Kopyala</button>`]]:[]),['<b>Uygulama sayfasını aç</b><small>Sayfa sana adım adım gösterir</small>',`<a class="btn pri sm" href="${esc(url)}" target="_blank" rel="noopener">Aç</a>`],['TiloTalk’u ana ekranına ekle',''],...(prg?[['TiloTalk’u aç, <b>Daha önce kullandım</b>’a dokun, yedeğini yapıştır','']]:[])].map(([x,y],k)=>`<li><i>${k+1}</i><p>${x}</p>${y}</li>`).join('')}</ol>${own&&!my?`<button class="prrw" data-act="kod">${proTag()}<span>Telefonda da Pro açık gelsin diye sahip kodunu bir kez yaz</span>${ic('next')}</button>`:''}`
@@ -5296,7 +5402,8 @@ function rInd(){const e=insEnv(),ph=isIOS()||isAnd(),my=kodMine(),own=!!S.set.ow
  else if(e==='bip')b=`<div class="btns"><button class="btn pri wide inb" data-act="inst">${ic('indir')}Uygulamayı indir</button></div>`;
  else if(e==='iosic'||e==='andic'){const i=e==='iosic';b=`<div class="card inw"><p>${i?'Bu pencereden ana ekrana eklenemiyor. Sayfayı <b>Safari</b>’de aç.':'Bu pencereden yüklenemiyor. Sağ üstteki <b>üç nokta</b> menüsünden sayfayı tarayıcıda aç.'}</p><div class="btns">${i?`<a class="btn pri wide" href="x-safari-${esc(url)}">Safari’de aç</a>`:''}<button class="btn soft wide" data-act="indkop">Bağlantıyı kopyala</button></div></div>`}
  else b=inSt(INSS[isPad()?'pad':e])+(e==='ios'?`<p class="inh"><span><b>Ana Ekrana Ekle</b> yoksa sayfayı <a href="x-safari-${esc(url)}">Safari’de aç</a>.</span></p>`:isIOS()?`<p class="inh">${ic('pusula')}<span><b>Ana Ekrana Ekle</b> yoksa pusula simgesine dokun, sayfa Safari’de açılsın.</span></p>`:'');
- if(phWeb()&&!INS){if(ok&&isIOS())b+=`<div class="card iny"><span class="ti t-lav">${ic('crown')}</span><span class="grow"><b>Zaten yüklü mü?</b><small>Kodu kopyala, uygulamada Ayarlar > Kodum var’a yapıştır.</small></span><button class="btn soft sm" data-act="kodkop">Kopyala</button></div>`;
+ if(phWeb()&&!INS){if(my&&isIOS())b+=`<div class="card iny"><span class="ti t-lav">${ic('crown')}</span><span class="grow"><b>Zaten yüklü mü?</b><small>Kodu kopyala, uygulamada Ayarlar > Kodum var’a yapıştır.</small></span><button class="btn soft sm" data-act="kodkop">Kopyala</button></div>`;
+  if(wt)b+=`<button class="ink" data-act="kodhere">Kodu bu tarayıcıda aç</button>`;
   if(prg&&isIOS())b+=inYed()}
  const er=KDR&&KDM[KDR]&&KDR!=='acik'?`<div class="card ine"><p>${KDM[KDR]}</p><button class="btn soft sm" data-act="kod">Kodu yaz</button></div>`:'';
  return `<div class="inp${S.onb?'':' n0'}${INS||['bip','iosic','andic'].includes(e)?' or':''}">${S.onb?`<div class="srh"><button class="ib sm" data-act="indnb" aria-label="Ana sayfa">${ic('back')}</button><h1>Telefonuna indir</h1><span style="width:36px"></span></div>`:''}
@@ -5368,7 +5475,7 @@ const ACT={
  lesnext:()=>{const{t,l,j}=G,n=ltStep(t,l,j,1);S.ui.lj[ljKey(t,l)]=n;ltStart(t,l,n)},lesagain:()=>{if(G.kind==='lvx')return startLvx(G.xl);if(G.kind==='place')return startPlace(G.from);const{t,l,j,from}=G;if(G.kind==='g'&&from==='ogren')return startGr(l,j,'ogren');ltStart(t,l,j)},
  hpinfo:()=>hpSheet(),hprev:()=>{closeSheet();if(hpRv())startReview();else{const g=quickG();g?startGame(g):go('oyunlar/tek')}},
  qgo:b=>{const f=QGO[b.dataset.q];if(f)f()},rsdel:()=>{const t=ltype(),l=curLevel();rsDel(t,l,ltSel(t,l));touch();save();sfx('tap');refreshView()},rsgo:b=>rsGo(b.dataset.k),free:()=>setFree(!freeMode()),gofree:()=>{closeSheet();setFree(true)},
- gopro:()=>{closeSheet();go('pro')},prosh:b=>proSheet(b.dataset.k),prpl:b=>plPick(b.dataset.v),prbuy:()=>proBuy(),ver:()=>verTap(),ownok:()=>ownOk(),protog:()=>{if(S.set.own)setPro(!isPro())},duo:b=>need(b.dataset.h)?proSheet(b.dataset.h):go(b.dataset.h),gtb:b=>gTab(b.dataset.v),onlv:()=>onSheet(),onre:()=>location.reload(),pgo:b=>pgGo(b.dataset.k),prlv:b=>plvSheet(b.dataset.l),lgq:()=>lgQSheet(),inst:()=>instGo(),kod:()=>ownSheet(),kissil:()=>kisDel(),indnb:()=>indNb(),indx:()=>indX(),indkop:()=>{const c=kodMine();copyTx(APPU+(c?'#kod/'+c:''),'Bağlantı kopyalandı')},kodkop:()=>{const c=kodMine();if(c)copyTx(isGf(c)?kodTx(c):c,'Kod kopyalandı')},obold:()=>obOld(),imppaste:()=>impPaste(),
+ gopro:()=>{closeSheet();go('pro')},prosh:b=>proSheet(b.dataset.k),prpl:b=>plPick(b.dataset.v),prbuy:()=>proBuy(),ver:()=>verTap(),ownok:()=>ownOk(),protog:()=>{if(S.set.own)setPro(!isPro())},duo:b=>need(b.dataset.h)?proSheet(b.dataset.h):go(b.dataset.h),gtb:b=>gTab(b.dataset.v),onlv:()=>onSheet(),onre:()=>location.reload(),pgo:b=>pgGo(b.dataset.k),prlv:b=>plvSheet(b.dataset.l),lgq:()=>lgQSheet(),inst:()=>instGo(),kod:()=>ownSheet(),kodhere:()=>kodHere(),kodhere2:()=>kodHere2(),dscx:()=>{dscSet(null);sfx('tap');refreshView()},kissil:()=>kisDel(),kures2:()=>kusRes(VRC[0]),indsil2:()=>indDel2(),indnb:()=>indNb(),indx:()=>indX(),indkop:()=>{const c=kodMine();copyTx(APPU+(c?'#kod/'+c:''),'Bağlantı kopyalandı')},kodkop:()=>{const c=kodMine();if(c)copyTx(isGf(c)?kodTx(c):c,'Kod kopyalandı')},obold:()=>obOld(),imppaste:()=>impPaste(),
  place:()=>{closeSheet();startPlace(CUR==='onb'?'onb':'')},lvx:b=>{closeSheet();startLvx(b.dataset.l)},
  idk:()=>{if(G&&G.kind==='place')answer(false)},nolis:()=>noListen(),nospk:()=>noSpeak(),qsay:b=>{SPB=b;qSpeak(G&&G.q)},opick:b=>ordPick(+b.dataset.k),ounpick:b=>ordUnpick(+b.dataset.k),
  sayd:b=>{SPB=b;speakD(+b.dataset.i)},dlnext:()=>dlNext(),dltest:()=>startDlTest(),grtest:()=>{if(G&&G.hp&&hpNow()<=0){hpSheet();return}grTest();rerender();scGo(0)},grback:()=>{G=null;go('ogren')},grnext:()=>grGo(1),grprev:()=>grGo(-1),grretry:()=>{const{l,j,from}=G;if(from!=='ogren'&&hpNow()<=0){hpSheet();return}startGr(l,j,from,{test:1})},sayg:b=>{SPB=b;speakG(+b.dataset.n,b.dataset.t)},
@@ -5438,7 +5545,7 @@ function initCaps(){
  use('dictation').then(d=>{if(!d)return;DICT=d;try{d.onPartial(({text})=>micHeard(text,false));d.onFinal(x=>micHeard(x.text,true,x));d.onState(({state,reason})=>micState(state,reason));if(d.onWords)d.onWords((i,w)=>{if(MIC&&MIC.i===i)micHeard('',false,{w})});if(d.onLevel){d.onLevel(micLv);d.onLoad(p=>{if(MIC&&MIC.wait){MIC.ld=p;micUI()}})}}catch(e){}refreshCaps()});
  use('sample').then(s=>{if(s)SAMPLE=s});
  (SY0||initSync()).then(ownAuto)}
-window.KS={plSeq:l=>plSeq(l),get pro(){return isPro()},proAsk:k=>proSheet(k),need:k=>need(k),cfgTake:x=>pcTake(x),lig:LGK,onl:ONL,GR:()=>GR,get S(){return S},set S(v){S=ensure(norm(v));if(W.length)upg()},get W(){return W},get G(){return G},set G(v){G=v},L6,LVN,LVIDX:()=>LVIDX,LORD:()=>LORD,esc,ic,fmt,shuffle,rnd,toast,sfx,buzz,confetti,save,touchAll,addStars,checkAch,speak,speakW,sayBtn,plain,distract,stars,mas,avImg,
+window.KS={plSeq:l=>plSeq(l),get pro(){return isPro()},proAsk:k=>proSheet(k),need:k=>need(k),cfgTake:x=>pcTake(x),kodCheck:()=>kodCheck(),lig:LGK,onl:ONL,GR:()=>GR,get S(){return S},set S(v){S=ensure(norm(v));if(W.length)upg()},get W(){return W},get G(){return G},set G(v){G=v},L6,LVN,LVIDX:()=>LVIDX,LORD:()=>LORD,esc,ic,fmt,shuffle,rnd,toast,sfx,buzz,confetti,save,touchAll,addStars,checkAch,speak,speakW,sayBtn,plain,distract,stars,mas,avImg,
  set FB(v){FB=v},get FB(){return FB},refresh:()=>{ensure(S);applySet();renderDock();top();refreshView()},route,go,sheet,closeSheet,quitAsk:(t,a,b,yes)=>qtSheet(t,a,b,'closesheet',yes),curLevel,get CUR(){return CUR},stat:k=>{S.st[k]=(S.st[k]||0)+1;touch();save();checkAch()}};
 rotFix();addEventListener('resize',rotFix);
 /* iPhone home-screen app: the system blurs a strip under the status bar, so headers start a little lower */

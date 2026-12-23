@@ -7,6 +7,9 @@ rules_version = '2';
 // lig/{grup}: bir haftalık 30 kişilik lig grubu. Giriş yapmış herkes okur; herkes yalnızca kendi satırını
 // ekler, puanını artırır ya da siler. Biten haftalar iki hafta sonra silinebilir.
 // config/pro: sahibin herkese gönderdiği Pro ayarları. Herkes okur, yalnızca sahip yazar.
+// kodlar/{özet}: kullanılmış Pro kodları. Belgenin adı kodun SHA-256 özetidir, yani kodu bilmeyen kimse yazamaz ya da bakamaz.
+// Bir kez yazılır ve değiştirilemez: ikinci telefon aynı kodu açamaz. Yalnızca sahip silebilir (kod yeniden kullanılabilir olur).
+// indirim/{özet}: sahibin indirim kodları. Kullanan her telefon kullanan/{an_telefon} belgesini yazar ve sayacı bir artırır.
 // owners/{uid}: sahip kodunu bilen hesaplar. Kanıtın yalnızca özeti burada durur; kimse bu kayıtları okuyamaz.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -123,6 +126,49 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['k'])
         && request.resource.data.k is string
         && hashing.sha256(request.resource.data.k).toHexString().lower() == 'f9a4a84e5bf00adcbba22c4431ddfdde7622f02c80cefe88d5e9fe28339f0d15';
+    }
+
+    function owner() { return signedIn() && exists(/databases/$(database)/documents/owners/$(request.auth.uid)); }
+    function hash(x) { return x is string && x.matches('^[a-f0-9]{64}$'); }
+
+    match /kodlar/{h} {
+      allow get: if true;
+      allow list, update: if false;
+      allow create: if hash(h)
+        && request.resource.data.keys().hasAll(['d', 't']) && request.resource.data.keys().hasOnly(['d', 't'])
+        && hash(request.resource.data.d)
+        && request.resource.data.t == request.time;
+      allow delete: if owner();
+    }
+
+    match /indirim/{h} {
+      // k kod, y yüzde, p planlar, b bitiş anı (0 = yok), m en çok kaç kişi (0 = sınırsız), n kullanan sayısı, a açık mı, t kurulduğu an, l son kullanan telefon
+      function use(o, d) {
+        return d.diff(o).affectedKeys().hasOnly(['n', 'l'])
+          && o.a == true && (o.b == 0 || request.time.toMillis() < o.b) && (o.m == 0 || o.n < o.m)
+          && d.n == o.n + 1 && hash(d.l)
+          && !exists(/databases/$(database)/documents/indirim/$(h)/kullanan/$(string(o.t) + '_' + d.l))
+          && existsAfter(/databases/$(database)/documents/indirim/$(h)/kullanan/$(string(o.t) + '_' + d.l));
+      }
+      allow get: if true;
+      allow list, delete: if owner();
+      allow create: if owner() && hash(h)
+        && request.resource.data.keys().hasOnly(['k', 'y', 'p', 'b', 'm', 'n', 'a', 't', 'l'])
+        && request.resource.data.k is string && request.resource.data.k.size() >= 4 && request.resource.data.k.size() <= 20
+        && request.resource.data.y is int && request.resource.data.y >= 5 && request.resource.data.y <= 90
+        && request.resource.data.p is list && request.resource.data.p.size() > 0 && request.resource.data.p.size() <= 5
+        && request.resource.data.b is int && request.resource.data.m is int && request.resource.data.m >= 0
+        && request.resource.data.n == 0 && request.resource.data.a == true && request.resource.data.t is int && request.resource.data.l == '';
+      allow update: if use(resource.data, request.resource.data)
+        || owner() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['a']) && request.resource.data.a is bool;
+
+      match /kullanan/{id} {
+        allow get: if true;
+        allow list, update, delete: if false;
+        allow create: if request.resource.data.keys().hasOnly(['t']) && request.resource.data.t == request.time
+          && getAfter(/databases/$(database)/documents/indirim/$(h)).data.n == get(/databases/$(database)/documents/indirim/$(h)).data.n + 1
+          && id == string(getAfter(/databases/$(database)/documents/indirim/$(h)).data.t) + '_' + getAfter(/databases/$(database)/documents/indirim/$(h)).data.l;
+      }
     }
 
     match /config/pro {
