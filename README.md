@@ -16,8 +16,8 @@ Tilki Tilo ile A1 Başlangıç'tan C2 Usta'ya İngilizce: 8.684 kelime ve 3.318 
 - **Ders içinde konuşma ve dinleme:** "Şu an konuşamıyorum" ve "Şu an dinleyemiyorum" düğmeleri o soruyu başka bir alıştırmayla değiştirir.
 - **Oyunlar:** 15 oyun, her gün farklı bir "Günün oyunu", yıldız ve rekorlar. Eş Bul ve Yıldırım 60 saniye sürer.
 - **Kitaplar:** her seviyeden 5 kitap. Altı çizili kelimeye dokununca anlamı küçük bir kutuda çıkar. Kitabın sonunda 5 soru vardır; en az 3'ü ilk seferde bilinince kitap biter ve puan gelir. Yanlışta cevabı kanıtlayan cümle gösterilir, okurken bakılan kelimeler tek dokunuşla tekrar listesine eklenir.
-- **Profilim:** öğrenilen kelime, cümle ve gramer sayısı, doğruluk oranı, haftalık puan grafiği, seviyeler, Tilo'nun dolabı ve 128 rozet (lig rozetlerinde henüz ulaşılmayan armalar soluk görünür, Pro bölümlerinin rozetleri en alttadır). Profil resmi kendi fotoğrafın olabilir (yalnızca cihazda saklanır).
-- **Seri:** üstteki aleve basınca açılır; canlı takvim, tam hafta, seri hedefi, seri koruması ve seri sandıkları.
+- **Profilim:** öğrenilen kelime, cümle ve gramer sayısı, doğruluk oranı, haftalık puan grafiği ve seviyeler; Tilo'nun dolabı ile 128 rozet kendi sayfalarında açılır (lig rozetlerinde henüz ulaşılmayan armalar soluk görünür, Pro bölümlerinin rozetleri en alttadır). Profil resmi kendi fotoğrafın olabilir (yalnızca cihazda saklanır).
+- **Seri:** üstteki aleve basınca açılır; canlı takvim, tam hafta, seri hedefi, seri koruması, süreye göre büyüyen alev (1 günden 1 yıla) ve seri sandıkları. Sandıktan rastgele lig koruması, seri koruması, 1 saat sınırsız can ya da 1 saat iki kat puan çıkar.
 - **Ses:** kelimeler, cümleler, diyaloglar ve kitaplar doğal bir insan sesiyle. Telefon sessize alınsa da çalar.
 - Gündüz ve gece teması. Uygulama her zaman dikey durur: telefon yan çevrilse de ekran dönmez, yakınlaştırma kapalıdır.
 
@@ -33,7 +33,7 @@ Telefona kurmak için yayındaki adresi telefonda aç: ilk açılışta indirme 
 
 - **İndirim kodları:** Pro ayarları > İndirim kodları. Sahip yüzdeyi (%5–90), kaç kişinin kullanabileceğini, süreyi ve planları seçer; kodu kapatabilir ya da silebilir (Firestore'da `indirim/{kodun özeti}`). Kullanıcı kodu Ayarlar > Kodum var bölümüne yazar ve planlarda indirimli fiyatı görür. Satın alma açılınca mağazanın kendi teklif kodlarıyla eşlenmelidir.
 
-- **Paylaşma ve koruma:** yazılar ve görseller seçilemez, sürüklenemez, uzun basınca kaydedilemez, sayfa yakınlaştırılamaz ve yazdırılamaz (yazı yazılan kutular hariç). Tarayıcılar ekran resmini bildirmediği için adres her ekranda alt menüde, sonuç, seri, profil ve rozet ekranlarında kare kodla birlikte durur. **Paylaş** düğmesi sonucu resimli karta çevirir, WhatsApp mesajına indirme bağlantısını ekler. WhatsApp önizlemesi `icons/paylas.jpg`.
+- **Paylaşma ve koruma:** yazılar ve görseller seçilemez, sürüklenemez, uzun basınca kaydedilemez, sayfa yakınlaştırılamaz ve yazdırılamaz (yazı yazılan kutular hariç). Tarayıcılar ekran resmini bildirmediği için adres sonuç, seri, profil ve rozet ekranlarında kare kodla birlikte durur. **Paylaş** düğmesi sonucu resimli karta çevirir, WhatsApp mesajına indirme bağlantısını ekler. WhatsApp önizlemesi `icons/paylas.jpg`.
 
 - **Rakip bul:** Oyunlar > Çevrimiçi > Rakip bul. Aynı seviyeyi seçen çevrimiçi biriyle bire bir eşleşilir; ikisi de aynı 10 şıklı soruyu (kelime, cümle ve gramer karışık) soru başına 10 saniyede çözer. Eşleşme `queue/{seviye}` belgesiyle, Firestore transaction'ı ile yapılır.
 - **Yarışma odası:** Oyunlar > Çevrimiçi > Yarışma odası. Giriş yapan biri tür (kelime, cümle ya da gramer konusu), seviye ve soru sayısını (10/20/30) seçip oda kurar; kodu ya da bağlantıyı paylaşır. 10 kişiye kadar herkes aynı soruları aynı anda çözer, sıralama canlı güncellenir (Firestore, `live.js`; kurallar `firestore.rules`).
