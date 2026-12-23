@@ -1,5 +1,5 @@
 // TiloTalk: Firebase Authentication (e-posta/şifre ve Google ile giriş), yarışma odası (Firestore, live.js), gerçek kişilerle lig (lig.js)
-// ve sahibin herkese gönderdiği Pro ayarları (config/pro).
+// sahibin herkese gönderdiği Pro ayarları (config/pro), tek kullanımlık Pro kodları (kodlar) ve indirim kodları (indirim).
 // index.html bu dosyayı window.KSFB üzerinden tanır: KSFB.init(KS) çağrılınca
 // KS.FB ayarlanır, Profil > Ayarlar > Hesap ekranı buradaki accountHTML()'i, Yarışma odası render()'ı gösterir.
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
@@ -8,7 +8,7 @@ import {
   sendPasswordResetEmail, sendEmailVerification, signOut, updateProfile,
   GoogleAuthProvider, signInWithPopup, setPersistence, browserLocalPersistence, connectAuthEmulator
 } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
-import { getFirestore, connectFirestoreEmulator, doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+import { getFirestore, connectFirestoreEmulator, doc, getDoc, setDoc, collection, getDocs, deleteDoc, updateDoc, runTransaction, serverTimestamp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
 import { createLive } from './live.js';
 import { createLig } from './lig.js';
 
@@ -147,6 +147,7 @@ async function readCfg() {
   if (!KS.cfgTake || Date.now() - cfgAt < 3 * 36e5) return;
   cfgAt = Date.now();
   try { const s = await getDoc(cfgRef()); if (s.exists()) KS.cfgTake(s.data().c); } catch (e) { cfgAt = 0; }
+  if (KS.kodCheck) KS.kodCheck();
 }
 // 'ok' | 'login' (hesap yok) | 'code' (bu hesap henüz sahip değil) | 'rules' (Firebase kuralları eski) | 'net'
 async function sendCfg(json, t, k) {
@@ -160,7 +161,59 @@ async function sendCfg(json, t, k) {
   } catch (e) { return e && e.code === 'permission-denied' ? (k ? 'rules' : 'code') : 'net'; }
 }
 
-const FB = { ready: true, accountHTML, act, render, auth, sendCfg, login: () => openSheet('giris'), get user() { return user; } };
+/* ---------- Pro kodları ve indirim kodları ----------
+   h: kodun özeti (belgenin adı), d: bu telefonun özeti. Dönen r: 'ok' | 'dolu' (başkası kullandı) | 'yok' | 'net' | 'rules' ve indirimde 'kapali' | 'bitti' */
+const inTime = (p, ms = 15000) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('late')), ms))]);
+const why = e => e && e.code === 'permission-denied' ? 'rules' : 'net';
+const kodRef = h => doc(db, 'kodlar', h), indRef = h => doc(db, 'indirim', h);
+const kodSt = (s, d) => ({ r: s.data().d === d ? 'ok' : 'dolu', t: s.data().t ? s.data().t.toMillis() : Date.now() });
+// koda yalnızca bakar, kullanmaz
+async function kodBak(h, d) {
+  try { const s = await inTime(getDoc(kodRef(h))); return s.exists() ? kodSt(s, d) : { r: 'yok' }; } catch (e) { return { r: why(e) }; }
+}
+// kodu bu telefona bağlar. İki telefon aynı anda denerse kurallar yalnızca ilkini kabul eder
+async function kodAl(h, d) {
+  const o = await kodBak(h, d);
+  if (o.r !== 'yok') return o;
+  try { await inTime(setDoc(kodRef(h), { d, t: serverTimestamp() })); return { r: 'ok', t: Date.now() }; }
+  catch (e) { const n = await kodBak(h, d); return n.r === 'yok' ? { r: why(e) } : n; }
+}
+const indOk = x => !x.a ? 'kapali' : x.b && Date.now() >= x.b ? 'bitti' : 'ok';
+const indUse = (h, x, d) => doc(db, 'indirim', h, 'kullanan', x.t + '_' + d);
+async function indBak(h) {
+  try { const s = await inTime(getDoc(indRef(h))); return s.exists() ? { r: indOk(s.data()), x: s.data() } : { r: 'yok' }; } catch (e) { return { r: why(e) }; }
+}
+async function indAl(h, d) {
+  try {
+    return await inTime(runTransaction(db, async tr => {
+      const s = await tr.get(indRef(h));
+      if (!s.exists()) return { r: 'yok' };
+      const x = s.data(), k = indOk(x), u = indUse(h, x, d);
+      if (k !== 'ok') return { r: k };
+      if ((await tr.get(u)).exists()) return { r: 'ok', x };
+      if (x.m && x.n >= x.m) return { r: 'dolu' };
+      tr.set(u, { t: serverTimestamp() });
+      tr.update(indRef(h), { n: x.n + 1, l: d });
+      return { r: 'ok', x };
+    }));
+  } catch (e) { return { r: why(e) }; }
+}
+// sahibin işleri: hesap sahip olarak henüz tanınmıyorsa pf() kanıtı bir kez yazılır. 'ok' | 'login' | 'net' | 'rules' | 'code' (bu cihaz sahip kodunu bilmiyor)
+async function asOwner(fn, pf) {
+  if (!user) return { r: 'login' };
+  if (navigator.onLine === false) return { r: 'net' };
+  try { return { r: 'ok', v: await inTime(fn()) }; } catch (e) { if (why(e) !== 'rules') return { r: 'net' }; }
+  const k = await pf();
+  if (!k) return { r: 'code' };
+  try { await inTime(setDoc(doc(db, 'owners', user.uid), { k })); return { r: 'ok', v: await inTime(fn()) }; } catch (e) { return { r: why(e) }; }
+}
+const kodSil = (h, pf) => asOwner(() => deleteDoc(kodRef(h)), pf);
+const indList = pf => asOwner(async () => (await getDocs(collection(db, 'indirim'))).docs.map(s => ({ h: s.id, ...s.data() })), pf);
+const indNew = (h, x, pf) => asOwner(async () => { if ((await getDoc(indRef(h))).exists()) return 'var'; await setDoc(indRef(h), { ...x, n: 0, a: true, l: '' }); return ''; }, pf);
+const indSet = (h, a, pf) => asOwner(() => updateDoc(indRef(h), { a }), pf);
+const indDel = (h, pf) => asOwner(() => deleteDoc(indRef(h)), pf);
+
+const FB = { ready: true, accountHTML, act, render, auth, sendCfg, kodBak, kodAl, kodSil, indBak, indAl, indList, indNew, indSet, indDel, login: () => openSheet('giris'), get user() { return user; } };
 
 function init(ks) {
   if (started || !ks) return;
