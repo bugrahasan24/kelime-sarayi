@@ -6,6 +6,16 @@
 <meta name="theme-color" content="#fa5f50">
 <title>TiloTalk</title>
 <meta name="description" content="TiloTalk: tilki Tilo ile A1 Başlangıç’tan C2 Usta’ya İngilizce. 8.684 kelime, 3.318 günlük cümle ve deyim, 48 diyalog, A1–C2 tüm gramer konuları, 30 sesli kitap, seviye tespit sınavı, kaydırmalı kartlar, oyunlar ve lig.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TiloTalk">
+<meta property="og:title" content="TiloTalk: İngilizceyi Tilo ile öğren">
+<meta property="og:description" content="Kelimeler, cümleler, oyunlar ve sesli kitaplar. Ücretsiz indir.">
+<meta property="og:url" content="https://bugrahasan24.github.io/kelime-sarayi/">
+<meta property="og:image" content="https://bugrahasan24.github.io/kelime-sarayi/icons/paylas.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all';document.fonts.load('800 16px Nunito','Aaşğ')">
@@ -43,7 +53,12 @@ if(!(/^#(kod|indir)\//.test(location.hash)&&(/iP(hone|ad|od)/.test(navigator.use
  --ok:#4cc492;--okl:rgb(76 196 146/.14);--no:#f2767a;--nol:rgb(242 118 122/.14);--am:#f6b54a;--aml:rgb(246 181 74/.14);--sky:#6db3f2;--skyl:rgb(109 179 242/.14);--lav:#a597fa;--lavl:rgb(165 151 250/.14);
  --sh1:0 1px 2px rgb(0 0 0/.3),0 8px 24px -14px rgb(0 0 0/.6);--sh2:0 12px 40px -12px rgb(0 0 0/.7);--scrim:rgb(6 4 8/.62)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{background:var(--bg);-webkit-text-size-adjust:100%}
+html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none}
+/* words and pictures belong to the app: they are not selected, held, dragged or printed. Only the fields one writes in stay as they are */
+html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body img,body svg,body a{-webkit-user-drag:none}
+body input,body textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+@media print{html,body{display:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.45 var(--font);min-height:100vh;min-height:100dvh;overscroll-behavior-y:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 button:disabled{cursor:default;opacity:.45}
@@ -1546,6 +1561,14 @@ html:has(#sheet:not([hidden]) .qts) .toasts{bottom:auto;top:calc(14px + env(safe
 .lgin .ti{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none}.lgin{width:100%;flex-wrap:nowrap;gap:12px;text-align:left;margin-top:12px}.lgin b{display:block;font-weight:900}.lgin small{display:block;font-size:13.5px;font-weight:700;color:var(--mut);margin-top:2px}.lgin>.i{width:18px;height:18px;color:var(--mut);flex:none}
 .rl{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--ok);color:#fff;vertical-align:-3px;margin-left:6px}.rl .i{width:11px;height:11px;stroke-width:3}.lgn .rl{margin:0 1px 0 0}
 
+/* ===== v42 ===== */
+/* the address stands in every picture that is taken of the screen: a thin line in the dock, a card with a code under a result */
+.dock{height:77px;grid-template-rows:minmax(0,1fr) auto}.dock::after{content:"TiloTalk · bugrahasan24.github.io/kelime-sarayi";grid-column:1/-1;text-align:center;font-size:9.5px;line-height:1;font-weight:800;letter-spacing:.1px;color:var(--mut);padding:3px 0 1px;white-space:nowrap}
+.adr{display:flex;align-items:center;gap:11px;margin-top:14px;padding:9px 10px 9px 12px;text-align:left}.adr>img{width:40px;height:40px;border-radius:11px;flex:none}.adr b{display:block;font-size:15px;font-weight:900;line-height:1.2}.adr small{display:block;font-size:11.5px;font-weight:700;color:var(--mut);line-height:1.3;overflow-wrap:anywhere}.adr .qr9{width:62px;height:62px;flex:none;border-radius:8px}
+.adrb{margin-top:9px}@media(max-height:720px){.res .adrb{display:none}.res .adr{margin-top:10px;padding-top:6px;padding-bottom:6px}.res .adr .qr9{width:54px;height:54px}}
+.shp{display:block;width:min(56vw,230px);max-height:40vh;object-fit:contain;aspect-ratio:4/5;margin:12px auto 0;border-radius:20px;background:var(--card3);box-shadow:var(--sh2)}
+.btn.wa{background:#1f9d57;color:#fff;box-shadow:0 4px 0 #15703d;text-decoration:none}
+
 /* ===== v38 ===== */
 /* a code: the field, what is wrong with it, what it brought */
 .kdin,.kdnm{padding-left:16px;background-image:none}.kdin{height:54px;text-align:center;font-size:19px;font-weight:900;letter-spacing:1px}.kdin::placeholder{letter-spacing:0;font-weight:700}
@@ -1601,7 +1624,7 @@ html:has(#sheet:not([hidden]) .qts) .toasts{bottom:auto;top:calc(14px + env(safe
 .iny{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px}.iny .ti{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}.iny b{display:block;font-size:15.500px;font-weight:900;line-height:1.25}.iny small{display:block;font-size:13px;font-weight:700;line-height:1.35;color:var(--mut);margin-top:2px}.iny .btn{flex:none}
 .ine{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border:1.500px solid color-mix(in srgb,var(--no) 45%,transparent)}.ine p{flex:1;font-size:14.500px;font-weight:800;line-height:1.35;color:var(--no)}.ine .btn{flex:none}
 .inw{margin-top:18px;text-align:center}.inw p{font-size:16px;font-weight:700;line-height:1.4}.inw a{text-decoration:none}.inp .inb{margin-top:8px;min-height:60px;font-size:18px;border-radius:20px}
-.inq{margin-top:18px;text-align:center;padding:20px 18px}.inq .qr9{width:min(220px,62%);height:auto;margin:0 auto;border-radius:14px;display:block}.inq p{font-size:16px;font-weight:700;line-height:1.4;margin-top:12px;text-wrap:balance}.inq b{display:block;font-size:14px;font-weight:800;color:var(--mut);margin-top:8px;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+.inq{margin-top:18px;text-align:center;padding:20px 18px}.inq .qr9{width:min(220px,62%);height:auto;margin:0 auto;border-radius:14px;display:block}.inq p{font-size:16px;font-weight:700;line-height:1.4;margin-top:12px;text-wrap:balance}.inq b{display:block;font-size:14px;font-weight:800;color:var(--mut);margin-top:8px;overflow-wrap:anywhere}
 .inp>.prrw{margin-top:12px}#impT{margin-top:14px}
 .ink{display:block;margin:12px auto 0;padding:10px 14px;font-size:15px;font-weight:800;color:var(--mut);text-align:center}
 @media(max-width:374px){.indc small{display:none}.ins9{padding:2px 13px}.imk{gap:5px}.kdq .qr9{width:92px;height:92px}.iny .ti{display:none}.pp9f button{font-size:13.500px;padding:0 3px}}
@@ -4070,12 +4093,47 @@ function rSeri(){const t=DAY(),n=streak(),k=n?flStage(n):0,b=srBest(),m=srMsg(n,
  <h3 class="h2">Seri koruması</h3>${srProt()}
  <h3 class="h2">Seri sandığı</h3>${srChest(n)}
  <h3 class="h2">Alevin gelişimi</h3><div class="srg">${FLM.map((f,j)=>`<div class="srf ${b>=f.d?'':'lk'} ${n&&j===k?'now':''}">${flame(j)}<b>${flDays(j)}</b><small>${f.n}</small></div>`).join('')}</div>
- <p class="muted srw">En uzun serin ${b} gün. Seri bozulursa alev kıvılcıma döner, yeniden büyütebilirsin.</p></div>`}
+ <p class="muted srw">En uzun serin ${b} gün. Seri bozulursa alev kıvılcıma döner, yeniden büyütebilirsin.</p>${adrS()}${adrB('seri')}</div>`}
 function openChest(){const d=chReady();if(!d)return;S.chs[d]=1;const h=hpNow()<HPMAX,f=S.frz<FRMAX;if(!hpInf()){S.hp.n=HPMAX;S.hp.t=Date.now()}if(f)S.frz++;touch();save();top();refreshView();SH=null;
  sheet(`<div class="srs"><img class="chop" src="img/sr/sandik1.webp" alt=""><h2 style="font-size:25px;font-weight:900">${chName(FLM[CHS.indexOf(d)+1].l)} açıldı!</h2><div class="chr">${hpInf()?'':`<span>${heart()}${h?'Canların doldu':'Canların zaten dolu'}</span>`}<span class="f">${ic('snow')}${f?'+1 seri koruması':'Koruman zaten dolu ('+FRMAX+')'}</span></div><button class="btn pri wide" data-act="closesheet">Harika!</button></div>`);sfx('lvl');buzz(30);confetti()}
-async function shareSeri(){const n=streak(),app=!!document.querySelector('link[rel=manifest]'),tx=n?`TiloTalk'ta ${n} günlük İngilizce serim var!`:'TiloTalk ile İngilizce öğreniyorum!',o={text:tx};if(app)o.url=location.origin+location.pathname;
- if(navigator.share)try{await navigator.share(o);return}catch(e){if(e&&e.name==='AbortError')return}
- try{await navigator.clipboard.writeText(tx+(o.url?' '+o.url:''));toast('Kopyalandı, istediğin yere yapıştır')}catch(e){toast('Bu cihazda paylaşılamadı')}}
+function shareSeri(){shSheet('seri')}
+
+/* ---------- share ----------
+   No browser tells a page that a picture of the screen was taken. So the address is part of every screen (.dock::after, adrS), and this sheet makes
+   a better picture than the screen: a card with Tilo, what was reached and a code to scan. The message always carries the address for installing */
+const shUrl=()=>APPU+'#indir',shAdr=()=>APPU.replace(/^https?:\/\/|\/$/g,'');
+let ADQ='';
+const adrS=(k='')=>`<div class="card adr" data-act="shr" data-k="${k}"><img src="img/simge.webp" alt="" draggable="false"><span class="grow"><b>TiloTalk’u indir</b><small>${shAdr()}</small></span>${ADQ||(ADQ=qrSvg(shUrl()))}</div>`,
+ adrB=(k='')=>`<button class="btn soft wide adrb" data-act="shr" data-k="${k}">${ic('share')}Arkadaşınla paylaş</button>`;
+/* what stands on the card: headline, line below, picture, first line of the message */
+function shWhat(k){const l=topLv(),n=streak(),r=$('#view .res'),tx=e=>e?e.textContent.replace(/\s+/g,' ').trim():'';
+ if(k&&k.startsWith('r:')){const a=ACH.find(x=>x[0]===k.slice(2));if(a)return[a[1],'Yeni rozetimi kazandım','img/tilo-star.webp',`TiloTalk’ta “${a[1]}” rozetini kazandım!`]}
+ if(k==='seri'||CUR==='seri')return n?[`${n} gün`,'İngilizce serim sürüyor','img/tilo-fire.webp',`TiloTalk’ta ${n} günlük İngilizce serim var!`]:['Haydi başlayalım','Her gün biraz İngilizce','img/tilo-fire.webp','TiloTalk ile İngilizce öğreniyorum!'];
+ if(r&&!k){const h=tx(r.querySelector('h2')),d=tx(r.querySelector('p.muted')),im=r.querySelector('img');if(h)return[h,d,im?im.src:'img/tilo-cheer.webp',`TiloTalk’tan sonucum: ${h}${d?' ('+d+')':''}`]}
+ return['İngilizce öğreniyorum',`${l} · ${LVN[l]}${S.stars?` · ${fmt(S.stars)} puan`:''}${n?` · ${n} günlük seri`:''}`,'img/tilo-cheer.webp','TiloTalk ile İngilizce öğreniyorum!']}
+const shMsg=w=>`${w[3]}\n\nSen de TiloTalk’u ücretsiz indir:\n${shUrl()}`;
+let SHW=null,SHF=null,SHI='';
+async function shCard(w){const c=document.createElement('canvas'),x=c.getContext('2d'),W1=1080,H1=1350;c.width=W1;c.height=H1;const F=(z,b=900)=>x.font=`${b} ${z}px Nunito, system-ui, sans-serif`;
+ try{await document.fonts.load('900 40px Nunito','Aış')}catch(e){}
+ const box=(a,b,d,e,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+d,b,a+d,b+e,r);x.arcTo(a+d,b+e,a,b+e,r);x.arcTo(a,b+e,a,b,r);x.arcTo(a,b,a+d,b,r);x.closePath();x.fill()};
+ const lines=(t,m,k)=>{const o=[];let q='';for(const z of t.split(' ')){const y=q?q+' '+z:z;if(q&&x.measureText(y).width>m){o.push(q);q=z}else q=y}if(q)o.push(q);if(o.length>k){o.length=k;o[k-1]+='…'}return o};
+ const g=x.createLinearGradient(0,0,W1,H1);g.addColorStop(0,'#ff9a72');g.addColorStop(1,'#f2503f');x.fillStyle=g;x.fillRect(0,0,W1,H1);
+ x.fillStyle='rgba(255,255,255,.12)';for(const[a,b,r]of[[120,170,210],[1000,420,260],[80,930,170]]){x.beginPath();x.arc(a,b,r,0,7);x.fill()}
+ x.textAlign='center';x.fillStyle='#fff';F(60);x.fillText('TiloTalk',W1/2,112);
+ const im=await new Promise(f=>{const i=new Image();i.onload=()=>f(i);i.onerror=()=>f(null);i.src=w[2]});
+ if(im&&im.naturalWidth){const k=Math.min(520/im.naturalWidth,500/im.naturalHeight),a=im.naturalWidth*k,b=im.naturalHeight*k;x.drawImage(im,(W1-a)/2,155+(500-b)/2,a,b)}
+ F(84);let y=750;for(const t of lines(w[0],940,2)){x.fillText(t,W1/2,y);y+=92}F(42,800);x.globalAlpha=.94;for(const t of lines(w[1],900,2)){x.fillText(t,W1/2,y-12);y+=54}x.globalAlpha=1;
+ x.fillStyle='#fff';box(60,1032,960,258,52);const m=qrM(shUrl());if(m){const u=Math.floor(206/m.length),o=1032+(258-u*m.length)/2,z=86+(206-u*m.length)/2;x.fillStyle='#1d1730';m.forEach((r,a)=>r.forEach((v,b)=>{if(v)x.fillRect(z+b*u,o+a*u,u,u)}))}
+ x.textAlign='left';x.fillStyle='#2b2320';F(54);x.fillText('Ücretsiz indir',330,1130);x.fillStyle='#6d625c';F(33,800);x.fillText('Kamerayı koda tut ya da aç:',330,1184);x.fillStyle='#e2473a';let z=33;F(z);while(z>20&&x.measureText(shAdr()).width>650)F(--z);x.fillText(shAdr(),330,1236);
+ return new Promise(f=>c.toBlob(f,'image/jpeg',.9))}
+async function shSheet(k=''){const w=SHW=shWhat(k);SHF=null;SH=null;sheet(`${shX()}<div class="kdh"><h2>TiloTalk’u paylaş</h2><p class="muted">İndirme bağlantısı mesajın içinde gider.</p></div><img class="shp" id="shP" alt="Paylaşılacak kart" draggable="false" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+ <div class="btns"><a class="btn wide wa" href="https://wa.me/?text=${encodeURIComponent(shMsg(w))}" target="_blank" rel="noopener">${ic('chat')}WhatsApp’tan gönder</a><button class="btn pri wide" id="shR" data-act="shgo" hidden>${ic('share')}Resimle paylaş</button><button class="btn soft wide" data-act="shcopy">${ic('link')}Bağlantıyı kopyala</button></div>`,'kds');
+ let b=null;try{b=await shCard(w)}catch(e){}const e=$('#shP');if(SHW!==w||!e)return;if(!b){e.remove();return}if(SHI)URL.revokeObjectURL(SHI);e.src=SHI=URL.createObjectURL(b);
+ try{const f=new File([b],'tilotalk.jpg',{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]})){SHF=f;$('#shR').hidden=false}}catch(x){}}
+/* the address is inside the text, because some apps drop a separate one when a picture comes along */
+function shGo(){if(!SHF||!SHW)return;navigator.share({files:[SHF],text:shMsg(SHW)}).catch(e=>{if(e&&e.name!=='AbortError')toast('Bu cihazda paylaşılamadı')})}
+/* the card under every result */
+function shRes(){const r=$('#view .res');if(r&&!r.closest('.nohp')&&!r.querySelector('.adr'))r.insertAdjacentHTML('beforeend',adrS()+adrB())}
 
 /* ---------- first run: avatar + name, then placement test or start from zero ---------- */
 let OB={step:1,av:-1,name:'',img:''};
@@ -4791,7 +4849,7 @@ function myLevel(){for(const l of L6)if(lvSeen(l)<(LVIDX[l]||[]).length*.8)retur
 function topLv(){let t='A1';for(const l of L6)if(lvUnlocked(l)&&!freeMode())t=l;return freeMode()?curLevel():t}
 function rProfile(){const l=topLv(),active=Object.keys(S.days).filter(d=>S.days[d]>0).length;
  const head=`<div class="ph"><button class="pav" data-act="avpick" aria-label="Profil resmini değiştir">${myAv()}<span class="ed">${ic('pen')}</span></button><div class="grow"><h2>${esc(S.prof.name||'Kelime avcısı')}${isPro()?proTag():''}</h2><div class="lvn">${lvImg(l)}<span>${l} · ${LVN[l]}</span></div><div class="sm">${active} gün aktif</div></div><button class="ib sm" data-act="go" data-h="ayarlar" aria-label="Ayarlar">${ic('gear')}</button></div>`;
- return head+pOver()+pLearn()+pWeek()+pLevels()+pWard()+pBadges()}
+ return head+pOver()+adrS()+adrB('ben')+pLearn()+pWeek()+pLevels()+pWard()+pBadges()}
 /* raised emblems: a word card, a speech bubble, a puzzle piece, an open book, two bubbles, a check */
 const PEM={w:['#ffb199','#ff6f61','#c23b30','M6.500 3.500h11a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3v-11a3 3 0 0 1 3-3z','<path d="M8.200 16.200l3.800-9 3.800 9M9.700 13.200h4.600" fill="none" stroke="#fff" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round"/>'],
  p:['#9fd8ff','#3f9ff0','#1f63ad','M6.300 4h11.400a3.300 3.300 0 0 1 3.300 3.300v6.400a3.300 3.300 0 0 1-3.300 3.300h-5l-4.300 3.700c-.4.300-.9 0-.9-.5V17H6.300A3.300 3.300 0 0 1 3 13.700V7.300A3.300 3.300 0 0 1 6.300 4z','<path d="M7.500 8.700h9M7.500 12.400h5.600" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'],
@@ -4846,7 +4904,7 @@ function pBadges(){const got=ACH.filter(a=>S.ach[a[0]]).length,ix=id=>ACH.findIn
  return `<h3 class="h2" id="p-rozet">Rozetler <small>${got}/${ACH.length}</small></h3>${ACG.map(([t,a,b],k)=>sec(t,ACH.slice(ix(a),ix(b)+1).filter(x=>!pr.has(x[0])),k?'':lgQTile())).join('')}${sec(proTag()+'Pro rozetleri',ACH.filter(a=>pr.has(a[0])),'',' pr')}`}
 function achSheet(id){const a=ACH.find(x=>x[0]===id);if(!a)return;const[,n,d,img]=a,got=S.ach[id];SH=null;
  const when=got?new Date((got)*864e5).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}):'';
- sheet(`${shX()}<div style="text-align:center">${achPic(img,`achbig ${got?'pop':'lock'}`)}<h2 style="font-size:23px;font-weight:900;margin-top:6px">${esc(n)}</h2><p class="muted" style="margin:6px 0 4px;font-size:16px">${esc(got?achDone(d):d)}</p><p style="font-weight:800;color:${got?'var(--ok)':'var(--dim)'};margin-top:8px">${got?'Kazandın · '+when:'Henüz kazanılmadı'}</p>${!got&&!isPro()&&achPro(id)?proRow('Bu rozet Pro’ya özel bölümlerde kazanılır','rozet'):''}</div>`)}
+ sheet(`${shX()}<div style="text-align:center">${achPic(img,`achbig ${got?'pop':'lock'}`)}<h2 style="font-size:23px;font-weight:900;margin-top:6px">${esc(n)}</h2><p class="muted" style="margin:6px 0 4px;font-size:16px">${esc(got?achDone(d):d)}</p><p style="font-weight:800;color:${got?'var(--ok)':'var(--dim)'};margin-top:8px">${got?'Kazandın · '+when:'Henüz kazanılmadı'}</p>${!got&&!isPro()&&achPro(id)?proRow('Bu rozet Pro’ya özel bölümlerde kazanılır','rozet'):''}</div>${got?adrS('r:'+id)+adrB('r:'+id):''}`)}
 function wear(id){const w=WR.find(x=>x[0]===id);if(!w)return;if(!wrOk(w)){if(w[5])return proSheet('kostum');toast(w[4]?w[4]+' seviyesi açılınca ücretsiz gelir. Dersleri bitir veya sınavı geç.':w[1]+' için '+fmt(w[3]-S.stars)+' puan daha topla');return}S.wr.on=id;if(id)S.st.gard=(S.st.gard||0)+1;if(w[5])S.st.efs=(S.st.efs||0)+1;touch();save();checkAch();sfx('tap');tiloSay(w[2],id?w[1]+' çok yakıştı!':'Sade halim de güzel!');refreshView()}
 /* ---------- league tab ---------- */
 function rLeague(){const bd=board(),ov=lgPassed(bd),x=lgLines(bd);lgSee(bd);const o=S.lg,{t,U,D}=x,d=Math.floor(t/3),last=o.last,pc=U?Math.min(100,x.p/x.up*100):100,re=lgReal(o).length,net=lgOn()&&o.g&&o.gu===LGO.uid(),seek=lgJ&&!o.g;
@@ -5032,7 +5090,7 @@ const proBan=()=>PRB().length?`<button class="prbn" data-act="gopro"><img src="i
 const proRow=(t,k)=>`<button class="prrw" data-act="${k==null?'gopro':'prosh'}"${k==null?'':` data-k="${k}"`}>${proTag()}<span>${t}</span>${ic('next')}</button>`;
 /* reading is a quest only while there is a book left to read */
 const readOk=()=>{if(dqToday().c.read>0)return true;const all=isPro()||!cfg().p.kitap,dn=Object.keys(S.books).filter(id=>S.books[id]&&S.books[id].d&&(all||cfg().bk.includes(id))).length;return dn<(all?BKT:cfg().bk.length)};
-const VER='41';
+const VER='42';
 
 /* ---------- the owner's page (#sahip): what belongs to Pro, the prices, the offer window ----------
    a switch that is on means "only in Pro". Every change works at once on this device; "Herkese gönder" puts it on the server (fb.js),
@@ -5451,7 +5509,7 @@ function route(){const raw=(location.hash||'#home').slice(1),parts=raw.split('/'
  if(!IMM.includes(r)&&G){stopTimers();G=null}
  const prev=CUR;if(IMM.includes(r)&&!IMM.includes(prev)){BACK=prev;sadPre()}else if(LVR.includes(r))sadPre();CUR=r;wpClose();if(!$('#sheet').hidden){$('#sheet').hidden=true;document.body.style.overflow='';SH=null}if(QT)askEnd();
  if(r!=='seri')SRM=null;document.documentElement.classList.toggle('imm',IMM.includes(r));document.documentElement.classList.toggle('full',['seri','pro','indir'].includes(r));renderDock();refreshView();if(prev!==r||r==='kitap')scGo(0);if(r!=='home')bdClose(1);setTimeout(celebrate,650)}
-const onRes=()=>document.documentElement.classList.toggle('onres',!!$('#view .res'));
+const onRes=()=>(shRes(),document.documentElement.classList.toggle('onres',!!$('#view .res')));
 function refreshView(){const v=$('#view');if(!v||!S)return;v.innerHTML=ROUTES[CUR]();v.className='view';onRes();after()}
 function rerender(){const v=$('#view');if(!v||!S)return;v.innerHTML=ROUTES[CUR]();onRes();after()}
 function after(){if(G&&G.nx&&CUR==='ders'){G.nx=0;lesNext();return}if(HF)autoMic();if(CUR==='ders'||CUR==='tekrar'){if(G&&(G.phase==='cards'||(G.mode==='review'&&!G.over)))afterSwipe();else if(G&&G.phase==='chat')afterChat();else if(G&&G.phase==='learn')afterGr();else afterQ()}else if(CUR==='onb')afterOnb();else if(CUR==='indir')afterInd();else if(CUR==='oyun'){if(G&&G.q&&!G.over&&!G.g.sp)afterQ();if(G&&G.s&&!G.over)sayGo()}else if(CUR==='ogren')afterLearn();else if(CUR==='kitap')afterReader();
@@ -5466,7 +5524,7 @@ function tick(f){if(!S||!W.length||document.hidden)return;const t=DAY(),nd=DNOW&
 setInterval(tick,20000);
 /* ---------- actions ---------- */
 const ACT={
- home:()=>{stopTimers();G=null;go('home')},go:b=>go(b.dataset.h),toq:()=>{go('home');setTimeout(()=>{const e=$('.qh');if(e&&CUR==='home')e.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})},RM?30:260)},closesheet:()=>closeSheet(),seri:()=>{closeSheet();go('seri')},srmon:b=>{SRM+=+b.dataset.d;const y=SCR()?SCR().scrollTop:scrollY;refreshView();scGo(y)},srchest:()=>openChest(),srshare:()=>shareSeri(),srfrz:()=>{S.set.frzon=1;touch();save();sfx('tap');refreshView()},
+ home:()=>{stopTimers();G=null;go('home')},go:b=>go(b.dataset.h),toq:()=>{go('home');setTimeout(()=>{const e=$('.qh');if(e&&CUR==='home')e.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})},RM?30:260)},closesheet:()=>closeSheet(),seri:()=>{closeSheet();go('seri')},srmon:b=>{SRM+=+b.dataset.d;const y=SCR()?SCR().scrollTop:scrollY;refreshView();scGo(y)},srchest:()=>openChest(),srshare:()=>shareSeri(),shr:b=>shSheet(b.dataset.k),shgo:()=>shGo(),shcopy:()=>{if(SHW)copyTx(shMsg(SHW),'Mesaj ve bağlantı kopyalandı')},srfrz:()=>{S.set.frzon=1;touch();save();sfx('tap');refreshView()},
  phsave:()=>savePhoto(),phdel:()=>{S.prof.img='';if(S.prof.av<0)S.prof.av=0;touchPic();save();closeSheet();top();refreshView();toast('Fotoğraf kaldırıldı')},phback:()=>{PC=null;if(CUR==='onb')closeSheet();else avPick()},
  lvl:b=>{S.ui.lg=b.dataset.l;touch();save();sfx('tap');refreshView()},
  lesj:b=>{const t=ltype(),l=curLevel(),n=ltN(t,l),j=ltStep(t,l,ltSel(t,l),+b.dataset.d);if(j<0||j>=n)return;if(+b.dataset.d>0&&!ltOpen(t,l,j)){buzz(30);toast(lvUnlocked(l)?'Önce “'+ltTitle(t,l,ltCur(t,l))+'” bitmeli':proLv(l)?l+' TiloTalk Pro’da':l+' seviyesi kilitli');return}S.ui.lj[ljKey(t,l)]=j;touch();save();refreshView()},
@@ -5520,6 +5578,13 @@ document.addEventListener('click',()=>{if(HF&&!micLive()){MRE=0;autoMic()}});
 document.addEventListener('click',e=>{if(WP&&!e.target.closest('.wpop')&&!e.target.closest('.w'))wpClose()});
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
 document.addEventListener('pointerdown',()=>unlockAudio(),{once:true,capture:true});
+/* nothing is taken out of the page by hand; the fields one writes in keep their menu, and the copy buttons of the app go on working */
+const inFld=e=>{const t=e.target&&e.target.nodeType===3?e.target.parentElement:e.target;return!!(t&&t.closest&&t.closest('input,textarea'))};
+for(const n of['contextmenu','selectstart','dragstart','copy','cut'])document.addEventListener(n,e=>{if(!inFld(e))e.preventDefault()});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&(/^[spu+=0-]$/i.test(e.key)||e.key==='a'&&!inFld(e)))e.preventDefault()});
+document.addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
+/* the one key for a picture of the screen that a browser reports: on a computer */
+document.addEventListener('keyup',e=>{if(e.key==='PrintScreen'&&S&&S.onb&&$('#sheet').hidden&&(!IMM.includes(CUR)||$('#view .res')))shSheet()});
 document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});document.addEventListener('gesturechange',e=>e.preventDefault(),{passive:false});
 document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
 document.addEventListener('input',e=>{const t=e.target;if(t.classList.contains('rng')&&t.dataset.k){const k=t.dataset.k;S.set[k]=+t.value;if(k==='font')applySet();const sm=t.parentElement.querySelector('small');if(sm)sm.textContent=k==='font'?'%'+t.value:(+t.value).toFixed(2).replace('.',',')+'×';touch();save()}});
