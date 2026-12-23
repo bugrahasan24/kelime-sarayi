@@ -4,13 +4,16 @@ Tilki Tilo ile A1 Başlangıç'tan C2 Usta'ya İngilizce: 8.684 kelime ve 3.318 
 
 - **İlk açılış:** isim yazılır, bir avatar ya da kendi fotoğrafın seçilir, ardından seviye tespit sınavına girilir ya da en baştan başlanır.
 - **Dersler:** kelime, cümle, diyalog ve gramer dersleri. Kartı sağa kaydır "Öğrendim", sola kaydır "Tekrar edeceğim"; ardından yaklaşık 20 soruluk test ve en fazla 30 puan. Sorular dönüşümlü gelir: eşleştirme, doğru şık, dinleme, harf dizme, boşluk doldurma, konuşma; cümle ve diyalog derslerinde bir de duyduğunu dizme. Ders sonunda yanlış yapılanlar listelenir. Uygulama kapanırsa ders kaldığı yerden sürer; çarpıya basınca üzgün Tilo "devam mı, çıkış mı" diye sorar. Bir ders bitmeden sonrakine geçilmez; ana sayfadaki "ders tamam" satırı bütün derslerin listesini açar.
+- **Pratik:** ana sayfada her zaman aynı dört kutu durur: Hızlı test, Tekrar, Konuşma ve Dinleme.
+- **Konuşma:** kelimeler ve cümleler ekranda soluk yazar; uygulama okurken okunan kelime sırayla belirginleşir, sonra sen söylerken söylediğin kelimeler belirginleşir. Atlanan kelimeler soluk kalır ve yeniden sorulur. Mikrofon yoksa sesli tekrar yapılır, puan verilmez.
+- **Dinleme:** duyduğun kelimeyi ya da cümleyi şıklardan seç veya yaz; "Yavaş dinle" düğmesi aynı sesi yavaşlatır.
 - **Yanlışlarım:** derslerde ve oyunlarda yanlış yapılan sorular saklanır, ana sayfadan yeniden çözülür; doğru bilinen listeden çıkar.
-- **Tekrar et:** "Tekrar edeceğim" denen kelimeler ve cümleler, hatırlandıkça açılan aralıklarla geri gelir.
+- **Tekrar:** "Tekrar edeceğim" denen kelimeler ve cümleler, hatırlandıkça açılan aralıklarla geri gelir.
 - **Seviyeler:** bir seviye, önceki seviyenin kelime dersleri bitince ya da seviye sınavıyla açılır. Ayarlardaki serbest mod bütün seviyeleri baştan açar.
 - **Can:** 5 can vardır; derste her yanlış cevap 1 can götürür. Her 30 dakikada 1 can gelir, kelime tekrarı ve hızlı test de 1 can verir. Pro'da can sınırsızdır.
-- **Gramer:** 97 konu, her biri 8–13 kaydırmalı sayfa: kural, tablo, bol örnek (seslendirmeli) ve sık yapılan hatalar. Sonda 20 soruluk test: boşluk doldurma, yazma ve doğru seçeneği işaretleme.
+- **Gramer:** 97 konu; konu adları ve başlıklar Türkçe, altında küçük İngilizce adı yazar. Her konu 8–13 kaydırmalı sayfa: kural, tablo, bol örnek (seslendirmeli) ve sık yapılan hatalar. Sonda 20 soruluk test: boşluk doldurma, yazma ve doğru seçeneği işaretleme.
 - **Puan ve lig:** puanlar derslerden, oyunlardan ve kitaplardan gelir. 30 kişilik haftalık ligler Pirinç III'ten Elmas I'e uzanır. Hesabıyla giriş yapanlar haftanın ilk puanıyla kendi liglerinden gerçek kişilerle aynı gruba girer, boş yerleri zorlu sanal oyuncular doldurur; giriş yapmayanlar yalnızca sanal oyuncularla yarışır. Yükselme ve düşme hatları canlı hesaplanır; puan kazanılmayan hafta lig değişmez.
-- **Konuşma ve dinleme:** "Şu an konuşamıyorum" ve "Şu an dinleyemiyorum" düğmeleri o soruyu başka bir alıştırmayla değiştirir.
+- **Ders içinde konuşma ve dinleme:** "Şu an konuşamıyorum" ve "Şu an dinleyemiyorum" düğmeleri o soruyu başka bir alıştırmayla değiştirir.
 - **Oyunlar:** 15 oyun, her gün farklı bir "Günün oyunu", yıldız ve rekorlar. Eş Bul ve Yıldırım 60 saniye sürer.
 - **Kitaplar:** her seviyeden 5 kitap. Altı çizili kelimeye dokununca anlamı küçük bir kutuda çıkar. Kitabın sonunda 5 soru vardır; en az 3'ü ilk seferde bilinince kitap biter ve puan gelir. Yanlışta cevabı kanıtlayan cümle gösterilir, okurken bakılan kelimeler tek dokunuşla tekrar listesine eklenir.
 - **Profilim:** öğrenilen kelime, cümle ve gramer sayısı, doğruluk oranı, haftalık puan grafiği, seviyeler, Tilo'nun dolabı ve 128 rozet (lig rozetlerinde henüz ulaşılmayan armalar soluk görünür, Pro bölümlerinin rozetleri en alttadır). Profil resmi kendi fotoğrafın olabilir (yalnızca cihazda saklanır).
