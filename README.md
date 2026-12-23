@@ -9,7 +9,7 @@ Tilki Tilo ile A1 Başlangıç'tan C2 Usta'ya İngilizce: 8.684 kelime ve 3.318 
 - **Dinleme:** duyduğun kelimeyi ya da cümleyi şıklardan seç veya yaz; "Yavaş dinle" düğmesi aynı sesi yavaşlatır.
 - **Yanlışlarım:** derslerde ve oyunlarda yanlış yapılan sorular saklanır, ana sayfadan yeniden çözülür; doğru bilinen listeden çıkar.
 - **Tekrar:** "Tekrar edeceğim" denen kelimeler ve cümleler, hatırlandıkça açılan aralıklarla geri gelir.
-- **Seviyeler:** bir seviye, önceki seviyenin kelime dersleri bitince ya da seviye sınavıyla açılır. Ayarlardaki serbest mod bütün seviyeleri baştan açar.
+- **Seviyeler:** bir seviye, önceki seviyenin kelime dersleri bitince ya da seviye sınavıyla açılır. Pro'da bütün seviyeler ve dersler baştan açıktır.
 - **Can:** 5 can vardır; derste her yanlış cevap 1 can götürür. Her 30 dakikada 1 can gelir, kelime tekrarı ve hızlı test de 1 can verir. Pro'da can sınırsızdır.
 - **Gramer:** 97 konu; konu adları ve başlıklar Türkçe, altında küçük İngilizce adı yazar. Her konu 8–13 kaydırmalı sayfa: kural, tablo, bol örnek (seslendirmeli) ve sık yapılan hatalar. Sonda 20 soruluk test: boşluk doldurma, yazma ve doğru seçeneği işaretleme.
 - **XP, level ve lig:** XP en çok derslerden, az miktarda da oyunlardan, tekrardan, görevlerden ve kitaplardan gelir. Üstteki çember doldukça level yükselir; her level bir öncekinden daha uzun sürer. Aynı XP haftalık ligde de sayılır. 30 kişilik haftalık ligler Pirinç III'ten Elmas I'e uzanır. Hesabıyla giriş yapanlar haftanın ilk XP'siyle kendi liglerinden gerçek kişilerle aynı gruba girer, boş yerleri zorlu sanal oyuncular doldurur; giriş yapmayanlar yalnızca sanal oyuncularla yarışır. Yükselme ve düşme hatları canlı hesaplanır; XP kazanılmayan hafta lig değişmez.
