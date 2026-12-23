@@ -1,13 +1,13 @@
 // TiloTalk: works offline after the first visit.
 // The page and its scripts are cached at install; sounds and pictures the first time they are used.
-const V = 'tilotalk-v40';
+const V = 'tilotalk-v41';
 const MEDIA = 'tilotalk-media-v2';
 const DATA = 'tilotalk-data';
 // Words, sentences, books: the address carries the fingerprint of the content. A stored file opens at once and is never asked for again;
 // changed content has a new address. Both lists are filled in by the build. MORE is stored only when a book is read aloud.
-const FILES = ['words6.json?v=087c17b7', 'phrases.json?v=7c49857e', 'dialogs.json?v=4e3038ea', 'gram.json?v=24dbcb58', 'books.json?v=ad77e214', 'a/idx.json?v=32712459'];
-const MORE = ['ab/meta.json?v=0c1f8b14', 'ab/wt.json?v=d165592b'];
-const CORE = ['index.html', 'fb.js', 'live.js', 'manifest.webmanifest',
+const FILES = ['words6.json?v=087c17b7', 'phrases.json?v=7c49857e', 'dialogs.json?v=4e3038ea', 'gram.json?v=24dbcb58', 'books.json?v=ba1a3b67', 'a/idx.json?v=d03b6834'];
+const MORE = ['ab/meta.json?v=b2ce91b1', 'ab/wt.json?v=6da1d3f4'];
+const CORE = ['index.html', 'fb.js', 'live.js', 'lig.js', 'manifest.webmanifest',
   'icons/tilo-192.png', 'icons/tilo-512.png', 'icons/tilo-180.png', 'img/kapak.webp',
   'img/tilo-wave.webp', 'img/tilo-w-plain.webp', 'img/tilo-cheer.webp', 'img/tilo-think.webp', 'img/tilo-read.webp', 'img/tilo-star.webp', 'img/tilo-sleep.webp'];
 // Moving Tilo clips for the result screens and the league emblems: fetched ahead so they start without a wait. A failure here is harmless.
@@ -65,7 +65,7 @@ self.addEventListener('activate', e => {
     .then(() => self.clients.claim()));
   e.waitUntil(tidy().catch(() => {}));
   // clips, small badge pictures and sound packs from earlier versions are no longer used
-  e.waitUntil(caches.open(MEDIA).then(c => c.keys().then(rs => Promise.all(rs.filter(r => /\/tiloa-|\/tilo-(acc|lv)-|\/games1\.webp|\/img\/l[gvc]\/|\/img\/bd\/|\/a\/w\d\d\.mp3|\/a\/p\d+\.mp3|\/ab\/(a1-1-[0123]|a1-2-[234]|a1-3-[23]|a1-4-[02]|a1-5-[01234]|a2-1-1|a2-2-[0124]|a2-3-[023]|a2-4-[0123]|a2-5-[0123]|b1-2-[23]|b1-3-[23]|b1-4-[02]|b1-5-[01]|c2-2-1)\.mp3/.test(r.url)).map(r => c.delete(r))))).then(warm).catch(() => {}));
+  e.waitUntil(caches.open(MEDIA).then(c => c.keys().then(rs => Promise.all(rs.filter(r => /\/tiloa-|\/tilo-(acc|lv)-|\/games1\.webp|\/img\/l[gvc]\/|\/img\/b[dl]\/|\/a\/w\d\d\.mp3|\/a\/p\d+\.mp3|\/ab\/(a1-1-[0123]|a1-2-[234]|a1-3-[23]|a1-4-[02]|a1-5-[01234]|a2-1-1|a2-2-[0124]|a2-3-[023]|a2-4-[0123]|a2-5-[0123]|b1-2-[23]|b1-3-[23]|b1-4-[02]|b1-5-[01]|c2-2-[01])\.mp3/.test(r.url)).map(r => c.delete(r))))).then(warm).catch(() => {}));
 });
 /* ---------- the page and the scripts ----------
    Newest version first: the server is asked every time (a short "not changed" is enough), so an update shows at once.

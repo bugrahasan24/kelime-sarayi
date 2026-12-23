@@ -1,9 +1,13 @@
 rules_version = '2';
-// TiloTalk yarışma odaları.
+// TiloTalk kuralları: yarışma odaları, rakip kuyruğu, lig grupları ve Pro ayarları.
 // rooms/{kod}: odayı kuran yazar; giriş yapmış herkes kodu biliyorsa okuyabilir (liste alınamaz).
 // rooms/{kod}/players/{uid}: herkes yalnızca kendi kaydını yazar; puan sadece artabilir.
 // queue/{seviye}: bire bir eşleşmede o seviyede bekleyen tek kişi. Herkes yalnızca kendini yazar;
 // eşleşen kişi bekleyeni kuyruktan siler.
+// lig/{grup}: bir haftalık 30 kişilik lig grubu. Giriş yapmış herkes okur; herkes yalnızca kendi satırını
+// ekler, puanını artırır ya da siler. Biten haftalar iki hafta sonra silinebilir.
+// config/pro: sahibin herkese gönderdiği Pro ayarları. Herkes okur, yalnızca sahip yazar.
+// owners/{uid}: sahip kodunu bilen hesaplar. Kanıtın yalnızca özeti burada durur; kimse bu kayıtları okuyamaz.
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
@@ -62,6 +66,73 @@ service cloud.firestore {
         && request.resource.data.name is string && request.resource.data.name.size() <= 24
         && request.resource.data.at is int;
       allow delete: if signedIn();
+    }
+
+    // Bugünün gün numarası (1 Ocak 1970'ten beri, UTC).
+    function day() { return request.time.toMillis() / 86400000; }
+
+    match /lig/{gid} {
+      function week(d) { return d.w is int && d.w % 7 == 4 && day() >= d.w - 1 && day() <= d.w + 9; }
+      function key(d) { return string(d.w) + '_' + string(d.t) + '_' + string(d.d); }
+      function entry(d) {
+        let e = d.m[request.auth.uid];
+        return e.keys().hasOnly(['n', 'a', 'p'])
+          && e.n is string && e.n.size() > 0 && e.n.size() <= 20
+          && e.a is int && e.a >= -1 && e.a <= 99
+          && e.p is int && e.p >= 0 && e.p <= 2000 * (day() - d.w + 2);
+      }
+      function joins(o, d) {
+        return !(request.auth.uid in o.m) && request.auth.uid in d.m && entry(d)
+          && o.o != '' && o.n < 30 && d.n == o.n + 1 && d.o == (d.n < 30 ? key(o) : '');
+      }
+      function scores(o, d) {
+        return request.auth.uid in o.m && request.auth.uid in d.m && entry(d)
+          && d.m[request.auth.uid].p >= o.m[request.auth.uid].p && d.n == o.n && d.o == o.o;
+      }
+      function leaves(o, d) {
+        return request.auth.uid in o.m && !(request.auth.uid in d.m) && d.n == o.n - 1 && d.o == key(o);
+      }
+
+      allow get: if signedIn();
+      allow list: if signedIn() && request.query.limit <= 20;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['w', 't', 'd', 'b', 's', 'n', 'o', 'm'])
+        && week(request.resource.data)
+        && request.resource.data.t is int && request.resource.data.t >= 0 && request.resource.data.t <= 17
+        && request.resource.data.d is int && request.resource.data.d >= 0 && request.resource.data.d <= 6
+        && request.resource.data.b is int && request.resource.data.b >= 100 && request.resource.data.b <= 5000
+        && request.resource.data.s is int
+        && request.resource.data.n == 1
+        && request.resource.data.o == key(request.resource.data)
+        && request.resource.data.m.keys().hasOnly([request.auth.uid])
+        && entry(request.resource.data);
+      allow update: if signedIn()
+        && week(resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['m', 'n', 'o'])
+        && request.resource.data.m.diff(resource.data.m).affectedKeys().hasOnly([request.auth.uid])
+        && (joins(resource.data, request.resource.data)
+          || scores(resource.data, request.resource.data)
+          || leaves(resource.data, request.resource.data));
+      allow delete: if signedIn() && resource.data.w < day() - 14;
+    }
+
+    match /owners/{uid} {
+      allow read, delete: if false;
+      allow create, update: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['k'])
+        && request.resource.data.k is string
+        && hashing.sha256(request.resource.data.k).toHexString().lower() == 'f9a4a84e5bf00adcbba22c4431ddfdde7622f02c80cefe88d5e9fe28339f0d15';
+    }
+
+    match /config/pro {
+      allow get: if true;
+      allow list, delete: if false;
+      allow create, update: if signedIn()
+        && exists(/databases/$(database)/documents/owners/$(request.auth.uid))
+        && request.resource.data.keys().hasOnly(['c', 't'])
+        && request.resource.data.c is string && request.resource.data.c.size() <= 4000
+        && request.resource.data.t is int;
     }
 
     match /{document=**} {

@@ -209,11 +209,12 @@ export function createLive({ db, KS, getUser, openLogin }) {
     R.awardOk = R.ok;
   }
 
-  // Birlikte oynamak TiloTalk Pro ile: değilse planları gösterir.
-  const noPro = () => KS.pro === false && (KS.proAsk('birlikte'), true);
+  // Oda ya da rakip bulma TiloTalk Pro'daysa ve kullanıcı Pro değilse planları gösterir (hangisinin Pro olduğunu uygulamanın sahibi seçer).
+  const closed = k => KS.need ? KS.need(k) : KS.pro === false;
+  const noPro = k => closed(k) && (KS.proAsk(k), true);
 
   async function create() {
-    if (noPro()) return;
+    if (noPro('canli')) return;
     if (!me()) return openLogin();
     if (busy) return;
     busy = true; KS.toast('Oda kuruluyor…');
@@ -306,7 +307,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
   }
 
   async function join(raw) {
-    if (noPro()) return;
+    if (noPro('canli')) return;
     if (!me()) { sessionStorage.setItem('tt_oda', raw); return openLogin(); }
     if (busy) return;
     busy = true;
@@ -476,7 +477,7 @@ ${q.done ? `<p style="text-align:center;font-weight:900;margin:10px 0;color:${q.
       const fin = !o || o.done || gone || r.state === 'done';
       const ms = mp.score || R.score, os = o ? o.score || 0 : 0;
       const res = !fin ? 'Bitirdin! Rakibin bekleniyor…' : gone ? (ms > os ? 'Rakibin ayrıldı, kazandın!' : 'Rakibin oyunu bitirmedi') : ms > os ? 'Kazandın!' : ms < os ? 'Kaybettin' : 'Berabere';
-      if (fin && ms > os && !R.winAward) { R.winAward = true; try { KS.addStars(3, 'live'); KS.save(); } catch (e) {} }
+      if (fin && ms > os && !R.winAward) { R.winAward = true; try { KS.addStars(3, 'live'); KS.stat('win'); KS.save(); } catch (e) {} }
       return `${head('Sonuç')}<div class="res" style="text-align:center">${KS.mas(fin && ms > os ? 'trophy' : fin && ms < os ? 'think' : 'cheer', 'pop')}
 <h2>${res}</h2>
 <div class="kp"><div><b>${R.ok}</b><span>doğru</span></div><div><b>${n - R.ok}</b><span>hata</span></div><div><b style="color:var(--am)">${R.score}</b><span>yarışma puanı</span></div></div>
@@ -486,6 +487,7 @@ ${q.done ? `<p style="text-align:center;font-weight:900;margin:10px 0;color:${q.
     }
     const s = sorted(), all = r.state === 'done' || R.players.every(p => p.done);
     const mp = s.find(p => p.id === me().uid), rank = mp ? place(mp) : s.length, tie = mp && s.some(p => p !== mp && (p.score || 0) === (mp.score || 0));
+    if (all && rank === 1 && s.length > 1 && !R.winAward) { R.winAward = true; try { KS.stat('win'); } catch (e) {} }
     const pose = all && rank === 1 && s.length > 1 ? 'trophy' : 'cheer';
     return `${head('Sonuçlar')}<div class="res" style="text-align:center">${KS.mas(pose, 'pop')}
 <h2>${all ? (s.length > 1 ? (rank === 1 ? (tie ? 'Birinciliği paylaştın!' : 'Birinci oldun!') : `${rank}. oldun`) : 'Oyun bitti') : 'Bitirdin! Diğerleri bekleniyor…'}</h2>
@@ -509,7 +511,7 @@ ${q.done ? `<p style="text-align:center;font-weight:900;margin:10px 0;color:${q.
 
   const act = {
     livenew: () => create(),
-    livejoin: () => { if (noPro()) return; if (!me()) return openLogin(); joinSheet(); },
+    livejoin: () => { if (noPro('canli')) return; if (!me()) return openLogin(); joinSheet(); },
     lvjoin: () => join((document.getElementById('ljCode') || {}).value || ''),
     lvlvl: b => { C.lvl = b.dataset.v; C.topic = ''; refresh(); },
     lvmode: b => { C.mode = b.dataset.v; C.topic = ''; refresh(); },
@@ -525,7 +527,7 @@ ${q.done ? `<p style="text-align:center;font-weight:900;margin:10px 0;color:${q.
     lvquit: async () => { const to = goTo; KS.closeSheet(); const p = leave(); if (to) KS.go(to); await p; },
     lvreset: () => { stop(); refresh(); },
     lvback: () => { stop(); KS.go('home'); },
-    dlfind: () => { if (noPro()) return; stop(); search(); },
+    dlfind: () => { if (noPro('duel')) return; stop(); search(); },
     dlcancel: () => { stopSearch(); KS.go('home'); },
     dllvl: b => { DL = b.dataset.v; refresh(); }
   };
@@ -534,7 +536,7 @@ ${q.done ? `<p style="text-align:center;font-weight:900;margin:10px 0;color:${q.
   function pending() {
     const c = sessionStorage.getItem('tt_oda');
     if (!c || !KS.S || !KS.S.onb) return;
-    if (KS.pro === false) { sessionStorage.removeItem('tt_oda'); return; } // sayfa zaten Pro bilgisini gösteriyor
+    if (closed('canli')) { sessionStorage.removeItem('tt_oda'); return; } // sayfa zaten Pro bilgisini gösteriyor
     if (!me()) { if (!pending.asked) { pending.asked = 1; KS.toast('Odaya katılmak için önce giriş yap'); openLogin(); } return; }
     sessionStorage.removeItem('tt_oda');
     join(c);

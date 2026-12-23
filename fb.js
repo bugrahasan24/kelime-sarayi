@@ -1,4 +1,5 @@
-// TiloTalk: Firebase Authentication (e-posta/şifre ve Google ile giriş) ve yarışma odası (Firestore, live.js).
+// TiloTalk: Firebase Authentication (e-posta/şifre ve Google ile giriş), yarışma odası (Firestore, live.js), gerçek kişilerle lig (lig.js)
+// ve sahibin herkese gönderdiği Pro ayarları (config/pro).
 // index.html bu dosyayı window.KSFB üzerinden tanır: KSFB.init(KS) çağrılınca
 // KS.FB ayarlanır, Profil > Ayarlar > Hesap ekranı buradaki accountHTML()'i, Yarışma odası render()'ı gösterir.
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
@@ -7,8 +8,9 @@ import {
   sendPasswordResetEmail, sendEmailVerification, signOut, updateProfile,
   GoogleAuthProvider, signInWithPopup, setPersistence, browserLocalPersistence, connectAuthEmulator
 } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
-import { getFirestore, connectFirestoreEmulator } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+import { getFirestore, connectFirestoreEmulator, doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
 import { createLive } from './live.js';
+import { createLig } from './lig.js';
 
 // Web uygulaması yapılandırması. Bu değerler gizli değildir; erişimi Firebase kuralları korur.
 const firebaseConfig = {
@@ -98,7 +100,8 @@ ${reg ? '<input id="fbName" class="search" style="padding-left:16px;background-i
 ${reg ? '' : '<button class="btn wide" data-act="fbreset" style="box-shadow:none;background:none;min-height:36px">Şifremi unuttum</button>'}
 <button class="btn wide" data-act="fbmode" data-m="${reg ? 'giris' : 'kayit'}" style="box-shadow:none;background:none;min-height:36px">${reg ? 'Zaten hesabın var mı? Giriş yap' : 'Hesabın yok mu? Hesap aç'}</button>
 </form>`);
-  setTimeout(() => { const f = document.getElementById(reg ? 'fbName' : 'fbMail'); if (f) f.focus(); }, 60);
+  // kullanıcı bu arada bir kutuya dokunduysa imleç yerinde kalır
+  setTimeout(() => { const f = document.getElementById(reg ? 'fbName' : 'fbMail'), g = document.getElementById('fbForm'); if (f && !g.contains(document.activeElement)) f.focus(); }, 60);
 }
 
 async function run(fn, ok) {
@@ -136,7 +139,28 @@ const act = {
 
 function render() { return live ? live.render() : ''; }
 
-const FB = { ready: true, accountHTML, act, render, auth, get user() { return user; } };
+/* ---------- Pro ayarları: config/pro = { c: ayarlar (JSON), t: gönderildiği an } ----------
+   Herkes okur; yalnızca sahip kodunu bilen hesap yazabilir (owners/{uid}, firestore.rules). */
+const cfgRef = () => doc(db, 'config', 'pro');
+let cfgAt = 0;
+async function readCfg() {
+  if (!KS.cfgTake || Date.now() - cfgAt < 3 * 36e5) return;
+  cfgAt = Date.now();
+  try { const s = await getDoc(cfgRef()); if (s.exists()) KS.cfgTake(s.data().c); } catch (e) { cfgAt = 0; }
+}
+// 'ok' | 'login' (hesap yok) | 'code' (bu hesap henüz sahip değil) | 'rules' (Firebase kuralları eski) | 'net'
+async function sendCfg(json, t, k) {
+  if (!user) return 'login';
+  if (navigator.onLine === false) return 'net';
+  const late = new Promise((_, no) => setTimeout(() => no(new Error('late')), 15000));
+  try {
+    if (k) await Promise.race([setDoc(doc(db, 'owners', user.uid), { k }), late]);
+    await Promise.race([setDoc(cfgRef(), { c: json, t }), late]);
+    return 'ok';
+  } catch (e) { return e && e.code === 'permission-denied' ? (k ? 'rules' : 'code') : 'net'; }
+}
+
+const FB = { ready: true, accountHTML, act, render, auth, sendCfg, login: () => openSheet('giris'), get user() { return user; } };
 
 function init(ks) {
   if (started || !ks) return;
@@ -144,8 +168,11 @@ function init(ks) {
   live = createLive({ db, KS, getUser: () => user, openLogin: () => openSheet('giris') });
   Object.assign(act, live.act);
   KS.FB = FB;
-  onAuthStateChanged(auth, u => { user = u; refresh(); live.onUser(u); });
+  if (KS.lig) KS.lig.on(createLig({ db, KS, getUser: () => user }));
+  onAuthStateChanged(auth, u => { user = u; refresh(); live.onUser(u); if (KS.lig) KS.lig.user(); });
   addEventListener('hashchange', () => live.pending());
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) readCfg(); });
+  readCfg();
   refresh();
 }
 
