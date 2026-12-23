@@ -1,14 +1,15 @@
-// TiloTalk: Firebase Authentication (e-posta/şifre ve Google ile giriş), yarışma odası (Firestore, live.js), gerçek kişilerle lig (lig.js)
-// sahibin herkese gönderdiği Pro ayarları (config/pro), tek kullanımlık Pro kodları (kodlar) ve indirim kodları (indirim).
+// TiloTalk: Firebase Authentication (e-posta/şifre ve Google ile giriş), girenin ilerlemesi (users/{uid}/d), yarışma odası (live.js),
+// gerçek kişilerle lig (lig.js), sahibin herkese gönderdiği Pro ayarları (config/pro), tek kullanımlık Pro kodları (kodlar) ve indirim kodları (indirim).
 // index.html bu dosyayı window.KSFB üzerinden tanır: KSFB.init(KS) çağrılınca
 // KS.FB ayarlanır, Profil > Ayarlar > Hesap ekranı buradaki accountHTML()'i, Yarışma odası render()'ı gösterir.
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
 import {
   getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword,
   sendPasswordResetEmail, sendEmailVerification, signOut, updateProfile,
-  GoogleAuthProvider, signInWithPopup, setPersistence, browserLocalPersistence, connectAuthEmulator
+  GoogleAuthProvider, signInWithPopup, setPersistence, browserLocalPersistence, connectAuthEmulator,
+  deleteUser, EmailAuthProvider, reauthenticateWithCredential, reauthenticateWithPopup
 } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
-import { getFirestore, connectFirestoreEmulator, doc, getDoc, setDoc, collection, getDocs, deleteDoc, updateDoc, runTransaction, serverTimestamp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+import { getFirestore, connectFirestoreEmulator, doc, getDoc, getDocFromServer, setDoc, collection, getDocs, deleteDoc, updateDoc, runTransaction, serverTimestamp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
 import { createLive } from './live.js';
 import { createLig } from './lig.js';
 
@@ -79,9 +80,10 @@ function accountHTML() {
     const ver = user.emailVerified || (user.providerData || []).some(p => p.providerId === 'google.com');
     return `<div class="sr2"><span class="ti t-ok">${ic('user')}</span><span class="tx"><b>${esc(name)}</b><small>${esc(user.email || '')}${ver ? '' : ' · e-posta doğrulanmadı'}</small></span></div>
 ${ver ? '' : `<button class="sr2" data-act="fbverify"><span class="ti t-am">${ic('link')}</span><span class="tx"><b>Doğrulama e-postası gönder</b></span></button>`}
-<button class="sr2" data-act="fbout"><span class="ti t-co">${ic('x')}</span><span class="tx"><b>Çıkış yap</b><small>İlerlemen bu cihazda kalır</small></span></button>`;
+<button class="sr2" data-act="fbout"><span class="ti t-co">${ic('x')}</span><span class="tx"><b>Çıkış yap</b><small>İlerlemen bu cihazda kalır</small></span></button>
+<button class="sr2" data-act="fbdel"><span class="ti t-co">${ic('user')}</span><span class="tx"><b style="color:var(--no)">Hesabı sil</b><small>Hesabın ve orada kayıtlı her şey silinir</small></span></button>`;
   }
-  return `<button class="sr2" data-act="fbopen"><span class="ti t-sky">${ic('link')}</span><span class="tx"><b>Giriş yap ya da hesap aç</b><small>E-posta ya da Google ile</small></span>${ic('next')}</button>`;
+  return `<button class="sr2" data-act="fbopen"><span class="ti t-sky">${ic('link')}</span><span class="tx"><b>Giriş yap ya da hesap aç</b><small>İlerlemen hesabına kaydedilir</small></span>${ic('next')}</button>`;
 }
 
 function openSheet(mode) {
@@ -91,9 +93,10 @@ function openSheet(mode) {
 <h2 style="font-size:22px;font-weight:900;margin:4px 0 6px">${reg ? 'Hesap aç' : 'Giriş yap'}</h2>
 <p class="muted" style="margin:0 0 14px">${reg ? 'Birkaç saniye sürer.' : 'Tekrar hoş geldin!'}</p>
 <form id="fbForm" onsubmit="return false" style="display:grid;gap:10px">
-${reg ? '<input id="fbName" class="search" style="padding-left:16px;background-image:none" autocomplete="name" maxlength="24" placeholder="Adın" aria-label="Adın">' : ''}
+${reg && KS.CUR !== 'onb' ? '<input id="fbName" class="search" style="padding-left:16px;background-image:none" autocomplete="name" maxlength="24" placeholder="Adın" aria-label="Adın">' : ''}
 <input id="fbMail" class="search" style="padding-left:16px;background-image:none" type="email" autocomplete="email" inputmode="email" placeholder="E-posta" aria-label="E-posta">
 <input id="fbPass" class="search" style="padding-left:16px;background-image:none" type="password" autocomplete="${reg ? 'new-password' : 'current-password'}" placeholder="Şifre${reg ? ' (en az 6 karakter)' : ''}" aria-label="Şifre">
+${KS.rizaRow()}
 <p id="fbErr" role="alert" hidden style="color:var(--no);font-weight:700;font-size:14px;margin:0"></p>
 <button class="btn pri wide" data-act="${reg ? 'fbsignup' : 'fblogin'}">${reg ? 'Hesap aç' : 'Giriş yap'}</button>
 <button class="btn wide" data-act="fbgoogle">Google ile devam et</button>
@@ -101,12 +104,15 @@ ${reg ? '' : '<button class="btn wide" data-act="fbreset" style="box-shadow:none
 <button class="btn wide" data-act="fbmode" data-m="${reg ? 'giris' : 'kayit'}" style="box-shadow:none;background:none;min-height:36px">${reg ? 'Zaten hesabın var mı? Giriş yap' : 'Hesabın yok mu? Hesap aç'}</button>
 </form>`);
   // kullanıcı bu arada bir kutuya dokunduysa imleç yerinde kalır
-  setTimeout(() => { const f = document.getElementById(reg ? 'fbName' : 'fbMail'), g = document.getElementById('fbForm'); if (f && !g.contains(document.activeElement)) f.focus(); }, 60);
+  setTimeout(() => { const f = document.getElementById(reg && KS.CUR !== 'onb' ? 'fbName' : 'fbMail'), g = document.getElementById('fbForm'); if (f && !g.contains(document.activeElement)) f.focus(); }, 60);
 }
 
+// Hesap ancak açık rıza kutusu işaretliyken açılır (index.html, 05d_yasal.js).
 async function run(fn, ok) {
+  if (!KS.rizaOk()) return setErr('Devam etmek için kutuyu işaretle.');
   setErr(''); busy(true);
-  try { await fn(); if (ok) KS.toast(ok); KS.closeSheet(); refresh(); }
+  // Bu sırada "Bu telefondaki ilerleme senin mi?" sorusu açılmış olabilir, o açık kalır.
+  try { await fn(); if (ok) KS.toast(ok); if (document.getElementById('fbForm')) KS.closeSheet(); refresh(); }
   catch (e) { setErr(msg(e)); }
   finally { busy(false); }
 }
@@ -134,8 +140,50 @@ const act = {
     try { await sendEmailVerification(auth.currentUser); KS.toast('Doğrulama e-postası gönderildi'); }
     catch (e) { KS.toast(msg(e)); }
   },
-  fbout: async () => { try { await signOut(auth); KS.toast('Çıkış yapıldı'); } catch (e) { KS.toast(msg(e)); } }
+  fbdel: () => {
+    const { ic } = KS, u = auth.currentUser;
+    if (!u) return;
+    KS.sheet(`<h2 style="font-size:22px;font-weight:900;margin:6px 0">Hesabın silinsin mi?</h2>
+<p class="muted" style="margin:0 0 14px">E-posta adresin, hesabına kaydedilen ilerlemen, lig ve yarış kayıtların silinir. Geri alınamaz. Bu telefondaki ilerlemen kalır.</p>
+<form id="fbForm" onsubmit="return false" style="display:grid;gap:10px">
+${hasPass(u) ? '<input id="fbPass" class="search" style="padding-left:16px;background-image:none" type="password" autocomplete="current-password" placeholder="Şifreni yaz" aria-label="Şifre">' : '<p class="muted" style="margin:0;font-size:14px">Önce Google hesabını bir kez daha seçmen istenecek.</p>'}
+<p id="fbErr" role="alert" hidden style="color:var(--no);font-weight:700;font-size:14px;margin:0"></p>
+<button class="btn pri wide" style="background:var(--no);box-shadow:none" data-act="fbdelok">Hesabı sil</button>
+<button class="btn wide" data-act="closesheet">Vazgeç</button></form>`);
+  },
+  fbdelok: async () => {
+    const u = auth.currentUser;
+    if (!u) return;
+    if (hasPass(u) && !val('fbPass')) return setErr('Şifreni yaz.');
+    setErr(''); busy(true);
+    try {
+      if (hasPass(u)) await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, val('fbPass')));
+      else await reauthenticateWithPopup(u, new GoogleAuthProvider());
+      KS.hesapSil(0); // bundan sonra hesaba bir şey yazılmaz
+      await Promise.all([KS.lig.quit(), live.sweep(true)]);
+      for (const k of PARTS) await deleteDoc(part(u.uid, k)).catch(e => { if (e.code !== 'permission-denied') throw e; });
+      await deleteUser(u);
+      KS.hesapSil(1); KS.closeSheet(); KS.toast('Hesabın silindi'); refresh();
+    } catch (e) { setErr(msg(e)); } finally { busy(false); }
+  },
+  fbout: async () => { try { await KS.hesapSon(); await signOut(auth); KS.toast('Çıkış yapıldı'); } catch (e) { KS.toast(msg(e)); } }
 };
+
+/* ---------- girenin ilerlemesi: users/{uid}/d/{bölüm} ----------
+   Neyin ne zaman yazılacağına ve iki cihazın nasıl birleşeceğine index.html karar verir (01c_esitle.js); burası yalnızca okur ve yazar. */
+const PARTS = ['v6m', 'v6pic', ...[0, 1, 2, 3, 4, 5, 6, 7, 8].map(k => 'v6b' + k)];
+const part = (uid, k) => doc(db, 'users', uid, 'd', k);
+const hasPass = u => (u.providerData || []).some(p => p.providerId === 'password');
+const soon = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('late')), ms))]);
+const store = uid => ({
+  doc: path => {
+    const r = part(uid, path.split('/').pop());
+    return {
+      get: async () => { const s = await soon(getDocFromServer(r), 10000); return { exists: s.exists(), data: () => s.data(), metadata: s.metadata }; },
+      set: async o => { if (navigator.onLine === false) throw new Error('net'); await soon(setDoc(r, o), 12000); }
+    };
+  }
+});
 
 function render() { return live ? live.render() : ''; }
 
@@ -213,7 +261,7 @@ const indNew = (h, x, pf) => asOwner(async () => { if ((await getDoc(indRef(h)))
 const indSet = (h, a, pf) => asOwner(() => updateDoc(indRef(h), { a }), pf);
 const indDel = (h, pf) => asOwner(() => deleteDoc(indRef(h)), pf);
 
-const FB = { ready: true, accountHTML, act, render, auth, sendCfg, kodBak, kodAl, kodSil, indBak, indAl, indList, indNew, indSet, indDel, login: () => openSheet('giris'), get user() { return user; } };
+const FB = { ready: true, accountHTML, act, render, auth, sendCfg, kodBak, kodAl, kodSil, indBak, indAl, indList, indNew, indSet, indDel, login: () => openSheet('giris'), out: () => act.fbout(), get user() { return user; } };
 
 function init(ks) {
   if (started || !ks) return;
@@ -222,8 +270,8 @@ function init(ks) {
   Object.assign(act, live.act);
   KS.FB = FB;
   if (KS.lig) KS.lig.on(createLig({ db, KS, getUser: () => user }));
-  onAuthStateChanged(auth, u => { user = u; refresh(); live.onUser(u); if (KS.lig) KS.lig.user(); });
-  addEventListener('hashchange', () => live.pending());
+  onAuthStateChanged(auth, u => { user = u; refresh(); live.onUser(u); if (KS.lig) KS.lig.user(); KS.hesap(u ? store(u.uid) : null, u && u.uid, u && u.displayName); });
+  addEventListener('hashchange', () => { live.pending(); live.moved(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) readCfg(); });
   readCfg();
   refresh();

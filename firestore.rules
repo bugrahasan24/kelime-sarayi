@@ -1,5 +1,6 @@
 rules_version = '2';
-// TiloTalk kuralları: yarışma odaları, rakip kuyruğu, lig grupları ve Pro ayarları.
+// TiloTalk kuralları: hesaba kaydedilen ilerleme, yarışma odaları, rakip kuyruğu, lig grupları ve Pro ayarları.
+// users/{uid}/d/{bölüm}: giriş yapanın ilerlemesi. Yalnızca kişinin kendisi okur, yazar ve siler.
 // rooms/{kod}: odayı kuran yazar; giriş yapmış herkes kodu biliyorsa okuyabilir (liste alınamaz).
 // rooms/{kod}/players/{uid}: herkes yalnızca kendi kaydını yazar; puan sadece artabilir.
 // queue/{seviye}: bire bir eşleşmede o seviyede bekleyen tek kişi. Herkes yalnızca kendini yazar;
@@ -15,6 +16,18 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
     function room(code) { return get(/databases/$(database)/documents/rooms/$(code)).data; }
+
+    match /users/{uid}/d/{part} {
+      allow get, delete: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn()
+        && request.auth.uid == uid
+        && part.matches('^v6(m|pic|b[0-8])$')
+        && request.resource.data.keys().hasOnly(['upd', 'm', 'img', 's'])
+        && request.resource.data.upd is number
+        && request.resource.data.get('m', '') is string && request.resource.data.get('m', '').size() <= 900000
+        && request.resource.data.get('img', '') is string && request.resource.data.get('img', '').size() <= 90000
+        && request.resource.data.get('s', '') is string && request.resource.data.get('s', '').size() <= 300000;
+    }
 
     match /rooms/{code} {
       allow get: if signedIn();

@@ -1,6 +1,6 @@
 // TiloTalk: works offline after the first visit.
 // The page and its scripts are cached at install; sounds and pictures the first time they are used.
-const V = 'tilotalk-v47';
+const V = 'tilotalk-v48';
 const MEDIA = 'tilotalk-media-v2';
 const DATA = 'tilotalk-data';
 // Words, sentences, books: the address carries the fingerprint of the content. A stored file opens at once and is never asked for again;
