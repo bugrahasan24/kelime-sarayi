@@ -193,8 +193,8 @@ export function createLive({ db, KS, getUser, openLogin }) {
       R.k = k;
       if (done) {
         askDone(); award();
-        if (R.room.mode === 'duel') { // rakip oyunu yarıda bırakırsa sonucu yine göster
-          const o = opp(), wait = o && !o.done ? (R.room.qs.length - (o.k || 0)) * (QT() + NEXT) + 5000 : 0;
+        { // biri oyunu yarıda bırakırsa sonucu yine göster
+          const wait = Math.max(0, ...R.players.filter(p => p.id !== me().uid && !p.done).map(p => (R.room.qs.length - (p.k || 0)) * (QT() + NEXT) + 5000));
           R.oppDeadline = Date.now() + wait;
           if (wait) setTimeout(() => { if (R === cur) refresh(); }, wait + 100);
         }
@@ -203,11 +203,14 @@ export function createLive({ db, KS, getUser, openLogin }) {
     }, NEXT);
   }
 
+  // Çevrimiçi oyunlar lig puanı değil XP kazandırır. Cevapların XP'si oyun bitince, sonucun XP'si herkes bitirince gelir.
   function award() {
     if (R.awarded) return; R.awarded = true;
-    try { KS.addStars(R.ok, 'live'); KS.stat('live'); KS.save(); } catch (e) {}
-    R.awardOk = R.ok;
+    R.xr = null; R.solo = R.players.length < 2;
+    if (!R.solo) try { R.xr = KS.onl.fin(R.score); } catch (e) {}
   }
+  const bonus = (n, t) => { try { KS.onl.bonus(R.xr, n, t); } catch (e) {} };
+  const xpCard = () => { try { return R.solo || R.xr ? KS.onl.html(R.xr) : ''; } catch (e) { return ''; } };
 
   // Oda ya da rakip bulma TiloTalk Pro'daysa ve kullanıcı Pro değilse planları gösterir (hangisinin Pro olduğunu uygulamanın sahibi seçer).
   const closed = k => KS.need ? KS.need(k) : KS.pro === false;
@@ -357,7 +360,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
     if (!KS.quitAsk) return leave();
     goTo = to || '';
     const all = R.room.host === me().uid && R.room.mode !== 'duel' && R.players.length > 1;
-    KS.quitAsk(all ? 'Odayı sen kurdun. Şimdi çıkarsan yarış herkes için biter.' : 'Yarış sürüyor. Şimdi çıkarsan bu yarıştan puan alamazsın.', 'Oyuna devam et', 'Oyunu sonlandır', 'lvquit');
+    KS.quitAsk(all ? 'Odayı sen kurdun. Şimdi çıkarsan yarış herkes için biter.' : 'Yarış sürüyor. Şimdi çıkarsan bu yarıştan XP alamazsın.', 'Oyuna devam et', 'Oyunu sonlandır', 'lvquit');
   }
   // Pencere açıkken yarış biterse sorulacak bir şey kalmaz.
   const askDone = () => { if (asking() && !playing()) KS.closeSheet(); };
@@ -370,7 +373,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
   }
 
   /* ---------- görünüm ---------- */
-  const head = t => `<div class="row" style="margin:2px 0 12px;flex-wrap:nowrap"><button class="ib sm" data-act="${playing() ? 'lvleave' : R && R.room && R.room.mode === 'duel' ? 'lvback' : 'go'}" data-h="home" aria-label="${playing() ? 'Oyundan çık' : 'Geri'}">${KS.ic(playing() ? 'x' : 'back')}</button><h1 class="h1" style="margin:0">${t}</h1></div>`;
+  const head = t => `<div class="row" style="margin:2px 0 12px;flex-wrap:nowrap"><button class="ib sm" data-act="${playing() ? 'lvleave' : R && R.room && R.room.mode === 'duel' ? 'lvback' : 'go'}" data-h="oyunlar/cevrimici" aria-label="${playing() ? 'Oyundan çık' : 'Geri'}">${KS.ic(playing() ? 'x' : 'back')}</button><h1 class="h1" style="margin:0">${t}</h1></div>`;
   const av = (a, s = 40) => `<span style="width:${s}px;height:${s}px;border-radius:50%;overflow:hidden;flex:none;display:inline-flex;align-items:center;justify-content:center;background:var(--line)">${KS.avImg(a)}</span>`;
   const row = (p, i, me1) => `<div class="sr2"${me1 ? ' style="background:var(--line)"' : ''}><b style="width:22px;text-align:center">${i + 1}</b>${av(p.av, 36)}<span class="tx"><b>${KS.esc(p.name)}${me1 ? ' (sen)' : ''}</b>${p.done ? '<small>Bitirdi</small>' : R.room.state === 'play' ? `<small>${p.k || 0}/${R.room.qs.length}</small>` : ''}</span><b style="color:var(--am)">${p.score || 0}</b></div>`;
   const place = p => 1 + R.players.filter(x => (x.score || 0) > (p.score || 0)).length;
@@ -378,14 +381,14 @@ export function createLive({ db, KS, getUser, openLogin }) {
   // Düelloda sıralama yerine iki kişilik skor çubuğu.
   function vs() {
     const m = mine() || { name: myName(), av: myAv(), score: R.score, k: R.k }, o = opp(), n = R.room.qs.length;
-    const side = (p, right) => `<div style="display:flex;align-items:center;gap:8px;flex:1;min-width:0;${right ? 'flex-direction:row-reverse;text-align:right' : ''}">${av(p ? p.av : -1, 40)}<span style="min-width:0"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${KS.esc(p ? p.name : '…')}</b><small class="muted">${p ? (p.done ? 'Bitirdi' : (p.k || 0) + '/' + n) : ''}</small></span><b style="font-size:20px;color:var(--am);margin:0 4px">${p ? p.score || 0 : 0}</b></div>`;
+    const side = (p, right) => `<div style="display:flex;align-items:center;gap:9px;flex:1;min-width:0;${right ? 'flex-direction:row-reverse;text-align:right' : ''}">${av(p ? p.av : -1, 44)}<span style="min-width:0;line-height:1.25"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${KS.esc(p ? p.name : '…')}</b><span style="display:flex;align-items:baseline;gap:6px;${right ? 'flex-direction:row-reverse' : ''}"><b style="font-size:19px;color:var(--am)">${p ? p.score || 0 : 0}</b><small class="muted">${p ? (p.done ? 'Bitirdi' : (p.k || 0) + '/' + n) : ''}</small></span></span></div>`;
     return `<div class="sr2" style="gap:6px">${side(m, false)}<b class="muted" style="flex:none">VS</b>${side(o, true)}</div>`;
   }
   function paintBoard() { const el = document.getElementById('lsb'); if (el) el.innerHTML = R.room.mode === 'duel' ? vs() : board(3); }
 
   function renderDuel() {
     const { ic, esc } = KS;
-    const hd = t => `<div class="row" style="margin:2px 0 12px;flex-wrap:nowrap"><button class="ib sm" data-act="${M ? 'dlcancel' : 'go'}" data-h="home" aria-label="Geri">${ic('back')}</button><h1 class="h1" style="margin:0">${t}</h1></div>`;
+    const hd = t => `<div class="row" style="margin:2px 0 12px;flex-wrap:nowrap"><button class="ib sm" data-act="${M ? 'dlcancel' : 'go'}" data-h="oyunlar/cevrimici" aria-label="Geri">${ic('back')}</button><h1 class="h1" style="margin:0">${t}</h1></div>`;
     if (!me()) return `${hd('Rakip bul')}<div class="card" style="text-align:center">${KS.mas('cheer', '')}<h2 style="font-size:21px;font-weight:900;margin-top:6px">Bire bir yarış</h2>
 <p class="muted" style="margin:6px 0 14px">Seninle aynı seviyedeki biriyle eşleşmek için önce giriş yap.</p>
 <div class="btns"><button class="btn pri wide" data-act="fbopen">${ic('user')}Giriş yap ya da hesap aç</button></div></div>`;
@@ -428,7 +431,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
       const tps = C.mode === 'gramer' ? KS.GR().filter(t => t.lv === cl) : [];
       const mins = Math.round(C.n * QTS[C.mode] / 2 / 60000) || 1;
       return `${head('Yarışma odası')}<div class="card" style="text-align:center">${KS.mas('cheer', '')}<h2 style="font-size:21px;font-weight:900;margin-top:6px">Arkadaşlarınla yarış</h2>
-<p class="muted" style="margin:6px 0 4px">Oda kur, bağlantıyı paylaş; 10 kişiye kadar aynı anda aynı soruları çözün. Doğru ve hızlı cevap daha çok puan getirir.</p>
+<p class="muted" style="margin:6px 0 4px">Oda kur, bağlantıyı paylaş; 10 kişiye kadar aynı anda aynı soruları çözün. Doğru ve hızlı cevap daha çok XP getirir.</p>
 ${lab('Oyun türü')}<div class="chips" style="justify-content:center;margin:0">${MODES.map(([k, n]) => chip('lvmode', k, k === C.mode, n)).join('')}</div>
 ${lab('Seviye')}<div class="chips" style="justify-content:center;margin:0">${KS.L6.map(l => chip('lvlvl', l, l === cl, l)).join('')}</div>
 ${C.mode === 'gramer' ? `${lab('Gramer konusu')}<div class="chips" style="justify-content:center;margin:0;padding:2px 0 6px;flex-wrap:wrap;max-height:260px;overflow-y:auto">${chip('lvtopic', '', !C.topic, 'Karışık')}${tps.map(t => chip('lvtopic', t.id, t.id === C.topic, esc(plainT(t.t)))).join('')}</div>
@@ -452,7 +455,7 @@ ${lab('Soru sayısı')}<div class="chips" style="justify-content:center;margin:0
 <h3 class="h2">Odadakiler (${R.players.length}/${MAX})</h3><div class="grp">${board()}</div>
 <div class="btns" style="margin-top:14px">${host ? `<button class="btn pri wide" data-act="lvstart">${ic('bolt')}Oyunu başlat</button>` : `<p class="muted" style="text-align:center;width:100%">Oyunu ${esc(r.hostName || 'odayı kuran kişi')} başlatacak.</p>`}
 <button class="btn soft wide" data-act="lvleave">${host ? 'Odayı kapat' : 'Odadan çık'}</button></div>
-${host && R.players.length < 2 ? '<p class="muted" style="font-size:13.5px;text-align:center;margin-top:8px">Arkadaşların katılınca burada görünür. İstersen tek başına da başlatabilirsin.</p>' : ''}`;
+${host && R.players.length < 2 ? '<p class="muted" style="font-size:13.5px;text-align:center;margin-top:8px">Arkadaşların katılınca burada görünür. İstersen tek başına da başlatabilirsin, ama XP için en az iki kişi gerekir.</p>' : ''}`;
     }
 
     // oyun
@@ -471,30 +474,35 @@ ${q.done ? `<p style="text-align:center;font-weight:900;margin:10px 0;color:${q.
 <div class="grp" id="lsb" style="margin-top:12px">${r.mode === 'duel' ? vs() : board(3)}</div>`;
     }
 
-    // sonuç
+    // sonuç (biten odaya yeniden girilirse sayılar oyuncunun kaydından gelir)
+    { const m0 = mine(); if (m0 && R.score < (m0.score || 0)) { R.score = m0.score; R.ok = m0.ok || 0; } }
     if (r.mode === 'duel') {
       const o = opp(), mp = mine() || { score: R.score }, gone = o && !o.done && R.oppDeadline && Date.now() > R.oppDeadline;
       const fin = !o || o.done || gone || r.state === 'done';
       const ms = mp.score || R.score, os = o ? o.score || 0 : 0;
       const res = !fin ? 'Bitirdin! Rakibin bekleniyor…' : gone ? (ms > os ? 'Rakibin ayrıldı, kazandın!' : 'Rakibin oyunu bitirmedi') : ms > os ? 'Kazandın!' : ms < os ? 'Kaybettin' : 'Berabere';
-      if (fin && ms > os && !R.winAward) { R.winAward = true; try { KS.addStars(3, 'live'); KS.stat('win'); KS.save(); } catch (e) {} }
+      if (fin && ms > os && R.xr && !R.winAward) { R.winAward = true; bonus(KS.onl.W, 'Galibiyet'); try { KS.stat('win'); } catch (e) {} }
+      if (fin && ms === os && o && !gone) bonus(KS.onl.D, 'Beraberlik');
       return `${head('Sonuç')}<div class="res" style="text-align:center">${KS.mas(fin && ms > os ? 'trophy' : fin && ms < os ? 'think' : 'cheer', 'pop')}
 <h2>${res}</h2>
-<div class="kp"><div><b>${R.ok}</b><span>doğru</span></div><div><b>${n - R.ok}</b><span>hata</span></div><div><b style="color:var(--am)">${R.score}</b><span>yarışma puanı</span></div></div>
-<p class="muted" style="font-size:13.5px">Doğru cevap başına 1 puan${fin && ms > os ? ', kazandığın için 3 puan daha' : ''} hesabına eklendi.</p></div>
-<div class="grp">${vs()}</div>
-<div class="btns" style="margin-top:14px"><button class="btn pri wide" data-act="dlfind">${ic('bolt')}Yeni rakip bul</button><button class="btn soft wide" data-act="lvback">Ana sayfaya dön</button></div>`;
+<div class="kp"><div><b>${R.ok}</b><span>doğru</span></div><div><b>${n - R.ok}</b><span>hata</span></div><div><b style="color:var(--am)">${R.score}</b><span>skor</span></div></div>
+</div>
+${xpCard()}
+<div class="grp" style="margin-top:12px">${vs()}</div>
+<div class="btns" style="margin-top:14px"><button class="btn pri wide" data-act="dlfind">${ic('bolt')}Yeni rakip bul</button><button class="btn soft wide" data-act="lvback">Çevrimiçi oyunlara dön</button></div>`;
     }
-    const s = sorted(), all = r.state === 'done' || R.players.every(p => p.done);
+    const s = sorted(), all = r.state === 'done' || R.players.every(p => p.done) || !!(R.oppDeadline && Date.now() > R.oppDeadline);
     const mp = s.find(p => p.id === me().uid), rank = mp ? place(mp) : s.length, tie = mp && s.some(p => p !== mp && (p.score || 0) === (mp.score || 0));
-    if (all && rank === 1 && s.length > 1 && !R.winAward) { R.winAward = true; try { KS.stat('win'); } catch (e) {} }
+    if (all && rank === 1 && s.length > 1 && R.xr && !R.winAward) { R.winAward = true; try { KS.stat('win'); } catch (e) {} }
+    if (all && mp) { const g = s.filter(p => (p.score || 0) < (mp.score || 0)).length; bonus(g * KS.onl.B, `${g} kişiyi geçtin`); }
     const pose = all && rank === 1 && s.length > 1 ? 'trophy' : 'cheer';
     return `${head('Sonuçlar')}<div class="res" style="text-align:center">${KS.mas(pose, 'pop')}
 <h2>${all ? (s.length > 1 ? (rank === 1 ? (tie ? 'Birinciliği paylaştın!' : 'Birinci oldun!') : `${rank}. oldun`) : 'Oyun bitti') : 'Bitirdin! Diğerleri bekleniyor…'}</h2>
-<div class="kp"><div><b>${R.ok}</b><span>doğru</span></div><div><b>${n - R.ok}</b><span>hata</span></div><div><b style="color:var(--am)">${R.score}</b><span>yarışma puanı</span></div></div>
-<p class="muted" style="font-size:13.5px">Doğru cevap başına 1 puan hesabına eklendi.</p></div>
+<div class="kp"><div><b>${R.ok}</b><span>doğru</span></div><div><b>${n - R.ok}</b><span>hata</span></div><div><b style="color:var(--am)">${R.score}</b><span>skor</span></div></div>
+</div>
+${xpCard()}
 <h3 class="h2">Sıralama</h3><div class="grp">${board()}</div>
-<div class="btns" style="margin-top:14px"><button class="btn pri wide" data-act="lvreset">${ic('repeat')}Yeni oda</button><button class="btn soft wide" data-act="lvback">Ana sayfaya dön</button></div>`;
+<div class="btns" style="margin-top:14px"><button class="btn pri wide" data-act="lvreset">${ic('repeat')}Yeni oda</button><button class="btn soft wide" data-act="lvback">Çevrimiçi oyunlara dön</button></div>`;
   }
 
   function joinSheet() {
@@ -526,9 +534,9 @@ ${q.done ? `<p style="text-align:center;font-weight:900;margin:10px 0;color:${q.
     lvleave: async () => { if (playing()) askLeave(); else await leave(); },
     lvquit: async () => { const to = goTo; KS.closeSheet(); const p = leave(); if (to) KS.go(to); await p; },
     lvreset: () => { stop(); refresh(); },
-    lvback: () => { stop(); KS.go('home'); },
+    lvback: () => { stop(); KS.go('oyunlar/cevrimici'); },
     dlfind: () => { if (noPro('duel')) return; stop(); search(); },
-    dlcancel: () => { stopSearch(); KS.go('home'); },
+    dlcancel: () => { stopSearch(); KS.go('oyunlar/cevrimici'); },
     dllvl: b => { DL = b.dataset.v; refresh(); }
   };
 
