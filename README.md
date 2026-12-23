@@ -18,11 +18,13 @@ Tilki Tilo ile A1 Başlangıç'tan C2 Usta'ya İngilizce: 8.684 kelime ve 3.318 
 - **Ses:** kelimeler, cümleler, diyaloglar ve kitaplar doğal bir insan sesiyle. Telefon sessize alınsa da çalar.
 - Gündüz ve gece teması. Uygulama her zaman dikey durur: telefon yan çevrilse de ekran dönmez, yakınlaştırma kapalıdır.
 
-Telefona kurmak için yayındaki adresi açıp tarayıcı menüsünden **Ana ekrana ekle** (iPhone: Safari > Paylaş) ya da **Uygulamayı yükle** (Android: Chrome) seç. İlk açılıştan sonra internetsiz çalışır; ilerleme telefonda saklanır. Sesler ve resimler ilk kullanıldıklarında telefona kaydedilir.
+Telefona kurmak için yayındaki adresi telefonda aç: ilk açılışta indirme sayfası çıkar ve kullanılan tarayıcıya göre adımları gösterir (iPhone: Safari > Paylaş > **Ana Ekrana Ekle**; Android: **Uygulamayı indir** düğmesi). Sonradan ana sayfadaki "Telefonuna indir" kartından ya da Ayarlar'dan açılır. Uygulama ana ekranda kendi simgesiyle durur, tam ekran ve internetsiz çalışır; ilerleme telefonda saklanır. iPhone'da kurulan uygulamanın kaydı Safari'dekinden ayrıdır: tarayıcıdaki ilerleme yedek kopyalanıp ilk açılıştaki "Daha önce kullandım" düğmesiyle taşınır. Sesler ve resimler ilk kullanıldıklarında telefona kaydedilir.
 
 - **Hesap:** Profil > Ayarlar > Hesap bölümünden e-posta ya da Google ile giriş yapılır (Firebase Authentication, `fb.js`).
 
 - **Ücretsiz ve Pro:** hazır ayarlarda A1–C1 kelimeleri, bütün oyunlar, A1'in ilk kitabı, seviye tespiti, lig ve rozetler ücretsizdir. Sınırsız can, cümle, diyalog ve gramer dersleri, C2, bütün kitaplar, Birlikte oyna ve 8 efsane kostüm Pro'dadır. Hangi bölümün, oyunun, soru türünün, seviyenin ve kitabın Pro'da olacağını, fiyatları ve satın alma penceresini uygulamanın sahibi uygulamanın içinden değiştirir (Firestore'da `config/pro` belgesi). Satın alma henüz açık değildir, ödeme alınmaz.
+
+- **Kodlar:** uygulamanın sahibi, sahip koduyla kendi cihazında Pro'yu açar ve Ayarlar > Birine Pro ver bölümünden istediği kişiye 1 aylık, 1 yıllık ya da süresiz bir kod ya da bağlantı gönderir. Alan kişi bağlantıya dokunur ya da kodu Ayarlar > Kodum var bölümüne yazar; süre, kodun ilk kullanıldığı gün başlar. Uygulamada kodların kendisi değil yalnızca tuzlanmış özetleri (PBKDF2) bulunur. Verilen bir kod, sahip ayarlarından yeniden kapatılabilir.
 
 - **Rakip bul:** Ana sayfanın en altı > Birlikte oyna > Rakip bul. Aynı seviyeyi seçen çevrimiçi biriyle bire bir eşleşilir; ikisi de aynı 10 şıklı soruyu (kelime, cümle ve gramer karışık) soru başına 10 saniyede çözer. Eşleşme `queue/{seviye}` belgesiyle, Firestore transaction'ı ile yapılır.
 - **Yarışma odası:** Ana sayfanın en altı > Birlikte oyna > Yarışma odası. Giriş yapan biri tür (kelime, cümle ya da gramer konusu), seviye ve soru sayısını (10/20/30) seçip oda kurar; kodu ya da bağlantıyı paylaşır. 10 kişiye kadar herkes aynı soruları aynı anda çözer, sıralama canlı güncellenir (Firestore, `live.js`; kurallar `firestore.rules`).
