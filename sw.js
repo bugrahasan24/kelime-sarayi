@@ -1,8 +1,13 @@
 // TiloTalk: works offline after the first visit.
-// Core files are cached at install; sounds, pictures and books are cached the first time they are used.
-const V = 'tilotalk-v39';
+// The page and its scripts are cached at install; sounds and pictures the first time they are used.
+const V = 'tilotalk-v40';
 const MEDIA = 'tilotalk-media-v2';
-const CORE = ['./', 'index.html', 'words6.json', 'phrases.json', 'dialogs.json', 'gram.json', 'books.json', 'a/idx.json', 'fb.js', 'live.js', 'manifest.webmanifest',
+const DATA = 'tilotalk-data';
+// Words, sentences, books: the address carries the fingerprint of the content. A stored file opens at once and is never asked for again;
+// changed content has a new address. Both lists are filled in by the build. MORE is stored only when a book is read aloud.
+const FILES = ['words6.json?v=087c17b7', 'phrases.json?v=7c49857e', 'dialogs.json?v=4e3038ea', 'gram.json?v=24dbcb58', 'books.json?v=ad77e214', 'a/idx.json?v=32712459'];
+const MORE = ['ab/meta.json?v=0c1f8b14', 'ab/wt.json?v=d165592b'];
+const CORE = ['index.html', 'fb.js', 'live.js', 'manifest.webmanifest',
   'icons/tilo-192.png', 'icons/tilo-512.png', 'icons/tilo-180.png', 'img/kapak.webp',
   'img/tilo-wave.webp', 'img/tilo-w-plain.webp', 'img/tilo-cheer.webp', 'img/tilo-think.webp', 'img/tilo-read.webp', 'img/tilo-star.webp', 'img/tilo-sleep.webp'];
 // Moving Tilo clips for the result screens and the league emblems: fetched ahead so they start without a wait. A failure here is harmless.
@@ -11,23 +16,67 @@ const WARM = ['wave', 'cheer', 'trophy', 'dance', 'think', 'sad', 'heart', 'fire
   // the league emblem is in the top bar of every page
   .concat(Array.from({ length: 18 }, (_, k) => `img/ld/${k}.webp`));
 const warm = () => caches.open(MEDIA).then(c => Promise.all(WARM.map(u => c.match(u).then(h => h || c.add(u)).catch(() => {}))));
+
+/* ---------- data files ---------- */
+const full = u => new URL(u, location).href;
+const bare = u => u.split('?')[0];
+const listed = [...FILES, ...MORE].map(full);
+const finger = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].slice(0, 4).map(x => x.toString(16).padStart(2, '0')).join('');
+// Stored only when the content is what the address promises: just after an update the server may still hand out the old file.
+const keep = async (u, r) => {
+  const b = await r.arrayBuffer();
+  if (!u.endsWith('?v=' + await finger(b))) return;
+  const c = await caches.open(DATA);
+  await c.put(u, new Response(b, { headers: { 'content-type': 'application/json', 'content-length': String(b.byteLength) } }));
+};
+// an older version goes only when the current one is here
+const tidy = async () => {
+  const c = await caches.open(DATA), have = (await c.keys()).map(r => r.url);
+  await Promise.all(have.filter(u => !listed.includes(u) && listed.every(x => bare(x) !== bare(u) || have.includes(x))).map(u => c.delete(u)));
+};
+const data = async (e, u) => {
+  const hit = await caches.match(u);
+  if (hit) return hit;
+  // without internet any stored version is better than none
+  const other = () => caches.match(u, { ignoreSearch: true });
+  try {
+    const r = await fetch(u);
+    if (r.status === 200) { const c = r.clone(); e.waitUntil(keep(u, c).then(tidy).catch(() => {})); }
+    return r.status < 500 ? r : (await other()) || r;
+  } catch (x) { return (await other()) || Response.error(); }
+};
+// What the page has just loaded comes from the browser's own cache here, not a second time over the network.
+const fill = async () => {
+  for (const u of FILES.map(full)) {
+    if (await caches.open(DATA).then(c => c.match(u))) continue;
+    const r = (await caches.match(u)) || await fetch(u);
+    if (!r.ok) throw new Error(u);
+    await keep(u, r);
+  }
+};
+
 self.addEventListener('install', e => {
-  // straight from the server, never from the browser's own ten-minute cache
-  e.waitUntil(caches.open(V).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
+  // the page and the scripts straight from the server, never from the browser's own ten-minute cache; a picture never changes under its name
+  e.waitUntil(caches.open(V).then(c => c.addAll(CORE.map(u => new Request(u, { cache: /\.(html|js|webmanifest)$/.test(u) ? 'reload' : 'default' }))))
+    .then(fill).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== MEDIA).map(k => caches.delete(k))))
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => ![V, MEDIA, DATA].includes(k)).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
+  e.waitUntil(tidy().catch(() => {}));
   // clips, small badge pictures and sound packs from earlier versions are no longer used
   e.waitUntil(caches.open(MEDIA).then(c => c.keys().then(rs => Promise.all(rs.filter(r => /\/tiloa-|\/tilo-(acc|lv)-|\/games1\.webp|\/img\/l[gvc]\/|\/img\/bd\/|\/a\/w\d\d\.mp3|\/a\/p\d+\.mp3|\/ab\/(a1-1-[0123]|a1-2-[234]|a1-3-[23]|a1-4-[02]|a1-5-[01234]|a2-1-1|a2-2-[0124]|a2-3-[023]|a2-4-[0123]|a2-5-[0123]|b1-2-[23]|b1-3-[23]|b1-4-[02]|b1-5-[01]|c2-2-1)\.mp3/.test(r.url)).map(r => c.delete(r))))).then(warm).catch(() => {}));
 });
-// Newest version first; when the network is dead or very slow, the stored copy opens at once and is renewed behind the scenes.
-let SLOW = 3500; // after one slow answer the next files wait less
+/* ---------- the page and the scripts ----------
+   Newest version first: the server is asked every time (a short "not changed" is enough), so an update shows at once.
+   When the answer is not here completely within SLOW ms, the stored copy opens and the new one is kept for the next time. */
+let SLOW = 2000; // after one slow answer the next files wait less
+const whole = req => fetch(req.url, { cache: 'no-cache' }).then(async r => r.status === 200 ? new Response(await r.arrayBuffer(), { headers: { 'content-type': r.headers.get('content-type') || 'text/html; charset=utf-8' } }) : r);
 const fresh = (e, req, key) => {
-  const net = fetch(req);
+  const net = whole(req);
   e.waitUntil(net.then(r => { if (r.status === 200) { const c = r.clone(); return caches.open(V).then(x => x.put(key, c)); } }).catch(() => {}));
   const kept = () => caches.match(key);
-  const slow = new Promise(ok => setTimeout(() => kept().then(h => { if (h) { SLOW = 900; setTimeout(() => { SLOW = 3500; }, 60000); ok(h); } }), SLOW));
+  const slow = new Promise(ok => setTimeout(() => kept().then(h => { if (h) { SLOW = 800; setTimeout(() => { SLOW = 2000; }, 60000); ok(h); } }), SLOW));
   // a broken answer from the server (5xx) is no better than none
   const good = net.then(r => r.status < 500 ? r : kept().then(h => h || r), () => kept().then(h => h || Response.error()));
   return Promise.race([good, slow]);
@@ -35,22 +84,18 @@ const fresh = (e, req, key) => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
-  const url = new URL(req.url);
+  const url = new URL(req.url), own = url.origin === location.origin;
   const fonts = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
-  if (url.origin !== location.origin && !fonts) return;
+  if (!own && !fonts) return;
   // Pages: network first so updates arrive.
-  if (req.mode === 'navigate') {
-    e.respondWith(fresh(e, req, 'index.html'));
-    return;
-  }
-  // Data and script files: network first, cached copy when offline.
-  if (/\.(json|js)$/.test(url.pathname) && !/\/k1\//.test(url.pathname) && url.origin === location.origin) {
-    e.respondWith(fresh(e, req, req));
-    return;
-  }
-  // Sounds, pictures and the in-app listener in k1/ (large, rarely change): cache first in their own cache.
-  const media = url.origin === location.origin && /\/(a|ab|img|k1)\//.test(url.pathname);
-  const store = media ? MEDIA : V;
+  if (req.mode === 'navigate') { e.respondWith(fresh(e, req, 'index.html')); return; }
+  // Data files: the stored one at once. A request without a fingerprint means the current version.
+  const f = own && listed.find(u => bare(u) === url.origin + url.pathname);
+  if (f) { e.respondWith(data(e, url.search ? req.url : f)); return; }
+  // Scripts: network first, stored copy when offline.
+  if (own && /\.(json|js)$/.test(url.pathname) && !/\/k1\//.test(url.pathname)) { e.respondWith(fresh(e, req, req)); return; }
+  // Sounds, pictures, letters and the in-app listener in k1/ (large, rarely change): cache first in their own cache, kept over updates.
+  const store = fonts || /\/(a|ab|img|k1)\//.test(url.pathname) ? MEDIA : V;
   e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => {
     // only whole files: a part of a book recording (206) cannot be stored
     if (r.status === 200 || r.type === 'opaque') { const c = r.clone(); caches.open(store).then(x => x.put(req, c)).catch(() => {}); }
