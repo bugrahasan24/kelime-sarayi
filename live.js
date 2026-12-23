@@ -239,7 +239,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
     }, NEXT);
   }
 
-  // Çevrimiçi oyunlar lig puanı değil XP kazandırır. Cevapların XP'si oyun bitince, sonucun XP'si herkes bitirince gelir.
+  // Çevrimiçi oyunların kendi XP’si vardır, level ve lige eklenmez. Cevapların XP’si oyun bitince, sonucun XP’si herkes bitirince gelir.
   function award() {
     if (R.awarded) return; R.awarded = true;
     R.xr = null; R.solo = R.players.length < 2;

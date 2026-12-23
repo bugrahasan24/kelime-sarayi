@@ -64,9 +64,9 @@ export function createLig({ db, KS, getUser }) {
 
   /* ---------- puan gönderme: art arda gelen puanlar birleşir ---------- */
   let next = null, timer = 0, busy = false, sent = '';
-  function push(g, e) { next = { g, e }; clearTimeout(timer); timer = setTimeout(send, WAIT); }
+  function push(g, e) { next = { g, e }; timer = timer || setTimeout(send, WAIT); }
   async function send() {
-    clearTimeout(timer);
+    clearTimeout(timer); timer = 0;
     if (!next || busy || !uid()) return;
     const { g, e } = next, k = g + JSON.stringify(e);
     next = null;
