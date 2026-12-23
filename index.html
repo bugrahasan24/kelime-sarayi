@@ -88,16 +88,33 @@ input,textarea{font:inherit;color:var(--ink)}
 .av img{width:100%;height:100%;object-fit:cover}
 @media(max-width:380px){.pill{padding:0 9px}}
 
-/* ---------- dock ---------- */
-.dock{position:fixed;z-index:40;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100vw - 20px),470px);height:66px;display:grid;grid-template-columns:repeat(5,1fr);padding:6px;background:var(--card);border-radius:24px;box-shadow:var(--sh2);border:1px solid var(--line)}
-.dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:18px;color:var(--dim);font-size:11px;font-weight:800;letter-spacing:.1px;transition:background .18s,color .18s}
-.dock a .i{width:24px;height:24px}
-.dock a.on{background:var(--col);color:var(--co)}
-.dock a.on .i{stroke-width:2.2}
+/* ---------- bottom bar: closed at the bottom, over the whole width ---------- */
+:root{--dk:56px;--dks:calc(var(--dk) + env(safe-area-inset-bottom)*.7)}
+.dock{position:fixed;z-index:40;left:0;right:0;bottom:0;height:var(--dks);display:grid;grid-template-columns:repeat(5,minmax(0,112px));justify-content:center;padding:0 4px calc(env(safe-area-inset-bottom)*.7);background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 18px -12px rgb(60 30 20/.22)}
+.dock>a,.dock>button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;color:var(--dim);font-size:11px;font-weight:800;letter-spacing:.1px;transition:color .18s}
+.dock span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;line-height:1.25}
+.dki{display:grid;place-items:center;width:46px;height:28px;border-radius:14px;transition:background .18s,transform .12s}.dki .i{width:23px;height:23px}
+.dock a:active .dki,.dock button:active .dki{transform:scale(.92)}
+.dock .on{color:var(--co)}.dock .on .dki{background:var(--col)}.dock .on .i{stroke-width:2.2}
+/* Pro in the middle: a little larger and raised */
+.dock .dkp{color:#7a4be0;font-weight:900;justify-content:flex-end;gap:3px;padding-bottom:2px}
+.dock .dkp .dki{width:46px;height:46px;margin-top:-18px;border-radius:16px;color:#fff;background:linear-gradient(160deg,#b08cff,#7c4df0 50%,#c04fc4);box-shadow:inset 0 2px 0 rgb(255 255 255/.4),inset 0 -3px 5px rgb(60 20 150/.3),0 0 0 4px var(--card),0 8px 14px -5px rgb(90 40 190/.6)}
+.dock .dkp .i{width:26px;height:26px;stroke-width:2.2}.dock .dkp span{font-size:12px}
+.dock .dkp.on .dki{box-shadow:inset 0 2px 0 rgb(255 255 255/.4),inset 0 -3px 5px rgb(60 20 150/.3),0 0 0 3px var(--card),0 0 0 5px #a37bff,0 8px 14px -5px rgb(90 40 190/.6)}
+:root[data-theme=night] .dock .dkp{color:#b99bff}
+/* what rises from the three dots */
+.dkb{position:fixed;inset:0;z-index:39;background:rgb(20 10 25/.28);animation:dkf .18s ease}
+.dkm{position:absolute;right:max(10px,calc(50% - 270px));bottom:calc(100% + 10px);display:grid;gap:8px;justify-items:stretch}.dkm[hidden]{display:none}
+.dkm a{display:flex;align-items:center;gap:10px;height:54px;padding:0 20px 0 10px;border-radius:19px;background:var(--card);color:var(--ink);font-size:16px;font-weight:900;box-shadow:0 10px 24px -8px rgb(20 10 30/.45);animation:dkr .24s cubic-bezier(.25,1.35,.5,1) both}
+.dkm a span{font-size:inherit}.dkm a:nth-child(1){animation-delay:.05s}.dkm a:active{transform:scale(.97)}
+.dkm .dki{width:38px;height:38px;border-radius:13px;background:var(--skyl);color:var(--sky)}.dkm a:nth-child(2) .dki{background:var(--col);color:var(--co)}
+.dkm a.on{box-shadow:0 0 0 2.5px var(--co),0 10px 24px -8px rgb(20 10 30/.45)}
+@keyframes dkr{from{opacity:0;transform:translateY(46px) scale(.8)}}@keyframes dkf{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.dkm a,.dkb{animation:none}}
 html.imm .dock,html.imm .top{display:none}
 
 /* ---------- layout ---------- */
-main{max-width:560px;margin:0 auto;padding:6px 16px calc(100px + env(safe-area-inset-bottom))}
+main{max-width:560px;margin:0 auto;padding:6px 16px calc(var(--dks) + 34px)}
 html.imm main{padding-bottom:calc(20px + env(safe-area-inset-bottom));padding-top:calc(8px + env(safe-area-inset-top))}
 .view{animation:fade .22s ease}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
@@ -254,9 +271,9 @@ html.imm main{padding-bottom:calc(20px + env(safe-area-inset-bottom));padding-to
 .spell{width:100%;height:58px;border-radius:18px;border:2px solid var(--line);background:var(--card);padding:0 18px;font-size:20px;font-weight:800;text-align:center}
 .spell:focus{outline:none;border-color:var(--co)}
 .hints{justify-content:center;margin-top:12px}
-.slots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
-.slot{width:40px;height:48px;border-radius:12px;border-bottom:3px solid var(--line2);background:var(--card2);display:grid;place-items:center;font-size:22px;font-weight:900}
-.tiles{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.slots{display:flex;gap:6px;justify-content:center;margin-bottom:16px}
+.slot{flex:0 1 40px;min-width:0;height:48px;border-radius:12px;border-bottom:3px solid var(--line2);background:var(--card2);display:grid;place-items:center;font-size:22px;font-weight:900}
+.tiles{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.tiles.t2{max-width:calc(var(--c)*54px);margin-inline:auto}@media(max-width:359px){.tiles.t6{max-width:162px;margin-inline:auto}}
 .lt{width:46px;height:52px;border-radius:14px;background:var(--card);border:2px solid var(--line);box-shadow:0 3px 0 var(--line2);font-size:22px;font-weight:900}
 .lt.used{visibility:hidden}
 .match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -421,7 +438,7 @@ html.imm main{padding-bottom:calc(20px + env(safe-area-inset-bottom));padding-to
 .lgst.ok .rk{color:var(--ok)}.lgst.ok .bar i{background:var(--ok)}.lgst.no .rk{color:var(--no)}
 .lgt{display:block;font-size:17px;font-weight:900}
 .lgs1{display:block;font-size:14px;font-weight:700;color:var(--mut)}.lgs1 b{color:var(--ink,inherit)}
-.lb{display:grid;gap:6px}
+.lb{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
 .lbr{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:var(--card);font-weight:800}
 .lbr .n{width:24px;text-align:center;font-weight:900;color:var(--mut)}
 .lbr .a{width:34px;height:34px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-size:18px;overflow:hidden;flex:none}
@@ -469,7 +486,7 @@ html.imm main{padding-bottom:calc(20px + env(safe-area-inset-bottom));padding-to
 textarea{width:100%;min-height:140px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:12px;font-size:13px}
 
 /* ---------- misc ---------- */
-.toasts{position:fixed;z-index:80;left:0;right:0;bottom:calc(98px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.toasts{position:fixed;z-index:80;left:0;right:0;bottom:calc(var(--dks) + 26px);display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
 .toast{background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-weight:800;font-size:14.5px;box-shadow:var(--sh2);animation:tin .25s ease,tout .25s ease 1.85s forwards;max-width:calc(100vw - 32px)}
 @keyframes tin{from{transform:translateY(10px);opacity:0}}
 html.imm .toasts{bottom:auto;top:calc(14px + env(safe-area-inset-top))}
@@ -555,11 +572,6 @@ input,textarea,select,.search{font-size:16px}
 .top{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 1px 0 var(--line)}
 .avnone{width:100%;height:100%;aspect-ratio:1;display:grid;place-items:center;background:var(--card3);color:var(--dim)}
 .avnone .i{width:56%;height:auto;aspect-ratio:1}
-/* six-tab dock */
-.dock{grid-template-columns:minmax(0,1.2fr) repeat(5,minmax(0,1fr));width:min(calc(100vw - 14px),520px);padding-left:4px;padding-right:4px}
-.dock a{font-size:10.5px;padding:0 1px;min-width:0}
-.dock a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.dock a .i{width:23px;height:23px}
 /* toasts never sit on top of the lesson bar */
 html.imm .toasts{top:calc(74px + env(safe-area-inset-top));bottom:auto}
 .toast{box-shadow:0 6px 16px -6px rgb(0 0 0/.35)}
@@ -621,7 +633,7 @@ html.imm main{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:c
 .hero9[data-l=B2]{--hg:linear-gradient(150deg,#ffb08a 0%,#ef7d4b 52%,#cf5528 100%);--hs:rgb(207 85 40/.9);--hc:#c24d22}
 .hero9[data-l=C1]{--hg:linear-gradient(150deg,#b3a7ff 0%,#8676f3 52%,#5c49d6 100%);--hs:rgb(92 73 214/.9);--hc:#5541cc}
 .hero9[data-l=C2]{--hg:linear-gradient(150deg,#2e2463 0%,#6a3aa6 50%,#d9569a 100%);--hs:rgb(80 40 140/.95);--hc:#6a3aa6}
-.hero9[data-l=C2]::before{background:radial-gradient(circle at 5% 34%,#ffd76a 0 1.5px,transparent 2.5px),radial-gradient(circle at 56% 5%,#fff 0 1px,transparent 2px),radial-gradient(circle at 70% 26%,#ffd76a 0 1.5px,transparent 2.5px),radial-gradient(circle at 92% 60%,#fff 0 1px,transparent 2px),radial-gradient(circle at 52% 92%,#ffd76a 0 1.5px,transparent 2.5px)}
+.hero9[data-l=C2]::before{background:radial-gradient(circle at 60% 38%,#ffd76a 0 1.5px,transparent 2.5px),radial-gradient(circle at 48% 2.5%,#fff 0 1px,transparent 2px),radial-gradient(circle at 96.5% 27%,#ffd76a 0 1.5px,transparent 2.5px),radial-gradient(circle at 97% 47%,#fff 0 1px,transparent 2px),radial-gradient(circle at 50% 60%,#fff 0 1px,transparent 2px)}
 .hero9>*{position:relative}
 .hero9 .hh{display:flex;align-items:center;gap:10px}
 .hero9 .hcr .crest{width:56px;height:56px;filter:drop-shadow(0 3px 6px rgb(0 0 0/.25))}
@@ -664,7 +676,7 @@ html.imm main{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:c
 .cmb{display:inline-flex;align-items:center;gap:2px;font-weight:900;color:#ff8a00;font-size:15px;animation:pop .35s ease both}
 .cmb .i{width:18px;height:18px;color:#ff8a00}
 .tsay{position:fixed;z-index:70;left:50%;top:calc(66px + env(safe-area-inset-top));transform:translate(-50%,-14px) scale(.9);opacity:0;display:flex;align-items:center;gap:8px;background:var(--card);border-radius:22px;padding:6px 16px 6px 6px;box-shadow:0 10px 26px -8px rgb(0 0 0/.35);transition:opacity .28s,transform .28s cubic-bezier(.2,1.4,.4,1);pointer-events:none;max-width:calc(100vw - 28px)}
-.tsay.low{top:auto;bottom:calc(104px + env(safe-area-inset-bottom))}
+.tsay.low{top:auto;bottom:calc(var(--dks) + 32px)}
 .tsay.on{opacity:1;transform:translate(-50%,0) scale(1)}
 .tsay img{width:62px;height:62px;flex:none}
 .tsay span{font-weight:900;font-size:15px;line-height:1.3}
@@ -1020,8 +1032,13 @@ html.kbd .qp{min-height:80px;padding:10px 14px}
 /* ================= top bar: symbol and value side by side, no frames ================= */
 .top{box-shadow:none}
 .top::after{content:"";position:absolute;left:0;right:0;top:100%;height:9px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
-:root{--tb:54px}
-.top-in{height:var(--tb);justify-content:space-between;gap:8px;padding:0 18px}
+:root{--tb:60px}
+/* the ring stands exactly in the middle: both sides are equally wide */
+.top-in{height:var(--tb);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0;padding:0 14px}
+.tl9{display:flex;align-items:center;gap:8px;min-width:0}.top-in .tp.fl{justify-self:start;margin-left:13px}
+.av9{flex:none;width:46px;height:46px;border-radius:50%;padding:0;background:var(--col);box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--line2);transition:transform .1s}.av9:active{transform:scale(.94)}
+.av9>*{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}.av9>.avnone{display:grid}
+.av9.on{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--co)}.av9.pro{box-shadow:0 0 0 2px var(--card),0 0 0 4px #a35bea}
 .subtabs,.rbar{top:calc(var(--tb) + env(safe-area-inset-top))}
 .tp{position:relative;flex:none;display:flex;align-items:center;gap:6px;height:44px;border-radius:14px;transition:transform .1s}
 .tp:active{transform:scale(.95)}
@@ -1029,14 +1046,14 @@ html.kbd .qp{min-height:80px;padding:10px 14px}
 .tp b{font-size:16.500px}
 /* emblem and name */
 .brd9{display:flex;align-items:center;gap:7px;flex:none;height:46px;transition:transform .1s}.brd9:active{transform:scale(.96)}
-.brd9 img{display:block;width:auto;height:36px}.brd9 svg{display:block;width:auto;height:17.500px;overflow:visible}.brd9 .a1{fill:#ff6f61}.brd9 .a2{fill:var(--ink)}
+.brd9 svg{display:block;width:clamp(66px,23.6vw,98px);height:auto;overflow:visible}.brd9 .a1{fill:#ff6f61}.brd9 .a2{fill:var(--ink)}
 /* level ring */
 .lvq{display:block;overflow:visible}.lvq circle{fill:none;stroke-width:4.600;transform:rotate(-90deg);transform-origin:20px 20px}
 .lvq .q0{stroke:#e4dad0}.lvq .q1,.lvq .q2{stroke:#17a589;stroke-linecap:round;transition:stroke-dasharray .9s cubic-bezier(.3,.7,.3,1)}.lvq .nw{stroke:#6fdcc2}.lvq .z{opacity:0}
 .lvq text{text-anchor:middle;font-family:Nunito,system-ui,sans-serif;font-weight:900;letter-spacing:-.3px;fill:#0f7d68;transform-origin:20px 20px}
 .lvq.up text{animation:lvpop .5s cubic-bezier(.3,1.6,.5,1)}@keyframes lvpop{0%{transform:scale(.5)}60%{transform:scale(1.3)}100%{transform:none}}
 :root[data-theme=night] .lvq .q0{stroke:#3a3341}:root[data-theme=night] :is(.lvq .q1,.lvq .q2){stroke:#3ecfae}:root[data-theme=night] .lvq .nw{stroke:#a4f0dd}:root[data-theme=night] .lvq text{fill:#8df0d8}
-.tp.lv .lvq{width:37px;height:37px}.tp.lv .x2{right:-6px;bottom:1px}
+.tp.lv .lvq{width:42px;height:42px}.tp.lv .x2{right:-6px;bottom:1px}
 .tp.hp b{color:#e3264f}
 .tp .hrt{width:27px;height:25px;flex:none;filter:drop-shadow(0 2px 2px rgb(150 12 45/.28))}
 .tp.hp.zero .hrt{filter:grayscale(1) brightness(1.3);opacity:.5}.tp.hp.zero b{color:var(--mut)}.tp.hp.hit{animation:shake .4s}
@@ -1047,7 +1064,7 @@ html.kbd .qp{min-height:80px;padding:10px 14px}
 .fw .flb{animation:flsw 2.2s ease-in-out infinite}.fw .fli{animation:flk 1.5s ease-in-out infinite}
 @keyframes flsw{0%,100%{transform:none}25%{transform:skewX(-2.5deg) scale(.985,1.035)}50%{transform:scale(1.015,.98)}75%{transform:skewX(2.5deg) scale(.985,1.03)}}
 @keyframes flsh{0%,50%,100%{transform:none}25%,75%{transform:scaleX(.86)}}
-.tp.fl.off .flm{filter:grayscale(1);opacity:.5}.tp.fl.off b{color:var(--mut)}.tp.fl.off .fw::after{display:none}.tp.fl.off .flb,.tp.fl.off .fli{animation:none}
+.tp.fl.off .flm,.pvi .fw.off .flm{filter:grayscale(1);opacity:.5}.pvi .fw.off::after{display:none}.pvi .fw.off .flb,.pvi .fw.off .fli{animation:none}.tp.fl.off b{color:var(--mut)}.tp.fl.off .fw::after{display:none}.tp.fl.off .flb,.tp.fl.off .fli{animation:none}
 .tp.fl.gift::after{content:"";position:absolute;top:8px;right:-9px;width:8px;height:8px;border-radius:50%;background:var(--co)}
 :root[data-theme=night] .tp.hp:not(.zero) b{color:#ff7d95}:root[data-theme=night] .tp.fl:not(.off) b{color:var(--fa)}
 /* ================= streak page ================= */
@@ -1288,7 +1305,7 @@ html.imm:not(.rot) #scr{overflow-x:clip}
 /* a message waits below Tilo's bubble */
 html.imm.tson .toasts{top:calc(160px + env(safe-area-inset-top))}
 html.onres.tson .toasts{top:calc(92px + env(safe-area-inset-top))}
-@media (max-width:340px){.hero9 .ltsw{gap:4px;flex-wrap:nowrap}.hero9 .ltsw button{padding:0 8px;font-size:12.5px;gap:4px}.hero9 .ltsw button .i{width:14px;height:14px}.dock a span{font-size:10px;letter-spacing:-.2px}}
+@media (max-width:340px){.hero9 .ltsw{gap:4px;flex-wrap:nowrap}.hero9 .ltsw button{padding:0 8px;font-size:12.5px;gap:4px}.hero9 .ltsw button .i{width:14px;height:14px}.dock>a span,.dock>button span{font-size:10.5px;letter-spacing:-.2px}}
 /* narrow phones: long words and settings rows stay inside the page */
 .rows,.rw{grid-template-columns:minmax(0,1fr)}.wr{min-width:0;max-width:100%}
 @media (max-width:350px){.sr2:has(.opts2),.sr2:has(.rng){flex-wrap:wrap}.sr2 .opts2{margin-left:auto}.sr2:has(.opts2) .tx,.sr2:has(.rng) .tx{flex:1 1 60%}.sr2 .rng{flex:1 1 100%;width:100%}}
@@ -1319,8 +1336,8 @@ html.onres.tson .toasts{top:calc(92px + env(safe-area-inset-top))}
 @media(max-width:374px){.lvrs .lkt{font-size:0;gap:0}.lvrs .lvr .tx small{font-size:11px;letter-spacing:-.1px}.lvrs .btn.sm{padding-left:12px;padding-right:12px}}.lvrs .btn.sm{padding-top:7px;padding-bottom:7px}
 .ach9 .hole{width:66px;height:56px;margin:5px 0;background-size:500% 200%}.achbig.hole{width:170px;height:143px;filter:none}
 
-@media(max-width:380px){.top-in{padding:0 15px}.tp{gap:5px}}
-@media(max-width:350px){.top-in{padding:0 11px;gap:5px}.tp{gap:3px}.tp b{font-size:15px}.brd9{gap:5px}.brd9 img{height:31px}.brd9 svg{height:15px}.tp.lv .lvq{width:33px;height:33px}.tp .fw .flm{height:calc(26px + var(--k,0)*.6px)}.tp .hrt{width:25px;height:23px}}
+@media(max-width:380px){.top-in{padding:0 12px}.tp{gap:5px}.tl9{gap:7px}}
+@media(max-width:350px){.top-in{padding:0 10px}.top-in .tp.fl{margin-left:9px}.tl9{gap:6px}.av9{width:42px;height:42px}.tp{gap:3px}.tp b{font-size:15px}.tp.lv .lvq{width:38px;height:38px}.tp .fw .flm{height:calc(26px + var(--k,0)*.6px)}.tp .hrt{width:25px;height:23px}}
 /* sentences | idioms */
 .pseg{margin-bottom:12px}.pseg+.card .btn{white-space:nowrap;flex:none}
 #otb h3.h2{justify-content:flex-start}#otb h3.h2 small{margin-left:auto}
@@ -1800,6 +1817,59 @@ html.ios .yah{padding-top:calc(24px + env(safe-area-inset-top))}
 .hero9 .play.pb9{color:#fff;background:linear-gradient(180deg,#ab8cff,#7c4df0 52%,#6a3be2);box-shadow:inset 0 2px 0 rgb(255 255 255/.42),inset 0 -3px 5px rgb(60 20 150/.35),0 5px 0 #4622a8,0 14px 18px -10px rgb(20 0 70/.6);text-shadow:0 1px 1px rgb(50 15 130/.45)}
 .hero9 .play.pb9:active{box-shadow:inset 0 2px 0 rgb(255 255 255/.3),inset 0 -2px 4px rgb(60 20 150/.35),0 2px 0 #4622a8}
 .hero9 .play.pb9 .pi{background:rgb(255 255 255/.24);box-shadow:inset 0 1px 0 rgb(255 255 255/.4)}
+
+/* ---------- v51 ---------- */
+/* hearts on the lesson card. The fewer there are, the slower and paler they beat; the last one only stirs every three seconds */
+.hero9 .hh .grow{min-width:0}
+.hero9 .tp.hp{align-self:flex-start;height:36px;gap:5px;padding:0 11px 0 9px;border-radius:999px;background:rgb(255 255 255/.95);box-shadow:0 3px 0 rgb(0 0 0/.16)}
+.hero9 .tp.hp b,:root[data-theme=night] .hero9 .tp.hp:not(.zero) b{color:#e3264f;font-size:17px}.hero9 .tp.hp.zero b{color:#7d7370}
+.hero9 .tp.hp.pro b.inf,:root[data-theme=night] .hero9 .tp.hp.pro:not(.zero) b.inf{background-image:linear-gradient(100deg,#e23fa6,#8b3df0 80%);font-size:25px}
+.hero9 .tp.hp:not(.pro) b.inf{font-size:25px}
+.hero9 .hlv .pr9{display:inline-block;vertical-align:3px;margin-left:8px;padding:4px 7px 3px;font-size:11px;letter-spacing:.6px}
+:is(.tp.hp,.lhp)[data-h] .hrt{transform-origin:50% 60%;animation:hb5 1.35s ease-in-out infinite}
+:is(.tp.hp,.lhp)[data-h="4"] .hrt{animation-duration:1.6s}
+:is(.tp.hp,.lhp)[data-h="3"] .hrt{animation:hb3 2s ease-in-out infinite}
+:is(.tp.hp,.lhp)[data-h="2"] .hrt{animation:hb3 2.5s ease-in-out infinite;opacity:.93}
+:is(.tp.hp,.lhp)[data-h="1"] .hrt{animation:hb1 3s ease-in-out infinite}
+:is(.tp.hp,.lhp)[data-h="0"] .hrt{animation:none}
+@keyframes hb5{0%,62%,100%{transform:none}16%{transform:scale(1.15)}30%{transform:scale(1.02)}44%{transform:scale(1.09)}}
+@keyframes hb3{0%,46%,100%{transform:none}11%{transform:scale(1.1)}21%{transform:scale(1.01)}31%{transform:scale(1.06)}}
+@keyframes hb1{0%,32%,100%{transform:scale(.93);opacity:.72}8%{transform:scale(1.07);opacity:1}15%{transform:scale(.97);opacity:.9}22%{transform:scale(1.02);opacity:.95}}
+@media(prefers-reduced-motion:reduce){:is(.tp.hp,.lhp)[data-h] .hrt{animation:none}}
+@media(max-width:350px){.hero9 .hlv i{display:none}.hero9 .hh{gap:8px}.hero9 .hh .crest{width:50px;height:50px}}.hero9 .hlv i{font-style:normal}
+/* a kind of lesson that is finished on this level */
+.hero9 .ltsw button.dn{background:rgb(255 255 255/.16);color:rgb(255 255 255/.94);box-shadow:none}.hero9 .ltsw button.dn .i{stroke-width:3}
+.hero9 .ltsw button.dn[aria-pressed=true]{background:rgb(255 255 255/.86);color:var(--hc);box-shadow:none}
+/* word card: where it stands in the list, the one before and after */
+.wnv{display:flex;align-items:center;justify-content:center;gap:8px;height:40px;margin:-2px 44px 10px 0;padding-left:44px;font-size:13.5px;font-weight:800;color:var(--mut)}.wnv span{min-width:92px;text-align:center}.wnv button:disabled{opacity:.35}
+.wcs{will-change:transform;touch-action:pan-y}#shBody:has(.wcs){overflow:hidden}
+.wz9{text-align:center;padding:22px 18px 18px;margin-top:6px}.wz9 .mas{width:128px;height:128px;margin:0 auto 6px}.wz9 h2{font-size:21px;font-weight:900}.wz9 p{margin:6px 0 0;text-wrap:balance}.wz9 .btns{margin-top:16px}
+.wnx9{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:12px 14px;text-align:left;color:var(--ink)}.wnx9 .ti{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none}.wnx9 b{display:block;font-size:16px;font-weight:900;line-height:1.25}.wnx9 small{display:block;font-size:13px;font-weight:700;color:var(--mut);line-height:1.3}.wnx9>.i{width:18px;height:18px;color:var(--dim)}
+/* Pro page */
+html.prf .top{display:none}html.prf main{padding-top:0}
+.pxh{padding:16px 18px 24px;background:radial-gradient(circle at 12% 22%,#ffe28a 0 1.6px,transparent 2.6px),radial-gradient(circle at 86% 14%,#fff 0 1.5px,transparent 2.4px),radial-gradient(circle at 22% 58%,#fff 0 1.2px,transparent 2.2px),radial-gradient(circle at 92% 52%,#ffe28a 0 1.6px,transparent 2.6px),radial-gradient(circle at 70% 8%,#fff 0 1.1px,transparent 2px),radial-gradient(70% 62% at 50% 38%,rgb(255 190 250/.55),transparent),linear-gradient(170deg,#8a6bf5 0,#6a43dd 46%,#a03fb8 100%)}
+.pxh.up9{margin:0 -16px;border-radius:0 0 34px 34px;padding-top:calc(14px + env(safe-area-inset-top))}html.ios .pxh.up9{padding-top:calc(26px + env(safe-area-inset-top))}
+@media(min-width:592px){.pxh.up9{border-radius:0 0 34px 34px}}
+.pxt{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px 0 11px;border-radius:999px;background:rgb(255 255 255/.94);color:#6a35d8;font-size:14.5px;font-weight:900}.pxt .i{width:18px;height:18px;stroke-width:2.3}
+.pxh h2{font-size:clamp(23px,6.7vw,28px)}.prpg>.pxh+.h2{margin-top:20px}
+.pxq{display:flex;align-items:baseline;justify-content:space-between}.pxq small{font-size:13.5px;font-weight:800;color:var(--mut)}
+.pxl{display:grid;gap:9px}
+.pxc{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:0 13px;padding:13px 14px;border-radius:20px;background:var(--card);box-shadow:var(--sh1)}
+.pxc .tx b{display:block;font-size:16px;font-weight:900;line-height:1.25}.pxc .tx small{display:block;margin-top:2px;font-size:13px;font-weight:700;line-height:1.35;color:var(--mut)}
+.pxi{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,#ff9d8a,#ee5a55);box-shadow:inset 0 1.5px 0 rgb(255 255 255/.4)}.pxi .i{width:24px;height:24px;stroke-width:2.2}
+.pxi.ok{background:linear-gradient(150deg,#6fdcb0,#1f9d78)}.pxi.am{background:linear-gradient(150deg,#ffd166,#e8920c)}.pxi.sky{background:linear-gradient(150deg,#7cc6f7,#2f80d8)}.pxi.lav{background:linear-gradient(150deg,#b7a0ff,#7348e6)}
+.pxv{font-size:21px;font-weight:900;letter-spacing:-.4px;white-space:nowrap;background:linear-gradient(100deg,#7c4df0,#c94fb8);-webkit-background-clip:text;background-clip:text;color:transparent}.pxv.s{font-size:16px}
+:root[data-theme=night] .pxv{background-image:linear-gradient(100deg,#b79bff,#ff9be0)}
+.pxd{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ok);color:#fff}.pxd .i{width:15px;height:15px;stroke-width:3.2}
+.pxs{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px;min-width:0}.pxs img{display:block;width:100%}
+.pxs.bk img{aspect-ratio:3/4;object-fit:cover;border-radius:10px;box-shadow:0 5px 10px -6px rgb(0 0 0/.5)}
+.pxs.ko{gap:2px;padding:6px 4px 0;border-radius:15px;background:linear-gradient(180deg,var(--lavl),transparent)}.pxs.ko img{aspect-ratio:1;object-fit:contain}
+.prcm{margin-top:14px;padding:0 14px}.prcm summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;font-size:15.5px;font-weight:900;cursor:pointer;list-style:none}.prcm summary::-webkit-details-marker{display:none}.prcm summary .i{width:19px;height:19px;color:var(--mut);transition:transform .2s}.prcm[open] summary .i{transform:rotate(180deg)}.prcm .prtb{padding:0 0 8px}
+/* the offer on a result page; the page itself is a little tighter so that it is in sight */
+@media(max-height:900px){.res9 .res>.mas{width:124px;height:124px}.res9 .xpc9{padding-top:10px;padding-bottom:10px}.res9 .xpc9 .lvq{width:76px;height:76px}}
+.pre9{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;padding:9px 13px 9px 6px;border-radius:20px;text-align:left;color:#fff;background:linear-gradient(115deg,#6d5bea,#8b5cf0 55%,#c060c8);box-shadow:0 14px 24px -18px rgb(80 60 190/.9)}
+.pre9 img{width:62px;height:62px;object-fit:contain;flex:none}.pre9 em{display:block;font-style:normal;font-size:11.5px;font-weight:900;letter-spacing:.3px;opacity:.88}.pre9 b{display:block;font-size:17px;font-weight:900;line-height:1.2}.pre9 small{display:block;font-size:13px;font-weight:700;line-height:1.3;opacity:.95}
+@media(max-width:359px){.pre9 img{width:52px;height:52px}.pre9 b{font-size:15.5px}.pre9 small{font-size:12px}.pxc{gap:0 10px;padding:12px}.pxc .tx b{font-size:15px}.pxc .tx small{font-size:12.5px}.pxv{font-size:18px}.pxv.s{font-size:14px}.wnv{margin-right:40px;padding-left:40px}}
 
 </style>
 </head>
@@ -2636,14 +2706,14 @@ GR.sort((a,b)=>GORD.indexOf(a.id)-GORD.indexOf(b.id));
 
 /* ---------- state ---------- */
 const DEF=()=>({v:2,fv:10,dv:6,v8:1,v9:1,pt:1,ov:30,pv:32,fw:{},fp:{},fd:{},xp:0,stars:0,sd:{},lx:0,xd:{},days:{},best:0,ach:{},w:{},g:{},pool:'ogrendik',mig:1,lm:1,
- ui:{lg:'A1',lt:'kelime',lj:{},ot:'kelime',pt:'genel',stab:'gorunum',dlv:'all',dst:'all',pcat:'all',plv:'all',pk:'c',dk:'all',gsel:'',bl:'A1',bk:'',pop:0},vis:{},fl:0,achq:[],td:{d:0,ids:[]},wd:{},
+ ui:{lg:'A1',lt:'kelime',lj:{},lk:{},ll:'',ot:'kelime',pt:'genel',stab:'gorunum',dlv:'all',dst:'all',pcat:'all',plv:'all',pk:'c',dk:'all',gsel:'',bl:'A1',bk:'',pop:0},vis:{},fl:0,achq:[],td:{d:0,ids:[]},wd:{},
  st:{ans:0,ok:0,rev:0,spk:0,cmb:0,perfect:0,night:0,early:0,les:0,lesw:0,ph:0,gr:0,live:0,books:0,cards:0,lis:0,nhrow:0,nhbest:0,gorev:0,gard:0,frzu:0,fix:0,kur:0,bir:0,kapi:0,cay:0,bayram:0,yilbasi:0,geri:0,lesmax:0,win:0,efs:0,lgn:0},
  les:{},les8:{},pl:{},dlg:{},ph:{},phq:{},gr:{},gd:{},gd0:0,books:{},frz:0,frzd:{},dq:{d:0,c:{},got:{}},gs:{d:0,n:0,r:0},
  hp:{n:5,t:0},unl:{A1:1},place:{done:0,lv:''},onb:0,wr:{on:'',own:[],v:0},chs:{},lgk:0,bst:{hp:0,x2:0},skip:{lis:0,spk:0},
  lg:{w:0,t:0,p:0,last:null,s:0,x:1},yn:{},prof:{name:'',av:-1,img:'',age:0},
  set:{theme:'auto',cfs:0,bfs:0,bnt:0,voice:'holden',auto:1,rate:.9,acc:'en-US',sfx:1,hap:1,tq:6,dl:1,lq:{en2tr:1,tr2en:1,listen:1,sent:1,ana:1,pair:1,say:1},frzon:1,qn:10,tts:'',emo:1,pro:0,own:0,lgr:1},
  upd:{m:0,pic:0,b0:0,b1:0,b2:0,b3:0,b4:0,b5:0,b6:0,b7:0,b8:0}});
-function ensure(st){const d=DEF();st.ui={...d.ui,...(st.ui||{})};/* idioms and set phrases have their own page since v32 */if(st.ui.pcat==='kalip'||st.ui.pcat==='deyim')st.ui.pcat='all';st.ui.lj=st.ui.lj||{};st.vis=st.vis||{};st.td=st.td&&Array.isArray(st.td.ids)?st.td:d.td;st.wd=st.wd||{};
+function ensure(st){const d=DEF();st.ui={...d.ui,...(st.ui||{})};/* idioms and set phrases have their own page since v32 */if(st.ui.pcat==='kalip'||st.ui.pcat==='deyim')st.ui.pcat='all';st.ui.lj=st.ui.lj||{};st.ui.lk=st.ui.lk&&typeof st.ui.lk==='object'?st.ui.lk:{};st.vis=st.vis||{};st.td=st.td&&Array.isArray(st.td.ids)?st.td:d.td;st.wd=st.wd||{};
  st.set={...d.set,...(st.set||{})};st.set.lq={...d.set.lq,...(st.set.lq||{})};delete st.set.lq.def;delete st.set.free;/* the old size of the letters (90–125) never did anything */if(st.set.font){const x=+st.set.font;if(x>100&&!st.set.cfs)st.set.cfs=x>112?2:1;delete st.set.font}st.les=st.les||{};st.les8=st.les8||{};st.ph=st.ph||{};st.gr=st.gr||{};st.books=st.books||{};st.frzd=st.frzd||{};st.frz=st.frz||0;
  st.dq=st.dq&&st.dq.c?st.dq:d.dq;st.gs=st.gs&&st.gs.d!=null?st.gs:d.gs;st.st={...d.st,...(st.st||{})};st.upd={...d.upd,...(st.upd||{})};st.days=st.days||{};st.sd=st.sd||{};delete st.rsl;delete st.rsm;st.yn=st.yn&&typeof st.yn==='object'?st.yn:{};st.ach=st.ach||{};st.g=st.g||{};st.w=st.w||{};
  st.pl=st.pl||{};st.dlg=st.dlg||{};st.phq=st.phq||{};st.gd=st.gd||{};st.gd0=st.gd0||DAY();st.hp={...d.hp,...(st.hp||{})};st.unl={A1:1,...(st.unl||{})};st.place={...d.place,...(st.place||{})};st.wr={...d.wr,...(st.wr||{})};st.skip={...d.skip,...(st.skip||{})};
@@ -3098,8 +3168,11 @@ function baseGet(){try{const o=JSON.parse(localStorage.getItem(BSK)||'null');BAS
 function baseSet(k,u){BASE[k]=u;try{localStorage.setItem(BSK,JSON.stringify({id:UID,u:BASE}))}catch(e){}}
 /* the picture has its own record, so that ordinary progress never carries it along */
 function bucketData(st,k){if(k==='pic')return{upd:st.upd.pic||0,img:st.prof.img||''};if(k==='m'){const{w,upd,...m}=st,{img,...pr}=st.prof;m.prof=pr;return{upd:st.upd.m,m:JSON.stringify(m)}}const b=+k.slice(1),out=[];for(const[i,v]of Object.entries(st.w))if(Math.floor(i/1000)===b)out.push(i+':'+v.join(','));return{upd:st.upd[k],s:out.join(';')}}
+/* which tab is open and whether the offer was shown belong to this device and not to the account */
+const UIK=['lg','lt','lj','ot','pk','dk','pcat','plv','dst','dlv','glv','gsel','bl','pop','pn'];
+function uiKeep(st,u){st.ui={...(st.ui||{})};for(const k of UIK)if(u&&u[k]!==undefined)st.ui[k]=u[k]}
 const recWords=d=>{const o={};for(const p of String(d.s||'').split(';')){if(!p)continue;const[i,v]=p.split(':');o[i]=v.split(',').map(Number)}return o};
-function applyBucket(st,k,d){if(k==='pic'){st.prof.img=picOk(d.img);st.upd.pic=d.upd||0;return}if(k==='m'){try{const m=JSON.parse(d.m||'{}');const set={...st.set,...(m.set||{})},img=st.prof.img;/* the owner mark goes with the switches it set */if(!(m.set||{}).oa)delete set.oa;if(m.ox==null)delete st.ox;Object.assign(st,m);st.set=set;st.prof={...st.prof,img};if(!m.pt){st.pt=0;toPt(st)}toLx(st,m.fv);if(!m.ov){st.ov=0;st.fw={}}if(!m.pv){st.pv=0;st.fp={}}}catch(e){}st.upd.m=d.upd||0;return}
+function applyBucket(st,k,d){if(k==='pic'){st.prof.img=picOk(d.img);st.upd.pic=d.upd||0;return}if(k==='m'){try{const m=JSON.parse(d.m||'{}');/* a record from before v51 only knows the level that was open last */if(m.ui&&!m.ui.ll)m.ui.ll=m.ui.lg||'';const set={...st.set,...(m.set||{})},img=st.prof.img,u0=st===S?S.ui:null;/* the owner mark goes with the switches it set */if(!(m.set||{}).oa)delete set.oa;if(m.ox==null)delete st.ox;Object.assign(st,m);if(u0)uiKeep(st,u0);st.set=set;st.prof={...st.prof,img};if(!m.pt){st.pt=0;toPt(st)}toLx(st,m.fv);if(!m.ov){st.ov=0;st.fw={}}if(!m.pv){st.pv=0;st.fp={}}}catch(e){}st.upd.m=d.upd||0;return}
  const b=+k.slice(1);for(const i of Object.keys(st.w))if(Math.floor(i/1000)===b)delete st.w[i];
  Object.assign(st.w,recWords(d));st.upd[k]=d.upd||0}
 /* two histories of one person: of every number the larger one, every day, badge, lesson and book of both. a counts where they cannot be joined */
@@ -3122,8 +3195,8 @@ function jnMain(a,b){const o={...a};for(const k of['xp','stars','lx','xd','best'
 /* the account's record d meets the one here, both changed. mine = what is set here (name, settings) counts */
 function syJoin(k,d,mine){if(k==='pic'){if(!mine&&d.img||!S.prof.img)S.prof.img=picOk(d.img);return}
  if(k!=='m'){const o=recWords(d),n=v=>(v[2]||0)+(v[3]||0);for(const i in o){const a=S.w[i],b=o[i];if(!a||n(b)>n(a)||n(b)===n(a)&&((b[0]||0)>(a[0]||0)||b[0]===a[0]&&(b[5]||0)>(a[5]||0)))S.w[i]=b}return}
- const T=DEF();T.set={};applyBucket(T,'m',d);const L={...S,prof:{...S.prof}},img=S.prof.img;delete L.w;delete L.upd;delete T.w;delete T.upd;
- Object.assign(S,mine?jnMain(L,T):jnMain(T,L));S.prof={...S.prof,img}}
+ const u0=S.ui,T=DEF();T.set={};applyBucket(T,'m',d);const L={...S,prof:{...S.prof}},img=S.prof.img;delete L.w;delete L.upd;delete T.w;delete T.upd;
+ Object.assign(S,mine?jnMain(L,T):jnMain(T,L));S.prof={...S.prof,img};if(!S.ui.ll)S.ui={...S.ui,ll:T.ui.ll||''};uiKeep(S,u0)}
 /* 0 nothing new, 1 taken or joined, 2 one of the two sides was started over */
 function syTake(k,d){const r=d.upd||0,l=S.upd[k]||0,b=BASE[k];
  if(k==='m'){let rs=0;try{rs=JSON.parse(d.m||'{}').rs||0}catch(e){}if(rs!==(S.rs||0))return 2}
@@ -3133,7 +3206,7 @@ function syTake(k,d){const r=d.upd||0,l=S.upd[k]||0,b=BASE[k];
  SYB.set(k,r);return 1}
 const SYB=new Map(),syCache=sn=>!!(sn.metadata&&sn.metadata.fromCache);
 /* the progress changed under the page */
-function syShow(){ensure(S);S.dv=6;upg();saveLocal();for(const[k,r]of SYB)baseSet(k,r);SYB.clear();applySet();top();if(!$('#view').firstChild)return;/* still behind the cover */
+function syShow(){ensure(S);S.dv=6;upg();saveLocal();for(const[k,r]of SYB)baseSet(k,r);SYB.clear();applySet();if(!HTU)tabHome();top();if(!$('#view').firstChild)return;/* still behind the cover */
  if(CUR==='onb'&&S.onb&&izOk()){OB=obNew();return go('home')}if(!IMM.includes(CUR)&&$('#sheet').hidden)refreshView()}
 async function syncRun(){if(!DB||syOn)return;syOn=1;const db=DB,gone=()=>{if(DB===db)return false;syOn=0;if(DB)syncRun();return true};setSync('esitleniyor');let to;
  try{const timer=new Promise((_,rej)=>{to=setTimeout(()=>rej(new Error('timeout')),12000)}),paths=[...BKS.map(k=>'v6'+k),...(PWA?[]:LBK)];
@@ -3435,16 +3508,29 @@ function shield(t,cls='',no=1){const k=Math.min(5,Math.floor(t/3));return `<img 
 const WDN=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
 /* hearts and the minutes until the next one, as shown in the top bar */
 let HPV='';const hpKey=()=>{const n=hpNow();return(n<HPMAX?n+' '+hpWait():n+'')+(hpInf()?'i':'')+(bstOn('x2')?'x':'')+(isPro()?'p':'')};
-/* emblem and name, level ring, streak, hearts: one row with equal gaps. A part is only drawn again when something about it has changed,
-   so that the ring can run and the flame and the heart keep moving */
+/* the learner's picture and the name on the left, the level ring in the middle of the screen, the streak right beside it.
+   A part is only drawn again when something about it has changed, so that the ring can run and the flame keeps moving. The hearts stand on the lesson card */
+const avBtn=()=>`<button class="av9${isPro()?' pro':''}${TBG[CUR]==='profil'?' on':''}" data-act="go" data-h="profil" aria-label="Profilin">${myAv()}</button>`;
 let TPK={};
 function top(){if(!S)return;const el=$('#topIn');if(!el)return;HPV=hpKey();
- if(!$('.brd9',el)){el.innerHTML=brand()+lvPill()+'<span></span><span></span>';TPK={}}
- const put=(k,n,key,f)=>{if(TPK[k]===key)return;TPK[k]=key;el.children[n].outerHTML=f()},n=streak();
- put('fl',2,n+'|'+chReady(),flPill);put('hp',3,HPV,hpPill);lvTop(el.children[1])}
-const TABS=[['home','Ana Sayfa','home'],['ogren','Öğren','cards'],['oyunlar','Oyunlar','dice'],['kitaplar','Kitaplar','book'],['lig','Lig','trophy'],['profil','Profilim','user']];
-const TABOF={home:'home',seri:'home',ogren:'ogren',oyunlar:'oyunlar',kitaplar:'kitaplar',lig:'lig',profil:'profil',dolap:'profil',rozetler:'profil',ayarlar:'profil',sahip:'profil',tekrar:'home',liste:'ogren',kitap:'kitaplar',canli:'oyunlar',duel:'oyunlar',pro:'home',indir:'home'};
-function renderDock(){const d=$('#dock');if(!d)return;const on=TABOF[CUR]||'';d.innerHTML=TABS.map(([id,n,i])=>`<a href="#${id}" class="${on===id?'on':''}" ${on===id?'aria-current="page"':''}>${ic(i)}<span>${n}</span></a>`).join('')}
+ if(!$('.brd9',el)){el.innerHTML=`<div class="tl9"><span></span>${brand()}</div>${lvPill()}<span></span>`;TPK={}}
+ const put=(k,e,key,f)=>{if(TPK[k]===key)return;TPK[k]=key;e.outerHTML=f()},n=streak(),hp=$('.hero9 .tp.hp');
+ put('av',el.children[0].children[0],[S.prof.img||S.prof.av,isPro(),TBG[CUR]==='profil'].join('|'),avBtn);put('fl',el.children[2],n+'|'+chReady(),flPill);lvTop(el.children[1]);
+ if(hp&&hp.dataset.k!==HPV)hp.outerHTML=hpPill();
+ if(DKF!==dkFree())renderDock()}
+/* ---------- bottom bar ----------
+   Free: Pro stands in the middle and the last two pages wait behind the three dots. With Pro (or while nothing is sold) all five are pages */
+const TBI={home:['Ana Sayfa','home'],lig:['Lig','trophy'],pro:['Pro','crown'],ogren:['Öğren','cards'],oyunlar:['Oyunlar','dice'],kitaplar:['Kitaplar','book']};
+const dkFree=()=>!isPro()&&PRB().length>0;
+let DKF=null;
+function renderDock(){const d=$('#dock');if(!d)return;const fr=DKF=dkFree(),on=TBG[CUR]||'',h=document.documentElement.classList,
+  a=id=>`<a href="#${id}" class="${id==='pro'?'dkp ':''}${on===id?'on':''}"${on===id?' aria-current="page"':''}><i class="dki">${ic(TBI[id][1])}</i><span>${TBI[id][0]}</span></a>`,mo=on==='oyunlar'||on==='kitaplar';
+ h.toggle('prf',fr&&CUR==='pro');h.toggle('full',CUR==='seri'||CUR==='indir'||CUR==='pro'&&!fr);dkMore(0);
+ d.innerHTML=(fr?['home','lig','pro','ogren']:['home','lig','ogren','oyunlar','kitaplar']).map(a).join('')+(fr?`<button class="${mo?'on':''}" id="dkn" data-act="dkmore" aria-expanded="false" aria-controls="dkm" aria-label="Oyunlar ve Kitaplar"><i class="dki">${ic('dots')}</i><span>${mo?TBI[on][0]:'Diğer'}</span></button><div class="dkm" id="dkm" hidden>${a('oyunlar')}${a('kitaplar')}</div>`:'')}
+/* the two pages rise from the three dots; a tap anywhere else puts them away */
+const dkOpen=()=>{const m=$('#dkm');return!!m&&!m.hidden};
+function dkMore(v){const m=$('#dkm'),n=$('#dkn'),b=$('#dkb');if(b&&!v)b.remove();if(!m||m.hidden!==!!v)return;m.hidden=!v;n.setAttribute('aria-expanded',String(!!v));$('#dock').classList.toggle('open',!!v);
+ if(v&&!b){const e=document.createElement('div');e.id='dkb';e.className='dkb';e.addEventListener('click',()=>dkMore(0));$('#dock').before(e)}}
 /* ---------- bottom sheet ---------- */
 function sheet(html,cls){const b=$('#shBody');b.innerHTML=html;$('.sh').className='sh'+(cls?' '+cls:'');shPull(0);const was=$('#sheet').hidden;$('#sheet').hidden=false;document.body.style.overflow='hidden';if(was)setTimeout(()=>{const x=$('.sh-x');if(x)x.focus({preventScroll:true})},30)}
 /* pulled down by the notch or, while its text stands at the top, anywhere: the sheet follows the finger and closes past a quarter of
@@ -3464,19 +3550,34 @@ function shDrag(){const s=$('.sh'),st=(x,y,t)=>{SHD=null;if($('#sheet').hidden||
  s.addEventListener('touchend',e=>up(0,e));s.addEventListener('touchcancel',()=>up(1));
  /* with a mouse only by the notch, so that text can be handled as always */
  s.addEventListener('mousedown',e=>{if(e.button||!e.target.closest('.grab'))return;st(e.clientX,e.clientY,e.target);const m=v=>mv(v.clientX,v.clientY,v),u=v=>{up(0,v);removeEventListener('mousemove',m);removeEventListener('mouseup',u)};addEventListener('mousemove',m);addEventListener('mouseup',u)})}
-function closeSheet(){if($('#sheet').hidden)return;$('#sheet').hidden=true;if(SYQ){const r=SYQ;SYQ=null;r(0)}document.body.style.overflow='';$('#shBody').innerHTML='';const had=SH;SH=null;micOff();setTimeout(celebrate,300);if(QT)askEnd();if(had&&['ogren','home','profil','kitaplar','lig','ayarlar'].includes(CUR))refreshView()}
+let SHN=null;/* what follows once the window is closed */
+function closeSheet(){if($('#sheet').hidden)return;$('#sheet').hidden=true;if(SYQ){const r=SYQ;SYQ=null;r(0)}document.body.style.overflow='';$('#shBody').innerHTML='';const had=SH;SH=null;WNL=null;micOff();setTimeout(celebrate,300);if(QT)askEnd();if(had&&['ogren','home','profil','kitaplar','lig','ayarlar'].includes(CUR))refreshView();if(SHN){const f=SHN;SHN=null;f()}}
 const shX=()=>`<button class="ib sm sh-x" data-act="closesheet" aria-label="Kapat">${ic('x')}</button>`;
 function sayBtn(t,cls='',i){if(!hasAudio())return'';return `<button class="ib sm ${cls}" data-act="say" ${i!=null?`data-i="${i}"`:`data-t="${esc(t)}"`} aria-label="Dinle">${ic('sound')}</button>`}
 function sayP(pi,cls=''){if(!hasAudio())return'';return `<button class="ib sm ${cls}" data-act="sayp" data-i="${pi}" aria-label="Dinle">${ic('sound')}</button>`}
 function micBtn(i,cls=''){if(!DICT)return'';return `<button class="ib sm mic ${cls}" data-act="mic" data-i="${i}" aria-label="Söyle">${ic('mic')}</button>`}
 /* ---------- word sheet ---------- */
 function hl(s,w){const r=new RegExp('\\b('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\w*)','i');return esc(s).replace(r,'<b>$1</b>')}
-function openWord(i){if(!W[i])return;SH=i;stopSpeak();sheet(shWord(i));if(S.set.auto)setTimeout(()=>speakW(i),150)}
+/* WNL: the list the card was opened from (Öğren). A swipe to the left brings the next card, to the right the one before */
+let WNL=null,WNB=0;
+const wnBar=i=>{const k=WNL?WNL.indexOf(i):-1;if(k<0||WNL.length<2)return'';return `<div class="wnv"><button class="ib sm" data-act="wn" data-d="-1" ${k?'':'disabled'} aria-label="Önceki kelime">${ic('back')}</button><span>${fmt(k+1)} / ${fmt(WNL.length)}</span><button class="ib sm" data-act="wn" data-d="1" ${k<WNL.length-1?'':'disabled'} aria-label="Sonraki kelime">${ic('next')}</button></div>`};
+const wnAt=d=>{const k=WNL?WNL.indexOf(SH):-1;return k<0?null:WNL[k+d]??null};
+function wnGo(d){const i=wnAt(d),e=$('#shBody .wcs');if(WNB||!e)return;if(i==null){e.style.transition='transform .2s ease';e.style.transform='';return}
+ const put=()=>{openWord(i);$('.sh').scrollTop=0;const n=$('#shBody .wcs');if(n&&!RM&&n.animate)n.animate([{transform:`translateX(${d*42}%)`,opacity:0},{transform:'none',opacity:1}],{duration:200,easing:'cubic-bezier(.2,.8,.3,1)'})};
+ if(RM)return put();WNB=1;e.style.transition='transform .13s ease-in,opacity .13s ease-in';e.style.transform=`translateX(${-d*62}%)`;e.style.opacity='0';setTimeout(()=>{WNB=0;if(SH!=null&&!$('#sheet').hidden)put()},130)}
+function wnBind(){const b=$('#shBody');let q=null;
+ b.addEventListener('touchstart',e=>{q=null;if(!WNL||WNB||SH==null||e.touches.length>1||e.target.closest('input,.wnv'))return;const[x,y]=vxy(e.touches[0].clientX,e.touches[0].clientY);q={x,y,d:0,on:0}},{passive:true});
+ b.addEventListener('touchmove',e=>{if(!q)return;const[x,y]=vxy(e.touches[0].clientX,e.touches[0].clientY),dx=x-q.x,dy=y-q.y,c=$('.wcs',b);if(!c){q=null;return}
+  if(!q.on){if(Math.abs(dy)>=Math.abs(dx)){if(Math.hypot(dx,dy)>6)q=null;return}if(Math.abs(dx)<8)return;q.on=1;c.style.transition='none'}
+  if(e.cancelable)e.preventDefault();q.d=dx;c.style.transform=`translateX(${dx*(wnAt(dx<0?1:-1)==null?.22:1)}px)`},{passive:false});
+ const up=no=>{const p=q;q=null;if(!p||!p.on)return;const c=$('.wcs',b);if(!c)return;if(!no&&Math.abs(p.d)>52)return wnGo(p.d<0?1:-1);c.style.transition='transform .2s ease';c.style.transform=''};
+ b.addEventListener('touchend',()=>up(0));b.addEventListener('touchcancel',()=>up(1))}
+function openWord(i){if(!W[i])return;if(WNL&&!WNL.includes(i))WNL=null;SH=i;stopSpeak();sheet(shWord(i));if(S.set.auto)setTimeout(()=>speakW(i),150)}
 /* a number made of two keycaps (70) is drawn smaller, so that both fit */
 const emo2=e=>/\u20e3.+\u20e3/.test(e)?' e2':'';
 function shWord(i){const w=W[i],[en,tr,l,pos,ipa,okn,emo,mn,xe,xt,mv,xe2,xt2,xe3,xt3,def]=w,k=lst(i),v=S.w[i];
  const ex=[[xe,xt],[xe2,xt2],[xe3,xt3]].filter(x=>x[0]);
- return `${shX()}<div class="wc"><div class="hd">${lvdot(l)}<span class="tag">${esc(POS[pos]||pos||'')}</span>${k?`<span class="tag" style="color:var(--${LS[k].c})">${LS[k].s}</span>`:''}</div>
+ return `${shX()}${wnBar(i)}<div class="wc wcs"><div class="hd">${lvdot(l)}<span class="tag">${esc(POS[pos]||pos||'')}</span>${k?`<span class="tag" style="color:var(--${LS[k].c})">${LS[k].s}</span>`:''}</div>
  <div class="big">${S.set.emo&&emo?`<div class="emo${emo2(emo)}">${emo}</div>`:''}<div class="grow"><h2 style="--n:${Math.max(...en.split(/[\s-]+/).map(x=>x.length))}">${esc(en)}</h2><div class="pr">${okn?`<span>okunuş: <span class="okn">${oknHTML(okn)}</span></span>`:''}${ipa?`<span class="dim">${esc(/^\/.*\/$/.test(ipa)?ipa:'/'+ipa+'/')}</span>`:''}</div></div>${sayBtn(en,'co',i)}</div>
  <p class="mean">${esc(tr)}</p>${def?`<p class="muted wdf9">${esc(def)}</p>`:''}
  ${mn?`<div class="sec mn"><h3>${ic('spark')}Akılda kalsın</h3><p>${mnHTML(mn)}</p></div>`:''}
@@ -3494,7 +3595,9 @@ const LTR='ABCDEF';
 const fitF=(t,mx,w=290)=>Math.max(22,Math.min(mx,Math.floor(w/(Math.max(...String(t).split(/\s+/).map(x=>x.length),1)*.62)),Math.floor(mx*(String(t).length>34?.72:String(t).length>20?.86:1))));
 const qWord=(t,c='',mx=42)=>`<h2 class="q-word ${c}" style="font-size:${fitF(t,mx)}px">${esc(t)}</h2>`;
 const oknHTML=s=>esc(s).replace(/\*([^*]+)\*/g,'<b>$1</b>');
-const OKK={en2tr:()=>true,tr2en:()=>true,listen:()=>hasAudio(),mn:i=>!!W[i][7],sent:i=>!!(W[i][8]&&W[i][8].includes('*')),spell:i=>/^[a-z][a-z' -]{1,15}$/i.test(W[i][0]),lisw:()=>true,lissp:i=>OPT_W(i),ana:i=>/^[a-z]{3,10}$/i.test(W[i][0]),def:i=>!!W[i][15],defsp:i=>!!W[i][15]&&/^[a-z][a-z' -]{1,15}$/i.test(W[i][0]),pair:()=>true};
+/* a clue in which the word itself is written gives the answer away: such a one is no question ("Plen ile plan aynı") */
+const MNG=new Map(),mnTx=s=>' '+String(s).replace(/[*_]/g,'').replace(/İ/g,'i').toLowerCase().replace(/[^a-zçğıöşüâîû]+/g,' ').trim()+' ',mnGives=i=>{let v=MNG.get(i);if(v==null)MNG.set(i,v=mnTx(W[i][7]).includes(mnTx(W[i][0])));return v};
+const OKK={en2tr:()=>true,tr2en:()=>true,listen:()=>hasAudio(),mn:i=>!!W[i][7]&&!mnGives(i),sent:i=>!!(W[i][8]&&W[i][8].includes('*')),spell:i=>/^[a-z][a-z' -]{1,15}$/i.test(W[i][0]),lisw:()=>true,lissp:i=>OPT_W(i),ana:i=>/^[a-z]{3,10}$/i.test(W[i][0]),def:i=>!!W[i][15],defsp:i=>!!W[i][15]&&/^[a-z][a-z' -]{1,15}$/i.test(W[i][0]),pair:()=>true};
 /* the form used in the example; the capital of a first word would give the answer away */
 const sentForm=i=>{const m=String(W[i][8]||'').match(/\*([^*]+)\*/),w=W[i][0];if(!m)return w;const f=m[1];return /^[A-Z][a-z]/.test(f)&&w[0]!==f[0]||/^[A-Z]$/.test(f)&&f!=='I'?f[0].toLowerCase()+f.slice(1):f};
 /* the meanings of a word one by one; two words that share a meaning are never choices of the same question */
@@ -3537,7 +3640,7 @@ function qBody(q){
  const w=W[q.i];
  if(q.opts)return `<div class="opts">${q.opts.map((k,j)=>`<button class="opt ${q.done?(k===q.i?'right':k===q.pick?'wrong':'dim'):''}" data-act="ans" data-j="${j}" ${q.done?'disabled':''}><span class="k">${LTR[j]}</span><span>${esc(q.key(k))}</span></button>`).join('')}</div>`;
  if(q.kind==='spell'||q.kind==='defsp')return `<input id="spell" class="spell" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="İngilizcesini yaz" placeholder="yaz…" value="${esc(q.typed||'')}" ${q.done?'disabled':''}><div class="${q.done?'gho':''}"><div class="row hints"><button class="chip" data-act="hint" data-h="1">İlk harfler</button><button class="chip" data-act="hint" data-h="2">${q.kind==='defsp'?'Anlamı':'Okunuş'}</button>${hasAudio()?`<button class="chip" data-act="say" data-i="${q.i}">Dinle</button>`:''}</div><div class="btns"><button class="btn pri wide" data-act="spell">Kontrol et</button></div></div>`;
- if(q.kind==='ana')return `<div class="slots">${q.tiles.map((t,k)=>`<span class="slot">${q.built[k]!=null?esc(q.tiles[q.built[k]].c):''}</span>`).join('')}</div><div class="${q.done?'gho':''}"><div class="tiles">${q.tiles.map((t,k)=>`<button class="lt ${t.u?'used':''}" data-act="lt" data-k="${k}" ${t.u||q.done?'disabled':''} aria-label="${esc(t.c)}">${esc(t.c)}</button>`).join('')}</div><div class="row hints"><button class="chip" data-act="unlt">Geri al</button><button class="chip" data-act="anaclr">Temizle</button>${hasAudio()?`<button class="chip" data-act="say" data-i="${q.i}">Dinle</button>`:''}</div></div>`;
+ if(q.kind==='ana')return `<div class="slots">${q.tiles.map((t,k)=>`<span class="slot">${q.built[k]!=null?esc(q.tiles[q.built[k]].c):''}</span>`).join('')}</div><div class="${q.done?'gho':''}"><div class="tiles${q.tiles.length>6?' t2':q.tiles.length===6?' t6':''}" style="--c:${Math.ceil(q.tiles.length/2)}">${q.tiles.map((t,k)=>`<button class="lt ${t.u?'used':''}" data-act="lt" data-k="${k}" ${t.u||q.done?'disabled':''} aria-label="${esc(t.c)}">${esc(t.c)}</button>`).join('')}</div><div class="row hints"><button class="chip" data-act="unlt">Geri al</button><button class="chip" data-act="anaclr">Temizle</button>${hasAudio()?`<button class="chip" data-act="say" data-i="${q.i}">Dinle</button>`:''}</div></div>`;
  return ''}
 /* the question card and the choices fill the screen; the answer panel opens over the bottom, so nothing moves */
 function qView(q){if(!q.t0)q.t0=Date.now();const k=q.kind;
@@ -3683,7 +3786,7 @@ function startReview(src){if(!src&&need('tekrar'))return proSheet('tekrar');let 
 const revW=()=>{const due=dueList();return due.length+listIdx(1).filter(i=>!due.includes(i)).length},reviewN=()=>revW()+phDue().length;
 
 /* lesson header: close, crisp progress bar, combo, hearts */
-function lhead(pc,cnt){return `<div class="lhead"><button class="ib sm" data-act="quit" aria-label="Dersten çık">${ic('x')}</button><div class="bar lbar9"><i style="width:${Math.max(3,Math.min(100,pc))}%"></i></div>${cmbChip()}${G&&G.hp?`<span class="lhp">${heart()}<b class="hpc">${hpNow()}</b></span>`:''}<span class="cnt">${cnt}</span></div>`}
+function lhead(pc,cnt){return `<div class="lhead"><button class="ib sm" data-act="quit" aria-label="Dersten çık">${ic('x')}</button><div class="bar lbar9"><i style="width:${Math.max(3,Math.min(100,pc))}%"></i></div>${cmbChip()}${G&&G.hp?`<span class="lhp" data-h="${hpNow()}">${heart()}<b class="hpc">${hpNow()}</b></span>`:''}<span class="cnt">${cnt}</span></div>`}
 /* swipe cards */
 const stampR=mode=>mode==='review'?['HATIRLADIM','HATIRLAMADIM']:['ÖĞRENDİM','TEKRAR EDECEĞİM'];
 function cardHTML(i,rev,mode){if(i<0)return phCardHTML(-1-i,rev,mode);if(G&&G.kind==='p')return phCardHTML(i,rev);const w=W[i],def=w[15],R=stampR(mode);
@@ -3769,7 +3872,7 @@ function finishLesson(){const{l,j,kind}=G,bad=G.bad,n=G.n0||G.tot+G.qs.length;le
  if(kind==='w'){const d=lesDone(l);d[j]=Math.max(prev,st)}
  else if(kind==='p'||kind==='d'){const d=S.pl[l]||(S.pl[l]={});d[j]=Math.max(prev,st);if(kind==='d')G.ds.forEach(x=>S.dlg[x.d.id]=DAY())}
  else if(kind==='g'){const id=G.topic.id,pv=S.gr[id];S.gr[id]=Math.max(pv||0,G.sc);S.st.gr++}
- const passed=st>0;if(passed)delete S.ui.lj[ljKey(t,l)]; // the home page goes on with the next lesson
+ const passed=st>0;if(passed){delete S.ui.lj[ljKey(t,l)];delete S.ui.lk[ljKey(t,l)]} // the home page goes on with the next lesson
  if(passed){if(!prev)S.st.les++;dqInc('les',1);if(kind==='g')dqInc('gr',1);else if(kind!=='w')dqInc('cl',1);S.st.lesmax=Math.max(S.st.lesmax,dqToday().c.les||0)}if(!bad){S.st.perfect++}
  if(G.hc){if(!G.lost){S.st.nhrow++;if(S.st.nhrow>S.st.nhbest)S.st.nhbest=S.st.nhrow}else S.st.nhrow=0}
  touch();if(gain)gain=addXp(gain);LVQ=0;G.res={st,gain,a,b:S.lx,re:prev>0,x2:bstOn('x2')>0,prev,passed,learned:Object.values(G.marks).filter(k=>k===3).length,again:Object.values(G.marks).filter(k=>k===1).length};
@@ -3780,11 +3883,11 @@ function rLesRes(){const r=G.res,n=G.n0||G.tot+G.qs.length,t=G.t,l=G.l,more=ltSt
  const name=t==='kelime'?'Ders '+(G.j+1):ltTitle(t,l,G.j);
  const kp=G.kind==='w'||G.kind==='p'?`<div class="kp"><div><b style="color:var(--ok)">${r.learned}</b><span>Öğrendim</span></div><div><b style="color:var(--l1)">${r.again}</b><span>Tekrar</span></div><div><b>${G.ok}/${n}</b><span>Doğru</span></div></div>`
   :`<div class="kp"><div><b style="color:var(--ok)">${G.ok}</b><span>Doğru</span></div><div><b style="color:var(--no)">${G.bad}</b><span>Hata</span></div><div><b>%${G.kind==='g'?G.sc:Math.round((n-G.bad)/n*100)}</b><span>Başarı</span></div></div>`;
- const back=G.from==='ogren'?`<button class="btn soft wide" data-act="grback">Gramer konularına dön</button>`:`<button class="btn soft wide" data-act="home">Ana sayfaya dön</button>`;
+ const back=G.from==='ogren'?`<button class="btn soft wide" data-act="grback">Gramer konularına dön</button>`:`<button class="btn soft${G.kind==='g'?' wide':''}" data-act="home">${G.kind==='g'?'Ana sayfaya dön':'Ana sayfa'}</button>`;
  return `<div class="ls res9"><div class="res">${masA(pose,'pop')}<h2>${title}</h2><p class="muted">${l} · ${LVN[l]} · ${esc(name)}</p>${stars(r.st)}
  ${xpCard(r)}${kp}
  ${G.kind==='g'&&!r.passed?`<p class="muted" style="font-size:14px">Dersi geçmek için en az %60 gerekiyor. Konu anlatımına bir daha bakıp yeniden dene.</p>`:r.st<3?`<p class="muted" style="font-size:14px">3 yıldız için ${n>15?'en çok 1 hata yap':'soruları hatasız bitir'}</p>`:''}
- <div class="btns">${more&&r.passed&&G.from!=='ogren'?`<button class="btn pri wide" data-act="lesnext">${ic('play')}Sonraki ders</button>`:''}${G.kind==='g'?`<div class="b2"><button class="btn" data-act="grretry">${ic('repeat')}Testi yinele</button><button class="btn" data-act="lesagain">${ic('bookopen')}Konuya bak</button></div>`:`<button class="btn wide" data-act="lesagain">${ic('repeat')}Dersi tekrarla</button>`}${back}</div>${r.passed&&!r.prev&&S.st.les%3===0?need('cumle')&&S.st.les%2?proRow(`Bu kelimeleri cümle içinde kullan: ${nPH()} cümle Pro’da`,'cumle'):need('can')?proRow('Canın bitmeden, hiç beklemeden öğren: sınırsız can Pro’da','can'):'':''}${misList()}</div></div>`}
+ <div class="btns">${more&&r.passed&&G.from!=='ogren'?`<button class="btn pri wide" data-act="lesnext">${ic('play')}Sonraki ders</button>`:''}${G.kind==='g'?`<div class="b2"><button class="btn" data-act="grretry">${ic('repeat')}Testi yinele</button><button class="btn" data-act="lesagain">${ic('bookopen')}Konuya bak</button></div>${back}`:`<div class="b2"><button class="btn" data-act="lesagain">${ic('repeat')}Dersi tekrarla</button>${back}</div>`}</div>${prEnd()}${misList()}</div></div>`}
 /* what was answered wrong, for the list under the result: [English, Turkish, kind of recording, its number] */
 const misOf=q=>q.bq?[[q.bq,q.fb[0],'',0]]:q.kind==='pair'?[...new Set(q.miss)].map(i=>[W[i][0],W[i][1],'w',i]):q.i!=null?[[W[q.i][0],W[q.i][1],'w',q.i]]:[[q.kind==='fill'?q.right:q.fb[0],(q.kind==='fill'?q.tr:q.fb[1])||'',q.sayp!=null?'p':q.sayd!=null?'d':'g',q.sayp??q.sayd??q.sayg??-1]];
 const misBtn=([a,,k,n])=>!k?'':k==='w'?sayBtn(a,'',n):k==='p'?sayP(n):!hasAudio()?'':k==='d'?`<button class="ib sm" data-act="sayd" data-i="${n}" aria-label="Dinle">${ic('sound')}</button>`:`<button class="ib sm" data-act="sayg" data-n="${n}" data-t="${esc(grSay(a))}" aria-label="Dinle">${ic('sound')}</button>`;
@@ -3797,7 +3900,7 @@ function rReview(){if(!G||G.mode!=='review')return home();if(G.over)return rRevR
 function endReview(){G.over=1;const n=G.ids.length;G.gain=n>=8?capXp('r',RVPT,RMAX):0;G.hpg=0;if(n>=HPRV&&hpNow()<HPMAX){hpGain(1);G.hpg=1}checkAch();save();qsThen(()=>{rerender();sfx('lvl')})}
 function rRevRes(){const p=G.ids.filter(i=>i<0).length;return `<div class="ls res9"><div class="res">${masA(G.ok>=G.no?'cheer':'think','pop')}<h2>Tekrar bitti</h2><p class="muted">${revTxt(G.ids.length-p,p)} gözden geçirildi${G.hpg?' · +1 can':''}</p>
  <div class="kp"><div><b style="color:var(--ok)">${G.ok}</b><span>Hatırladım</span></div><div><b style="color:var(--l1)">${G.no}</b><span>Tekrar</span></div><div><b>${G.gain?'+'+G.gain:'0'}</b><span>XP</span></div></div>
- <div class="btns">${reviewN()?`<button class="btn pri wide" data-act="review">${ic('repeat')}Devam et (${reviewN()})</button>`:''}<button class="btn soft wide" data-act="bkto">${BKN[backTo()]}</button></div></div></div>`}
+ <div class="btns">${reviewN()?`<button class="btn pri wide" data-act="review">${ic('repeat')}Devam et (${reviewN()})</button>`:''}<button class="btn soft wide" data-act="bkto">${BKN[backTo()]}</button></div>${prEnd()}</div></div>`}
 function quitSession(){tsOff();if(!G)return go('home');clearTimeout(G.tm);const m=G.mode,from=G.from,kd=G.kind,bk=G.bk;stopSpeak();micOff();G=null;if(from==='ogren'){go('ogren');return}if(from==='onb'){go('home');return}if(kd==='b')return go('kitap/'+bk);go(m==='lesson'&&kd!=='y'?'home':backTo())}
 
 /* ---------- v9 core: hearts, locks, lesson types, reactions, wardrobe ---------- */
@@ -3807,13 +3910,14 @@ const HPMAX=5,HPMS=30*60e3;
 const HRMS=36e5,bstOn=k=>{const l=((S&&S.bst||{})[k]||0)-Date.now();return l>0&&l<1728e5?l:0},bstTx=k=>Math.max(1,Math.ceil(bstOn(k)/6e4))+' dk';
 const hpInf=()=>!need('can')||bstOn('hp')>0,allOpen=()=>isPro();
 function hpNow(){if(hpInf())return HPMAX;const h=S.hp,now=Date.now();if(h.n>=HPMAX){h.t=now;return h.n}if(!h.t||h.t>now)h.t=now;const k=Math.floor((now-h.t)/HPMS);if(k>0){h.n=Math.min(HPMAX,h.n+k);h.t=h.n>=HPMAX?now:h.t+k*HPMS;touch()}return h.n}
-function hpLose(){if(hpInf())return;hpNow();if(S.hp.n>=HPMAX)S.hp.t=Date.now();S.hp.n=Math.max(0,S.hp.n-1);touch();$$('.hpc').forEach(p=>{p.textContent=S.hp.n;p.parentElement.classList.remove('hit');void p.offsetWidth;p.parentElement.classList.add('hit')})}
+function hpLose(){if(hpInf())return;hpNow();if(S.hp.n>=HPMAX)S.hp.t=Date.now();S.hp.n=Math.max(0,S.hp.n-1);touch();$$('.hpc').forEach(p=>{p.textContent=S.hp.n;p.parentElement.dataset.h=S.hp.n;p.parentElement.classList.remove('hit');void p.offsetWidth;p.parentElement.classList.add('hit')})}
 function hpGain(n){if(hpInf())return;hpNow();S.hp.n=Math.min(HPMAX,S.hp.n+n);touch();top()}
 function hpWait(){const ms=Math.max(0,S.hp.t+HPMS-Date.now()),m=Math.max(1,Math.ceil(ms/6e4));return m+' dk'}
 /* a raised heart: dark edge below, light falling from the top left */
 /* with Pro it is bright, from pink to violet, with a small light on it */
 let HTID=0;const heart=(v=isPro())=>{const g='ht'+(++HTID),c=v?['#ff8fd0','#ee4fb4','#8b3df0','#6a22b8','#4c1590']:['#ff5674','#fa4467','#e62c54','#b5173d','#a80f36'],p='M12 20.6s-7.6-4.6-9.3-9.4C1.6 8 3.4 4.6 6.8 4.3c2.1-.2 3.9 1 5.2 2.8 1.3-1.8 3.1-3 5.2-2.8 3.4.3 5.2 3.7 4.1 6.9-1.7 4.8-9.3 9.4-9.3 9.4z';return `<svg class="i hrt" viewBox="1 2.600 22 20.400" aria-hidden="true"><defs><linearGradient id="${g}" ${v?'x1=".1" y1="0" x2=".85"':'x1=".3" y1="0" x2=".62"'} y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset=".${v?45:5}" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient></defs><path d="${p}" fill="${c[3]}" transform="translate(0 1.600)"/><path d="${p}" fill="url(#${g})"/><path d="M19.900 10.600c-1.300 3.300-5.300 6.600-7.900 8.400-1.300-.9-3-2.200-4.500-3.700 2.200 1.300 4.600 1.500 6.900.2 2.500-1.400 4.300-3.200 5.500-4.900z" fill="${c[4]}" opacity=".${v?16:28}"/>${v?'<ellipse cx="7.300" cy="7.700" rx="2.300" ry="1.400" transform="rotate(-32 7.300 7.700)" fill="#fff" opacity=".55"/>':''}</svg>`};
-function hpPill(){const n=hpNow(),z=hpInf();return `<button class="tp hp${!z&&!n?' zero':''}${isPro()?' pro':''}" data-act="hpinfo" aria-label="Can: ${z?'sınırsız':n}">${heart()}<b class="hpc${z?' inf':''}">${z?'∞':n}</b></button>`}
+/* the number in data-h sets how the heart beats: lively with five, slower and paler with every one that is lost */
+function hpPill(){const n=hpNow(),z=hpInf();return `<button class="tp hp${!z&&!n?' zero':''}${isPro()?' pro':''}" data-h="${z?'':n}" data-k="${hpKey()}" data-act="hpinfo" aria-label="Can: ${z?'sınırsız':n}">${heart()}<b class="hpc${z?' inf':''}">${z?'∞':n}</b></button>`}
 /* a review of five words or a good quick test brings one heart back; without the two (the owner closed them) the only way is to wait */
 const HPRV=5,hpRv=()=>!need('tekrar')&&reviewN()>=HPRV,hpBtn=(c='pri')=>hpRv()||quickG()?`<button class="btn ${c} wide" data-act="hprev">${hpRv()?ic('repeat')+'Kelime tekrarı yap · +1 can':ic('target')+'Hızlı test oyna · +1 can'}</button>`:'';
 /* unlimited hearts, offered where hearts matter */
@@ -3857,11 +3961,26 @@ function ltCur(t,l){const n=ltN(t,l);let z=-1;for(let j=0;j<n;j++){if(ltLk(t,l,j
 function ltStep(t,l,j,d){const n=ltN(t,l);do j+=d;while(j>=0&&j<n&&ltLk(t,l,j));return j}
 function ltCount(t,l){const n=ltN(t,l);let c=0;for(let j=0;j<n;j++)if(ltDone(t,l,j))c++;return c}
 function ltSel(t,l){const j=S.ui.lj[ljKey(t,l)],n=ltN(t,l),cur=ltCur(t,l);if(j!=null&&j>=0&&j<n&&(allOpen()||j<=cur))return j;return cur}
+/* every lesson of this kind on the level is finished. Sentences are only known once they are loaded */
+const ltAll=(t,l)=>{if(t==='cumle'&&!(PH&&DL))return false;const n=ltN(t,l);for(let j=0;j<n;j++)if(!ltDone(t,l,j)&&!ltLk(t,l,j))return false;return true};
+/* the kind a level starts with: words, and once these are finished the next kind that is open */
+const ltTab=l=>{const x=lvUnlocked(l)&&LTY.find(([t])=>!proT(t)&&!ltAll(t,l));return x?x[0]:'kelime'};
+/* the level somebody is on: the one studied last, otherwise the highest that is open. A level with nothing left passes on to the next one */
+function homeLv(){let l=S.ui.ll;const op=x=>x==='A1'||!!S.unl[x];
+ if(!L6.includes(l)||!lvUnlocked(l))l=L6.filter(x=>lvUnlocked(x)&&op(x)).pop()||'A1';
+ const left=x=>LTY.some(([t])=>!proT(t)&&!ltAll(t,x));
+ if(!left(l)){const n=L6.slice(L6.indexOf(l)+1).find(x=>lvUnlocked(x)&&left(x));if(n)l=n}return l}
+/* the lesson that was started and is not finished yet stays chosen; what was only leafed through does not */
+function ljBase(){const u=S.ui;u.lj={};for(const k in u.lk){const t=k[0]==='c'?'cumle':k[0]==='g'?'gramer':'kelime',l=t==='kelime'?k:k.slice(1);if(L6.includes(l)&&!ltDone(t,l,u.lk[k]))u.lj[k]=u.lk[k]}}
+/* the home page as it opens. HTU: 0 untouched, 1 a level was chosen, 2 a kind or a lesson */
+let HTU=0;
+function tabHome(){const u=S.ui;HTU=0;u.lg=homeLv();u.lt=ltTab(u.lg);ljBase()}
 const ltOpen=(t,l,j)=>!proT(t)&&!ltLk(t,l,j)&&lvUnlocked(l)&&(allOpen()||j<=ltCur(t,l));
 function ltTitle(t,l,j){if(t==='kelime')return 'Ders '+(j+1);if(t==='cumle'){const x=plSeq(l)[j];return x&&x.t==='d'?'Diyalog: '+x.ds.map(y=>y.d.t).join('\u00a0· '):'Cümle dersi '+(plSeq(l).slice(0,j+1).filter(y=>y.t==='p').length||1)}const x=grTopics(l)[j];return x?x.t:'Gramer'}
 function ltSub(t,l,j){if(t==='kelime'){const n=lesWords(l,j).length||LES;return `${n} kelime · ${n} soru · ~${lesTime(n)} dk`}if(t==='cumle'){const x=plSeq(l)[j];if(!x)return 'Yükleniyor…';return x.t==='d'?`${x.ds.length>1?'2 kısa sohbet':'1 kısa sohbet'} · ${x.ds.length*LPT} soru`:`${x.ids.length} günlük cümle · ${partsOf(x.ids.length)*LPT} soru`}const x=grTopics(l)[j];return x?x.en:''}
 function ltStart(t,l,j){if(proT(t)){proSheet(t);return}if(!lvUnlocked(l)){lockSheet(l);return}const pk=ltLk(t,l,j);if(pk){proSheet(pk);return}if(!ltOpen(t,l,j)){toast('Önce '+ltTitle(t,l,ltCur(t,l))+' bitmeli');return}
  if(t!=='gramer'&&hpNow()<=0){hpSheet();return}
+ S.ui.ll=l;S.ui.lk[ljKey(t,l)]=j;touch();
  if(t==='kelime')return startLesson(l,j);if(t==='cumle')return startPl(l,j);return startGr(l,j)}
 /* sentence lesson sequence: 20 phrases per lesson, two short dialogs after every few */
 let DL=null,DLP=null,DLOFF=[],PLS={};
@@ -3971,7 +4090,7 @@ function lvInfo(){SH=null;const l=lvMe(),w=(i,t,n,x)=>`<div><span class="ti ${t}
  <div class="btns"><button class="btn pri wide" data-act="lvplay">${ic('play')}Derse başla</button></div>`)}
 /* the name of the app, drawn: Tilo in coral, Talk in the colour of the text */
 const ADP=['M329 10Q277 10 249 -18Q221 -47 221 -99V-531H85Q42 -531 20 -554Q-3 -576 -3 -618Q-3 -660 20 -682Q42 -705 85 -705H572Q615 -705 638 -682Q660 -660 660 -618Q660 -576 638 -554Q615 -531 572 -531H436V-99Q436 -47 409 -18Q382 10 329 10ZM809 10Q759 10 732 -19Q705 -48 705 -103V-391Q705 -446 732 -475Q759 -504 809 -504Q859 -504 886 -475Q913 -446 913 -391V-103Q913 -48 886 -19Q860 10 809 10ZM809 -562Q754 -562 725 -587Q696 -612 696 -659Q696 -706 725 -731Q754 -756 809 -756Q864 -756 893 -731Q922 -706 922 -659Q922 -612 893 -587Q864 -562 809 -562ZM1196 12Q1092 12 1044 -42Q997 -96 997 -207V-610Q997 -661 1024 -688Q1051 -715 1101 -715Q1151 -715 1178 -688Q1205 -661 1205 -610V-212Q1205 -181 1217 -167Q1229 -153 1244 -153Q1251 -153 1259 -155Q1267 -157 1276 -157Q1296 -157 1306 -142Q1316 -127 1316 -80Q1316 -40 1300 -20Q1284 -1 1252 6Q1245 7 1228 10Q1210 12 1196 12ZM1621 12Q1536 12 1472 -19Q1408 -50 1372 -108Q1337 -167 1337 -247Q1337 -307 1357 -355Q1377 -403 1414 -437Q1452 -471 1504 -488Q1557 -506 1621 -506Q1707 -506 1770 -475Q1834 -444 1870 -386Q1905 -328 1905 -247Q1905 -187 1885 -139Q1865 -91 1828 -57Q1790 -23 1738 -6Q1685 12 1621 12ZM1621 -140Q1643 -140 1660 -150Q1676 -161 1686 -184Q1696 -208 1696 -247Q1696 -306 1674 -330Q1653 -354 1621 -354Q1600 -354 1583 -344Q1566 -333 1556 -310Q1546 -287 1546 -247Q1546 -188 1568 -164Q1589 -140 1621 -140Z','M2256 10Q2204 10 2176 -18Q2148 -47 2148 -99V-531H2012Q1969 -531 1946 -554Q1924 -576 1924 -618Q1924 -660 1946 -682Q1969 -705 2012 -705H2499Q2542 -705 2564 -682Q2587 -660 2587 -618Q2587 -576 2564 -554Q2542 -531 2499 -531H2363V-99Q2363 -47 2336 -18Q2309 10 2256 10ZM2743 12Q2684 12 2639 -10Q2594 -31 2569 -68Q2544 -106 2544 -154Q2544 -208 2572 -239Q2600 -270 2662 -284Q2724 -297 2825 -297H2883V-206H2824Q2798 -206 2780 -200Q2761 -195 2751 -186Q2741 -176 2741 -162Q2741 -144 2754 -132Q2766 -121 2792 -121Q2812 -121 2828 -130Q2844 -138 2854 -154Q2864 -169 2864 -190V-306Q2864 -335 2848 -346Q2832 -356 2791 -356Q2769 -356 2742 -352Q2714 -347 2676 -335Q2645 -325 2623 -334Q2601 -342 2590 -361Q2578 -380 2578 -403Q2579 -426 2594 -446Q2609 -467 2640 -478Q2688 -495 2728 -500Q2768 -506 2801 -506Q2889 -506 2946 -482Q3003 -457 3032 -406Q3060 -355 3060 -276V-95Q3060 -44 3036 -17Q3011 10 2964 10Q2917 10 2892 -17Q2867 -44 2867 -95V-108L2872 -87Q2868 -57 2851 -35Q2834 -13 2806 0Q2779 12 2743 12ZM3341 12Q3237 12 3190 -42Q3142 -96 3142 -207V-610Q3142 -661 3169 -688Q3196 -715 3246 -715Q3296 -715 3323 -688Q3350 -661 3350 -610V-212Q3350 -181 3362 -167Q3374 -153 3389 -153Q3396 -153 3404 -155Q3412 -157 3421 -157Q3441 -157 3451 -142Q3461 -127 3461 -80Q3461 -40 3445 -20Q3429 -1 3397 6Q3390 7 3372 10Q3355 12 3341 12ZM3606 10Q3556 10 3529 -17Q3502 -44 3502 -95V-610Q3502 -661 3529 -688Q3556 -715 3606 -715Q3656 -715 3683 -688Q3710 -661 3710 -610V-302H3712L3811 -435Q3838 -471 3864 -488Q3889 -504 3932 -504Q3975 -504 3998 -483Q4022 -462 4024 -430Q4025 -399 4000 -367L3892 -227V-295L4015 -120Q4039 -87 4034 -57Q4029 -27 4004 -8Q3978 10 3939 10Q3892 10 3864 -6Q3836 -23 3810 -60L3712 -198H3710V-95Q3710 10 3606 10Z'],
- brand=()=>`<button class="brd9" data-act="brd" aria-label="TiloTalk, ana sayfa"><img src="img/arma.webp" alt="" width="40" height="36" draggable="false"><svg viewBox="-3 -760 4038 775" aria-hidden="true"><path class="a1" d="${ADP[0]}"/><path class="a2" d="${ADP[1]}"/></svg></button>`;
+ brand=()=>`<button class="brd9" data-act="brd" aria-label="TiloTalk, ana sayfa"><svg viewBox="-3 -760 4038 775" aria-hidden="true"><path class="a1" d="${ADP[0]}"/><path class="a2" d="${ADP[1]}"/></svg></button>`;
 
 /* ---------- grammar lessons: swipe pages from gram.json, then a quiz (gaps with choices, gaps to type, multiple choice) ---------- */
 let GM=null,GMP=null;const GQN=20;
@@ -4442,7 +4561,7 @@ function placeStage(up,ok,n){G.sc.push([ok,n,up]);if(up&&G.stage<5){G.stage++;pl
  placeDone(L6[G.stage])}
 /* the highest level up to l that is not closed by Pro */
 const opLv=l=>{for(let k=L6.indexOf(l);k>0;k--)if(!proLv(L6[k]))return L6[k];return'A1'};
-function placeDone(lv){unlockTo(lv);S.place={done:1,lv,d:DAY()};S.ui.lg=opLv(lv);S.ui.lt='kelime';S.onb=1;G.plv=lv;G.phase='res';touch();qsMark();save();checkAch();confetti();sfx('lvl');rerender()}
+function placeDone(lv){unlockTo(lv);S.place={done:1,lv,d:DAY()};S.ui.lg=S.ui.ll=opLv(lv);S.ui.lt='kelime';S.onb=1;G.plv=lv;G.phase='res';touch();qsMark();save();checkAch();confetti();sfx('lvl');rerender()}
 function rPlaceRes(){const lv=G.plv,k=L6.indexOf(lv);
  return `<div class="ls res9"><div class="res">${lvImg(lv,'big pop')}<h2>Seviyen: ${lv} ${LVN[lv]}</h2><p class="muted">${G.k} sorudan ${G.ok} doğru</p>
  <div class="kp">${G.sec.map(([a,n],j)=>`<div><b>${n?a+'/'+n:'–'}</b><span>${['Kelime','Gramer','Günlük kalıp'][j]}</span></div>`).join('')}</div>
@@ -4454,7 +4573,7 @@ function startLvx(l){if(proLv(l))return proSheet(l);if(need('sinav'))return proS
  qs=shuffle((LVIDX[pl]||[]).slice()).slice(0,4).map((i,n)=>Object.assign(makeQ(['en2tr','tr2en'][n%2],i),{sec:0}));
  qs.push(exWord(pl,u),exWord(pl,u,1));for(let n=0;n<4;n++)qs.push(exGram(pl,u));qs.push(exMean(pl,u,1),exSit(pl,u),exMean(pl,u),exMean(pl,u,1),exSit(pl,u));
  const all=shuffle(qs);all.forEach(q=>q.tag=`${l} sınavı · ${EXS[q.sec]}`);G=newG({kind:'lvx',t:'kelime',l,j:0,hp:false,ids:[],qs:all,phase:'test',xl:l});G.qi=0;G.q=all[0];go('ders')})}
-function lvxFinish(){const n=G.qs.length,need=Math.ceil(n*.8);G.pass=G.ok>=need;G.need=need;if(G.pass){S.st.kapi++;unlockTo(G.xl);S.ui.lg=G.xl;G.gain=addXp(LVXP)}G.phase='res';touch();save();checkAch();qsThen(()=>{if(G.pass)confetti();sfx('lvl');rerender()})}
+function lvxFinish(){const n=G.qs.length,need=Math.ceil(n*.8);G.pass=G.ok>=need;G.need=need;if(G.pass){S.st.kapi++;unlockTo(G.xl);S.ui.lg=S.ui.ll=G.xl;S.ui.lt='kelime';G.gain=addXp(LVXP)}G.phase='res';touch();save();checkAch();qsThen(()=>{if(G.pass)confetti();sfx('lvl');rerender()})}
 function rLvxRes(){const l=G.xl,n=G.qs.length;
  return `<div class="ls res9"><div class="res">${G.pass?lvImg(l,'big pop'):masA('think','pop')}<h2>${G.pass?l+' seviyesi açıldı!':'Az kaldı'}</h2><p class="muted">${G.ok}/${n} doğru · geçmek için ${G.need}</p>
  ${G.pass?`<p class="muted" style="font-weight:800">+${G.gain} XP kazandın</p>`:`<p class="muted" style="font-size:14.5px">${lvPrev(l)} derslerine devam et, sonra yeniden dene.</p>`}
@@ -4593,18 +4712,18 @@ function rYnRes(){const n=G.n0||G.qs.length,left=ynN();
 
 /* ---------- home ---------- */
 function home(){const t=ltype(),l=curLevel(),lk=!lvUnlocked(l);
- if(t==='cumle'&&(!PH||!DL))needData().then(()=>{if(CUR==='home')refreshView()}).catch(()=>{});
+ if(t==='cumle'&&(!PH||!DL))needData().then(()=>{if(CUR!=='home')return;/* now it is known whether something is left there */if(!HTU)tabHome();else if(HTU===1)S.ui.lt=ltTab(curLevel());refreshView()}).catch(()=>{});
  const n=ltN(t,l),j=ltSel(t,l),done=ltCount(t,l),st=ltDone(t,l,j),pl=proLv(l),nl=L6.slice(L6.indexOf(l)+1).find(x=>!proLv(x)),up=!lk&&done>=n&&nl&&lvUnlocked(nl)?nl:'',nj=ltStep(t,l,j,1),nextOpen=nj<n&&ltOpen(t,l,nj),pk=lk?'':ltLk(t,l,j),unit=t==='gramer'?'konu':'ders';
  const extra=t==='kelime'?`${fmt(lvKnown(l))} kelime`:t==='cumle'?`${PH?fmt(PH.p.filter((p,k)=>p[3]===l&&S.ph[k]).length):0} cümle`:`${grTopics(l).filter(x=>S.gr[x.id]!=null).length} konu denendi`;
  const lvrow=`<div class="lvrow" role="group" aria-label="Seviye seç">${L6.map(x=>{const u=lvUnlocked(x);return `<button data-act="lvl" data-l="${x}" aria-pressed="${x===l}" aria-label="${x} ${LVN[x]}${u?'':proLv(x)?' (Pro)':' (kilitli)'}" class="${u?'':'lk'}${proLv(x)?' pv9':''}" style="--lc:var(--${x})">${proLv(x)?'<em>PRO</em>':''}<b>${x}</b>${u?`<i><u style="width:${lesN(x)?Math.round(lesCount(x)/lesN(x)*100):0}%"></u></i>`:ic('lock')}</button>`}).join('')}</div>`;
  /* the buttons look the same for everybody: a lock on what is closed, no other sign of Pro on the card */
  const hero=`<section class="hero9" data-l="${l}">
- <div class="hh"><span class="hcr">${lvImg(l,'pop')}</span><span class="grow"><b class="hlv">${l} · ${LVN[l]}</b><small>${LVE[l]}${pl?'':lk?' · kilitli':''}</small></span>${pl?'<span class="pr9">PRO</span>':''}</div>
- <div class="ltsw" role="group" aria-label="Ders türü">${LTY.map(([k,nm,icn])=>`<button data-act="ltsw" data-v="${k}" aria-pressed="${!lk&&k===t}" class="${lk||proT(k)?'lk':''}"${lk?` disabled aria-label="${nm} (kilitli)"`:proT(k)?` aria-label="${nm} (Pro)"`:''}>${ic(lk||proT(k)?'lock':icn)}${nm}</button>`).join('')}</div>
- <div class="htx"><img class="htilo" src="img/tilo-${tiloOf()}.webp" alt="" draggable="false"><div class="lbl">${pl||pk?'Pro ile açılır':lk?'Bu seviye kilitli':done>=n?'Hepsi tamam! İstediğini tekrar et':j<ltCur(t,l)?'Tekrar':'Sıradaki '+unit}</div>
+ <div class="hh"><span class="hcr">${lvImg(l,'pop')}</span><span class="grow"><b class="hlv"><i>${l} · </i>${LVN[l]}${pl?'<span class="pr9">PRO</span>':''}</b><small>${LVE[l]}${pl?'':lk?' · kilitli':''}</small></span>${hpPill()}</div>
+ <div class="ltsw" role="group" aria-label="Ders türü">${LTY.map(([k,nm,icn])=>{const pk=proT(k),dn=!lk&&!pk&&ltAll(k,l);return `<button data-act="ltsw" data-v="${k}" aria-pressed="${!lk&&k===t}" class="${lk||pk?'lk':dn?'dn':''}"${lk?` disabled aria-label="${nm} (kilitli)"`:pk?` aria-label="${nm} (Pro)"`:dn?` aria-label="${nm}: tamamlandı"`:''}>${ic(lk||pk?'lock':dn?'check':icn)}${nm}</button>`}).join('')}</div>
+ <div class="htx"><img class="htilo" src="img/tilo-${tiloOf()}.webp" alt="" draggable="false"><div class="lbl">${pl||pk?'Pro ile açılır':lk?'Bu seviye kilitli':done>=n?`${LTY.find(x=>x[0]===t)[1]} dersleri tamamlandı`:st?'Tekrar':'Sıradaki '+unit}</div>
  <h2>${esc(ltTitle(t,l,j))}</h2><div class="sub">${esc(ltSub(t,l,j))}</div>${st?stars(st,'sm hs'):''}</div>
  <button class="meta" data-act="lslist" aria-label="${done}/${n} ${unit} tamam, bütün listeyi aç"><span>${done}/${n} ${unit} tamam${ic('down')}</span><span>${extra}</span></button><div class="prog"><i style="width:${n?done/n*100:0}%"></i></div>
- <div class="go"><button class="nav" data-act="lesj" data-d="-1" ${ltStep(t,l,j,-1)<0?'disabled':''} aria-label="Önceki ${unit}">${ic('back')}</button><button class="play${pl||pk?' pb9':''}" data-act="play">${pl||pk?`<span class="pi">${ic('crown')}</span>Pro al`:lk?`<span class="pi">${ic('lock')}</span>Kilidi aç`:`<span class="pi">${ic('play')}</span>${t==='gramer'?'Konuyu aç':'Derse başla'}`}</button><button class="nav${nextOpen||nj>=n?'':' lk'}" data-act="lesj" data-d="1" ${nj>=n?'disabled':''} aria-label="${nextOpen?'Sonraki '+unit:'Sonraki '+unit+' kilitli'}">${ic(nextOpen||nj>=n?'next':'lock')}</button></div>${up?`<button class="lvup" data-act="lvl" data-l="${up}">${up} · ${LVN[up]} seviyesine geç${ic('next')}</button>`:''}</section>`;
+ <div class="go"><button class="nav" data-act="lesj" data-d="-1" ${ltStep(t,l,j,-1)<0?'disabled':''} aria-label="Önceki ${unit}">${ic('back')}</button><button class="play${pl||pk?' pb9':''}" data-act="play">${pl||pk?`<span class="pi">${ic('crown')}</span>Pro al`:lk?`<span class="pi">${ic('lock')}</span>Kilidi aç`:`<span class="pi">${ic(st?'repeat':'play')}</span>${t==='gramer'?st?'Konuyu tekrarla':'Konuyu aç':st?'Dersi tekrarla':'Derse başla'}`}</button><button class="nav${nextOpen||nj>=n?'':' lk'}" data-act="lesj" data-d="1" ${nj>=n?'disabled':''} aria-label="${nextOpen?'Sonraki '+unit:'Sonraki '+unit+' kilitli'}">${ic(nextOpen||nj>=n?'next':'lock')}</button></div>${up?`<button class="lvup" data-act="lvl" data-l="${up}">${up} · ${LVN[up]} seviyesine geç${ic('next')}</button>`:''}</section>`;
  const plc=!S.place.done&&!allOpen()?`<button class="card plc" data-act="place">${mas('teach')}<span class="grow"><b>Seviyeni bul</b><small>Seviye tespit sınavıyla bildiğin seviyeleri aç</small></span>${ic('next')}</button>`:'';
  const rw=revW(),rp=phDue().length,rv=rw+rp,yn=ynN(),lkr=need('tekrar'),lky=need('yanlis'),qg=quickG()||'karisik';
  /* always the same four; one that the owner has made Pro stays in its place and leads to the offer */
@@ -4612,21 +4731,22 @@ function home(){const t=ltype(),l=curLevel(),lk=!lvUnlocked(l);
  gt=(id,n,d,icn,tone)=>tl(need('g:'+id),`data-act="game" data-g="${id}"`,icn,tone,n,d);
  const prac=`<h3 class="h2">Pratik</h3><div class="prac">
  ${gt(qg,'Hızlı test',S.set.qn+' karışık soru','target','t-am')}
- ${tl(lkr,'data-act="review"','repeat','t-co','Tekrar',lkr?'Unutmaya başladığın kelimeler':rv?revTxt(rw,rp)+' bekliyor':'Hepsi güncel, yine de çalış',lkr?0:rv)}
+ ${tl(lkr,'data-act="review"','repeat','t-co','Tekrar',lkr?'Unutmaya başladığın kelimeler':rv?revTxt(rw,rp)+' bekliyor':learnedN()?'Hepsi güncel, yine de çalış':'Önce bir ders bitir',lkr?0:rv)}
  ${gt('soyle','Konuşma','Dinle, sonra sesli söyle','mic','t-lav')}
  ${gt('dinle','Dinleme','Duyduğunu seç ya da yaz','ear','t-sky')}</div>
  ${yn?`<button class="card ynr" data-act="yn"><span class="ti t-am">${ic('x')}</span><span class="grow"><b>Yanlışlarım</b><small>${yn} soruyu yeniden çöz</small></span>${lky?proTag():ic('next')}</button>`:''}`;
  return indCard()+lvrow+hero+plc+questCard()+(need('gramer')?'':topicCard())+(isPro()?'':proBan())+prac+phCard()+bookCard()}
 /* all lessons of the level at a glance: opened by the line "12/61 ders tamam". A tap brings a lesson to the home page */
-function lsSheet(){const t=ltype(),l=curLevel();if(t==='cumle'&&(!PH||!DL)){needData().then(()=>{if(CUR==='home')lsSheet()}).catch(()=>toast('Cümleler yüklenemedi'));return}
+let LST='';
+function lsSheet(t0){const t=LST=t0||ltype(),l=curLevel();if(t==='cumle'&&(!PH||!DL)){needData().then(()=>{if(CUR==='home')lsSheet(t)}).catch(()=>toast('Cümleler yüklenemedi'));return}
  SH=null;const n=ltN(t,l),cur=ltCur(t,l),sel=ltSel(t,l),un=!proT(t)&&lvUnlocked(l),done=ltCount(t,l),
  it=j=>{const st=ltDone(t,l,j),pk=ltLk(t,l,j),o=un&&!pk&&(allOpen()||j<=cur),cl=`${st?' dn':''}${j===sel?' on':''}${o?'':' lk'}`,say=`${st?', '+st+' yıldız':o?'':', kilitli'}`,at=`data-act="lspick" data-j="${j}"${j===sel?' aria-current="true"':''}`;
   if(t==='kelime')return `<button class="lsb${cl}" ${at} aria-label="Ders ${j+1}${say}"><b>${j+1}</b>${st?stars(st,'xs'):o?`<span class="lsn">yeni</span>`:ic('lock')}</button>`;
   return `<button class="lsr${cl}" ${at} aria-label="${esc(ltTitle(t,l,j))}${say}"><span class="n">${j+1}</span><span class="grow"><b>${esc(ltTitle(t,l,j))}</b><small>${esc(ltSub(t,l,j))}</small></span>${st&&!pk?stars(st,'xs'):pk?ic('lock'):o?ic('next'):ic('lock')}</button>`};
  sheet(`${shX()}<h2 class="lsh">${l} · ${LTY.find(x=>x[0]===t)[1]} ${t==='gramer'?'konuları':'dersleri'} <small>${done}/${n}</small></h2><div class="${t==='kelime'?'lsg':'lsl'}">${[...Array(n)].map((_,j)=>it(j)).join('')}</div>`,'lss');
  const e=$('#shBody .on');if(e)e.scrollIntoView({block:'center'})}
-function lsPick(j){const t=ltype(),l=curLevel();if(!lvUnlocked(l))return lockSheet(l);const pk=ltLk(t,l,j);if(pk)return proSheet(pk);if(!ltOpen(t,l,j)){buzz(30);toast('Önce “'+ltTitle(t,l,ltCur(t,l))+'” bitmeli');return}
- S.ui.lj[ljKey(t,l)]=j;touch();save();sfx('tap');closeSheet();refreshView();scGo(0)}
+function lsPick(j){const t=LST||ltype(),l=curLevel();if(!lvUnlocked(l))return lockSheet(l);const pk=ltLk(t,l,j);if(pk)return proSheet(pk);if(!ltOpen(t,l,j)){buzz(30);toast('Önce “'+ltTitle(t,l,ltCur(t,l))+'” bitmeli');return}
+ S.ui.lt=t;S.ui.lj[ljKey(t,l)]=j;HTU=2;touch();save();sfx('tap');closeSheet();refreshView();scGo(0)}
 /* the three quests of the day; a tap opens what the quest asks for */
 function questCard(){const d=dqToday(),qs=dqList(),n=qs.filter(q=>dqVal(q)>=q.goal).length;
  return `<h3 class="h2">Bugünün görevleri <small>${n}/3</small></h3><div class="card qh">${qs.map(q=>{const v=qsV(q),ok=v>=q.goal;return `<button class="qhc gvr9${ok?' ok':''}" style="${qC(q)}" data-act="qgo" data-q="${q.id}" aria-label="${q.n}: ${v}/${q.goal}${ok?', tamam':''}">${qRow(q,v)}</button>`}).join('')}<p class="qhn">${n>2?'Üç görev de tamam, yarın yenileri gelir':S.frz<2&&!d.got.all?'Üçünü bitir, <b>+1 seri koruması</b> kazan':`Her görev <b>+${QPT} XP</b>`}</p></div>`}
@@ -4649,14 +4769,10 @@ const exHTML=s=>esc(s).replace(/\*([^*]+)\*/g,'<b>$1</b>');
 const OT=[['kelime','Kelimeler'],['cumle','Cümleler'],['gramer','Gramer']];
 /* the tab with sentences holds two parts: sentences and idioms */
 const otLk=t=>t==='cumle'?need('cumle')&&need('deyim'):t==='gramer'&&need('gramer');
-function rLearn(){const t=OT.some(x=>x[0]===S.ui.ot)?S.ui.ot:'kelime';
+/* a closed one is never opened: a tap on it brings the offer */
+function rLearn(){const t=OT.some(x=>x[0]===S.ui.ot)&&!otLk(S.ui.ot)?S.ui.ot:'kelime';
  const tabs=`<div class="subtabs"><div class="seg" role="tablist">${OT.map(([k,n])=>`<button role="tab" data-act="ot" data-v="${k}" aria-pressed="${k===t}" aria-selected="${k===t}">${otLk(k)?ic('lock'):''}${n}</button>`).join('')}</div></div>`;
- return tabs+`<div id="otb">${t==='kelime'?rWords():otLk(t)?rLock(t):t==='cumle'?rPhr():rGram()}</div>`}
-/* a closed tab shows what is inside, with a few lines to try */
-function rLock(t){let x='';
- if(t==='cumle'){if(!PH)loadPH().then(()=>{if(CUR==='ogren'&&S.ui.ot==='cumle')refreshView()}).catch(()=>{});else{const a=PH.p.map((p,k)=>k).filter(k=>PH.p[k][3]===playLv());x=`<div class="rows prsm">${[0,1,2].map(n=>a[(DAY()*31+n*97)%a.length]).map(k=>`<div class="prw"><div class="tx"><b>${esc(PH.p[k][0])}</b><span>${esc(PH.p[k][1])}</span></div>${sayP(k)}</div>`).join('')}</div>`}}
- else x=`<div class="prgr">${L6.map(l=>`<span><b style="color:var(--${l})">${l}</b>${grTopics(l).length} konu</span>`).join('')}</div>`;
- return proPanel(t,x)}
+ return tabs+`<div id="otb">${t==='kelime'?rWords():t==='cumle'?rPhr():rGram()}</div>`}
 function afterLearn(){const q=$('#dq');if(q)q.addEventListener('input',e=>{D.q=e.target.value;D.n=60;const b=$('#dl');if(b){const o=dFilter();b.innerHTML=wordRows(o);const m=$('#dmore');if(m)m.hidden=o.length<=D.n;const c=$('#dcnt');if(c)c.textContent=fmt(o.length)+' kelime'}});
  const p=$('#pq');if(p)p.addEventListener('input',e=>{PQ.q=e.target.value;PQ.n=60;const b=$('#pl');const o=phFilter();if(b)b.innerHTML=phRows(o);const c=$('#pcnt');if(c)c.textContent=fmt(o.length)+phUnit()})}
 /* words */
@@ -4667,24 +4783,33 @@ const TFM={'â':'a','î':'i','û':'u'},trF=s=>s.toLocaleLowerCase('tr').replace(
 const AFM={'ı':'i','ş':'s','ğ':'g','ü':'u','ö':'o','ç':'c'},asF=s=>s.replace(/[ışğüöç]/g,c=>AFM[c]),plQ=s=>/[şğüöç]/.test(s)?'':asF(s),lcs=(e,t)=>{const x=trF(t);return[e.toLowerCase(),x,asF(x)]};
 let WLC=null,PLC=null;const wlc=()=>WLC&&WLC.length===W.length?WLC:WLC=W.map(w=>lcs(w[0],w[1])),plc=()=>PLC&&PLC.length===PH.p.length?PLC:PLC=PH.p.map(p=>lcs(p[0],p[1]));
 const hitQ=(c,qe,ql,qa)=>c[0].includes(qe)||c[1].includes(ql)||!!qa&&c[2].includes(qa);
-function dFilter(){const q=D.q.trim(),ql=trF(q),qa=plQ(ql),qe=q.toLowerCase(),o=[],st=S.ui.dst,lv=proLv(S.ui.dlv)?'all':S.ui.dlv,lc=q?wlc():null;
+/* the words of a level that have been opened: those of the finished lessons and what the learner has put on a list. With Pro every lesson is open, and so is every word */
+function wOpen(l){const o=LORD[l]||[];if(allOpen())return o;if(!lvUnlocked(l))return[];const d=S.les8[l]||{},n=lesN(l);
+ return o.filter((i,k)=>{if(d[Math.min(n-1,Math.floor(k/LES))])return true;const v=S.w[i];return !!v&&!!(v[5]||v[4])})}
+const dLv=()=>S.ui.dlv!=='all'&&L6.includes(S.ui.dlv)&&lvUnlocked(S.ui.dlv)?S.ui.dlv:'all';
+function dFilter(){const q=D.q.trim(),ql=trF(q),qa=plQ(ql),qe=q.toLowerCase(),o=[],st=S.ui.dst,lv=dLv(),lc=q?wlc():null;
  /* same mixed order as the lessons */
- for(const i of lv==='all'?L6.flatMap(l=>st==='all'&&proLv(l)?[]:LORD[l]||[]):LORD[lv]||[]){const v=S.w[i];
+ for(const i of(lv==='all'?L6:[lv]).flatMap(l=>st==='all'?wOpen(l):LORD[l]||[])){const v=S.w[i];
   if(st==='fav'){if(!(v&&v[4]))continue}else if(st!=='all'&&(v&&v[5]||0)!==+st.slice(1))continue;
   if(q&&!hitQ(lc[i],qe,ql,qa))continue;o.push(i)}
  if(q){const sc=i=>{const[e,t,a]=lc[i];return e===qe||t===ql?0:a===qa?1:e.startsWith(qe)||t.startsWith(ql)?2:e.includes(qe)||t.includes(ql)?3:4};o.sort((a,b)=>sc(a)-sc(b))}return o}
 function dots(i){const m=mastery(i);return `<span class="dots" aria-label="Ustalık ${m}/5">${[0,1,2,3,4].map(k=>`<i class="${k<m?'on':''}"></i>`).join('')}</span>`}
 function wRow(i){const w=W[i];return `<div class="wr"><button class="grow row" style="gap:12px;flex-wrap:nowrap;text-align:left" data-act="open" data-i="${i}">${S.set.emo?`<span class="e${emo2(w[6])}">${w[6]||'•'}</span>`:''}<span class="tx"><b>${esc(w[0])}</b><span>${esc(w[1])}</span></span></button>${dots(i)}${sayBtn(w[0],'',i)}</div>`}
-function wordRows(o=dFilter()){return o.slice(0,D.n).map(wRow).join('')||`<div class="empty">${mas('think')}<p>${D.q.trim()?`“${esc(D.q.trim())}” bulunamadı.`:'Bu filtrede kelime yok.'}</p></div>`}
+function wordRows(o=dFilter()){return o.slice(0,D.n).map(wRow).join('')||`<div class="empty">${mas('think')}<p>${D.q.trim()?`“${esc(D.q.trim())}” ${allOpen()?'bulunamadı.':'açılan kelimeler arasında yok. Dersler ilerledikçe yeni kelimeler açılır.'}`:S.ui.dst==='all'&&!allOpen()?'Bu seviyede henüz ders bitirmedin.':'Bu filtrede kelime yok.'}</p></div>`}
 function rWords(){
- const n1=listN(1),n2=listN(2),n3=listN(3),tot=n1+n2+n3,o=dFilter(),pl=L6.filter(proLv);
+ const n1=listN(1),n2=listN(2),n3=listN(3),tot=n1+n2+n3,o=dFilter(),pl=L6.filter(proLv),lv=dLv();
+ /* nothing has been opened yet */
+ if(!allOpen()&&!tot&&!L6.some(l=>wOpen(l).length))return `<div class="card wz9">${mas('read')}<h2>Kelimelerin burada açılacak</h2><p class="muted">Bir dersi bitirince o dersin kelimeleri buraya gelir. İstediğin zaman dinleyip tekrar edebilirsin.</p><div class="btns"><button class="btn pri wide" data-act="wnx">${ic('play')}İlk derse başla</button></div></div>`;
  const sum=`<div class="card"><div class="sum"><div class="grow"><b class="n">${fmt(tot)}</b><div class="muted" style="font-weight:800">kelime listende</div></div>${n1?`<button class="btn pri sm" data-act="review" data-src="l1">${ic('repeat')}Tekrar et</button>`:''}</div>
  <div class="stk">${[[n3,'l3'],[n2,'l2'],[n1,'l1']].map(([v,k])=>`<i style="width:${tot?v/tot*100:0}%;background:var(--${k})"></i>`).join('')}</div>
  <div class="legend"><span><i style="background:var(--l3)"></i>Öğrendim ${fmt(n3)}</span><span><i style="background:var(--l2)"></i>Emin değilim ${fmt(n2)}</span><span><i style="background:var(--l1)"></i>Tekrar ${fmt(n1)}</span></div></div>`;
  return `<input id="dq" class="search" type="search" placeholder="İngilizce ya da Türkçe ara" aria-label="Kelime ara" autocomplete="off" value="${esc(D.q)}" style="margin-bottom:12px">${sum}
  <div class="chips" style="margin-top:14px">${DST.map(([k,n])=>`<button class="chip" data-act="dst" data-v="${k}" aria-pressed="${S.ui.dst===k}">${n}</button>`).join('')}</div>
- <div class="chips">${[['all','Tüm seviyeler'],...L6.map(l=>[l,l+' '+LVN[l]])].map(([k,n])=>`<button class="chip" data-act="dlv" data-v="${k}" aria-pressed="${(proLv(S.ui.dlv)?'all':S.ui.dlv)===k}">${proLv(k)?ic('lock'):''}${n}</button>`).join('')}</div>
- <p class="muted" id="dcnt" style="font-size:13px;font-weight:800;margin:4px 4px 8px">${fmt(o.length)} kelime</p><div class="rows" id="dl">${wordRows(o)}</div><div class="more"><button class="btn" id="dmore" data-act="dmore" ${o.length<=D.n?'hidden':''}>Daha fazla göster</button></div>${pl.length?proRow(`${fmt(pl.reduce((a,l)=>a+(LVIDX[l]||[]).length,0))} ${lvSpan(pl)} kelimesi Pro’da`,pl[pl.length-1]):''}`}
+ <div class="chips">${[['all','Tüm seviyeler'],...L6.map(l=>[l,l+' '+LVN[l]])].map(([k,n])=>`<button class="chip" data-act="dlv" data-v="${k}" aria-pressed="${lv===k}">${k!=='all'&&!lvUnlocked(k)?ic('lock'):''}${n}</button>`).join('')}</div>
+ <p class="muted" id="dcnt" style="font-size:13px;font-weight:800;margin:4px 4px 8px">${fmt(o.length)} kelime</p><div class="rows" id="dl">${wordRows(o)}</div><div class="more"><button class="btn" id="dmore" data-act="dmore" ${o.length<=D.n?'hidden':''}>Daha fazla göster</button></div>${wNext()}${pl.length?proRow(`${fmt(pl.reduce((a,l)=>a+(LVIDX[l]||[]).length,0))} ${lvSpan(pl)} kelimesi Pro’da`,pl[pl.length-1]):''}`}
+/* the lesson that opens the next words */
+function wNext(){if(allOpen())return'';const l=homeLv();if(ltAll('kelime',l))return'';const j=ltCur('kelime',l),n=lesWords(l,j).length;
+ return `<button class="card wnx9" data-act="wnx"><span class="ti t-co">${ic('cards')}</span><span class="grow"><b>${l} · Ders ${j+1}</b><small>Bitirince ${n} yeni kelime açılır</small></span>${ic('next')}</button>`}
 /* sentences and idioms: PHD holds the idioms (d), set phrases (k) and proverbs (a) by number; they are in the lists of their level as well */
 let PHD=new Map();const DYK=[['all','Hepsi'],['d','Deyimler'],['k','Kalıplar'],['a','Atasözleri'],['rep','Tekrar edeceğim'],['ok','Öğrendiklerim']],isDy=()=>S.ui.pk==='d',phUnit=()=>isDy()?' deyim ve kalıp':' cümle';
 function loadPH(){if(PH)return Promise.resolve(PH);return PHP=PHP||fetch('phrases.json?v=7c49857e').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{PH={p:d.p,c:d.c,ord:d.ord,ol:d.ol,n0:d.n0||d.p.length};PHD=new Map();for(const t in d.dy||{})d.dy[t].forEach(k=>PHD.set(k,t));PLS={};PHIDX=new Map();d.p.forEach((p,k)=>{PHIDX.set(p[0],k);PHIDX.set(p[0].toLowerCase(),k)});return PH}).catch(e=>{PHP=null;throw e})}
@@ -4693,9 +4818,9 @@ function phFilter(){const dy=isDy(),c=(dy?S.ui.dk:S.ui.pcat)||'all',lv=S.ui.plv|
 function phRow(k){const p=PH.p[k],ok=!!S.ph[k];return `<div class="prw"><div class="tx"><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>${sayP(k)}<button class="ib sm ck${ok?' on':''}" data-act="phok" data-k="${k}" aria-pressed="${ok}" aria-label="Öğrendim">${ic('check')}</button></div>`}
 function phRows(o=phFilter()){const dy=isDy();let l0='';/* idioms stand under the heading of their level */const hd=k=>{const l=PH.p[k][3];if(!dy||l===l0)return'';l0=l;return `<h3 class="h2">${lvImg(l,'xs')}${l} · ${LVN[l]} <small>${fmt(o.filter(x=>PH.p[x][3]===l).length)}</small></h3>`};return o.slice(0,PQ.n).map(k=>hd(k)+phRow(k)).join('')+(o.length>PQ.n?`<div class="more"><button class="btn" data-act="pmore">Daha fazla göster</button></div>`:'')||`<div class="empty">${mas('think')}<p>${PQ.q.trim()?`“${esc(PQ.q.trim())}” bulunamadı.`:'Burada cümle yok.'}</p></div>`}
 function rPhr(){if(!PH){loadPH().then(()=>{if(CUR==='ogren'&&S.ui.ot==='cumle')refreshView()}).catch(()=>{const b=$('#otb');if(b)b.innerHTML='<p class="empty">Cümleler yüklenemedi. İnterneti kontrol edip yeniden dene.</p>'});return '<p class="empty">Yükleniyor…</p>'}
+ /* one of the two parts is closed: the other one is shown */if(need(isDy()?'deyim':'cumle'))S.ui.pk=isDy()?'c':'d';
  const dy=isDy(),c=(dy?S.ui.dk:S.ui.pcat)||'all',lv=S.ui.plv||'all',ndy=!dy&&need('deyim'),done=Object.keys(S.ph).filter(k=>dy?PHD.has(+k):!ndy||!phDey(+k)).length,tot=dy?PHD.size:ndy?PH.p.filter((p,k)=>!phDey(k)).length:PH.p.length,
   tb=`<div class="seg pseg" role="tablist">${[['c','Cümleler','cumle'],['d','Deyimler','deyim']].map(([k,n,x])=>`<button role="tab" data-act="pk" data-v="${k}" aria-pressed="${(k==='d')===dy}" aria-selected="${(k==='d')===dy}">${need(x)?ic('lock'):''}${n}</button>`).join('')}</div>`;
- if(need(dy?'deyim':'cumle'))return tb+proPanel(dy?'deyim':'cumle');
  return `${tb}
  <div class="card row sp" style="flex-wrap:nowrap"><div><b style="font-size:22px;font-weight:900">${fmt(done)}<span class="muted" style="font-size:15px"> / ${fmt(tot)}</span></b><div class="muted" style="font-size:13.5px;font-weight:800">${dy?'deyim ve kalıp':'cümle'} öğrenildi</div></div><button class="btn pri sm" data-act="game" data-g="kalip"${dy?' data-dy="1"':''}>${ic('chat')}${dy?'Deyim':'Kalıp'} Avı</button></div>
  <input id="pq" class="search" type="search" placeholder="${dy?'Deyim':'Cümle'} ara" aria-label="${dy?'Deyim':'Cümle'} ara" autocomplete="off" value="${esc(PQ.q)}" style="margin:14px 0 10px">
@@ -4802,7 +4927,7 @@ function gameInner(){const g=G.g;
   ${!G.gain&&G.ok&&!gameLeft()?'<p class="muted" style="font-size:13.5px">Bugün oyunlardan gelen XP’nin hepsini kazandın</p>':''}
   ${ph?`<div class="rw">${pl.map(k=>`<div class="prw"><div class="tx"><b>${esc(PH.p[k][0])}</b><span>${esc(PH.p[k][1])}</span></div>${sayP(k)}</div>`).join('')}</div>`:''}
   ${ms.length?`<div class="rw">${ms.slice(0,ph?3:6).map(wRow).join('')}</div>${G.added?'':`<button class="btn sm" data-act="missadd">${ic('repeat')}Hatalıları “Tekrar edeceğim” listesine ekle</button>`}`:''}
-  <div class="btns"><button class="btn pri wide" data-act="replay">${ic('repeat')}Tekrar oyna</button><button class="btn soft wide" data-act="quitg">${BKN[backTo()]}</button></div></div>`}
+  <div class="btns"><button class="btn pri wide" data-act="replay">${ic('repeat')}Tekrar oyna</button><button class="btn soft wide" data-act="quitg">${BKN[backTo()]}</button></div>${prEnd()}</div>`}
  if(g.sp==='match'){
   const m=G.m,left=Math.max(0,m.end-Date.now());
   return `${gHead(`<span class="timer" id="mt">${Math.ceil(left/1000)}</span> sn`,left/MSEC/10)}<div class="gz mg9"><p class="mscr"><b id="mok">${G.ok}</b> eşleşme<span id="mcb"></span></p><div class="match">${['mL','mR'].map(sd=>`<div class="mcol">${m[sd].map((i,k)=>mTile(sd,k)).join('')}</div>`).join('')}</div></div>`}
@@ -5238,8 +5363,8 @@ const pEmb=k=>{const g='pe'+(++HTID),[a,b,d,p,x]=PEM[k];return `<svg class="pem"
 /* at a glance: league, streak, level · online level, badges, right answers */
 function pOver(){const lv=lvMe(),t=S.lg.t,x=S.lg.p?lgLines(board()):null,n=streak(),o=onInfo(),got=ACH.filter(a=>S.ach[a[0]]),last=got.sort((a,b)=>S.ach[b[0]]-S.ach[a[0]])[0],acc=S.st.ans?Math.round(S.st.ok/S.st.ans*100):0,
  it=(at,pic,v,s,al)=>`<button ${at} aria-label="${esc(al)}"><span class="pvi">${pic}</span><b>${v}</b><small>${s}</small></button>`;
- return `<div class="card pov">${it('data-act="go" data-h="lig"',shield(t),tierName(t),x?`${x.rk}. sıradasın`:'yarışa gir',`Lig: ${tierName(t)}${x?`, ${x.rk}. sıradasın`:''}`)}${it('data-act="seri"',`<span class="fw" style="${flV(flStage(n))}">${flame(flStage(n))}</span>`,`${n} gün`,n?`en uzun ${S.best}`:'seri',`Seri: ${n} gün, en uzun ${S.best} gün`)}${it('data-act="lvinfo"',lvRing(lv.n,lv.p),`Level ${lv.n}`,`${fmt(S.lx)} XP`,`Level ${lv.n}, ${fmt(S.lx)} XP`)}
- ${it('data-act="go" data-h="oyunlar/cevrimici"',onEmb(o.n),`${fmt(o.x)} XP`,'çevrimiçi',`Çevrimiçi oyunlar: ${o.n}. seviye, ${fmt(o.x)} XP`)}${it('data-act="go" data-h="rozetler"',achPic(last?last[3]:'bl/ilk',last?'':'lock'),`${got.length}<i>/${ACH.length}</i>`,'rozet',`${ACH.length} rozetin ${got.length} tanesi kazanıldı`)}${it('data-act="pgo" data-k="ogren"',pEmb('c'),'%'+acc,'doğruluk',`Doğruluk yüzde ${acc}: ${fmt(S.st.ans)} cevabın ${fmt(S.st.ok)} tanesi doğru`)}</div>`}
+ return `<div class="card pov">${it('data-act="go" data-h="lig"',shield(t),tierName(t),x?`${x.rk}. sıradasın`:'yarışa gir',`Lig: ${tierName(t)}${x?`, ${x.rk}. sıradasın`:''}`)}${it('data-act="seri"',`<span class="fw${n?'':' off'}" style="${flV(flStage(n))}">${flame(flStage(n))}</span>`,`${n} gün`,n?`en uzun ${S.best}`:'seri',`Seri: ${n} gün, en uzun ${S.best} gün`)}${it('data-act="lvinfo"',lvRing(lv.n,lv.p),`Level ${lv.n}`,`${fmt(S.lx)} XP`,`Level ${lv.n}, ${fmt(S.lx)} XP`)}
+ ${it('data-act="go" data-h="oyunlar/cevrimici"',onEmb(o.n),`${fmt(o.x)} XP`,'çevrimiçi',`Çevrimiçi oyunlar: ${o.n}. seviye, ${fmt(o.x)} XP`)}${it('data-act="go" data-h="rozetler"',achPic(last?last[3]:'bl/ilk',last?'':'lock'),`${got.length}<i>/${ACH.length}</i>`,'rozet',`${ACH.length} rozetin ${got.length} tanesi kazanıldı`)}${it('data-act="pgo" data-k="ogren"',pEmb('c'),S.st.ans?'%'+acc:'–','doğruluk',S.st.ans?`Doğruluk yüzde ${acc}: ${fmt(S.st.ans)} cevabın ${fmt(S.st.ok)} tanesi doğru`:'Doğruluk: henüz soru çözmedin')}</div>`}
 /* learnt out of all; what was only seen so far stands behind it in the bar. lk: a part of Pro this learner does not have.
    It lies under the lock, but what it holds can still be read */
 const pRow=(k,n,a,s,t,w,lk)=>{const sm=lk==='kitaplar'&&cfg().bk.length?`${cfg().bk.length} ücretsiz`:s>a?`${fmt(s)} ${w}`:'',al=`${n}: ${fmt(t)} içinden ${fmt(a)} öğrenildi${sm?', '+sm:''}`;
@@ -5428,14 +5553,39 @@ function prTab(){const c=cfg(),p=c.p,fl=freeLvs(),o=[],r=(n,a,b='v')=>o.push([n,
  r('Gramer dersleri',yn('gramer'));if(p.duel===p.canli)r('Çevrimiçi oyunlar',yn('duel'));else{r('Rakip bul',yn('duel'));r('Yarışma odası',yn('canli'))}
  r('Özel kostümler',yn('kostum'));for(const[k,n]of[['sinav','Seviye atlama sınavı'],['tekrar','Kelime tekrarı'],['yanlis','Yanlışlarım']])if(p[k])r(n,'');
  r('Lig ve rozetler','v');return o}
-function rPro(){const p=isPro(),g=p&&!S.set.own&&!S.set.pro?gfOn():null,B=PRB(),cell=x=>x==='v'?ic('check'):x?`<b>${x}</b>`:'<i>–</i>',buy=!p&&B.length;prSel();
- return `<div class="prpg"><div class="srh"><button class="ib sm" data-act="back" aria-label="Geri">${ic('back')}</button><h1>TiloTalk Pro</h1><span style="width:36px"></span></div>
- <section class="prh">${prArt('')}<h2>${p?'Pro sürüm açık':B.length?'İngilizcenin tamamı sende olsun':'Şu an her şey ücretsiz'}</h2><p>${p?g&&g.e?`Bütün dersler, kitaplar ve yarışmalar ${dTx(g.e)} tarihine kadar sende.`:'Bütün dersler, kitaplar ve yarışmalar sende.':B.length?'Kesintisiz öğren, bütün bölümleri aç.':'Bütün bölümleri kullanabilirsin.'}</p></section>
- ${B.length?`<div class="card prb">${B.map(([i,t,n,d])=>`<div><span class="ti ${t}">${ic(i)}</span><span class="tx"><b>${n}</b><small>${d}</small></span></div>`).join('')}<p class="prmo9">${PRMO}</p></div>`:''}
- ${buy?`<h3 class="h2">Planını seç<button class="kdl" data-act="kod">Kodum var</button></h3> ${dscRow()}<div class="plns" role="radiogroup" aria-label="Pro planları">${plans().map(([id,n,per])=>`<button class="pln" role="radio" data-act="prpl" data-v="${id}" aria-checked="${id===PRP}"><span class="rd9"></span><span class="tx"><b>${n}${id==='yil'&&yilOff()?'<em>En avantajlı</em>':''}</b><small>${planTx(id)}</small></span><span class="pp">${prWas(id)}<b>${tl(prNow(id))}</b><small>${per?'/ '+per:'tek ödeme'}</small></span></button>`).join('')}</div>
+/* every single thing Pro brings, for the page: icon, tone, the number that counts, title, line, pictures */
+function PRA(){const p=cfg().p,c=cfg(),o=[],nd=PHD.size||1147,np=PH?PH.p.length:3318,add=(on,i,tn,big,t,d,x='')=>{if(on)o.push([i,tn,big,t,d,x])},pic=(a,cl)=>`<span class="pxs ${cl}" aria-hidden="true">${a.map(u=>`<img src="img/${u}.webp" alt="" loading="lazy" draggable="false">`).join('')}</span>`;
+ add(p.can,'heart','co','∞','Sınırsız can','Yanlış yapsan da dersin yarıda kalmaz, canının dolmasını beklemezsin.');
+ add(1,'path','ok','A1–C2','Tüm seviyeler baştan açık','Sıra ve sınav beklemeden istediğin dersten başlarsın.');
+ for(const l of proLvs())add(1,'crown','am',l,`${l} ${LVN[l]} seviyesi`,`${fmt((LVIDX[l]||[]).length)} kelime, ${lesN(l)} ders.`);
+ add(1,'cards','sky',fmt(W.length),'Kelime listesinin tamamı','Öğren’de bütün kelimeler, dersini beklemeden hemen açılır.');
+ add(p.ses,'sound','sky','','Doğal ses tonu','Kelimeler, cümleler ve kitaplar doğal bir sesle okunur.');
+ add(p.cumle,'chat','lav',fmt(np-nd),'Günlük cümleler','Öğrendiğin kelimeleri cümle içinde kullanırsın: ders, alıştırma, tekrar.');
+ add(p.deyim,'quote','lav',fmt(nd),'Deyimler ve kalıplar','Günlük konuşmada en çok duyacağın deyimler, kalıplar ve atasözleri.');
+ add(p.diyalog,'mic','co','48','Diyalog dersleri','Kısa ve sesli sohbetleri dinler, sorularını çözersin.');
+ add(p.gramer,'abc','ok',nGR()+'','Gramer dersleri','Türkçe anlatım, bol örnek ve testlerle A1’den C2’ye.');
+ add(p.kitap,'bookopen','co',BKT+'','Bütün kitaplar','Okunan kelimeyi takip ederek dinler, dokununca anlamını görürsün.',pic(['b/a1-2','b/a2-1','b/b1-1','b/b2-2','b/c1-1'],'bk'));
+ add(p.duel,'bolt','am','1–1','Rakip bul','Seviyendeki biriyle aynı anda, bire bir yarışırsın.');
+ add(p.canli,'trophy','sky','10','Yarışma odası','Oda kurar, arkadaşlarınla 10 kişiye kadar aynı anda oynarsın.');
+ add(p.kostum,'shirt','lav',WR.length-WRPR+'','Efsane kostümler','Tilo’ya Anka kuşu, Samuray ve Buz kralı gibi özel kostümler.',pic(WR.slice(WRPR,WRPR+5).map(w=>'tilo-'+w[2]),'ko'));
+ for(const g of c.g.map(x=>GAMES.find(y=>y.id===x)))add(1,'dice','sky','',g.n+' oyunu','Yeni bir alıştırma yolu.');
+ for(const q of c.q.map(x=>QKP.find(y=>y[0]===x)))add(1,q[2],'lav','',q[1]+' soruları','Derslerine yeni bir soru türü eklenir.');
+ add(p.sinav,'target','co','','Seviye atlama sınavı','Sınavı geç, sonraki seviyeye hemen başla.');
+ add(p.tekrar,'repeat','ok','','Kelime tekrarı','Unutmaya başladığın kelimeler tam zamanında karşına çıkar.');
+ add(p.yanlis,'x','co','','Yanlışlarım','Yanlış yaptığın sorular tek yerde toplanır.');
+ const nb=ACH.filter(a=>achPro(a[0])).length;add(nb,'medal','am',nb+'','Pro rozetleri','Pro’ya özel bölümlerde kazanılan rozetler.');
+ return o}
+/* the page: a tab of its own in the free version, with the bottom bar below it; with Pro it shows what is open and has a way back */
+function rPro(){const p=isPro(),g=p&&!S.set.own&&!S.set.pro?gfOn():null,on=PRB().length>0,A=on?PRA():[],buy=!p&&on,cell=x=>x==='v'?ic('check'):x?`<b>${x}</b>`:'<i>–</i>';prSel();
+ return `<div class="prpg">${buy?'':`<div class="srh"><button class="ib sm" data-act="back" aria-label="Geri">${ic('back')}</button><h1>TiloTalk Pro</h1><span style="width:36px"></span></div>`}
+ <section class="prh pxh${buy?' up9':''}">${buy?`<span class="pxt">${ic('crown')}TiloTalk Pro</span>`:''}${prArt('')}<h2>${p?'Pro sürüm açık':on?'İngilizcenin tamamı sende olsun':'Şu an her şey ücretsiz'}</h2><p>${p?g&&g.e?`Bütün dersler, kitaplar ve yarışmalar ${dTx(g.e)} tarihine kadar sende.`:'Bütün dersler, kitaplar ve yarışmalar sende.':on?'Kesintisiz öğren, bütün bölümleri aç.':'Bütün bölümleri kullanabilirsin.'}</p></section>
+ ${buy?`<h3 class="h2" id="prpl9">Planını seç<button class="kdl" data-act="kod">Kodum var</button></h3>${dscRow()}<div class="plns" role="radiogroup" aria-label="Pro planları">${plans().map(([id,n,per])=>`<button class="pln" role="radio" data-act="prpl" data-v="${id}" aria-checked="${id===PRP}"><span class="rd9"></span><span class="tx"><b>${n}${id==='yil'&&yilOff()?'<em>En avantajlı</em>':''}</b><small>${planTx(id)}</small></span><span class="pp">${prWas(id)}<b>${tl(prNow(id))}</b><small>${per?'/ '+per:'tek ödeme'}</small></span></button>`).join('')}</div>
  <div class="prbar"><button class="btn pri wide" data-act="prbuy"><span class="prcta">${prCta()}</span></button><p>${PRNO}</p></div>`:''}
- ${B.length?`<h3 class="h2">Ücretsiz ve Pro</h3><div class="card prtb"><div class="hd9"><span></span><b>Ücretsiz</b><b>Pro</b></div>${prTab().map(([n,a,b])=>`<div><span>${n}</span><span class="c9${a?'':' no'}">${cell(a)}</span><span class="c9 p9">${cell(b)}</span></div>`).join('')}</div>`:''}
- ${buy?`<p class="muted prn">Abonelikler seçtiğin sürenin sonunda yenilenir, istediğin zaman iptal edebilirsin. Ömür boyu plan bir kez ödenir. Fiyatlar ülkene göre değişebilir.</p>`:''}</div>`}
+ ${on?`<h3 class="h2 pxq">${p?'Sende açık olanlar':'Pro’nun ayrıcalıkları'}<small>${A.length} ayrıcalık</small></h3>
+ <div class="pxl">${A.map(([i,t,big,n,d,x])=>`<div class="pxc${x?' w':''}"><span class="pxi ${t}">${ic(i)}</span><span class="tx"><b>${n}</b><small>${d}</small></span>${p?`<span class="pxd">${ic('check')}</span>`:big?`<span class="pxv${big.length>4?' s':''}">${big}</span>`:''}${x}</div>`).join('')}</div>`:''}
+ ${buy?`<details class="card prcm"><summary>Ücretsiz sürümle karşılaştır${ic('down')}</summary><div class="prtb"><div class="hd9"><span></span><b>Ücretsiz</b><b>Pro</b></div>${prTab().map(([n,a,b])=>`<div><span>${n}</span><span class="c9${a?'':' no'}">${cell(a)}</span><span class="c9 p9">${cell(b)}</span></div>`).join('')}</div></details>
+ <div class="prbar"><button class="btn pri wide" data-act="prbuy"><span class="prcta">${prCta()}</span></button></div>
+ <p class="muted prn">Abonelikler seçtiğin sürenin sonunda yenilenir, istediğin zaman iptal edebilirsin. Ömür boyu plan bir kez ödenir. Fiyatlar ülkene göre değişebilir.</p>`:''}</div>`}
 function proBuy(){const id=prSel(),P=planOf(id);SH=null;sheet(`${shX()}<div style="text-align:center">${mas('heart','big')}<h2 style="font-size:23px;font-weight:900;margin-top:4px">Az kaldı!</h2><p class="muted" style="margin:6px 0 16px">${P[1]} plan (${tl(prNow(id))}${P[2]?' / '+P[2]:''}) TiloTalk App Store’a geldiğinde buradan alınabilecek.${prWas(id)?' İndirimin bu cihazda saklı.':''} Şu an ödeme alınmıyor.</p><div class="btns"><button class="btn pri wide" data-act="closesheet">Tamam</button></div></div>`)}
 /* a locked part was tapped: title, line, Tilo's pose for the page version */
 const PRS={'':['TiloTalk Pro',()=>'Kesintisiz öğren, bütün bölümleri aç.','cheer'],
@@ -5466,16 +5616,16 @@ function proPop(k){const x=prs(k),B=PRB(),pl=plans(),v=['hafta','ay','yil','omur
  /* the part that was tapped is already in the headline */
  const own={can:'heart',ses:'sound',kitap:'bookopen',kitaplar:'bookopen',birlikte:'trophy',duel:'trophy',canli:'trophy',kostum:'shirt',oyun:'dice',soru:'q',acik:'crown',sinav:'target',tekrar:'repeat',yanlis:'x'}[k]||(L6.includes(k)?'crown':''),L=B.filter(b=>b[0]!==own).slice(0,6);
  /* the window on the home page does not follow one that was opened by a tap */
- if(S.ui.pop!==DAY()){S.ui.pop=DAY();touch();save()}
+ /* seen on this device: no reason to write to the account, where another device may just have saved something */if(S.ui.pop!==DAY()){S.ui.pop=DAY();saveLocal()}
  SH=null;$('#toasts').textContent='';sheet(`<button class="ib sm pp9x" data-act="closesheet" aria-label="Kapat">${ic('x')}</button><div class="pp9h">${prArt(k)}<span class="pp9k">${ic('crown')}TiloTalk Pro</span></div>
  <div class="pp9b"><h2>${k?x[0]:'İngilizcenin tamamı sende olsun'}</h2><p>${x[1]()}</p>${L.length?`<ul class="pp9l">${L.map(b=>`<li><span class="ti ${b[1]}">${ic(b[0])}</span>${b[2]}</li>`).join('')}<li class="mo9">${PRMO}</li></ul>`:''}
  <div class="pp9p n${v.length}" role="radiogroup" aria-label="Pro planları">${v.map(([id,n,per,mo])=>`<button role="radio" data-act="prpl" data-v="${id}" aria-checked="${id===PRP}">${id==='yil'&&yilOff()?'<em>En avantajlı</em>':''}<span>${n}</span>${prWas(id)}<b>${tl(prNow(id))}</b><small>${mo>1?'ayda '+tl(prNow(id)/mo/(id==='aile'?AILE:1))+(id==='aile'?' / kişi':''):per?'/ '+per:'tek ödeme'}</small></button>`).join('')}</div>
  <button class="btn pri wide prbtn" data-act="prbuy"><span class="prcta">${prCta()}</span></button><p class="pp9n">${PRNO}</p><div class="pp9f"><button data-act="closesheet">Şimdi değil</button><button data-act="kod">Kodum var</button><button data-act="gopro">Pro’yu incele</button></div></div>`,'pps')}
 const proSheet=k=>proPop(k);
-/* what the home page has to say by itself: news for the owner, the end of a gift, or the offer. The offer comes at most once in cfg().pop.d days,
-   never before two finished lessons; none of them on top of anything else */
+/* what the home page has to say by itself: news for the owner, the end of a gift, or the offer. The offer comes when the app is opened, at most once
+   in cfg().pop.d days; none of them on top of anything else */
 let POT=0;
-function popNow(){if(!S||!S.onb)return null;if(ownNew())return ownHi;if(gfOver())return gfBye;const c=cfg().pop;return c.on&&!isPro()&&S.st.les>=2&&DAY()>=(S.ui.pop||0)+c.d&&PRB().length?()=>proPop(''):null}
+function popNow(){if(!S||!S.onb)return null;if(ownNew())return ownHi;if(gfOver())return gfBye;const c=cfg().pop;return c.on&&!isPro()&&DAY()>=(S.ui.pop||0)+c.d&&PRB().length?()=>proPop(''):null}
 function popCheck(n=0){clearTimeout(POT);if(!popNow())return;
  POT=setTimeout(()=>{if(CUR!=='home'||document.hidden)return;if($('#boot')||$('#bdg')||$('#qsg')||$('#tsay')||S.achq.length||!$('#sheet').hidden){if(n<6)popCheck(n+1);return}const f=popNow();if(f)f()},1300)}
 /* the same as a page: the closed tabs of Öğren, a book or a room opened by its address */
@@ -5484,9 +5634,19 @@ function proPanel(k,more=''){const x=prs(k);return `<div class="card prpn">${mas
 const proBan=()=>PRB().length?`<button class="prbn" data-act="gopro"><img src="img/tilo-w-crown.webp" alt="" loading="lazy" draggable="false"><span class="grow"><b>TiloTalk Pro</b><small>${proLine(3)}</small></span><span class="prgo">İncele${ic('next')}</span></button>`:'';
 /* one quiet line, never a window; k opens the offer for that part */
 const proRow=(t,k)=>`<button class="prrw" data-act="${k==null?'gopro':'prosh'}"${k==null?'':` data-k="${k}"`}>${proTag()}<span>${t}</span>${ic('next')}</button>`;
+/* the offer at the end of a lesson, a review or a game: another part each time, first the one that goes with what was just done */
+const PRE9={cumle:()=>['Şimdi cümle kur',nPH()+' cümle ve deyim seni bekliyor'],can:()=>['Canın hiç bitmesin','Yanlış yapsan da ders yarıda kalmaz'],gramer:()=>['Gramerle tamamla',nGR()+' konu, kart kart anlatım'],ses:()=>['Doğal sesle dinle','Kelimeler, cümleler ve kitaplar'],duel:()=>['Gerçek kişilerle yarış','Seviyendeki biriyle bire bir'],kitap:()=>['Hikâye oku',BKT+' sesli kitap seni bekliyor'],kostum:()=>['Tilo’yu giydir','Efsane kostümler Pro’da']};
+const PREO={lesson:['cumle','can','gramer','ses','kitap'],review:['cumle','ses','can','gramer'],game:['duel','can','kostum','cumle','ses']};
+function prEndK(){if(!G||isPro()||!PRB().length)return'';if(G.pk9==null){const a=(PREO[G.mode]||PREO.lesson).filter(need);G.pk9=a.length?a[(S.st.les+(S.ui.pn?S.ui.pn.n:0))%a.length]:''}return G.pk9}
+function prEnd(){if(!G||isPro()||!PRB().length)return'';const k=prEndK(),[t,d]=k?PRE9[k]():['TiloTalk Pro',proLine(2)];return `<button class="pre9" data-act="prosh" data-k="${k}"><img src="img/tilo-w-crown.webp" alt="" draggable="false"><span class="grow"><em>TiloTalk Pro</em><b>${t}</b><small>${d}</small></span><span class="prgo">Gör${ic('next')}</span></button>`}
+/* the same as a window, when the result page is left: after the first one of the day and then after every third. What was tapped goes on once it is closed */
+const PRGO=new Set(['lesnext','lesagain','grretry','grback','home','bkto','quitg','replay','review','yn','bkq']);
+function proHold(a,run){const c=cfg().pop,g=G;if(!g||g.po9||!PRGO.has(a)||!c.on||isPro()||!PRB().length||!IMM.includes(CUR)||!$('#view .res')||!$('#sheet').hidden||running()||g.phase==='nohp'||g.kind==='place'||g.kind==='lvx'||g.from==='onb')return false;
+ g.po9=1;const u=S.ui.pn&&S.ui.pn.d===DAY()?S.ui.pn:S.ui.pn={d:DAY(),n:0},n=u.n++;save();if(c.d>1?n:n%3)return false;
+ proSheet(n?prEndK():'');SHN=()=>{if(G===g)run()};return true}
 /* reading is a quest only while there is a book left to read */
 const readOk=()=>{if(dqToday().c.read>0)return true;const all=isPro()||!cfg().p.kitap,dn=Object.keys(S.books).filter(id=>S.books[id]&&S.books[id].d&&(all||cfg().bk.includes(id))).length;return dn<(all?BKT:cfg().bk.length)};
-const VER='50';
+const VER='51';
 
 /* ---------- the owner's page (#sahip): what belongs to Pro, the prices, the offer window ----------
    a switch that is on means "only in Pro". Every change works at once on this device; "Herkese gönder" puts it on the server (fb.js),
@@ -5524,7 +5684,7 @@ function rOwn(){const c=cfg(),p=c.p;setTimeout(()=>{kusAll();indLoad()});if(!BK)
  ${sec('Alıştırmalar',`<div class="grp">${owFold('g',owTi('dice','t-sky'),'Oyunlar',owN(c.g.length,GAMES.length,'oyun'),GAMES.map(g=>owRow('g:'+g.id,c.g.includes(g.id),owTi(g.ic,g.t),g.n,g.d)).join(''))}${owFold('q',owTi('q','t-lav'),'Derslerdeki soru türleri',owN(c.q.length,QKP.length,'tür'),QKP.map(([k,n,i])=>owRow('q:'+k,c.q.includes(k),owTi(i,'t-lav'),n)).join(''))}</div>`)}
  ${sec('Kitaplar',`<div class="grp">${owRow('p:kitap',p.kitap,owTi('bookopen','t-co'),'Kitaplar',`${BKT} sesli hikâye`)}${p.kitap?owFold('b',owTi('book','t-am'),'Hangi kitaplar?',owN(nb,BKT,'kitap'),bks.length?L6.map(l=>`<div class="gl">${l}</div>${BK.filter(b=>b.l===l).map(b=>owRow('b:'+b.id,!c.bk.includes(b.id),`<img class="owk" src="img/b/${b.id}.webp" alt="" loading="lazy">`,esc(b.t))).join('')}`).join(''):'<p class="empty">Yükleniyor…</p>'):''}</div>`)}
  ${sec('Fiyatlar',`<div class="grp">${PLANS.map(([id,n,per])=>{const on=!c.off.includes(id);return `<div class="sr2 owr${on?'':' off'}"><span class="tx"><b>${n}</b><small>${on?planTx(id):'Kullanıcılar bu planı görmez'}</small></span><label class="owi"><i>₺</i><input inputmode="decimal" autocomplete="off" enterkeyhint="done" data-pr="${id}" value="${owPr(prOf(id))}" aria-label="${n} plan fiyatı"></label><button class="owv" role="switch" aria-checked="${on}" data-act="own" data-k="plan:${id}" aria-label="${n} plan görünsün"><span class="sw"></span></button></div>`}).join('')}</div>`,'Uygulamada görünen fiyatlar. App Store’a çıkarken mağazaya da aynı fiyatları gir.')}
- ${sec('Satın alma penceresi',`<div class="grp"><button class="sr2" role="switch" aria-checked="${!!c.pop.on}" data-act="own" data-k="pop">${owTi('spark','t-lav')}<span class="tx"><b>Kendiliğinden açılsın</b><small>Ana sayfada, yalnızca ücretsiz kullanıcılara</small></span><span class="sw"></span></button>
+ ${sec('Satın alma penceresi',`<div class="grp"><button class="sr2" role="switch" aria-checked="${!!c.pop.on}" data-act="own" data-k="pop">${owTi('spark','t-lav')}<span class="tx"><b>Kendiliğinden açılsın</b><small>Açılışta, ders ve oyun sonunda; yalnızca ücretsiz kullanıcılara</small></span><span class="sw"></span></button>
  ${c.pop.on?`<div class="sr2 owq">${owTi('clock','t-sky')}<span class="tx"><b>Ne sıklıkla?</b></span><span class="opts2">${[[1,'Her gün'],[3,'3 günde bir'],[7,'Haftada bir']].map(([v,n])=>`<button class="chip" data-act="own" data-k="sik:${v}" aria-pressed="${c.pop.d===v}">${n}</button>`).join('')}</span></div>`:''}
  <button class="sr2" data-act="own" data-k="goster">${owTi('lens','t-am')}<span class="tx"><b>Pencereyi göster</b><small>Kullanıcıların gördüğü hâli</small></span>${ic('next')}</button></div>`)}
  ${sec('KVKK bilgileri',`<div class="grp"><div class="sr2">${owTi('user','t-sky')}<span class="tx"><b>Adın</b><small>Kişi ya da şirket</small></span><input class="search owv9" data-vs="ad" maxlength="80" autocomplete="off" placeholder="Ad soyad" value="${esc(c.vs.ad)}" aria-label="Veri sorumlusunun adı"></div><div class="sr2">${owTi('chat','t-ok')}<span class="tx"><b>İletişim</b><small>E-posta adresi</small></span><input class="search owv9" data-vs="ep" maxlength="80" type="email" inputmode="email" autocomplete="off" placeholder="E-posta" value="${esc(c.vs.ep)}" aria-label="İletişim e-postası"></div></div>`,'Gizlilik ve KVKK metinlerinde veri sorumlusu olarak yazar, herkes görür. Yazdıktan sonra yukarıdan “Herkese gönder”e bas.')}
@@ -5889,14 +6049,14 @@ let BACK='home';
 const BKN={home:'Ana sayfaya dön',oyunlar:'Oyunlara dön',ogren:'Öğren sayfasına dön',profil:'Profile dön',lig:'Lige dön'};
 const backTo=()=>BKN[BACK]?BACK:'home';
 let NAV=0,PVR='';/* the app itself changes the page; the page before this one */
-/* a tab that needs Pro is only looked at: once another page is opened, its page goes back to the free tab (the Pro page is a side trip) */
-let LGF='';/* the level on the home page before a Pro level was chosen */
-function tabFree(r){if(r==='pro')return;const u=S.ui;let c=0;
- if(r!=='ogren'){if(otLk(u.ot)){u.ot='kelime';c=1}else if(u.ot==='cumle'&&need(u.pk==='d'?'deyim':'cumle')){u.pk=u.pk==='d'?'c':'d';c=1}}
- if(r!=='oyunlar'&&!LVR.includes(r)&&GTB==='on'&&DUO.every(d=>need(d[0])))GTB='tek';
- if(r!=='kitaplar'&&r!=='kitap'&&u.bl&&u.bl!=='A1'&&BK&&BK.every(b=>b.l!==u.bl||!bookOpen(b))){u.bl='A1';c=1}
- if(r!=='home'&&u.lg&&proLv(u.lg)){u.lg=LGF&&!proLv(LGF)?LGF:playLv();LGF='';c=1}
- if(c){touch();save()}}
+/* every page of the bottom menu begins at its start again once another one has been opened: the free tab, all levels, the lesson one is at.
+   A lesson, a review or a game is no other page: afterwards everything stands as it was */
+const TBG={home:'home',seri:'home',ogren:'ogren',oyunlar:'oyunlar',canli:'oyunlar',duel:'oyunlar',kitaplar:'kitaplar',kitap:'kitaplar',lig:'lig',profil:'profil',dolap:'profil',rozetler:'profil',ayarlar:'profil',sahip:'profil',pro:'pro',indir:'indir',onb:''};
+let TBP='';/* the page of the menu that is open */
+function tabReset(p){const u=S.ui;if(p==='home')tabHome();
+ else if(p==='ogren'){Object.assign(u,{ot:'kelime',pk:'c',dk:'all',pcat:'all',plv:'all',dst:'all',dlv:'all',glv:'all',gsel:''});D.q=PQ.q='';D.n=PQ.n=60;GQ=null}
+ else if(p==='oyunlar')GTB='tek';else if(p==='kitaplar')u.bl='A1'}
+function tabMove(r,prev){if(IMM.includes(r))return;const t=TBG[r]||'';if(t!==TBP){tabReset(TBP);TBP=t;if(t==='home')tabHome()}else if(r==='home'&&IMM.includes(prev)&&ltAll(ltype(),curLevel()))tabHome()}
 function go(h){NAV=1;if(location.hash==='#'+h)route();else location.hash=h}
 function route(){const raw=(location.hash||'#home').slice(1),parts=raw.split('/'),own=NAV;let r=parts[0]||'home';if(r==='kod'||r==='indir'&&parts[1])r=kodRoute(r,parts[1]||'');else if(r==='indir'&&APP()){r='home';history.replaceState(null,'','#home')}if(!ROUTES[r])r='home';NAV=0;
  /* the phone's back button or gesture in the middle of a lesson or a game: it closes an open sheet, otherwise Tilo asks */
@@ -5907,14 +6067,14 @@ function route(){const raw=(location.hash||'#home').slice(1),parts=raw.split('/'
  if(r!=='indir'&&!(r==='ders'&&G&&G.kind==='place')&&indFirst()){r='indir';history.replaceState(null,'','#indir')}
  if((!S.onb||!izOk())&&r!=='onb'&&r!=='indir'&&!(r==='ders'&&G&&G.kind==='place')){r='onb';history.replaceState(null,'','#onb')}
  if(r==='onb'&&S.onb&&izOk()){r='home';history.replaceState(null,'','#home')}
- if(r==='ogren'&&parts[1]&&OT.some(x=>x[0]===parts[1])){S.ui.ot=parts[1]}
+ if(r==='ogren'&&parts[1]&&OT.some(x=>x[0]===parts[1])){const v=parts[1];if(otLk(v))setTimeout(()=>{if(CUR==='ogren')proSheet(v)},80);else S.ui.ot=v}
  if((r==='ders'&&!(G&&G.mode==='lesson'))||(r==='tekrar'&&!(G&&G.mode==='review'))||(r==='oyun'&&!(G&&G.mode==='game'))){r='home';history.replaceState(null,'','#home')}
  if(r==='oyunlar'&&parts[1]){GTB=parts[1]==='cevrimici'?'on':'tek';history.replaceState(null,'','#oyunlar')}else if(LVR.includes(r))GTB='on';
  if(r==='kitap'&&parts[1])BKR={id:parts[1]};
  if(r!=='kitap'){if(rdOn())rdStop();RDV=null}
  if(!IMM.includes(r)&&G){stopTimers();G=null}
- yasOut();const prev=CUR;if(IMM.includes(r)&&!IMM.includes(prev)){BACK=prev;sadPre()}else if(LVR.includes(r))sadPre();if(prev!==r){PVR=prev;tabFree(r)}CUR=r;wpClose();if(prev!==r&&(prev==='kitap'||r==='kitap'))applySet();if(!$('#sheet').hidden){$('#sheet').hidden=true;document.body.style.overflow='';SH=null}if(QT)askEnd();
- if(r!=='seri')SRM=null;document.documentElement.classList.toggle('imm',IMM.includes(r));document.documentElement.classList.toggle('full',['seri','pro','indir'].includes(r));renderDock();top();refreshView();if(prev!==r||r==='kitap')scGo(0);if(r!=='home')bdClose(1);if(prev!==r){qsClose(1);if(prev==='onb')qsMark();else if(inAct(prev))QSA=1}setTimeout(celebrate,QSA&&!inAct(r)?300:650)}
+ yasOut();const prev=CUR;if(IMM.includes(r)&&!IMM.includes(prev)){BACK=prev;sadPre()}else if(LVR.includes(r))sadPre();if(prev!==r)PVR=prev;tabMove(r,prev);CUR=r;SHN=null;wpClose();if(prev!==r&&(prev==='kitap'||r==='kitap'))applySet();if(!$('#sheet').hidden){$('#sheet').hidden=true;document.body.style.overflow='';SH=null}if(QT)askEnd();
+ if(r!=='seri')SRM=null;document.documentElement.classList.toggle('imm',IMM.includes(r));renderDock();top();refreshView();if(prev!==r||r==='kitap')scGo(0);if(r!=='home')bdClose(1);if(prev!==r){qsClose(1);if(prev==='onb')qsMark();else if(inAct(prev))QSA=1}setTimeout(celebrate,QSA&&!inAct(r)?300:650)}
 const onRes=()=>(shRes(),document.documentElement.classList.toggle('onres',!!$('#view .res')));
 function refreshView(){const v=$('#view');if(!v||!S)return;v.innerHTML=ROUTES[CUR]();v.className='view';onRes();after()}
 function rerender(){const v=$('#view');if(!v||!S)return;v.innerHTML=ROUTES[CUR]();onRes();after()}
@@ -5933,20 +6093,20 @@ setInterval(tick,20000);
 const ACT={
  home:()=>{stopTimers();G=null;go('home')},go:b=>go(b.dataset.h),toq:()=>{go('home');setTimeout(()=>{const e=$('.qh');if(e&&CUR==='home')e.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})},RM?30:260)},closesheet:()=>closeSheet(),seri:()=>{closeSheet();go('seri')},srmon:b=>{SRM+=+b.dataset.d;const y=SCR()?SCR().scrollTop:scrollY;refreshView();scGo(y)},srchest:()=>openChest(),srshare:()=>shareSeri(),shr:b=>shSheet(b.dataset.k),shgo:()=>shGo(),shcopy:()=>{if(SHW)copyTx(shMsg(SHW),'Mesaj ve bağlantı kopyalandı')},srfrz:()=>{S.set.frzon=1;touch();save();sfx('tap');refreshView()},
  phsave:()=>savePhoto(),phdel:()=>{S.prof.img='';if(S.prof.av<0)S.prof.av=0;touchPic();save();closeSheet();top();refreshView();toast('Fotoğraf kaldırıldı')},phback:()=>{PC=null;if(CUR==='onb')closeSheet();else avPick()},
- lvl:b=>{const l0=curLevel();if(!proLv(l0))LGF=l0;S.ui.lg=b.dataset.l;touch();save();sfx('tap');refreshView()},
- lesj:b=>{const t=ltype(),l=curLevel(),n=ltN(t,l),j=ltStep(t,l,ltSel(t,l),+b.dataset.d);if(j<0||j>=n)return;if(+b.dataset.d>0&&!ltOpen(t,l,j)){buzz(30);toast(lvUnlocked(l)?'Önce “'+ltTitle(t,l,ltCur(t,l))+'” bitmeli':proLv(l)?l+' TiloTalk Pro’da':l+' seviyesi kilitli');return}S.ui.lj[ljKey(t,l)]=j;touch();save();refreshView()},
+ lvl:b=>{const l=b.dataset.l;ljBase();S.ui.lg=l;S.ui.lt=ltTab(l);HTU=1;touch();save();sfx('tap');refreshView()},
+ lesj:b=>{const t=ltype(),l=curLevel(),n=ltN(t,l),j=ltStep(t,l,ltSel(t,l),+b.dataset.d);if(j<0||j>=n)return;if(+b.dataset.d>0&&!ltOpen(t,l,j)){buzz(30);toast(lvUnlocked(l)?'Önce “'+ltTitle(t,l,ltCur(t,l))+'” bitmeli':proLv(l)?l+' TiloTalk Pro’da':l+' seviyesi kilitli');return}S.ui.lj[ljKey(t,l)]=j;HTU=2;touch();save();refreshView()},
  lslist:()=>lsSheet(),lspick:b=>lsPick(+b.dataset.j),
- play:()=>{const t=ltype(),l=curLevel();ltStart(t,l,ltSel(t,l))},ltsw:b=>{if(!lvUnlocked(curLevel()))return;if(proT(b.dataset.v))return proSheet(b.dataset.v);S.ui.lt=b.dataset.v;touch();save();sfx('tap');refreshView()},
+ play:()=>{const t=ltype(),l=curLevel();ltStart(t,l,ltSel(t,l))},ltsw:b=>{const v=b.dataset.v,l=curLevel();if(!lvUnlocked(l))return;if(proT(v))return proSheet(v);/* finished: only the list opens, for repeating */if(ltAll(v,l))return lsSheet(v);S.ui.lt=v;HTU=2;touch();save();sfx('tap');refreshView()},
  lesnext:()=>{const{t,l,j}=G,n=ltStep(t,l,j,1);S.ui.lj[ljKey(t,l)]=n;ltStart(t,l,n)},lesagain:()=>{if(G.kind==='lvx')return startLvx(G.xl);if(G.kind==='place')return startPlace(G.from);const{t,l,j,from}=G;if(G.kind==='g'&&from==='ogren')return startGr(l,j,'ogren');ltStart(t,l,j)},
  brd:()=>{closeSheet();if(CUR==='home')SCR()?SCR().scrollTo({top:0,behavior:RM?'auto':'smooth'}):scrollTo({top:0,behavior:RM?'auto':'smooth'});else go('home')},lvinfo:()=>lvInfo(),lvplay:()=>{closeSheet();qLes(ltype())},hpinfo:()=>hpSheet(),hprev:()=>{closeSheet();if(hpRv())startReview();else{const g=quickG();g?startGame(g):go('oyunlar/tek')}},
  qgo:b=>{const f=QGO[b.dataset.q];if(f)f()},fz:b=>fzSet(b.dataset.k,+b.dataset.d),bknt:()=>bkNight(),bkaa:()=>rdAa(),vtry:()=>{stopSpeak();speak('hello')},
- gopro:()=>{closeSheet();go('pro')},prosh:b=>proSheet(b.dataset.k),prpl:b=>plPick(b.dataset.v),prbuy:()=>proBuy(),ver:()=>verTap(),ownok:()=>ownOk(),protog:()=>{if(S.set.own)setPro(!isPro())},duo:b=>need(b.dataset.h)?proSheet(b.dataset.h):go(b.dataset.h),gtb:b=>gTab(b.dataset.v),onlv:()=>onSheet(),onre:()=>location.reload(),pgo:b=>pgGo(b.dataset.k),prlv:b=>plvSheet(b.dataset.l),inst:()=>instGo(),kod:()=>ownSheet(),kodhere:()=>kodHere(),kodhere2:()=>kodHere2(),dscx:()=>{dscSet(null);sfx('tap');refreshView()},kissil:()=>kisDel(),kures2:()=>kusRes(VRC[0]),indsil2:()=>indDel2(),indnb:()=>indNb(),indx:()=>indX(),indkop:()=>{const c=kodMine();copyTx(APPU+(c?'#kod/'+c:''),'Bağlantı kopyalandı')},kodkop:()=>{const c=kodMine();if(c)copyTx(isGf(c)?kodTx(c):c,'Kod kopyalandı')},obold:()=>obOld(),imppaste:()=>impPaste(),
+ gopro:()=>{SHN=null;closeSheet();go('pro')},dkmore:()=>{sfx('tap');dkMore(dkOpen()?0:1)},prosh:b=>proSheet(b.dataset.k),prpl:b=>plPick(b.dataset.v),prbuy:()=>proBuy(),ver:()=>verTap(),ownok:()=>ownOk(),protog:()=>{if(S.set.own)setPro(!isPro())},duo:b=>need(b.dataset.h)?proSheet(b.dataset.h):go(b.dataset.h),gtb:b=>gTab(b.dataset.v),onlv:()=>onSheet(),onre:()=>location.reload(),pgo:b=>pgGo(b.dataset.k),prlv:b=>plvSheet(b.dataset.l),inst:()=>instGo(),kod:()=>ownSheet(),kodhere:()=>kodHere(),kodhere2:()=>kodHere2(),dscx:()=>{dscSet(null);sfx('tap');refreshView()},kissil:()=>kisDel(),kures2:()=>kusRes(VRC[0]),indsil2:()=>indDel2(),indnb:()=>indNb(),indx:()=>indX(),indkop:()=>{const c=kodMine();copyTx(APPU+(c?'#kod/'+c:''),'Bağlantı kopyalandı')},kodkop:()=>{const c=kodMine();if(c)copyTx(isGf(c)?kodTx(c):c,'Kod kopyalandı')},obold:()=>obOld(),imppaste:()=>impPaste(),
  place:()=>{closeSheet();startPlace(CUR==='onb'?'onb':'')},lvx:b=>{closeSheet();startLvx(b.dataset.l)},
  idk:()=>{if(G&&G.kind==='place')answer(false)},nolis:()=>noListen(),nospk:()=>noSpeak(),qsay:b=>{SPB=b;qSpeak(G&&G.q)},opick:b=>ordPick(+b.dataset.k),ounpick:b=>ordUnpick(+b.dataset.k),
  sayd:b=>{SPB=b;speakD(+b.dataset.i)},dlnext:()=>dlNext(),dltest:()=>startDlTest(),grtest:()=>{if(G&&G.hp&&hpNow()<=0){hpSheet();return}grTest();rerender();scGo(0)},grback:()=>{G=null;go('ogren')},grnext:()=>grGo(1),grprev:()=>grGo(-1),grretry:()=>{const{l,j,from}=G;if(from!=='ogren'&&hpNow()<=0){hpSheet();return}startGr(l,j,from,{test:1})},sayg:b=>{SPB=b;speakG(+b.dataset.n,b.dataset.t)},
  gtopic:b=>{S.ui.ot='gramer';S.ui.gsel=b.dataset.id;GQ=null;touch();save();go('ogren')},achx:b=>achSheet(b.dataset.id),wear:b=>wear(b.dataset.v),back:()=>{if(history.length>1)history.back();else go('home')},pback:()=>{if(PVR==='profil')return history.back();history.replaceState(null,'','#profil');NAV=1;route()},
  obav:b=>{const v=+b.dataset.v;OB.av=OB.av===v?-1:v;OB.img='';sfx('tap');rerender()},obnext:()=>obNext(),obback:()=>{OB.step=Math.max(1,OB.step-1);rerender();scGo(0)},obgir:b=>obGo(b.dataset.v),izn:b=>izTog(b),yasal:b=>yasal(b.dataset.k),yaskapa:()=>yasClose(),sybir:()=>syPick(1),syyeni:()=>syPick(2),
- obplace:()=>{obFinish();startPlace('onb')},obzero:()=>{obFinish();S.ui.lg='A1';S.ui.lt='kelime';touch();save();go('home');setTimeout(()=>tiloSay('wave','Hadi başlayalım'+(S.prof.name?', '+S.prof.name:'')+'!',2400),400)},
+ obplace:()=>{obFinish();startPlace('onb')},obzero:()=>{obFinish();S.ui.lg=S.ui.ll='A1';S.ui.lt='kelime';touch();save();go('home');setTimeout(()=>tiloSay('wave','Hadi başlayalım'+(S.prof.name?', '+S.prof.name:'')+'!',2400),400)},
  quit:()=>askQuit(),quitno:()=>closeSheet(),quityes:()=>quitLose(),bkto:()=>{stopSpeak();G=null;go(backTo())},quitg:()=>askQuit(),swl:()=>swipe(-1),swr:()=>swipe(1),
  review:b=>startReview(b.dataset.src),game:b=>startGame(b.dataset.g,!!b.dataset.dy),replay:()=>{const id=G&&G.rid,dy=G&&G.dy;stopTimers();G=null;startGame(id,dy)},missadd:()=>missAdd(),
  ans:b=>answerMC(+b.dataset.j),nextq:()=>nextQ(),spell:()=>checkSpell(),hint:b=>{const q=G&&G.q;if(!q||q.done)return;const s0=$('#spell'),fo=s0&&document.activeElement===s0;q.typed=(s0||{}).value||'';q.hint|=+b.dataset.h;rerender();if(fo){const s=$('#spell');if(s){s.focus();try{s.setSelectionRange(s.value.length,s.value.length)}catch(e){}}}},
@@ -5955,10 +6115,10 @@ const ACT={
  mL:b=>matchPick('mL',+b.dataset.k),mR:b=>matchPick('mR',+b.dataset.k),bY:()=>blitzAns(true),bN:()=>blitzAns(false),snext:()=>sayNext(),sayrd:b=>{SPB=b;sayRead()},qslow:()=>qSlow(),lissw:()=>lisSw(),
  phans:b=>phAns(+b.dataset.j),phnext:()=>nextPhQ(),
  say:(b)=>{SPB=b;if(b.dataset.i!=null)speakW(+b.dataset.i);else speak(b.dataset.t)},sayp:b=>{SPB=b;speakP(+b.dataset.i)},sayl:b=>{SPB=b;speakLong(b.dataset.t)},mic:b=>micGo(+b.dataset.i),
- open:b=>{WPR=0;wpClose();openWord(+b.dataset.i)},mark:b=>setMark(+b.dataset.i,+b.dataset.k),fav:b=>toggleFav(+b.dataset.i),
- ot:b=>{S.ui.ot=b.dataset.v;touch();save();refreshView()},dst:b=>{S.ui.dst=b.dataset.v;D.n=60;touch();save();refreshView()},dlv:b=>{if(proLv(b.dataset.v))return proSheet(b.dataset.v);S.ui.dlv=b.dataset.v;D.n=60;touch();save();refreshView()},
+ open:b=>{WPR=0;wpClose();WNL=CUR==='ogren'?dFilter():null;openWord(+b.dataset.i)},wn:b=>wnGo(+b.dataset.d),wnx:()=>{const l=homeLv();ltStart('kelime',l,ltCur('kelime',l))},mark:b=>setMark(+b.dataset.i,+b.dataset.k),fav:b=>toggleFav(+b.dataset.i),
+ ot:b=>{const v=b.dataset.v;if(otLk(v))return proSheet(v);if(v===S.ui.ot)return;S.ui.ot=v;touch();save();sfx('tap');refreshView()},dst:b=>{S.ui.dst=b.dataset.v;D.n=60;touch();save();refreshView()},dlv:b=>{const v=b.dataset.v;if(v!=='all'&&!lvUnlocked(v))return lockSheet(v);S.ui.dlv=b.dataset.v;D.n=60;touch();save();refreshView()},
  dmore:()=>{D.n+=60;const d=$('#dl');const o=dFilter();if(d)d.innerHTML=wordRows(o);const m=$('#dmore');if(m)m.hidden=o.length<=D.n},
- pcat:b=>phSel('pcat',b),dk:b=>phSel('dk',b),pk:b=>{S.ui.pk=b.dataset.v;PQ.q='';PQ.n=60;touch();save();refreshView();scGo(0)},plv:b=>phSel('plv',b),pmore:()=>{PQ.n+=60;const p=$('#pl');if(p)p.innerHTML=phRows()},phok:b=>phOk(+b.dataset.k),
+ pcat:b=>phSel('pcat',b),dk:b=>phSel('dk',b),pk:b=>{const x=b.dataset.v==='d'?'deyim':'cumle';if(need(x))return proSheet(x);S.ui.pk=b.dataset.v;PQ.q='';PQ.n=60;touch();save();refreshView();scGo(0)},plv:b=>phSel('plv',b),pmore:()=>{PQ.n+=60;const p=$('#pl');if(p)p.innerHTML=phRows()},phok:b=>phOk(+b.dataset.k),
  gopen:b=>{S.ui.gsel=b.dataset.id;GQ=null;touch();save();refreshView();scGo(0)},gback:()=>{S.ui.gsel='';GQ=null;touch();save();refreshView()},gquiz:b=>{const l=b.dataset.l,j=+b.dataset.j;if(l&&j>=0)startGr(l,j,'ogren',{c:+b.dataset.c||0,test:!!b.dataset.q})},glv:b=>{S.ui.glv=b.dataset.v;touch();save();refreshView()},
  pool:b=>{if(proLv(b.dataset.p))return proSheet(b.dataset.p);S.pool=b.dataset.p;touch();save();refreshView()},
  bl:b=>{S.ui.bl=b.dataset.v;touch();save();refreshView()},rdplay:()=>rdPlay(),book:b=>openBook(b.dataset.b),bookdone:b=>{const n=bookDone(b.dataset.b);if(!n)return;touch();save();qsThen(()=>{confetti();sfx('lvl');toast('Kitap bitti: +'+n+' XP');refreshView()})},bkq:b=>startBk(b.dataset.b),bklk:()=>bkLkAdd(),wpadd:b=>{const i=+b.dataset.i;markList(i,1);save();toast('“Tekrar edeceğim” listesine eklendi');const x=b.querySelector('use');if(x)x.setAttribute('href','#i-check')},
@@ -5970,7 +6130,7 @@ const ACT={
  export:()=>exportData(),import:()=>{SH=null;sheet(`${shX()}<h2 style="font-size:22px;font-weight:900">Yedekten yükle</h2><p class="muted">${hasPrg()?'Yedek metnini yapıştır. Mevcut ilerlemenin yerine geçer.':'Kopyaladığın yedek metnini yapıştır, kaldığın yerden devam et.'}</p>${PWA&&navigator.clipboard&&navigator.clipboard.readText?`<div class="btns"><button class="btn pri wide" data-act="imppaste">Yapıştır ve yükle</button></div>`:''}<textarea id="impT" aria-label="Yedek metni" placeholder="Yedek metni"></textarea><div class="btns"><button class="btn ${PWA?'soft':'pri'} wide" data-act="doimport">Yükle</button></div>`)},
  doimport:()=>{try{const s=norm(JSON.parse($('#impT').value));if(!s.onb&&!s.xp&&!s.stars&&!s.lx&&!Object.keys(s.w).length)throw 0;/* Pro belongs to this device, not to the copy */s.set.pro=S.set.pro;s.set.own=S.set.own;s.set.oa=S.set.oa;if(S.rs)s.rs=S.rs;else delete s.rs;/* neither do the consents: they are given here */s.izn=S.izn;S=s;upg();wrMig();touchAll();save();applySet();top();closeSheet();toast('Yedek yüklendi');route()}catch(e){toast('Bu metin geçerli bir yedek değil')}},
  lesreset:()=>confirmSheet('Ders ilerlemesi sıfırlansın mı?','Kelime, cümle ve gramer derslerinin kayıtları silinir, hepsi baştan başlar. Kelime listelerin, level’in ve rozetlerin kalır.','dolesreset','Sıfırla'),
- dolesreset:()=>{S.les8={};S.fw={};S.pl={};S.fp={};S.fd={};S.gr={};S.ui.lj={};PLS={};buildOrder();touch();save();closeSheet();toast('Ders ilerlemesi sıfırlandı');refreshView()},
+ dolesreset:()=>{S.les8={};S.fw={};S.pl={};S.fp={};S.fd={};S.gr={};S.ui.lj={};S.ui.lk={};PLS={};buildOrder();touch();save();closeSheet();toast('Ders ilerlemesi sıfırlandı');refreshView()},
  reset:()=>confirmSheet('Tüm ilerleme sıfırlansın mı?','Listeler, level, XP, seri, dersler, lig ve rozetler silinir. Ayarların kalır. '+(DB?'Hesabındaki kayıt da sıfırlanır. ':'')+'Geri alınamaz.','doreset','Evet, sıfırla'),
  doreset:()=>{const set=S.set,prof=S.prof,kis=kisL(),izn=S.izn;S=DEF();S.rs=Date.now();syCut();S.set=set;S.prof=prof;S.kis=kis;S.izn=izn;S.onb=1;S.v9=1;S.gd0=DAY();buildOrder();PLS={};touchAll();visit();save();top();closeSheet();toast('İlerleme sıfırlandı');go('home')},
  own:b=>ownDo(b),owndef:()=>ownDef(),livenew:()=>{if(FB&&FB.act&&FB.act.livenew)FB.act.livenew()},livejoin:()=>{if(FB&&FB.act&&FB.act.livejoin)FB.act.livejoin()}
@@ -5979,11 +6139,13 @@ const ACT={
 document.addEventListener('mousedown',e=>{const a=document.activeElement;if(a&&a.id==='spell'&&e.target.closest('.qz button'))e.preventDefault()});
 /* a late tap on "Devam" must not answer the question that has just appeared under the finger */
 const QTAP=new Set(['ans','phans','opick','ounpick','lt','unlt','anaclr','spell','hint','nolis','nospk','mic','qslow','lissw','sayrd']);
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=ACT[b.dataset.act]||(window.KSFB&&window.KSFB.act&&window.KSFB.act[b.dataset.act]);if(!f)return;e.preventDefault();unlockAudio();if(QTAP.has(b.dataset.act)&&G&&G.q&&Date.now()-(G.q.t0||0)<350)return;if(b.closest('.fbx')&&/next$|^nextq$/.test(b.dataset.act)&&Date.now()-PT<350)return;f(b,e)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=ACT[b.dataset.act]||(window.KSFB&&window.KSFB.act&&window.KSFB.act[b.dataset.act]);if(!f)return;e.preventDefault();unlockAudio();if(QTAP.has(b.dataset.act)&&G&&G.q&&Date.now()-(G.q.t0||0)<350)return;if(b.closest('.fbx')&&/next$|^nextq$/.test(b.dataset.act)&&Date.now()-PT<350)return;if(proHold(b.dataset.act,()=>f(b,e)))return;f(b,e)});
+/* a tap on the page that is already open: it goes back to its start */
+$('#dock').addEventListener('click',e=>{const a=e.target.closest('a');if(!a||a.getAttribute('href')!=='#'+CUR)return;e.preventDefault();dkMore(0);tabReset(TBP);refreshView();scGo(0,!RM)});
 /* the phone opens the microphone only inside a tap: when it had to close in the middle of an exercise, any tap brings it back */
 document.addEventListener('click',()=>{if(HF&&!micLive()){MRE=0;autoMic()}});
 document.addEventListener('click',e=>{if(WP&&!e.target.closest('.wpop')&&!e.target.closest('.w'))wpClose()});
-$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});shDrag();
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});shDrag();wnBind();
 document.addEventListener('pointerdown',()=>unlockAudio(),{once:true,capture:true});
 /* nothing is taken out of the page by hand; the fields one writes in keep their menu, and the copy buttons of the app go on working */
 const inFld=e=>{const t=e.target&&e.target.nodeType===3?e.target.parentElement:e.target;return!!(t&&t.closest&&t.closest('input,textarea'))};
@@ -6001,8 +6163,10 @@ document.addEventListener('keydown',e=>{const k=e.key;
  if($('#qsg')){if(k==='Escape'||k==='Enter'||k===' '){e.preventDefault();if(Date.now()-QSD>400)qsClose()}return}
  if($('#bdg')){if(k==='Escape'||k==='Enter'||k===' '){e.preventDefault();bdNext()}return}
  if(k==='Escape'&&$('#yas'))return yasClose();
+ if(k==='Escape'&&dkOpen()){dkMore(0);$('#dkn').focus();return}
  if(k==='Escape'){if(WP){wpClose();return}if(!$('#sheet').hidden){closeSheet();return}if(IMM.includes(CUR)){askQuit();return}}
  if(e.target.matches('input,textarea,select')){if(k==='Enter'&&e.target.id==='obn'){e.preventDefault();$('#oby').focus()}else if(k==='Enter'&&e.target.id==='oby'){e.preventDefault();e.target.blur();obNext()}else if(k==='Enter'&&(e.target.id==='ownC'||e.target.id==='verN')){e.preventDefault();e.target.id==='verN'?verOk():ownOk()}else if(k==='Enter'&&e.target.id==='spell'){e.preventDefault();const q=G&&G.q;if(q&&q.done)nextQ();else checkSpell()}return}
+ if(SH!=null&&WNL&&(k==='ArrowLeft'||k==='ArrowRight')&&!$('#sheet').hidden){e.preventDefault();return wnGo(k==='ArrowRight'?1:-1)}
  if(e.ctrlKey||e.metaKey||e.altKey||!$('#sheet').hidden)return;
  if(CUR==='ders'&&G&&G.phase==='learn'){if(k==='ArrowRight'||k==='ArrowLeft'){e.preventDefault();grGo(k==='ArrowRight'?1:-1)}return}
  if((CUR==='ders'&&G&&G.phase==='cards')||(CUR==='tekrar'&&G&&!G.over)){if(k==='ArrowRight'){e.preventDefault();swipe(1)}else if(k==='ArrowLeft'){e.preventDefault();swipe(-1)}else if(k===' '||k==='Enter'){e.preventDefault();reveal()}return}
@@ -6044,7 +6208,8 @@ async function start(data){
  /* an empty device on the Claude page: first look whether the account has a record, behind the cover */
  if(!S.onb&&window.claude){SY0=initSync();const t=$('#bootTxt'),h=setTimeout(()=>{if(t)t.textContent='Kaydın aranıyor…'},1800);await Promise.race([SY0,new Promise(r=>setTimeout(r,8000))]);clearTimeout(h)}
  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
- top();route();bootOut();
+ /* saved before v51: the level that was open last is the one somebody was on */if(S.onb&&!S.ui.ll&&lvUnlocked(S.ui.lg))S.ui.ll=S.ui.lg;
+ for(const p of['home','ogren','oyunlar','kitaplar'])tabReset(p);top();route();bootOut();
  if(S.onb&&CUR==='home'){S.ui=S.ui||{};if(S.ui.gday!==DAY()){S.ui.gday=DAY();saveLocal();setTimeout(()=>{if(CUR==='home'&&!S.achq.length)tiloSay('wave',greetTxt(),2800)},900)}
   const ov=lgPassed(board());if(ov.length)setTimeout(()=>{if(CUR==='home'&&!$('#bdg'))toast(ov[0].n+(ov.length>1?' ve '+(ov.length-1)+' kişi':'')+' ligde seni geçti')},4200)}
  try{window.claude&&window.claude.hot&&window.claude.hot.snapshot&&window.claude.hot.snapshot(()=>({S}))}catch(e){}
