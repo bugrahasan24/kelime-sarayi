@@ -1,12 +1,12 @@
 // TiloTalk: works offline after the first visit.
 // The page and its scripts are cached at install; sounds and pictures the first time they are used.
-const V = 'tilotalk-v68';
+const V = 'tilotalk-v69';
 const MEDIA = 'tilotalk-media-v2';
 const DATA = 'tilotalk-data';
 const NOTE = 'tilotalk-bildirim'; // what the page has planned to remind of
 // Words, sentences, books: the address carries the fingerprint of the content. A stored file opens at once and is never asked for again;
 // changed content has a new address. Both lists are filled in by the build. MORE is stored only when a book is read aloud.
-const FILES = ['words6.json?v=087c17b7', 'phrases.json?v=7c49857e', 'dialogs.json?v=4e3038ea', 'gram.json?v=e5b5ad5c', 'books.json?v=ba1a3b67', 'a/idx.json?v=d03b6834', 'a/pt.json?v=8617b318'];
+const FILES = ['words6.json?v=087c17b7', 'phrases.json?v=7c49857e', 'dialogs.json?v=4e3038ea', 'gram.json?v=e5b5ad5c', 'books.json?v=ba1a3b67', 'sinav.json?v=0f742f53', 'a/idx.json?v=d03b6834', 'a/pt.json?v=8617b318'];
 const MORE = ['ab/meta.json?v=b2ce91b1', 'ab/wt.json?v=6da1d3f4'];
 const CORE = ['index.html', 'fb.js', 'live.js', 'lig.js', 'manifest.webmanifest',
   'icons/tilo-192.png', 'icons/tilo-512.png', 'icons/tilo-180.png', 'img/kapak.webp',
@@ -75,7 +75,8 @@ self.addEventListener('activate', e => {
 const noteRead = () => caches.open(NOTE).then(c => c.match('nt.json')).then(r => (r ? r.json() : null)).catch(() => null);
 const noteDue = async now => {
   const d = await noteRead();
-  if (!d || !d.on || !Array.isArray(d.l)) return;
+  // s: the sender takes care of this phone
+  if (!d || !d.on || d.s || !Array.isArray(d.l)) return;
   const w = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }), h = new Date(now), m = h.getHours() * 60 + h.getMinutes();
   if (w.some(x => x.visibilityState === 'visible') || m < d.q[0] || m >= d.q[1]) return;
   const l = d.l.filter(x => x.t > (d.z || 0) && x.e > now && x.t <= now + (x.f ? 5 * 36e5 : 0)).sort((a, b) => a.p - b.p);
@@ -86,6 +87,14 @@ const noteDue = async now => {
   await self.registration.showNotification(x.b, { body: x.m, icon: 'icons/tilo-192.png', badge: 'icons/tilo-rozet.png', tag: 'tilotalk-' + x.k, lang: 'tr', data: { u: x.u } });
 };
 self.addEventListener('periodicsync', e => { if (e.tag === 'tilotalk') e.waitUntil(noteDue(Date.now())); });
+// from the sender (gonderici/gonder.mjs) while the app is closed. An iPhone wants something shown for every message; elsewhere an open app is left alone
+self.addEventListener('push', e => e.waitUntil((async () => {
+  let x = {};
+  try { x = e.data.json(); } catch (y) {}
+  const apple = /iP(hone|ad|od)|Macintosh/.test(navigator.userAgent), w = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+  if (!apple && w.some(c => c.visibilityState === 'visible')) return;
+  await self.registration.showNotification(String(x.b || 'TiloTalk'), { body: String(x.m || 'Bugünkü dersin seni bekliyor.'), icon: 'icons/tilo-192.png', badge: 'icons/tilo-rozet.png', tag: 'tilotalk-' + (x.k || 'ders'), lang: 'tr', data: { u: x.u } });
+})()));
 self.addEventListener('notificationclick', e => {
   e.notification.close();
   const u = String((e.notification.data || {}).u || 'home').replace(/[^\w/-]/g, '');

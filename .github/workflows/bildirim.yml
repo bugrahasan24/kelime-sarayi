@@ -1,0 +1,24 @@
+# Zamanı gelen hatırlatmaları kapalı telefonlara gönderir (gonderici/gonder.mjs).
+# TILO_PUSH gizli değeri eklenene kadar hiçbir şey göndermeden biter.
+name: Bildirimler
+on:
+  schedule:
+    # Türkiye saatiyle 08.07–22.52 arası, 15 dakikada bir
+    - cron: '7,22,37,52 5-19 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: bildirim
+jobs:
+  gonder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: gonderici
+          persist-credentials: false
+      - run: node gonderici/gonder.mjs
+        env:
+          TILO_PUSH: ${{ secrets.TILO_PUSH }}

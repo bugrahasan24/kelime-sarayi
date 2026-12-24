@@ -1,0 +1,94 @@
+# XcodeGen bu dosyadan TiloTalk.xcodeproj dosyasını üretir: cd ios && xcodegen
+name: TiloTalk
+options:
+  bundleIdPrefix: com.tilotalk
+  deploymentTarget: { iOS: "16.0" }
+  developmentLanguage: tr
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    CODE_SIGN_STYLE: Automatic
+packages:
+  CapacitorSPM:
+    url: https://github.com/ionic-team/capacitor-swift-pm.git
+    exactVersion: 8.7.2
+  CapacitorLocalNotifications:
+    path: ../node_modules/@capacitor/local-notifications
+targets:
+  TiloTalk:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes: [public, Info.plist, App.entitlements]
+      - path: App/public
+        type: folder
+        buildPhase: resources
+        optional: true
+      - path: Ortak
+    dependencies:
+      - package: CapacitorSPM
+        product: Capacitor
+      - package: CapacitorSPM
+        product: Cordova
+      - package: CapacitorLocalNotifications
+      - target: TiloWidget
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tilotalk.app
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    entitlements:
+      path: App/App.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.tilotalk.app]
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: TiloTalk
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [tr]
+        LSRequiresIPhoneOS: true
+        LSApplicationCategoryType: public.app-category.education
+        ITSAppUsesNonExemptEncryption: false
+        NSMicrophoneUsageDescription: Konuşma sorularında söylediğini dinlemek için. Sesin telefonunda işlenir, hiçbir yere gönderilmez.
+        NSCameraUsageDescription: Profiline kendi fotoğrafını koymak istersen kullanılır.
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIRequiresFullScreen: true
+        UIViewControllerBasedStatusBarAppearance: true
+        UILaunchScreen: { UIColorName: Zemin, UIImageName: Tilo }
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: Default Configuration
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).SceneDelegate
+    scheme:
+      storeKitConfiguration: TiloTalk.storekit
+  TiloWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widget
+        excludes: [Info.plist, Widget.entitlements]
+      - path: Ortak
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tilotalk.app.widget
+        ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME: Zemin
+    entitlements:
+      path: Widget/Widget.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.tilotalk.app]
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: TiloTalk
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [tr]
+        NSExtension: { NSExtensionPointIdentifier: com.apple.widgetkit-extension }

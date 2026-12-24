@@ -11,6 +11,10 @@ rules_version = '2';
 // kodlar/{özet}: kullanılmış Pro kodları. Belgenin adı kodun SHA-256 özetidir, yani kodu bilmeyen kimse yazamaz ya da bakamaz.
 // Bir kez yazılır ve değiştirilemez: ikinci telefon aynı kodu açamaz. Yalnızca sahip silebilir (kod yeniden kullanılabilir olur).
 // indirim/{özet}: sahibin indirim kodları. Kullanan her telefon kullanan/{an_telefon} belgesini yazar ve sayacı bir artırır.
+// ortak/{kod}: arkadaşla ortak seri, en çok iki kişi. Kodu bilen okur ve boş yere girer; herkes yalnızca kendi satırını yazar, ikisinden biri bitirebilir.
+// bildirim/{özet}: bildirimleri açan telefonun adresi ve önümüzdeki günlerin hatırlatmaları. Belgenin adı adresin özetidir; yalnızca gönderici listeleyebilir.
+// config/push: göndericinin açık anahtarı (sahip yazar). config/nabiz: göndericinin son çalıştığı an.
+// gonderici/{uid}: gizli anahtarı bilen gönderici hesabı (gonderici/gonder.mjs). Kimse bu kayıtları okuyamaz.
 // owners/{uid}: sahip kodunu bilen hesaplar. Kanıtın yalnızca özeti burada durur; kimse bu kayıtları okuyamaz.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -182,6 +186,82 @@ service cloud.firestore {
           && getAfter(/databases/$(database)/documents/indirim/$(h)).data.n == get(/databases/$(database)/documents/indirim/$(h)).data.n + 1
           && id == string(getAfter(/databases/$(database)/documents/indirim/$(h)).data.t) + '_' + getAfter(/databases/$(database)/documents/indirim/$(h)).data.l;
       }
+    }
+
+    match /ortak/{code} {
+      // satır: n ad ve bir harf, a karakter, d son çalışılan gün, c o güne kadar kaç gün üst üste
+      function row(d) {
+        let r = d.m[request.auth.uid];
+        return r.keys().hasOnly(['n', 'a', 'd', 'c'])
+          && r.n is string && r.n.size() > 0 && r.n.size() <= 20
+          && r.a is int && r.a >= -1 && r.a <= 99
+          && r.d is int && r.d >= 0 && r.d <= day() + 1
+          && r.c is int && r.c >= 0 && r.c <= 9999;
+      }
+      allow get: if signedIn();
+      allow list: if signedIn() && request.auth.uid in resource.data.u && request.query.limit <= 20;
+      allow create: if signedIn() && code.matches('^[A-Z0-9]{8}$')
+        && request.resource.data.keys().hasOnly(['u', 'm', 't'])
+        && request.resource.data.u == [request.auth.uid]
+        && request.resource.data.m.keys().hasOnly([request.auth.uid])
+        && request.resource.data.t == 0
+        && row(request.resource.data);
+      allow update: if signedIn()
+        && request.resource.data.m.diff(resource.data.m).affectedKeys().hasOnly([request.auth.uid])
+        && row(request.resource.data)
+        && (request.auth.uid in resource.data.u
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['m'])
+          || !(request.auth.uid in resource.data.u) && resource.data.u.size() == 1
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['u', 'm', 't'])
+            && request.resource.data.u == resource.data.u.concat([request.auth.uid])
+            && request.resource.data.t is int && request.resource.data.t >= day() - 1 && request.resource.data.t <= day() + 1);
+      allow delete: if signedIn() && request.auth.uid in resource.data.u;
+    }
+
+    function pushKey() { return get(/databases/$(database)/documents/config/push).data.h; }
+    function proof(k) { return k is string && hashing.sha256(k).toHexString().lower() == pushKey(); }
+    function sender() { return signedIn() && proof(get(/databases/$(database)/documents/gonderici/$(request.auth.uid)).data.k); }
+
+    match /gonderici/{uid} {
+      allow read, delete: if false;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['k']) && proof(request.resource.data.k);
+    }
+
+    match /bildirim/{h} {
+      // e, p, a: telefonun adresi ve anahtarları; l: hatırlatmalar (JSON); n: sıradakinin anı (0 = yok); z: buraya kadar gönderildi; t: yazıldığı an
+      function phone(d) {
+        return d.keys().hasAll(['e', 'p', 'a', 'l', 'n', 'z', 't']) && d.keys().hasOnly(['e', 'p', 'a', 'l', 'n', 'z', 't'])
+          && d.e is string && d.e.size() <= 1000
+          && d.e.matches('^https://(fcm[.]googleapis[.]com|[a-z0-9-]+[.]push[.]apple[.]com|updates[.]push[.]services[.]mozilla[.]com|[a-z0-9.-]+[.]notify[.]windows[.]com)/.+$')
+          && hashing.sha256(d.e).toHexString().lower() == h
+          && d.p is string && d.p.size() <= 100 && d.a is string && d.a.size() <= 40
+          && d.l is string && d.l.size() <= 14000
+          && d.n is int && d.z is int
+          && d.t is int && d.t >= request.time.toMillis() - 86400000 && d.t <= request.time.toMillis() + 86400000;
+      }
+      allow get: if false;
+      allow list: if sender() && request.query.limit <= 300;
+      allow create: if hash(h) && phone(request.resource.data);
+      allow update: if phone(request.resource.data)
+        || sender() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n', 'z']);
+      allow delete: if hash(h);
+    }
+
+    match /config/push {
+      allow get: if true;
+      allow list, delete: if false;
+      allow create, update: if owner()
+        && request.resource.data.keys().hasOnly(['k', 'h', 't'])
+        && request.resource.data.k is string && request.resource.data.k.size() == 87
+        && hash(request.resource.data.h) && request.resource.data.t is int;
+    }
+
+    match /config/nabiz {
+      allow get: if true;
+      allow list, delete: if false;
+      allow create, update: if sender()
+        && request.resource.data.keys().hasOnly(['t']) && request.resource.data.t is int;
     }
 
     match /config/pro {

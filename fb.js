@@ -1,15 +1,16 @@
 // TiloTalk: Firebase Authentication (e-posta/şifre ve Google ile giriş), girenin ilerlemesi (users/{uid}/d), yarışma odası (live.js),
-// gerçek kişilerle lig (lig.js), sahibin herkese gönderdiği Pro ayarları (config/pro), tek kullanımlık Pro kodları (kodlar) ve indirim kodları (indirim).
+// gerçek kişilerle lig (lig.js), sahibin herkese gönderdiği Pro ayarları (config/pro), tek kullanımlık Pro kodları (kodlar) ve indirim kodları (indirim),
+// arkadaşla ortak seri (ortak) ve kapalı telefona gidecek bildirimlerin listesi (bildirim).
 // index.html bu dosyayı window.KSFB üzerinden tanır: KSFB.init(KS) çağrılınca
 // KS.FB ayarlanır, Profil > Ayarlar > Hesap ekranı buradaki accountHTML()'i, Yarışma odası render()'ı gösterir.
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
 import {
-  getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  getAuth, initializeAuth, indexedDBLocalPersistence, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword,
   sendPasswordResetEmail, sendEmailVerification, signOut, updateProfile,
   GoogleAuthProvider, signInWithPopup, setPersistence, browserLocalPersistence, connectAuthEmulator,
   deleteUser, EmailAuthProvider, reauthenticateWithCredential, reauthenticateWithPopup
 } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
-import { getFirestore, connectFirestoreEmulator, doc, getDoc, getDocFromServer, setDoc, collection, getDocs, deleteDoc, updateDoc, runTransaction, serverTimestamp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+import { getFirestore, connectFirestoreEmulator, doc, getDoc, getDocFromServer, setDoc, collection, getDocs, deleteDoc, updateDoc, runTransaction, serverTimestamp, query, where, limit, arrayUnion, FieldPath } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
 import { createLive } from './live.js';
 import { createLig } from './lig.js';
 
@@ -24,9 +25,11 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+// App Store sürümünde (Capacitor) giriş penceresi yoktur; getAuth orada Google'ın penceresini bekleyip takılır.
+const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+const auth = NATIVE ? initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] }) : getAuth(app);
 auth.languageCode = 'tr';
-setPersistence(auth, browserLocalPersistence).catch(() => {});
+if (!NATIVE) setPersistence(auth, browserLocalPersistence).catch(() => {});
 const db = getFirestore(app);
 
 // Yalnızca geliştirme: http://localhost:…/?emu ile yerel Firebase emülatörlerine bağlanır.
@@ -38,6 +41,12 @@ if (location.hostname === 'localhost' && new URLSearchParams(location.search).ha
 // Davet bağlantısı (?oda=KOD): kodu sakla, adres çubuğundan kaldır; giriş ve ilk açılış bitince katılınır.
 {
   const u = new URL(location.href), c = u.searchParams.get('oda');
+  const o = u.searchParams.get('ortak');
+  if (o) {
+    sessionStorage.setItem('tt_ortak', o);
+    u.searchParams.delete('ortak'); u.hash = 'seri';
+    history.replaceState(null, '', u.pathname + u.search + u.hash);
+  }
   if (c) {
     sessionStorage.setItem('tt_oda', c);
     u.searchParams.delete('oda'); u.hash = 'canli';
@@ -99,7 +108,7 @@ ${reg && KS.CUR !== 'onb' ? '<input id="fbName" class="search" style="padding-le
 ${KS.rizaRow()}
 <p id="fbErr" role="alert" hidden style="color:var(--no);font-weight:700;font-size:14px;margin:0"></p>
 <button class="btn pri wide" data-act="${reg ? 'fbsignup' : 'fblogin'}">${reg ? 'Hesap aç' : 'Giriş yap'}</button>
-<button class="btn wide" data-act="fbgoogle">Google ile devam et</button>
+${KS.nat ? '' : '<button class="btn wide" data-act="fbgoogle">Google ile devam et</button>'}
 ${reg ? '' : '<button class="btn wide" data-act="fbreset" style="box-shadow:none;background:none;min-height:36px">Şifremi unuttum</button>'}
 <button class="btn wide" data-act="fbmode" data-m="${reg ? 'giris' : 'kayit'}" style="box-shadow:none;background:none;min-height:36px">${reg ? 'Zaten hesabın var mı? Giriş yap' : 'Hesabın yok mu? Hesap aç'}</button>
 </form>`);
@@ -160,7 +169,7 @@ ${hasPass(u) ? '<input id="fbPass" class="search" style="padding-left:16px;backg
       if (hasPass(u)) await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, val('fbPass')));
       else await reauthenticateWithPopup(u, new GoogleAuthProvider());
       KS.hesapSil(0); // bundan sonra hesaba bir şey yazılmaz
-      await Promise.all([KS.lig.quit(), live.sweep(true)]);
+      await Promise.all([KS.lig.quit(), live.sweep(true), ortQuit(u.uid)]);
       for (const k of PARTS) await deleteDoc(part(u.uid, k)).catch(e => { if (e.code !== 'permission-denied') throw e; });
       await deleteUser(u);
       KS.hesapSil(1); KS.closeSheet(); KS.toast('Hesabın silindi'); refresh();
@@ -261,7 +270,47 @@ const indNew = (h, x, pf) => asOwner(async () => { if ((await getDoc(indRef(h)))
 const indSet = (h, a, pf) => asOwner(() => updateDoc(indRef(h), { a }), pf);
 const indDel = (h, pf) => asOwner(() => deleteDoc(indRef(h)), pf);
 
-const FB = { ready: true, accountHTML, act, render, auth, sendCfg, kodBak, kodAl, kodSil, indBak, indAl, indList, indNew, indSet, indDel, login: () => openSheet('giris'), out: () => act.fbout(), get user() { return user; } };
+/* ---------- arkadaşla ortak seri: ortak/{kod} = { u: [iki kişinin hesabı], m: { uid: { n, a, d, c } }, t: birleştikleri gün } ----------
+   Ortak seri burada tutulmaz: her telefon iki satırdan kendisi hesaplar (index.html, 05h_ortak.js). Dönen r: 'ok' | 'login' | 'yok' | 'dolu' | 'ben' | 'rules' | 'net' */
+const ortRef = k => doc(db, 'ortak', k), ortMe = () => new FieldPath('m', user.uid);
+async function ort(fn) {
+  if (!user) return { r: 'login' };
+  if (navigator.onLine === false) return { r: 'net' };
+  try { return { r: 'ok', ...(await inTime(fn(user.uid))) }; } catch (e) { return { r: why(e) }; }
+}
+const ortList = () => ort(async u => ({ l: (await getDocs(query(collection(db, 'ortak'), where('u', 'array-contains', u), limit(20)))).docs.map(s => ({ k: s.id, ...s.data() })) }));
+const ortNew = (k, row) => ort(async u => { await setDoc(ortRef(k), { u: [u], m: { [u]: row }, t: 0 }); });
+const ortBak = k => ort(async u => { const s = await getDoc(ortRef(k)); if (!s.exists()) return { r: 'yok' }; const d = s.data(); return { r: d.u.includes(u) ? 'ben' : d.u.length > 1 ? 'dolu' : 'ok', d }; });
+const ortGir = (k, row, t) => ort(async () => { await updateDoc(ortRef(k), 'u', arrayUnion(user.uid), ortMe(), row, 't', t); });
+const ortYaz = (ks, row) => ort(async () => { await Promise.all(ks.map(k => updateDoc(ortRef(k), ortMe(), row).catch(e => { if (e.code !== 'not-found' && e.code !== 'permission-denied') throw e; }))); });
+const ortSil = k => ort(async () => { await deleteDoc(ortRef(k)); });
+async function ortQuit(u) {
+  const s = await getDocs(query(collection(db, 'ortak'), where('u', 'array-contains', u), limit(20))).catch(e => { if (e.code !== 'permission-denied') throw e; });
+  if (s) await Promise.all(s.docs.map(d => deleteDoc(d.ref)));
+}
+
+/* ---------- kapalı telefona bildirim: bildirim/{adresin özeti} ----------
+   Liste, uygulama kapanırken yazılır; bu yüzden sayfa gittikten sonra da tamamlanan düz bir istek kullanılır (keepalive). Hesap gerekmez. */
+const REST = (location.hostname === 'localhost' && new URLSearchParams(location.search).has('emu') ? 'http://localhost:8080' : 'https://firestore.googleapis.com') + `/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/`;
+const hex = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(x => x.toString(16).padStart(2, '0')).join('');
+// { k: göndericinin açık anahtarı ya da '', t: son çalıştığı an ya da 0 }; internet yoksa null
+async function bilBak() {
+  try {
+    const [a, b] = await inTime(Promise.all([getDoc(doc(db, 'config', 'push')), getDoc(doc(db, 'config', 'nabiz'))]));
+    return { k: a.exists() ? a.data().k : '', t: b.exists() ? b.data().t : 0 };
+  } catch (e) { return why(e) === 'rules' ? { k: '', t: 0, old: 1 } : null; }
+}
+async function bilYaz(sub, h, l) {
+  const s = sub.toJSON(), now = Date.now(), v = { e: s.endpoint, p: s.keys.p256dh, a: s.keys.auth, l: JSON.stringify(l) }, n = l.find(x => x.t > now);
+  const fields = { n: { integerValue: String(n ? n.t : 0) }, z: { integerValue: String(now) }, t: { integerValue: String(now) } };
+  for (const k in v) fields[k] = { stringValue: v[k] };
+  const r = await fetch(`${REST}bildirim/${h}?key=${firebaseConfig.apiKey}`, { method: 'PATCH', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ fields }) });
+  return r.ok;
+}
+const bilSil = h => fetch(`${REST}bildirim/${h}?key=${firebaseConfig.apiKey}`, { method: 'DELETE', keepalive: true }).then(r => r.ok);
+const bilKey = (x, pf) => asOwner(() => setDoc(doc(db, 'config', 'push'), x), pf);
+
+const FB = { ready: true, ortList, ortNew, ortBak, ortGir, ortYaz, ortSil, bilBak, bilYaz, bilSil, bilKey, hex, accountHTML, act, render, auth, sendCfg, kodBak, kodAl, kodSil, indBak, indAl, indList, indNew, indSet, indDel, login: () => openSheet('giris'), out: () => act.fbout(), get user() { return user; } };
 
 function init(ks) {
   if (started || !ks) return;
@@ -270,10 +319,11 @@ function init(ks) {
   Object.assign(act, live.act);
   KS.FB = FB;
   if (KS.lig) KS.lig.on(createLig({ db, KS, getUser: () => user }));
-  onAuthStateChanged(auth, u => { user = u; refresh(); live.onUser(u); if (KS.lig) KS.lig.user(); KS.hesap(u ? store(u.uid) : null, u && u.uid, u && u.displayName); });
+  onAuthStateChanged(auth, u => { user = u; refresh(); live.onUser(u); if (KS.lig) KS.lig.user(); KS.hesap(u ? store(u.uid) : null, u && u.uid, u && u.displayName); if (KS.ortak) KS.ortak(); });
   addEventListener('hashchange', () => { live.pending(); live.moved(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) readCfg(); });
   readCfg();
+  if (KS.bildirim) KS.bildirim();
   refresh();
 }
 
