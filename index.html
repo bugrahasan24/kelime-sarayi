@@ -1914,9 +1914,9 @@ html.prf .top{display:none}html.prf main{padding-top:0}
 .tp.lv .lvn{display:inline-block;font-size:calc(13.500px*var(--fz,1));letter-spacing:0}
 .tp.lv .xbr{--h:10px;flex:none;width:100%;min-width:0}
 .tp.lv .x2{right:-2px;top:5px;bottom:auto;padding:1px 3px}
-.top-in>.brd9{left:50%;top:0;bottom:auto;margin:0 0 0 calc(var(--d)/-2);width:var(--d);height:calc(var(--d)/2);display:grid;justify-items:center;align-items:start;padding:calc(var(--d)*.12) 0 0;border-radius:0 0 var(--d) var(--d);background:linear-gradient(#ff7563,#ee5140);box-shadow:inset 0 -2px 0 rgb(160 30 20/.22),0 4px 9px -5px rgb(190 50 35/.6);transform-origin:50% 0;transition:transform .1s}
+.top-in>.brd9{left:50%;top:0;bottom:auto;margin:0 0 0 calc(var(--d)/-2);width:var(--d);height:calc(var(--d)*.56);display:grid;justify-items:center;align-content:start;gap:calc(var(--d)*.035);padding:calc(var(--d)*.085) 0 0;border-radius:0 0 50% 50%/0 0 100% 100%;background:var(--card);border:1.500px solid var(--line2);border-top:0;box-shadow:0 4px 9px -5px rgb(80 45 20/.4);transform-origin:50% 0;transition:transform .1s}
 .top-in>.brd9:active{transform:scale(.95)}
-.brd9 svg{display:block;width:calc(var(--d)*.72);height:calc(var(--d)*.138);overflow:visible}.brd9 .a1,.brd9 .a2{fill:#fff}
+.brd9 svg{display:block;width:calc(var(--d)*.74);height:calc(var(--d)*.142);overflow:visible}.brd9 img{display:block;width:calc(var(--d)*.28);height:auto}.brd9 .a1{fill:#f27a68}.brd9 .a2{fill:var(--ink)}
 .tp.fl{right:calc(var(--e) + 58px);width:70px;gap:4px}
 .tp.fl .fw{width:24px;display:grid;justify-items:center}
 .tp.hp{right:var(--e);width:40px;gap:4px;justify-content:flex-end}.tp.hp b{min-width:9px;text-align:right}
@@ -3976,11 +3976,12 @@ function hpNow(){if(hpInf())return HPMAX;const h=S.hp,now=Date.now();if(h.n>=HPM
 function hpLose(){if(hpInf())return;hpNow();if(S.hp.n>=HPMAX)S.hp.t=Date.now();S.hp.n=Math.max(0,S.hp.n-1);touch();$$('.hpc').forEach(p=>{p.textContent=S.hp.n;p.parentElement.dataset.h=S.hp.n;p.parentElement.classList.remove('hit');void p.offsetWidth;p.parentElement.classList.add('hit')})}
 function hpGain(n){if(hpInf())return;hpNow();S.hp.n=Math.min(HPMAX,S.hp.n+n);touch();top()}
 function hpWait(){const ms=Math.max(0,S.hp.t+HPMS-Date.now()),m=Math.max(1,Math.ceil(ms/6e4));return m+' dk'}
-/* a raised heart: dark edge below, light falling from the top left */
-/* with Pro it is bright, from pink to violet, with a small light on it */
+/* a heart like a small balloon: no hard edges, a round body from soft gradients, a shine at the top left, light coming back below */
 /* v = the violet heart of Pro, s = the sign for no limit cut into it */
 const HINF='M12 11.300C10.700 9.500 9.500 8.600 8 8.600a2.700 2.700 0 0 0 0 5.400C9.500 14 10.700 13.100 12 11.300S14.500 8.600 16 8.600a2.700 2.700 0 0 1 0 5.400C14.500 14 13.300 13.100 12 11.300Z';
-let HTID=0;const heart=(v=isPro(),s)=>{const g='ht'+(++HTID),c=v?['#ff8fd0','#ee4fb4','#8b3df0','#6a22b8','#4c1590']:['#ff5674','#fa4467','#e62c54','#b5173d','#a80f36'],p='M12 20.6s-7.6-4.6-9.3-9.4C1.6 8 3.4 4.6 6.8 4.3c2.1-.2 3.9 1 5.2 2.8 1.3-1.8 3.1-3 5.2-2.8 3.4.3 5.2 3.7 4.1 6.9-1.7 4.8-9.3 9.4-9.3 9.4z';return `<svg class="i hrt" viewBox="1 2.600 22 20.400" aria-hidden="true"><defs><linearGradient id="${g}" ${v?'x1=".1" y1="0" x2=".85"':'x1=".3" y1="0" x2=".62"'} y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset=".${v?45:5}" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient></defs><path d="${p}" fill="${c[3]}" transform="translate(0 1.600)"/><path d="${p}" fill="url(#${g})"/><path d="M19.900 10.600c-1.300 3.300-5.300 6.600-7.900 8.400-1.300-.9-3-2.200-4.500-3.700 2.200 1.300 4.600 1.500 6.900.2 2.500-1.400 4.300-3.200 5.500-4.900z" fill="${c[4]}" opacity=".${v?16:28}"/>${v&&!s?'<ellipse cx="7.300" cy="7.700" rx="2.300" ry="1.400" transform="rotate(-32 7.300 7.700)" fill="#fff" opacity=".55"/>':''}${s?`<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${HINF}" stroke="#fff" stroke-width="1.150" opacity=".8" transform="translate(.15 .7)"/><path d="${HINF}" stroke="${v?'#4b118c':'#7d0c2b'}" stroke-width="1.250"/></g>`:''}</svg>`};
+const HTP='M12 19.100C8.900 17.200 4.700 14.200 3.700 10.700 2.900 7.500 4.900 5.400 7.400 5.400 9.400 5.400 11 6.500 12 8.200 13 6.500 14.600 5.400 16.600 5.400 19.100 5.400 21.100 7.500 20.300 10.700 19.300 14.200 15.100 17.200 12 19.100Z';
+let HTID=0;const heart=(v=isPro(),s)=>{const g='ht'+(++HTID),c=v?['#ffb3e2','#f45fbf','#a043ee','#5f1fb0']:['#ff98a9','#ff4d6d','#e5234f','#a90d38'],b=`stroke-width="2.600" stroke-linejoin="round"`,U='gradientUnits="userSpaceOnUse"';
+ return `<svg class="i hrt" viewBox="1 2.600 22 20.400" aria-hidden="true"><defs><radialGradient id="${g}" ${U} cx="8" cy="7.500" r="15.500"><stop offset="0" stop-color="${c[0]}"/><stop offset=".34" stop-color="${c[1]}"/><stop offset=".74" stop-color="${c[2]}"/><stop offset="1" stop-color="${c[3]}"/></radialGradient><radialGradient id="${g}s"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><path d="${HTP}" fill="url(#${g})" stroke="url(#${g})" ${b}/><ellipse cx="15.600" cy="15" rx="4.200" ry="1.300" transform="rotate(-42 15.600 15)" fill="url(#${g}s)" opacity=".32"/><ellipse cx="7" cy="${s?6.7:7.6}" rx="${s?3:3.3}" ry="${s?1.6:2.2}" transform="rotate(-28 7 7.200)" fill="url(#${g}s)"/>${s?`<g fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 .5)"><path d="${HINF}" stroke="#fff" stroke-width="1.150" opacity=".8" transform="translate(.15 .7)"/><path d="${HINF}" stroke="${v?'#4b118c':'#7d0c2b'}" stroke-width="1.250"/></g>`:''}</svg>`};
 /* the number in data-h sets how the heart beats: lively with five, slower and paler with every one that is lost */
 function hpPill(){const n=hpNow(),z=hpInf();return `<button class="tp hp${!z&&!n?' zero':''}${isPro()?' pro':''}${z?' inf':''}" data-h="${z?'':n}" data-act="hpinfo" aria-label="Can: ${z?'sınırsız':n}">${heart(isPro(),z)}${z?'':`<b class="hpc">${n}</b>`}</button>`}
 /* a review of five words or a good quick test brings one heart back; without the two (the owner closed them) the only way is to wait */
@@ -4159,7 +4160,7 @@ function lvInfo(){SH=null;const l=lvMe(),w=(i,t,n,x)=>`<div><span class="ti ${t}
  <div class="btns"><button class="btn pri wide" data-act="lvplay">${ic('play')}Derse başla</button></div>`)}
 /* the name of the app, drawn: Tilo in coral, Talk in the colour of the text */
 const ADP=['M329 10Q277 10 249 -18Q221 -47 221 -99V-531H85Q42 -531 20 -554Q-3 -576 -3 -618Q-3 -660 20 -682Q42 -705 85 -705H572Q615 -705 638 -682Q660 -660 660 -618Q660 -576 638 -554Q615 -531 572 -531H436V-99Q436 -47 409 -18Q382 10 329 10ZM809 10Q759 10 732 -19Q705 -48 705 -103V-391Q705 -446 732 -475Q759 -504 809 -504Q859 -504 886 -475Q913 -446 913 -391V-103Q913 -48 886 -19Q860 10 809 10ZM809 -562Q754 -562 725 -587Q696 -612 696 -659Q696 -706 725 -731Q754 -756 809 -756Q864 -756 893 -731Q922 -706 922 -659Q922 -612 893 -587Q864 -562 809 -562ZM1196 12Q1092 12 1044 -42Q997 -96 997 -207V-610Q997 -661 1024 -688Q1051 -715 1101 -715Q1151 -715 1178 -688Q1205 -661 1205 -610V-212Q1205 -181 1217 -167Q1229 -153 1244 -153Q1251 -153 1259 -155Q1267 -157 1276 -157Q1296 -157 1306 -142Q1316 -127 1316 -80Q1316 -40 1300 -20Q1284 -1 1252 6Q1245 7 1228 10Q1210 12 1196 12ZM1621 12Q1536 12 1472 -19Q1408 -50 1372 -108Q1337 -167 1337 -247Q1337 -307 1357 -355Q1377 -403 1414 -437Q1452 -471 1504 -488Q1557 -506 1621 -506Q1707 -506 1770 -475Q1834 -444 1870 -386Q1905 -328 1905 -247Q1905 -187 1885 -139Q1865 -91 1828 -57Q1790 -23 1738 -6Q1685 12 1621 12ZM1621 -140Q1643 -140 1660 -150Q1676 -161 1686 -184Q1696 -208 1696 -247Q1696 -306 1674 -330Q1653 -354 1621 -354Q1600 -354 1583 -344Q1566 -333 1556 -310Q1546 -287 1546 -247Q1546 -188 1568 -164Q1589 -140 1621 -140Z','M2256 10Q2204 10 2176 -18Q2148 -47 2148 -99V-531H2012Q1969 -531 1946 -554Q1924 -576 1924 -618Q1924 -660 1946 -682Q1969 -705 2012 -705H2499Q2542 -705 2564 -682Q2587 -660 2587 -618Q2587 -576 2564 -554Q2542 -531 2499 -531H2363V-99Q2363 -47 2336 -18Q2309 10 2256 10ZM2743 12Q2684 12 2639 -10Q2594 -31 2569 -68Q2544 -106 2544 -154Q2544 -208 2572 -239Q2600 -270 2662 -284Q2724 -297 2825 -297H2883V-206H2824Q2798 -206 2780 -200Q2761 -195 2751 -186Q2741 -176 2741 -162Q2741 -144 2754 -132Q2766 -121 2792 -121Q2812 -121 2828 -130Q2844 -138 2854 -154Q2864 -169 2864 -190V-306Q2864 -335 2848 -346Q2832 -356 2791 -356Q2769 -356 2742 -352Q2714 -347 2676 -335Q2645 -325 2623 -334Q2601 -342 2590 -361Q2578 -380 2578 -403Q2579 -426 2594 -446Q2609 -467 2640 -478Q2688 -495 2728 -500Q2768 -506 2801 -506Q2889 -506 2946 -482Q3003 -457 3032 -406Q3060 -355 3060 -276V-95Q3060 -44 3036 -17Q3011 10 2964 10Q2917 10 2892 -17Q2867 -44 2867 -95V-108L2872 -87Q2868 -57 2851 -35Q2834 -13 2806 0Q2779 12 2743 12ZM3341 12Q3237 12 3190 -42Q3142 -96 3142 -207V-610Q3142 -661 3169 -688Q3196 -715 3246 -715Q3296 -715 3323 -688Q3350 -661 3350 -610V-212Q3350 -181 3362 -167Q3374 -153 3389 -153Q3396 -153 3404 -155Q3412 -157 3421 -157Q3441 -157 3451 -142Q3461 -127 3461 -80Q3461 -40 3445 -20Q3429 -1 3397 6Q3390 7 3372 10Q3355 12 3341 12ZM3606 10Q3556 10 3529 -17Q3502 -44 3502 -95V-610Q3502 -661 3529 -688Q3556 -715 3606 -715Q3656 -715 3683 -688Q3710 -661 3710 -610V-302H3712L3811 -435Q3838 -471 3864 -488Q3889 -504 3932 -504Q3975 -504 3998 -483Q4022 -462 4024 -430Q4025 -399 4000 -367L3892 -227V-295L4015 -120Q4039 -87 4034 -57Q4029 -27 4004 -8Q3978 10 3939 10Q3892 10 3864 -6Q3836 -23 3810 -60L3712 -198H3710V-95Q3710 10 3606 10Z'],
- brand=()=>`<button class="brd9" data-act="brd" aria-label="TiloTalk, ana sayfa"><svg viewBox="-3 -760 4038 775" aria-hidden="true"><path class="a1" d="${ADP[0]}"/><path class="a2" d="${ADP[1]}"/></svg></button>`;
+ brand=()=>`<button class="brd9" data-act="brd" aria-label="TiloTalk, ana sayfa"><svg viewBox="-3 -760 4038 775" aria-hidden="true"><path class="a1" d="${ADP[0]}"/><path class="a2" d="${ADP[1]}"/></svg><img src="img/arma.webp" alt="" draggable="false"></button>`;
 
 /* ---------- grammar lessons: swipe pages from gram.json, then a quiz (gaps with choices, gaps to type, multiple choice) ---------- */
 let GM=null,GMP=null;const GQN=20;
@@ -4407,19 +4408,20 @@ function exTag(q,l){const t=q.gt&&GR.find(x=>x.id===q.gt);q.ex=1;q.tag=`<b class
 function exLevel(l,used){return[exWord(l,used),exMean(l,used,1),exGram(l,used),exWord(l,used,1),exSit(l,used),exGram(l,used),exWord(l,used),exMean(l,used)]}
 
 /* ---------- streak flame: one flame that takes another colour with time and grows by a hair ----------
-   d = days, a/b = body (top, bottom), i = inner flame, c = core, h = soft ground behind the days of a full week */
-const FLP='M38 12c1 12 16 18 16 34a18 18 0 0 1-36 0c0-9 5-14 7-22 3 3 5 6 6 9 5-5 8-12 7-21z';
+   d = days, a/b = body (top, bottom), i = shine and rim of the inner flame, c = core, e = far edge of the round body, h = soft ground behind the days of a full week */
+const FLP='M39 15.200C41.500 24.500 51.500 30.500 51.500 46A15.500 15.500 0 0 1 20.500 46C20.500 38 24.200 33 25.500 26 28.800 28 31 30.800 32 34.200 35.200 29.500 36.500 22.500 35.800 15.800 36.200 13.800 38.300 13.500 39 15.200Z';
 const FLM=[
- {d:1,h:'#ffe3b8',a:'#ffbe3d',b:'#ff8418',i:'#ffe08a',c:'#fffdf0'},
- {d:7,h:'#ffd3b0',a:'#ff9a3c',b:'#ff5f0f',i:'#ffc36b',c:'#fff6dd'},
- {d:30,h:'#ffc9c2',a:'#ff6a55',b:'#e01f2d',i:'#ffab7d',c:'#fff0dc'},
- {d:90,h:'#ffd0e6',a:'#ff8fc6',b:'#ee2f8c',i:'#ffc4de',c:'#fff4f9'},
- {d:180,h:'#e2d0ff',a:'#b98bff',b:'#7431e6',i:'#dcc4ff',c:'#f9f4ff'},
- {d:365,h:'#c6ecff',a:'#54dcff',b:'#1467ff',i:'#b4f1ff',c:'#f6feff'}];
+ {d:1,h:'#ffe3b8',a:'#ffbe3d',b:'#ff8418',i:'#ffe08a',c:'#fffdf0',e:'#e2590c'},
+ {d:7,h:'#ffd3b0',a:'#ff9a3c',b:'#ff5f0f',i:'#ffc36b',c:'#fff6dd',e:'#cf3d00'},
+ {d:30,h:'#ffc9c2',a:'#ff6a55',b:'#e01f2d',i:'#ffab7d',c:'#fff0dc',e:'#a80d22'},
+ {d:90,h:'#ffd0e6',a:'#ff8fc6',b:'#ee2f8c',i:'#ffc4de',c:'#fff4f9',e:'#b81467'},
+ {d:180,h:'#e2d0ff',a:'#b98bff',b:'#7431e6',i:'#dcc4ff',c:'#f9f4ff',e:'#4d15b0'},
+ {d:365,h:'#c6ecff',a:'#54dcff',b:'#1467ff',i:'#b4f1ff',c:'#f6feff',e:'#0a3fc4'}];
 const flStage=n=>{let k=0;FLM.forEach((f,i)=>{if(n>=f.d)k=i});return k};
 let FLID=0;
 function flame(k,cls=''){const f=FLM[k],id='fl'+(++FLID);
- return `<svg class="flm ${cls}" viewBox="15 9 42 56" style="--k:${k}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${f.a}"/><stop offset="1" stop-color="${f.b}"/></linearGradient></defs><g class="flb"><path d="${FLP}" fill="url(#${id})"/><g class="fli"><path d="${FLP}" fill="${f.i}" transform="translate(36 61) scale(.56) translate(-36 -64)"/><path d="M36 42c4 5 7 8 7 12a7 7 0 0 1-14 0c0-4 3-7 7-12z" fill="${f.c}"/></g></g></svg>`}
+ const U='gradientUnits="userSpaceOnUse"';
+ return `<svg class="flm ${cls}" viewBox="15 9 42 56" style="--k:${k}" aria-hidden="true"><defs><radialGradient id="${id}" ${U} cx="30" cy="36" r="33"><stop offset="0" stop-color="${f.i}"/><stop offset=".3" stop-color="${f.a}"/><stop offset=".78" stop-color="${f.b}"/><stop offset="1" stop-color="${f.e}"/></radialGradient><radialGradient id="${id}i" ${U} cx="34" cy="50" r="13"><stop offset="0" stop-color="${f.c}"/><stop offset=".55" stop-color="${f.c}"/><stop offset="1" stop-color="${f.i}"/></radialGradient><radialGradient id="${id}s"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><g class="flb"><path d="${FLP}" fill="url(#${id})" stroke="url(#${id})" stroke-width="5" stroke-linejoin="round"/><ellipse cx="24" cy="39" rx="3" ry="6.500" transform="rotate(20 24 39)" fill="url(#${id}s)"/><g class="fli"><path d="M36.500 41C37.500 45.500 43.500 47.500 43.500 53.500A7.500 7.500 0 0 1 28.500 53.500C28.500 48 34.500 46.500 36.500 41Z" fill="url(#${id}i)" stroke="url(#${id}i)" stroke-width="2.500" stroke-linejoin="round"/></g></g></svg>`}
 /*UI*/
 const flV=k=>`--fa:${FLM[k].a};--fb:${FLM[k].b}`;
 const flPill=()=>{const n=streak(),k=flStage(n);return `<button class="tp fl k${k}${n?'':' off'}${chReady()?' gift':''}" style="${flV(k)}" data-act="seri" aria-label="Günlük serin ${n} gün, ayrıntıları aç"><span class="fw">${flame(k)}</span><b>${n}</b></button>`};
@@ -5766,7 +5768,7 @@ function proHold(a,run){const c=cfg().pop,g=G;if(!g||g.po9||!PRGO.has(a)||!c.on|
  proSheet(n?prEndK():'');SHN=()=>{if(G===g)run()};return true}
 /* reading is a quest only while there is a book left to read */
 const readOk=()=>{if(dqToday().c.read>0)return true;const all=isPro()||!cfg().p.kitap,dn=Object.keys(S.books).filter(id=>S.books[id]&&S.books[id].d&&(all||cfg().bk.includes(id))).length;return dn<(all?BKT:cfg().bk.length)};
-const VER='57';
+const VER='58';
 
 /* ---------- the owner's page (#sahip): what belongs to Pro, the prices, the offer window ----------
    a switch that is on means "only in Pro". Every change works at once on this device; "Herkese gönder" puts it on the server (fb.js),
