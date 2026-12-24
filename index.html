@@ -1031,12 +1031,7 @@ html.kbd .qp{min-height:80px;padding:10px 14px}
 
 /* ================= top bar: symbol and value side by side, no frames ================= */
 .top{box-shadow:none}
-.top::after{content:"";position:absolute;left:0;right:0;top:100%;height:9px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
 :root{--tb:60px}
-/* picture and name, then level, streak and hearts with the same space (--tg) between them. Everything has its own fixed or natural width and the level bar takes what is left, so growing numbers only shorten the bar; below 28px it stops and the name gets a little smaller.
-   The name needs a real width: Safari takes the intrinsic width of its drawing for the box around it, whatever flex-basis says */
-.top-in{--tg:15px;height:var(--tb);justify-content:space-between;gap:var(--tg);padding:0 14px}
-.tl9{display:flex;align-items:center;gap:8px;flex:0 1 auto;min-width:0}
 .av9{flex:none;width:42px;height:42px;border-radius:50%;padding:0;background:var(--col);box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--line2);transition:transform .1s}.av9:active{transform:scale(.94)}
 .av9>*{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}.av9>.avnone{display:grid}
 .av9.on{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--co)}.av9.pro{box-shadow:0 0 0 2px var(--card),0 0 0 4px #a35bea}
@@ -1046,8 +1041,6 @@ html.kbd .qp{min-height:80px;padding:10px 14px}
 .tp b{font-size:calc(16px*var(--fz,1));font-weight:900;line-height:1;letter-spacing:-.2px;color:var(--ink);white-space:nowrap}
 .tp b{font-size:calc(16.500px*var(--fz,1))}
 /* emblem and name */
-.brd9{display:flex;align-items:center;flex:0 1 auto;min-width:0;width:clamp(62px,20.6vw,84px);height:46px;transition:transform .1s}.brd9:active{transform:scale(.96)}
-.brd9 svg{display:block;width:100%;height:auto;overflow:visible}.brd9 .a1{fill:#ff6f61}.brd9 .a2{fill:var(--ink)}
 /* level: the emblem lies over the beginning of the bar, --o = how much of the bar it covers */
 .lve{display:block;flex:none;width:28px;height:auto;aspect-ratio:312/367;overflow:visible}.lve path{stroke-linejoin:round}.lve .e0,.lve .e1{stroke-width:6}
 .lve .e0{fill:#0b6352;stroke:#0b6352}.lve .e1{fill:#2cc4a2;stroke:#2cc4a2}.lve .e2{fill:#5fe3c5;stroke:none;opacity:.55}.lve .e3{fill:#0e8d74;stroke:#0e8d74;stroke-width:2.500}
@@ -1343,8 +1336,6 @@ html.onres.tson .toasts{top:calc(92px + env(safe-area-inset-top))}
 @media(max-width:374px){.lvrs .lkt{font-size:0;gap:0}.lvrs .lvr .tx small{font-size:calc(11px*var(--fz,1));letter-spacing:-.1px}.lvrs .btn.sm{padding-left:12px;padding-right:12px}}.lvrs .btn.sm{padding-top:7px;padding-bottom:7px}
 .ach9 .hole{width:66px;height:56px;margin:5px 0;background-size:500% 200%}.achbig.hole{width:170px;height:143px;filter:none}
 
-@media(max-width:380px){.top-in{--tg:13px;padding:0 12px}.tp{gap:5px}.tl9{gap:7px}}
-@media(max-width:350px){.top-in{--tg:11px;padding:0 10px}.tl9{gap:6px}.av9{width:38px;height:38px}.tp{gap:3px}.tp b{font-size:calc(15px*var(--fz,1))}.tp.lv .lvq{gap:5px}.tp.lv .xbr{--h:10px}.tp .fw .flm{height:calc(26px + var(--k,0)*.6px)}.tp .hrt{width:25px;height:23px}}
 /* sentences | idioms */
 .pseg{margin-bottom:12px}.pseg+.card .btn{white-space:nowrap;flex:none}
 #otb h3.h2{justify-content:flex-start}#otb h3.h2 small{margin-left:auto}
@@ -1908,6 +1899,30 @@ html.prf .top{display:none}html.prf main{padding-top:0}
 @media(max-width:380px){.plg{font-size:min(calc(13px*var(--fz,1)),13px)}}
 @media(max-width:350px){.plg{font-size:min(calc(12px*var(--fz,1)),12px)}.thm{gap:7px;padding:9px}.thm button{padding:7px;font-size:min(calc(16px*var(--fz,1)),15px)}}
 @media(max-width:380px){.fzb9{left:auto;right:6px;transform:none}.fzb9 button{width:36px}.fzb9 span{min-width:78px}}
+
+/* ================= v57: top bar with fixed places =================
+   --a picture, --l level, --d half disc of the name, --f place of the streak (four digits), --h place of the hearts, --e edge */
+.top{box-shadow:none;border-bottom:1.500px solid var(--line2)}
+.top-in{--a:42px;--l:72px;--d:86px;--e:12px;position:relative;height:calc(var(--tb) - 1.500px);display:block;padding:0}
+.top-in>*{position:absolute;top:0;bottom:0;margin:auto 0}
+/* below the clock of the phone the half disc hangs from a line of its own */
+.top::before{content:"";position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) - 1.500px);height:min(1.500px,env(safe-area-inset-top));background:var(--line2)}
+.top-in>.av9{left:var(--e)}
+.tp.lv{left:calc(var(--e) + var(--a) + 9px);width:var(--l);max-width:none;min-width:0;height:44px}
+.tp.lv .lvq{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:5px;width:100%}
+.lvk{text-align:left;font-size:calc(12px*var(--fz,1));font-weight:900;line-height:1;letter-spacing:.3px;color:#0f8a70;white-space:nowrap}:root[data-theme=night] .lvk{color:#5fe3c5}
+.tp.lv .lvn{display:inline-block;font-size:calc(13.500px*var(--fz,1));letter-spacing:0}
+.tp.lv .xbr{--h:10px;flex:none;width:100%;min-width:0}
+.tp.lv .x2{right:-2px;top:5px;bottom:auto;padding:1px 3px}
+.top-in>.brd9{left:50%;top:0;bottom:auto;margin:0 0 0 calc(var(--d)/-2);width:var(--d);height:calc(var(--d)/2);display:grid;justify-items:center;align-items:start;padding:calc(var(--d)*.12) 0 0;border-radius:0 0 var(--d) var(--d);background:linear-gradient(#ff7563,#ee5140);box-shadow:inset 0 -2px 0 rgb(160 30 20/.22),0 4px 9px -5px rgb(190 50 35/.6);transform-origin:50% 0;transition:transform .1s}
+.top-in>.brd9:active{transform:scale(.95)}
+.brd9 svg{display:block;width:calc(var(--d)*.72);height:calc(var(--d)*.138);overflow:visible}.brd9 .a1,.brd9 .a2{fill:#fff}
+.tp.fl{right:calc(var(--e) + 58px);width:70px;gap:4px}
+.tp.fl .fw{width:24px;display:grid;justify-items:center}
+.tp.hp{right:var(--e);width:40px;gap:4px;justify-content:flex-end}.tp.hp b{min-width:9px;text-align:right}
+.tp.hp.inf{right:calc(var(--e) - 4px)}.tp.hp.inf .hrt{width:37px;height:34px}
+@media(max-width:380px){.top-in{--l:64px;--d:80px;--e:11px}.tp.lv{left:calc(var(--e) + var(--a) + 8px)}.tp.fl{right:calc(var(--e) + 52px);width:66px}}
+@media(max-width:350px){.top-in{--a:38px;--l:54px;--d:70px;--e:8px}.top-in .av9{width:38px;height:38px}.tp b{font-size:calc(15px*var(--fz,1))}.lvk{font-size:calc(11.500px*var(--fz,1))}.tp.lv .lvn{font-size:calc(12.500px*var(--fz,1))}.tp.lv .x2{right:-9px;font-size:calc(9px*var(--fz,1))}.tp.fl{right:calc(var(--e) + 45px);width:59px;gap:2px}.tp.fl .fw{width:21px}.tp .fw .flm{height:calc(26px + var(--k,0)*.6px)}.tp.hp{width:37px;gap:3px}.tp .hrt{width:25px;height:23px}.tp.hp.inf .hrt{width:33px;height:30px}}
 
 </style>
 </head>
@@ -3546,14 +3561,14 @@ function shield(t,cls='',no=1){const k=Math.min(5,Math.floor(t/3));return `<img 
 const WDN=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
 /* hearts and the minutes until the next one, as shown in the top bar */
 let HPV='';const hpKey=()=>{const n=hpNow();return(n<HPMAX?n+' '+hpWait():n+'')+(hpInf()?'i':'')+(bstOn('x2')?'x':'')+(isPro()?'p':'')};
-/* the learner's picture and the name, then level, streak and hearts with equal spaces between them.
-   A part is only drawn again when something about it has changed, so that the bar can run and the flame and the heart keep moving */
+/* picture and level on the left, streak and hearts on the right, the name on a half disc that hangs from the upper edge in the middle.
+   Every part has its own fixed place and width, so growing numbers move nothing. A part is only drawn again when something about it has changed, so that the bar can run and the flame and the heart keep moving */
 const avBtn=()=>`<button class="av9${isPro()?' pro':''}${TBG[CUR]==='profil'?' on':''}" data-act="go" data-h="profil" aria-label="Profilin">${myAv()}</button>`;
 let TPK={};
 function top(){if(!S)return;const el=$('#topIn');if(!el)return;HPV=hpKey();
- if(!$('.brd9',el)){el.innerHTML=`<div class="tl9"><span></span>${brand()}</div>${lvPill()}<span></span><span></span>`;TPK={}}
+ if(!$('.brd9',el)){el.innerHTML=`<span></span>${lvPill()}${brand()}<span></span><span></span>`;TPK={}}
  const put=(k,e,key,f)=>{if(TPK[k]===key)return;TPK[k]=key;e.outerHTML=f()},n=streak();
- put('av',el.children[0].children[0],[S.prof.img||S.prof.av,isPro(),TBG[CUR]==='profil'].join('|'),avBtn);put('fl',el.children[2],n+'|'+chReady(),flPill);put('hp',el.children[3],HPV,hpPill);lvTop(el.children[1]);
+ put('av',el.children[0],[S.prof.img||S.prof.av,isPro(),TBG[CUR]==='profil'].join('|'),avBtn);put('fl',el.children[3],n+'|'+chReady(),flPill);put('hp',el.children[4],HPV,hpPill);lvTop(el.children[1]);
  if(DKF!==dkFree())renderDock()}
 /* ---------- bottom bar ----------
    Free: Pro stands in the middle and the last two pages wait behind the three dots. With Pro (or while nothing is sold) all five are pages */
@@ -3963,9 +3978,11 @@ function hpGain(n){if(hpInf())return;hpNow();S.hp.n=Math.min(HPMAX,S.hp.n+n);tou
 function hpWait(){const ms=Math.max(0,S.hp.t+HPMS-Date.now()),m=Math.max(1,Math.ceil(ms/6e4));return m+' dk'}
 /* a raised heart: dark edge below, light falling from the top left */
 /* with Pro it is bright, from pink to violet, with a small light on it */
-let HTID=0;const heart=(v=isPro())=>{const g='ht'+(++HTID),c=v?['#ff8fd0','#ee4fb4','#8b3df0','#6a22b8','#4c1590']:['#ff5674','#fa4467','#e62c54','#b5173d','#a80f36'],p='M12 20.6s-7.6-4.6-9.3-9.4C1.6 8 3.4 4.6 6.8 4.3c2.1-.2 3.9 1 5.2 2.8 1.3-1.8 3.1-3 5.2-2.8 3.4.3 5.2 3.7 4.1 6.9-1.7 4.8-9.3 9.4-9.3 9.4z';return `<svg class="i hrt" viewBox="1 2.600 22 20.400" aria-hidden="true"><defs><linearGradient id="${g}" ${v?'x1=".1" y1="0" x2=".85"':'x1=".3" y1="0" x2=".62"'} y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset=".${v?45:5}" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient></defs><path d="${p}" fill="${c[3]}" transform="translate(0 1.600)"/><path d="${p}" fill="url(#${g})"/><path d="M19.900 10.600c-1.300 3.300-5.300 6.600-7.900 8.400-1.300-.9-3-2.200-4.500-3.700 2.200 1.300 4.600 1.500 6.900.2 2.500-1.400 4.300-3.200 5.500-4.900z" fill="${c[4]}" opacity=".${v?16:28}"/>${v?'<ellipse cx="7.300" cy="7.700" rx="2.300" ry="1.400" transform="rotate(-32 7.300 7.700)" fill="#fff" opacity=".55"/>':''}</svg>`};
+/* v = the violet heart of Pro, s = the sign for no limit cut into it */
+const HINF='M12 11.300C10.700 9.500 9.500 8.600 8 8.600a2.700 2.700 0 0 0 0 5.400C9.500 14 10.700 13.100 12 11.300S14.500 8.600 16 8.600a2.700 2.700 0 0 1 0 5.400C14.500 14 13.300 13.100 12 11.300Z';
+let HTID=0;const heart=(v=isPro(),s)=>{const g='ht'+(++HTID),c=v?['#ff8fd0','#ee4fb4','#8b3df0','#6a22b8','#4c1590']:['#ff5674','#fa4467','#e62c54','#b5173d','#a80f36'],p='M12 20.6s-7.6-4.6-9.3-9.4C1.6 8 3.4 4.6 6.8 4.3c2.1-.2 3.9 1 5.2 2.8 1.3-1.8 3.1-3 5.2-2.8 3.4.3 5.2 3.7 4.1 6.9-1.7 4.8-9.3 9.4-9.3 9.4z';return `<svg class="i hrt" viewBox="1 2.600 22 20.400" aria-hidden="true"><defs><linearGradient id="${g}" ${v?'x1=".1" y1="0" x2=".85"':'x1=".3" y1="0" x2=".62"'} y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset=".${v?45:5}" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient></defs><path d="${p}" fill="${c[3]}" transform="translate(0 1.600)"/><path d="${p}" fill="url(#${g})"/><path d="M19.900 10.600c-1.300 3.300-5.300 6.600-7.900 8.400-1.300-.9-3-2.200-4.500-3.700 2.200 1.300 4.600 1.500 6.900.2 2.500-1.400 4.300-3.200 5.500-4.900z" fill="${c[4]}" opacity=".${v?16:28}"/>${v&&!s?'<ellipse cx="7.300" cy="7.700" rx="2.300" ry="1.400" transform="rotate(-32 7.300 7.700)" fill="#fff" opacity=".55"/>':''}${s?`<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${HINF}" stroke="#fff" stroke-width="1.150" opacity=".8" transform="translate(.15 .7)"/><path d="${HINF}" stroke="${v?'#4b118c':'#7d0c2b'}" stroke-width="1.250"/></g>`:''}</svg>`};
 /* the number in data-h sets how the heart beats: lively with five, slower and paler with every one that is lost */
-function hpPill(){const n=hpNow(),z=hpInf();return `<button class="tp hp${!z&&!n?' zero':''}${isPro()?' pro':''}" data-h="${z?'':n}" data-act="hpinfo" aria-label="Can: ${z?'sınırsız':n}">${heart()}<b class="hpc${z?' inf':''}">${z?'∞':n}</b></button>`}
+function hpPill(){const n=hpNow(),z=hpInf();return `<button class="tp hp${!z&&!n?' zero':''}${isPro()?' pro':''}${z?' inf':''}" data-h="${z?'':n}" data-act="hpinfo" aria-label="Can: ${z?'sınırsız':n}">${heart(isPro(),z)}${z?'':`<b class="hpc">${n}</b>`}</button>`}
 /* a review of five words or a good quick test brings one heart back; without the two (the owner closed them) the only way is to wait */
 const HPRV=5,hpRv=()=>!need('tekrar')&&reviewN()>=HPRV,hpBtn=(c='pri')=>hpRv()||quickG()?`<button class="btn ${c} wide" data-act="hprev">${hpRv()?ic('repeat')+'Kelime tekrarı yap · +1 can':ic('target')+'Hızlı test oyna · +1 can'}</button>`:'';
 /* unlimited hearts, offered where hearts matter */
@@ -4125,8 +4142,8 @@ function lvGo(e,a,b){if(e._f)e._f();const r=$('.q1',e),m=$('.lve,.lvn',e),t=$('t
 /* top bar: the bar waits at what was last seen there and runs on as soon as it is in view again, so that nobody misses the rise */
 let LVS=null,LVT=0;
 const lvTx=(l=lvMe())=>`Level ${nTo(l.n+1)} ${fmt(l.left)} XP kaldı`,barOn=()=>!document.hidden&&!$('#boot')&&!IMM.includes(CUR)&&!document.documentElement.classList.contains('full');
-/* in the top bar the level is a plain number in front of its bar: it stays as large as the other numbers, however many digits it gets */
-function lvPill(){if(!LVS)LVS=lvMe();return `<button class="tp lv" data-act="lvinfo"><span class="lvq"><b class="lvn">${LVS.n}</b>${lvBar(LVS.p)}</span></button>`}
+/* in the top bar: LV and the number over the bar, together as high as the middle of the picture; the width is the same on every level */
+function lvPill(){if(!LVS)LVS=lvMe();return `<button class="tp lv" data-act="lvinfo"><span class="lvq"><span class="lvk">LV <b class="lvn">${LVS.n}</b></span>${lvBar(LVS.p)}</span></button>`}
 function lvTop(e){const l=lvMe(),x=bstOn('x2'),m=$('.x2',e);e.setAttribute('aria-label',`Level ${l.n}. ${lvTx(l)}${x?`, iki kat XP ${bstTx('x2')} daha sürüyor`:''}`);if(!!m!==!!x){if(m)m.remove();else e.insertAdjacentHTML('beforeend','<i class="x2">2×</i>')}
  if(LVS.n===l.n&&LVS.p===l.p||!barOn())return;clearTimeout(LVT);LVT=setTimeout(()=>{if(!e.isConnected||!barOn())return;const a=LVS;LVS=lvMe();lvGo($('.lvq',e),a,LVS)},300)}
 /* ---- end of a lesson: what it brought and how far the bar has come. r: gain, a = XP before, b = XP after, re = done again, x2 = the double hour ---- */
@@ -4405,7 +4422,7 @@ function flame(k,cls=''){const f=FLM[k],id='fl'+(++FLID);
  return `<svg class="flm ${cls}" viewBox="15 9 42 56" style="--k:${k}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${f.a}"/><stop offset="1" stop-color="${f.b}"/></linearGradient></defs><g class="flb"><path d="${FLP}" fill="url(#${id})"/><g class="fli"><path d="${FLP}" fill="${f.i}" transform="translate(36 61) scale(.56) translate(-36 -64)"/><path d="M36 42c4 5 7 8 7 12a7 7 0 0 1-14 0c0-4 3-7 7-12z" fill="${f.c}"/></g></g></svg>`}
 /*UI*/
 const flV=k=>`--fa:${FLM[k].a};--fb:${FLM[k].b}`;
-const flPill=()=>{const n=streak(),k=flStage(n);return `<button class="tp fl k${k}${n?'':' off'}${chReady()?' gift':''}" style="${flV(k)}" data-act="seri" aria-label="Günlük serin ${n} gün, ayrıntıları aç"><span class="fw">${flame(k)}</span><b>${fmt(n)}</b></button>`};
+const flPill=()=>{const n=streak(),k=flStage(n);return `<button class="tp fl k${k}${n?'':' off'}${chReady()?' gift':''}" style="${flV(k)}" data-act="seri" aria-label="Günlük serin ${n} gün, ayrıntıları aç"><span class="fw">${flame(k)}</span><b>${n}</b></button>`};
 /* the flame has another colour since the last visit to a normal page: celebrate it there, never in the middle of a lesson */
 function flCheck(){if(!S||!S.onb||IMM.includes(CUR)||!$('#sheet').hidden||$('#bdg'))return;const n=streak(),k=n?flStage(n):0,o=S.fl||0;if(k===o)return;S.fl=k;touch();save();if(k<o)return;
  SH=null;const f=FLM[k];
@@ -5749,7 +5766,7 @@ function proHold(a,run){const c=cfg().pop,g=G;if(!g||g.po9||!PRGO.has(a)||!c.on|
  proSheet(n?prEndK():'');SHN=()=>{if(G===g)run()};return true}
 /* reading is a quest only while there is a book left to read */
 const readOk=()=>{if(dqToday().c.read>0)return true;const all=isPro()||!cfg().p.kitap,dn=Object.keys(S.books).filter(id=>S.books[id]&&S.books[id].d&&(all||cfg().bk.includes(id))).length;return dn<(all?BKT:cfg().bk.length)};
-const VER='56';
+const VER='57';
 
 /* ---------- the owner's page (#sahip): what belongs to Pro, the prices, the offer window ----------
    a switch that is on means "only in Pro". Every change works at once on this device; "Herkese gönder" puts it on the server (fb.js),
