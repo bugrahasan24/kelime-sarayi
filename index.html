@@ -7246,7 +7246,7 @@ let CRT=null;
 async function crtSheet(l){if(!crtDay(l))return;const a=CRT={l,f:null,u:''};SH=null;sheet(`${shX()}<div class="crs"><h2>${l} sertifikan hazır</h2><img id="crI" alt="${l} seviye sertifikası" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">${S.prof.name?'':'<p class="muted">Profilinde adını yazarsan sertifikada görünür.</p>'}<div class="btns"><button class="btn pri wide" id="crS" data-act="crts" hidden>${ic('share')}Paylaş ya da kaydet</button><a class="btn wide" id="crD" download="tilotalk-${l}.png" hidden>Resmi indir</a></div></div>`);
  let b=null;try{b=await crtDraw(l)}catch(e){}const e=$('#crI');if(CRT!==a||!e)return;if(!b){e.remove();toast('Sertifika hazırlanamadı');return}
  a.u=URL.createObjectURL(b);e.src=a.u;let sh=false;try{a.f=new File([b],`tilotalk-${l}.png`,{type:'image/png'});sh=!!(navigator.canShare&&navigator.canShare({files:[a.f]}))}catch(x){}
- if(sh)$('#crS').hidden=false;else{const d=$('#crD');d.href=a.u;d.hidden=false}}
+ if(sh)$('#crS').hidden=false;else if(PWA){const d=$('#crD');d.href=a.u;d.hidden=false}else/* no downloads on the Claude page */e.insertAdjacentHTML('afterend','<p class="muted">Kaydetmek için resme basılı tut.</p>')}
 function crtShare(){if(CRT&&CRT.f)navigator.share({files:[CRT.f],text:`TiloTalk’ta ${CRT.l} seviyesini tamamladım!`}).catch(e=>{if(e&&e.name!=='AbortError')toast('Bu cihazda paylaşılamadı')})}
 /* the line in the window of a level */
 const crtRow=l=>crtDay(l)?`<button class="btn pri wide crb" data-act="crt" data-l="${l}">${ic('trophy')}${l} sertifikanı aç</button>`:lesCount(l)?`<p class="muted crb">Seviye sertifikası için ${lesN(l)-lesCount(l)} kelime dersi kaldı</p>`:'';
