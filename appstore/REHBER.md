@@ -49,7 +49,7 @@ Fiyatlar uygulamadakiyle aynı girilir (Sahip ayarları > Fiyatlar). Mağaza sü
 > • Söylediğini telefonunda dinleyip hangi kelimeyi düzelteceğini gösteren konuşma alıştırmaları
 > • Oyunlar, haftalık lig, rozetler ve arkadaşınla ortak seri
 >
-> TiloTalk Pro: bütün seviyeler, sınırsız can, doğal ses, cümle ve gramer dersleri, sesli kitaplar, çevrimiçi oyunlar ve LGS, YDT, YDS, YÖKDİL, TOEFL, IELTS hazırlığı.
+> TiloTalk Pro: bütün seviyeler, sınırsız can, doğal ses, cümle ve gramer dersleri, sesli kitaplar, phrasal verb’ler ve LGS, YDT, YDS, YÖKDİL, TOEFL, IELTS hazırlığı.
 >
 > Pro bir aboneliktir. İlk 7 gün ücretsizdir. Dönem bitmeden en az 24 saat önce iptal edilmezse yenilenir. Abonelik App Store hesap ayarlarından yönetilir.
 > Kullanım koşulları: https://bugrahasan24.github.io/kelime-sarayi/#belge/kosul
