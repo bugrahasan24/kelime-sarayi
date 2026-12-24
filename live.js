@@ -446,7 +446,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
   // Düelloda sıralama yerine iki kişilik skor çubuğu.
   function vs() {
     const m = mine() || { name: myName(), av: myAv(), score: R.score, k: R.k }, o = opp(), n = R.room.qs.length;
-    const side = (p, right) => `<div style="display:flex;align-items:center;gap:9px;flex:1;min-width:0;${right ? 'flex-direction:row-reverse;text-align:right' : ''}">${av(p ? p.av : -1, 44)}<span style="min-width:0;line-height:1.25"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${KS.esc(p ? p.name : '…')}</b><span style="display:flex;align-items:baseline;gap:6px;${right ? 'flex-direction:row-reverse' : ''}"><b style="font-size:19px;color:var(--am)">${p ? p.score || 0 : 0}</b><small class="muted">${p ? (p.done ? (left(p) ? 'Ayrıldı' : 'Bitirdi') : (p.k || 0) + '/' + n) : ''}</small></span></span></div>`;
+    const side = (p, right) => `<div style="display:flex;align-items:center;gap:9px;flex:1;min-width:0;${right ? 'flex-direction:row-reverse;text-align:right' : ''}">${av(p ? p.av : -1, 44)}<span style="min-width:0;line-height:1.25"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${KS.esc(p ? p.name : '…')}</b><span style="display:flex;align-items:baseline;gap:6px;${right ? 'flex-direction:row-reverse' : ''}"><b style="font-size:calc(19px*var(--fz,1));color:var(--am)">${p ? p.score || 0 : 0}</b><small class="muted">${p ? (p.done ? (left(p) ? 'Ayrıldı' : 'Bitirdi') : (p.k || 0) + '/' + n) : ''}</small></span></span></div>`;
     return `<div class="sr2" style="gap:6px">${side(m, false)}<b class="muted" style="flex:none">VS</b>${side(o, true)}</div>`;
   }
   function paintBoard() { const el = document.getElementById('lsb'); if (el) el.innerHTML = R.room.mode === 'duel' ? vs() : board(3); }
@@ -454,73 +454,73 @@ export function createLive({ db, KS, getUser, openLogin }) {
   function renderDuel() {
     const { ic, esc } = KS;
     const hd = t => `<div class="row" style="margin:2px 0 12px;flex-wrap:nowrap"><button class="ib sm" data-act="${M ? 'dlcancel' : 'go'}" data-h="oyunlar/cevrimici" aria-label="Geri">${ic('back')}</button><h1 class="h1" style="margin:0">${t}</h1></div>`;
-    if (!me()) return `${hd('Rakip bul')}<div class="card" style="text-align:center">${KS.mas('cheer', '')}<h2 style="font-size:21px;font-weight:900;margin-top:6px">Bire bir yarış</h2>
+    if (!me()) return `${hd('Rakip bul')}<div class="card" style="text-align:center">${KS.mas('cheer', '')}<h2 style="font-size:calc(21px*var(--fz,1));font-weight:900;margin-top:6px">Bire bir yarış</h2>
 <p class="muted" style="margin:6px 0 14px">Seninle aynı seviyedeki biriyle eşleşmek için önce giriş yap.</p>
 <div class="btns"><button class="btn pri wide" data-act="fbopen">${ic('user')}Giriş yap ya da hesap aç</button></div></div>`;
     if (M) {
       const sec = Math.floor((Date.now() - M.t0) / 1000);
-      if (M.phase === 'found') return `${hd('Rakip bul')}<div class="card" style="text-align:center">${KS.mas('cheer', 'pop')}<h2 style="font-size:21px;font-weight:900;margin-top:6px">Rakip bulundu!</h2>
+      if (M.phase === 'found') return `${hd('Rakip bul')}<div class="card" style="text-align:center">${KS.mas('cheer', 'pop')}<h2 style="font-size:calc(21px*var(--fz,1));font-weight:900;margin-top:6px">Rakip bulundu!</h2>
 <div style="display:flex;justify-content:center;align-items:center;gap:10px;margin:10px 0">${av(myAv(), 52)}<b class="muted">VS</b>${av(M.opp.av, 52)}</div><p style="font-weight:900;margin:0">${esc(M.opp.name)}</p><p class="muted">Sorular hazırlanıyor…</p></div>`;
       if (!M.tick) M.tick = setInterval(() => { const e = document.getElementById('dlsec'); if (!M) return; if (e) e.textContent = Math.floor((Date.now() - M.t0) / 1000); }, 1000);
-      return `${hd('Rakip bul')}<div class="card" style="text-align:center">${KS.mas('think', 'bob')}<h2 style="font-size:21px;font-weight:900;margin-top:6px">Rakip aranıyor…</h2>
+      return `${hd('Rakip bul')}<div class="card" style="text-align:center">${KS.mas('think', 'bob')}<h2 style="font-size:calc(21px*var(--fz,1));font-weight:900;margin-top:6px">Rakip aranıyor…</h2>
 <p class="muted" style="margin:6px 0 2px">${esc(M.level)} seviyesindeki oyuncular aranıyor · <span id="dlsec">${sec}</span> sn</p>
-<p class="muted" style="font-size:13.5px;margin:0 0 14px">Bu sayfada kal; biri bulunduğunda oyun kendiliğinden başlar.</p>
+<p class="muted" style="font-size:calc(13.5px*var(--fz,1));margin:0 0 14px">Bu sayfada kal; biri bulunduğunda oyun kendiliğinden başlar.</p>
 <div class="btns"><button class="btn soft wide" data-act="dlcancel">Aramayı bırak</button></div></div>`;
     }
     if (R && R.room && R.room.mode === 'duel') {
       const r = R.room;
-      if (r.state === 'closed') return `${hd('Rakip bul')}<div class="card" style="text-align:center">${KS.mas('think', '')}<h2 style="font-size:20px;font-weight:900">Rakip ayrıldı</h2><p class="muted" style="margin:6px 0 14px">Yeni bir rakip bulabilirsin.</p><div class="btns"><button class="btn pri wide" data-act="dlfind">${ic('bolt')}Yeni rakip bul</button></div></div>`;
-      if (r.state === 'lobby') { const o = opp(); return `${hd('Rakip bul')}<div class="card" style="text-align:center">${KS.mas('cheer', 'pop')}<h2 style="font-size:21px;font-weight:900;margin-top:6px">Rakip bulundu!</h2>
+      if (r.state === 'closed') return `${hd('Rakip bul')}<div class="card" style="text-align:center">${KS.mas('think', '')}<h2 style="font-size:calc(20px*var(--fz,1));font-weight:900">Rakip ayrıldı</h2><p class="muted" style="margin:6px 0 14px">Yeni bir rakip bulabilirsin.</p><div class="btns"><button class="btn pri wide" data-act="dlfind">${ic('bolt')}Yeni rakip bul</button></div></div>`;
+      if (r.state === 'lobby') { const o = opp(); return `${hd('Rakip bul')}<div class="card" style="text-align:center">${KS.mas('cheer', 'pop')}<h2 style="font-size:calc(21px*var(--fz,1));font-weight:900;margin-top:6px">Rakip bulundu!</h2>
 <div style="display:flex;justify-content:center;align-items:center;gap:10px;margin:10px 0">${av(myAv(), 52)}<b class="muted">VS</b>${av(o ? o.av : -1, 52)}</div><p style="font-weight:900;margin:0">${esc(o ? o.name : r.hostName || '')}</p><p class="muted">Oyun başlıyor…</p></div>`; }
     }
     if (R && R.room) return null; // oyun ve sonuç: ortak görünüm
     const cl = DL || KS.curLevel();
-    return `${hd('Rakip bul')}<div class="card" style="text-align:center">${KS.mas('cheer', '')}<h2 style="font-size:21px;font-weight:900;margin-top:6px">Bire bir yarış</h2>
+    return `${hd('Rakip bul')}<div class="card" style="text-align:center">${KS.mas('cheer', '')}<h2 style="font-size:calc(21px*var(--fz,1));font-weight:900;margin-top:6px">Bire bir yarış</h2>
 <p class="muted" style="margin:6px 0 4px">Çevrimiçi biriyle eşleş. Rakibin seninle aynı seviyede olur; ikiniz de aynı ${DN} şıklı soruyu çözersiniz: kelime, cümle ve gramer karışık. Her soru için ${DQT / 1000} saniyen var.</p>
-<p class="muted" style="font-size:13.5px;font-weight:800;margin:12px 0 8px">Seviye</p>
+<p class="muted" style="font-size:calc(13.5px*var(--fz,1));font-weight:800;margin:12px 0 8px">Seviye</p>
 <div class="chips" style="justify-content:center;margin:0">${KS.L6.map(l => `<button class="chip" data-act="dllvl" data-v="${l}" aria-pressed="${l === cl}">${l}</button>`).join('')}</div>
-<p class="muted" style="font-size:13px;margin:8px 0 14px">${cl === KS.curLevel() ? 'Şu anki seviyen seçili.' : 'Sadece bu seviyeyi seçenlerle eşleşirsin.'}</p>
+<p class="muted" style="font-size:calc(13px*var(--fz,1));margin:8px 0 14px">${cl === KS.curLevel() ? 'Şu anki seviyen seçili.' : 'Sadece bu seviyeyi seçenlerle eşleşirsin.'}</p>
 <div class="btns"><button class="btn pri wide" data-act="dlfind">${ic('bolt')}Rakip bul</button></div></div>`;
   }
 
   function render() {
     const { ic, esc } = KS;
     if (KS.CUR === 'duel') { const d = renderDuel(); if (d != null) return d; }
-    if (!me()) return `${head('Yarışma odası')}<div class="card" style="text-align:center">${KS.mas('cheer', '')}<h2 style="font-size:21px;font-weight:900;margin-top:6px">Arkadaşlarınla yarış</h2>
+    if (!me()) return `${head('Yarışma odası')}<div class="card" style="text-align:center">${KS.mas('cheer', '')}<h2 style="font-size:calc(21px*var(--fz,1));font-weight:900;margin-top:6px">Arkadaşlarınla yarış</h2>
 <p class="muted" style="margin:6px 0 14px">Yarışmak için önce giriş yap. Hesabın yoksa birkaç saniyede açabilirsin.</p>
 <div class="btns"><button class="btn pri wide" data-act="fbopen">${ic('user')}Giriş yap ya da hesap aç</button></div></div>`;
 
     if (!R) {
       const cl = C.lvl || KS.curLevel(), chip = (act, v, on, txt) => `<button class="chip"${act === 'lvtopic' ? ' style="height:auto;min-height:34px;padding:6px 13px;white-space:normal;text-align:left"' : ''} data-act="${act}" data-v="${v}" aria-pressed="${on}">${txt}</button>`;
-      const lab = t => `<p class="muted" style="font-size:13.5px;font-weight:800;margin:12px 0 8px">${t}</p>`;
+      const lab = t => `<p class="muted" style="font-size:calc(13.5px*var(--fz,1));font-weight:800;margin:12px 0 8px">${t}</p>`;
       const tps = C.mode === 'gramer' ? KS.GR().filter(t => t.lv === cl) : [];
       const mins = Math.round(C.n * QTS[C.mode] / 2 / 60000) || 1;
-      return `${head('Yarışma odası')}<div class="card" style="text-align:center">${KS.mas('cheer', '')}<h2 style="font-size:21px;font-weight:900;margin-top:6px">Arkadaşlarınla yarış</h2>
+      return `${head('Yarışma odası')}<div class="card" style="text-align:center">${KS.mas('cheer', '')}<h2 style="font-size:calc(21px*var(--fz,1));font-weight:900;margin-top:6px">Arkadaşlarınla yarış</h2>
 <p class="muted" style="margin:6px 0 4px">Oda kur, bağlantıyı paylaş; 10 kişiye kadar aynı anda aynı soruları çözün. Doğru ve hızlı cevap daha çok XP getirir.</p>
 ${lab('Oyun türü')}<div class="chips" style="justify-content:center;margin:0">${MODES.map(([k, n]) => chip('lvmode', k, k === C.mode, n)).join('')}</div>
 ${lab('Seviye')}<div class="chips" style="justify-content:center;margin:0">${KS.L6.map(l => chip('lvlvl', l, l === cl, l)).join('')}</div>
 ${C.mode === 'gramer' ? `${lab('Gramer konusu')}<div class="chips" style="justify-content:center;margin:0;padding:2px 0 6px;flex-wrap:wrap;max-height:260px;overflow-y:auto">${chip('lvtopic', '', !C.topic, 'Karışık')}${tps.map(t => chip('lvtopic', t.id, t.id === C.topic, esc(plainT(t.t)))).join('')}</div>
-${tps.length ? '' : '<p class="muted" style="font-size:13px;margin:6px 0 0">Bu seviyede gramer konusu yok; başka bir seviye seç.</p>'}
-${C.topic ? '<p class="muted" style="font-size:13px;margin:6px 0 0">Önce seçtiğin konunun soruları gelir, sonra aynı seviyedeki diğer konulardan devam eder.</p>' : ''}` : ''}
+${tps.length ? '' : '<p class="muted" style="font-size:calc(13px*var(--fz,1));margin:6px 0 0">Bu seviyede gramer konusu yok; başka bir seviye seç.</p>'}
+${C.topic ? '<p class="muted" style="font-size:calc(13px*var(--fz,1));margin:6px 0 0">Önce seçtiğin konunun soruları gelir, sonra aynı seviyedeki diğer konulardan devam eder.</p>' : ''}` : ''}
 ${lab('Soru sayısı')}<div class="chips" style="justify-content:center;margin:0">${NS.map(n => chip('lvn', n, n === C.n, n + ' soru')).join('')}</div>
-<p class="muted" style="font-size:13px;margin:8px 0 14px">Soru başına ${QTS[C.mode] / 1000} saniye · yaklaşık ${mins}–${mins * 2} dakika</p>
+<p class="muted" style="font-size:calc(13px*var(--fz,1));margin:8px 0 14px">Soru başına ${QTS[C.mode] / 1000} saniye · yaklaşık ${mins}–${mins * 2} dakika</p>
 <div class="btns"><button class="btn pri wide" data-act="livenew" ${C.mode === 'gramer' && !tps.length ? 'disabled' : ''}>${ic('trophy')}Oda kur</button><button class="btn wide" data-act="livejoin">${ic('link')}Kodla ya da bağlantıyla katıl</button></div></div>`;
     }
 
     const r = R.room;
     if (!r) return `${head('Yarışma odası')}<div class="card" style="text-align:center"><p class="muted">Oda yükleniyor…</p></div>`;
-    if (r.state === 'closed') return `${head('Yarışma odası')}<div class="card" style="text-align:center">${KS.mas('think', '')}<h2 style="font-size:20px;font-weight:900">Oda kapatıldı</h2><p class="muted" style="margin:6px 0 14px">Odayı kuran kişi odadan çıktı.</p><div class="btns"><button class="btn pri wide" data-act="lvreset">Tamam</button></div></div>`;
+    if (r.state === 'closed') return `${head('Yarışma odası')}<div class="card" style="text-align:center">${KS.mas('think', '')}<h2 style="font-size:calc(20px*var(--fz,1));font-weight:900">Oda kapatıldı</h2><p class="muted" style="margin:6px 0 14px">Odayı kuran kişi odadan çıktı.</p><div class="btns"><button class="btn pri wide" data-act="lvreset">Tamam</button></div></div>`;
 
     const host = r.host === me().uid, n = r.qs.length;
     if (r.state === 'lobby') {
       return `${head('Yarışma odası')}<div class="card" style="text-align:center">
-<p class="muted" style="margin:0">Oda kodu · ${esc((MODES.find(m => m[0] === r.mode) || MODES[0])[1])} · ${esc(r.level)} · ${n} soru</p>${r.topic ? `<p class="muted" style="margin:2px 0 0;font-size:13.5px">${esc(r.topic)}</p>` : ''}
-<p style="font-size:40px;font-weight:900;letter-spacing:6px;margin:4px 0 12px">${esc(R.code)}</p>
+<p class="muted" style="margin:0">Oda kodu · ${esc((MODES.find(m => m[0] === r.mode) || MODES[0])[1])} · ${esc(r.level)} · ${n} soru</p>${r.topic ? `<p class="muted" style="margin:2px 0 0;font-size:calc(13.5px*var(--fz,1))">${esc(r.topic)}</p>` : ''}
+<p style="font-size:calc(40px*var(--fz,1));font-weight:900;letter-spacing:6px;margin:4px 0 12px">${esc(R.code)}</p>
 <div class="btns"><button class="btn wide" data-act="lvshare">${ic('link')}Bağlantıyı paylaş</button></div></div>
 <h3 class="h2">Odadakiler (${R.players.length}/${MAX})</h3><div class="grp">${board()}</div>
 <div class="btns" style="margin-top:14px">${host ? `<button class="btn pri wide" data-act="lvstart">${ic('bolt')}Oyunu başlat</button>` : `<p class="muted" style="text-align:center;width:100%">Oyunu ${esc(r.hostName || 'odayı kuran kişi')} başlatacak.</p>`}
 <button class="btn soft wide" data-act="lvleave">${host ? 'Odayı kapat' : 'Odadan çık'}</button></div>
-${host && R.players.length < 2 ? '<p class="muted" style="font-size:13.5px;text-align:center;margin-top:8px">Arkadaşların katılınca burada görünür. İstersen tek başına da başlatabilirsin, ama XP için en az iki kişi gerekir.</p>' : ''}`;
+${host && R.players.length < 2 ? '<p class="muted" style="font-size:calc(13.5px*var(--fz,1));text-align:center;margin-top:8px">Arkadaşların katılınca burada görünür. İstersen tek başına da başlatabilirsin, ama XP için en az iki kişi gerekir.</p>' : ''}`;
     }
 
     // oyun
@@ -534,7 +534,7 @@ ${host && R.players.length < 2 ? '<p class="muted" style="font-size:13.5px;text-
       const big = qd.p.length < 28;
       return `${head(`Soru ${R.k + 1}/${n}`)}
 <div style="height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:-4px 0 10px"><div id="lbar" style="height:100%;width:${q.done ? 0 : left / QT() * 100}%;background:var(--am);transition:width .2s linear"></div></div>
-<div class="qz k-mc"><div class="qp"><p class="q-sent" style="${big ? 'font-size:30px;' : ''}font-weight:900">${esc(qd.p)}</p><p class="q-sub">${esc(qd.s)} · <span id="ltm">${Math.ceil(left / 1000)}</span> sn</p></div><div class="opts">${opts}</div></div>
+<div class="qz k-mc"><div class="qp"><p class="q-sent" style="${big ? 'font-size:calc(30px*var(--fz,1));' : ''}font-weight:900">${esc(qd.p)}</p><p class="q-sub">${esc(qd.s)} · <span id="ltm">${Math.ceil(left / 1000)}</span> sn</p></div><div class="opts">${opts}</div></div>
 ${q.done ? `<p style="text-align:center;font-weight:900;margin:10px 0;color:${q.ok ? 'var(--ok)' : 'var(--no)'}">${q.ok ? `Doğru! +${q.gain}` : q.pick < 0 ? 'Süre doldu' : 'Yanlış'}</p>` : ''}
 <div class="grp" id="lsb" style="margin-top:12px">${r.mode === 'duel' ? vs() : board(3)}</div>`;
     }
@@ -566,11 +566,11 @@ ${xpCard()}
   function joinSheet() {
     const { ic } = KS;
     KS.sheet(`<button class="ib sm sh-x" data-act="closesheet" aria-label="Kapat">${ic('x')}</button>
-<h2 style="font-size:22px;font-weight:900;margin:4px 0 6px">Odaya katıl</h2>
+<h2 style="font-size:calc(22px*var(--fz,1));font-weight:900;margin:4px 0 6px">Odaya katıl</h2>
 <p class="muted" style="margin:0 0 14px">Arkadaşının gönderdiği 6 haneli kodu ya da bağlantıyı yapıştır.</p>
 <form onsubmit="return false" style="display:grid;gap:10px">
 <input id="ljCode" class="search" style="padding-left:16px;background-image:none;text-transform:uppercase;letter-spacing:2px" autocomplete="off" autocapitalize="characters" placeholder="Örn. K7MQ2B" aria-label="Oda kodu">
-<p id="ljErr" role="alert" hidden style="color:var(--no);font-weight:700;font-size:14px;margin:0"></p>
+<p id="ljErr" role="alert" hidden style="color:var(--no);font-weight:700;font-size:calc(14px*var(--fz,1));margin:0"></p>
 <button class="btn pri wide" data-act="lvjoin">Katıl</button></form>`);
     setTimeout(() => { const f = document.getElementById('ljCode'); if (f) f.focus(); }, 60);
   }

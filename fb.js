@@ -192,7 +192,7 @@ function render() { return live ? live.render() : ''; }
 const cfgRef = () => doc(db, 'config', 'pro');
 let cfgAt = 0;
 async function readCfg() {
-  if (!KS.cfgTake || Date.now() - cfgAt < 3 * 36e5) return;
+  if (!KS.cfgTake || Date.now() - cfgAt < 6e5) return;
   cfgAt = Date.now();
   try { const s = await getDoc(cfgRef()); if (s.exists()) KS.cfgTake(s.data().c); } catch (e) { cfgAt = 0; }
   if (KS.kodCheck) KS.kodCheck();
