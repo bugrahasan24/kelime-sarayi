@@ -1033,9 +1033,9 @@ html.kbd .qp{min-height:80px;padding:10px 14px}
 .top{box-shadow:none}
 .top::after{content:"";position:absolute;left:0;right:0;top:100%;height:9px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
 :root{--tb:60px}
-/* the ring stands exactly in the middle: both sides are equally wide */
-.top-in{height:var(--tb);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0;padding:0 14px}
-.tl9{display:flex;align-items:center;gap:8px;min-width:0}.top-in .tp.fl{justify-self:start;margin-left:13px}
+/* picture and name, then level, streak and hearts: the spaces are always equal, whatever the numbers are; when it gets tight the level bar gives way first and the name after it */
+.top-in{height:var(--tb);justify-content:space-between;gap:9px;padding:0 14px}
+.tl9{display:flex;align-items:center;gap:8px;flex:0 1 auto;min-width:0}
 .av9{flex:none;width:46px;height:46px;border-radius:50%;padding:0;background:var(--col);box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--line2);transition:transform .1s}.av9:active{transform:scale(.94)}
 .av9>*{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}.av9>.avnone{display:grid}
 .av9.on{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--co)}.av9.pro{box-shadow:0 0 0 2px var(--card),0 0 0 4px #a35bea}
@@ -1045,15 +1045,20 @@ html.kbd .qp{min-height:80px;padding:10px 14px}
 .tp b{font-size:16px;font-weight:900;line-height:1;letter-spacing:-.2px;color:var(--ink);white-space:nowrap}
 .tp b{font-size:16.500px}
 /* emblem and name */
-.brd9{display:flex;align-items:center;gap:7px;flex:none;height:46px;transition:transform .1s}.brd9:active{transform:scale(.96)}
-.brd9 svg{display:block;width:clamp(66px,23.6vw,98px);height:auto;overflow:visible}.brd9 .a1{fill:#ff6f61}.brd9 .a2{fill:var(--ink)}
-/* level ring */
-.lvq{display:block;overflow:visible}.lvq circle{fill:none;stroke-width:4.600;transform:rotate(-90deg);transform-origin:20px 20px}
-.lvq .q0{stroke:#e4dad0}.lvq .q1,.lvq .q2{stroke:#17a589;stroke-linecap:round;transition:stroke-dasharray .9s cubic-bezier(.3,.7,.3,1)}.lvq .nw{stroke:#6fdcc2}.lvq .z{opacity:0}
-.lvq text{text-anchor:middle;font-family:Nunito,system-ui,sans-serif;font-weight:900;letter-spacing:-.3px;fill:#0f7d68;transform-origin:20px 20px}
-.lvq.up text{animation:lvpop .5s cubic-bezier(.3,1.6,.5,1)}@keyframes lvpop{0%{transform:scale(.5)}60%{transform:scale(1.3)}100%{transform:none}}
-:root[data-theme=night] .lvq .q0{stroke:#3a3341}:root[data-theme=night] :is(.lvq .q1,.lvq .q2){stroke:#3ecfae}:root[data-theme=night] .lvq .nw{stroke:#a4f0dd}:root[data-theme=night] .lvq text{fill:#8df0d8}
-.tp.lv .lvq{width:42px;height:42px}.tp.lv .x2{right:-6px;bottom:1px}
+.brd9{display:flex;align-items:center;flex:0 1 clamp(66px,23.6vw,98px);min-width:0;height:46px;transition:transform .1s}.brd9:active{transform:scale(.96)}
+.brd9 svg{display:block;width:100%;height:auto;overflow:visible}.brd9 .a1{fill:#ff6f61}.brd9 .a2{fill:var(--ink)}
+/* level: the emblem lies over the beginning of the bar, --o = how much of the bar it covers */
+.lve{display:block;flex:none;width:28px;height:auto;aspect-ratio:312/367;overflow:visible}.lve path{stroke-linejoin:round}.lve .e0,.lve .e1{stroke-width:6}
+.lve .e0{fill:#0b6352;stroke:#0b6352}.lve .e1{fill:#2cc4a2;stroke:#2cc4a2}.lve .e2{fill:#5fe3c5;stroke:none;opacity:.55}.lve .e3{fill:#0e8d74;stroke:#0e8d74;stroke-width:2.500}
+.lve text{text-anchor:middle;font-family:Nunito,system-ui,sans-serif;font-weight:900;letter-spacing:-.4px;fill:#fff;transform-origin:20px 20px}
+.lve.up text{animation:lvpop .5s cubic-bezier(.3,1.6,.5,1)}@keyframes lvpop{0%{transform:scale(.5)}60%{transform:scale(1.3)}100%{transform:none}}
+.xbr{--o:0px;--h:13px;position:relative;display:block;height:var(--h);border-radius:99px;background:#e6dbcf;box-shadow:inset 0 1.500px 2px rgb(90 60 30/.2);overflow:hidden}
+.xbr i{position:absolute;left:0;top:0;bottom:0;width:calc(var(--o) + (100% - var(--o))*var(--p));border-radius:99px;background:linear-gradient(#46d9b7,#1cae8f 55%,#149479);transition:width .9s cubic-bezier(.3,.7,.3,1)}
+.xbr i::after{content:"";position:absolute;left:5px;right:5px;top:22%;height:22%;border-radius:9px;background:rgb(255 255 255/.5)}
+.xbr i.nw{background:linear-gradient(#a8f3e0,#6fdcc2)}
+:root[data-theme=night] .xbr{background:#38313f;box-shadow:inset 0 1.500px 2px rgb(0 0 0/.45)}
+.tp.lv{flex:0 99 clamp(70px,23vw,116px);min-width:54px}.tp.lv .lvq{display:flex;align-items:center;width:100%}.tp.lv .lve{position:relative;z-index:1}.tp.lv .xbr{--o:6px;flex:1;min-width:0;margin-left:-8px}
+.tp.lv .x2{right:-3px;bottom:auto;top:3px;z-index:2}
 .tp.hp b{color:#e3264f}
 .tp .hrt{width:27px;height:25px;flex:none;filter:drop-shadow(0 2px 2px rgb(150 12 45/.28))}
 .tp.hp.zero .hrt{filter:grayscale(1) brightness(1.3);opacity:.5}.tp.hp.zero b{color:var(--mut)}.tp.hp.hit{animation:shake .4s}
@@ -1065,7 +1070,7 @@ html.kbd .qp{min-height:80px;padding:10px 14px}
 @keyframes flsw{0%,100%{transform:none}25%{transform:skewX(-2.5deg) scale(.985,1.035)}50%{transform:scale(1.015,.98)}75%{transform:skewX(2.5deg) scale(.985,1.03)}}
 @keyframes flsh{0%,50%,100%{transform:none}25%,75%{transform:scaleX(.86)}}
 .tp.fl.off .flm,.pvi .fw.off .flm{filter:grayscale(1);opacity:.5}.pvi .fw.off::after{display:none}.pvi .fw.off .flb,.pvi .fw.off .fli{animation:none}.tp.fl.off b{color:var(--mut)}.tp.fl.off .fw::after{display:none}.tp.fl.off .flb,.tp.fl.off .fli{animation:none}
-.tp.fl.gift::after{content:"";position:absolute;top:8px;right:-9px;width:8px;height:8px;border-radius:50%;background:var(--co)}
+.tp.fl.gift::after{content:"";position:absolute;top:3px;left:18px;width:8px;height:8px;border-radius:50%;background:var(--co);box-shadow:0 0 0 2px var(--bg)}
 :root[data-theme=night] .tp.hp:not(.zero) b{color:#ff7d95}:root[data-theme=night] .tp.fl:not(.off) b{color:var(--fa)}
 /* ================= streak page ================= */
 html.full .top,html.full .dock{display:none}
@@ -1317,7 +1322,7 @@ html.onres.tson .toasts{top:calc(92px + env(safe-area-inset-top))}
 .pov{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;padding:4px;gap:0}
 .pov button{display:flex;flex-direction:column;align-items:center;min-width:0;padding:11px 2px 10px;border-radius:16px;text-align:center;transition:background .12s}
 .pov button:active{background:var(--card2)}
-.pvi{display:grid;place-items:center;height:40px;margin-bottom:6px}.pvi .shd{--s:31px;max-width:none}.pvi .fw{display:grid;width:34px;height:38px}.pvi .fw svg{width:100%;height:100%}.pvi .lvq{width:39px;height:39px}.pvi .pem{width:34px;height:35px}.pvi .oxe{width:44px;height:44px;margin:-2px 0}.pvi .bl,.pvi .ldc,.pvi .crest{width:44px;height:44px;object-fit:contain;margin:-2px 0}.pvi .lock{filter:grayscale(1);opacity:.4}
+.pvi{display:grid;place-items:center;height:40px;margin-bottom:6px}.pvi .shd{--s:31px;max-width:none}.pvi .fw{display:grid;width:34px;height:38px}.pvi .fw svg{width:100%;height:100%}.pvi .lve{width:31px}.pvi .pem{width:34px;height:35px}.pvi .oxe{width:44px;height:44px;margin:-2px 0}.pvi .bl,.pvi .ldc,.pvi .crest{width:44px;height:44px;object-fit:contain;margin:-2px 0}.pvi .lock{filter:grayscale(1);opacity:.4}
 .pov b{font-size:16px;font-weight:900;line-height:1.15;letter-spacing:-.2px;white-space:nowrap}.pov b i{font-style:normal;font-size:12.5px;font-weight:800;color:var(--mut)}
 .pov small{font-size:12px;font-weight:700;line-height:1.25;color:var(--mut);white-space:nowrap;margin-top:2px}
 /* learnt out of all, the paler part of the bar was only seen */
@@ -1337,7 +1342,7 @@ html.onres.tson .toasts{top:calc(92px + env(safe-area-inset-top))}
 .ach9 .hole{width:66px;height:56px;margin:5px 0;background-size:500% 200%}.achbig.hole{width:170px;height:143px;filter:none}
 
 @media(max-width:380px){.top-in{padding:0 12px}.tp{gap:5px}.tl9{gap:7px}}
-@media(max-width:350px){.top-in{padding:0 10px}.top-in .tp.fl{margin-left:9px}.tl9{gap:6px}.av9{width:42px;height:42px}.tp{gap:3px}.tp b{font-size:15px}.tp.lv .lvq{width:38px;height:38px}.tp .fw .flm{height:calc(26px + var(--k,0)*.6px)}.tp .hrt{width:25px;height:23px}}
+@media(max-width:350px){.top-in{padding:0 10px}.tl9{gap:6px}.av9{width:42px;height:42px}.tp{gap:3px}.tp b{font-size:15px}.tp.lv .lve{width:26px}.tp.lv .xbr{--h:12px}.tp .fw .flm{height:calc(26px + var(--k,0)*.6px)}.tp .hrt{width:25px;height:23px}}
 /* sentences | idioms */
 .pseg{margin-bottom:12px}.pseg+.card .btn{white-space:nowrap;flex:none}
 #otb h3.h2{justify-content:flex-start}#otb h3.h2 small{margin-left:auto}
@@ -1737,14 +1742,14 @@ html.ios .yah{padding-top:calc(24px + env(safe-area-inset-top))}
 /* league table: the unit stays small beside the number */
 .lbr .s small{font-size:11px;font-weight:800;color:var(--mut)}.lbr.me .s small{color:inherit}
 /* what a lesson brought */
-.xpc9{display:flex;align-items:center;gap:16px;width:100%;margin:14px 0 4px;padding:14px 18px 14px 14px;text-align:left}.xpc9 .lvq{width:92px;height:92px;flex:none}.xpc9 .lvq circle{stroke-width:4.200}
-.xpc9>div{min-width:0}.xpc9>div>b{display:flex;align-items:center;gap:8px;font-size:27px;font-weight:900;line-height:1.1;letter-spacing:-.4px;color:#0f7d68}.xpc9 small{display:block;margin-top:4px;font-size:14px;font-weight:700;line-height:1.35;color:var(--mut)}.xpc9 .s2{display:none}.xpc9 .s2 b{display:block;font-size:18px;font-weight:900;color:var(--ink)}
+.xpc9{display:flex;align-items:center;gap:16px;width:100%;margin:14px 0 4px;padding:14px 18px 14px 14px;text-align:left}.xpc9 .lve{width:62px}.xpc9 .xbr{margin-top:8px}
+.xpc9>div{flex:1;min-width:0}.xpc9>div>b{display:flex;align-items:center;gap:8px;font-size:27px;font-weight:900;line-height:1.1;letter-spacing:-.4px;color:#0f7d68}.xpc9 small{display:block;margin-top:4px;font-size:14px;font-weight:700;line-height:1.35;color:var(--mut)}.xpc9 .s2{display:none}.xpc9 .s2 b{display:block;font-size:18px;font-weight:900;color:var(--ink)}
 .xpc9.up .s1{display:none}.xpc9.up .s2{display:block}:root[data-theme=night] .xpc9>div>b{color:#8df0d8}
 .xpc9 .x2,.lvx9 .x2{position:static;box-shadow:none;font-size:13px;font-style:normal;padding:2px 6px}
-/* the sheet behind the ring */
-.lvi9{text-align:center}.lvi9 .lvq{width:124px;height:124px;margin:2px auto 10px}.lvi9 .lvq circle{stroke-width:4}.lvi9 h2{font-size:25px;font-weight:900;margin:0}.lvi9 p{margin:2px 0 0;font-weight:700}.lvx9{display:inline-flex;align-items:center;gap:6px;font-size:14px}
+/* the sheet behind the level */
+.lvi9{text-align:center}.lvi9 .lve{width:86px;margin:0 auto 6px}.lvi9 .xbr{--h:16px;max-width:260px;margin:10px auto 8px}.lvi9 h2{font-size:25px;font-weight:900;margin:0}.lvi9 p{margin:2px 0 0;font-weight:700}.lvx9{display:inline-flex;align-items:center;gap:6px;font-size:14px}
 .lvw9{margin:14px 0 10px;padding:2px 14px;border-radius:20px;background:var(--card2)}.lvw9>div{display:flex;align-items:center;gap:11px;padding:8px 0;font-size:15px;font-weight:800}.lvw9>div+div{border-top:1px solid var(--line)}.lvw9 .ti{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:11px}.lvw9 .ti .i{width:18px;height:18px}.lvw9 b{margin-left:auto;font-weight:900;white-space:nowrap}
-@media(max-width:350px){.lvw9>div{font-size:14px;gap:9px}.xpc9{gap:12px;padding-right:12px}.xpc9 .lvq{width:78px;height:78px}.xpc9>div>b{font-size:23px}}
+@media(max-width:350px){.lvw9>div{font-size:14px;gap:9px}.xpc9{gap:12px;padding-right:12px}.xpc9 .lve{width:52px}.xpc9>div>b{font-size:23px}}
 /* mark of a level that belongs to Pro, only without Pro */
 .pr9{align-self:flex-start;flex:none;padding:5px 10px 4px;border-radius:9px;background:linear-gradient(100deg,#e24fb0,#8b3df0);color:#fff;font-size:12.500px;font-weight:900;letter-spacing:.8px;line-height:1;box-shadow:inset 0 1px 0 rgb(255 255 255/.45),0 2px 6px rgb(60 20 120/.32)}
 .hero9[data-l=C2] .pr9{background:linear-gradient(100deg,#fff,#ecd6ff);color:#6a1fd0}
@@ -1757,9 +1762,9 @@ html.ios .yah{padding-top:calc(24px + env(safe-area-inset-top))}
 /* the levels that belong to Pro: a thin violet frame and the word on its corner */
 .lvrow .pv9{position:relative}
 .lvrow .pv9 em{position:absolute;right:-1px;top:-5px;padding:2px 4px 1.500px;border-radius:6px;background:linear-gradient(100deg,#e24fb0,#8b3df0);color:#fff;font-size:8.500px;font-style:normal;font-weight:900;letter-spacing:.4px;line-height:1.1}
-@media(prefers-reduced-motion:reduce){.tp.hp.pro .hrt,.lvq.up text{animation:none}.lvq circle{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.tp.hp.pro .hrt,.lve.up text{animation:none}.xbr i{transition:none!important}}
 .plr.lk .plw small{margin-left:auto}.plr.lk .plw small+span{margin-left:7px}@media(max-width:374px){.plr.lk .plw small{display:none}.plr.lk .plw small+span{margin-left:auto}}
-@media(max-height:700px){.lvi9 .lvq{width:88px;height:88px;margin-bottom:6px}.lvw9{margin-top:10px}.lvw9>div{padding:5px 0}.lvw9 .ti{width:28px;height:28px}}
+@media(max-height:700px){.lvi9 .lve{width:66px;margin-bottom:2px}.lvw9{margin-top:10px}.lvw9>div{padding:5px 0}.lvw9 .ti{width:28px;height:28px}}
 /* matching: a lower, tighter board that one thumb can reach; the room above it belongs to the score, a little stays free below */
 .mg9{padding-bottom:clamp(6px,calc(var(--ah)*.03),30px)}
 .mg9 .mscr{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(15px,calc(var(--ah)*.02),18px);line-height:1.2;min-height:44px}
@@ -1819,13 +1824,7 @@ html.ios .yah{padding-top:calc(24px + env(safe-area-inset-top))}
 .hero9 .play.pb9 .pi{background:rgb(255 255 255/.24);box-shadow:inset 0 1px 0 rgb(255 255 255/.4)}
 
 /* ---------- v51 ---------- */
-/* hearts on the lesson card. The fewer there are, the slower and paler they beat; the last one only stirs every three seconds */
-.hero9 .hh .grow{min-width:0}
-.hero9 .tp.hp{align-self:flex-start;height:36px;gap:5px;padding:0 11px 0 9px;border-radius:999px;background:rgb(255 255 255/.95);box-shadow:0 3px 0 rgb(0 0 0/.16)}
-.hero9 .tp.hp b,:root[data-theme=night] .hero9 .tp.hp:not(.zero) b{color:#e3264f;font-size:17px}.hero9 .tp.hp.zero b{color:#7d7370}
-.hero9 .tp.hp.pro b.inf,:root[data-theme=night] .hero9 .tp.hp.pro:not(.zero) b.inf{background-image:linear-gradient(100deg,#e23fa6,#8b3df0 80%);font-size:25px}
-.hero9 .tp.hp:not(.pro) b.inf{font-size:25px}
-.hero9 .hlv .pr9{display:inline-block;vertical-align:3px;margin-left:8px;padding:4px 7px 3px;font-size:11px;letter-spacing:.6px}
+/* hearts: the fewer there are, the slower and paler they beat; the last one only stirs every three seconds */
 :is(.tp.hp,.lhp)[data-h] .hrt{transform-origin:50% 60%;animation:hb5 1.35s ease-in-out infinite}
 :is(.tp.hp,.lhp)[data-h="4"] .hrt{animation-duration:1.6s}
 :is(.tp.hp,.lhp)[data-h="3"] .hrt{animation:hb3 2s ease-in-out infinite}
@@ -1836,7 +1835,6 @@ html.ios .yah{padding-top:calc(24px + env(safe-area-inset-top))}
 @keyframes hb3{0%,46%,100%{transform:none}11%{transform:scale(1.1)}21%{transform:scale(1.01)}31%{transform:scale(1.06)}}
 @keyframes hb1{0%,32%,100%{transform:scale(.93);opacity:.72}8%{transform:scale(1.07);opacity:1}15%{transform:scale(.97);opacity:.9}22%{transform:scale(1.02);opacity:.95}}
 @media(prefers-reduced-motion:reduce){:is(.tp.hp,.lhp)[data-h] .hrt{animation:none}}
-@media(max-width:350px){.hero9 .hlv i{display:none}.hero9 .hh{gap:8px}.hero9 .hh .crest{width:50px;height:50px}}.hero9 .hlv i{font-style:normal}
 /* a kind of lesson that is finished on this level */
 .hero9 .ltsw button.dn{background:rgb(255 255 255/.16);color:rgb(255 255 255/.94);box-shadow:none}.hero9 .ltsw button.dn .i{stroke-width:3}
 .hero9 .ltsw button.dn[aria-pressed=true]{background:rgb(255 255 255/.86);color:var(--hc);box-shadow:none}
@@ -1866,7 +1864,7 @@ html.prf .top{display:none}html.prf main{padding-top:0}
 .pxs.ko{gap:2px;padding:6px 4px 0;border-radius:15px;background:linear-gradient(180deg,var(--lavl),transparent)}.pxs.ko img{aspect-ratio:1;object-fit:contain}
 .prcm{margin-top:14px;padding:0 14px}.prcm summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;font-size:15.5px;font-weight:900;cursor:pointer;list-style:none}.prcm summary::-webkit-details-marker{display:none}.prcm summary .i{width:19px;height:19px;color:var(--mut);transition:transform .2s}.prcm[open] summary .i{transform:rotate(180deg)}.prcm .prtb{padding:0 0 8px}
 /* the offer on a result page; the page itself is a little tighter so that it is in sight */
-@media(max-height:900px){.res9 .res>.mas{width:124px;height:124px}.res9 .xpc9{padding-top:10px;padding-bottom:10px}.res9 .xpc9 .lvq{width:76px;height:76px}}
+@media(max-height:900px){.res9 .res>.mas{width:124px;height:124px}.res9 .xpc9{padding-top:10px;padding-bottom:10px}.res9 .xpc9 .lve{width:54px}}
 .pre9{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;padding:9px 13px 9px 6px;border-radius:20px;text-align:left;color:#fff;background:linear-gradient(115deg,#6d5bea,#8b5cf0 55%,#c060c8);box-shadow:0 14px 24px -18px rgb(80 60 190/.9)}
 .pre9 img{width:62px;height:62px;object-fit:contain;flex:none}.pre9 em{display:block;font-style:normal;font-size:11.5px;font-weight:900;letter-spacing:.3px;opacity:.88}.pre9 b{display:block;font-size:17px;font-weight:900;line-height:1.2}.pre9 small{display:block;font-size:13px;font-weight:700;line-height:1.3;opacity:.95}
 @media(max-width:359px){.pre9 img{width:52px;height:52px}.pre9 b{font-size:15.5px}.pre9 small{font-size:12px}.pxc{gap:0 10px;padding:12px}.pxc .tx b{font-size:15px}.pxc .tx small{font-size:12.5px}.pxv{font-size:18px}.pxv.s{font-size:14px}.wnv{margin-right:40px;padding-left:40px}}
@@ -3508,15 +3506,14 @@ function shield(t,cls='',no=1){const k=Math.min(5,Math.floor(t/3));return `<img 
 const WDN=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
 /* hearts and the minutes until the next one, as shown in the top bar */
 let HPV='';const hpKey=()=>{const n=hpNow();return(n<HPMAX?n+' '+hpWait():n+'')+(hpInf()?'i':'')+(bstOn('x2')?'x':'')+(isPro()?'p':'')};
-/* the learner's picture and the name on the left, the level ring in the middle of the screen, the streak right beside it.
-   A part is only drawn again when something about it has changed, so that the ring can run and the flame keeps moving. The hearts stand on the lesson card */
+/* the learner's picture and the name, then level, streak and hearts with equal spaces between them.
+   A part is only drawn again when something about it has changed, so that the bar can run and the flame and the heart keep moving */
 const avBtn=()=>`<button class="av9${isPro()?' pro':''}${TBG[CUR]==='profil'?' on':''}" data-act="go" data-h="profil" aria-label="Profilin">${myAv()}</button>`;
 let TPK={};
 function top(){if(!S)return;const el=$('#topIn');if(!el)return;HPV=hpKey();
- if(!$('.brd9',el)){el.innerHTML=`<div class="tl9"><span></span>${brand()}</div>${lvPill()}<span></span>`;TPK={}}
- const put=(k,e,key,f)=>{if(TPK[k]===key)return;TPK[k]=key;e.outerHTML=f()},n=streak(),hp=$('.hero9 .tp.hp');
- put('av',el.children[0].children[0],[S.prof.img||S.prof.av,isPro(),TBG[CUR]==='profil'].join('|'),avBtn);put('fl',el.children[2],n+'|'+chReady(),flPill);lvTop(el.children[1]);
- if(hp&&hp.dataset.k!==HPV)hp.outerHTML=hpPill();
+ if(!$('.brd9',el)){el.innerHTML=`<div class="tl9"><span></span>${brand()}</div>${lvPill()}<span></span><span></span>`;TPK={}}
+ const put=(k,e,key,f)=>{if(TPK[k]===key)return;TPK[k]=key;e.outerHTML=f()},n=streak();
+ put('av',el.children[0].children[0],[S.prof.img||S.prof.av,isPro(),TBG[CUR]==='profil'].join('|'),avBtn);put('fl',el.children[2],n+'|'+chReady(),flPill);put('hp',el.children[3],HPV,hpPill);lvTop(el.children[1]);
  if(DKF!==dkFree())renderDock()}
 /* ---------- bottom bar ----------
    Free: Pro stands in the middle and the last two pages wait behind the three dots. With Pro (or while nothing is sold) all five are pages */
@@ -3917,7 +3914,7 @@ function hpWait(){const ms=Math.max(0,S.hp.t+HPMS-Date.now()),m=Math.max(1,Math.
 /* with Pro it is bright, from pink to violet, with a small light on it */
 let HTID=0;const heart=(v=isPro())=>{const g='ht'+(++HTID),c=v?['#ff8fd0','#ee4fb4','#8b3df0','#6a22b8','#4c1590']:['#ff5674','#fa4467','#e62c54','#b5173d','#a80f36'],p='M12 20.6s-7.6-4.6-9.3-9.4C1.6 8 3.4 4.6 6.8 4.3c2.1-.2 3.9 1 5.2 2.8 1.3-1.8 3.1-3 5.2-2.8 3.4.3 5.2 3.7 4.1 6.9-1.7 4.8-9.3 9.4-9.3 9.4z';return `<svg class="i hrt" viewBox="1 2.600 22 20.400" aria-hidden="true"><defs><linearGradient id="${g}" ${v?'x1=".1" y1="0" x2=".85"':'x1=".3" y1="0" x2=".62"'} y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset=".${v?45:5}" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient></defs><path d="${p}" fill="${c[3]}" transform="translate(0 1.600)"/><path d="${p}" fill="url(#${g})"/><path d="M19.900 10.600c-1.300 3.300-5.300 6.600-7.900 8.400-1.300-.9-3-2.200-4.500-3.700 2.200 1.300 4.600 1.500 6.900.2 2.500-1.400 4.300-3.200 5.500-4.900z" fill="${c[4]}" opacity=".${v?16:28}"/>${v?'<ellipse cx="7.300" cy="7.700" rx="2.300" ry="1.400" transform="rotate(-32 7.300 7.700)" fill="#fff" opacity=".55"/>':''}</svg>`};
 /* the number in data-h sets how the heart beats: lively with five, slower and paler with every one that is lost */
-function hpPill(){const n=hpNow(),z=hpInf();return `<button class="tp hp${!z&&!n?' zero':''}${isPro()?' pro':''}" data-h="${z?'':n}" data-k="${hpKey()}" data-act="hpinfo" aria-label="Can: ${z?'sınırsız':n}">${heart()}<b class="hpc${z?' inf':''}">${z?'∞':n}</b></button>`}
+function hpPill(){const n=hpNow(),z=hpInf();return `<button class="tp hp${!z&&!n?' zero':''}${isPro()?' pro':''}" data-h="${z?'':n}" data-act="hpinfo" aria-label="Can: ${z?'sınırsız':n}">${heart()}<b class="hpc${z?' inf':''}">${z?'∞':n}</b></button>`}
 /* a review of five words or a good quick test brings one heart back; without the two (the owner closed them) the only way is to wait */
 const HPRV=5,hpRv=()=>!need('tekrar')&&reviewN()>=HPRV,hpBtn=(c='pri')=>hpRv()||quickG()?`<button class="btn ${c} wide" data-act="hprev">${hpRv()?ic('repeat')+'Kelime tekrarı yap · +1 can':ic('target')+'Hızlı test oyna · +1 can'}</button>`:'';
 /* unlimited hearts, offered where hearts matter */
@@ -4058,33 +4055,34 @@ function lvOf(x){let n=1,r=Math.max(0,Math.floor(+x||0)),q=lvNeed(1);while(r>=q)
 const lvMe=()=>lvOf(S.lx);
 /* "8’e, 6’ya, 10’a, 20’ye": the ending follows the last word of the number */
 const nTo=n=>`${n}’${n%10?['','e','ye','e','e','e','ya','ye','e','a'][n%10]:['e','a','ye','a','a','ye','a','e','e','a'][n/10%10]}`;
-/* a new level is told by the ring at the end of a lesson (LVQ) and by a message everywhere else */
+/* a new level is told by the bar at the end of a lesson (LVQ) and by a message everywhere else */
 let LVQ=0;
 function lxAdd(n){const a=lvMe().n;S.lx+=n;const b=lvMe().n;if(b>a&&!LVQ)setTimeout(()=>{toast(`Level ${b} oldun!`);sfx('lvl');buzz(20)},500)}
-/* ---- the ring: it fills with XP, the number of the level stands in the middle. o = the share before the lesson, drawn over the new part ---- */
-const lvD=p=>p>=1?'100 101':(Math.max(0,p)*96).toFixed(1)+' 101',lvFs=n=>n>99?13:17,
- lvC=(c,p)=>`<circle class="${c}${p>0?'':' z'}" cx="20" cy="20" r="16.500" pathLength="100" style="stroke-dasharray:${lvD(p)}"/>`;
-const lvRing=(n,p,c='',o)=>`<svg class="lvq ${c}" viewBox="0 0 40 40" aria-hidden="true"><circle class="q0" cx="20" cy="20" r="16.500"/>${lvC(o==null?'q1':'q1 nw',p)}${o==null?'':lvC('q2',o)}<text x="20" y="${20+lvFs(n)*.355}" font-size="${lvFs(n)}">${n}</text></svg>`;
-/* lets the ring run from a to b ({n,p}); on the way over a new level it fills first and then starts again. A run that is still going is brought to its end first */
-function lvGo(e,a,b){if(e._f)e._f();const r=$('.q1',e),t=$('text',e),at=(p,ms)=>{r.style.transitionDuration=ms+'ms';r.classList.toggle('z',!(p>0));r.style.strokeDasharray=lvD(p)},
- fresh=()=>{const s=lvFs(b.n),o=$('.q2',e);t.textContent=b.n;t.setAttribute('font-size',s);t.setAttribute('y',20+s*.355);if(o)o.remove();r.classList.remove('nw')};
- e.classList.remove('up');if(b.n===a.n&&b.p>=a.p&&!RM)return at(b.p,900);
+/* ---- the level: an emblem with its number and a bar that fills with XP. o = the share before the lesson, drawn over the new part ---- */
+const LVH='M20 5.500 32.600 12.750V27.250L20 34.500 7.400 27.250V12.750Z',lvFs=n=>n>99?11.500:n>9?15:16.500,lvY=n=>20+lvFs(n)*.355,
+ lvEm=n=>`<svg class="lve" viewBox="4.400 2.500 31.200 36.700" aria-hidden="true"><path class="e0" d="${LVH}" transform="translate(0 1.700)"/><path class="e1" d="${LVH}"/><path class="e2" d="M20 5.500 32.600 12.750V20H7.400V12.750Z"/><path class="e3" d="M20 9.700 28.950 14.850V25.150L20 30.300 11.050 25.150V14.850Z"/><text x="20" y="${lvY(n)}" font-size="${lvFs(n)}">${n}</text></svg>`,
+ lvP=p=>p>0?Math.max(.05,Math.min(1,p)).toFixed(4):0,
+ lvBar=(p,o)=>`<span class="xbr" aria-hidden="true"><i class="q1${o==null?'':' nw'}" style="--p:${lvP(p)}"></i>${o==null?'':`<i class="q2" style="--p:${lvP(o)}"></i>`}</span>`;
+/* lets the bar in e run from a to b ({n,p}); on the way over a new level it fills first and then starts again. A run that is still going is brought to its end first */
+function lvGo(e,a,b){if(e._f)e._f();const r=$('.q1',e),m=$('.lve',e),t=$('text',m),at=(p,ms)=>{r.style.transitionDuration=ms+'ms';r.style.setProperty('--p',lvP(p))},
+ fresh=()=>{const o=$('.q2',e);t.textContent=b.n;t.setAttribute('font-size',lvFs(b.n));t.setAttribute('y',lvY(b.n));if(o)o.remove();r.classList.remove('nw')};
+ m.classList.remove('up');if(b.n===a.n&&b.p>=a.p&&!RM)return at(b.p,900);
  if(RM||document.hidden||b.n<=a.n){if(b.n!==a.n)fresh();return at(b.p,0)}
- at(1,650);const h=setTimeout(()=>{e._f=null;fresh();e.classList.add('up');at(0,0);void e.getBoundingClientRect();at(b.p,800)},720);e._f=()=>{clearTimeout(h);e._f=null;fresh();at(b.p,0)}}
-/* top bar: the ring waits at what was last seen there and runs on as soon as the bar is in view again, so that nobody misses the rise */
+ at(1,650);const h=setTimeout(()=>{e._f=null;fresh();m.classList.add('up');at(0,0);void r.getBoundingClientRect();at(b.p,800)},720);e._f=()=>{clearTimeout(h);e._f=null;fresh();at(b.p,0)}}
+/* top bar: the bar waits at what was last seen there and runs on as soon as it is in view again, so that nobody misses the rise */
 let LVS=null,LVT=0;
 const lvTx=(l=lvMe())=>`Level ${nTo(l.n+1)} ${fmt(l.left)} XP kaldı`,barOn=()=>!document.hidden&&!$('#boot')&&!IMM.includes(CUR)&&!document.documentElement.classList.contains('full');
-function lvPill(){if(!LVS)LVS=lvMe();return `<button class="tp lv" data-act="lvinfo">${lvRing(LVS.n,LVS.p)}</button>`}
+function lvPill(){if(!LVS)LVS=lvMe();return `<button class="tp lv" data-act="lvinfo"><span class="lvq">${lvEm(LVS.n)}${lvBar(LVS.p)}</span></button>`}
 function lvTop(e){const l=lvMe(),x=bstOn('x2'),m=$('.x2',e);e.setAttribute('aria-label',`Level ${l.n}. ${lvTx(l)}${x?`, iki kat XP ${bstTx('x2')} daha sürüyor`:''}`);if(!!m!==!!x){if(m)m.remove();else e.insertAdjacentHTML('beforeend','<i class="x2">2×</i>')}
  if(LVS.n===l.n&&LVS.p===l.p||!barOn())return;clearTimeout(LVT);LVT=setTimeout(()=>{if(!e.isConnected||!barOn())return;const a=LVS;LVS=lvMe();lvGo($('.lvq',e),a,LVS)},300)}
-/* ---- end of a lesson: what it brought and how far the ring has come. r: gain, a = XP before, b = XP after, re = done again, x2 = the double hour ---- */
+/* ---- end of a lesson: what it brought and how far the bar has come. r: gain, a = XP before, b = XP after, re = done again, x2 = the double hour ---- */
 function xpCard(r){if(!r.gain)return'';const a=lvOf(r.a),b=lvOf(r.b),up=b.n>a.n,run=!r.sn&&!RM;r.sn=1;
- if(run)setTimeout(()=>{const e=$('#view .xpc9 .lvq');if(!e||!G||G.res!==r)return;lvGo(e,a,b);if(up)setTimeout(()=>{const c=$('#view .xpc9');if(!c||!G||G.res!==r)return;c.classList.add('up');confetti();sfx('lvl');buzz(30)},720)},500);
- const ring=run?lvRing(a.n,a.p,'',a.p):up?lvRing(b.n,b.p):lvRing(b.n,b.p,'',a.p);
- return `<div class="card xpc9${up&&!run?' up':''}" role="status" aria-label="${r.gain} XP kazandın. ${up?`Level ${b.n} oldun.`:`Level ${b.n}.`} ${lvTx(b)}">${ring}<div><b>+${r.gain} XP${r.x2?'<i class="x2">2×</i>':''}</b><small class="s1">${up?'Çember doluyor':(r.re?'Tekrar dersi · ':'')+lvTx(b)}</small>${up?`<small class="s2"><b>Level ${b.n} oldun!</b> ${lvTx(b)}</small>`:''}</div></div>`}
-/* what the ring stands for and what fills it */
+ if(run)setTimeout(()=>{const e=$('#view .xpc9');if(!e||!G||G.res!==r)return;lvGo(e,a,b);if(up)setTimeout(()=>{const c=$('#view .xpc9');if(!c||!G||G.res!==r)return;c.classList.add('up');confetti();sfx('lvl');buzz(30)},720)},500);
+ const em=lvEm(run?a.n:b.n),bar=run?lvBar(a.p,a.p):up?lvBar(b.p):lvBar(b.p,a.p);
+ return `<div class="card xpc9${up&&!run?' up':''}" role="status" aria-label="${r.gain} XP kazandın. ${up?`Level ${b.n} oldun.`:`Level ${b.n}.`} ${lvTx(b)}">${em}<div><b>+${r.gain} XP${r.x2?'<i class="x2">2×</i>':''}</b>${bar}<small class="s1">${up?'Çubuk doluyor':(r.re?'Tekrar dersi · ':'')+lvTx(b)}</small>${up?`<small class="s2"><b>Level ${b.n} oldun!</b> ${lvTx(b)}</small>`:''}</div></div>`}
+/* what the level stands for and what fills it */
 function lvInfo(){SH=null;const l=lvMe(),w=(i,t,n,x)=>`<div><span class="ti ${t}">${ic(i)}</span><span>${n}</span><b>${x}</b></div>`;
- sheet(`${shX()}<div class="lvi9">${lvRing(l.n,l.p,'big')}<h2>Level ${l.n}</h2><p class="muted">${lvTx(l)}</p>${bstOn('x2')?`<p class="lvx9"><i class="x2">2×</i>İki kat XP, ${bstTx('x2')} kaldı</p>`:''}</div>
+ sheet(`${shX()}<div class="lvi9">${lvEm(l.n)}<h2>Level ${l.n}</h2>${lvBar(l.p)}<p class="muted">${lvTx(l)}</p>${bstOn('x2')?`<p class="lvx9"><i class="x2">2×</i>İki kat XP, ${bstTx('x2')} kaldı</p>`:''}</div>
  <div class="lvw9">${w('cards','t-co','Kelime dersi','soru başına 1 XP')}${w('chat','t-sky','Cümle dersi','20 XP')}${w('abc','t-lav','Gramer dersi','30 XP')}${w('bookopen','t-am','Kitap',`${BPT.A1}–${BPT.C2} XP`)}${w('check','t-ok','Görev, oyun ve tekrar','en çok 5 XP')}</div>
  <p class="muted gpn">Yanlışlar XP’yi azaltır, bitmiş dersi tekrarlamak en çok ${XPRE} XP verir. Her level bir öncekinden biraz daha uzun sürer.</p>
  <div class="btns"><button class="btn pri wide" data-act="lvplay">${ic('play')}Derse başla</button></div>`)}
@@ -4718,7 +4716,7 @@ function home(){const t=ltype(),l=curLevel(),lk=!lvUnlocked(l);
  const lvrow=`<div class="lvrow" role="group" aria-label="Seviye seç">${L6.map(x=>{const u=lvUnlocked(x);return `<button data-act="lvl" data-l="${x}" aria-pressed="${x===l}" aria-label="${x} ${LVN[x]}${u?'':proLv(x)?' (Pro)':' (kilitli)'}" class="${u?'':'lk'}${proLv(x)?' pv9':''}" style="--lc:var(--${x})">${proLv(x)?'<em>PRO</em>':''}<b>${x}</b>${u?`<i><u style="width:${lesN(x)?Math.round(lesCount(x)/lesN(x)*100):0}%"></u></i>`:ic('lock')}</button>`}).join('')}</div>`;
  /* the buttons look the same for everybody: a lock on what is closed, no other sign of Pro on the card */
  const hero=`<section class="hero9" data-l="${l}">
- <div class="hh"><span class="hcr">${lvImg(l,'pop')}</span><span class="grow"><b class="hlv"><i>${l} · </i>${LVN[l]}${pl?'<span class="pr9">PRO</span>':''}</b><small>${LVE[l]}${pl?'':lk?' · kilitli':''}</small></span>${hpPill()}</div>
+ <div class="hh"><span class="hcr">${lvImg(l,'pop')}</span><span class="grow"><b class="hlv">${l} · ${LVN[l]}</b><small>${LVE[l]}${pl?'':lk?' · kilitli':''}</small></span>${pl?'<span class="pr9">PRO</span>':''}</div>
  <div class="ltsw" role="group" aria-label="Ders türü">${LTY.map(([k,nm,icn])=>{const pk=proT(k),dn=!lk&&!pk&&ltAll(k,l);return `<button data-act="ltsw" data-v="${k}" aria-pressed="${!lk&&k===t}" class="${lk||pk?'lk':dn?'dn':''}"${lk?` disabled aria-label="${nm} (kilitli)"`:pk?` aria-label="${nm} (Pro)"`:dn?` aria-label="${nm}: tamamlandı"`:''}>${ic(lk||pk?'lock':dn?'check':icn)}${nm}</button>`}).join('')}</div>
  <div class="htx"><img class="htilo" src="img/tilo-${tiloOf()}.webp" alt="" draggable="false"><div class="lbl">${pl||pk?'Pro ile açılır':lk?'Bu seviye kilitli':done>=n?`${LTY.find(x=>x[0]===t)[1]} dersleri tamamlandı`:st?'Tekrar':'Sıradaki '+unit}</div>
  <h2>${esc(ltTitle(t,l,j))}</h2><div class="sub">${esc(ltSub(t,l,j))}</div>${st?stars(st,'sm hs'):''}</div>
@@ -5363,7 +5361,7 @@ const pEmb=k=>{const g='pe'+(++HTID),[a,b,d,p,x]=PEM[k];return `<svg class="pem"
 /* at a glance: league, streak, level · online level, badges, right answers */
 function pOver(){const lv=lvMe(),t=S.lg.t,x=S.lg.p?lgLines(board()):null,n=streak(),o=onInfo(),got=ACH.filter(a=>S.ach[a[0]]),last=got.sort((a,b)=>S.ach[b[0]]-S.ach[a[0]])[0],acc=S.st.ans?Math.round(S.st.ok/S.st.ans*100):0,
  it=(at,pic,v,s,al)=>`<button ${at} aria-label="${esc(al)}"><span class="pvi">${pic}</span><b>${v}</b><small>${s}</small></button>`;
- return `<div class="card pov">${it('data-act="go" data-h="lig"',shield(t),tierName(t),x?`${x.rk}. sıradasın`:'yarışa gir',`Lig: ${tierName(t)}${x?`, ${x.rk}. sıradasın`:''}`)}${it('data-act="seri"',`<span class="fw${n?'':' off'}" style="${flV(flStage(n))}">${flame(flStage(n))}</span>`,`${n} gün`,n?`en uzun ${S.best}`:'seri',`Seri: ${n} gün, en uzun ${S.best} gün`)}${it('data-act="lvinfo"',lvRing(lv.n,lv.p),`Level ${lv.n}`,`${fmt(S.lx)} XP`,`Level ${lv.n}, ${fmt(S.lx)} XP`)}
+ return `<div class="card pov">${it('data-act="go" data-h="lig"',shield(t),tierName(t),x?`${x.rk}. sıradasın`:'yarışa gir',`Lig: ${tierName(t)}${x?`, ${x.rk}. sıradasın`:''}`)}${it('data-act="seri"',`<span class="fw${n?'':' off'}" style="${flV(flStage(n))}">${flame(flStage(n))}</span>`,`${n} gün`,n?`en uzun ${S.best}`:'seri',`Seri: ${n} gün, en uzun ${S.best} gün`)}${it('data-act="lvinfo"',lvEm(lv.n),`Level ${lv.n}`,`${fmt(S.lx)} XP`,`Level ${lv.n}, ${fmt(S.lx)} XP`)}
  ${it('data-act="go" data-h="oyunlar/cevrimici"',onEmb(o.n),`${fmt(o.x)} XP`,'çevrimiçi',`Çevrimiçi oyunlar: ${o.n}. seviye, ${fmt(o.x)} XP`)}${it('data-act="go" data-h="rozetler"',achPic(last?last[3]:'bl/ilk',last?'':'lock'),`${got.length}<i>/${ACH.length}</i>`,'rozet',`${ACH.length} rozetin ${got.length} tanesi kazanıldı`)}${it('data-act="pgo" data-k="ogren"',pEmb('c'),S.st.ans?'%'+acc:'–','doğruluk',S.st.ans?`Doğruluk yüzde ${acc}: ${fmt(S.st.ans)} cevabın ${fmt(S.st.ok)} tanesi doğru`:'Doğruluk: henüz soru çözmedin')}</div>`}
 /* learnt out of all; what was only seen so far stands behind it in the bar. lk: a part of Pro this learner does not have.
    It lies under the lock, but what it holds can still be read */
@@ -5646,7 +5644,7 @@ function proHold(a,run){const c=cfg().pop,g=G;if(!g||g.po9||!PRGO.has(a)||!c.on|
  proSheet(n?prEndK():'');SHN=()=>{if(G===g)run()};return true}
 /* reading is a quest only while there is a book left to read */
 const readOk=()=>{if(dqToday().c.read>0)return true;const all=isPro()||!cfg().p.kitap,dn=Object.keys(S.books).filter(id=>S.books[id]&&S.books[id].d&&(all||cfg().bk.includes(id))).length;return dn<(all?BKT:cfg().bk.length)};
-const VER='51';
+const VER='52';
 
 /* ---------- the owner's page (#sahip): what belongs to Pro, the prices, the offer window ----------
    a switch that is on means "only in Pro". Every change works at once on this device; "Herkese gönder" puts it on the server (fb.js),
