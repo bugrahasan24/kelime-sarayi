@@ -15,6 +15,7 @@ rules_version = '2';
 // bildirim/{özet}: bildirimleri açan telefonun adresi ve önümüzdeki günlerin hatırlatmaları. Belgenin adı adresin özetidir; yalnızca gönderici listeleyebilir.
 // config/push: göndericinin açık anahtarı (sahip yazar). config/nabiz: göndericinin son çalıştığı an.
 // gonderici/{uid}: gizli anahtarı bilen gönderici hesabı (gonderici/gonder.mjs). Kimse bu kayıtları okuyamaz.
+// olcum/{gün}: kaç kişi açtı, çalıştı, geri geldi. Herkes yalnızca birer birer artırabilir, yalnızca sahip okur.
 // owners/{uid}: sahip kodunu bilen hesaplar. Kanıtın yalnızca özeti burada durur; kimse bu kayıtları okuyamaz.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -272,6 +273,22 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['c', 't'])
         && request.resource.data.c is string && request.resource.data.c.size() <= 4000
         && request.resource.data.t is int;
+    }
+
+    match /olcum/{d} {
+      // n yeni kişi, a açan, s çalışan, l biten ders, p Pro ile açan; r1, r7, r30: o gün başlayanlardan geri gelenler. Kimlik yazılmaz.
+      function step(o, d, k, most) { return d.get(k, 0) is int && d.get(k, 0) >= o.get(k, 0) && d.get(k, 0) <= o.get(k, 0) + most; }
+      function counts(o, d) {
+        return d.keys().hasOnly(['n', 'a', 's', 'l', 'p', 'r1', 'r7', 'r30'])
+          && step(o, d, 'n', 1) && step(o, d, 'a', 1) && step(o, d, 's', 1) && step(o, d, 'p', 1) && step(o, d, 'l', 40)
+          && step(o, d, 'r1', 1) && step(o, d, 'r7', 1) && step(o, d, 'r30', 1);
+      }
+      function near() { return d.matches('^[0-9]{5}$') && int(d) <= day() + 1 && int(d) >= day() - 40; }
+      allow get: if owner();
+      allow list: if owner() && request.query.limit <= 400;
+      allow create: if near() && counts({}, request.resource.data);
+      allow update: if near() && counts(resource.data, request.resource.data);
+      allow delete: if false;
     }
 
     match /{document=**} {

@@ -10,7 +10,7 @@ import {
   GoogleAuthProvider, signInWithPopup, setPersistence, browserLocalPersistence, connectAuthEmulator,
   deleteUser, EmailAuthProvider, reauthenticateWithCredential, reauthenticateWithPopup
 } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
-import { getFirestore, connectFirestoreEmulator, doc, getDoc, getDocFromServer, setDoc, collection, getDocs, deleteDoc, updateDoc, runTransaction, serverTimestamp, query, where, limit, arrayUnion, FieldPath } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+import { getFirestore, connectFirestoreEmulator, doc, getDoc, getDocFromServer, setDoc, collection, getDocs, deleteDoc, updateDoc, runTransaction, writeBatch, increment, documentId, serverTimestamp, query, where, limit, arrayUnion, FieldPath } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
 import { createLive } from './live.js';
 import { createLig } from './lig.js';
 
@@ -321,7 +321,17 @@ async function bilYaz(sub, h, l) {
 const bilSil = h => fetch(`${REST}bildirim/${h}?key=${firebaseConfig.apiKey}`, { method: 'DELETE', keepalive: true }).then(r => r.ok);
 const bilKey = (x, pf) => asOwner(() => setDoc(doc(db, 'config', 'push'), x), pf);
 
-const FB = { ready: true, ortList, ortNew, ortBak, ortGir, ortYaz, ortSil, bilBak, bilYaz, bilSil, bilKey, hex, accountHTML, act, render, auth, sendCfg, kodBak, kodAl, kodSil, indBak, indAl, indList, indNew, indSet, indDel, login: () => openSheet('giris'), google: () => act.fbgoogle(), out: () => act.fbout(), get user() { return user; } };
+/* ---------- kullanım sayıları: olcum/{gün} = { n, a, s, l, p, r1, r7, r30 } ----------
+   Kim olduğu yazılmaz, yalnızca sayaç artar (index.html, 10j_olcum.js). r = { gün: { sayaç: kaç } } */
+async function olcAdd(r) {
+  const b = writeBatch(db);
+  for (const d in r) { const o = {}; for (const k in r[d]) o[k] = increment(r[d][k]); b.set(doc(db, 'olcum', String(d)), o, { merge: true }); }
+  await inTime(b.commit());
+  return true;
+}
+const olcAll = pf => asOwner(async () => { const o = {}; (await getDocs(query(collection(db, 'olcum'), where(documentId(), '>=', String(Math.floor(Date.now() / 864e5) - 398)), limit(400)))).forEach(s => { o[s.id] = s.data(); }); return o; }, pf);
+
+const FB = { ready: true, olcAdd, olcAll, ortList, ortNew, ortBak, ortGir, ortYaz, ortSil, bilBak, bilYaz, bilSil, bilKey, hex, accountHTML, act, render, auth, sendCfg, kodBak, kodAl, kodSil, indBak, indAl, indList, indNew, indSet, indDel, login: () => openSheet('giris'), google: () => act.fbgoogle(), out: () => act.fbout(), get user() { return user; } };
 
 function init(ks) {
   if (started || !ks) return;
