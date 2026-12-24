@@ -106,31 +106,32 @@ function pump(q){if(q.run)return;q.run=1;alone(async()=>{for(;q===FL;){chew(q,SR
   q.run=0;if(q!==FL)return;if(q.fl){FL=null;busy=false;const i=cur;on=false;post({t:'res',i,w:[...q.ok]})}else if(q.end)pump(q)}).catch(e=>{q.run=0;if(q===FL){FL=null;busy=false;post({t:'none',m:String(e)})}})}
 
 /* ---------- microphone side: finds where speech starts and ends ---------- */
-let SR=48000,cur=-1,sen=null,on=false,mute=false,busy=false,skip=0,buf=[],blen=0,sp=null,nf=-55,rest=new Float32Array(0),lvT=0,lvM=0;
+let SR=48000,cur=-1,sen=null,on=false,mute=false,busy=false,skip=0,buf=[],blen=0,sp=null,nf=-55,rest=new Float32Array(0),lvT=0,lvM=0,dead=0;
 function reset(ms){if(FL){FL=null;busy=false}buf=[];blen=0;sp=null;skip=ms||0;rest=new Float32Array(0)}
 /* any rate → 16 kHz with a windowed-sinc low-pass */
 function to16(x,sr){if(sr===16000)return x;const r=sr/16000,n=Math.floor(x.length/r),o=new Float32Array(n),fc=Math.min(1,1/r)*.95,H=Math.ceil(12*Math.max(1,r));
  for(let i=0;i<n;i++){const c=i*r,a=Math.max(0,Math.ceil(c-H)),z=Math.min(x.length-1,Math.floor(c+H));let s=0,g=0;for(let k=a;k<=z;k++){const d=k-c,w=.5+.5*Math.cos(Math.PI*d/H),h=(d===0?1:Math.sin(Math.PI*fc*d)/(Math.PI*fc*d))*w;s+=x[k]*h;g+=h}o[i]=g?s/g:0}return o}
 function prep(x,sr){x=to16(x,sr);let p=0,m=0;for(const v of x)m+=v;m/=x.length||1;for(const v of x)p=Math.max(p,Math.abs(v-m));const g=Math.min(30,.5/Math.max(1e-4,p)),o=new Float32Array(x.length+1600+8000);for(let i=0;i<x.length;i++)o[1600+i]=(x[i]-m)*g;return o}
 function frame(f){let e=0,m=0;for(const v of f)m+=v;m/=f.length;for(const v of f)e+=(v-m)*(v-m);const db=10*Math.log10(e/f.length+1e-10);
- lvM=Math.max(lvM,db);if(++lvT>=8){post({t:'lv',v:on&&!mute&&!busy?Math.max(0,Math.min(1,(lvM-nf-4)/32)):0});lvT=0;lvM=-99}
+ lvM=Math.max(lvM,db);if(++lvT>=8){post({t:'lv',z:dead,v:on&&!mute&&!busy?Math.max(0,Math.min(1,(lvM-nf-4)/32)):0});lvT=0;lvM=-99}
  if(!on||mute||busy)return;if(skip>0){skip-=10;return}
  buf.push(f);blen++;
  if(!sp){nf=db<nf?nf*.8+db*.2:Math.min(nf+.06,nf*.97+db*.03);if(blen>45){buf.shift();blen--}
   const h=(frame.h=(frame.h||[]).slice(-7));h.push(db>Math.max(nf+9,-52));if(h.length>=8&&h.filter(Boolean).length>=6){sp={n:8,q:0,pk:db,v:6,lo:[db]};if(sen){FL=flow(sen.x,sen.lit);buf.forEach(b=>pour(FL,b));buf=[]}}return}
  sp.n++;sp.lo.push(db);sp.pk=Math.max(sp.pk,db);const loud=db>Math.max(nf+6,sp.pk-28);if(loud){sp.q=0;sp.v++}else sp.q++;
- if(sen){const q=FL;pour(q,f);if(sp.q>=85||sp.n>=1200){frame.h=[];if(sp.v<10){reset();return}sp=null;busy=true;q.end=1;post({t:'busy'})}if(q.end||sp.n%8===0)pump(q);return}
+ if(sen){const q=FL;pour(q,f);if(sp.q>=(sen.lg?130:85)||sp.n>=(sen.lg?3000:1200)){frame.h=[];if(sp.v<10){reset();return}sp=null;busy=true;q.end=1;post({t:'busy'})}if(q.end||sp.n%8===0)pump(q);return}
  if(sp.q>=42||sp.n>=420){const s=sp;frame.h=[];if(s.n>=420){const a=s.lo.sort((x,y)=>x-y);nf=Math.max(nf,a[a.length>>2])}
   if(s.v<10){buf=buf.slice(-20);blen=buf.length;sp=null;return}
   const L=f.length,x=new Float32Array(buf.length*L);buf.forEach((b,k)=>x.set(b,k*L));busy=true;const w=cur;reset();post({t:'busy'});
   alone(()=>judge(prep(x,SR),w)).then(r=>{busy=false;if(!on||cur!==w)return;if(r.none)return post({t:'none'});on=false;post({t:'res',i:w,...r})}).catch(e=>{busy=false;post({t:'none',m:String(e)})})}}
-function pcm(x){const n=Math.round(SR/100);let a=x;if(rest.length){a=new Float32Array(rest.length+x.length);a.set(rest);a.set(x,rest.length)}let p=0;for(;p+n<=a.length;p+=n)frame(a.slice(p,p+n));rest=a.slice(p)}
+/* a microphone that works is never perfectly still: only zeros = no sound comes at all */
+function pcm(x){let q=0;for(let k=0;k<x.length&&!q;k++)if(x[k]>1e-7||x[k]<-1e-7)q=1;dead=q?0:dead+x.length/SR*1000;const n=Math.round(SR/100);let a=x;if(rest.length){a=new Float32Array(rest.length+x.length);a.set(rest);a.set(x,rest.length)}let p=0;for(;p+n<=a.length;p+=n)frame(a.slice(p,p+n));rest=a.slice(p)}
 self.onmessage=e=>{const m=e.data;
  if(m.t==='init'){if(m.w)WL=m.w;init().catch(()=>{})}
  else if(m.t==='port'){SR=m.sr;nf=-55;m.port.onmessage=v=>pcm(v.data)}
  else if(m.t==='pcm')pcm(m.x);
  else if(m.t==='rate'){SR=m.sr;nf=-55}
- else if(m.t==='go'){cur=m.i;sen=m.x?{x:m.x,lit:m.lit}:null;on=true;busy=false;reset(m.skip||0)}
+ else if(m.t==='go'){cur=m.i;sen=m.x?{x:m.x,lit:m.lit,lg:m.lg}:null;on=true;busy=false;reset(m.skip||0)}
  else if(m.t==='stop'){on=false;cur=-1;reset()}
  else if(m.t==='mute'){mute=m.on;reset(m.on?0:180)}
  else if(m.t==='test')init().then(async()=>{const t=performance.now(),r=m.s?await(async()=>{const q=flow(m.s,m.lit);pour(q,m.x);q.end=1;chew(q,m.sr);while(q.p+45<=q.nf)await eat(q);return{w:[...q.ok],g:said(q.h).map(([k,g])=>[k,g,q.h.ws[k][1]-q.h.ws[k][0]])}})():await judge(prep(m.x,m.sr),m.i);post({t:'test',k:m.k,ms:performance.now()-t,...r})}).catch(e=>post({t:'test',k:m.k,err:String(e)}))};

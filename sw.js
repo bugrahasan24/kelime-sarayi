@@ -1,16 +1,16 @@
 // TiloTalk: works offline after the first visit.
 // The page and its scripts are cached at install; sounds and pictures the first time they are used.
-const V = 'tilotalk-v69';
+const V = 'tilotalk-v70';
 const MEDIA = 'tilotalk-media-v2';
 const DATA = 'tilotalk-data';
 const NOTE = 'tilotalk-bildirim'; // what the page has planned to remind of
 // Words, sentences, books: the address carries the fingerprint of the content. A stored file opens at once and is never asked for again;
 // changed content has a new address. Both lists are filled in by the build. MORE is stored only when a book is read aloud.
-const FILES = ['words6.json?v=087c17b7', 'phrases.json?v=7c49857e', 'dialogs.json?v=4e3038ea', 'gram.json?v=e5b5ad5c', 'books.json?v=ba1a3b67', 'sinav.json?v=0f742f53', 'a/idx.json?v=d03b6834', 'a/pt.json?v=8617b318'];
+const FILES = ['words6.json?v=087c17b7', 'phrases.json?v=7c49857e', 'dialogs.json?v=4e3038ea', 'gram.json?v=e5b5ad5c', 'books.json?v=ba1a3b67', 'sinav.json?v=0f742f53', 'pv.json?v=03ddbb1a', 'a/idx.json?v=d03b6834', 'a/pt.json?v=8617b318'];
 const MORE = ['ab/meta.json?v=b2ce91b1', 'ab/wt.json?v=6da1d3f4'];
 const CORE = ['index.html', 'fb.js', 'live.js', 'lig.js', 'manifest.webmanifest',
   'icons/tilo-192.png', 'icons/tilo-512.png', 'icons/tilo-180.png', 'img/kapak.webp',
-  'img/tilo-wave.webp', 'img/tilo-w-plain.webp', 'img/tilo-cheer.webp', 'img/tilo-think.webp', 'img/tilo-read.webp', 'img/tilo-star.webp', 'img/tilo-sleep.webp'];
+  'img/tilo-wave.webp', 'img/tilo-w-plain.webp', 'img/tilo-cheer.webp', 'img/tilo-think.webp', 'img/tilo-read.webp', 'img/tilo-star.webp', 'img/tilo-sleep.webp', 'a/fx1.mp3'];
 // Moving Tilo clips for the result screens and the league emblems: fetched ahead so they start without a wait. A failure here is harmless.
 const WARM = ['wave', 'cheer', 'trophy', 'dance', 'think', 'sad', 'heart', 'fire'].map(p => `img/tilof-${p}.webp`)
   .concat(['cheer', 'trophy', 'dance'].map(p => `img/tilom-${p}.webp`))

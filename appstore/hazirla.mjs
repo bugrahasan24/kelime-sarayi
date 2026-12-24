@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url)), root = join(here, '..'), out = join(here, 'ios/App/public');
-const FILES = ['index.html', 'fb.js', 'live.js', 'lig.js', 'words6.json', 'phrases.json', 'dialogs.json', 'gram.json', 'books.json', 'sinav.json', 'a', 'ab', 'img', 'icons', 'k1'];
+const FILES = ['index.html', 'fb.js', 'live.js', 'lig.js', 'words6.json', 'phrases.json', 'dialogs.json', 'gram.json', 'books.json', 'sinav.json', 'pv.json', 'a', 'ab', 'img', 'icons', 'k1'];
 
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });

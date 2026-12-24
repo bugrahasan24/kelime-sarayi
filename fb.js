@@ -78,7 +78,7 @@ const msg = e => ERR[e && e.code] || 'Bir sorun çıktı. Tekrar dene.';
 
 const val = id => (document.getElementById(id) || {}).value || '';
 const setErr = t => { const el = document.getElementById('fbErr'); if (el) { el.textContent = t || ''; el.hidden = !t; } };
-const busy = on => document.querySelectorAll('#fbForm button').forEach(b => { b.disabled = on; });
+const busy = on => document.querySelectorAll('#fbForm button,.ob4 .chbar button').forEach(b => { b.disabled = on; });
 
 function refresh() { if (KS) try { KS.refresh(); } catch (e) {} }
 
@@ -117,13 +117,24 @@ ${reg ? '' : '<button class="btn wide" data-act="fbreset" style="box-shadow:none
 }
 
 // Hesap ancak açık rıza kutusu işaretliyken açılır (index.html, 05d_yasal.js).
-async function run(fn, ok) {
+let RUN = 0;
+const GONE = new Set(['auth/popup-closed-by-user', 'auth/cancelled-popup-request', 'auth/user-cancelled']);
+async function run(fn, ok, win) {
   if (!KS.rizaOk()) return setErr('Devam etmek için kutuyu işaretle.');
+  const t = ++RUN;
   setErr(''); busy(true);
+  // Google penceresinden vazgeçilince bazı telefonlar haber vermez: uygulamaya dönülünce tuşlar yeniden açılır, gecikse de giriş yine tamamlanır.
+  let tm = 0;
+  const free = () => { if (!document.hidden) { clearTimeout(tm); tm = setTimeout(() => { if (t === RUN) busy(false); }, 900); } };
+  if (win) { for (const e of ['focus', 'pageshow']) addEventListener(e, free); document.addEventListener('visibilitychange', free); document.addEventListener('pointerdown', free, true); }
   // Bu sırada "Bu telefondaki ilerleme senin mi?" sorusu açılmış olabilir, o açık kalır.
   try { await fn(); if (ok) KS.toast(ok); if (document.getElementById('fbForm')) KS.closeSheet(); refresh(); }
-  catch (e) { setErr(msg(e)); }
-  finally { busy(false); }
+  catch (e) { if (t === RUN) setErr(win && GONE.has(e && e.code) ? '' : msg(e)); }
+  finally {
+    clearTimeout(tm);
+    if (win) { for (const e of ['focus', 'pageshow']) removeEventListener(e, free); document.removeEventListener('visibilitychange', free); document.removeEventListener('pointerdown', free, true); }
+    if (t === RUN) busy(false);
+  }
 }
 
 const act = {
@@ -137,7 +148,7 @@ const act = {
     sendEmailVerification(c.user).catch(() => {});
     user = c.user;
   }, 'Hesabın açıldı. Doğrulama e-postası gönderildi.'),
-  fbgoogle: () => run(() => signInWithPopup(auth, new GoogleAuthProvider()), 'Google ile giriş yapıldı'),
+  fbgoogle: () => run(() => signInWithPopup(auth, new GoogleAuthProvider()), 'Google ile giriş yapıldı', 1),
   fbreset: async () => {
     const m = val('fbMail').trim();
     if (!m) return setErr('Önce e-posta adresini yaz.');
@@ -310,7 +321,7 @@ async function bilYaz(sub, h, l) {
 const bilSil = h => fetch(`${REST}bildirim/${h}?key=${firebaseConfig.apiKey}`, { method: 'DELETE', keepalive: true }).then(r => r.ok);
 const bilKey = (x, pf) => asOwner(() => setDoc(doc(db, 'config', 'push'), x), pf);
 
-const FB = { ready: true, ortList, ortNew, ortBak, ortGir, ortYaz, ortSil, bilBak, bilYaz, bilSil, bilKey, hex, accountHTML, act, render, auth, sendCfg, kodBak, kodAl, kodSil, indBak, indAl, indList, indNew, indSet, indDel, login: () => openSheet('giris'), out: () => act.fbout(), get user() { return user; } };
+const FB = { ready: true, ortList, ortNew, ortBak, ortGir, ortYaz, ortSil, bilBak, bilYaz, bilSil, bilKey, hex, accountHTML, act, render, auth, sendCfg, kodBak, kodAl, kodSil, indBak, indAl, indList, indNew, indSet, indDel, login: () => openSheet('giris'), google: () => act.fbgoogle(), out: () => act.fbout(), get user() { return user; } };
 
 function init(ks) {
   if (started || !ks) return;
@@ -320,7 +331,7 @@ function init(ks) {
   KS.FB = FB;
   if (KS.lig) KS.lig.on(createLig({ db, KS, getUser: () => user }));
   onAuthStateChanged(auth, u => { user = u; refresh(); live.onUser(u); if (KS.lig) KS.lig.user(); KS.hesap(u ? store(u.uid) : null, u && u.uid, u && u.displayName); if (KS.ortak) KS.ortak(); });
-  addEventListener('hashchange', () => { live.pending(); live.moved(); });
+  for (const e of ['hashchange', 'ttsayfa']) addEventListener(e, () => { live.pending(); live.moved(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) readCfg(); });
   readCfg();
   if (KS.bildirim) KS.bildirim();

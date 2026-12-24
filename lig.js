@@ -96,7 +96,7 @@ export function createLig({ db, KS, getUser }) {
     } catch (x) {}
   }
 
-  addEventListener('hashchange', () => { if (KS.CUR !== 'lig') unwatch(); });
+  for (const e of ['hashchange', 'ttsayfa']) addEventListener(e, () => { if (KS.CUR !== 'lig') unwatch(); });
   addEventListener('pagehide', send);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { send(); unwatch(); } else KS.lig.user();
