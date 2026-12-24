@@ -1,8 +1,9 @@
 // TiloTalk: works offline after the first visit.
 // The page and its scripts are cached at install; sounds and pictures the first time they are used.
-const V = 'tilotalk-v67';
+const V = 'tilotalk-v68';
 const MEDIA = 'tilotalk-media-v2';
 const DATA = 'tilotalk-data';
+const NOTE = 'tilotalk-bildirim'; // what the page has planned to remind of
 // Words, sentences, books: the address carries the fingerprint of the content. A stored file opens at once and is never asked for again;
 // changed content has a new address. Both lists are filled in by the build. MORE is stored only when a book is read aloud.
 const FILES = ['words6.json?v=087c17b7', 'phrases.json?v=7c49857e', 'dialogs.json?v=4e3038ea', 'gram.json?v=e5b5ad5c', 'books.json?v=ba1a3b67', 'a/idx.json?v=d03b6834', 'a/pt.json?v=8617b318'];
@@ -61,12 +62,39 @@ self.addEventListener('install', e => {
     .then(fill).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => ![V, MEDIA, DATA].includes(k)).map(k => caches.delete(k))))
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => ![V, MEDIA, DATA, NOTE].includes(k)).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
   e.waitUntil(tidy().catch(() => {}));
   // clips, small badge pictures and sound packs from earlier versions are no longer used
   e.waitUntil(caches.open(MEDIA).then(c => c.keys().then(rs => Promise.all(rs.filter(r => /\/tiloa-|\/tilo-(acc|lv)-|\/games1\.webp|\/img\/l[gvc]\/|\/img\/b[dl]\/|\/a\/w\d\d\.mp3|\/a\/p\d+\.mp3|\/ab\/(a1-1-[0123]|a1-2-[234]|a1-3-[23]|a1-4-[02]|a1-5-[01234]|a2-1-1|a2-2-[0124]|a2-3-[023]|a2-4-[0123]|a2-5-[0123]|b1-2-[23]|b1-3-[23]|b1-4-[02]|b1-5-[01]|c2-2-[01])\.mp3/.test(r.url)).map(r => c.delete(r))))).then(warm).catch(() => {}));
 });
+/* ---------- notifications ----------
+   The page leaves a list (nt.json, 10h_bildirim.js): on; q = from and to which minute of the day; z = up to when everything has been shown;
+   l = [{t when, e until when it makes sense, k kind, b title, m text, u page, p order, f 1 = may come a few hours earlier}].
+   The phone wakes an installed app only now and then, so what would come within the next hours is shown right away. One at a time, never over an open app. */
+const noteRead = () => caches.open(NOTE).then(c => c.match('nt.json')).then(r => (r ? r.json() : null)).catch(() => null);
+const noteDue = async now => {
+  const d = await noteRead();
+  if (!d || !d.on || !Array.isArray(d.l)) return;
+  const w = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }), h = new Date(now), m = h.getHours() * 60 + h.getMinutes();
+  if (w.some(x => x.visibilityState === 'visible') || m < d.q[0] || m >= d.q[1]) return;
+  const l = d.l.filter(x => x.t > (d.z || 0) && x.e > now && x.t <= now + (x.f ? 5 * 36e5 : 0)).sort((a, b) => a.p - b.p);
+  if (!l.length) return;
+  d.z = Math.max(now, ...l.map(x => x.t));
+  await caches.open(NOTE).then(c => c.put('nt.json', new Response(JSON.stringify(d), { headers: { 'content-type': 'application/json' } })));
+  const x = l[0];
+  await self.registration.showNotification(x.b, { body: x.m, icon: 'icons/tilo-192.png', badge: 'icons/tilo-rozet.png', tag: 'tilotalk-' + x.k, lang: 'tr', data: { u: x.u } });
+};
+self.addEventListener('periodicsync', e => { if (e.tag === 'tilotalk') e.waitUntil(noteDue(Date.now())); });
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const u = String((e.notification.data || {}).u || 'home').replace(/[^\w/-]/g, '');
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(ws => {
+    const w = ws.find(x => x.url.startsWith(self.registration.scope));
+    return w ? w.focus().catch(() => w).then(x => (x || w).postMessage({ tilo: 'git', u })) : self.clients.openWindow('./#' + u);
+  }));
+});
+
 /* ---------- the page and the scripts ----------
    Newest version first: the server is asked every time (a short "not changed" is enough), so an update shows at once.
    When the answer is not here completely within SLOW ms, the stored copy opens and the new one is kept for the next time. */
