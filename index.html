@@ -1882,6 +1882,14 @@ html.prf .top{display:none}html.prf main{padding-top:0}
 .gsl{font-size:14px;font-weight:900;color:var(--mut);margin:16px 2px 8px}.gsc{display:flex;flex-wrap:wrap;gap:8px}.gsc .chip{height:36px;background:var(--card2)}.gsc .chip[aria-pressed=true]{background:var(--ink)}
 .gfn{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto 12px;max-width:340px;font-size:14.500px;font-weight:800;line-height:1.35;color:var(--ok)}.gfn span{color:var(--mut);text-align:left}.gfn .i{flex:none;width:20px;height:20px}
 
+/* ================= v55 ================= */
+/* exam: level and topic at the top left of the card, the question in the middle of what is left */
+.ex9 .qp{justify-content:flex-start}
+.ex9 .qp>.qtag{align-self:flex-start;display:flex;align-items:center;gap:8px;margin:0 0 auto;padding:0;background:none;text-align:left;font-size:13.5px;line-height:1.25;letter-spacing:0}
+.ex9 .qp>.qtag .tag{flex:none;margin:0;color:#fff}
+.ex9 .qp>.qtag+*{padding-top:clamp(3px,calc(var(--ah)*.012),10px)}
+.ex9 .qp>:last-child{margin-bottom:auto}
+
 </style>
 </head>
 <body>
@@ -3656,7 +3664,7 @@ function qBody(q){
  return ''}
 /* the question card and the choices fill the screen; the answer panel opens over the bottom, so nothing moves */
 function qView(q){if(!q.t0)q.t0=Date.now();const k=q.kind;
- return `<div class="qz k-${q.opts?'mc':lisWr(q)?'spell ls':k}"><div class="qp">${q.tag&&k!=='mc'&&k!=='ord'?`<p class="qtag">${q.tag}</p>`:''}${qPrompt(q)}</div>${qBody(q)}</div>${q.done?fbHTML(q):''}`}
+ return `<div class="qz k-${q.opts?'mc':lisWr(q)?'spell ls':k}${q.ex?' ex9':''}"><div class="qp">${q.tag&&k!=='mc'&&k!=='ord'?`<p class="qtag">${q.tag}</p>`:''}${qPrompt(q)}</div>${qBody(q)}</div>${q.done?fbHTML(q):''}`}
 const OKT=['Harika, doğru!','Çok iyi, doğru!','Süper, doğru!','Aynen böyle, doğru!'];
 /* PT = when it opened, so a double tap on a choice cannot close it at once */
 let PT=0;
@@ -3954,6 +3962,8 @@ function hpSheet(){SH=null;const n=hpNow();
  ${hpRow(n)}${hpPro()}<div class="btns">${n>=HPMAX?`<button class="btn pri wide" data-act="closesheet">${ic('check')}Tamam</button>`:hpBtn()||`<button class="btn pri wide" data-act="closesheet">Tamam</button>`}</div></div>`)}
 /* levels */
 const lvUnlocked=l=>!proLv(l)&&(allOpen()||l==='A1'||!!S.unl[l]);
+/* once a higher level has been reached (all lessons finished, or an exam passed), every lesson below it is open, in any order */
+const ltFree=l=>allOpen()||L6.some((x,k)=>k>L6.indexOf(l)&&S.unl[x]);
 function unlockTo(l){const k=L6.indexOf(l);for(let j=0;j<=k;j++)S.unl[L6[j]]=1;touch()}
 /* the level whose lessons open l: the nearest one below it that is not closed by Pro */
 const lvPrev=l=>{for(let k=L6.indexOf(l)-1;k>0;k--)if(!proLv(L6[k]))return L6[k];return'A1'};
@@ -3982,7 +3992,7 @@ function ltCur(t,l){const n=ltN(t,l);let z=-1;for(let j=0;j<n;j++){if(ltLk(t,l,j
 /* the lesson before or after j, past the closed ones */
 function ltStep(t,l,j,d){const n=ltN(t,l);do j+=d;while(j>=0&&j<n&&ltLk(t,l,j));return j}
 function ltCount(t,l){const n=ltN(t,l);let c=0;for(let j=0;j<n;j++)if(ltDone(t,l,j))c++;return c}
-function ltSel(t,l){const j=S.ui.lj[ljKey(t,l)],n=ltN(t,l),cur=ltCur(t,l);if(j!=null&&j>=0&&j<n&&(allOpen()||j<=cur))return j;return cur}
+function ltSel(t,l){const j=S.ui.lj[ljKey(t,l)],n=ltN(t,l),cur=ltCur(t,l);if(j!=null&&j>=0&&j<n&&(ltFree(l)||j<=cur))return j;return cur}
 /* every lesson of this kind on the level is finished. Sentences are only known once they are loaded */
 const ltAll=(t,l)=>{if(t==='cumle'&&!(PH&&DL))return false;const n=ltN(t,l);for(let j=0;j<n;j++)if(!ltDone(t,l,j)&&!ltLk(t,l,j))return false;return true};
 /* the kind a level starts with: words, and once these are finished the next kind that is open */
@@ -3997,7 +4007,7 @@ function ljBase(){const u=S.ui;u.lj={};for(const k in u.lk){const t=k[0]==='c'?'
 /* the home page as it opens. HTU: 0 untouched, 1 a level was chosen, 2 a kind or a lesson */
 let HTU=0;
 function tabHome(){const u=S.ui;HTU=0;u.lg=homeLv();u.lt=ltTab(u.lg);ljBase()}
-const ltOpen=(t,l,j)=>!proT(t)&&!ltLk(t,l,j)&&lvUnlocked(l)&&(allOpen()||j<=ltCur(t,l));
+const ltOpen=(t,l,j)=>!proT(t)&&!ltLk(t,l,j)&&lvUnlocked(l)&&(ltFree(l)||j<=ltCur(t,l));
 function ltTitle(t,l,j){if(t==='kelime')return 'Ders '+(j+1);if(t==='cumle'){const x=plSeq(l)[j];return x&&x.t==='d'?'Diyalog: '+x.ds.map(y=>y.d.t).join('\u00a0· '):'Cümle dersi '+(plSeq(l).slice(0,j+1).filter(y=>y.t==='p').length||1)}const x=grTopics(l)[j];return x?x.t:'Gramer'}
 function ltSub(t,l,j){if(t==='kelime'){const n=lesWords(l,j).length||LES;return `${n} kelime · ${n} soru · ~${lesTime(n)} dk`}if(t==='cumle'){const x=plSeq(l)[j];if(!x)return 'Yükleniyor…';return x.t==='d'?`${x.ds.length>1?'2 kısa sohbet':'1 kısa sohbet'} · ${x.ds.length*LPT} soru`:`${x.ids.length} günlük cümle · ${partsOf(x.ids.length)*LPT} soru`}const x=grTopics(l)[j];return x?x.en:''}
 function ltStart(t,l,j){if(proT(t)){proSheet(t);return}if(!lvUnlocked(l)){lockSheet(l);return}const pk=ltLk(t,l,j);if(pk){proSheet(pk);return}if(!ltOpen(t,l,j)){toast('Önce '+ltTitle(t,l,ltCur(t,l))+' bitmeli');return}
@@ -4356,6 +4366,8 @@ function exSit(l,used){const[p,...o]=exPick(EXD[l],used,x=>'d'+x[1]),t=exL(o[0])
 function exMean(l,used,en){if(!PH)return exSit(l,used);const p=exPick(EXP[l].filter(x=>!used.has('d'+x)),used,x=>'p'+x),t=exL(p),o=shuffle(EXP[l].filter(x=>x!==p)).slice(0,3);
  if(en)return exMc(2,`<p class="q-sent tr">${esc(t.tr)}</p>`,'İngilizcesi hangisi?',[p,...o],[p,t.tr],{say:p,sayp:t.sayp});
  return exMc(2,`<p class="q-sent">${esc(p)}</p>`,'Türkçesi hangisi?',[t.tr,...o.map(x=>exL(x).tr)],[p,t.tr],{say:p,sayp:t.sayp,sayBtn:1})}
+/* what stands at the top left of an exam card: the level, the part and, in grammar, the topic */
+function exTag(q,l){const t=q.gt&&GR.find(x=>x.id===q.gt);q.ex=1;q.tag=`<b class="tag lv" style="background:var(--${l})">${l}</b><span>${EXS[q.sec]}${t?' · '+esc(t.t):''}</span>`;return q}
 /* one placement level: 8 questions; the first five already touch all three parts */
 function exLevel(l,used){return[exWord(l,used),exMean(l,used,1),exGram(l,used),exWord(l,used,1),exSit(l,used),exGram(l,used),exWord(l,used),exMean(l,used)]}
 
@@ -4575,7 +4587,7 @@ function obFinish(){S.prof.name=OB.name.trim().slice(0,24);S.prof.age=ageOk(OB.a
 /* placement: up to 8 questions per level; 6 right (or the first 5 in a row) climbs, a third mistake settles the level */
 const PLN=8,PLOK=6,PLFAST=5;
 function startPlace(from){if(!W.length)return;stopSpeak();closeSheet();needData().catch(()=>0).then(()=>{G=newG({kind:'place',t:'kelime',l:'A1',j:0,hp:false,from:from||'',stage:0,sc:[],sec:[[0,0],[0,0],[0,0]],used:new Set(),ids:[],phase:'test'});placeBuild();go('ders')})}
-function placeBuild(){const l=L6[G.stage],qs=exLevel(l,G.used);qs.forEach((q,k)=>q.tag=(G.stage&&!k?'Harika! Şimdi ':'')+`${l} · ${EXS[q.sec]}`);G.qs=qs;G.qi=0;G.q=qs[0]}
+function placeBuild(){const l=L6[G.stage],qs=exLevel(l,G.used);qs.forEach(q=>exTag(q,l));G.qs=qs;G.qi=0;G.q=qs[0]}
 function placeNext(){const q=G.q,s=G.sec[q.sec];s[1]++;if(q.ok)s[0]++;
  const n=G.qi+1,ok=G.qs.slice(0,n).filter(x=>x.ok).length;
  if(ok>=PLOK||(ok===n&&n>=PLFAST))return placeStage(true,ok,n);
@@ -4586,21 +4598,22 @@ function placeStage(up,ok,n){G.sc.push([ok,n,up]);if(up&&G.stage<5){G.stage++;pl
 /* the highest level up to l that is not closed by Pro */
 const opLv=l=>{for(let k=L6.indexOf(l);k>0;k--)if(!proLv(L6[k]))return L6[k];return'A1'};
 function placeDone(lv){unlockTo(lv);S.place={done:1,lv,d:DAY()};S.ui.lg=S.ui.ll=opLv(lv);S.ui.lt='kelime';S.onb=1;G.plv=lv;G.phase='res';touch();qsMark();save();checkAch();confetti();sfx('lvl');rerender()}
-function rPlaceRes(){const lv=G.plv,k=L6.indexOf(lv);
+function rPlaceRes(){const lv=G.plv,k=L6.indexOf(lv),pl=proLv(lv),fr=L6.slice(0,k).filter(x=>!proLv(x)),st=opLv(lv);
  return `<div class="ls res9"><div class="res">${lvImg(lv,'big pop')}<h2>Seviyen: ${lv} ${LVN[lv]}</h2><p class="muted">${G.k} sorudan ${G.ok} doğru</p>
  <div class="kp">${G.sec.map(([a,n],j)=>`<div><b>${n?a+'/'+n:'–'}</b><span>${['Kelime','Gramer','Günlük kalıp'][j]}</span></div>`).join('')}</div>
  <div class="chips plch">${G.sc.map(([a,n,up],j)=>`<span class="chip" aria-pressed="${up}">${L6[j]} ${a}/${n}</span>`).join('')}</div>
- <p class="muted" style="font-size:14.5px">${k?(proLv(lv)?`${opLv(lv)} derslerinden başlıyorsun. ${lv} ${LVN[lv]} seviyesi TiloTalk Pro’da.`:L6.slice(0,k+1).filter(x=>!proLv(x)).join(', ')+' seviyeleri açıldı. '+lv+' derslerinden başlıyorsun; alttaki seviyelere istediğin zaman dönebilirsin.'):'A1 Başlangıç seviyesinden başlıyorsun. Her seviyeyi bitirdikçe bir sonraki açılır.'}</p>
- <div class="btns"><button class="btn pri wide" data-act="home">${ic('play')}Derslere başla</button></div></div></div>`}
+ <p class="muted" style="font-size:14.5px">${k?`${lvSpan(fr)} seviye${fr.length>1?'lerin':'s'}in bütün dersleri açıldı, sırayla gitmen gerekmez.${pl?'':` ${lv} ${LVN[lv]} derslerinden başlıyorsun.`}`:'A1 Başlangıç seviyesinden başlıyorsun. Her seviyeyi bitirdikçe bir sonraki açılır.'}</p>
+ ${pl?`<button class="pre9" data-act="prosh" data-k="${lv}"><img src="img/tilo-w-crown.webp" alt="" draggable="false"><span class="grow"><em>TiloTalk Pro</em><b>${lv} seviyeni açmak için Pro’ya geç</b><small>${fmt((LVIDX[lv]||[]).length)} kelime, ${lesN(lv)} ders</small></span><span class="prgo">Gör${ic('next')}</span></button>`:''}
+ <div class="btns"><button class="btn pri wide" data-act="home">${ic('play')}${pl?st+' derslerine başla':'Derslere başla'}</button></div></div></div>`}
 /* level jump exam: 15 questions from the level below (6 words, 4 grammar, 5 everyday phrases), 12 right unlocks */
 function startLvx(l){if(proLv(l))return proSheet(l);if(need('sinav'))return proSheet('sinav');if(L6.indexOf(l)<1||!W.length)return;const pl=lvPrev(l);stopSpeak();closeSheet();needData().catch(()=>0).then(()=>{const u=new Set(),
  qs=shuffle((LVIDX[pl]||[]).slice()).slice(0,4).map((i,n)=>Object.assign(makeQ(['en2tr','tr2en'][n%2],i),{sec:0}));
  qs.push(exWord(pl,u),exWord(pl,u,1));for(let n=0;n<4;n++)qs.push(exGram(pl,u));qs.push(exMean(pl,u,1),exSit(pl,u),exMean(pl,u),exMean(pl,u,1),exSit(pl,u));
- const all=shuffle(qs);all.forEach(q=>q.tag=`${l} sınavı · ${EXS[q.sec]}`);G=newG({kind:'lvx',t:'kelime',l,j:0,hp:false,ids:[],qs:all,phase:'test',xl:l});G.qi=0;G.q=all[0];go('ders')})}
+ const all=shuffle(qs);all.forEach(q=>exTag(q,pl));G=newG({kind:'lvx',t:'kelime',l,j:0,hp:false,ids:[],qs:all,phase:'test',xl:l});G.qi=0;G.q=all[0];go('ders')})}
 function lvxFinish(){const n=G.qs.length,need=Math.ceil(n*.8);G.pass=G.ok>=need;G.need=need;if(G.pass){S.st.kapi++;unlockTo(G.xl);S.ui.lg=S.ui.ll=G.xl;S.ui.lt='kelime';G.gain=addXp(LVXP)}G.phase='res';touch();save();checkAch();qsThen(()=>{if(G.pass)confetti();sfx('lvl');rerender()})}
 function rLvxRes(){const l=G.xl,n=G.qs.length;
  return `<div class="ls res9"><div class="res">${G.pass?lvImg(l,'big pop'):masA('think','pop')}<h2>${G.pass?l+' seviyesi açıldı!':'Az kaldı'}</h2><p class="muted">${G.ok}/${n} doğru · geçmek için ${G.need}</p>
- ${G.pass?`<p class="muted" style="font-weight:800">+${G.gain} XP kazandın</p>`:`<p class="muted" style="font-size:14.5px">${lvPrev(l)} derslerine devam et, sonra yeniden dene.</p>`}
+ ${G.pass?`<p class="muted" style="font-weight:800">+${G.gain} XP kazandın</p><p class="muted" style="font-size:14.5px">Alttaki seviyelerin bütün dersleri de açıldı.</p>`:`<p class="muted" style="font-size:14.5px">${lvPrev(l)} derslerine devam et, sonra yeniden dene.</p>`}
  <div class="btns">${G.pass?`<button class="btn pri wide" data-act="home">${ic('play')}${l} derslerine başla</button>`:`<button class="btn pri wide" data-act="lesagain">${ic('repeat')}Yeniden dene</button><button class="btn soft wide" data-act="home">Ana sayfaya dön</button>`}</div></div></div>`}
 
 /* ---------- consents and the texts behind them ----------
@@ -4700,6 +4713,31 @@ function askEnd(){const w=QT&&QT.w,g=G,q=g&&g.q;QT=null;if(!g)return;clkHold(2,0
  if(q.kind==='listen'||q.lis)setTimeout(()=>{if(G===g&&g.q===q&&!q.done&&!QT)qSpeak(q)},200)}
 /* the red line: a lesson left halfway starts from the beginning next time */
 function quitLose(){QT=null;leave()}
+/* ---------- the way back in the middle of something: button, gesture, or a finger from the left edge ----------
+   Safari shows a picture of the page before while the finger moves and keeps it for seconds when the app stays where it is. So a lesson,
+   a game or a race puts a second entry of itself into the history: going back lands on the same page, and Tilo asks at once.
+   GDW = that entry was made without a tap; browsers may pass over it, so the next tap makes another one */
+let GDW=0;
+const gdOn=()=>running()||(CUR==='canli'||CUR==='duel')&&!!(window.KSFB&&KSFB.playing&&KSFB.playing()),gdIs=()=>!!(history.state&&history.state.gd);
+function gdPush(w){try{history.pushState({gd:1},'');GDW=w}catch(e){}}
+function gdSet(){if(S&&gdOn()&&!QT&&$('#sheet').hidden&&(GDW||!gdIs()))gdPush(0)}
+const backAsk=()=>{if(!$('#sheet').hidden)closeSheet();else if(running())askQuit();else KSFB.askLeave()};
+addEventListener('popstate',()=>{if(!S||location.hash.slice(1)!==CUR||$('#yas'))return;
+ if(gdOn()){gdPush(1);return backAsk()}
+ /* a result page or an ended race is left at once */
+ if(G&&PMODE[CUR]===G.mode)leave();else if(CUR==='canli'||CUR==='duel')history.back()});
+document.addEventListener('click',()=>setTimeout(gdSet,0),true);
+/* iPhone and iPad: the finger that comes from the left edge belongs to the app while something is going on. The question opens while it still moves */
+let EG=null;
+const EGW=20,egScr=e=>{for(;e&&e!==document.body;e=e.parentElement)if(e.scrollHeight>e.clientHeight+1&&/auto|scroll/.test(getComputedStyle(e).overflowY))return e;return document.scrollingElement};
+document.addEventListener('touchstart',e=>{EG=null;const t=e.touches[0];if(e.touches.length!==1||t.clientX>EGW||!e.cancelable||!S||!isIOS()||!gdOn())return;e.preventDefault();EG={x:t.clientX,y:t.clientY,ly:t.clientY,el:e.target,s:0}},{passive:false,capture:true});
+document.addEventListener('touchmove',e=>{if(!EG||EG.s===1)return;const t=e.touches[0],dx=t.clientX-EG.x,dy=t.clientY-EG.y;
+ if(!EG.s&&dx>12&&dx>Math.abs(dy)){EG.s=1;const c=$('#topc');if(c)c.dispatchEvent(new PointerEvent('pointercancel'));return backAsk()}
+ if(!EG.s&&Math.abs(dy)>10)EG.s=2;
+ if(EG.s===2){egScr(EG.el).scrollTop-=t.clientY-EG.ly;EG.ly=t.clientY}},{passive:true,capture:true});
+document.addEventListener('touchcancel',()=>{EG=null},{passive:true,capture:true});
+/* a tap there is still a tap */
+document.addEventListener('touchend',()=>{const g=EG;EG=null;if(!g||g.s||!g.el.isConnected)return;const f=g.el.closest('input,textarea,select');if(f)f.focus();else g.el.click()},{passive:true,capture:true});
 
 /* ---------- "Yanlışlarım": what was answered wrong in a lesson, a level exam or a game comes back until it is right ----------
    S.yn: where the question comes from → [day, how it was asked]. The oldest one is asked first; right at the first try takes it off the list.
@@ -4764,7 +4802,7 @@ function home(){const t=ltype(),l=curLevel(),lk=!lvUnlocked(l);
 let LST='';
 function lsSheet(t0){const t=LST=t0||ltype(),l=curLevel();if(t==='cumle'&&(!PH||!DL)){needData().then(()=>{if(CUR==='home')lsSheet(t)}).catch(()=>toast('Cümleler yüklenemedi'));return}
  SH=null;const n=ltN(t,l),cur=ltCur(t,l),sel=ltSel(t,l),un=!proT(t)&&lvUnlocked(l),done=ltCount(t,l),
- it=j=>{const st=ltDone(t,l,j),pk=ltLk(t,l,j),o=un&&!pk&&(allOpen()||j<=cur),cl=`${st?' dn':''}${j===sel?' on':''}${o?'':' lk'}`,say=`${st?', '+st+' yıldız':o?'':', kilitli'}`,at=`data-act="lspick" data-j="${j}"${j===sel?' aria-current="true"':''}`;
+ it=j=>{const st=ltDone(t,l,j),pk=ltLk(t,l,j),o=un&&!pk&&(ltFree(l)||j<=cur),cl=`${st?' dn':''}${j===sel?' on':''}${o?'':' lk'}`,say=`${st?', '+st+' yıldız':o?'':', kilitli'}`,at=`data-act="lspick" data-j="${j}"${j===sel?' aria-current="true"':''}`;
   if(t==='kelime')return `<button class="lsb${cl}" ${at} aria-label="Ders ${j+1}${say}"><b>${j+1}</b>${st?stars(st,'xs'):o?`<span class="lsn">yeni</span>`:ic('lock')}</button>`;
   return `<button class="lsr${cl}" ${at} aria-label="${esc(ltTitle(t,l,j))}${say}"><span class="n">${j+1}</span><span class="grow"><b>${esc(ltTitle(t,l,j))}</b><small>${esc(ltSub(t,l,j))}</small></span>${st&&!pk?stars(st,'xs'):pk?ic('lock'):o?ic('next'):ic('lock')}</button>`};
  sheet(`${shX()}<h2 class="lsh">${l} · ${LTY.find(x=>x[0]===t)[1]} ${t==='gramer'?'konuları':'dersleri'} <small>${done}/${n}</small></h2><div class="${t==='kelime'?'lsg':'lsl'}">${[...Array(n)].map((_,j)=>it(j)).join('')}</div>`,'lss');
@@ -4807,8 +4845,8 @@ const TFM={'â':'a','î':'i','û':'u'},trF=s=>s.toLocaleLowerCase('tr').replace(
 const AFM={'ı':'i','ş':'s','ğ':'g','ü':'u','ö':'o','ç':'c'},asF=s=>s.replace(/[ışğüöç]/g,c=>AFM[c]),plQ=s=>/[şğüöç]/.test(s)?'':asF(s),lcs=(e,t)=>{const x=trF(t);return[e.toLowerCase(),x,asF(x)]};
 let WLC=null,PLC=null;const wlc=()=>WLC&&WLC.length===W.length?WLC:WLC=W.map(w=>lcs(w[0],w[1])),plc=()=>PLC&&PLC.length===PH.p.length?PLC:PLC=PH.p.map(p=>lcs(p[0],p[1]));
 const hitQ=(c,qe,ql,qa)=>c[0].includes(qe)||c[1].includes(ql)||!!qa&&c[2].includes(qa);
-/* the words of a level that have been opened: those of the finished lessons and what the learner has put on a list. With Pro every lesson is open, and so is every word */
-function wOpen(l){const o=LORD[l]||[];if(allOpen())return o;if(!lvUnlocked(l))return[];const d=S.les8[l]||{},n=lesN(l);
+/* the words of a level that have been opened: those of the finished lessons and what the learner has put on a list. On the levels below the one reached, and with Pro, every lesson is open, and so is every word */
+function wOpen(l){const o=LORD[l]||[];if(!lvUnlocked(l))return allOpen()?o:[];if(ltFree(l))return o;const d=S.les8[l]||{},n=lesN(l);
  return o.filter((i,k)=>{if(d[Math.min(n-1,Math.floor(k/LES))])return true;const v=S.w[i];return !!v&&!!(v[5]||v[4])})}
 const dLv=()=>S.ui.dlv!=='all'&&L6.includes(S.ui.dlv)&&lvUnlocked(S.ui.dlv)?S.ui.dlv:'all';
 function dFilter(){const q=D.q.trim(),ql=trF(q),qa=plQ(ql),qe=q.toLowerCase(),o=[],st=S.ui.dst,lv=dLv(),lc=q?wlc():null;
@@ -5166,10 +5204,10 @@ const ONL={W:ONW,D:OND,B:ONB,
    Without Pro only what has been opened: every word of the levels that lie behind, and on the level that is being studied the finished lessons
    and the lesson that is next. With Pro everything. src = a level, 'mix' (all levels reached so far) or one of the learner's lists */
 const gmLvs=()=>L6.filter(lvUnlocked),gmTop=()=>gmLvs().pop()||'A1';
-function gmWords(l){const o=LORD[l]||[];if(allOpen())return o;if(!lvUnlocked(l))return[];if(l!==gmTop())return o;
+function gmWords(l){const o=LORD[l]||[];if(allOpen())return o;if(!lvUnlocked(l))return[];if(ltFree(l))return o;
  const d=S.les8[l]||{},n=lesN(l),c=curLesson(l);return o.filter((i,k)=>{const j=Math.min(n-1,Math.floor(k/LES));return j===c||!!d[j]})}
 /* sentences go the same way, along the sentence lessons (the dialogs have to be loaded: they stand between them) */
-function gmPhr(l){const a=PH.p.map((p,k)=>k).filter(k=>PH.p[k][3]===l&&!phLk(k));if(allOpen())return a;if(!lvUnlocked(l))return[];if(l!==gmTop())return a;
+function gmPhr(l){const a=PH.p.map((p,k)=>k).filter(k=>PH.p[k][3]===l&&!phLk(k));if(allOpen())return a;if(!lvUnlocked(l))return[];if(ltFree(l))return a;
  const c=ltCur('cumle',l),s=new Set();plSeq(l).forEach((x,j)=>{if(x.t==='p'&&(j===c||ltDone('cumle',l,j)))x.ids.forEach(k=>s.add(k))});return a.filter(k=>s.has(k))}
 function poolIdx(p){if(p==='fav')return favIdx();
  /* answered wrong at least twice, and not more often right than wrong */
@@ -5701,7 +5739,7 @@ function proHold(a,run){const c=cfg().pop,g=G;if(!g||g.po9||!PRGO.has(a)||!c.on|
  proSheet(n?prEndK():'');SHN=()=>{if(G===g)run()};return true}
 /* reading is a quest only while there is a book left to read */
 const readOk=()=>{if(dqToday().c.read>0)return true;const all=isPro()||!cfg().p.kitap,dn=Object.keys(S.books).filter(id=>S.books[id]&&S.books[id].d&&(all||cfg().bk.includes(id))).length;return dn<(all?BKT:cfg().bk.length)};
-const VER='54';
+const VER='55';
 
 /* ---------- the owner's page (#sahip): what belongs to Pro, the prices, the offer window ----------
    a switch that is on means "only in Pro". Every change works at once on this device; "Herkese gönder" puts it on the server (fb.js),
@@ -6112,7 +6150,8 @@ function tabReset(p){const u=S.ui;if(p==='home')tabHome();
  else if(p==='ogren'){Object.assign(u,{ot:'kelime',pk:'c',dk:'all',pcat:'all',plv:'all',dst:'all',dlv:'all',glv:'all',gsel:''});D.q=PQ.q='';D.n=PQ.n=60;GQ=null}
  else if(p==='oyunlar')GTB='tek';else if(p==='kitaplar')u.bl='A1'}
 function tabMove(r,prev){if(IMM.includes(r))return;const t=TBG[r]||'';if(t!==TBP){tabReset(TBP);TBP=t;if(t==='home')tabHome()}else if(r==='home'&&IMM.includes(prev)&&ltAll(ltype(),curLevel()))tabHome()}
-function go(h){NAV=1;if(location.hash==='#'+h)route();else location.hash=h}
+/* the second entry of a lesson (05e_exit.js) becomes the page that follows */
+function go(h){NAV=1;if(location.hash==='#'+h)route();else if(gdIs()){history.replaceState(null,'','#'+h);route()}else location.hash=h}
 function route(){const raw=(location.hash||'#home').slice(1),parts=raw.split('/'),own=NAV;let r=parts[0]||'home';if(r==='kod'||r==='indir'&&parts[1])r=kodRoute(r,parts[1]||'');else if(r==='indir'&&APP()){r='home';history.replaceState(null,'','#home')}if(!ROUTES[r])r='home';NAV=0;
  /* the phone's back button or gesture in the middle of a lesson or a game: it closes an open sheet, otherwise Tilo asks */
  if(!own&&running()&&PMODE[r]!==G.mode){try{history.pushState(null,'','#'+CUR)}catch(e){NAV=1;location.hash=CUR}if($('#sheet').hidden)askQuit();else closeSheet();return}
@@ -6128,6 +6167,7 @@ function route(){const raw=(location.hash||'#home').slice(1),parts=raw.split('/'
  if(r==='kitap'&&parts[1])BKR={id:parts[1]};
  if(r!=='kitap'){if(rdOn())rdStop();RDV=null}
  if(!IMM.includes(r)&&G){stopTimers();G=null}
+ if(PMODE[r])setTimeout(gdSet,450);
  yasOut();const prev=CUR;if(IMM.includes(r)&&!IMM.includes(prev)){BACK=prev;sadPre()}else if(LVR.includes(r))sadPre();if(prev!==r)PVR=prev;tabMove(r,prev);CUR=r;SHN=null;wpClose();if(prev!==r&&(prev==='kitap'||r==='kitap'))applySet();if(!$('#sheet').hidden){$('#sheet').hidden=true;document.body.style.overflow='';SH=null}if(QT)askEnd();
  if(r!=='seri')SRM=null;document.documentElement.classList.toggle('imm',IMM.includes(r));renderDock();top();refreshView();if(prev!==r||r==='kitap')scGo(0);if(r!=='home')bdClose(1);if(prev!==r){qsClose(1);if(prev==='onb')qsMark();else if(inAct(prev))QSA=1}setTimeout(celebrate,QSA&&!inAct(r)?300:650)}
 const onRes=()=>(shRes(),document.documentElement.classList.toggle('onres',!!$('#view .res')));
