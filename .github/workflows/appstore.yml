@@ -16,8 +16,9 @@ permissions:
 concurrency: { group: appstore, cancel-in-progress: true }
 jobs:
   dene:
-    runs-on: macos-15
-    timeout-minutes: 40
+    # Apple işlemcili makinelerde sıra uzun sürebildiği için deneme Intel makinede yapılır
+    runs-on: macos-15-intel
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: Dosyaları hazırla
