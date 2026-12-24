@@ -2762,14 +2762,14 @@ GR.sort((a,b)=>GORD.indexOf(a.id)-GORD.indexOf(b.id));
 
 /* ---------- state ---------- */
 const DEF=()=>({v:2,fv:10,dv:6,v8:1,v9:1,pt:1,ov:30,pv:32,fw:{},fp:{},fd:{},xp:0,stars:0,sd:{},lx:0,xd:{},days:{},best:0,ach:{},w:{},g:{},pool:'mix',mig:1,lm:1,
- ui:{lg:'A1',lt:'kelime',lj:{},lk:{},ll:'',ot:'kelime',pt:'genel',stab:'gorunum',dlv:'all',dst:'all',pcat:'all',plv:'all',pk:'c',dk:'all',gsel:'',bl:'A1',bk:'',pop:0},vis:{},fl:0,achq:[],td:{d:0,ids:[]},wd:{},
+ ui:{lg:'A1',lt:'kelime',lh:'',lts:{},lj:{},lk:{},ll:'',ot:'kelime',pt:'genel',stab:'gorunum',dlv:'all',dst:'all',pcat:'all',plv:'all',pk:'c',dk:'all',gsel:'',bl:'A1',bk:'',pop:0},vis:{},fl:0,achq:[],td:{d:0,ids:[]},wd:{},
  st:{ans:0,ok:0,rev:0,spk:0,cmb:0,perfect:0,night:0,early:0,les:0,lesw:0,ph:0,gr:0,live:0,books:0,cards:0,lis:0,nhrow:0,nhbest:0,gorev:0,gard:0,frzu:0,fix:0,kur:0,bir:0,kapi:0,cay:0,bayram:0,yilbasi:0,geri:0,lesmax:0,win:0,efs:0,lgn:0},
  les:{},les8:{},pl:{},dlg:{},ph:{},phq:{},gr:{},gd:{},gd0:0,books:{},frz:0,frzd:{},dq:{d:0,c:{},got:{}},gs:{d:0,n:0,r:0},
  hp:{n:5,t:0},unl:{A1:1},place:{done:0,lv:''},onb:0,wr:{on:'',own:[],v:0},chs:{},lgk:0,bst:{hp:0,x2:0},skip:{lis:0,spk:0},
  lg:{w:0,t:0,p:0,last:null,s:0,x:1},yn:{},prof:{name:'',av:-1,img:'',age:0},
  set:{theme:'auto',bnt:0,voice:'holden',auto:1,rate:.9,acc:'en-US',sfx:1,hap:1,tq:6,dl:1,lq:{en2tr:1,tr2en:1,listen:1,sent:1,ana:1,pair:1,say:1},frzon:1,qn:10,tts:'',emo:1,pro:0,own:0,lgr:1},
  upd:{m:0,pic:0,b0:0,b1:0,b2:0,b3:0,b4:0,b5:0,b6:0,b7:0,b8:0}});
-function ensure(st){const d=DEF();st.ui={...d.ui,...(st.ui||{})};/* idioms and set phrases have their own page since v32 */if(st.ui.pcat==='kalip'||st.ui.pcat==='deyim')st.ui.pcat='all';st.ui.lj=st.ui.lj||{};st.ui.lk=st.ui.lk&&typeof st.ui.lk==='object'?st.ui.lk:{};st.vis=st.vis||{};st.td=st.td&&Array.isArray(st.td.ids)?st.td:d.td;st.wd=st.wd||{};
+function ensure(st){const d=DEF();st.ui={...d.ui,...(st.ui||{})};/* idioms and set phrases have their own page since v32 */if(st.ui.pcat==='kalip'||st.ui.pcat==='deyim')st.ui.pcat='all';st.ui.lj=st.ui.lj||{};st.ui.lts=st.ui.lts&&typeof st.ui.lts==='object'?st.ui.lts:{};st.ui.lk=st.ui.lk&&typeof st.ui.lk==='object'?st.ui.lk:{};st.vis=st.vis||{};st.td=st.td&&Array.isArray(st.td.ids)?st.td:d.td;st.wd=st.wd||{};
  st.set={...d.set,...(st.set||{})};st.set.lq={...d.set.lq,...(st.set.lq||{})};delete st.set.lq.def;delete st.set.free;/* the size of the letters belongs to the owner since v56 */delete st.set.font;delete st.set.cfs;delete st.set.bfs;st.les=st.les||{};st.les8=st.les8||{};st.ph=st.ph||{};st.gr=st.gr||{};st.books=st.books||{};st.frzd=st.frzd||{};st.frz=st.frz||0;
  st.dq=st.dq&&st.dq.c?st.dq:d.dq;st.gs=st.gs&&st.gs.d!=null?st.gs:d.gs;st.st={...d.st,...(st.st||{})};st.upd={...d.upd,...(st.upd||{})};st.days=st.days||{};st.sd=st.sd||{};delete st.rsl;delete st.rsm;st.yn=st.yn&&typeof st.yn==='object'?st.yn:{};st.ach=st.ach||{};st.g=st.g||{};st.w=st.w||{};
  st.pl=st.pl||{};st.dlg=st.dlg||{};st.phq=st.phq||{};st.gd=st.gd||{};st.gd0=st.gd0||DAY();st.hp={...d.hp,...(st.hp||{})};st.unl={A1:1,...(st.unl||{})};st.place={...d.place,...(st.place||{})};st.wr={...d.wr,...(st.wr||{})};st.skip={...d.skip,...(st.skip||{})};
@@ -3225,7 +3225,7 @@ function baseSet(k,u){BASE[k]=u;try{localStorage.setItem(BSK,JSON.stringify({id:
 /* the picture has its own record, so that ordinary progress never carries it along */
 function bucketData(st,k){if(k==='pic')return{upd:st.upd.pic||0,img:st.prof.img||''};if(k==='m'){const{w,upd,...m}=st,{img,...pr}=st.prof;m.prof=pr;return{upd:st.upd.m,m:JSON.stringify(m)}}const b=+k.slice(1),out=[];for(const[i,v]of Object.entries(st.w))if(Math.floor(i/1000)===b)out.push(i+':'+v.join(','));return{upd:st.upd[k],s:out.join(';')}}
 /* which tab is open and whether the offer was shown belong to this device and not to the account */
-const UIK=['lg','lt','lj','ot','pk','dk','pcat','plv','dst','dlv','glv','gsel','bl','pop','pn'];
+const UIK=['lg','lt','lh','lts','lj','ot','pk','dk','pcat','plv','dst','dlv','glv','gsel','bl','pop','pn'];
 function uiKeep(st,u){st.ui={...(st.ui||{})};for(const k of UIK)if(u&&u[k]!==undefined)st.ui[k]=u[k]}
 const recWords=d=>{const o={};for(const p of String(d.s||'').split(';')){if(!p)continue;const[i,v]=p.split(':');o[i]=v.split(',').map(Number)}return o};
 function applyBucket(st,k,d){if(k==='pic'){st.prof.img=picOk(d.img);st.upd.pic=d.upd||0;return}if(k==='m'){try{const m=JSON.parse(d.m||'{}');/* a record from before v51 only knows the level that was open last */if(m.ui&&!m.ui.ll)m.ui.ll=m.ui.lg||'';const set={...st.set,...(m.set||{})},img=st.prof.img,u0=st===S?S.ui:null;/* the owner mark goes with the switches it set */if(!(m.set||{}).oa)delete set.oa;if(m.ox==null)delete st.ox;Object.assign(st,m);if(u0)uiKeep(st,u0);st.set=set;st.prof={...st.prof,img};if(!m.pt){st.pt=0;toPt(st)}toLx(st,m.fv);if(!m.ov){st.ov=0;st.fw={}}if(!m.pv){st.pv=0;st.fp={}}}catch(e){}st.upd.m=d.upd||0;return}
@@ -4033,22 +4033,25 @@ function ltSel(t,l){const j=S.ui.lj[ljKey(t,l)],n=ltN(t,l),cur=ltCur(t,l);if(j!=
 const ltAll=(t,l)=>{if(t==='cumle'&&!(PH&&DL))return false;const n=ltN(t,l);for(let j=0;j<n;j++)if(!ltDone(t,l,j)&&!ltLk(t,l,j))return false;return true};
 /* the kind a level starts with: words, and once these are finished the next kind that is open */
 const ltTab=l=>{const x=lvUnlocked(l)&&LTY.find(([t])=>!proT(t)&&!ltAll(t,l));return x?x[0]:'kelime'};
-/* the level somebody is on: the one studied last, otherwise the highest that is open. A level with nothing left passes on to the next one */
-function homeLv(){let l=S.ui.ll;const op=x=>x==='A1'||!!S.unl[x];
+/* the kind somebody chose on this level stays, every level for itself, until it is finished or closed */
+const ltKeep=l=>{const t=S.ui.lts[l];return LTY.some(x=>x[0]===t)&&lvUnlocked(l)&&!proT(t)&&!ltAll(t,l)?t:ltTab(l)};
+const lvLeft=l=>LTY.some(([t])=>!proT(t)&&!ltAll(t,l));
+/* the level somebody is on: the one that was tapped (lh), else the one studied last, otherwise the highest that is open. A level with nothing left passes on to the next one */
+function homeLv(){let l=S.ui.lh;if(L6.includes(l)&&lvUnlocked(l))return l;l=S.ui.ll;const op=x=>x==='A1'||!!S.unl[x];
  if(!L6.includes(l)||!lvUnlocked(l))l=L6.filter(x=>lvUnlocked(x)&&op(x)).pop()||'A1';
- const left=x=>LTY.some(([t])=>!proT(t)&&!ltAll(t,x));
- if(!left(l)){const n=L6.slice(L6.indexOf(l)+1).find(x=>lvUnlocked(x)&&left(x));if(n)l=n}return l}
+ if(!lvLeft(l)){const n=L6.slice(L6.indexOf(l)+1).find(x=>lvUnlocked(x)&&lvLeft(x));if(n)l=n}return l}
 /* the lesson that was started and is not finished yet stays chosen; what was only leafed through does not */
 function ljBase(){const u=S.ui;u.lj={};for(const k in u.lk){const t=k[0]==='c'?'cumle':k[0]==='g'?'gramer':'kelime',l=t==='kelime'?k:k.slice(1);if(L6.includes(l)&&!ltDone(t,l,u.lk[k]))u.lj[k]=u.lk[k]}}
 /* the home page as it opens. HTU: 0 untouched, 1 a level was chosen, 2 a kind or a lesson */
 let HTU=0;
-function tabHome(){const u=S.ui;HTU=0;u.lg=homeLv();u.lt=ltTab(u.lg);ljBase()}
+function tabHome(){const u=S.ui;HTU=0;u.lg=homeLv();u.lt=ltKeep(u.lg);ljBase()}
 const ltOpen=(t,l,j)=>!proT(t)&&!ltLk(t,l,j)&&lvUnlocked(l)&&(ltFree(l)||j<=ltCur(t,l));
 function ltTitle(t,l,j){if(t==='kelime')return 'Ders '+(j+1);if(t==='cumle'){const x=plSeq(l)[j];return x&&x.t==='d'?'Diyalog: '+x.ds.map(y=>y.d.t).join('\u00a0· '):'Cümle dersi '+(plSeq(l).slice(0,j+1).filter(y=>y.t==='p').length||1)}const x=grTopics(l)[j];return x?x.t:'Gramer'}
 function ltSub(t,l,j){if(t==='kelime'){const n=lesWords(l,j).length||LES;return `${n} kelime · ${n} soru · ~${lesTime(n)} dk`}if(t==='cumle'){const x=plSeq(l)[j];if(!x)return 'Yükleniyor…';return x.t==='d'?`${x.ds.length>1?'2 kısa sohbet':'1 kısa sohbet'} · ${x.ds.length*LPT} soru`:`${x.ids.length} günlük cümle · ${partsOf(x.ids.length)*LPT} soru`}const x=grTopics(l)[j];return x?x.en:''}
 function ltStart(t,l,j){if(proT(t)){proSheet(t);return}if(!lvUnlocked(l)){lockSheet(l);return}const pk=ltLk(t,l,j);if(pk){proSheet(pk);return}if(!ltOpen(t,l,j)){toast('Önce '+ltTitle(t,l,ltCur(t,l))+' bitmeli');return}
  if(t!=='gramer'&&hpNow()<=0){hpSheet();return}
- S.ui.ll=l;S.ui.lk[ljKey(t,l)]=j;touch();
+ /* when this level gets finished the home page moves on; one that was finished before stays */
+ S.ui.ll=l;S.ui.lh=lvLeft(l)?'':l;S.ui.lk[ljKey(t,l)]=j;touch();
  if(t==='kelime')return startLesson(l,j);if(t==='cumle')return startPl(l,j);return startGr(l,j)}
 /* sentence lesson sequence: 20 phrases per lesson, two short dialogs after every few */
 let DL=null,DLP=null,DLOFF=[],PLS={};
@@ -4634,7 +4637,7 @@ function placeStage(up,ok,n){G.sc.push([ok,n,up]);if(up&&G.stage<5){G.stage++;pl
  placeDone(L6[G.stage])}
 /* the highest level up to l that is not closed by Pro */
 const opLv=l=>{for(let k=L6.indexOf(l);k>0;k--)if(!proLv(L6[k]))return L6[k];return'A1'};
-function placeDone(lv){unlockTo(lv);S.place={done:1,lv,d:DAY()};S.ui.lg=S.ui.ll=opLv(lv);S.ui.lt='kelime';S.onb=1;G.plv=lv;G.phase='res';touch();qsMark();save();checkAch();confetti();sfx('lvl');rerender()}
+function placeDone(lv){unlockTo(lv);S.place={done:1,lv,d:DAY()};S.ui.lg=S.ui.ll=opLv(lv);S.ui.lh='';S.ui.lts={};S.ui.lt='kelime';S.onb=1;G.plv=lv;G.phase='res';touch();qsMark();save();checkAch();confetti();sfx('lvl');rerender()}
 function rPlaceRes(){const lv=G.plv,k=L6.indexOf(lv),pl=proLv(lv),fr=L6.slice(0,k).filter(x=>!proLv(x)),st=opLv(lv);
  return `<div class="ls res9"><div class="res">${lvImg(lv,'big pop')}<h2>Seviyen: ${lv} ${LVN[lv]}</h2><p class="muted">${G.k} sorudan ${G.ok} doğru</p>
  <div class="kp">${G.sec.map(([a,n],j)=>`<div><b>${n?a+'/'+n:'–'}</b><span>${['Kelime','Gramer','Günlük kalıp'][j]}</span></div>`).join('')}</div>
@@ -4647,7 +4650,7 @@ function startLvx(l){if(proLv(l))return proSheet(l);if(need('sinav'))return proS
  qs=shuffle((LVIDX[pl]||[]).slice()).slice(0,4).map((i,n)=>Object.assign(makeQ(['en2tr','tr2en'][n%2],i),{sec:0}));
  qs.push(exWord(pl,u),exWord(pl,u,1));for(let n=0;n<4;n++)qs.push(exGram(pl,u));qs.push(exMean(pl,u,1),exSit(pl,u),exMean(pl,u),exMean(pl,u,1),exSit(pl,u));
  const all=shuffle(qs);all.forEach(q=>exTag(q,pl));G=newG({kind:'lvx',t:'kelime',l,j:0,hp:false,ids:[],qs:all,phase:'test',xl:l});G.qi=0;G.q=all[0];go('ders')})}
-function lvxFinish(){const n=G.qs.length,need=Math.ceil(n*.8);G.pass=G.ok>=need;G.need=need;if(G.pass){S.st.kapi++;unlockTo(G.xl);S.ui.lg=S.ui.ll=G.xl;S.ui.lt='kelime';G.gain=addXp(LVXP)}G.phase='res';touch();save();checkAch();qsThen(()=>{if(G.pass)confetti();sfx('lvl');rerender()})}
+function lvxFinish(){const n=G.qs.length,need=Math.ceil(n*.8);G.pass=G.ok>=need;G.need=need;if(G.pass){S.st.kapi++;unlockTo(G.xl);S.ui.lg=S.ui.ll=G.xl;S.ui.lh='';S.ui.lt='kelime';G.gain=addXp(LVXP)}G.phase='res';touch();save();checkAch();qsThen(()=>{if(G.pass)confetti();sfx('lvl');rerender()})}
 function rLvxRes(){const l=G.xl,n=G.qs.length;
  return `<div class="ls res9"><div class="res">${G.pass?lvImg(l,'big pop'):masA('think','pop')}<h2>${G.pass?l+' seviyesi açıldı!':'Az kaldı'}</h2><p class="muted">${G.ok}/${n} doğru · geçmek için ${G.need}</p>
  ${G.pass?`<p class="muted" style="font-weight:800">+${G.gain} XP kazandın</p><p class="muted" style="font-size:calc(14.5px*var(--fz,1))">Alttaki seviyelerin bütün dersleri de açıldı.</p>`:`<p class="muted" style="font-size:calc(14.5px*var(--fz,1))">${lvPrev(l)} derslerine devam et, sonra yeniden dene.</p>`}
@@ -4811,7 +4814,7 @@ function rYnRes(){const n=G.n0||G.qs.length,left=ynN();
 
 /* ---------- home ---------- */
 function home(){const t=ltype(),l=curLevel(),lk=!lvUnlocked(l);
- if(t==='cumle'&&(!PH||!DL))needData().then(()=>{if(CUR!=='home')return;/* now it is known whether something is left there */if(!HTU)tabHome();else if(HTU===1)S.ui.lt=ltTab(curLevel());refreshView()}).catch(()=>{});
+ if(t==='cumle'&&(!PH||!DL))needData().then(()=>{if(CUR!=='home')return;/* now it is known whether something is left there */if(!HTU)tabHome();else if(HTU===1)S.ui.lt=ltKeep(curLevel());refreshView()}).catch(()=>{});
  const n=ltN(t,l),j=ltSel(t,l),done=ltCount(t,l),st=ltDone(t,l,j),pl=proLv(l),nl=L6.slice(L6.indexOf(l)+1).find(x=>!proLv(x)),up=!lk&&done>=n&&nl&&lvUnlocked(nl)?nl:'',nj=ltStep(t,l,j,1),nextOpen=nj<n&&ltOpen(t,l,nj),pk=lk?'':ltLk(t,l,j),unit=t==='gramer'?'konu':'ders';
  const extra=t==='kelime'?`${fmt(lvKnown(l))} kelime`:t==='cumle'?`${PH?fmt(PH.p.filter((p,k)=>p[3]===l&&S.ph[k]).length):0} cümle`:`${grTopics(l).filter(x=>S.gr[x.id]!=null).length} konu denendi`;
  const lvrow=`<div class="lvrow" role="group" aria-label="Seviye seç">${L6.map(x=>{const u=lvUnlocked(x);return `<button data-act="lvl" data-l="${x}" aria-pressed="${x===l}" aria-label="${x} ${LVN[x]}${u?'':proLv(x)?' (Pro)':' (kilitli)'}" class="${u?'':'lk'}${proLv(x)?' pv9':''}" style="--lc:var(--${x})">${proLv(x)?'<em>PRO</em>':''}<b>${x}</b>${u?`<i><u style="width:${lesN(x)?Math.round(lesCount(x)/lesN(x)*100):0}%"></u></i>`:ic('lock')}</button>`}).join('')}</div>`;
@@ -4845,7 +4848,7 @@ function lsSheet(t0){const t=LST=t0||ltype(),l=curLevel();if(t==='cumle'&&(!PH||
  sheet(`${shX()}<h2 class="lsh">${l} · ${LTY.find(x=>x[0]===t)[1]} ${t==='gramer'?'konuları':'dersleri'} <small>${done}/${n}</small></h2><div class="${t==='kelime'?'lsg':'lsl'}">${[...Array(n)].map((_,j)=>it(j)).join('')}</div>`,'lss');
  const e=$('#shBody .on');if(e)e.scrollIntoView({block:'center'})}
 function lsPick(j){const t=LST||ltype(),l=curLevel();if(!lvUnlocked(l))return lockSheet(l);const pk=ltLk(t,l,j);if(pk)return proSheet(pk);if(!ltOpen(t,l,j)){buzz(30);toast('Önce “'+ltTitle(t,l,ltCur(t,l))+'” bitmeli');return}
- S.ui.lt=t;S.ui.lj[ljKey(t,l)]=j;HTU=2;touch();save();sfx('tap');closeSheet();refreshView();scGo(0)}
+ S.ui.lt=S.ui.lts[l]=t;S.ui.lh=l;S.ui.lj[ljKey(t,l)]=j;HTU=2;touch();save();sfx('tap');closeSheet();refreshView();scGo(0)}
 /* the three quests of the day; a tap opens what the quest asks for */
 function questCard(){const d=dqToday(),qs=dqList(),n=qs.filter(q=>dqVal(q)>=q.goal).length;
  return `<h3 class="h2">Bugünün görevleri <small>${n}/3</small></h3><div class="card qh">${qs.map(q=>{const v=qsV(q),ok=v>=q.goal;return `<button class="qhc gvr9${ok?' ok':''}" style="${qC(q)}" data-act="qgo" data-q="${q.id}" aria-label="${q.n}: ${v}/${q.goal}${ok?', tamam':''}">${qRow(q,v)}</button>`}).join('')}<p class="qhn">${n>2?'Üç görev de tamam, yarın yenileri gelir':S.frz<2&&!d.got.all?'Üçünü bitir, <b>+1 seri koruması</b> kazan':`Her görev <b>+${QPT} XP</b>`}</p></div>`}
@@ -5767,7 +5770,7 @@ function proHold(a,run){const c=cfg().pop,g=G;if(!g||g.po9||!PRGO.has(a)||!c.on|
  proSheet(n?prEndK():'');SHN=()=>{if(G===g)run()};return true}
 /* reading is a quest only while there is a book left to read */
 const readOk=()=>{if(dqToday().c.read>0)return true;const all=isPro()||!cfg().p.kitap,dn=Object.keys(S.books).filter(id=>S.books[id]&&S.books[id].d&&(all||cfg().bk.includes(id))).length;return dn<(all?BKT:cfg().bk.length)};
-const VER='59';
+const VER='60';
 
 /* ---------- the owner's page (#sahip): what belongs to Pro, the prices, the offer window ----------
    a switch that is on means "only in Pro". Every change works at once on this device; "Herkese gönder" puts it on the server (fb.js),
@@ -6235,6 +6238,7 @@ const BKN={home:'Ana sayfaya dön',oyunlar:'Oyunlara dön',ogren:'Öğren sayfas
 const backTo=()=>BKN[BACK]?BACK:'home';
 let NAV=0,PVR='';/* the app itself changes the page; the page before this one */
 /* every page of the bottom menu begins at its start again once another one has been opened: the free tab, all levels, the lesson one is at.
+   Only the home page keeps the level that was tapped and, for every level, its kind (words, sentences, grammar).
    A lesson, a review or a game is no other page: afterwards everything stands as it was */
 const TBG={home:'home',seri:'home',ogren:'ogren',oyunlar:'oyunlar',canli:'oyunlar',duel:'oyunlar',kitaplar:'kitaplar',kitap:'kitaplar',lig:'lig',profil:'profil',dolap:'profil',rozetler:'profil',ayarlar:'profil',sahip:'profil',pro:'pro',indir:'indir',onb:''};
 let TBP='';/* the page of the menu that is open */
@@ -6280,10 +6284,10 @@ setInterval(tick,20000);
 const ACT={
  home:()=>{stopTimers();G=null;go('home')},go:b=>go(b.dataset.h),toq:()=>{go('home');setTimeout(()=>{const e=$('.qh');if(e&&CUR==='home')e.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})},RM?30:260)},closesheet:()=>closeSheet(),seri:()=>{closeSheet();go('seri')},srmon:b=>{SRM+=+b.dataset.d;const y=SCR()?SCR().scrollTop:scrollY;refreshView();scGo(y)},srchest:()=>openChest(),srshare:()=>shareSeri(),shr:b=>shSheet(b.dataset.k),shgo:()=>shGo(),shcopy:()=>{if(SHW)copyTx(shMsg(SHW),'Mesaj ve bağlantı kopyalandı')},srfrz:()=>{S.set.frzon=1;touch();save();sfx('tap');refreshView()},
  phsave:()=>savePhoto(),phdel:()=>{S.prof.img='';if(S.prof.av<0)S.prof.av=0;touchPic();save();closeSheet();top();refreshView();toast('Fotoğraf kaldırıldı')},phback:()=>{PC=null;if(CUR==='onb')closeSheet();else avPick()},
- lvl:b=>{const l=b.dataset.l;ljBase();S.ui.lg=l;S.ui.lt=ltTab(l);HTU=1;touch();save();sfx('tap');refreshView()},
+ lvl:b=>{const l=b.dataset.l;ljBase();S.ui.lg=l;if(lvUnlocked(l))S.ui.lh=l;S.ui.lt=ltKeep(l);HTU=1;touch();save();sfx('tap');refreshView()},
  lesj:b=>{const t=ltype(),l=curLevel(),n=ltN(t,l),j=ltStep(t,l,ltSel(t,l),+b.dataset.d);if(j<0||j>=n)return;if(+b.dataset.d>0&&!ltOpen(t,l,j)){buzz(30);toast(lvUnlocked(l)?'Önce “'+ltTitle(t,l,ltCur(t,l))+'” bitmeli':proLv(l)?l+' TiloTalk Pro’da':l+' seviyesi kilitli');return}S.ui.lj[ljKey(t,l)]=j;HTU=2;touch();save();refreshView()},
  lslist:()=>lsSheet(),lspick:b=>lsPick(+b.dataset.j),
- play:()=>{const t=ltype(),l=curLevel();ltStart(t,l,ltSel(t,l))},ltsw:b=>{const v=b.dataset.v,l=curLevel();if(!lvUnlocked(l))return;if(proT(v))return proSheet(v);/* finished: only the list opens, for repeating */if(ltAll(v,l))return lsSheet(v);S.ui.lt=v;HTU=2;touch();save();sfx('tap');refreshView()},
+ play:()=>{const t=ltype(),l=curLevel();ltStart(t,l,ltSel(t,l))},ltsw:b=>{const v=b.dataset.v,l=curLevel();if(!lvUnlocked(l))return;if(proT(v))return proSheet(v);/* finished: only the list opens, for repeating */if(ltAll(v,l))return lsSheet(v);S.ui.lt=S.ui.lts[l]=v;S.ui.lh=l;HTU=2;touch();save();sfx('tap');refreshView()},
  lesnext:()=>{const{t,l,j}=G,n=ltStep(t,l,j,1);S.ui.lj[ljKey(t,l)]=n;ltStart(t,l,n)},lesagain:()=>{if(G.kind==='lvx')return startLvx(G.xl);if(G.kind==='place')return startPlace(G.from);const{t,l,j,from}=G;if(G.kind==='g'&&from==='ogren')return startGr(l,j,'ogren');ltStart(t,l,j)},
  brd:()=>{closeSheet();if(CUR==='home')SCR()?SCR().scrollTo({top:0,behavior:RM?'auto':'smooth'}):scrollTo({top:0,behavior:RM?'auto':'smooth'});else go('home')},lvinfo:()=>lvInfo(),lvplay:()=>{closeSheet();qLes(ltype())},hpinfo:()=>hpSheet(),hprev:()=>{closeSheet();/* a heart needs HPRV words: all levels together */if(hpRv())startReview('','mix');else{const g=quickG();g?startGame(g):go('oyunlar/tek')}},
  qgo:b=>{const f=QGO[b.dataset.q];if(f)f()},bknt:()=>bkNight(),vtry:()=>{stopSpeak();speak('hello')},
@@ -6293,7 +6297,7 @@ const ACT={
  sayd:b=>{SPB=b;speakD(+b.dataset.i)},dlnext:()=>dlNext(),dltest:()=>startDlTest(),grtest:()=>{if(G&&G.hp&&hpNow()<=0){hpSheet();return}grTest();rerender();scGo(0)},grback:()=>{G=null;go('ogren')},grnext:()=>grGo(1),grprev:()=>grGo(-1),grretry:()=>{const{l,j,from}=G;if(from!=='ogren'&&hpNow()<=0){hpSheet();return}startGr(l,j,from,{test:1})},sayg:b=>{SPB=b;speakG(+b.dataset.n,b.dataset.t)},
  gtopic:b=>{S.ui.ot='gramer';S.ui.gsel=b.dataset.id;GQ=null;touch();save();go('ogren')},achx:b=>achSheet(b.dataset.id),wear:b=>wear(b.dataset.v),back:()=>{if(history.length>1)history.back();else go('home')},pback:()=>{if(PVR==='profil')return history.back();history.replaceState(null,'','#profil');NAV=1;route()},
  obav:b=>{const v=+b.dataset.v;OB.av=OB.av===v?-1:v;OB.img='';sfx('tap');rerender()},obnext:()=>obNext(),obback:()=>{OB.step=Math.max(1,OB.step-1);rerender();scGo(0)},obgir:b=>obGo(b.dataset.v),izn:b=>izTog(b),yasal:b=>yasal(b.dataset.k),yaskapa:()=>yasClose(),sybir:()=>syPick(1),syyeni:()=>syPick(2),
- obplace:()=>{obFinish();startPlace('onb')},obzero:()=>{obFinish();S.ui.lg=S.ui.ll='A1';S.ui.lt='kelime';touch();save();go('home');setTimeout(()=>tiloSay('wave','Hadi başlayalım'+(S.prof.name?', '+S.prof.name:'')+'!',2400),400)},
+ obplace:()=>{obFinish();startPlace('onb')},obzero:()=>{obFinish();S.ui.lg=S.ui.ll='A1';S.ui.lh='';S.ui.lts={};S.ui.lt='kelime';touch();save();go('home');setTimeout(()=>tiloSay('wave','Hadi başlayalım'+(S.prof.name?', '+S.prof.name:'')+'!',2400),400)},
  quit:()=>askQuit(),quitno:()=>closeSheet(),quityes:()=>quitLose(),bkto:()=>{stopSpeak();G=null;go(backTo())},quitg:()=>askQuit(),swl:()=>swipe(-1),swr:()=>swipe(1),
  review:b=>startReview(b.dataset.src,b.dataset.lv),gsrc:b=>gmPick(b.dataset.s),game:b=>startGame(b.dataset.g,!!b.dataset.dy),replay:()=>{const g=G;if(!g)return;stopTimers();/* the result stays when nothing can be started */startGame(g.rid,g.dy,g.src)},missadd:()=>missAdd(),
  ans:b=>answerMC(+b.dataset.j),nextq:()=>nextQ(),spell:()=>checkSpell(),hint:b=>{const q=G&&G.q;if(!q||q.done)return;const s0=$('#spell'),fo=s0&&document.activeElement===s0;q.typed=(s0||{}).value||'';q.hint|=+b.dataset.h;rerender();if(fo){const s=$('#spell');if(s){s.focus();try{s.setSelectionRange(s.value.length,s.value.length)}catch(e){}}}},
