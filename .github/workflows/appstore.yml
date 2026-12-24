@@ -8,6 +8,11 @@ on:
         description: TestFlight'a yükle (Apple hesabı ve gizli değerler gerekir)
         type: boolean
         default: false
+      makine:
+        description: Deneme hangi Mac'te yapılsın?
+        type: choice
+        options: [macos-15, macos-15-intel, macos-14, macos-26]
+        default: macos-15
   push:
     branches: [main]
     paths: ['appstore/**', '.github/workflows/appstore.yml']
@@ -15,9 +20,25 @@ permissions:
   contents: read
 concurrency: { group: appstore, cancel-in-progress: true }
 jobs:
+  # Mac beklemeden: Swift dosyalarının yazımı ve web dosyalarının hazırlanması
+  yazim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Swift yazımı
+        working-directory: appstore/ios
+        run: |
+          swiftc --version
+          for f in App/*.swift Ortak/*.swift Widget/*.swift; do
+            swiftc -frontend -parse "$f" 2> hata.txt && echo "tamam $f" || { grep error: hata.txt | head -5 | while read -r l; do echo "::error::$l"; done; touch kotu; }
+          done
+          [ ! -e kotu ]
+      - name: Dosyaları hazırla
+        working-directory: appstore
+        run: npm ci --ignore-scripts --no-audit --no-fund && node hazirla.mjs
   dene:
-    # Apple işlemcili makinelerde sıra uzun sürebildiği için deneme Intel makinede yapılır
-    runs-on: macos-15-intel
+    runs-on: ${{ inputs.makine || 'macos-15' }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
