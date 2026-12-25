@@ -13,7 +13,7 @@ Tilki Tilo ile A1 Başlangıç'tan C2 Usta'ya İngilizce: 8.684 kelime ve 3.318 
 - **Dinleme:** duyduğun kelimeyi ya da cümleyi şıklardan seç veya yaz; "Yavaş dinle" düğmesi aynı sesi yavaşlatır.
 - **Hatalarım:** derslerde ve oyunlarda yanlış yapılan sorular saklanır, Tekrar’ın sonunda ayrı bir bölüm olarak yeniden sorulur; doğru bilinen listeden çıkar.
 - **Sana özel:** ilk açılışta uygulamanın ne için kullanılacağı sorulur (iş, seyahat, okul, sınav…). Kelimeler, cümleler, konuşma senaryoları ve yazma alıştırmaları buna göre seçilir.
-- **Level kilitleri:** ücretsiz sürümde Lig 10., Oyunlar 15., Kitaplar 20. levelde açılır; Pro’da baştan açıktır.
+- **Level kilitleri:** ücretsiz sürümde Kitaplar 5., Lig 10., Oyunlar 15. levelde açılır; Pro’da baştan açıktır.
 - **Kullanım ölçümü:** her gün kaç kişinin açtığı, çalıştığı ve geri geldiği kimliksiz sayaçlarla tutulur (`olcum/{gün}`), yalnızca sahip görür. Ayarlar > Gizlilik ve koşullar bölümünden kapatılır.
 - **Tekrar:** "Tekrar edeceğim" denen kelimeler ve cümleler, hatırlandıkça açılan aralıklarla geri gelir.
 - **Seviyeler:** bir seviye, önceki seviyenin kelime dersleri bitince ya da seviye sınavıyla açılır. Pro'da bütün seviyeler ve dersler baştan açıktır.

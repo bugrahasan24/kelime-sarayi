@@ -6639,6 +6639,8 @@ const trLeft=()=>{const h=Math.ceil(trOn()/36e5);return h>24?Math.ceil(h/24)+' g
 /* of two begins the earlier one counts */
 const trMin=(a,b)=>{a=a&&a.t?a:null;b=b&&b.t?b:null;if(!a||!b)return a||b||{t:0,p:'',x:0,r:0};const c=a.t<=b.t?a:b;return{...c,x:a.x||b.x?1:0,r:a.r||b.r?1:0}};
 let PCF=null;
+/* gift codes that are closed for good, whatever the settings say (numbers in the list) */
+const GFX=[9,300];
 /* the list of privileges as the owner wants it. o: the order, h: not shown, e: {id: [title, line, icon]} in place of the words of the app,
    n: the same for privileges the owner has written alone (x1, x2 …). AYI: the icons to choose from */
 const AYI=['heart','crown','star','spark','gem','medal','trophy','target','bolt','flame','sound','chat','quote','mic','ear','abc','bookopen','book','cards','list','dice','repeat','path','shirt','gift','shield','user','cam','clock','bell'],AYJ=['x','swap','shuffle','link','q'];/* AYJ: also used by the app's own ones, not offered */
@@ -6657,6 +6659,7 @@ function pcNorm(c){const d=JSON.parse(JSON.stringify(PCD)),o=c&&typeof c==='obje
  /* settings from before: what the levels and the books cost was decided anew */if(!(o.v>=5)){for(const l of L6.slice(1))d.p[l]=PCD.p[l];d.p.kitap=1;d.bk=BKF.slice();d.ls=PCD.ls.slice();d.lg=PCD.lg.slice()}if(!(o.v>=4))d.p.duel=d.p.canli=0
  d.off=ls(o.off,x=>x in d.pr,d.off);if(d.off.length>=PLANS.length)d.off=[];
  if(Array.isArray(o.cl))d.cl=[...new Set(o.cl.filter(x=>Number.isInteger(x)&&x>=0&&x<GFN*3))];
+ for(const x of GFX)if(!d.cl.includes(x))d.cl.push(x);
  const vs=o.vs||{};/* left empty: the name and address above */d.vs.ad=String(vs.ad||'').replace(/\s+/g,' ').trim().slice(0,80)||d.vs.ad;d.vs.ep=epOk(vs.ep)||d.vs.ep;
  if(o.fs&&typeof o.fs==='object')for(const[k]of FZS){const v=fzOk(o.fs[k]);if(v!==100)d.fs[k]=v}
  const ay=o.ay&&typeof o.ay==='object'?o.ay:{};d.ay.o=ls(ay.o,ayId,[]).slice(0,60);d.ay.h=ls(ay.h,ayId,[]).slice(0,60);
@@ -6682,7 +6685,7 @@ const inPro=(k,l)=>{if(LVK[k])return l?lvIn(k,l):!freeK(k).length;const c=cfg(),
 const needAny=k=>LVK[k]?!isPro()&&proK(k).length>0:need(k);
 /* ---------- what opens with the level of XP ----------
    In the free version league, games and books wait for a level; with Pro they are open from the first day. An invitation to a room is not held up */
-const GTL={lig:10,oyunlar:15,kitaplar:20},gtOff=k=>!!GTL[k]&&!isPro()&&lvMe().n<GTL[k],ligOff=()=>need('lig')||gtOff('lig');
+const GTL={lig:10,oyunlar:15,kitaplar:5},gtOff=k=>!!GTL[k]&&!isPro()&&lvMe().n<GTL[k],ligOff=()=>need('lig')||gtOff('lig');
 /* [name, picture, what waits there] */
 const GTX={lig:['Lig','tilo-trophy','Her hafta 30 kişiyle yarış, topladığın XP ile yüksel.'],oyunlar:['Oyunlar','tilo-cheer','Öğrendiğin kelimelerle oyna, arkadaşlarınla yarış.'],kitaplar:['Kitaplar','tilo-read','Seviyene uygun hikâyeler oku, bilmediğin kelimeye dokun.']};
 /* the page of a part that is still waiting for its level */
@@ -6728,7 +6731,7 @@ function PRB(){const c=cfg(),p=c.p,o=[],lv=proLvs(),gn=proGs().filter(g=>!gSen(g
  add(qn.length,'q','q','t-lav','Daha çok alıştırma',qn.slice(0,3).join(', ')+(qn.length>3?' ve dahası':''));
  add(p.sinav,'sinav','target','t-co','Seviye atlama','Sınavı geç, sonraki seviyeye hemen başla');
  add(p.tekrar,'tekrar','repeat','t-ok','Kelime tekrarı','Unutmaya başladığın kelimeler tam zamanında');add(p.yanlis,'yanlis','x','t-co','Hatalarım','Yanlış yaptığın sorular tek yerde');
- add(o.length,'gecit','bolt','t-am','Lig, oyunlar ve kitaplar',`Level ${GTL.lig}, ${GTL.oyunlar} ve ${GTL.kitaplar} beklemeden hemen açılır`);
+ add(o.length,'gecit','bolt','t-am','Lig, oyunlar ve kitaplar','Level atlamayı beklemeden hemen açılır');
  /* always part of Pro; alone it is no reason for an offer */
  if(o.length&&!lv.length)o.splice((p.can?1:0)+(p.ses?1:0),0,['path','t-ok','Tüm seviyeler açık','Sıra ve sınav beklemeden istediğin dersten başla','sv']);
  return o}
@@ -6762,7 +6765,7 @@ const PRNO='Satın alma, TiloTalk App Store’a gelince açılacak. Şu an ödem
 /* free and Pro side by side. all: 0 = the rows as the page shows them, 1 = with the hidden ones as {id,r,h}, 2 = the app's own rows without the owner's changes */
 function prTab(all){const c=cfg(),p=c.p,fl=freeLvs(),o=[],r=(id,n,a,b='v')=>o.push({id,r:[n,a,b]}),yn=k=>p[k]?'':'v',lk=k=>{const a=freeK(k);return a.length>5?['v']:[a.length?lvSpan(a):'','A1–C2']},wn=a=>fmt(a.reduce((s,l)=>s+(LVIDX[l]||[]).length,0));
  r('kelime','Kelimeler',wn(fl),wn(L6));r('kitap','Sesli kitaplar',p.kitap?c.bk.length?c.bk.length+'':'':BKT+'',BKT+'');r('seviye','Seviyeler',fl[fl.length-1]||'A1','C2');
- r('can','Sınırsız can',yn('can'));r('ses','Doğal ses tonu',yn('ses'));r('cumle','Cümle dersleri',...lk('cumle'));r('diyalog','Diyalog dersleri',...lk('diyalog'));r('gramer','Gramer dersleri',...lk('gramer'));r('deyim','Deyim ve phrasal verb',yn('deyim'));if(shown('sinavlar'))r('hazirlik','Sınav hazırlığı',yn('hazirlik'));r('gecit','Lig, oyun ve kitaplar',`Level ${GTL.lig}+`,'Hemen');r('kostum','Özel kostümler',yn('kostum'));
+ r('can','Sınırsız can',yn('can'));r('ses','Doğal ses tonu',yn('ses'));r('cumle','Cümle dersleri',...lk('cumle'));r('diyalog','Diyalog dersleri',...lk('diyalog'));r('gramer','Gramer dersleri',...lk('gramer'));r('deyim','Deyim ve phrasal verb',yn('deyim'));if(shown('sinavlar'))r('hazirlik','Sınav hazırlığı',yn('hazirlik'));r('gecit','Lig, oyun ve kitaplar',`Level ${Math.min(...Object.values(GTL))}+`,'Hemen');r('kostum','Özel kostümler',yn('kostum'));
  for(const[k,n]of[['lig','Haftalık lig'],['rozetler','Rozetler'],['duel','Rakip bul'],['canli','Yarışma odası'],['sinav','Seviye atlama sınavı'],['tekrar','Kelime tekrarı'],['yanlis','Hatalarım'],['kelimeler','Kelime listesi'],['gorev','Günlük görevler'],['sandik','Seri sandıkları'],['dolap','Tilo’nun dolabı'],['foto','Kendi fotoğrafın']])if(p[k])r(k,n,'');if(c.q.length)r('soru','Bütün soru türleri','');
  if(all===2)return o;const t=c.kt;if(t){for(const x of o){if(t.e[x.id])x.r=t.e[x.id];if(t.h.includes(x.id))x.h=1}for(const id in t.n)o.push({id,r:t.n[id]});const at=x=>{const k=t.o.indexOf(x.id);return k<0?999:k};o.map((x,k)=>[at(x),k,x]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).forEach((x,k)=>{o[k]=x[2]})}
  return all?o:o.filter(x=>!x.h).map(x=>x.r)}
@@ -6778,7 +6781,7 @@ function PRI(c=cfg()){const p=c.p,sL=L6.filter(l=>p[l]||c.ls.includes(l)),gL=L6.
  add(p.deyim,'deyim','quote','lav',fmt(nd),'Deyimler ve kalıplar','Günlük konuşmada en çok duyacağın deyimler, kalıplar, atasözleri ve phrasal verb’ler.');
  add(sL.length,'diyalog','mic','co',SCN+'','Diyaloglar ve konuşma senaryoları','Sesli sohbetleri dinlersin, sonra bir rolü alıp sen konuşursun.'+fr(sL));
  add(gL.length,'gramer','abc','ok',nGR()+'','Gramer dersleri','Türkçe anlatım, bol örnek ve testlerle A1’den C2’ye.'+fr(gL));
- add(1,'gecit','bolt','am','','Lig, oyunlar ve kitaplar hemen açık',`Level ${GTL.lig}, ${GTL.oyunlar} ve ${GTL.kitaplar} beklemeden ilk günden başla.`);
+ add(1,'gecit','bolt','am','','Lig, oyunlar ve kitaplar hemen açık','Level atlamayı beklemeden ilk günden başla.');
  add(p.hazirlik&&!c.hd.includes('sinavlar'),'hazirlik','book','sky','','Sınav hazırlığı','LGS, YDT, YDS, YÖKDİL, TOEFL ve IELTS için kelimeler, cümleler, ders anlatımı, açıklamalı sorular, kısa deneme ve sınav gününe göre günlük plan.');
  add(p.kitap,'kitap','bookopen','co',BKT+'','Sesli kitaplar','Okunan kelimeyi takip ederek dinler, dokununca anlamını görürsün.',pic(['b/a1-2','b/a2-1','b/b1-1','b/b2-2','b/c1-1'],'bk'));
  add(p.duel||p.canli,'online','trophy','sky','',p.duel&&p.canli?'Çevrimiçi oyunlar':p.duel?'Rakip bul':'Yarışma odası',p.duel?p.canli?'Gerçek kişilerle bire bir ya da arkadaşlarınla aynı odada oyna.':'Seviyendeki biriyle aynı anda, bire bir yarış.':'Oda kur, arkadaşlarınla aynı anda oyna.');
@@ -6911,7 +6914,7 @@ function proHold(a,run){const c=cfg().pop,g=G;if(!g||g.po9||!PRGO.has(a)||!c.on|
  proSheet(n?prEndK():'');SHN=()=>{if(G===g)run()};return true}
 /* reading is a quest only while there is a book left to read */
 const readOk=()=>{if(dqToday().c.read>0)return true;const all=isPro()||!cfg().p.kitap,dn=Object.keys(S.books).filter(id=>S.books[id]&&S.books[id].d&&(all||cfg().bk.includes(id))).length;return dn<(all?BKT:cfg().bk.length)};
-const VER='66';
+const VER='67';
 
 /* ---------- the owner's list of privileges (#sahip/ayricalik) ----------
    What the Pro page lists, in which order and in which words. A tap on a row changes it, the arrows move it. A new one is either only written, or brings a part
@@ -7112,7 +7115,7 @@ function ownDo(b){if(!S.set.own)return;const k=b.dataset.k,i=k.indexOf(':'),a=i<
  if(a==='gnyap')return gnMake();if(a==='gnad')return copyTx('TILO_PUSH','Ad kopyalandı');if(a==='gnkop')return GNK?copyTx(GNK,'Anahtar kopyalandı'):0;
  if(a==='yolla')return ownSend();
  if(a==='kopya')return copyTx(JSON.stringify(cfg()),'Ayarlar kopyalandı');
- if(a==='kural')return fetch('firestore.rules').then(r=>r.ok?r.text():Promise.reject()).then(t=>copyTx(t,'Kurallar kopyalandı')).catch(()=>toast('Kurallar okunamadı'));
+ if(a==='kural')return fetch('firestore.rules?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>copyTx(t,'Kurallar kopyalandı')).catch(()=>toast('Kurallar okunamadı'));
  if(a==='sil')return confirmSheet('Hazır ayarlara dönülsün mü?','Ayrıcalıklar, tablo, alt menü, bölümler, fiyatlar ve pencere uygulamanın ilk ayarlarına döner.','owndef','Hazır ayarlara dön')}
 function ownDef(){closeSheet();const s=cfg().s;PCF=pcNorm({s,cl:cfg().cl,vs:cfg().vs,fs:cfg().fs,t:Math.max(Date.now(),s+1)});pcSave();top();owDraw();toast('Hazır ayarlar geri geldi')}
 async function copyTx(t,ok){try{await navigator.clipboard.writeText(t);toast(ok)}catch(e){toast('Bu cihazda kopyalanamadı')}}
