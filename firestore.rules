@@ -97,7 +97,9 @@ service cloud.firestore {
       function key(d) { return string(d.w) + '_' + string(d.t) + '_' + string(d.d); }
       function entry(d) {
         let e = d.m[request.auth.uid];
-        return e.keys().hasOnly(['n', 'a', 'p'])
+        return e.keys().hasOnly(['n', 'a', 'p', 'i'])
+          // i: ilerleme sayıları (seviye, level, seri, kelime, cümle, dil bilgisi, ders, kitap, rozet), isteğe bağlı
+          && (!('i' in e) || (e.i is string && e.i.matches('^[0-9]{1,6}(,[0-9]{1,6}){8}$')))
           && e.n is string && e.n.size() > 0 && e.n.size() <= 20
           && e.a is int && e.a >= -1 && e.a <= 99
           && e.p is int && e.p >= 0 && e.p <= 2000 * (day() - d.w + 2);

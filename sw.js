@@ -1,6 +1,6 @@
 // TiloTalk: works offline after the first visit.
 // The page and its scripts are cached at install; sounds and pictures the first time they are used.
-const V = 'tilotalk-v82';
+const V = 'tilotalk-v83';
 const MEDIA = 'tilotalk-media-v2';
 const DATA = 'tilotalk-data';
 const NOTE = 'tilotalk-bildirim'; // what the page has planned to remind of
@@ -15,7 +15,9 @@ const CORE = ['index.html', 'fb.js', 'live.js', 'lig.js', 'manifest.webmanifest'
 const WARM = ['wave', 'cheer', 'trophy', 'dance', 'think', 'sad', 'heart', 'fire'].map(p => `img/tilof-${p}.webp`)
   .concat(['cheer', 'trophy', 'dance'].map(p => `img/tilom-${p}.webp`))
   // the league emblem is in the top bar of every page
-  .concat(Array.from({ length: 18 }, (_, k) => `img/ld/${k}.webp`));
+  .concat(Array.from({ length: 18 }, (_, k) => `img/ld/${k}.webp`))
+  // the listener for the speaking exercises
+  .concat(['mic.js', 'tok2.json', 'ort.js', 'ear5.js', 'ear.bin'].map(p => `k1/${p}`));
 const warm = () => caches.open(MEDIA).then(c => Promise.all(WARM.map(u => c.match(u).then(h => h || c.add(u)).catch(() => {}))));
 
 /* ---------- data files ---------- */
@@ -66,7 +68,7 @@ self.addEventListener('activate', e => {
     .then(() => self.clients.claim()));
   e.waitUntil(tidy().catch(() => {}));
   // clips, small badge pictures and sound packs from earlier versions are no longer used
-  e.waitUntil(caches.open(MEDIA).then(c => c.keys().then(rs => Promise.all(rs.filter(r => /\/tiloa-|\/tilo-(acc|lv)-|\/games1\.webp|\/img\/l[gvc]\/|\/img\/b[dl]\/|\/a\/w\d\d\.mp3|\/a\/p\d+\.mp3|\/ab\/(a1-1-[0123]|a1-2-[234]|a1-3-[23]|a1-4-[02]|a1-5-[01234]|a2-1-1|a2-2-[0124]|a2-3-[023]|a2-4-[0123]|a2-5-[0123]|b1-2-[23]|b1-3-[23]|b1-4-[02]|b1-5-[01]|c2-2-[01])\.mp3/.test(r.url)).map(r => c.delete(r))))).then(warm).catch(() => {}));
+  e.waitUntil(caches.open(MEDIA).then(c => c.keys().then(rs => Promise.all(rs.filter(r => /\/k1\/ear[1-4]\.js|\/tiloa-|\/tilo-(acc|lv)-|\/games1\.webp|\/img\/l[gvc]\/|\/img\/b[dl]\/|\/a\/w\d\d\.mp3|\/a\/p\d+\.mp3|\/ab\/(a1-1-[0123]|a1-2-[234]|a1-3-[23]|a1-4-[02]|a1-5-[01234]|a2-1-1|a2-2-[0124]|a2-3-[023]|a2-4-[0123]|a2-5-[0123]|b1-2-[23]|b1-3-[23]|b1-4-[02]|b1-5-[01]|c2-2-[01])\.mp3/.test(r.url)).map(r => c.delete(r))))).then(warm).catch(() => {}));
 });
 /* ---------- notifications ----------
    The page leaves a list (nt.json, 10h_bildirim.js): on; q = from and to which minute of the day; z = up to when everything has been shown;

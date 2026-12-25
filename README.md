@@ -63,6 +63,6 @@ Telefona kurmak için yayındaki adresi telefonda aç: ilk açılışta indirme 
 
 Veri dosyaları (`words6.json`, `phrases.json`, `dialogs.json`, `gram.json`, `books.json`, `sinav.json`, `a/idx.json`, `ab/*.json`) içeriklerinin parmak iziyle çağrılır (`words6.json?v=…`) ve telefonda saklanır; değişmeyen dosya bir daha indirilmez. Biri değişirse `index.html` ile `sw.js` içindeki `?v=` değeri (SHA-256'nın ilk 8 hanesi) de yenilenmelidir.
 
-Ligdeki gerçek kişilerin yanında yeşil bir kişi simgesi vardır; diğerleri uygulamanın oluşturduğu sanal oyunculardır. Gruptakiler birbirinin yalnızca adını, soyadının ilk harfini, karakterini ve haftalık XP'sini görür (`lig.js`, `lig/{grup}` belgeleri); Ayarlar > Hesap ayarları bölümünden kapatılabilir.
+Ligdeki gerçek kişilerin yanında yeşil bir kişi simgesi vardır; diğerleri uygulamanın oluşturduğu sanal oyunculardır. Gruptakiler birbirinin yalnızca adını, soyadının ilk harfini, karakterini ve haftalık XP'sini, adına dokununca da ilerleme sayılarını (level, seri, ders, kelime…) görür (`lig.js`, `lig/{grup}` belgeleri); Ayarlar > Hesap ayarları bölümünden kapatılabilir.
 
 `firestore.rules` değişince kuralların Firebase konsolunda yeniden yayımlanması gerekir: Firestore Database > Rules, içeriğin tamamını yapıştır, Publish.

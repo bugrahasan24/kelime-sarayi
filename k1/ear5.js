@@ -119,8 +119,8 @@ function frame(f){let e=0,m=0;for(const v of f)m+=v;m/=f.length;for(const v of f
  if(!sp){nf=db<nf?nf*.8+db*.2:Math.min(nf+.06,nf*.97+db*.03);if(blen>45){buf.shift();blen--}
   const h=(frame.h=(frame.h||[]).slice(-7));h.push(db>Math.max(nf+9,-52));if(h.length>=8&&h.filter(Boolean).length>=6){sp={n:8,q:0,pk:db,v:6,lo:[db]};if(sen){FL=flow(sen.x,sen.lit);buf.forEach(b=>pour(FL,b));buf=[]}}return}
  sp.n++;sp.lo.push(db);sp.pk=Math.max(sp.pk,db);const loud=db>Math.max(nf+6,sp.pk-28);if(loud){sp.q=0;sp.v++}else sp.q++;
- if(sen){const q=FL;pour(q,f);if(sp.q>=(sen.lg?130:85)||sp.n>=(sen.lg?3000:1200)){frame.h=[];if(sp.v<10){reset();return}sp=null;busy=true;q.end=1;post({t:'busy'})}if(q.end||sp.n%8===0)pump(q);return}
- if(sp.q>=42||sp.n>=420){const s=sp;frame.h=[];if(s.n>=420){const a=s.lo.sort((x,y)=>x-y);nf=Math.max(nf,a[a.length>>2])}
+ if(sen){const q=FL;pour(q,f);if(sp.q>=(sen.lg?120:62)||sp.n>=(sen.lg?3000:1200)){frame.h=[];if(sp.v<10){reset();return}sp=null;busy=true;q.end=1;post({t:'busy'})}if(q.end||sp.n%8===0)pump(q);return}
+ if(sp.q>=(WL[cur]&&/ /.test(WL[cur])?42:32)||sp.n>=420){const s=sp;frame.h=[];if(s.n>=420){const a=s.lo.sort((x,y)=>x-y);nf=Math.max(nf,a[a.length>>2])}
   if(s.v<10){buf=buf.slice(-20);blen=buf.length;sp=null;return}
   const L=f.length,x=new Float32Array(buf.length*L);buf.forEach((b,k)=>x.set(b,k*L));busy=true;const w=cur;reset();post({t:'busy'});
   alone(()=>judge(prep(x,SR),w)).then(r=>{busy=false;if(!on||cur!==w)return;if(r.none)return post({t:'none'});on=false;post({t:'res',i:w,...r})}).catch(e=>{busy=false;post({t:'none',m:String(e)})})}}

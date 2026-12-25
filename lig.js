@@ -1,7 +1,7 @@
 // TiloTalk ligi: aynı ligdeki gerçek kişileri haftalık, en fazla 30 kişilik gruplarda buluşturur (Firestore).
 // Veri: lig/{grup} = { w: haftanın pazartesisi (gün numarası), t: lig 0–17, d: grubun başladığı gün 0–6,
 //   b ve s: sanal oyuncuların haftalık hedefi ve tohumu, n: gerçek kişi sayısı, o: yer varken 'w_t_d', doluyken '',
-//   m: { uid: { n: ad ve bir harf, a: karakter, p: haftanın puanı } } }
+//   m: { uid: { n: ad ve bir harf, a: karakter, p: haftanın puanı, i: istenirse ilerleme sayıları (index.html, lgStat) } } }
 // Sanal oyuncular sunucuda durmaz: her telefon onları aynı tohumdan aynı şekilde hesaplar (index.html, KS.lig).
 // Kurallar eski sürümdeyse ya da internet yoksa lig sanal oyuncularla sürer; burada kimseye hata gösterilmez.
 import {
@@ -21,9 +21,21 @@ export function createLig({ db, KS, getUser }) {
   const keyOf = q => `${q.w}_${q.t}_${q.d}`;
   const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
+  // Sunucudaki kurallar i alanını henüz tanımıyorsa aynı satır onsuz gönderilir; lig her durumda sürer.
+  let rich = true;
+  const plain = ({ i, ...e }) => e, fit = e => rich ? e : plain(e);
+  async function safe(e, f) {
+    e = fit(e);
+    try { return await f(e); } catch (x) {
+      if (!('i' in e) || !/permission-denied/.test(x && x.code)) throw x;
+      const r = await f(plain(e)); rich = false; return r;
+    }
+  }
+
   /* ---------- gruba girme ---------- */
   // q: { w, t, d, b, s } aranan grup, e: { n, a, p } kendi satırım. Kendi hızıma yakın açık gruplardan birine rastgele girerim; yoksa yenisini açarım.
-  async function join(q, e) {
+  const join = (q, e) => safe(e, x => enter(q, x));
+  async function enter(q, e) {
     const u = uid(), key = keyOf(q);
     if (!u) return null;
     const open = (await getDocs(query(col, where('o', '==', key), limit(SEE)))).docs.map(d => ({ id: d.id, ...d.data() }));
@@ -68,11 +80,11 @@ export function createLig({ db, KS, getUser }) {
   async function send() {
     clearTimeout(timer); timer = 0;
     if (!next || busy || !uid()) return;
-    const { g, e } = next, k = g + JSON.stringify(e);
+    const { g, e } = next, k = g + JSON.stringify(fit(e));
     next = null;
     if (k === sent) return;
     busy = true;
-    try { await updateDoc(ref(g), mePath(uid()), e); sent = k; } catch (x) {}
+    try { await safe(e, x => updateDoc(ref(g), mePath(uid()), x)); sent = g + JSON.stringify(fit(e)); } catch (x) {}
     busy = false;
     if (next) send();
   }
@@ -91,7 +103,7 @@ export function createLig({ db, KS, getUser }) {
   async function end(g, e) {
     try {
       const u = uid(), s = await getDoc(ref(g)), m = s.exists() ? s.data().m || {} : null;
-      if (m && m[u] && e.p > m[u].p) await updateDoc(ref(g), mePath(u), e).catch(() => {});
+      if (m && m[u] && e.p > m[u].p) await safe(e, x => updateDoc(ref(g), mePath(u), x)).catch(() => {});
       KS.lig.end(g, m);
     } catch (x) {}
   }
