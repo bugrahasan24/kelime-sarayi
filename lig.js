@@ -1,4 +1,4 @@
-// TiloTalk ligi: aynı ligdeki gerçek kişileri haftalık 30 kişilik gruplarda buluşturur (Firestore).
+// TiloTalk ligi: aynı ligdeki gerçek kişileri haftalık, en fazla 30 kişilik gruplarda buluşturur (Firestore).
 // Veri: lig/{grup} = { w: haftanın pazartesisi (gün numarası), t: lig 0–17, d: grubun başladığı gün 0–6,
 //   b ve s: sanal oyuncuların haftalık hedefi ve tohumu, n: gerçek kişi sayısı, o: yer varken 'w_t_d', doluyken '',
 //   m: { uid: { n: ad ve bir harf, a: karakter, p: haftanın puanı } } }
