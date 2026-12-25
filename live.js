@@ -9,7 +9,7 @@ import {
 
 const NS = [10, 20, 30]; // seçilebilen soru sayıları
 const QTS = { kelime: 15000, cumle: 20000, gramer: 25000 }; // soru başına süre (ms)
-const MODES = [['kelime', 'Kelime'], ['cumle', 'Cümle'], ['gramer', 'Gramer']];
+const MODES = [['kelime', 'Kelime'], ['cumle', 'Cümle'], ['gramer', 'Dil bilgisi']];
 const MAX = 10;        // odadaki en fazla kişi
 const NEXT = 1300;     // cevaptan sonra bekleme (ms)
 const CH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -18,7 +18,7 @@ const DN = 10;          // düello soru sayısı
 const DQT = 10000;      // düello soru süresi (ms)
 const STALE = 20000;    // bu kadar süredir haber vermeyen bekleyen kişi kuyruktan sayılmaz (ms)
 
-// Cümle ve gramer verileri ilk ihtiyaçta yüklenir (service worker önbelleğe alır).
+// Cümle ve dil bilgisi verileri ilk ihtiyaçta yüklenir (service worker önbelleğe alır).
 let PHD = null, GMD = null;
 const getJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
 const loadPH = () => PHD ? Promise.resolve(PHD) : getJSON('phrases.json').then(d => (PHD = d));
@@ -77,7 +77,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
     return qs;
   }
 
-  // Bir gramer konusunun çoktan seçmeli soruları: boşluk doldurma, çeviri ve doğru cümleyi seçme.
+  // Bir dil bilgisi konusunun çoktan seçmeli soruları: boşluk doldurma, çeviri ve doğru cümleyi seçme.
   function topicQs(t, D) {
     const out = [];
     for (const [sent, o, a, tr] of (t.q || [])) {
@@ -486,7 +486,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
     if (R && R.room) return null; // oyun ve sonuç: ortak görünüm
     const cl = DL || KS.curLevel();
     return `${hd('Rakip bul')}<div class="card" style="text-align:center">${KS.mas('cheer', '')}<h2 style="font-size:calc(21px*var(--fz,1));font-weight:900;margin-top:6px">Bire bir yarış</h2>
-<p class="muted" style="margin:6px 0 4px">Çevrimiçi biriyle eşleş. Rakibin seninle aynı seviyede olur; ikiniz de aynı ${DN} şıklı soruyu çözersiniz: kelime, cümle ve gramer karışık. Her soru için ${DQT / 1000} saniyen var.</p>
+<p class="muted" style="margin:6px 0 4px">Çevrimiçi biriyle eşleş. Rakibin seninle aynı seviyede olur; ikiniz de aynı ${DN} şıklı soruyu çözersiniz: kelime, cümle ve dil bilgisi karışık. Her soru için ${DQT / 1000} saniyen var.</p>
 <p class="muted" style="font-size:calc(13.5px*var(--fz,1));font-weight:800;margin:12px 0 8px">Seviye</p>
 <div class="chips" style="justify-content:center;margin:0">${KS.L6.map(l => `<button class="chip" data-act="dllvl" data-v="${l}" aria-pressed="${l === cl}">${l}</button>`).join('')}</div>
 <p class="muted" style="font-size:calc(13px*var(--fz,1));margin:8px 0 14px">${cl === KS.curLevel() ? 'Şu anki seviyen seçili.' : 'Sadece bu seviyeyi seçenlerle eşleşirsin.'}</p>
@@ -509,8 +509,8 @@ export function createLive({ db, KS, getUser, openLogin }) {
 <p class="muted" style="margin:6px 0 4px">Oda kur, bağlantıyı paylaş; 10 kişiye kadar aynı anda aynı soruları çözün. Doğru ve hızlı cevap daha çok XP getirir.</p>
 ${lab('Oyun türü')}<div class="chips" style="justify-content:center;margin:0">${MODES.map(([k, n]) => chip('lvmode', k, k === C.mode, n)).join('')}</div>
 ${lab('Seviye')}<div class="chips" style="justify-content:center;margin:0">${KS.L6.map(l => chip('lvlvl', l, l === cl, l)).join('')}</div>
-${C.mode === 'gramer' ? `${lab('Gramer konusu')}<div class="chips" style="justify-content:center;margin:0;padding:2px 0 6px;flex-wrap:wrap;max-height:260px;overflow-y:auto">${chip('lvtopic', '', !C.topic, 'Karışık')}${tps.map(t => chip('lvtopic', t.id, t.id === C.topic, esc(plainT(t.t)))).join('')}</div>
-${tps.length ? '' : '<p class="muted" style="font-size:calc(13px*var(--fz,1));margin:6px 0 0">Bu seviyede gramer konusu yok; başka bir seviye seç.</p>'}
+${C.mode === 'gramer' ? `${lab('Dil bilgisi konusu')}<div class="chips" style="justify-content:center;margin:0;padding:2px 0 6px;flex-wrap:wrap;max-height:260px;overflow-y:auto">${chip('lvtopic', '', !C.topic, 'Karışık')}${tps.map(t => chip('lvtopic', t.id, t.id === C.topic, esc(plainT(t.t)))).join('')}</div>
+${tps.length ? '' : '<p class="muted" style="font-size:calc(13px*var(--fz,1));margin:6px 0 0">Bu seviyede dil bilgisi konusu yok; başka bir seviye seç.</p>'}
 ${C.topic ? '<p class="muted" style="font-size:calc(13px*var(--fz,1));margin:6px 0 0">Önce seçtiğin konunun soruları gelir, sonra aynı seviyedeki diğer konulardan devam eder.</p>' : ''}` : ''}
 ${lab('Soru sayısı')}<div class="chips" style="justify-content:center;margin:0">${NS.map(n => chip('lvn', n, n === C.n, n + ' soru')).join('')}</div>
 <p class="muted" style="font-size:calc(13px*var(--fz,1));margin:8px 0 14px">Soru başına ${QTS[C.mode] / 1000} saniye · yaklaşık ${mins}–${mins * 2} dakika</p>
