@@ -125,11 +125,15 @@ function frame(f){let e=0,m=0;for(const v of f)m+=v;m/=f.length;for(const v of f
   const L=f.length,x=new Float32Array(buf.length*L);buf.forEach((b,k)=>x.set(b,k*L));busy=true;const w=cur;reset();post({t:'busy'});
   alone(()=>judge(prep(x,SR),w)).then(r=>{busy=false;if(!on||cur!==w)return;if(r.none)return post({t:'none'});on=false;post({t:'res',i:w,...r})}).catch(e=>{busy=false;post({t:'none',m:String(e)})})}}
 /* a microphone that works is never perfectly still: only zeros = no sound comes at all */
-function pcm(x){let q=0;for(let k=0;k<x.length&&!q;k++)if(x[k]>1e-7||x[k]<-1e-7)q=1;dead=q?0:dead+x.length/SR*1000;const n=Math.round(SR/100);let a=x;if(rest.length){a=new Float32Array(rest.length+x.length);a.set(rest);a.set(x,rest.length)}let p=0;for(;p+n<=a.length;p+=n)frame(a.slice(p,p+n));rest=a.slice(p)}
+/* Kendini dinle: the last 40 seconds since 'rec' */
+let kp=null,kn=0;const keep=x=>{if(!kp)return;kp.push(x.slice());kn+=x.length;while(kn>SR*40&&kp.length>1)kn-=kp.shift().length};
+function pcm(x){keep(x);let q=0;for(let k=0;k<x.length&&!q;k++)if(x[k]>1e-7||x[k]<-1e-7)q=1;dead=q?0:dead+x.length/SR*1000;const n=Math.round(SR/100);let a=x;if(rest.length){a=new Float32Array(rest.length+x.length);a.set(rest);a.set(x,rest.length)}let p=0;for(;p+n<=a.length;p+=n)frame(a.slice(p,p+n));rest=a.slice(p)}
 self.onmessage=e=>{const m=e.data;
  if(m.t==='init'){if(m.w)WL=m.w;init().catch(()=>{})}
  else if(m.t==='port'){SR=m.sr;nf=-55;m.port.onmessage=v=>pcm(v.data)}
  else if(m.t==='pcm')pcm(m.x);
+ else if(m.t==='rec'){kp=m.on?[]:null;kn=0}
+ else if(m.t==='recend'){const l=kp||[],o=new Float32Array(kn);let p=0;for(const c of l){o.set(c,p);p+=c.length}kp=null;kn=0;post({t:'own',k:m.k,x:o,sr:SR})}
  else if(m.t==='rate'){SR=m.sr;nf=-55}
  else if(m.t==='go'){cur=m.i;sen=m.x?{x:m.x,lit:m.lit,lg:m.lg}:null;on=true;busy=false;reset(m.skip||0)}
  else if(m.t==='stop'){on=false;cur=-1;reset()}

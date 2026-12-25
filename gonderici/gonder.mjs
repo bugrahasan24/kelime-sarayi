@@ -1,5 +1,5 @@
 // TiloTalk bildirim göndericisi: zamanı gelen hatırlatmaları kapalı telefonlara yollar (Web Push).
-// GitHub Actions 15 dakikada bir çalıştırır (.github/workflows/bildirim.yml). Dış paket kullanmaz.
+// GitHub Actions çalıştırır: 15 dakikada bir istenir, gerçekte saatte bir kadar (.github/workflows/bildirim.yml). Dış paket kullanmaz.
 // Tek gizli değer TILO_PUSH anahtarıdır. Onu sahip, uygulamadaki Sahip ayarları > Kapalı telefona bildirim sayfasında oluşturur;
 // yalnızca GitHub'ın gizli değerlerinde durur, bu depoda ve Firebase'de yer almaz. Firebase'de açık anahtar ile kanıtın özeti vardır (config/push).
 // Ne hatırlatılacağına telefon karar verir (index.html, 10h_bildirim.js): bildirim/{özet} belgesindeki listeyi o yazar, burası yalnızca zamanı geleni gönderir.
