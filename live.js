@@ -105,13 +105,23 @@ export function createLive({ db, KS, getUser, openLogin }) {
     const g = await grammarQs(level, '', 3).catch(() => []);
     const p = await phraseQs(level, 3).catch(() => []);
     const w = wordQs(level, DN - g.length - p.length);
-    return shuffle([...w, ...p, ...g]).slice(0, DN);
+    return even(shuffle([...w, ...p, ...g]).slice(0, DN));
+  }
+
+  // Doğru şık art arda üç kez aynı harfte durmaz.
+  function even(qs) {
+    qs.forEach((q, k) => {
+      if (k < 2 || q.o.length < 3 || q.a !== qs[k - 1].a || q.a !== qs[k - 2].a) return;
+      const z = (q.a + 1 + Math.floor(Math.random() * (q.o.length - 1))) % q.o.length;
+      [q.o[q.a], q.o[z]] = [q.o[z], q.o[q.a]]; q.a = z;
+    });
+    return qs;
   }
 
   async function buildQs(c) {
-    if (c.mode === 'cumle') return phraseQs(c.lvl, c.n);
-    if (c.mode === 'gramer') return grammarQs(c.lvl, c.topic, c.n);
-    return wordQs(c.lvl, c.n);
+    if (c.mode === 'cumle') return even(await phraseQs(c.lvl, c.n));
+    if (c.mode === 'gramer') return even(await grammarQs(c.lvl, c.topic, c.n));
+    return even(await wordQs(c.lvl, c.n));
   }
 
   const unsub = r => r.un.forEach(u => { try { u(); } catch (e) {} });

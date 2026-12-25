@@ -6034,7 +6034,11 @@ function matchPick(sd,k){const m=G&&G.m;if(!m||G.over||m[sd][k]==null)return;con
  tally(iL===iR);activity();const a=$('#mok'),c=$('#mcb');if(a)a.textContent=G.ok;if(c)c.innerHTML=G.combo>=3?ic('flame')+G.combo+' seri':''}
 function initBlitz(){G.b={end:Date.now()+60000};G.n=0;G.fin=false;nextBlitz();G.tick=setInterval(()=>{if(!G||!G.b||G.over||G.b.hid)return;const left=G.b.end-Date.now(),t=$('#btx');if(t)t.textContent=Math.max(0,Math.ceil(left/1000));const p=$('.lhead .bar i');if(p)p.style.width=Math.max(0,left/600)+'%';if(left<=0)endGame()},200)}
 /* false when every word has been asked */
-function nextBlitz(){const i=G.pool[G.used.size];if(i==null)return false;gUse(i);let j=i;if(Math.random()<.5){const d=distract(i,1,k=>W[k][1]);if(d.length)j=d[0]}G.b.cur={i,j};return true}
+/* right and wrong pairs take turns without a pattern: the same answer twice is common, three times is rare, four times never happens */
+const BRP=[.5,.42,.12,0];
+function blTrue(){const b=G.b,n=b.rn||0,v=n?(Math.random()<BRP[n]?b.rv:!b.rv):Math.random()<.5;return v}
+function nextBlitz(){const i=G.pool[G.used.size];if(i==null)return false;gUse(i);let j=i;if(!blTrue()){const d=distract(i,1,k=>W[k][1]);if(d.length)j=d[0]}
+ const b=G.b,v=i===j;b.rn=b.rv===v?(b.rn||0)+1:1;b.rv=v;b.cur={i,j};return true}
 function blitzAns(v){if(!G||G.over||!G.b)return;const c=G.b.cur,ok=v===(c.i===c.j);if(ok){G.ok++;G.combo++;if(G.combo>S.st.cmb)S.st.cmb=G.combo;sfx('ok');if(c.i===c.j)gameResult(c.i,true);G.b.fx='fy';G.b.ls=null}else{G.bad++;G.combo=0;G.miss.push(c.i);sfx('no');buzz(30);gameResult(c.i,false);G.b.fx='fn';G.b.ls=c.i}tally(ok);activity();if(!nextBlitz()){G.fin=true;return endGame()}rGame()}
 function missAdd(){if(!G||G.added)return;for(const i of new Set(G.miss))markList(i,1);G.added=1;save();toast('Hatalı kelimeler “Tekrar edeceğim” listesine eklendi');rGame()}
 /* live room (needs the phone app with accounts) */
@@ -7327,7 +7331,7 @@ function proHold(a,run){const c=cfg().pop,g=G;if(!g||g.po9||!PRGO.has(a)||!c.on|
  proSheet(n?prEndK():'');SHN=()=>{if(G===g)run()};return true}
 /* reading is a quest only while there is a book left to read */
 const readOk=()=>{if(dqToday().c.read>0)return true;const all=isPro()||!cfg().p.kitap,dn=Object.keys(S.books).filter(id=>S.books[id]&&S.books[id].d&&(all||cfg().bk.includes(id))).length;return dn<(all?BKT:cfg().bk.length)};
-const VER='69';
+const VER='70';
 
 /* ---------- the owner's list of privileges (#sahip/ayricalik) ----------
    What the Pro page lists, in which order and in which words. A tap on a row changes it, the arrows move it. A new one is either only written, or brings a part
