@@ -6640,7 +6640,7 @@ const trLeft=()=>{const h=Math.ceil(trOn()/36e5);return h>24?Math.ceil(h/24)+' g
 const trMin=(a,b)=>{a=a&&a.t?a:null;b=b&&b.t?b:null;if(!a||!b)return a||b||{t:0,p:'',x:0,r:0};const c=a.t<=b.t?a:b;return{...c,x:a.x||b.x?1:0,r:a.r||b.r?1:0}};
 let PCF=null;
 /* gift codes that are closed for good, whatever the settings say (numbers in the list) */
-const GFX=[9,300];
+const GFX=[5,9,300];
 /* the list of privileges as the owner wants it. o: the order, h: not shown, e: {id: [title, line, icon]} in place of the words of the app,
    n: the same for privileges the owner has written alone (x1, x2 …). AYI: the icons to choose from */
 const AYI=['heart','crown','star','spark','gem','medal','trophy','target','bolt','flame','sound','chat','quote','mic','ear','abc','bookopen','book','cards','list','dice','repeat','path','shirt','gift','shield','user','cam','clock','bell'],AYJ=['x','swap','shuffle','link','q'];/* AYJ: also used by the app's own ones, not offered */
@@ -6914,7 +6914,7 @@ function proHold(a,run){const c=cfg().pop,g=G;if(!g||g.po9||!PRGO.has(a)||!c.on|
  proSheet(n?prEndK():'');SHN=()=>{if(G===g)run()};return true}
 /* reading is a quest only while there is a book left to read */
 const readOk=()=>{if(dqToday().c.read>0)return true;const all=isPro()||!cfg().p.kitap,dn=Object.keys(S.books).filter(id=>S.books[id]&&S.books[id].d&&(all||cfg().bk.includes(id))).length;return dn<(all?BKT:cfg().bk.length)};
-const VER='67';
+const VER='68';
 
 /* ---------- the owner's list of privileges (#sahip/ayricalik) ----------
    What the Pro page lists, in which order and in which words. A tap on a row changes it, the arrows move it. A new one is either only written, or brings a part
@@ -7111,7 +7111,7 @@ function ownDo(b){if(!S.set.own)return;const k=b.dataset.k,i=k.indexOf(':'),a=i<
  if(a==='pop')return owSet(c=>{c.pop.on=c.pop.on?0:1},k);
  if(a==='sik')return owSet(c=>{c.pop.d=+x},k);
  if(a==='goster')return proPop('');
- if(a==='kurallar')return ownRules();
+ if(a==='kurallar')return ownRules();if(a==='kurel')return ownRules(0,1);if(a==='kuryaz')return kurGo();
  if(a==='gnyap')return gnMake();if(a==='gnad')return copyTx('TILO_PUSH','Ad kopyalandı');if(a==='gnkop')return GNK?copyTx(GNK,'Anahtar kopyalandı'):0;
  if(a==='yolla')return ownSend();
  if(a==='kopya')return copyTx(JSON.stringify(cfg()),'Ayarlar kopyalandı');
@@ -7127,7 +7127,17 @@ async function ownSend(pf){if(!owNet()||OWB)return;const c=cfg(),t=Math.max(Date
  if(CUR==='sahip')owDraw();
  /* the code is asked for only on a device that does not know it yet */
  if(r==='code'){const c=owc().c;if(c&&!pf)return ownSend(await ownHash(c,OWN.p));ownSheet('gonder')}else if(r==='rules')ownRules(1);else if(r==='login'){toast('Göndermek için önce hesabına giriş yap');if(FB.login)FB.login()}else if(r==='net')toast('Gönderilemedi. İnterneti kontrol edip yeniden dene.')}
-function ownRules(miss){SH=null;sheet(`${shX()}<h2 style="font-size:calc(22px*var(--fz,1));font-weight:900">Firebase kuralları${miss?' eksik':''}</h2><p class="muted" style="margin:6px 0 0">Hesaba kayıt, lig, ortak seri ve bildirimler için bunu bir kez yapman yeterli:</p><ol class="insts">${['<b>Kuralları kopyala</b> tuşuna bas','<b>Firebase’i aç</b> tuşuna bas, projeyi kurduğun Google hesabıyla gir','<b>Rules</b> (Kurallar) sekmesindeki yazının hepsini sil, kopyaladığını yapıştır','<b>Publish</b> (Yayınla) tuşuna bas'].map((x,k)=>`<li><i>${k+1}</i><span>${x}</span></li>`).join('')}</ol><div class="btns"><button class="btn pri wide" data-act="own" data-k="kural">Kuralları kopyala</button><a class="btn soft wide" href="https://console.firebase.google.com/project/tilotalk-68535/firestore/rules" target="_blank" rel="noopener">Firebase’i aç</a></div>`)}
+/* the rules go up from here with the owner's Google account (fb.js kurYaz); by hand is the second way. The text is read when the sheet opens: the window of Google must open at the touch itself */
+let KUT='',KUN=0;
+const KUM={vaz:'Google penceresi kapandı. Yeniden deneyebilirsin.',pencere:'Google penceresi açılamadı. Bir kez daha bas.',hesap:'Bu, TiloTalk’a girdiğin Google hesabı değil. Aynı hesabı seç.',izin:'Google Firebase iznini vermedi. Projeyi kurduğun hesabı seç ve izin kutusunu işaretle. Yine olmazsa elle yapıştır.',metin:'Firebase bu kuralları kabul etmedi. Elle yapıştırmayı dene.',net:'Bağlantı kurulamadı. İnterneti kontrol edip yeniden dene.'};
+function ownRules(miss,el){SH=null;KUN++;const by=el||!owNet()||!FB.kurYaz||NAT();if(!by){KUT='';fetch('firestore.rules?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{KUT=t}).catch(()=>{})}
+ const ol=a=>`<ol class="insts">${a.map((x,k)=>`<li><i>${k+1}</i><span>${x}</span></li>`).join('')}</ol>`,h=`${shX()}<h2 style="font-size:calc(22px*var(--fz,1));font-weight:900">Firebase kuralları${miss?' eksik':''}</h2>`;
+ if(by)return sheet(`${h}<p class="muted" style="margin:6px 0 0">Bunu bir kez yapman yeterli:</p>${ol(['<b>Kuralları kopyala</b> tuşuna bas','<b>Firebase’i aç</b> tuşuna bas, projeyi kurduğun Google hesabıyla gir','<b>Rules</b> (Kurallar) sekmesindeki yazının hepsini sil, kopyaladığını yapıştır','<b>Publish</b> (Yayınla) tuşuna bas'])}<div class="btns"><button class="btn pri wide" data-act="own" data-k="kural">Kuralları kopyala</button><a class="btn soft wide" href="https://console.firebase.google.com/project/tilotalk-68535/firestore/rules" target="_blank" rel="noopener">Firebase’i aç</a></div>`);
+ sheet(`${h}<p class="muted" style="margin:6px 0 0">Kuralları uygulama senin yerine yükler.</p>${ol(['<b>Kuralları yükle</b> tuşuna bas, projeyi kurduğun Google hesabını seç','“Google bu uygulamayı doğrulamadı” yazarsa <b>Gelişmiş</b>’e, sonra alttaki bağlantıya dokun','Firebase iznini onayla'])}<p id="kuE" class="muted" role="status" hidden></p><div class="btns"><button class="btn pri wide" id="kuB" data-act="own" data-k="kuryaz">Kuralları yükle</button><button class="btn soft wide" data-act="own" data-k="kurel">Elle yapıştır</button></div>`)}
+async function kurGo(){const say=t=>{const e=$('#kuE');if(e){e.hidden=!t;e.textContent=t}},b=$('#kuB');if(!KUT)return say('Kurallar hazırlanıyor. Birkaç saniye sonra yeniden bas.');
+ const n=++KUN;/* no answer comes when the window is closed on some phones: the button stays usable, the last touch counts */say('Google penceresi açılıyor…');const r=await FB.kurYaz(KUT);if(n!==KUN)return;
+ if(r==='login'){toast('Önce hesabına giriş yap');return FB.login()}if(r!=='ok')return say(KUM[r]||KUM.net);
+ KUN++;closeSheet();sfx('lvl');toast('Firebase kuralları güncellendi');GNT=0;OLA=0;GNS=null;OLV=null;if(CUR==='sahip')owDraw()}
 
 /* ---------- the sender for phones that are switched off or have closed the app ----------
    Its key is made here, on the owner's phone, and shown nowhere: the owner copies it into the secrets of the repository. The server gets only the public half and the hash of a proof */

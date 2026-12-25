@@ -8,7 +8,7 @@ import {
   getAuth, initializeAuth, indexedDBLocalPersistence, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword,
   sendPasswordResetEmail, sendEmailVerification, signOut, updateProfile,
   GoogleAuthProvider, signInWithPopup, setPersistence, browserLocalPersistence, connectAuthEmulator,
-  deleteUser, EmailAuthProvider, reauthenticateWithCredential, reauthenticateWithPopup
+  deleteUser, EmailAuthProvider, reauthenticateWithCredential, reauthenticateWithPopup, linkWithPopup, unlink
 } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
 import { getFirestore, connectFirestoreEmulator, doc, getDoc, getDocFromServer, setDoc, collection, getDocs, deleteDoc, updateDoc, runTransaction, writeBatch, increment, documentId, serverTimestamp, query, where, limit, arrayUnion, FieldPath } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
 import { createLive } from './live.js';
@@ -331,7 +331,50 @@ async function olcAdd(r) {
 }
 const olcAll = pf => asOwner(async () => { const o = {}; (await getDocs(query(collection(db, 'olcum'), where(documentId(), '>=', String(Math.floor(Date.now() / 864e5) - 398)), limit(400)))).forEach(s => { o[s.id] = s.data(); }); return o; }, pf);
 
-const FB = { ready: true, olcAdd, olcAll, ortList, ortNew, ortBak, ortGir, ortYaz, ortSil, bilBak, bilYaz, bilSil, bilKey, hex, accountHTML, act, render, auth, sendCfg, kodBak, kodAl, kodSil, indBak, indAl, indList, indNew, indSet, indDel, login: () => openSheet('giris'), google: () => act.fbgoogle(), out: () => act.fbout(), get user() { return user; } };
+/* ---------- Firebase kurallarını sahibin adına yükleme ----------
+   Sahip, projeyi kurduğu Google hesabını seçer ve Firebase iznini verir. İzin yalnızca bu birkaç saniye bellekte durur, hiçbir yere yazılmaz.
+   Google izni olmayan hiç kimse bununla bir şey değiştiremez: kapıyı uygulama değil, Google tutar.
+   Dönen: 'ok' | 'login' | 'vaz' (pencere kapandı) | 'pencere' (açılamadı) | 'hesap' (başka Google hesabı) | 'izin' (Firebase izni yok) | 'metin' (kurallar kabul edilmedi) | 'net' */
+const RULES = 'https://firebaserules.googleapis.com/v1/', PRJ = 'projects/' + firebaseConfig.projectId, REL = PRJ + '/releases/cloud.firestore';
+async function gToken() {
+  const u = auth.currentUser, g = new GoogleAuthProvider(), has = (u.providerData || []).some(p => p.providerId === 'google.com');
+  g.addScope('https://www.googleapis.com/auth/firebase');
+  g.setCustomParameters({ prompt: 'select_account' });
+  try {
+    const c = await (has ? reauthenticateWithPopup(u, g) : linkWithPopup(u, g));
+    // e-postayla açılmış hesap olduğu gibi kalsın
+    if (!has) await unlink(u, 'google.com').catch(() => {});
+    return GoogleAuthProvider.credentialFromResult(c).accessToken;
+  } catch (e) {
+    // bu Google hesabı TiloTalk'ta ayrı bir hesap: izin yine de geldi
+    const c = !has && e && e.code === 'auth/credential-already-in-use' ? GoogleAuthProvider.credentialFromError(e) : null;
+    if (c && c.accessToken) return c.accessToken;
+    throw e;
+  }
+}
+async function kurYaz(text) {
+  if (!auth.currentUser) return 'login';
+  if (!/^\s*(\/\/.*\n|\s)*rules_version/.test(text) || !text.includes('match /olcum/')) return 'metin';
+  let t;
+  try { t = await gToken(); } catch (e) {
+    const c = (e && e.code) || '';
+    return /popup-closed|cancelled-popup|user-cancelled/.test(c) ? 'vaz' : /popup-blocked|operation-not-supported/.test(c) ? 'pencere' : /user-mismatch/.test(c) ? 'hesap' : /network/.test(c) ? 'net' : 'izin';
+  }
+  if (!t) return 'izin';
+  const ask = async (m, p, b) => { const r = await inTime(fetch(RULES + p, { method: m, headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: b && JSON.stringify(b) })); return { s: r.status, j: await r.json().catch(() => ({})) }; };
+  const no = s => s === 400 ? 'metin' : s === 401 || s === 403 ? 'izin' : 'net';
+  try {
+    const a = await ask('GET', REL);
+    if (a.s !== 200 && a.s !== 404) return no(a.s);
+    const n = await ask('POST', PRJ + '/rulesets', { source: { files: [{ name: 'firestore.rules', content: text }] } });
+    if (n.s !== 200 || !n.j.name) return no(n.s);
+    const release = { name: REL, rulesetName: n.j.name };
+    const r = a.s === 404 ? await ask('POST', PRJ + '/releases', release) : await ask('PATCH', REL, { release });
+    return r.s === 200 ? 'ok' : no(r.s);
+  } catch (e) { return 'net'; }
+}
+
+const FB = { ready: true, kurYaz, olcAdd, olcAll, ortList, ortNew, ortBak, ortGir, ortYaz, ortSil, bilBak, bilYaz, bilSil, bilKey, hex, accountHTML, act, render, auth, sendCfg, kodBak, kodAl, kodSil, indBak, indAl, indList, indNew, indSet, indDel, login: () => openSheet('giris'), google: () => act.fbgoogle(), out: () => act.fbout(), get user() { return user; } };
 
 function init(ks) {
   if (started || !ks) return;
