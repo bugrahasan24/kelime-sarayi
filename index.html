@@ -88,28 +88,34 @@ input,textarea{font:inherit;color:var(--ink)}
 .av img{width:100%;height:100%;object-fit:cover}
 @media(max-width:380px){.pill{padding:0 9px}}
 
-/* ---------- bottom bar: closed at the bottom, over the whole width ---------- */
-:root{--dk:56px;--dks:calc(var(--dk) + env(safe-area-inset-bottom)*.7)}
-.dock{position:fixed;z-index:40;left:0;right:0;bottom:0;height:var(--dks);display:grid;grid-template-columns:repeat(var(--dn,5),minmax(0,112px));justify-content:center;padding:0 4px calc(env(safe-area-inset-bottom)*.7);background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 18px -12px rgb(60 30 20/.22)}
-.dock>a,.dock>button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;color:var(--dim);font-size:calc(11px*var(--fz,1));font-weight:800;letter-spacing:.1px;transition:color .18s}
-.dock span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;line-height:1.25}
-.dki{display:grid;place-items:center;width:46px;height:28px;border-radius:14px;transition:background .18s,transform .12s}.dki .i{width:23px;height:23px}
-.dock a:active .dki,.dock button:active .dki{transform:scale(.92)}
-.dock .on{color:var(--co)}.dock .on .dki{background:var(--col)}.dock .on .i{stroke-width:2.2}
-/* Pro in the middle: a little larger and raised */
-.dock .dkp{color:#7a4be0;font-weight:900;justify-content:flex-end;gap:3px;padding-bottom:2px}
-.dock .dkp .dki{width:46px;height:46px;margin-top:-18px;border-radius:16px;color:#fff;background:linear-gradient(160deg,#b08cff,#7c4df0 50%,#c04fc4);box-shadow:inset 0 2px 0 rgb(255 255 255/.4),inset 0 -3px 5px rgb(60 20 150/.3),0 0 0 4px var(--card),0 8px 14px -5px rgb(90 40 190/.6)}
-.dock .dkp .i{width:26px;height:26px;stroke-width:2.2}.dock .dkp span{font-size:calc(12px*var(--fz,1))}
-.dock .dkp.on .dki{box-shadow:inset 0 2px 0 rgb(255 255 255/.4),inset 0 -3px 5px rgb(60 20 150/.3),0 0 0 3px var(--card),0 0 0 5px #a37bff,0 8px 14px -5px rgb(90 40 190/.6)}
-:root[data-theme=night] .dock .dkp{color:#b99bff}
+:root{--dk:62px;--dkb:max(12px,calc(env(safe-area-inset-bottom)*.62));--dks:calc(var(--dk) + var(--dkb))}
+/* ---------- bottom bar: a capsule that floats over the page ---------- */
+.dock{--dkc:var(--card);--dkw:color-mix(in srgb,var(--co) 13%,var(--card));position:fixed;z-index:40;left:0;right:0;bottom:var(--dkb);height:var(--dk);width:min(calc(100% - 24px),470px);margin:0 auto;display:grid;grid-template-columns:repeat(var(--dn,5),minmax(0,1fr));padding:5px;touch-action:none;user-select:none;-webkit-user-select:none}
+.dock::after{content:"";position:absolute;z-index:-1;inset:0;border-radius:31px;background:var(--dkc);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 7%,transparent),0 2px 5px rgb(60 30 20/.08),0 12px 26px -8px rgb(60 30 40/.36);pointer-events:none}
+/* what lies under the capsule fades away towards the edge of the screen */
+.dock::before{content:"";position:fixed;z-index:-2;left:0;right:0;bottom:0;height:calc(var(--dks) + 18px);background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 82%,transparent) 55%,var(--bg));pointer-events:none}
+:root[data-theme=night] .dock{--dkc:#2b2632;--dkw:color-mix(in srgb,var(--co) 22%,#2b2632)}:root[data-theme=night] .dock::after{box-shadow:0 0 0 1px rgb(255 255 255/.08),0 14px 30px -8px rgb(0 0 0/.75)}
+.dkt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;height:52px;color:var(--mut);font-size:calc(11px*var(--fz,1));font-weight:800;letter-spacing:.05px;-webkit-touch-callout:none}
+.dkt span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;line-height:1.25}
+.dki{display:grid;place-items:center;width:44px;height:27px;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}.dki .i{width:24px;height:24px}
+.dkt:active .dki{transform:scale(.9)}
+.dkz{position:absolute;z-index:2;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/var(--dn,5));border-radius:26px;overflow:hidden;background:var(--dkw);translate:calc(var(--k,0)*100%);transition:translate .42s cubic-bezier(.3,1.25,.45,1),scale .25s cubic-bezier(.3,1.5,.5,1),opacity .2s,background .25s;pointer-events:none;font-style:normal}
+.dkc{position:absolute;inset:0 auto 0 0;width:calc(var(--dn,5)*100%);display:grid;grid-template-columns:repeat(var(--dn,5),minmax(0,1fr));transform:translateX(calc(var(--k,0)*-100%/var(--dn,5)));transition:transform .42s cubic-bezier(.3,1.25,.45,1)}
+.dkc .dkt{color:var(--co)}:root[data-theme=night] .dkc .dkt{color:#ff9a8d}.df9{fill:none;stroke:currentColor;stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}.df9 .f{fill:currentColor}.df9 .w{fill:none;stroke:var(--dkw)}.df9 .wd{fill:var(--dkw);stroke:none}
+/* under the finger: the window is a little larger and follows at once */
+.dock.dg .dkz{transition:translate .09s linear,scale .2s ease,background .2s;scale:1.03 1.09;box-shadow:0 6px 16px -4px color-mix(in srgb,var(--co) 45%,transparent)}.dock.dg .dkc{transition:transform .09s linear}
+.dock.nw :is(.dkz,.dkc){transition:none}.dock.no .dkz{opacity:0;scale:.8}.dock.open::before{opacity:0}
+/* Pro */
+.dkp{color:#7a4be0;font-weight:900;gap:1px}:root[data-theme=night] .dkp{color:#b99bff}.dkp .dki{width:33px;height:33px;margin-top:-4px;border-radius:50%;color:#fff;background:linear-gradient(160deg,#b08cff,#7c4df0 50%,#c04fc4);box-shadow:inset 0 1.500px 0 rgb(255 255 255/.4),inset 0 -2px 4px rgb(60 20 150/.3),0 4px 9px -3px rgb(90 40 190/.6)}
+.dkp .dki .i{width:20px;height:20px;stroke-width:2.200}.dkc .dkp{color:#7a4be0!important}:root[data-theme=night] .dkc .dkp{color:#c9b2ff!important}.dock.vp{--dkw:color-mix(in srgb,#8a5cf5 17%,var(--dkc))}
+@media(prefers-reduced-motion:reduce){.dkz,.dkc{transition:none!important}}
 /* the list that rises from the bar: joined rows, nothing but icon and name, low enough for one thumb */
 .dkb{position:fixed;inset:0;z-index:39;background:rgb(20 10 25/.34);animation:dkf .18s ease}
-.dkm{position:absolute;z-index:-1;left:max(0px,calc(50% - 280px));right:max(0px,calc(50% - 280px));bottom:100%;padding:7px 0 5px;background:var(--card);border-radius:22px 22px 0 0;box-shadow:0 -10px 30px -10px rgb(20 10 30/.35);animation:dkr .22s cubic-bezier(.2,.8,.3,1)}.dkm[hidden]{display:none}
+.dkm{position:absolute;z-index:-1;left:0;right:0;bottom:calc(100% + 9px);padding:7px 0;overflow:hidden;background:var(--dkc);border-radius:26px;box-shadow:0 14px 34px -10px rgb(20 10 30/.45);touch-action:auto;animation:dkr .22s cubic-bezier(.2,.8,.3,1)}.dkm[hidden]{display:none}
 .dkm a,.dkm button{display:flex;align-items:center;gap:13px;width:100%;height:46px;padding:0 20px;color:var(--ink);font-size:calc(16px*var(--fz,1));font-weight:800;text-align:left}
 .dkm a+a,.dkm a+button,.dkm button+a{border-top:1px solid var(--line)}
 .dkm :is(a,button)>span{font-size:inherit;letter-spacing:0;max-width:none}.dkm .ti{width:32px;height:32px;border-radius:10px;flex:none;display:grid;place-items:center}.dkm .ti .i{width:19px;height:19px}
-.dkm :is(a,button):active{background:var(--card3)}.dock .dkm .on{color:var(--co);background:var(--col)}
-.dock.open{box-shadow:none}
+.dkm :is(a,button):active{background:var(--card3)}.dkm .on{color:var(--co);background:var(--col)}
 @keyframes dkr{from{transform:translateY(40%);opacity:0}}@keyframes dkf{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){.dkm,.dkb{animation:none}}
 html.imm .dock,html.imm .top{display:none}
@@ -633,6 +639,11 @@ html.imm main{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:c
 .lvrow button.lk{color:var(--dim)}
 .lvrow button[aria-pressed=true]{background:color-mix(in srgb,var(--lc) 80%,#1b1030);color:#fff}
 .lvrow button[aria-pressed=true] i{background:rgb(255 255 255/.32)}.lvrow button[aria-pressed=true] u{background:#fff}
+/* while the cards are moved by a finger: the coloured window over the row */
+.lvrow{position:relative}.lvrow.mv button[aria-pressed=true]{background:none;color:var(--ink)}.lvrow.mv button[aria-pressed=true] i{background:var(--card3)}.lvrow.mv button[aria-pressed=true] u{background:var(--lc)}
+.lvp9{position:absolute;left:0;z-index:1;overflow:hidden;border-radius:14px;background:color-mix(in srgb,var(--lc) 80%,#1b1030);pointer-events:none;will-change:transform}
+.lvp9>i{position:absolute;inset:0;width:auto;height:auto;border-radius:0;background:color-mix(in srgb,var(--lc) 80%,#1b1030);opacity:0}
+.lvp9>span{position:absolute;left:0;top:0;height:100%;display:flex;will-change:transform}.lvp9>span>span{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff}.lvp9 em{display:none}.lvp9>span i{background:rgb(255 255 255/.32)}.lvp9 u{background:#fff!important}
 .lki .i{width:11px;height:11px}
 /* level-themed hero */
 .hero9{position:relative;overflow:hidden;border-radius:28px;padding:14px 16px 16px;color:#fff;margin-top:12px;background:var(--hg);box-shadow:0 16px 32px -18px var(--hs)}
@@ -1321,7 +1332,7 @@ html.imm:not(.rot) #scr{overflow-x:clip}
 /* a message waits below Tilo's bubble */
 html.imm.tson .toasts{top:calc(160px + env(safe-area-inset-top))}
 html.onres.tson .toasts{top:calc(92px + env(safe-area-inset-top))}
-@media (max-width:340px){.hero9 .ltsw{gap:4px;flex-wrap:nowrap}.hero9 .ltsw button{padding:0 8px;font-size:calc(12.5px*var(--fz,1));gap:4px}.hero9 .ltsw button .i{width:14px;height:14px}.dock>a span,.dock>button span{font-size:calc(10.5px*var(--fz,1));letter-spacing:-.2px}}
+@media (max-width:340px){.hero9 .ltsw{gap:4px;flex-wrap:nowrap}.hero9 .ltsw button{padding:0 8px;font-size:calc(12.5px*var(--fz,1));gap:4px}.hero9 .ltsw button .i{width:14px;height:14px}.dkt span{font-size:calc(10.5px*var(--fz,1));letter-spacing:-.2px}}
 /* narrow phones: long words and settings rows stay inside the page */
 .rows,.rw{grid-template-columns:minmax(0,1fr)}.wr{min-width:0;max-width:100%}
 @media (max-width:350px){.sr2:has(.opts2),.sr2:has(.rng){flex-wrap:wrap}.sr2 .opts2{margin-left:auto}.sr2:has(.opts2) .tx,.sr2:has(.rng) .tx{flex:1 1 60%}.sr2 .rng{flex:1 1 100%;width:100%}}
@@ -2108,7 +2119,7 @@ p.hcl.ok{display:flex;justify-content:center;align-items:center;gap:6px;color:va
 /* a part that opens at a level */
 .gtp .mas{width:132px;height:132px}.gtl9{display:inline-flex;align-items:center;gap:5px;padding:5px 13px;border-radius:14px;background:var(--col);color:var(--co);font-weight:900;font-size:calc(14px*var(--fz,1))}.gtl9 .i{width:14px;height:14px}
 .gtq{margin:16px 0 0}.gtq>span{display:flex;justify-content:space-between;font-size:calc(14px*var(--fz,1));margin-bottom:6px}.gtq .bar{height:12px}.gtq small{display:block;margin-top:8px;font-size:calc(13px*var(--fz,1));font-weight:700;color:var(--mut)}
-.dki{position:relative}.dkl{position:absolute;right:-7px;bottom:-3px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--mut);box-shadow:0 0 0 1px var(--line2)}.dkl .i{width:10px;height:10px}
+.dki{position:relative;font-style:normal}.dkl{position:absolute;right:-7px;bottom:-3px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--mut);box-shadow:0 0 0 1px var(--line2)}.dkl .i{width:10px;height:10px}
 .dkm .dkg{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:calc(12.500px*var(--fz,1));font-weight:800;color:var(--mut)}.dkm .dkg .i{width:12px;height:12px}
 .gtr.lk{opacity:1}.gtr.lk .grow b,.gtr.lk .ti{opacity:.62}
 /* the owner: levels by words, sentences, grammar */
@@ -2218,7 +2229,7 @@ p.hcl.ok{display:flex;justify-content:center;align-items:center;gap:6px;color:va
 @keyframes lvb4{from{opacity:.8;transform:scale(1.7)}to{opacity:0;transform:scale(2.3)}}
 @keyframes lvb5{0%{opacity:1;box-shadow:0 -9px 0 0,9px -3px 0 0,7px 8px 0 0,-7px 8px 0 0,-9px -3px 0 0}100%{opacity:0;box-shadow:0 -19px 0 -1px,18px -7px 0 -1px,13px 15px 0 -1px,-13px 15px 0 -1px,-18px -7px 0 -1px}}
 /* the loudspeaker of the listening questions */
-.big-say.lsb,.qz .big-say.lsb{border-radius:50%;color:#fff;background:radial-gradient(circle at 32% 24%,rgb(255 255 255/.34),transparent 46%),linear-gradient(160deg,color-mix(in srgb,var(--co) 82%,#fff),var(--co) 58%,color-mix(in srgb,var(--co) 88%,#5a1020));box-shadow:0 0 0 8px color-mix(in srgb,var(--co) 13%,transparent),0 0 0 17px color-mix(in srgb,var(--co) 6%,transparent),0 7px 16px color-mix(in srgb,var(--co) 30%,transparent);margin:18px;transition:transform .12s}
+.big-say.lsb,.qz .big-say.lsb{border-radius:50%;color:#fff;background:radial-gradient(circle at 32% 24%,rgb(255 255 255/.34),transparent 46%),linear-gradient(160deg,color-mix(in srgb,var(--co) 82%,#fff),var(--co) 58%,color-mix(in srgb,var(--co) 88%,#5a1020));box-shadow:0 0 0 8px color-mix(in srgb,var(--co) 13%,transparent),0 0 0 17px color-mix(in srgb,var(--co) 6%,transparent),0 7px 16px color-mix(in srgb,var(--co) 30%,transparent);border:0;background-origin:border-box;margin:18px;transition:transform .12s}
 .big-say.lsb:active{transform:scale(.95)}
 .lsb svg{width:52%;height:52%;overflow:visible}.lsb .k{fill:currentColor}.lsb :is(.w1,.w2){fill:none;stroke:currentColor;stroke-width:2.100;stroke-linecap:round}.lsb .w2{opacity:.72}
 .lsb.on .w1{animation:lsw .9s ease-in-out infinite}.lsb.on .w2{animation:lsw .9s .18s ease-in-out infinite}@keyframes lsw{0%,100%{opacity:1}50%{opacity:.22}}
@@ -2237,6 +2248,9 @@ p.hcl.ok{display:flex;justify-content:center;align-items:center;gap:6px;color:va
 .lsb.nx:not(.on),.lsr.nx:not(.on){box-shadow:inset 0 0 0 2px #f0b429}.lsb.nx .lsn{color:#b77a00}:root[data-theme=night] .lsb.nx .lsn{color:#ffd84d}
 /* the list of privileges with Pro: ticks and numbers stand below each other at the right edge */
 .pxl.us .pxc{grid-template-columns:40px minmax(0,1fr) 54px;min-height:62px;padding-right:12px}.pxl.us .pxr{display:grid;place-items:center;min-width:0}.pxl.us .pxv.s{font-size:calc(18px*var(--fz,1))}
+/* "slowly" and "not now" stand side by side */
+.hints:has([data-act=qslow]){gap:8px;flex-wrap:nowrap}.hints:has([data-act=qslow]) .chip{white-space:nowrap;padding-left:13px;padding-right:13px}.hints:has([data-act=qslow]) .skip .i{display:none}
+@media (max-width:380px){.hints:has([data-act=qslow]){gap:7px}.hints:has([data-act=qslow]) .chip{font-size:calc(12.5px*var(--fz,1));padding-left:11px;padding-right:11px}.hints:has([data-act=qslow]) .chip .i{display:none}}
 
 </style>
 </head>
@@ -3084,7 +3098,7 @@ const GORD=['be','pron','dem','art','poss','havegot','there','imp','ps','freq','
 GR.sort((a,b)=>GORD.indexOf(a.id)-GORD.indexOf(b.id));
 
 /* ---------- state ---------- */
-const DEF=()=>({v:2,fv:10,dv:6,v8:1,v9:1,pt:1,ov:30,pv:32,fw:{},fp:{},fd:{},xp:0,stars:0,sd:{},lx:0,xd:{},days:{},best:0,ach:{},w:{},g:{},pool:'mix',mig:1,lm:1,
+const DEF=()=>({v:2,fv:10,dv:6,v8:1,v9:1,pt:1,ov:73,pv:73,fw:{},fp:{},fd:{},xp:0,stars:0,sd:{},lx:0,xd:{},days:{},best:0,ach:{},w:{},g:{},pool:'mix',mig:1,lm:1,
  ui:{lg:'A1',lt:'kelime',lh:'',lts:{},lj:{},lk:{},ll:'',ot:'kelime',pt:'genel',stab:'gorunum',dlv:'all',dst:'all',pcat:'all',plv:'all',pk:'c',dk:'all',gsel:'',bl:'A1',bk:'',pop:0},vis:{},fl:0,achq:[],td:{d:0,ids:[]},wd:{},
  st:{ans:0,ok:0,rev:0,spk:0,cmb:0,perfect:0,night:0,early:0,les:0,lesw:0,ph:0,gr:0,live:0,books:0,cards:0,lis:0,nhrow:0,nhbest:0,gorev:0,gard:0,frzu:0,fix:0,kur:0,bir:0,kapi:0,cay:0,bayram:0,yilbasi:0,geri:0,lesmax:0,win:0,efs:0,lgn:0},
  les:{},les8:{},pl:{},dlg:{},ph:{},phq:{},pvq:{},rk:{},gr:{},gd:{},gd0:0,books:{},frz:0,frzd:{},dq:{d:0,c:{},got:{}},gs:{d:0,n:0,r:0},
@@ -3139,13 +3153,19 @@ function toV23(st){if(st.ov>=23||!WD.ol)return st;const nw=new Set(WD.new||[]),o
 /* stars of the finished items → {lesson: stars}: full lessons only */
 function doneMap(a,all,z=LES){const n=nLes(all,z),c=a.length>=all?n:Math.min(Math.floor(a.length/z),n-1),o={};for(let j=0;j<c;j++){const x=a.slice(j*z,j===n-1?a.length:(j+1)*z);o[j]=Math.max(1,Math.round(x.reduce((p,q)=>p+q,0)/x.length))}return o}
 /* v30: lessons grew from 10 to 20 words. The finished words stay finished and come first; a lesson whose first half is among them starts at its second half */
-function toV30(st){if(st.ov!==23)return st;const od=WD.ord||shufOrder(LVIDX);
+function toV30(st){if(st.ov!==23)return st;const od=WD.ord0||WD.ord||shufOrder(LVIDX);
  for(const l of L6){const d=st.les8[l]||{},o=lvOrder(st,l,od),n=nLes(o.length,10),a=[];
   Object.keys(d).map(Number).sort((x,y)=>x-y).forEach(j=>{if(d[j]&&j<n)o.slice(j*10,j===n-1?1e9:(j+1)*10).forEach(i=>a.push([i,d[j]]))});
   delete st.les8[l];delete st.fw[l];if(a.length){st.fw[l]=a.map(x=>x[0]);const m=doneMap(a.map(x=>x[1]),o.length);if(Object.keys(m).length)st.les8[l]=m}delete st.ui.lj[l]}
  st.ov=30;return st}
+/* v73: inside every level the most used words come first. The words of the finished lessons stay finished and stay in front */
+function toV73(st){if(st.ov!==30||!WD.ord0)return st;
+ for(const l of L6){const d=st.les8[l]||{},o=lvOrder(st,l,WD.ord0),n=nLes(o.length),a=[];
+  Object.keys(d).map(Number).sort((x,y)=>x-y).forEach(j=>{if(d[j]&&j<n)o.slice(j*LES,j===n-1?1e9:(j+1)*LES).forEach(i=>a.push([i,d[j]]))});
+  delete st.les8[l];delete st.fw[l];if(a.length){st.fw[l]=a.map(x=>x[0]);const m=doneMap(a.map(x=>x[1]),o.length);if(Object.keys(m).length)st.les8[l]=m}for(const k of[l,'w'+l]){delete st.ui.lj[k];if(st.ui.lk)delete st.ui.lk[k]}}
+ st.ov=73;return st}
 /* bring any older progress (this device, a backup, another device) up to date; needs the words */
-function upg(){if(S.dv!==6)toV6(S);if(!S.v8)toV8(S);ensure(S);if(!S.v9)toV9(S);toV23(S);toV30(S);buildOrder();PLS={}}
+function upg(){if(S.dv!==6)toV6(S);if(!S.v8)toV8(S);ensure(S);if(!S.v9)toV9(S);toV23(S);toV30(S);toV73(S);buildOrder();PLS={}}
 const dirty=new Set();let saveT=0;
 const BKS=['m','pic','b0','b1','b2','b3','b4','b5','b6','b7','b8'],LBK=['m','b0','b1','b2','b3','b4'];
 function touch(i){const k=i==null?'m':'b'+Math.floor(i/1000);S.upd[k]=Date.now();dirty.add(k)}
@@ -3782,12 +3802,27 @@ function wav(x){const sr=x.b.sampleRate,d=x.b.getChannelData(0).subarray(Math.ro
  for(let i=0;i<d.length;i++)v.setInt16(44+i*2,Math.max(-1,Math.min(1,d[i]))*32767,true);return new Blob([v],{type:'audio/wav'})}
 function spEl(x,tok,sl){const r=x.r||sl||spRate();return new Promise(ok=>{try{const a=elGet();if(ELU)URL.revokeObjectURL(ELU);ELU=URL.createObjectURL(wav(x));a.src=ELU;a.preservesPitch=true;a.defaultPlaybackRate=a.playbackRate=r;a.onended=()=>{clearTimeout(SPT);spkFx(false)};
  const t=setTimeout(()=>ok(false),1800);Promise.resolve(a.play()).then(()=>{clearTimeout(t);if(tok!==spTok)a.pause();else{SPC={tok,t:()=>a.currentTime-.055};spOn(x.dur/r*1000+900)}ok(true)},()=>{clearTimeout(t);ok(false)})}catch(e){ok(false)}})}
+/* ---------- slowly ----------
+   As a teacher reads for a beginner: every word drawn out (SLWS of its speed, a single word SLW1), the voice as deep as before, and a short rest between the words.
+   The words of a sentence are cut where they begin (a/pt.json), at the quietest place close by */
+const SLWS=.62,SLW1=.55,SLWG=.17;
+/* longer without a change of pitch: overlapping pieces, each taken where it follows best on the one before (WSOLA) */
+function spStretch(d,r,sr){const H=Math.round(sr*.016),N=2*H,R=Math.round(sr*.009),n=Math.max(1,Math.ceil(d.length/(H*r))),o=new Float32Array(n*H+N),w=Float32Array.from({length:N},(_,k)=>.5-.5*Math.cos(2*Math.PI*(k+.5)/N)),at=k=>k>=0&&k<d.length?d[k]:0;let p=-H;
+ for(let f=0;f<=n;f++){const t=Math.round((f-1)*H*r);let b=t;if(f){let m=-1e9;const c=p+H,z=(x,q)=>{let s=0,e=1e-6;for(let k=0;k<N;k+=q){const v=at(x+k);s+=v*at(c+k);e+=v*v}return s/Math.sqrt(e)};for(let x=t-R;x<=t+R;x+=4){const v=z(x,6);if(v>m){m=v;b=x}}const b0=b;for(let x=b0-3;x<=b0+3;x++){const v=z(x,3);if(v>m){m=v;b=x}}}else b=-H;
+  const O=(f-1)*H;for(let k=0;k<N;k++)if(O+k>=0&&O+k<o.length)o[O+k]+=w[k]*at(b+k);p=b}
+ return o.subarray(0,n*H)}
+async function spSlow(k,i,x){const key='s'+k+i;if(SP.clip.has(key))return lru(SP.clip,key,SP.clip.get(key),60);
+ try{const T=k==='p'?await loadPT():null,ts=T&&T[i]||[],sr=x.b.sampleRate,d=x.b.getChannelData(0).subarray(Math.round(x.off*sr),Math.round((x.off+x.dur)*sr)),W0=Math.round(sr*.01),
+   cut=t=>{const c=Math.round(t*sr/100);let m=1e9,b=c;for(let y=c-Math.round(sr*.07);y<=c+Math.round(sr*.03);y+=Math.round(sr*.004)){let s=0;for(let z=-W0;z<W0;z+=2){const v=d[y+z]||0;s+=v*v}if(s<m){m=s;b=y}}return b},
+   cs=[0,...ts.slice(1).map(cut).filter(c=>c>sr*.05&&c<d.length-sr*.05),d.length].filter((c,q,a)=>!q||c-a[q-1]>sr*.05),r=cs.length>2||k!=='w'?SLWS:SLW1,g=Math.round(sr*SLWG),F=Math.round(sr*.006),ps=[];cs[cs.length-1]=d.length;
+  for(let q=0;q<cs.length-1;q++){const y=Float32Array.from(spStretch(d.subarray(cs[q],cs[q+1]),r,sr));for(let z=0;z<F&&z<y.length;z++){const v=z/F;if(q)y[z]*=v;if(q<cs.length-2)y[y.length-1-z]*=v}ps.push(y)}
+  const L=ps.reduce((a,y)=>a+y.length,0)+g*(ps.length-1),b=new AudioBuffer({length:L,sampleRate:sr,numberOfChannels:1}),o=b.getChannelData(0);let p=0;for(const y of ps){o.set(y,p);p+=y.length+g}
+  return lru(SP.clip,key,{b,off:0,dur:L/sr,r:1},60)}catch(e){return null}}
 async function spPlay(k,i,fb){const sl=SLO;SLO=0;if(QT||vcSame(k+i+(sl?'s':'')))return;const tok=VCT=++spTok;mediaSession();spStop();stopTTS();spBusy(1);
- const x=await spClip(k,i);if(tok!==spTok)return;
+ let x=await spClip(k,i);if(tok!==spTok)return;
  const gp=x?vcGap():0;if(gp>0){await wait(gp);if(tok!==spTok)return}if(x)VLS=performance.now();
  if(!x){spBusy(0);if(x===false||TTS||DEVOK&&enVoices().length){SLO=sl;VKY='';return fb()}return spFail(1)}
- /* slowly: the ordinary player keeps the pitch of the voice */
- if(sl&&(await spEl(x,tok,sl)||tok!==spTok)){if(tok===spTok)spBusy(0);return}
+ if(sl){const y=await spSlow(k,i,x);if(tok!==spTok)return;if(y)x=y;else{/* the ordinary player keeps the pitch of the voice, too */if(await spEl(x,tok,.55)||tok!==spTok){if(tok===spTok)spBusy(0);return}}}
  if(await spCtx(x,tok)||tok!==spTok){if(tok===spTok)spBusy(0);return}
  if(await spEl(x,tok)||tok!==spTok){if(tok===spTok)spBusy(0);return}
  spFail(0)}
@@ -3813,13 +3848,13 @@ const dvVoice=acc=>enVoices().map(v=>[dvRank(v,acc),v]).sort((a,b)=>a[0]-b[0]).m
 function devSpeak(t,rate,onb){try{mediaSession();const one=!onb&&/^[A-Za-z][A-Za-z' -]{0,24}$/.test(t),u=DVU=new SpeechSynthesisUtterance(one?t+'.':t),acc=S.set.acc,sy=speechSynthesis;u.voice=dvVoice(acc);u.lang=u.voice?u.voice.lang.replace('_','-'):acc;u.rate=rate||S.set.rate;let done=0;const end=()=>{if(done)return;done=1;clearInterval(iv);if(DVU===u){DVL=0;spkFx(false)}if(onb)onb(null)};let iv=0;
  /* some phones forget to say that the word is over */
  u.onstart=()=>{if(DVU!==u||done)return;spkFx(true);let q=0;clearInterval(iv);iv=setInterval(()=>{if(DVU!==u)return clearInterval(iv);if(sy.speaking||sy.pending)q=0;else if(++q>2)end()},200)};u.onend=u.onerror=end;if(onb)u.onboundary=e=>{if(e.name!=='sentence')onb(e.charIndex)};const run=DVQ||DVL||sy.speaking||sy.pending;if(run)sy.cancel();DVL=0;if(sy.paused)try{sy.resume()}catch(_){}DVQ=0;clearTimeout(DVT);/* only the last of a quick row of taps is spoken */const tok=spTok;DVT=setTimeout(()=>{if(tok!==spTok)return;VLS=performance.now();try{DVL=1;sy.speak(u)}catch(_){DVL=0}},Math.max(run?130:30,onb?0:vcGap()))}catch(e){}}
-function ttsSpeak(t,again){const tok=spTok,gp=again?0:vcGap();if(gp>0){clearTimeout(DVT);DVT=setTimeout(()=>{if(tok===spTok&&TTS)ttsSpeak(t,0)},gp);return}VLS=performance.now()-(again?0:151);const o={language:'en',rate:Math.min(1.5,Math.max(.7,SLO||+S.set.rate||1))};SLO=0;if(S.set.tts)o.voice=S.set.tts;
+function ttsSpeak(t,again){const tok=spTok,gp=again?0:vcGap();if(gp>0){clearTimeout(DVT);DVT=setTimeout(()=>{if(tok===spTok&&TTS)ttsSpeak(t,0)},gp);return}VLS=performance.now()-(again?0:151);const o={language:'en',rate:SLO?.7:Math.min(1.5,Math.max(.7,+S.set.rate||1))};SLO=0;if(S.set.tts)o.voice=S.set.tts;
  let p;try{p=TTS.speak(t,o)}catch(e){p=Promise.reject(e)}
  Promise.resolve(p).catch(e=>{const c=e&&e.code;if(c==='not_granted'&&tok!==spTok){TTS=null;return refreshCaps()}if(tok!==spTok)return;
   if(c==='not_granted'){TTS=null;refreshCaps();if(DEVOK)devSpeak(t)}
   else if(c==='busy'&&!again)setTimeout(()=>{if(TTS&&tok===spTok)ttsSpeak(t,1)},500);
   else if((c==='rate_limited'||c==='busy')&&DEVOK)devSpeak(t)})}
-function synth(t){if(QT||vcSame(t+(SLO?'s':'')))return SLO=0;VCT=++spTok;spBusy(0);spStop();const sl=SLO&&.6;if(TTS&&!(vcNow()==='device'&&DEVOK))return ttsSpeak(t);SLO=0;if(DEVOK)devSpeak(t,sl)}
+function synth(t){if(QT||vcSame(t+(SLO?'s':'')))return SLO=0;VCT=++spTok;spBusy(0);spStop();const sl=SLO&&.45;if(TTS&&!(vcNow()==='device'&&DEVOK))return ttsSpeak(t);SLO=0;if(DEVOK)devSpeak(t,sl)}
 function micYield(f){if(MIC&&MIC.on&&DICT){if(micKeep()){micMute(true);return false}MIC.on=false;micUI();Promise.race([DICT.stop().catch(()=>{}),wait(900)]).then(f);return true}return false}
 /* speak(text): recorded voice when the text is a known word or phrase */
 function speak(t){t=plain(t).trim();if(!t)return;if(micYield(()=>speak(t)))return;
@@ -4072,20 +4107,49 @@ const dkFree=()=>!isPro()&&PRB().length>0;
 /* what is shown now. Nothing for sale: no Pro in the menu */
 function nvNow(){const n=nvNorm(cfg().nv),fr=dkFree(),ok=x=>x==='pro'?PRB().length>0:shown(x);return{fr,b:(fr?n.f:n.p).filter(ok),l:(fr?n.fl:n.pl).filter(ok)}}
 const nvTx=id=>id==='pro'&&isPro()?['Pro ayrıcalıkların','crown','t-lav']:NVI[id];
-let DKF=null;const dkKey=()=>JSON.stringify([nvNow(),Object.keys(GTL).map(gtOff)]);
+let DKF=null,DKT='';const dkKey=()=>JSON.stringify([nvNow(),Object.keys(GTL).map(gtOff)]);
+/* the filled drawings: what the window over the chosen page shows. w = lines and dots cut out of the filled shape */
+const DKI={home:'<path class="f" d="M4 10.700 12 4l8 6.700V19a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 19z"/><path class="w" d="M12 20.600v-5"/>',
+ trophy:'<path d="M16.200 5.600h3a3 3 0 0 1-3.200 4M7.800 5.600h-3a3 3 0 0 0 3.200 4M12 14v3.500"/><path class="f" d="M7.500 4h9v5.500a4.500 4.500 0 0 1-9 0zM9.300 17.500h5.400l1 3H8.300z"/>',
+ cards:'<path d="M4 7.500V18.500A2.500 2.500 0 0 0 6.500 21H15.500"/><rect class="f" x="7.500" y="3" width="12.500" height="15.500" rx="2.300"/><path class="w" d="M11 8h5.500M11 11.700h3.200"/>',
+ dice:'<rect class="f" x="3.500" y="3.500" width="17" height="17" rx="4.500"/><g class="wd"><circle cx="8.500" cy="8.500" r="1.600"/><circle cx="12" cy="12" r="1.600"/><circle cx="15.500" cy="15.500" r="1.600"/></g>',
+ bookopen:'<path class="f" d="M12 6.600C10 5.100 7.400 4.600 3.500 4.900v13.400c3.900-.300 6.500.200 8.500 1.700 2-1.500 4.600-2 8.500-1.700V4.900c-3.900-.300-6.500.200-8.500 1.700z"/><path class="w" d="M12 7.400V19"/>',
+ dots:'<g class="f" stroke="none"><circle cx="4.800" cy="12" r="2.500"/><circle cx="12" cy="12" r="2.500"/><circle cx="19.200" cy="12" r="2.500"/></g>',
+ crown:'<path class="f" d="M3 8l4.500 4L12 5l4.500 7L21 8l-2 10H5z"/><path d="M5 21h14"/>',pen:'<path class="f" d="M4 20h4L19 9l-4-4L4 16z"/><path class="w" d="M12.800 7.200l4 4"/>',
+ shirt:'<path class="f" d="M8.500 3.500 4 6l1.800 4.200L8 9.400v11.100h8V9.400l2.200.800L20 6l-4.500-2.500c-.600 1.500-2 2.400-3.500 2.400s-2.900-.900-3.500-2.400z"/>',star:'<path class="f" d="M12 2.800l2.800 5.800 6.300.900-4.600 4.400 1.100 6.300-5.600-3-5.600 3 1.100-6.300L2.900 9.500l6.300-.900z"/>',
+ target:'<circle class="f" cx="12" cy="12" r="9"/><circle class="w" cx="12" cy="12" r="5"/><circle class="wd" cx="12" cy="12" r="1.700"/>',user:'<circle class="f" cx="12" cy="8" r="3.800"/><path class="f" d="M4.500 20.500c.900-4 3.900-6.400 7.500-6.400s6.600 2.400 7.500 6.400z"/>'};
+const dkIc=(i,f)=>f&&DKI[i]?`<svg class="i df9" viewBox="0 0 24 24" aria-hidden="true">${DKI[i]}</svg>`:ic(i);
+function dkTab(id,f){const[n,i]=nvTx(id);return `<i class="dki">${dkIc(i,f)}${gtOff(id)?`<em class="dkl">${ic('lock')}</em>`:''}</i><span>${n==='Seviye tespit sınavı'?'Seviye testi':n==='Tilo’nun dolabı'?'Dolap':n}</span>`}
+/* A capsule that floats over the page. Behind the chosen page lies a window (dkz) with the whole row once more, in colour and with filled drawings (dkc); it slides to the
+   page that is chosen, or goes with the finger. The row is only built anew when other entries stand in it, otherwise the window could not slide */
 function renderDock(){const d=$('#dock');if(!d)return;const k=dkKey(),{fr,b,l}=nvNow(),on=CUR==='ayarlar'||CUR==='sahip'?'ayarlar':TBG[CUR]||'',h=document.documentElement.classList,mo=l.includes(on)&&!b.includes(on);DKF=k;
  h.toggle('prf',fr&&CUR==='pro');h.toggle('full',CUR==='seri'||CUR==='indir');dkMore(0);
- const cl=(id,o)=>`${id==='pro'&&fr?'dkp ':''}${o?'on':''}`,it=id=>{const[n,i]=nvTx(id),o=id==='more'?mo:on===id,x=`<i class="dki">${ic(i)}${gtOff(id)?`<em class="dkl">${ic('lock')}</em>`:''}</i><span>${n==='Seviye tespit sınavı'?'Seviye testi':n==='Tilo’nun dolabı'?'Dolap':n}</span>`;
-  return id==='more'?`<button class="${cl(id,o)}" id="dkn" data-act="dkmore" aria-expanded="false" aria-controls="dkm" aria-label="${l.map(y=>nvTx(y)[0]).join(', ')}">${x}</button>`:id==='seviye'?`<button data-act="plcs">${x}</button>`:`<a href="#${id}" class="${cl(id,o)}"${o?' aria-current="page"':''}>${x}</a>`};
- d.style.setProperty('--dn',b.length);
- d.innerHTML=b.map(it).join('')+(l.length?`<div class="dkm" id="dkm" hidden>${l.map(id=>{const[n,i,t]=nvTx(id),x=`<span class="ti ${t}">${ic(i)}</span><span>${n}</span>${gtOff(id)?`<small class="dkg">${ic('lock')}Level ${GTL[id]}</small>`:''}`;return id==='seviye'?`<button data-act="plcs">${x}</button>`:`<a href="#${id}"${on===id?' class="on" aria-current="page"':''}>${x}</a>`}).join('')}</div>`:'')}
+ const pc=id=>id==='pro'&&fr?' dkp':'';
+ if(DKT!==k||!d.firstChild){DKT=k;d.style.setProperty('--dn',b.length);
+  d.innerHTML=`<i class="dkz" aria-hidden="true"><span class="dkc">${b.map(id=>`<span class="dkt${pc(id)}">${dkTab(id,1)}</span>`).join('')}</span></i>`+b.map(id=>{const x=`class="dkt${pc(id)}" data-n="${id}"`,t=dkTab(id);
+   return id==='more'?`<button ${x} id="dkn" data-act="dkmore" aria-expanded="false" aria-controls="dkm" aria-label="${l.map(y=>nvTx(y)[0]).join(', ')}">${t}</button>`:id==='seviye'?`<button ${x} data-act="plcs">${t}</button>`:`<a href="#${id}" ${x}>${t}</a>`}).join('')
+   +(l.length?`<div class="dkm" id="dkm" hidden>${l.map(id=>{const[n,i,t]=nvTx(id),x=`<span class="ti ${t}">${ic(i)}</span><span>${n}</span>${gtOff(id)?`<small class="dkg">${ic('lock')}Level ${GTL[id]}</small>`:''}`;return id==='seviye'?`<button data-act="plcs">${x}</button>`:`<a href="#${id}" data-n="${id}">${x}</a>`}).join('')}</div>`:'');d.classList.add('nw')}
+ for(const e of d.querySelectorAll('[data-n]')){const o=e.dataset.n==='more'?mo:e.dataset.n===on;e.classList.toggle('on',o);if(o&&e.dataset.n!=='more')e.setAttribute('aria-current','page');else e.removeAttribute('aria-current')}
+ dkSet(-1);if(d.classList.contains('nw')){d.offsetWidth;d.classList.remove('nw')}}
+/* where the window stands: a number of a button, also between two of them; -1 = the page that is open (none of them: the window is not there) */
+const dkTs=()=>[...$('#dock').children].filter(x=>x.classList.contains('dkt'));
+function dkSet(k){const d=$('#dock'),a=dkTs(),o=a.findIndex(x=>x.classList.contains('on'));if(k<0)k=o;d.classList.toggle('no',k<0);if(k<0)return;d.style.setProperty('--k',k.toFixed(3));const t=a[Math.round(k)];d.classList.toggle('vp',!!t&&t.classList.contains('dkp'))}
+/* the finger goes along the bar: the window follows it, the page stays; the page under the finger opens when it leaves. Away from the bar nothing is opened */
+let DKD=null;
+const dkAt=x=>{const d=$('#dock'),n=dkTs().length,p=parseFloat(getComputedStyle(d).paddingLeft)||0,w=(d.offsetWidth-2*p)/n;return Math.max(0,Math.min(n-1,(x-(vpW()-d.offsetWidth)/2-p)/w-.5))};
+{const d=$('#dock'),xy=e=>vxy(e.touches[0].clientX,e.touches[0].clientY),far=y=>{const h=innerHeight;return !ROT&&y<h-d.offsetHeight-110};
+ d.addEventListener('touchstart',e=>{DKD=null;if(e.touches.length>1||!e.target.closest('.dkt'))return;const[x,y]=xy(e);DKD={x,y,on:0,k:-1}},{passive:true});
+ d.addEventListener('touchmove',e=>{const q=DKD;if(!q)return;const[x,y]=xy(e);if(e.cancelable)e.preventDefault();if(!q.on){if(Math.abs(x-q.x)<8)return;q.on=1;if(dkOpen())dkMore(0);d.classList.add('dg')}
+  q.f=far(y);if(q.f){dkSet(-1);q.k=-1;return}const k=dkAt(x),r=Math.round(k);dkSet(k);if(r!==q.k){if(q.k>=0)buzz(6);q.k=r}},{passive:false});
+ const up=no=>{const q=DKD;DKD=null;if(!q||!q.on)return;d.classList.remove('dg');const t=no||q.f?null:dkTs()[q.k];if(!t)return dkSet(-1);dkSet(q.k);if(t.classList.contains('on')&&t.dataset.n!=='more')return;/* the window comes to rest first, then the page is built */setTimeout(()=>t.click(),RM?0:60)};
+ d.addEventListener('touchend',()=>up(0),{passive:true});d.addEventListener('touchcancel',()=>up(1),{passive:true})}
 /* the list rises from the bar over the whole width, as high as its rows; a tap anywhere else or a finger down puts it away */
 const dkOpen=()=>{const m=$('#dkm');return!!m&&!m.hidden};let DKY=null;
-function dkMore(v){const m=$('#dkm'),n=$('#dkn'),b=$('#dkb');if(b&&!v)b.remove();if(!m||m.hidden!==!!v)return;m.hidden=!v;m.style.cssText='';n.setAttribute('aria-expanded',String(!!v));$('#dock').classList.toggle('open',!!v);
+function dkMore(v){const m=$('#dkm'),n=$('#dkn'),b=$('#dkb');if(b&&!v)b.remove();if(!m||m.hidden!==!!v)return;m.hidden=!v;m.style.cssText='';n.setAttribute('aria-expanded',String(!!v));$('#dock').classList.toggle('open',!!v);dkSet(v?dkTs().indexOf(n):-1);
  if(v&&!b){const e=document.createElement('div');e.id='dkb';e.className='dkb';e.addEventListener('click',()=>dkMore(0));$('#dock').before(e)}}
 /* the list goes with the finger, up again as well; what happens is decided when the finger leaves */
 const dkY=e=>vxy(e.touches[0].clientX,e.touches[0].clientY)[1];
-function dkPull(d,an){const m=$('#dkm'),b=$('#dkb');if(!m)return;m.style.animation='none';m.style.transition=an?'transform .24s cubic-bezier(.3,.8,.4,1)':'none';m.style.transform=d?`translateY(${d}px)`:'';if(b){b.style.transition=an?'opacity .24s ease':'none';b.style.opacity=d?String(Math.max(0,1-d/m.offsetHeight)):''}}
+function dkPull(d,an){const m=$('#dkm'),b=$('#dkb');if(!m)return;m.style.animation='none';m.style.transition=an?'transform .24s cubic-bezier(.3,.8,.4,1),opacity .24s ease':'none';m.style.transform=d?`translateY(${d}px)`:'';m.style.opacity=d?String(Math.max(0,1-d/m.offsetHeight)):'';if(b){b.style.transition=an?'opacity .24s ease':'none';b.style.opacity=d?String(Math.max(0,1-d/m.offsetHeight)):''}}
 $('#dock').addEventListener('touchstart',e=>{DKY=dkOpen()&&e.touches.length===1&&e.target.closest('#dkm')?{y:dkY(e),d:0,v:0,l:0,t:0,h:$('#dkm').offsetHeight}:null},{passive:true});
 $('#dock').addEventListener('touchmove',e=>{const q=DKY;if(!q)return;if(e.cancelable)e.preventDefault();const y=dkY(e);if(q.t)q.v=(y-q.l)/Math.max(1,e.timeStamp-q.t);q.l=y;q.t=e.timeStamp;const d=y-q.y;if(!q.on){if(d<7)return;q.on=1;q.y+=6}q.d=Math.max(0,y-q.y);dkPull(q.d)},{passive:false});
 {const up=(no,e)=>{const q=DKY;DKY=null;if(!q||!q.on)return;if(no||!shLet(q.d,q.h,e.timeStamp-q.t<100?q.v:0))return dkPull(0,1);dkPull(q.h+30,1);setTimeout(()=>{if(!DKY)dkMore(0)},RM?0:230)};
@@ -4128,21 +4192,23 @@ const qKey=kind=>kind==='en2tr'||kind==='listen'?k=>W[k][1]:kind==='sent'?sentFo
 function makeQ(kind,i){if(kind==='spell'||kind==='defsp')return{kind,i,hint:0};if(kind==='ana'){const a=W[i][0].toLowerCase().replace(/[^a-z]/g,'').split('');let s,t=0;do{s=shuffle([...a])}while(s.join('')===a.join('')&&t++<12);return{kind,i,tiles:s.map(c=>({c,u:0})),built:[]}}
  const key=qKey(kind);return{kind,i,key,opts:shuffle([i,...distract(i,3,key)])}}
 /* the loudspeaker of the listening questions: its waves move while something is read */
-const lsSay=(a='data-act="qsay"')=>`<button class="big-say lsb" ${a} aria-label="Yeniden dinle"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="k" d="M3.200 9.600v4.800a1.300 1.300 0 0 0 1.300 1.300h2.700l4.200 3.600c.7.600 1.700.1 1.700-.8V5.500c0-.9-1-1.400-1.700-.8L7.200 8.300H4.500a1.300 1.300 0 0 0-1.300 1.300Z"/><path class="w1" d="M16 9.200a4 4 0 0 1 0 5.600"/><path class="w2" d="M18.700 6.700a7.500 7.500 0 0 1 0 10.600"/></svg></button>`;
+const lsSay=(a='data-act="qsay"')=>`<button class="big-say lsb" ${a} aria-label="Yeniden dinle"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="k" d="M3 10v4a1.600 1.600 0 0 0 1.600 1.600h2.200a1.600 1.600 0 0 1 1 .350l3.300 2.700A1.200 1.200 0 0 0 13 17.700V6.300a1.200 1.200 0 0 0-1.900-.950l-3.300 2.700a1.600 1.600 0 0 1-1 .350H4.600A1.600 1.600 0 0 0 3 10Z"/><path class="w1" d="M15.800 9.300a4 4 0 0 1 0 5.400"/><path class="w2" d="M18.400 6.900a7.400 7.400 0 0 1 0 10.200"/></svg></button>`;
+/* the same once more, slowly */
+const SLWB=`<button class="chip" data-act="qslow">${ic('sound')}Yavaş dinle</button>`;
 const NOLIS=`<button class="chip skip" data-act="nolis">${ic('ear')}Şu an dinleyemiyorum</button>`,NOSPK=`<button class="chip skip" data-act="nospk">${ic('mic')}Şu an konuşamıyorum</button>`;
 function qPrompt(q){
  if(q.dl||lisWr(q)||q.kind==='lisw')return lisPrompt(q);
- if(q.kind==='mc'){if(q.lis)return `${q.tag?`<p class="qtag">${q.tag}</p>`:''}${lsSay()}<div class="stak" style="margin-top:4px"><div class="${q.done?'gho':''}"><p class="q-sub">Dinle ve anlamını seç</p><div class="row hints">${NOLIS}</div></div><div class="${q.done?'':'gho'}">${q.alt}</div></div>`;
+ if(q.kind==='mc'){if(q.lis)return `${q.tag?`<p class="qtag">${q.tag}</p>`:''}${lsSay()}<div class="stak" style="margin-top:4px"><div class="${q.done?'gho':''}"><p class="q-sub">Dinle ve anlamını seç</p><div class="row hints">${SLWB}${NOLIS}</div></div><div class="${q.done?'':'gho'}">${q.alt}</div></div>`;
   return `${q.tag?`<p class="qtag">${q.tag}</p>`:''}${q.ph}${q.say&&hasAudio()&&q.sayBtn!==0?`<div style="margin-top:8px"><button class="ib sm co" data-act="qsay" aria-label="Dinle">${ic('sound')}</button></div>`:''}${q.sub?`<p class="q-sub">${q.sub}</p>`:''}${G&&G.kind==='place'?`<div class="row hints${q.done?' gho':''}"><button class="chip skip" data-act="idk">Bilmiyorum</button></div>`:''}`}
  if(q.kind==='fill')return `<p class="q-sent">${esc(q.s).replace('___','<span class="blank">&nbsp;</span>').replace(/\(([^)]*)\)/g,'<em class="hn">$1</em>')}</p><p class="q-sub">${esc(q.tr)}</p>${q.ht?`<p class="q-sub q-ht">${q.ht}</p>`:''}`;
- if(q.kind==='ord'&&q.lis)return `${q.tag?`<p class="qtag">${q.tag}</p>`:''}${lsSay()}<div class="stak" style="margin-top:8px"><div class="${q.done?'gho':''}"><p class="q-sub">Dinle ve duyduğun cümleyi diz</p>${G&&G.mode==='lesson'?`<div class="row hints">${NOLIS}</div>`:''}</div><div class="${q.done?'':'gho'}">${q.ph}</div></div>`;
+ if(q.kind==='ord'&&q.lis)return `${q.tag?`<p class="qtag">${q.tag}</p>`:''}${lsSay()}<div class="stak" style="margin-top:8px"><div class="${q.done?'gho':''}"><p class="q-sub">Dinle ve duyduğun cümleyi diz</p><div class="row hints">${SLWB}${G&&G.mode==='lesson'?NOLIS:''}</div></div><div class="${q.done?'':'gho'}">${q.ph}</div></div>`;
  if(q.kind==='ord')return `${q.tag?`<p class="qtag">${q.tag}</p>`:''}${q.ph}<p class="q-sub">Kelimeleri doğru sıraya diz</p>`;
  if(q.kind==='pair')return mas('think')+'<p class="q-pr">Eşleşen çiftleri bul</p>';
  const w=W[q.i];
  if(q.kind==='say')return `${qWord(w[0])}${w[5]?`<p class="q-sub">${oknHTML(w[5])} · ${esc(w[1])}</p>`:''}${micBig(q.i,MIC&&(MIC.on||MIC.wait)&&MIC.i===q.i)}<p class="q-sub" id="micst">${q.done?'&nbsp;':micSt(q.i)}</p><p class="heard" id="heard">${esc(q.heard||'')}</p><div class="row hints${q.done?' gho':''}">${sayBtn(w[0],'',q.i)}${NOSPK}</div>`;
  if(q.kind==='en2tr')return `${qWord(w[0])}${w[5]?`<p class="q-sub">${oknHTML(w[5])}</p>`:''}<p class="q-sub">Türkçe anlamı hangisi?</p>`;
  if(q.kind==='tr2en')return `${qWord(w[1],'tr',38)}<p class="q-sub">İngilizcesi hangisi?</p>`;
- if(q.kind==='listen')return `${lsSay(`data-act="say" data-i="${q.i}"`)}<p class="q-sub">Dinle ve anlamını seç</p>${G.mode!=='lesson'?'':`<div class="row hints${q.done?' gho':''}">${NOLIS}</div>`}`;
+ if(q.kind==='listen')return `${lsSay(`data-act="say" data-i="${q.i}"`)}<p class="q-sub">Dinle ve anlamını seç</p><div class="row hints${q.done?' gho':''}">${SLWB}${G.mode==='lesson'?NOLIS:''}</div>`;
  if(q.kind==='sent')return `<p class="q-sent">${esc(w[8]).replace(/\*([^*]+)\*/,'<span class="blank">&nbsp;</span>')}</p>${w[9]?`<p class="q-sub">${esc(w[9])}</p>`:''}<p class="q-sub">Boşluğa hangisi gelir?</p>`;
  if(q.kind==='spell')return `${qWord(w[1],'tr',38)}<p class="q-sub">İngilizcesini yaz${q.hint&1?` · ilk harfler: <b>${esc(w[0].slice(0,Math.ceil(w[0].length/3)))}</b>`:''}${q.hint&2?` · okunuşu: ${oknHTML(w[5])}`:''}</p>`;
  if(q.kind==='ana')return `${qWord(w[1],'tr',38)}<p class="q-sub">Harfleri doğru sıraya diz</p>`;
@@ -4559,20 +4625,21 @@ function ltStart(t,l,j){if(!lvUnlocked(l)){lockSheet(l);return}if(proT(t,l)){pro
 /* sentence lesson sequence: 20 phrases per lesson, two short dialogs after every few */
 let DL=null,DLP=null,DLOFF=[],PLS={};
 function loadDL(){if(DL)return Promise.resolve(DL);return DLP=DLP||fetch('dialogs.json?v=4e3038ea').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{DL=d.concat(ZSC);let o=0;DLOFF=DL.map(x=>{const s=o;o+=x.l.length;return s});PLS={};return DL}).catch(e=>{DLP=null;throw e})}
-function plSeq(l){if(!PH||!DL)return[];if(!(S.pv>=32)&&PH.ol)plMig();if(PLS[l])return PLS[l];return PLS[l]=plMix(l,plCut(plOrd(l),LES),2)}
-function plOrd(l){const s=new Set((S.fp[l]||[]).filter(k=>PH.p[k]&&PH.p[k][3]===l)),ps=[...s];(PH.ord&&PH.ord[l]||PH.p.map((p,k)=>k)).forEach(k=>{if(PH.p[k][3]===l&&!s.has(k))ps.push(k)});return ps}
+function plSeq(l){if(!PH||!DL)return[];if(!(S.pv>=(PH.ord0?73:32))&&PH.ol)plMig();if(PLS[l])return PLS[l];return PLS[l]=plMix(l,plCut(plOrd(l),LES),2)}
+function plOrd(l,o=PH.ord){const s=new Set((S.fp[l]||[]).filter(k=>PH.p[k]&&PH.p[k][3]===l)),ps=[...s];(o&&o[l]||PH.p.map((p,k)=>k)).forEach(k=>{if(PH.p[k][3]===l&&!s.has(k))ps.push(k)});return ps}
 function plCut(ps,z){const les=[],n=nLes(ps.length,z);for(let b=0;b<n;b++)les.push({t:'p',ids:ps.slice(b*z,b===n-1?1e9:(b+1)*z)});return les}
 /* m dialogs make one lesson; finished ones come first */
 function plMix(l,les,m){const a=DL.map((d,k)=>({d,k})).filter(x=>x.d.lv===l&&!x.d.z),ds=[],out=[];if(m>1)a.sort((x,y)=>(S.fd[y.d.id]?1:0)-(S.fd[x.d.id]?1:0));for(let i=0;i<a.length;i+=m)ds.push({t:'d',ds:a.slice(i,i+m)});
  const every=Math.max(1,Math.ceil(les.length/(ds.length||1)));let di=0;les.forEach((x,i)=>{out.push(x);if((i+1)%every===0&&di<ds.length)out.push(ds[di++])});while(di<ds.length)out.push(ds[di++]);
  return out}
+/* v73: the sentences follow the words of the word lessons, PH.ord0 is the order before that */
 /* once: finished sentence lessons follow their phrases to the levels they are in since v23, into the longer lessons of v30 and past the new sentences of v32 (from PH.n0 on); finished dialogs stay finished */
-function plMig(){const g={},dd={},v23=S.pv===23,v30=S.pv===30,old=l=>plOrd(l).filter(k=>k<PH.n0);
+function plMig(){const g={},dd={},v23=S.pv===23,v32=S.pv===32,v30=S.pv===30||v32,old=l=>plOrd(l,PH.ord0||PH.ord).filter(k=>v32||k<PH.n0);
  L6.forEach((l,q)=>{const d=S.pl[l]||{};if(!Object.keys(d).length)return;let ps=[],les=[];if(v30)les=plCut(old(l),LES);else if(v23)les=plCut(old(l),10);else{for(let k=0;k<PH.ol.length;k++)if(+PH.ol[k]===q)ps.push(k);
   for(let b=0;b<ps.length;b+=10)les.push({t:'p',ids:ps.slice(b,b+10)})}
   plMix(l,les,v30?2:1).forEach((x,j)=>{if(!d[j])return;if(x.t==='d')x.ds.forEach(y=>{dd[y.d.id]=d[j]});else x.ids.forEach(k=>{const L=PH.p[k][3];(g[L]||(g[L]=[])).push([k,d[j]])})})});
- S.pv=32;S.fp={};S.pl={};S.fd=dd;PLS={};for(const L in g)S.fp[L]=g[L].map(x=>x[0]);
- for(const l of L6){delete S.ui.lj['c'+l];const o={},all=PH.p.filter(p=>p[3]===l).length,m=g[l]?doneMap(g[l].map(x=>x[1]),all):{};let n=0;
+ S.pv=PH.ord0?73:32;S.fp={};S.pl={};S.fd=dd;PLS={};for(const L in g)S.fp[L]=g[L].map(x=>x[0]);
+ for(const l of L6){delete S.ui.lj['c'+l];delete S.ui.lk['c'+l];const o={},all=PH.p.filter(p=>p[3]===l).length,m=g[l]?doneMap(g[l].map(x=>x[1]),all):{};let n=0;
   plSeq(l).forEach((x,j)=>{const st=x.t==='d'?(x.ds.every(y=>dd[y.d.id])?Math.min(...x.ds.map(y=>dd[y.d.id])):0):m[n++];if(st)o[j]=st});if(Object.keys(o).length)S.pl[l]=o}
  touch();save()}
 function needData(){const ps=[];if(!PH)ps.push(loadPH());if(!DL)ps.push(loadDL());return Promise.all(ps)}
@@ -5670,9 +5737,15 @@ function lwOpen(s){const c=s.c,e=document.createElement('div'),L=lvAt(-1),R=lvAt
  e.innerHTML=`<div class="lsw0">${L?heroOf(L):''}${c.outerHTML}${R?heroOf(R):''}</div>`;e.style.cssText=`left:${c.offsetLeft-m0}px;top:${c.offsetTop}px;width:${c.offsetWidth+2*m0}px`;s.h=c.offsetHeight;c.after(e);
  const t=e.firstChild,a=[...t.children],k=L?1:0;s.e=e;s.t=t;s.w=c.offsetWidth+LGP;s.n={'-1':L?a[0]:null,1:R?a[k+1]:null};a.forEach((x,n)=>{x.style.left=m0+(n-k)*s.w+'px';x.style.width=c.offsetWidth+'px'});
  /* Tilo goes on where he was */const m=c.querySelector('.htilo'),z=a[k].querySelector('.htilo');try{z.style.animationDelay=-(m.getAnimations()[0].currentTime||0)+'ms'}catch(x){}
- for(const d of[-1,1])if(s.n[d])s.n[d].h=s.n[d].offsetHeight;for(const x of a)x.style.height='calc(100% - 34px)';c.style.visibility='hidden';lwMove(s,0)}
-function lwMove(s,x){const d=x<0?1:-1,n=s.n[d],h=n?s.h+(n.h-s.h)*Math.min(1,Math.abs(x)/s.w):s.h;s.t.style.transform=`translate3d(${x}px,0,0)`;s.c.style.height=h+'px';s.e.style.height=h+34+'px'}
-function lwEnd(s){clearTimeout(s.tm);LSE=null;if(s.e)s.e.remove();s.c.style.cssText='';if(s.go&&CUR==='home'&&s.c.isConnected){ACT.lvl({dataset:{l:s.go}});const p=$('.hero9 .pop');if(p)p.classList.remove('pop')}}
+ lpOpen(s);for(const d of[-1,1])if(s.n[d])s.n[d].h=s.n[d].offsetHeight;for(const x of a)x.style.height='calc(100% - 34px)';c.style.visibility='hidden';lwMove(s,0)}
+function lwMove(s,x){const d=x<0?1:-1,n=s.n[d],h=n?s.h+(n.h-s.h)*Math.min(1,Math.abs(x)/s.w):s.h;s.t.style.transform=`translate3d(${x}px,0,0)`;lpMove(s,x);s.c.style.height=h+'px';s.e.style.height=h+34+'px'}
+function lwEnd(s){clearTimeout(s.tm);LSE=null;if(s.e)s.e.remove();if(s.lp){s.lp.e.remove();s.lp.r.classList.remove('mv')}s.c.style.cssText='';if(s.go&&CUR==='home'&&s.c.isConnected){ACT.lvl({dataset:{l:s.go}});const p=$('.hero9 .pop');if(p)p.classList.remove('pop')}}
+/* the mark in the row of the levels goes along with the card, at the same moment and with the same speed: a coloured window that slides over the row,
+   with the row once more in white behind it */
+function lpOpen(s){const r=$('.lvrow'),bs=r&&[...r.children],k=L6.indexOf(curLevel());if(!r||bs.length<6)return;const e=document.createElement('span'),b=bs[k],w=bs[1].offsetLeft-bs[0].offsetLeft,f=d=>lvAt(d)?`<i data-d="${d}" style="--lc:var(--${lvAt(d)})"></i>`:'';
+ e.className='lvp9';e.setAttribute('aria-hidden','true');e.style.cssText=`top:${b.offsetTop}px;width:${b.offsetWidth}px;height:${b.offsetHeight}px;--lc:var(--${L6[k]})`;e.innerHTML=f(-1)+f(1)+`<span style="width:${w*6}px">${bs.map(x=>`<span style="width:${b.offsetWidth}px;margin-right:${w-b.offsetWidth}px">${x.innerHTML}</span>`).join('')}</span>`;
+ r.append(e);r.classList.add('mv');s.lp={e,r,t:e.lastChild,f:{'-1':e.querySelector('[data-d="-1"]'),1:e.querySelector('[data-d="1"]')},x0:bs[0].offsetLeft,k,w}}
+function lpMove(s,x){const q=s.lp;if(!q)return;const p=-x/s.w,o=(q.k+p)*q.w;q.e.style.transform=`translate3d(${q.x0+o}px,0,0)`;q.t.style.transform=`translate3d(${-o}px,0,0)`;for(const d of[-1,1])if(q.f[d])q.f[d].style.opacity=Math.max(0,Math.min(1,p*d))}
 let LSE=null;/* a move that is still running out */
 {const v=$('#view');
  v.addEventListener('touchstart',e=>{LSW=null;if(LSE)lwEnd(LSE);if(CUR!=='home'||e.touches.length>1)return;const c=$('.hero9');if(!c||!e.target.closest('.hero9'))return;const t=e.touches[0],[x,y]=vxy(t.clientX,t.clientY),w=vpW();if(x<18||x>w-18)return;LSW={c,x,y,d:0,on:0,v:0,l:x,tt:e.timeStamp}},{passive:true});
@@ -5681,7 +5754,7 @@ let LSE=null;/* a move that is still running out */
   if(e.cancelable)e.preventDefault();s.v=(x-s.l)/Math.max(1,e.timeStamp-s.tt);s.l=x;s.tt=e.timeStamp;const d=x-s.x;s.d=s.n[d<0?1:-1]?Math.max(-s.w,Math.min(s.w,d)):d*.18;lwMove(s,s.d)},{passive:false});
  const up=(no,e)=>{const s=LSW;LSW=null;if(!s||!s.on)return;LSC=Date.now();const d=s.d<0?1:-1,v=e.timeStamp-s.tt<80?s.v:0,ok=!no&&s.d&&s.n[d]&&(Math.abs(s.d)>s.w*.3?v*-d>-.25:v*-d>.3&&Math.abs(s.d)>12);
   s.go=ok?lvAt(d):'';LSE=s;if(RM)return lwEnd(s);const x=ok?-d*s.w:0,ms=Math.round(Math.max(150,Math.min(300,Math.abs(x-s.d)/Math.max(1.1,Math.abs(v)))));
-  const z=`${ms}ms cubic-bezier(.25,.75,.35,1)`;s.t.style.transition='transform '+z;s.e.style.transition=s.c.style.transition='height '+z;s.t.offsetWidth;const n=s.n[d];s.t.style.transform=`translate3d(${x}px,0,0)`;const h=ok?n.h:s.h;s.c.style.height=h+'px';s.e.style.height=h+34+'px';s.tm=setTimeout(()=>lwEnd(s),ms+20)};
+  const z=`${ms}ms cubic-bezier(.25,.75,.35,1)`;s.t.style.transition='transform '+z;if(s.lp)for(const q of[s.lp.e,s.lp.t,...Object.values(s.lp.f)])if(q)q.style.transition=`transform ${z},opacity ${z}`;s.e.style.transition=s.c.style.transition='height '+z;s.t.offsetWidth;const n=s.n[d];s.t.style.transform=`translate3d(${x}px,0,0)`;lpMove(s,x);const h=ok?n.h:s.h;s.c.style.height=h+'px';s.e.style.height=h+34+'px';s.tm=setTimeout(()=>lwEnd(s),ms+20)};
  v.addEventListener('touchend',e=>up(0,e),{passive:true});v.addEventListener('touchcancel',e=>up(1,e),{passive:true});
  v.addEventListener('click',e=>{if(Date.now()-LSC<350&&e.target.closest('.hero9')){e.stopPropagation();e.preventDefault()}},true)}
 /* the three quests of the day; a tap opens what the quest asks for */
@@ -5816,7 +5889,7 @@ function wNext(t){if(allOpen()||D.q.trim())return'';const l=homeLv();if(proT(t,l
  return `<button class="card wnx9" data-act="wnx" data-t="${t}"><span class="ti t-co">${ic(t==='gramer'?'abc':t==='cumle'?'chat':'cards')}</span><span class="grow"><b>${l} · ${t==='gramer'?'Sıradaki konu':t==='cumle'?'Cümle dersi':'Ders '+(j+1)}</b><small>${t==='gramer'?esc(ltTitle(t,l,j)):t==='cumle'?'Bitirince yeni cümleler açılır':`Bitirince ${lesWords(l,j).length} yeni kelime açılır`}</small></span>${ic('next')}</button>`}
 /* ----- sentences: PHD holds the idioms (d), set phrases (k) and proverbs (a) by number ----- */
 let PHD=new Map();
-function loadPH(){if(PH)return Promise.resolve(PH);return PHP=PHP||fetch('phrases.json?v=7c49857e').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{PH={p:d.p,c:d.c,ord:d.ord,ol:d.ol,n0:d.n0||d.p.length};PHD=new Map();for(const t in d.dy||{})d.dy[t].forEach(k=>PHD.set(k,t));PLS={};PHIDX=new Map();d.p.forEach((p,k)=>{PHIDX.set(p[0],k);PHIDX.set(p[0].toLowerCase(),k)});return PH}).catch(e=>{PHP=null;throw e})}
+function loadPH(){if(PH)return Promise.resolve(PH);return PHP=PHP||fetch('phrases.json?v=cb26458d').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{PH={p:d.p,c:d.c,ord:d.ord,ord0:d.ord0,ol:d.ol,n0:d.n0||d.p.length};PHD=new Map();for(const t in d.dy||{})d.dy[t].forEach(k=>PHD.set(k,t));PLS={};PHIDX=new Map();d.p.forEach((p,k)=>{PHIDX.set(p[0],k);PHIDX.set(p[0].toLowerCase(),k)});return PH}).catch(e=>{PHP=null;throw e})}
 const pMay=k=>!phLk(k)||PHD.has(k)&&!need('deyim');
 const pLes=l=>{const s=new Set();plSeq(l).forEach((x,j)=>{if(x.t==='p'&&ltDone('cumle',l,j))x.ids.forEach(k=>s.add(k))});return s};
 const pOrd=l=>PH.ord?PH.ord[l]||[]:PH.p.map((p,k)=>k).filter(k=>PH.p[k][3]===l);
@@ -6235,10 +6308,10 @@ function lisMk(){const n=G.qn=(G.qn??-1)+1,w=G.pool.some(i=>!G.used.has(i)),p=G.
 const lisWr=q=>q.kind==='dik'||q.kind==='lissp';
 function lisSw(){const q=G&&G.q;if(!q||q.done||!G.g.mix)return;const w=G.lm=lisWr(q)?'m':'w',f=x=>x&&lisWr(x)!==(w==='w')?lisQ(x.i==null,w==='w',x.i??x.sayp):x;G.q={...f(q),sp:1};G.nq=f(G.nq);rerender()}
 /* the same recording once more, slowly */
-let SLO=0;function qSlow(){const q=G&&G.q;if(!q||q.done)return;SLO=.68;qSpeak(q)}
+let SLO=0;function qSlow(){const q=G&&G.q;if(!q||q.done)return;SLO=1;qSpeak(q)}
 function lisPrompt(q){const w=q.i!=null?W[q.i]:null,p=w?null:PH.p[q.sayp],wr=lisWr(q);
  const alt=w?`${qWord(w[0],'',36)}<p class="q-sub">${w[5]?oknHTML(w[5])+' · ':''}${esc(w[1])}</p>`:`<p class="q-sent">${q.hit?sayWs(p[0]).map((x,k)=>q.hit.has(k)?esc(x):`<u class="dms">${esc(x)}</u>`).join(' '):esc(p[0])}</p><p class="q-sub">${esc(p[1])}</p>`;
- return `${lsSay()}<div class="stak" style="margin-top:10px"><div class="${q.done?'gho':''}"><p class="q-sub">Duyduğun ${w?'kelime':'cümle'}${wr?'yi yaz':' hangisi?'}</p><div class="row hints"><button class="chip" data-act="qslow">${ic('sound')}Yavaş dinle</button><button class="chip" data-act="lissw">${ic(wr?'target':'pen')}${wr?'Şıklardan seç':'Yazarak cevapla'}</button></div></div><div class="${q.done?'':'gho'}">${alt}</div></div>`}
+ return `${lsSay()}<div class="stak" style="margin-top:10px"><div class="${q.done?'gho':''}"><p class="q-sub">Duyduğun ${w?'kelime':'cümle'}${wr?'yi yaz':' hangisi?'}</p><div class="row hints">${SLWB}<button class="chip" data-act="lissw">${ic(wr?'target':'pen')}${wr?'Şıklardan seç':'Yazarak cevapla'}</button></div></div><div class="${q.done?'':'gho'}">${alt}</div></div>`}
 const lisInp=q=>`<input id="spell" class="spell${q.kind==='dik'?' lng':''}" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" maxlength="90" aria-label="Duyduğunu yaz" placeholder="duyduğunu yaz…" value="${esc(q.typed||'')}" ${q.done?'disabled':''}><div class="${q.done?'gho':''}"><div class="btns"><button class="btn pri wide" data-act="spell">Kontrol et</button></div></div>`;
 /* capitals, signs, short and long forms make no difference; one slip of the finger is forgiven when it does not make another word */
 const dikN=s=>[...fVar(s),normS(s)].map(x=>x.replace(/\bok\b/g,'okay').replace(/'/g,'').replace(/\s+/g,' ').trim());
@@ -7361,7 +7434,7 @@ function proHold(a,run){const c=cfg().pop,g=G;if(!g||g.po9||!PRGO.has(a)||!c.on|
  proSheet(n?prEndK():'');SHN=()=>{if(G===g)run()};return true}
 /* reading is a quest only while there is a book left to read */
 const readOk=()=>{if(dqToday().c.read>0)return true;const all=isPro()||!cfg().p.kitap,dn=Object.keys(S.books).filter(id=>S.books[id]&&S.books[id].d&&(all||cfg().bk.includes(id))).length;return dn<(all?BKT:cfg().bk.length)};
-const VER='72';
+const VER='73';
 
 /* ---------- the owner's list of privileges (#sahip/ayricalik) ----------
    What the Pro page lists, in which order and in which words. A tap on a row changes it, the arrows move it. A new one is either only written, or brings a part
@@ -8343,7 +8416,7 @@ document.addEventListener('keydown',e=>{const k=e.key;
  if(inQ&&G.g&&G.g.sp==='blitz'){if(k==='ArrowLeft'){e.preventDefault();blitzAns(false)}else if(k==='ArrowRight'){e.preventDefault();blitzAns(true)}return}
  if(inQ&&G.q){const n=optKey(k);if(!G.q.done&&(G.q.opts||G.q.kind==='mc')&&n>=0){answerMC(n);return}if(G.q.done&&(k==='Enter'||k===' ')){e.preventDefault();nextQ();return}if(G.q.kind==='ana'&&!G.q.done){if(k==='Backspace'){anaUndo();return}const t=G.q.tiles.findIndex(x=>!x.u&&x.c===k.toLowerCase());if(t>=0)anaPick(t)}}});
 /* ---------- boot ---------- */
-async function loadWords(){const r=await fetch('words6.json?v=087c17b7');if(!r.ok)throw new Error(String(r.status));const tot=r.headers.get('content-encoding')?0:+r.headers.get('content-length')||0;if(!r.body||!r.body.getReader)return r.json();
+async function loadWords(){const r=await fetch('words6.json?v=82bb42b3');if(!r.ok)throw new Error(String(r.status));const tot=r.headers.get('content-encoding')?0:+r.headers.get('content-length')||0;if(!r.body||!r.body.getReader)return r.json();
  const rd=r.body.getReader(),parts=[];let got=0;for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;const b=$('#bootBar');if(b)b.style.width=(tot?Math.min(100,got/tot*100):Math.min(96,got/32000))+'%'}
  const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}return JSON.parse(new TextDecoder().decode(buf))}
 function initCaps(){
@@ -8375,7 +8448,7 @@ async function start(data){
  const pv=pvLoad().catch(()=>{});let d;for(let n=0;!d;n++)try{d=await loadWords()}catch(e){if(n<2){await new Promise(r=>setTimeout(r,1200*(n+1)));continue}
   const t=$('#bootTxt'),bx=$('#boot');if(bx)bx.classList.add('err');if(t)t.innerHTML='İnternet bağlantısı yok gibi görünüyor.<br><button class="btn pri" id="bootRe" style="margin-top:14px">Yeniden dene</button>';
   await new Promise(r=>{const b=$('#bootRe');if(b)b.onclick=r;addEventListener('online',r,{once:true})});if(bx)bx.classList.remove('err');if(t)t.innerHTML='&nbsp;';n=-1}
- W=d.w;OM=d.om||[];WD={ord:d.ord,ol:d.ol,new:d.new};
+ W=d.w;OM=d.om||[];WD={ord:d.ord,ord0:d.ord0,ol:d.ol,new:d.new};
  W.forEach((w,i)=>{const k=w[0].toLowerCase();if(!IDX.has(k))IDX.set(k,i)});
  LVIDX={};for(const l of L6)LVIDX[l]=[];W.forEach((w,i)=>{if(LVIDX[w[2]])LVIDX[w[2]].push(i)});upg();if(!S.gd0)S.gd0=DAY();wrMig();DNOW=DAY();saveLocal();
  /* an empty device on the Claude page: first look whether the account has a record, behind the cover */
