@@ -34,7 +34,7 @@ Tilki Tilo ile A1 Başlangıç'tan C2 Usta'ya İngilizce: 9.662 kelime ve 4.758 
 - **Sesler:** uygulamaya özgü ders açılışı (kapı), doğru, yanlış ve ders sonu sesleri (`a/fx1.mp3`). Her dokunuşta ses çıkmaz.
 - **Neden yanlış?:** yanlış cevapta "Neden?" düğmesi, seçilen cevapla doğru cevabın farkını Türkçe açıklar. Ücretsizdir, internet gerekmez.
 - **Akıllı tekrar:** tekrar aralıkları FSRS-6 yöntemiyle her kelime için ayrı hesaplanır.
-- **Ses:** kelimeler, cümleler, örnekler ve kitaplar herkes için aynı kayıtlı anlatıcıyla okunur (Kokoro-82M ile üretildi, Apache 2.0; bkz. `lisans.txt`). Pro'da Ayarlar > Ses'ten Holden sesi seçilebilir. Telefonun kendi sesi yalnız kayıt yokken ya da internet yokken devreye girer. Tilo'nun kendi sesi vardır.
+- **Ses:** Pro'da kelimeleri, cümleleri ve kitapları Holden'ın kayıtlı sesi okur; onun okumadığı yerleri ve ücretsiz sürümde her şeyi telefonun kendi İngilizce sesi okur. Tilo herkeste kendi kayıtlı sesiyle konuşur (Supertonic 3 ile üretildi; bkz. `lisans.txt`).
 - **Yazı boyutu:** yalnızca uygulamanın sahibi ayarlar; 16 bölümün her biri %80 ile %130 arasında. Sahip ayarları > Yazı boyutu bölümünden ya da **Ekranda ayarla** ile sayfanın üstündeki A− ve A+ düğmelerinden değişir, **Herkese gönder** ile bütün telefonlara aynı gider. Telefonlar açılışta ve uygulamaya dönüşte (en çok 10 dakikada bir) yeni ayarı alır. Dar ekranlarda üst sınır biraz düşüktür.
 - **Kitapta gece modu:** okurken üstteki ay düğmesi yalnızca kitaplar için gece modunu açıp kapatır.
 - **Ayarlar:** alt alta klasörler: Profil ayarları, Hesap ayarları, Bildirim ayarları, TiloTalk Pro, Ders ayarları, Görünüm, Ses ve mikrofon, Yedek ve sıfırlama, Gizlilik ve koşullar. Dokununca içi açılır, geri oku listeye döner.
