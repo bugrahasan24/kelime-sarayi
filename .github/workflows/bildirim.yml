@@ -3,7 +3,7 @@
 name: Bildirimler
 on:
   schedule:
-    # Türkiye saatiyle 08.07–22.52 arası, 15 dakikada bir
+    # Türkiye saatiyle 08.07–22.52 arası istenir. Biri sürerken gelen sırada bekler, bitince hemen başlar; böylece arada boşluk kalmaz.
     - cron: '7,22,37,52 5-19 * * *'
   workflow_dispatch:
 permissions:
@@ -13,7 +13,7 @@ concurrency:
 jobs:
   gonder:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 65
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,3 +22,4 @@ jobs:
       - run: node gonderici/gonder.mjs
         env:
           TILO_PUSH: ${{ secrets.TILO_PUSH }}
+          TILO_DK: ${{ github.event_name == 'schedule' && '55' || '0' }}

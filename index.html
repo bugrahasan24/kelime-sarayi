@@ -9488,14 +9488,14 @@ const crtRow=l=>{const got=crtDay(l)?`<button class="btn pri wide crb" data-act=
    long as the phone lets it run in the background, and on Android the installed app, which the phone wakes now and then (periodicsync).
    A phone that has shut the app down is reached by the sender (gonderici/gonder.mjs in the repository, run every 15 minutes): it gets the same list (bildirim/{hash}, fb.js)
    and sends what is due. It counts only while it shows signs of life (config/nabiz); without it everything goes on as above */
-const NTC='tilotalk-bildirim',NTQ=[510,1320],NTM=3,NTG=90;/* the store; nothing before 8.30 and after 22.00; at most three a day, 90 minutes apart */
+const NTC='tilotalk-bildirim',NTQ=[510,1320],NTM=4,NTG=90;/* the store; nothing before 8.30 and after 22.00; at most four a day, 90 minutes apart */
 const NTK={ders:['cards','t-co','Ders hatırlatması','Her gün seçtiğin saatte'],tekrar:['repeat','t-ok','Kelime tekrarı','Kelimelerin tekrar zamanı gelince'],kitap:['bookopen','t-lav','Kitap okuma','Yarım kalan ya da yeni bir hikâye'],
  pratik:['mic','t-sky','Konuşma ve dinleme','Haftada iki kısa alıştırma'],kelime:['quote','t-am','Günün kelimesi','Her sabah bir kelime'],seri:['flame','t-am','Serini devam ettir','Serin bozulmadan önce'],
  can:['heart','t-co','Yeni can doldu','İlk canın gelince ve canların tam dolunca'],gorev:['target','t-ok','Günlük görevler','Yarım kalan görevlerin için'],oyun:['dice','t-sky','Günün oyunu','Haftada iki gün'],
  lig:['trophy','t-am','Lig','Hafta bitmeden sıralaman'],deneme:['crown','t-lav','Ücretsiz deneme','Bitmesine 2 gün kala']};
 const NTS=[['Öğrenme',['ders','tekrar','kitap','pratik','kelime']],['Seri, can ve görevler',['seri','can','gorev']],['Oyun ve lig',['oyun','lig']],['TiloTalk Pro',['deneme']]];
 /* what matters most comes first when the day is full */
-const NTP=['seri','can','deneme','lig','ders','tekrar','gorev','kitap','kelime','oyun','pratik'];
+const NTP=['seri','can','deneme','lig','ders','kelime','tekrar','gorev','kitap','oyun','pratik'];
 /* a part this learner cannot open is not mentioned; the key of its window, or '' */
 /* ... or that still waits for its level */
 const ntGt=k=>gtOff({lig:'lig',oyun:'oyunlar',kitap:'kitaplar',gorev:'gorev'}[k]);
@@ -9514,7 +9514,7 @@ function ntBody(){const w=ntWhy(),n=S.set.ntf,on=ntOn(),inf=(h,d,btn='')=>`<div 
   :`<button class="sr2" role="switch" aria-checked="${!!n[k]}" data-act="nt" data-k="${k}">${stI(i,t)}<span class="tx"><b>${h}</b><small>${k==='can'&&hpInf()?'Canların sınırsızken gelmez':d}</small></span><span class="sw"></span></button>${k==='ders'&&n.ders?`<label class="sr2 ntt" for="ntH">${stI('clock','t-sky')}<span class="tx"><b>Saat</b></span><input type="time" id="ntH" min="08:30" max="22:00" value="${ntHm()}"></label>`:''}`};
  return hd+`<div class="ntl${on||w==='claude'?'':' off'}">${NTS.map(([t,l])=>{const v=l.filter(k=>k!=='deneme'||PRB().length>0&&(trFree()||trOnly()));return v.length?stLb(t,v.map(row).join('')):''}).join('')}${need('gorev')?'':stLb('Uygulama simgesi',`<button class="sr2" role="switch" aria-checked="${!!n.rz}" data-act="nt" data-k="rz">${stI('list','t-sky')}<span class="tx"><b>Simgede sayı</b><small>Bitmeyen günlük görevlerin sayısı</small></span><span class="sw"></span></button>`)}</div>
  ${on?`<div class="grp"><button class="sr2" data-act="nttest">${stI('spark','t-lav')}<span class="tx"><b>Örnek bildirim gönder</b></span>${ic('next')}</button></div>`:''}
- <p class="muted own ntn">Günde en çok ${NTM} bildirim gelir, 22.00 ile 08.30 arasında gelmez.${w==='claude'||NAT()?'':NPS?' TiloTalk kapalıyken de gelir, ama bir saate kadar gecikebilir. Bunun için hatırlatma listen Google’daki sunucumuza kaydedilir; bildirimleri kapatınca silinir.':isIOS()?' iPhone’da şimdilik TiloTalk arka planda açıkken gelir.':NTB?' Telefonun, pilini korumak için bildirimi biraz geç gösterebilir.':APP()||!isAnd()?' Bildirimler TiloTalk arka planda açıkken gelir.':' Uygulama kapalıyken de gelmesi için TiloTalk’ı telefonuna indir.'}</p>`}
+ <p class="muted own ntn">Günde en çok ${NTM} bildirim gelir, 22.00 ile 08.30 arasında gelmez.${w==='claude'||NAT()?'':NPS?' TiloTalk kapalıyken de gelir, ama biraz gecikebilir. Bunun için hatırlatma listen Google’daki sunucumuza kaydedilir; bildirimleri kapatınca silinir.':isIOS()?' iPhone’da şimdilik TiloTalk arka planda açıkken gelir.':NTB?' Telefonun, pilini korumak için bildirimi biraz geç gösterebilir.':APP()||!isAnd()?' Bildirimler TiloTalk arka planda açıkken gelir.':' Uygulama kapalıyken de gelmesi için TiloTalk’ı telefonuna indir.'}</p>`}
 /* the phone asks only inside a tap */
 async function ntAll(){const n=S.set.ntf;if(ntOn()){n.on=0;ntKept();ntStop();return}
  if(NAT()&&ntWhy()==='sor')await ntAskN();else if(ntWhy()==='sor'){try{await Notification.requestPermission()}catch(e){}}
@@ -9540,11 +9540,13 @@ function ntPlan(now=Date.now()){const n=S.set.ntf,z=new Date(now),T=DAY(),at=(d,
   /* somebody who stays away hears less and less */
   if(away>3){if(away===5||away===7)add('ders',at(d,n.h),turn(NTX.ozlem(),away>5?1:0),'home',{f:1});continue}
   if(d||!act1)add('ders',at(d,n.h),/* three days after the offer was put off, once */S.place.sd&&S.place.sd+3===T+d&&(S.place.d||0)<S.place.sd&&enLv()!=='C2'?['Seviyen yükselmiş olabilir','Seviye tespit sınavına girip görmek ister misin?']:turn(NTX.ders(S.prof.name),d),'home',{f:1,e:at(d,NTQ[1])});
+  /* today's lesson is done: the evening still brings something else */
+  else add('pratik',at(0,n.h),turn(NTX.pratik(),0),'home',{e:at(0,NTQ[1])});
   if(st>0&&d===(act1?1:0))add('seri',at(d,s2),turn(NTX.seri(st),d),'home',{e:at(d,NTQ[1]+30)});
   add('kelime',at(d,570),ntWord(d),'home',{f:1});
   if(!(d%2)){const c=need('tekrar')?0:revW().length+revP().length;if(c>2)add('tekrar',at(d,750),[`Tekrar listende ${fmt(c)} kart var`,'İki ayrı gün hatırladıkların listeden çıkar.'],'home',{f:1})}
   if(wd===1||wd===5)add('kitap',at(d,660),ntBook(),'kitaplar',{f:1});
-  if(wd===0||wd===4)add('pratik',at(d,930),turn(NTX.pratik(),d),'home',{f:1});
+  if((wd===0||wd===4)&&(d||!act1))add('pratik',at(d,930),turn(NTX.pratik(),d),'home',{f:1});
   if(wd===2||wd===6){const a=GAMES.filter(g=>g.id!=='karisik'&&!g.hm&&needOK(g)&&!need('g:'+g.id)),g=a.length?a[((T+d)*5+3)%a.length]:null;add('oyun',at(d,960),g&&[`Günün oyunu: ${g.n}`,'Rekorunu kırabilir misin?'],'oyunlar',{f:1})}
   if(!d&&act1){const c=dqList().filter(q=>dqVal(q)<q.goal).length;if(c)add('gorev',at(0,1050),[c>1?`${c} görevin kaldı`:'Son görevin kaldı','Bugünü tamamla, XP’ni al.'],'home')}
   if(wd===6&&S.lg.p>0){const x=lgLines(board());add('lig',at(d,1080),[`Ligde ${x.rk}. sıradasın`,'Haftanın bitmesine 6 saat kaldı.'],'lig',{e:at(d,NTQ[1])})}}
@@ -9559,8 +9561,10 @@ function ntPlan(now=Date.now()){const n=S.set.ntf,z=new Date(now),T=DAY(),at=(d,
 /* ---------- showing ---------- */
 let NTL=[],NTT=0,NTZ=0;/* the stored list; the timer; up to when everything has been shown */
 async function ntSave(){if(!S||!W.length)return;NTL=ntOn()?ntPlan():[];if(NAT()){wgPut();return ntPutN()}ntSend();if(ntWhy()&&ntWhy()!=='sor'||!window.caches)return;try{const c=await caches.open(NTC);await c.put('nt.json',new Response(JSON.stringify({on:ntOn()?1:0,q:NTQ,z:NTZ,s:NPS?1:0,l:NTL}),{headers:{'content-type':'application/json'}}))}catch(e){}}
-const ntOpt=x=>({body:x.m,icon:'icons/tilo-192.png',badge:'icons/tilo-rozet.png',tag:'tilotalk-'+x.k,lang:'tr',data:{u:x.u}});
-async function ntShow(x){try{const r=await navigator.serviceWorker.ready;await r.showNotification(x.b,ntOpt(x));return true}catch(e){return false}}
+/* an iPhone puts its own line "from TiloTalk" under the title: with the name on top the message stays in one piece */
+const ntHd=x=>isIOS()&&x.b!=='TiloTalk'?['TiloTalk',x.b+'\n'+x.m]:[x.b,x.m];
+const ntOpt=x=>({body:ntHd(x)[1],icon:'icons/tilo-192.png',badge:'icons/tilo-rozet.png',tag:'tilotalk-'+x.k,lang:'tr',data:{u:x.u}});
+async function ntShow(x){try{const r=await navigator.serviceWorker.ready;await r.showNotification(ntHd(x)[0],ntOpt(x));return true}catch(e){return false}}
 /* in the background: the next one of the list, as long as the page is allowed to run */
 function ntArm(){clearTimeout(NTT);if(NAT()||!document.hidden||!ntOn()||NPS)return;const x=NTL.find(y=>y.t>Math.max(NTZ,Date.now()-6e4));if(!x)return;
  NTT=setTimeout(async()=>{if(!document.hidden||!ntOn())return;if(Date.now()>=x.t-1e3){NTZ=x.t;if(Date.now()<x.e){await ntShow(x);try{const c=await caches.open(NTC),r=await c.match('nt.json');if(r){const d=await r.json();d.z=Math.max(d.z||0,NTZ);await c.put('nt.json',new Response(JSON.stringify(d),{headers:{'content-type':'application/json'}}))}}catch(e){}}}ntArm()},Math.min(Math.max(0,x.t-Date.now()),6e5))}

@@ -1,5 +1,5 @@
 // TiloTalk bildirim göndericisi: zamanı gelen hatırlatmaları kapalı telefonlara yollar (Web Push).
-// GitHub Actions çalıştırır: 15 dakikada bir istenir, gerçekte saatte bir kadar (.github/workflows/bildirim.yml). Dış paket kullanmaz.
+// GitHub Actions çalıştırır (.github/workflows/bildirim.yml). GitHub zamanlayıcısı geciktiği için bir çalışma 55 dakika açık kalır ve 5 dakikada bir bakar (TILO_DK). Dış paket kullanmaz.
 // Tek gizli değer TILO_PUSH anahtarıdır. Onu sahip, uygulamadaki Sahip ayarları > Kapalı telefona bildirim sayfasında oluşturur;
 // yalnızca GitHub'ın gizli değerlerinde durur, bu depoda ve Firebase'de yer almaz. Firebase'de açık anahtar ile kanıtın özeti vardır (config/push).
 // Ne hatırlatılacağına telefon karar verir (index.html, 10h_bildirim.js): bildirim/{özet} belgesindeki listeyi o yazar, burası yalnızca zamanı geleni gönderir.
@@ -12,7 +12,7 @@ const EMU = process.env.TILO_EMU || '', PUSH_TO = EMU ? process.env.TILO_PUSH_TO
 const FS = `${EMU ? `http://127.0.0.1:${EMU}` : 'https://firestore.googleapis.com'}/v1/projects/${PROJECT}/databases/(default)/documents`;
 const ID = `${EMU ? 'http://127.0.0.1:9099/identitytoolkit.googleapis.com' : 'https://identitytoolkit.googleapis.com'}/v1/accounts`;
 const HOSTS = /^(fcm\.googleapis\.com|[a-z0-9-]+\.push\.apple\.com|updates\.push\.services\.mozilla\.com|[a-z0-9.-]+\.notify\.windows\.com)$/;
-const PAGE = 300, AHEAD = 6 * 6e4, OLD = 60 * 864e5;
+const PAGE = 300, AHEAD = 2.5 * 6e4, OLD = 60 * 864e5;
 
 const b64 = b => Buffer.from(b).toString('base64url'), un = s => Buffer.from(s, 'base64url');
 const sha = s => createHash('sha256').update(s).digest('hex');
@@ -118,8 +118,21 @@ export async function run(secret, now = Date.now()) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (!process.env.TILO_PUSH) console.log('TILO_PUSH anahtarı henüz eklenmemiş, bildirim gönderilmedi.');
-  else run(process.env.TILO_PUSH).then(c => console.log(`Gönderilen: ${c.sent}, kapanmış adres: ${c.gone}, gönderilemeyen: ${c.bad}`)).catch(e => {
-    console.log('Olmadı: ' + e.message + (e.status === 403 ? ' (Firebase kuralları ya da uygulamadaki anahtar güncel değil)' : ''));
-    process.exitCode = 1;
-  });
+  else {
+    // Türkiye'de 23.00'ten sonra beklenmez
+    const end = Date.now() + (+process.env.TILO_DK || 0) * 6e4;
+    let bad = 0;
+    for (;;) {
+      try {
+        const c = await run(process.env.TILO_PUSH);
+        bad = 0;
+        console.log(`${new Date().toISOString().slice(11, 16)} Gönderilen: ${c.sent}, kapanmış adres: ${c.gone}, gönderilemeyen: ${c.bad}`);
+      } catch (e) {
+        console.log('Olmadı: ' + e.message + (e.status === 403 ? ' (Firebase kuralları ya da uygulamadaki anahtar güncel değil)' : ''));
+        if (e.status === 403 || ++bad > 2 || !process.env.TILO_DK) { process.exitCode = 1; break; }
+      }
+      if (Date.now() + 5 * 6e4 > end || new Date().getUTCHours() >= 20) break;
+      await new Promise(r => setTimeout(r, 5 * 6e4));
+    }
+  }
 }
