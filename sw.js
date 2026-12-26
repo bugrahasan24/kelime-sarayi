@@ -1,19 +1,19 @@
 // TiloTalk: works offline after the first visit.
 // The page and its scripts are cached at install; sounds and pictures the first time they are used.
-const V = 'tilotalk-v88';
+const V = 'tilotalk-v89';
 const MEDIA = 'tilotalk-media-v2';
 const DATA = 'tilotalk-data';
 const NOTE = 'tilotalk-bildirim'; // what the page has planned to remind of
 // Words, sentences, books: the address carries the fingerprint of the content. A stored file opens at once and is never asked for again;
 // changed content has a new address. Both lists are filled in by the build. MORE is stored only when a book is read aloud.
-const FILES = ['words6.json?v=445fac9a', 'phrases.json?v=99cd5c9c', 'dialogs.json?v=4e3038ea', 'gram.json?v=4d6445ce', 'books.json?v=ba1a3b67', 'sinav.json?v=0f742f53', 'pv.json?v=03ddbb1a', 'a/idx.json?v=a5348fa7', 'a/pt.json?v=8617b318'];
-const MORE = ['ab/meta.json?v=b2ce91b1', 'ab/wt.json?v=6da1d3f4'];
+const FILES = ['words6.json?v=445fac9a', 'phrases.json?v=99cd5c9c', 'dialogs.json?v=25385a11', 'gram.json?v=4d6445ce', 'books.json?v=70bd9d98', 'sinav.json?v=0f742f53', 'pv.json?v=03ddbb1a', 'parca.json?v=01fb88e8', 'a/anl.json?v=b5bae82f', 'a/pl.json?v=5cde0896'];
+const MORE = ['a/tilov.json?v=2ecb1e7f', 'ab/lmeta.json?v=1542cfcd', 'ab/lwt.json?v=41d6d5b5', 'a/idx.json?v=94ca42c7', 'a/pt.json?v=8617b318', 'ab/meta.json?v=e3d5fd2d', 'ab/wt.json?v=6da1d3f4'];
 const CORE = ['index.html', 'fb.js', 'live.js', 'lig.js', 'manifest.webmanifest',
   'icons/tilo-192.png', 'icons/tilo-512.png', 'icons/tilo-180.png', 'img/kapak.webp',
   'img/tilo-wave.webp', 'img/tilo-w-plain.webp', 'img/tilo-cheer.webp', 'img/tilo-think.webp', 'img/tilo-read.webp', 'img/tilo-star.webp', 'img/tilo-sleep.webp', 'a/fx1.mp3'];
 // Moving Tilo clips for the result screens and the league emblems: fetched ahead so they start without a wait. A failure here is harmless.
 const WARM = ['wave', 'cheer', 'trophy', 'dance', 'think', 'sad', 'heart', 'fire'].map(p => `img/tilof-${p}.webp`)
-  .concat(['img/tilo-canli.webp', 'img/tilo-canli-y.webp'])
+  .concat(['tilo-g', 'tilo-a', 'tilo-k1', 'tilo-k2', 'tilo-b', 'tilo-e', 'tilo-v', 'ara-kafe', 'ara-okul', 'ara-sehir', 'ara-ev', 'ara-is', 'ara-park'].map(f => 'img/' + f + '.webp'))
   .concat(['cheer', 'trophy', 'dance'].map(p => `img/tilom-${p}.webp`))
   // the league emblem is in the top bar of every page
   .concat(Array.from({ length: 18 }, (_, k) => `img/ld/${k}.webp`))
