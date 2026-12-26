@@ -20,7 +20,7 @@ def kes(p,sp):
         i0,i1=int((a-.2)/.005),int((a-.01)/.005);z=np.array([(np.diff(np.sign(y[max(0,i*h-h):i*h+2*h]))!=0).mean() for i in range(i0,i1)]);t=max(.12,(z.min()+z.max())*.42);on=[i for i in range(len(z)-4) if (z[i:i+5]>t).all()]
         if z.max()>.18 and on:s=i0+max(0,on[0]-2)
     if s is None:s=mn(a0-.1,a+.01)
-    t=mn(b-.02,min(b0+.12,N/24000-.02));y=y[s*h:t*h].copy();f=min(96,len(y));y[:f]*=np.linspace(0,1,f);y[-f:]*=np.linspace(1,0,f);return (np.clip(y,-1,1)*32767).astype(np.int16)
+    t=mn(b-.02,min(b0+.01,N/24000-.02));y=y[s*h:t*h].copy();f=min(96,len(y));y[:f]*=np.linspace(0,1,f);y[-f:]*=np.linspace(1,0,f);return (np.clip(y,-1,1)*32767).astype(np.int16)
 def bir(x):
     hazir();return kes(x[2],x[3])
 if __name__=='__main__':

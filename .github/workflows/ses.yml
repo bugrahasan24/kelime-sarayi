@@ -29,4 +29,4 @@ jobs:
           mkdir /tmp/c && cp cikti/* /tmp/c/ && cd /tmp/c && git init -q -b c
           git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
           git add . && git commit -q -m "ses ${{ matrix.n }}"
-          for i in 1 2 3 4 5; do git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" c:refs/heads/ses-kisa-${{ matrix.n }} && break; sleep $((i*5)); done
+          for i in 1 2 3 4 5; do git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" c:refs/heads/ses-kis2-${{ matrix.n }} && break; sleep $((i*5)); done
