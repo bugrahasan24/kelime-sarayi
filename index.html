@@ -2345,7 +2345,7 @@ button.lbr{width:100%;border:0;font:inherit;font-weight:800;color:inherit;text-a
 .arV.on{display:flex;flex-direction:column;animation:arI .42s ease-out}@keyframes arI{from{opacity:0}}
 .ars{position:relative;flex:1;min-height:0;overflow:hidden}.ars::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 64px);background:linear-gradient(var(--tc),transparent)}
 .arw{position:absolute;left:0;right:0;bottom:4%;height:71%;pointer-events:none}.tlv{position:absolute;left:50%;top:0;height:100%;aspect-ratio:480/636;transform:translateX(-42.500%)}
-.art{position:absolute;z-index:3;left:18px;right:18px;top:calc(env(safe-area-inset-top) + 16px);display:flex;align-items:center;gap:12px}.arp{flex:1;height:12px;border-radius:9px;background:rgb(20 14 28/.42);overflow:hidden}.arp i{display:block;height:100%;width:0;border-radius:9px;background:#fff;transition:width .6s ease-out}.arn9{font-size:calc(15px*var(--fz,1));font-weight:900;font-variant-numeric:tabular-nums;text-shadow:0 1px 5px rgb(0 0 0/.6)}
+.art{position:absolute;z-index:3;left:18px;right:18px;top:calc(env(safe-area-inset-top) + 16px);display:flex;align-items:center;gap:12px}.arp{flex:1;height:12px;border-radius:9px;background:rgb(20 14 28/.42);overflow:hidden}.arp i{display:block;height:100%;width:0;border-radius:9px;background:#fff;transition:width .6s ease-out}
 .arxp{position:absolute;right:0;top:26px;padding:5px 13px;border-radius:99px;background:#fff;color:#a35a00;font-size:calc(18px*var(--fz,1));font-weight:900;opacity:0;pointer-events:none}.arxp.go{animation:arxp 2.6s ease-out}@keyframes arxp{0%{opacity:0;transform:translateY(10px) scale(.7)}9%{opacity:1;transform:translateY(0) scale(1.12)}16%,82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10px)}}
 .arsb{position:absolute;z-index:2;left:14px;right:14px;bottom:14px;margin:auto;width:fit-content;max-width:min(calc(100% - 28px),470px);padding:9px 14px 10px;border-radius:12px;background:rgb(0 0 0/.66);text-align:center;text-wrap:balance;font-size:calc(clamp(19px,calc(var(--ah)*.0255),23px)*var(--fz,1));line-height:1.36;font-weight:700}.arsb[hidden]{display:none}
 .arsb p{display:none;margin:0}.arsb p.cur{display:block}.arsb.all p{display:inline}.arsb.all{text-wrap:wrap}.sbw{opacity:.5;transition:opacity .12s}.sbw.on{opacity:1}.sbw.tw{cursor:pointer}.arsb.all .sbw.tw{text-decoration:underline dotted rgb(255 255 255/.45) 1.5px;text-underline-offset:5px}.arsb .sbw.sel{background:#ffd479;color:#2a1c08;border-radius:5px;text-decoration:none}.arsb small{display:block;font-size:calc(15.5px*var(--fz,1));line-height:1.36;opacity:.82;margin-top:5px}html:has(.arV) .wpop [data-act=open]{display:none}
@@ -7179,9 +7179,9 @@ function ozSav(v){const c=S.prof.am;S.prof.am=v;OZT='w';OZN=20;if(c!==v)delete S
    nothing to write and nothing to read, only the button that repeats brings a subtitle (08f_ara3.js). In the phone app the listener writes down what was said on the phone itself (src/ear/ear6.js, free talk) and the
    answers come from 08f_ara0.js and 08f_ara0b.js: the words decide what the talk is about. On the Claude page Claude itself plays Tilo (SAMPLE); without it, the same as in the phone app.
    ARA: {st: call (rings) | t (Tilo talks) | w (thinks) | me (the learner's turn) | ask (go on?) | end, rc: the learner is speaking, l: [[1 = Tilo, English, Turkish] | [0, text, XP, better, why, example]], n: answers, nx: how many at most,
-         px: XP on the bar, mx: how many until the question whether to go on, xp: what was given, sd: what was said already, q: the open question, k: topic, ak: questions asked already, x: a topic of the learner's own, sb: subtitle, mn: no microphone, pl: place, fl: feeling that lasts for the whole line,
+         n: turns of the learner, nx: how many until the question whether to go on (the bar shows n of nx), xp: what was given, sd: what was said already, q: the open question, k: topic, ak: questions asked already, x: a topic of the learner's own, sb: subtitle, mn: no microphone, pl: place, fl: feeling that lasts for the whole line,
          si: how often nobody spoke, dt: a detail was asked, cf: the question whether to end the call, ai, t0, t1} */
-const ARI=9e6,ARM=30,ARE=9,ARNX=18;let ARA=null,ART0=0,ARV=0,ARH='',ARSI=0;
+const ARI=9e6,ARE=6,ARNX=12;let ARA=null,ART0=0,ARV=0,ARH='',ARSI=0;
 const ARFQ='That was a nice talk! Shall we talk a little more?|Güzel bir sohbetti! Biraz daha konuşalım mı?';
 const arP=x=>x.split('|'),arSil=()=>1e6,arLv=()=>{const l=enLv();return L6.includes(l)?l:'A1'};
 const PHN='M6.600 3.200 9.300 3c.500 0 .900.300 1.100.700l1.200 3.200c.150.450 0 .900-.350 1.200L9.500 9.500c1 2.100 2.800 3.900 5 5l1.400-1.750c.300-.350.750-.500 1.200-.350l3.200 1.200c.400.200.700.600.700 1.100l-.200 2.700c-.100 1.900-1.700 3.400-3.600 3.200C10.300 20 4 13.700 3.400 6.800 3.200 4.900 4.700 3.300 6.600 3.200z',
@@ -7191,8 +7191,8 @@ function rAra(){const t=+hNow().split('/')[1],h=t&&arHs().find(x=>x.t===t);if(h)
  <button class="btn wide arcb" data-act="arac">${ARPH('i')}Tilo’yu ara</button>${tnLine()}</section>${arHist()}`}
 /* ----- the call ----- */
 function arCall(){if(need('ara'))return proSheet('ara');if(gtOff('ara'))return go('ara');if(!DICT)return toast('Tilo ile konuşmak için mikrofon gerekiyor. Bu tarayıcı desteklemiyor');if(tnCan()&&S.sn.az==null)return tnSheet(arCall);closeSheet();stopSpeak();dvPrime();if(MIC||HF)micOff();HF=0;
- const L=arLv(),g=ARG0[(S.sn.arn|0)%ARG0.length],o=ARA={lv:L,q:g,k:'',ak:new Set(),x:'',lead:0,el:0,l:[],st:'call',n:0,nx:ARNX,px:0,mx:ARM,xp:0,sd:new Set(),ws:0,mn:0,rc:0,sb:0,tr:0,pl:arPlace(),fl:'',si:0,dt:0,cf:0,ai:SAMPLE?1:tnOn()&&tnFree()&&vxHas()?2:0,hr:tnOn()&&tnFree()&&!vxHas()?1:0,t0:0,t1:0,pk:0,go:0,rd:null};
- S.sn.arn=(S.sn.arn|0)+1;if(DICT&&DICT.warm)DICT.warm().catch(()=>{});spIdx();loadTv();loadPar().catch(()=>0);tvLoad();[`ara-${o.pl}`,'tilo-d'].forEach(f=>{const i=new Image();i.src=`img/${f}.webp`});
+ const L=arLv(),g=ARG0[(S.sn.arn|0)%ARG0.length],o=ARA={lv:L,q:g,k:'',ak:new Set(),x:'',lead:0,el:0,l:[],st:'call',n:0,nx:ARNX,xp:0,sd:new Set(),ws:0,mn:0,rc:0,sb:0,tr:0,pl:arPlace(),fl:'',si:0,dt:0,cf:0,ai:SAMPLE?1:tnOn()&&tnFree()&&vxHas()?2:0,hr:tnOn()&&tnFree()&&!vxHas()?1:0,t0:0,t1:0,pk:0,go:0,rd:null};
+ S.sn.arn=(S.sn.arn|0)+1;if(DICT&&DICT.warm)DICT.warm().catch(()=>{});spIdx();loadTv();loadPar().catch(()=>0);[`ara-${o.pl}`,'tilo-p'].forEach(f=>{const i=new Image();i.src=`img/${f}.webp`});
  CUR==='arama'?refreshView():go('arama');ptlBg(ARTC[o.pl]);arRing(1);
  const nm=(S.prof.name||'').trim(),[e,t]=arP(g[0]),hi={en:`Hi${nm?' '+nm:''}! ${e}`,tr:`Merhaba${nm?' '+nm:''}! ${t}`};
  /* the first words come from the tap that starts the call: that is when Claude may ask for leave */
@@ -7211,7 +7211,7 @@ function rArama(){const o=ARA;if(!o)return'';if(o.st==='end')return arRes(o);
  if(o.st==='call')return `<div class="arV call" style="--tc:${ARTC[o.pl]}">${arBg()}<div class="ark"><div class="arhp"><i></i><i></i><i></i><b></b></div><b>Tilo</b><span role="status">Aranıyor<em>.</em><em>.</em><em>.</em></span></div>
   <div class="arkb"><button data-act="arab" class="no" aria-label="Aramayı kapat">${ARPH()}</button></div></div>`;
  return `<div class="arV on" style="--tc:${ARTC[o.pl]}"><div class="ars">${arBg()}<div class="arw">${arTl()}</div>
- <div class="art"><div class="arp" role="progressbar" aria-label="Bu konuşmada topladığın XP" aria-valuemin="0"><i></i></div><span class="arn9"></span><b class="arxp" id="arxp" role="status"></b></div><div class="arsb" id="arsb" hidden></div></div>
+ <div class="art"><div class="arp" role="progressbar" aria-label="Konuşmanın ilerleyişi" aria-valuemin="0" aria-valuemax="100"><i></i></div><b class="arxp" id="arxp" role="status"></b></div><div class="arsb" id="arsb" hidden></div></div>
  <div class="ard"><p class="arl" id="micst" role="status"></p>
   <div class="arc"><button class="ar1" data-act="arar" aria-label="Yavaşça tekrar söyle, altyazıyı göster">${ARBK}</button><button class="ar2" data-act="aram" aria-label="Konuş"><i></i><i></i><span>${MICG}</span><span>${ARUP}</span></button><button class="ar1 x" data-act="arab" aria-label="Aramayı bitir">${ARPH()}</button></div>
   <div class="arx" hidden><button class="btn soft" data-act="arend">Bitir</button><button class="btn pri" data-act="armore">Devam et</button></div></div>
@@ -7223,7 +7223,7 @@ const arMs=o=>{const s=Math.max(0,Math.round(((o.t1||Date.now())-(o.t0||Date.now
 const arSt=o=>!o?'':o.st==='t'?'Tilo konuşuyor':o.st==='w'?'Tilo düşünüyor…':o.st==='ask'?'Biraz daha konuşalım mı?':o.st!=='me'?'':o.rc===3?'Bir saniye…':o.rc===2?'Göndermek için dokun':o.rc===1?MIC&&MIC.ld!=null?`Hazırlanıyor… %${MIC.ld}`:'Mikrofon açılıyor…':o.mn?'Mikrofona izin ver, sonra yeniden dokun':o.nh?'Seni duyamadım. Yeniden dokun':'Konuşmak için dokun';
 /* only what has changed is drawn again: Tilo goes on moving */
 function arPaint(){const o=ARA,e=$('.arV.on');if(!o||!e)return;e.className=`arV on s-${o.st}${o.rc?' r'+o.rc:''}`;$('#micst').textContent=arSt(o);
- const p=$('.arp',e),v=Math.min(o.px,o.mx);p.firstChild.style.width=v/o.mx*100+'%';p.setAttribute('aria-valuemax',o.mx);p.setAttribute('aria-valuenow',v);$('.arn9',e).textContent=`${o.px}/${o.mx} XP`;
+ const p=$('.arp',e),v=o.bv=Math.max(o.bv|0,o.st==='ask'||o.bye?100:Math.round(Math.min(1,o.n/o.nx)*100));p.firstChild.style.width=v+'%';p.setAttribute('aria-valuenow',v);
  sbPaint(o);$('#arcf').hidden=!o.cf;$('.arc',e).hidden=o.st==='ask';$('.ard>.arx',e).hidden=o.st!=='ask';const m=$('.ar2',e);m.setAttribute('aria-label',o.rc?'Gönder':'Konuş');m.disabled=o.st==='w'||o.rc===3}
 /* when he began to say the line, and the line: for the mouth (08f_ara2.js) */
 let ARF0=0,ARF1='';
@@ -7270,7 +7270,7 @@ function arSay(t,voice){const o=ARA;clearTimeout(ARSI);t=t.slice(0,o.ai===2?400:
  if(o.ai)return void arAsk(o).then(go).catch(()=>{if(ARA!==o)return;o.ai=0;go(arNext(o,t))});
  go(arNext(o,t))}
 /* the bar is full: a little more, or the end */
-function arMore(){const o=ARA;if(!o||o.st!=='ask')return;o.mx=Math.max(o.mx,o.px)+ARE;o.nx=o.n+6;o.ask=0;o.st='w';ARH='';arPaint();const go=r=>{if(ARA===o&&o.st==='w')arTilo(r.en,r.tr)};if(o.ai)return void arAsk(o,1).then(go).catch(()=>{o.ai=0;go(arB('Great!|Harika!',arQ(o)))});setTimeout(()=>go(arB('Great!|Harika!',arQ(o))),RM?60:500)}
+function arMore(){const o=ARA;if(!o||o.st!=='ask')return;o.nx=o.n+ARE;o.bv=0;o.ask=0;o.st='w';ARH='';arPaint();const go=r=>{if(ARA===o&&o.st==='w')arTilo(r.en,r.tr)};if(o.ai)return void arAsk(o,1).then(go).catch(()=>{o.ai=0;go(arB('Great!|Harika!',arQ(o)))});setTimeout(()=>go(arB('Great!|Harika!',arQ(o))),RM?60:500)}
 function arFin(){const o=ARA;if(!o||o.st!=='ask')return;const f=arFar(o);o.ask=0;o.bye=1;o.fl='';arTilo(f.en,f.tr)}
 /* the red button asks first */
 function arEndQ(){const o=ARA;if(!o)return;wpClose();if(o.st==='call'||o.st==='end'||o.bye)return arEnd();clearTimeout(ARSI);if(o.rc){o.rc=0;ARH='';arMicOff()}o.cf=1;arPaint();const b=$('#arcf .soft');if(b)b.focus({preventScroll:true})}
@@ -7808,7 +7808,7 @@ function arGd(t){const j=t.toLowerCase().replace(/[’`]/g,"'").replace(/\b(my|t
 /* the answer to it; then the talk goes somewhere else */
 function arGuard(o,k){const n=(o.gd=o.gd||{})[k]=(o.gd[k]|0)+1,l=ARGT[k],r=l[(n-1)%l.length];o.pk=0;o.el=0;
  if(k==='x'||k==='y'){o.tr=2;o.x='';o.k='';o.q=ARG1;return{...arB(r,ARGX[0]),fl:'uzgun',show:1}}
- if(o.n>=o.mx)return{...arB(r,ARFQ),ask:1,fl:'ciddi'};o.x='';return{...arB(r,arQ(o,1)),fl:'ciddi'}}
+ if(arFull(o))return{...arB(r,ARFQ),ask:1,fl:'ciddi'};o.x='';return{...arB(r,arQ(o,1)),fl:'ciddi'}}
 /* ----- English, please ----- */
 const ARTRW=new Set('merhaba selam selamlar nasılsın nasilsin naber iyiyim iyi kötü evet hayır hayir değil degil çok cok bir ve ama için icin bugün bugun yarın yarin dün teşekkür teşekkürler tesekkurler tesekkur ederim istiyorum seviyorum gidiyorum yapıyorum yapiyorum konuşuyorum anlamadım anlamadim anlamıyorum bilmiyorum biliyorum türkçe turkce ingilizce konuş konuşalım konusalim tamam nerede neredesin neden niye kaç kac kim şu bu şimdi simdi benim senin bana sana adım adim ismim yaşındayım var yok gibi daha sonra okula okulda evde evdeyim işte arkadaşım annem babam kardeşim güzel guzel bence galiba lütfen lutfen'.split(' '));
 const arKnow=x=>IDX.has(x)||/^(i|a|the|tilo|\d+)$|^(i|you|he|she|it|we|they|that|there|what|who|where|how)'|n't$/.test(x)||lemma(x,'','')>=0;
@@ -7865,18 +7865,11 @@ async function tilClip(u){const key='T'+u.join('|');if(SP.clip.has(key))return l
  try{const b=new AudioBuffer({length:n,sampleRate:sr,numberOfChannels:1}),y=b.getChannelData(0);let p=0;const pt=[];d.forEach((x,j)=>{y.set(x,p);pt.push([u[j],p/sr]);p+=x.length+g});return lru(SP.clip,key,{b,off:0,dur:(n-g)/sr,a:1,pt},60)}catch(e){return null}}
 
 /* ---------- Tilo in the call, alive ----------
-   His movements are 720 pictures (img/tv/0.bin … 11.bin, 60 in each: u16 how many, then for every picture its size and where the nose is, how far the face leans, how near he is; then the pictures).
-   The pictures have no mouth: it is drawn here, on the face as it stands in that picture, and follows the recording (tlVis). TVC names the movements by their first and last picture. */
-const TVC={bos:[1,100],din:[97,150],din2:[122,150],don:[180,206],bas:[200,300],sas:[296,383],an1:[378,436],an2:[433,528],kal:[525,580],adm:[575,625],sal:[622,700]},TVN=60,TVF=24;
+   One still picture (img/tilo-p.webp): he stands where he stands, body, head and ears never move. On it are drawn the mouth, which follows the recording (tlVis), the lids and the
+   two arms. Beside the body, which has no arms, the picture holds the eyes half closed and closed, and each arm in 41 places, lifted by .75 degrees more each time (made by rig2.py).
+   Nothing is played from a film, so there is no end to jump back from */
 const TLE={notr:.36,mutlu:.75,gul:1,merak:.25,dusun:.05,saskin:.12,uzgun:-.6,ciddi:.02};
 let TL=null;
-const TVB=[],TVQ={};
-/* one file of pictures: [[size, nose x, y, lean, near, where it begins]] and its bytes */
-function tvGet(n){return TVQ[n]=TVQ[n]||getB(`img/tv/${n}.bin`,{},3e4).then(([,b])=>{const d=new DataView(b),c=d.getUint16(0,true),m=[];let o=2+c*12;for(let i=0;i<c;i++){const q=2+i*12,z=d.getUint32(q,true);m.push([z,d.getInt16(q+4,true)/16,d.getInt16(q+6,true)/16,d.getInt16(q+8,true)/64,d.getInt16(q+10,true)/1024,o]);o+=z}return TVB[n]={b,m}}).catch(()=>{delete TVQ[n]})}
-/* all of them, those that are needed first at the front */
-function tvLoad(){return[0,11,10,2,1,3,4,6,7,8,9,5].reduce((p,n)=>p.then(()=>tvGet(n)),Promise.resolve())}
-const tvM=f=>{const p=TVB[Math.floor((f-1)/TVN)];return p&&p.m[(f-1)%TVN]};
-const tvPic=(p,m)=>{const B=new Blob([p.b.slice(m[5],m[5]+m[0])],{type:'image/webp'});if(window.createImageBitmap)return createImageBitmap(B);return new Promise((y,n)=>{const i=new Image(),u=URL.createObjectURL(B);i.onload=()=>{URL.revokeObjectURL(u);y(i)};i.onerror=n;i.src=u})};
 const arTl=()=>`<canvas class="tlv" id="tlv" width="720" height="954" role="img" aria-label="Tilo"></canvas>`;
 /* how loud and how sharp a recording is, sixty times a second */
 const TLN=new WeakMap();
@@ -7892,37 +7885,29 @@ function tlVis(){const k=ARV&&tlTrk();if(!k)return null;const t=tlNow()+.03,v=k.
 /* the sentence he is at, by the time that has passed */
 function tlSay(){const o=ARA;if(!TL.ss||TL.sx!==ARF1){TL.sx=ARF1;const p=ARF1.match(/[^.!?…]+[.!?…]+["”’)]*\s*|[^.!?…]+$/g)||[ARF1];let n=0;TL.ss=p.map(x=>[n+=x.length,arFeel(x.trim())]);TL.sn=n||1}
  const c=SP.cur,on=c&&c.tok===spTok&&SPC&&SPC.tok===spTok,q=on?Math.max(0,SPC.t())/c.x.dur*TL.sn:(Date.now()-ARF0)/1000*13.5,e=(TL.ss.find(x=>q<x[0])||TL.ss[TL.ss.length-1])[1];return o.fl&&e!=='merak'?o.fl:e}
-/* which movement comes next: he waves at the beginning and at the end, bends forward to listen, nods when the learner has finished, uses his hands while he talks */
-function tvNext(T,m){const l=T.cl,n=a=>{const b=a.filter(x=>x!==l&&x!==T.g1);return b[Math.random()*b.length|0]||a[0]};
- if(m==='din')return l==='din'||l==='din2'?(T.dn=(T.dn|0)+1)>2+T.dm?(T.dn=0,T.dm=Math.random()*3|0,'don'):'din2':l==='don'?'bas':'din';
- if(l==='din'||l==='din2')return'don';if(l==='don')return'bas';
- if(m==='t'){const e=T.fe;if(T.nw){T.nw=0;if(e==='saskin')return'sas';if(e==='uzgun')return'kal';if(T.hi)return'sal'}return l==='bos'||Math.random()<.6?n(['an1','an2','an1','an2','kal','adm']):'bos'}
- return'bos'}
-function tvCut(T,c,now){const a=T.f;T.g1=T.cl;T.cl=c;T.c0=now;T.lp=0;T.p=0;T.bk=0;if(a!==TVC[c][0]&&a!==TVC[c][0]-1&&T.im){T.o={im:T.im,m:T.m,k:T.k};T.im=null;T.x0=now;}T.w=0;tvAhead(T)}
-/* the picture at place p of the movement; bending forward goes to and fro */
-const tvAt=(c,p)=>{const[a,z]=TVC[c],n=z-a+1;if(c==='din2'){const q=(p+0)%(2*n-2);return a+(q<n?n-1-q:q-n+1)}return a+Math.min(p,n-1)},tvLen=c=>{const[a,z]=TVC[c],n=z-a+1;return c==='din2'?2*n-2:n};
-/* the next pictures are unpacked ahead of time, those that have been shown are let go */
-function tvAhead(T){const want=new Set();for(let i=0;i<9&&T.p+i<tvLen(T.cl);i++)want.add(tvAt(T.cl,T.p+i));for(const f of want)if(!T.R.has(f)){const P=TVB[Math.floor((f-1)/TVN)];if(!P){tvGet(Math.floor((f-1)/TVN));continue}const r={im:null};T.R.set(f,r);tvPic(P,P.m[(f-1)%TVN]).then(i=>{if(TL!==T||T.R.get(f)!==r)i.close&&i.close();else r.im=i}).catch(()=>{if(T.R.get(f)===r)T.R.delete(f)})}
- for(const[f,r]of T.R)if(!want.has(f)&&f!==T.f&&!(T.o&&T.o.im===r.im)){T.R.delete(f);if(r.im&&r.im!==T.im&&r.im.close)r.im.close()}}
-function tlStart(){const e=$('#tlv');if(!e)return;TL={c:e.getContext('2d'),e,t:0,R:new Map(),f:1,cl:'bos',p:0,c0:performance.now(),w:0,im:null,m:[0,203.8,273.5,0,1],k:1,o:null,x0:0,op:0,nw2:0,tz:0,sm:.36,fe:'notr',nw:0,hi:0,dn:0,dm:1,md:'',ss:null,sx:'',sn:1};const T=TL,i=new Image();i.src='img/tilo-d.webp';i.onload=()=>{if(TL===T&&!T.im)T.im=i};tvLoad();
- const f=now=>{if(TL!==T)return;if(!T.e.isConnected||!ARA){for(const[,r]of T.R)if(r.im&&r.im.close)r.im.close();TL=null;return}requestAnimationFrame(f);if(document.hidden||now-T.t<30)return;tlDraw(now)};requestAnimationFrame(f)}
-function tlDraw(now){const T=TL,o=ARA,dt=Math.min(.1,(now-T.t)/1000||.03);T.t=now;const talk=o.st==='t'&&!!ARV,x=T.c;
+/* where the arms want to go, in degrees. While he talks one of them or both lift a little, wait and sink again; with a greeting the right one waves slowly. Otherwise they hang and only
+   breathe. A spring follows the wish, so every movement begins and ends softly */
+const TLN9=40,TLST=.75;
+function tlArms(T,now,talk,dt,fe){const t=now/1000;if(talk&&T.ln!==ARF1){T.ln=ARF1;T.hi=ARA.bye||ARA.l.length<2?now+2300:0;T.gt=now+250}
+ let l,r,w=6;if(!talk){l=r=1.1+Math.sin(t*1.5);T.gt=0;T.gl=T.gr=0;w=4.5}
+ else if(now<T.hi){l=2;r=22+5*Math.sin(t*7)}
+ else{if(now>T.gt){if(T.gl+T.gr>0){T.gl=T.gr=0;T.gt=now+700+Math.random()*1500}else{const k=Math.random(),h=9+Math.random()*(fe==='saskin'||fe==='gul'?13:9);T.gl=k<.38||k>.76?h:0;T.gr=k>=.38?h*(k>.76?.9:1):0;T.gt=now+650+Math.random()*900}}
+  l=1.5+T.gl;r=1.5+T.gr}
+ for(const[a,v,g]of[['al','vl',l],['ar','vr',r]]){const n=Math.max(1,Math.ceil(dt/.02)),h=dt/n;for(let i=0;i<n;i++){T[v]+=((g-T[a])*w*w-2*w*T[v])*h;T[a]+=T[v]*h}}}
+/* the lids: 0 open, 1 half, 2 closed; every few seconds, now and then twice */
+function tlLid(T,now){if(now>T.bn){T.b0=now;T.bn=now+(Math.random()<.16?330:2400+Math.random()*3400)}const q=now-T.b0;return q<45?1:q<125?2:q<180?1:0}
+function tlStart(){const e=$('#tlv');if(!e)return;const now=performance.now();TL={c:e.getContext('2d'),e,t:now,im:null,op:0,nw2:0,tz:0,sm:.36,fe:'notr',al:1,ar:1,vl:0,vr:0,gl:0,gr:0,gt:0,hi:0,ln:'',b0:-1e4,bn:now+1600,lid:0,ss:null,sx:'',sn:1};const T=TL,i=new Image();i.src='img/tilo-p.webp';i.onload=()=>{T.im=i};
+ const f=now=>{if(TL!==T)return;if(!T.e.isConnected||!ARA){TL=null;return}requestAnimationFrame(f);if(document.hidden||now-T.t<15)return;tlDraw(now)};requestAnimationFrame(f)}
+function tlDraw(now){const T=TL,o=ARA,dt=Math.max(.001,Math.min(.1,(now-T.t)/1000)),x=T.c,F=k=>1-Math.pow(1-k,dt*30);T.t=now;if(!T.im)return;const talk=o.st==='t'&&!!ARV;
  const fe=o.cf?'uzgun':talk?tlSay():o.st==='t'?o.fl||'notr':o.st==='w'?'dusun':o.st==='ask'?'merak':o.fl==='uzgun'?'uzgun':'notr';T.fe=fe;
- /* what he is doing: a new state may break a movement off, otherwise it is played to its end */
- const m=o.st==='t'&&(ARV||T.md==='t')?'t':o.rc===2?'din':'';if(talk&&T.ln!==ARF1){T.ln=ARF1;T.nw=1;T.hi=o.bye||o.l.length<2}
- if(!RM){const n=tvLen(T.cl);let cut=T.p>=n-1&&T.w>=1;if(m!==T.md){const was=T.md;T.md=m;if(m==='din'||was==='din'||(m==='t'&&T.cl==='bos'))cut=true}else if(m==='t'&&T.nw&&(T.cl==='bos'||T.hi))cut=true;if(cut)tvCut(T,tvNext(T,m),now);
-  /* as many pictures on as time has passed; a picture that is not there yet is waited for */
-  T.w+=dt*TVF;while(T.w>=1){if(T.p>=n-1&&!cut){T.w=1;break}const g=cut?T.p:T.p+1,f=tvAt(T.cl,g),r=T.R.get(f);if(!r||!r.im){T.w=1;break}cut=false;T.p=g;T.w-=1;T.f=f;T.im=r.im;T.m=tvM(f)}
-  if(!T.im||!T.R.get(T.f)){const f=tvAt(T.cl,T.p),r=T.R.get(f);if(r&&r.im){T.f=f;T.im=r.im;T.m=tvM(f)}}tvAhead(T)}
  /* the mouth */
- const vs=talk?tlVis():null,lp=vs||(talk?tlLip():null),lo=lp?lp[0]:fe==='saskin'?.3:0;T.op+=(lo-T.op)*(RM?1:vs?.8:lo>T.op?.62:.42);T.nw2+=((lp?lp[1]:0)-T.nw2)*(vs?.6:.3);T.tz+=((vs?vs[2]:0)-T.tz)*.6;T.sm+=((TLE[fe]==null?.36:TLE[fe])-T.sm)*(1-Math.exp(-dt*7));
+ const vs=talk?tlVis():null,lp=vs||(talk?tlLip():null),lo=lp?lp[0]:fe==='saskin'?.3:0;T.op+=(lo-T.op)*(RM?1:F(vs?.8:lo>T.op?.62:.42));T.nw2+=((lp?lp[1]:0)-T.nw2)*F(vs?.6:.3);T.tz+=((vs?vs[2]:0)-T.tz)*F(.6);T.sm+=((TLE[fe]==null?.36:TLE[fe])-T.sm)*(1-Math.exp(-dt*7));
  if(o.sb&&talk)sbTick(Math.max(0,tlNow()<0?(Date.now()-ARF0)/1000:tlNow()));
- /* the picture: when a movement has been broken off, the old one melts into the new one. He comes nearer when he listens, but only half as far as in the pictures */
- const q=T.o?Math.min(1,(now-T.x0)/170):1;if(T.o&&!T.im)T.x0=now;if(!T.im&&!T.o)return;
- const put=(im,m,a,op)=>{const k=1/Math.sqrt(Math.max(1,m[4]));x.save();x.globalAlpha=a;x.globalCompositeOperation=op;x.translate(204,540);x.scale(k,k);x.translate(-204,-540);x.drawImage(im,0,0,480,636);x.restore();return[204+(m[1]-204)*k,540+(m[2]-540)*k,m[3],m[4]*k]};
- x.setTransform(1.5,0,0,1.5,0,0);x.clearRect(0,0,480,636);let g;const e=q*q*(3-2*q);
- if(T.o&&T.im&&q<1){const a=put(T.o.im,T.o.m,1-e,'source-over'),b=put(T.im,T.m,e,'lighter');g=a.map((v,i)=>v+(b[i]-v)*e)}else if(T.im){g=put(T.im,T.m,1,'source-over');if(T.o){const z=T.o.im;T.o=null;let kp=z===T.im;for(const[,r]of T.R)if(r.im===z)kp=true;if(!kp&&z.close)z.close()}}else g=put(T.o.im,T.o.m,1,'source-over');
- tlMouth(x,g,T);
+ if(!RM)tlArms(T,now,talk,dt,fe);T.lid=RM?0:tlLid(T,now);
+ x.setTransform(1.5,0,0,1.5,0,0);x.clearRect(0,0,480,636);x.drawImage(T.im,0,0,480,636,0,0,480,636);
+ const arm=(v,y,X)=>{const k=Math.max(0,Math.min(TLN9,Math.round(v/TLST)));x.drawImage(T.im,k%10*96,y+(k/10|0)*112,96,112,X,352,96,112)};arm(T.al,636,46);arm(T.ar,1196,266);
+ if(T.lid)x.drawImage(T.im,T.lid===1?490:700,10,198,98,104,182,198,98);
+ tlMouth(x,[203.8,273.5,0,1],T);
  /* his shadow on the floor */
  x.save();x.globalCompositeOperation='destination-over';x.translate(204,535);x.scale(1,.13);const h=x.createRadialGradient(0,0,20,0,0,112);h.addColorStop(0,'rgb(30 16 12/.42)');h.addColorStop(.55,'rgb(30 16 12/.24)');h.addColorStop(1,'rgb(30 16 12/0)');x.fillStyle=h;x.beginPath();x.arc(0,0,112,0,7);x.fill();x.restore()}
 /* the mouth below the nose at g = [x, y, lean, size]: closed a smile, open lips with teeth and tongue */
@@ -7971,8 +7956,8 @@ function arXp(t){const w=arToks(t).filter(x=>!/^(um+|uh+|hmm+|er+|ah+)$/.test(x)
  /* "Yes, I do.", "I'm fine.", "I am very happy." are short; "I like pizza.", "My favourite colour is blue." are whole */
  return cl&&(b.length>3||b.length===3&&b[2]!=='so'&&XPSJ.test(b[0])&&!XPBE.test(b[1])&&!/^(do|does|did|can|have|has|will|don't|can't|didn't)$/.test(b[1]))?/^(?:i|you|he|she|it|we|they)(?: am| is| are|'m|'re|'s) (?:very |really |so |not )*\w+$/.test(b.join(' '))?2:3:2}
 /* what is given for it. Saying the same again brings only one */
-const arFull=o=>o.px>=o.mx||o.n>=o.nx;
-function arGive(o,t){const k=arToks(t).join(' ');let n=arXp(t);if(n>1&&o.sd.has(k))n=1;o.sd.add(k);if(!n)return 0;o.px+=n;const g=addXp(n);o.xp+=g;const e=$('#arxp');if(e){e.textContent=`+${g} XP`;e.classList.remove('go');void e.offsetWidth;e.classList.add('go')}buzz(8);return g}
+const arFull=o=>o.n>=o.nx;
+function arGive(o,t){const k=arToks(t).join(' ');let n=arXp(t);if(n>1&&o.sd.has(k))n=1;o.sd.add(k);if(!n)return 0;const g=addXp(n);o.xp+=g;const e=$('#arxp');if(e){e.textContent=`+${g} XP`;e.classList.remove('go');void e.offsetWidth;e.classList.add('go')}buzz(8);return g}
 /* ----- how it would have been more natural. The slips that speakers of Turkish make most often, looked for with care: rather one too few than a wrong advice ----- */
 const CR=x=>new RegExp(x,'gi'),CS="(^|\\b(?:and|but|because|so|when|if|yes|no|okay|ok|well|now|today|then|think|sometimes|usually|hi|hello|thanks|really|actually) )",/* a clause begins here */
  CAD='happy|sad|tired|hungry|thirsty|bored|busy|ready|sorry|sick|ill|angry|nervous|excited|afraid|sure|late|cold|hot|fine|okay|good|bad|great|beautiful|handsome|tall|short|young|old|married|single|lonely|worried|proud|interested|funny|clever|kind|nice|friendly|quiet|lazy|strong|famous|delicious|expensive|cheap|difficult|easy|important|boring|interesting|big|small|new|different|free|alone|right|wrong|healthy|surprised|sleepy|shy',
@@ -8067,7 +8052,7 @@ function tnWav(r){const k=r.sr/16000,n=Math.floor(r.x.length/k),y=new Float32Arr
  let m=.02;for(const v of y)m=Math.max(m,Math.abs(v));const g=Math.min(8,.9/m),v=new DataView(new ArrayBuffer(44+n*2)),w=(o,t)=>{for(let i=0;i<4;i++)v.setUint8(o+i,t.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
  for(let i=0;i<n;i++)v.setInt16(44+i*2,y[i]*g*32767,true);const u=new Uint8Array(v.buffer);let s='';for(let i=0;i<u.length;i+=8190)s+=btoa(String.fromCharCode(...u.subarray(i,i+8190)));return s}
 /* the end of the learner's turn: the sound goes out, what was said and the answer come back. nix = nothing was said, old = the listener on the phone takes over */
-function tnSend(o,nix,old){const m=MIC,end=o.n+1>=o.nx||o.px+1>=o.mx;DICT.recEnd().then(async a=>{if(!a||a.x.length<a.sr*.35)return nix();
+function tnSend(o,nix,old){const m=MIC,end=o.n+1>=o.nx;DICT.recEnd().then(async a=>{if(!a||a.x.length<a.sr*.35)return nix();
   const r=await tnAsk({ses:tnWav(a),lv:o.lv,yer:o.pl,gec:o.l.slice(-16).map(x=>[x[0],x[1]]),...(o.ai===2?{is:end?'son':''}:{yalniz:1})});if(ARA!==o||o.rc!==3)return;if(!r.me)return nix();if(o.ai===2){r.end=end;o.rdy=r}arMicOff();arSay(r.me,1)})
  .catch(()=>{if(ARA!==o||o.rc!==3||MIC!==m)return;o.ai=o.hr=0;old()})}
 /* the answer: the one that came with the sound, or a new one */
@@ -8985,7 +8970,7 @@ function proHold(a,run){const c=cfg().pop,g=G;if(!g||g.po9||!PRGO.has(a)||!c.on|
  proSheet(n?prEndK():'');SHN=()=>{if(G===g)run()};return true}
 /* reading is a quest only while there is a book left to read */
 const readOk=()=>{if(dqToday().c.read>0)return true;const all=isPro()||!cfg().p.kitap,dn=Object.keys(S.books).filter(id=>S.books[id]&&S.books[id].d&&(all||cfg().bk.includes(id))).length;return dn<(all?BKT:cfg().bk.length)};
-const VER='90';
+const VER='91';
 
 /* ---------- the four screens of the offer ----------
    City: opens by itself. Gold card: Tilo’yu ara. Six pictures: every other closed part. Table: the page of Pro (10a_pro.js, rPro).

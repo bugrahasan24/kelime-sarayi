@@ -1,6 +1,6 @@
 // TiloTalk: works offline after the first visit.
 // The page and its scripts are cached at install; sounds and pictures the first time they are used.
-const V = 'tilotalk-v96';
+const V = 'tilotalk-v97';
 const MEDIA = 'tilotalk-media-v2';
 const DATA = 'tilotalk-data';
 const NOTE = 'tilotalk-bildirim'; // what the page has planned to remind of
@@ -13,10 +13,8 @@ const CORE = ['index.html', 'fb.js', 'live.js', 'lig.js', 'manifest.webmanifest'
   'img/tilo-wave.webp', 'img/tilo-w-plain.webp', 'img/tilo-cheer.webp', 'img/tilo-think.webp', 'img/tilo-read.webp', 'img/tilo-star.webp', 'img/tilo-sleep.webp', 'a/fx1.mp3'];
 // Moving Tilo clips for the result screens and the league emblems: fetched ahead so they start without a wait. A failure here is harmless.
 const WARM = ['wave', 'cheer', 'trophy', 'dance', 'think', 'sad', 'heart', 'fire'].map(p => `img/tilof-${p}.webp`)
-  .concat(['tilo-d', 'tilo-v', 'ara-kafe', 'ara-okul', 'ara-sehir', 'ara-ev', 'ara-is', 'ara-park'].map(f => 'img/' + f + '.webp'))
+  .concat(['tilo-p', 'tilo-v', 'ara-kafe', 'ara-okul', 'ara-sehir', 'ara-ev', 'ara-is', 'ara-park'].map(f => 'img/' + f + '.webp'))
   .concat(['cheer', 'trophy', 'dance'].map(p => `img/tilom-${p}.webp`))
-  // Tilo's movements in the call
-  .concat(Array.from({ length: 12 }, (_, k) => `img/tv/${k}.bin`))
   // the league emblem is in the top bar of every page
   .concat(Array.from({ length: 18 }, (_, k) => `img/ld/${k}.webp`))
   // the listener for the speaking exercises
@@ -71,7 +69,7 @@ self.addEventListener('activate', e => {
     .then(() => self.clients.claim()));
   e.waitUntil(tidy().catch(() => {}));
   // clips, small badge pictures and sound packs from earlier versions are no longer used
-  e.waitUntil(caches.open(MEDIA).then(c => c.keys().then(rs => Promise.all(rs.filter(r => /\/k1\/ear[1-5]\.js|\/tiloa-|\/tilo-(acc|lv)-|\/games1\.webp|\/img\/l[gvc]\/|\/img\/b[dl]\/|\/a\/w\d\d\.mp3|\/a\/p\d+\.mp3|\/a\/l[a-z]\d+\.mp3|\/ab\/l-|\/ab\/c2-[1-5]-\db?\.mp3|\/img\/tilo-(?:[abeg]|k[12])\.webp|\/ab\/(a1-1-[0123]|a1-2-[234]|a1-3-[23]|a1-4-[02]|a1-5-[01234]|a2-1-1|a2-2-[0124]|a2-3-[023]|a2-4-[0123]|a2-5-[0123]|b1-2-[23]|b1-3-[23]|b1-4-[02]|b1-5-[01]|c2-2-[01])\.mp3/.test(r.url)).map(r => c.delete(r))))).then(warm).catch(() => {}));
+  e.waitUntil(caches.open(MEDIA).then(c => c.keys().then(rs => Promise.all(rs.filter(r => /\/k1\/ear[1-5]\.js|\/tiloa-|\/tilo-(acc|lv)-|\/games1\.webp|\/img\/tv\/|\/tilo-d\.webp|\/img\/l[gvc]\/|\/img\/b[dl]\/|\/a\/w\d\d\.mp3|\/a\/p\d+\.mp3|\/a\/l[a-z]\d+\.mp3|\/ab\/l-|\/ab\/c2-[1-5]-\db?\.mp3|\/img\/tilo-(?:[abeg]|k[12])\.webp|\/ab\/(a1-1-[0123]|a1-2-[234]|a1-3-[23]|a1-4-[02]|a1-5-[01234]|a2-1-1|a2-2-[0124]|a2-3-[023]|a2-4-[0123]|a2-5-[0123]|b1-2-[23]|b1-3-[23]|b1-4-[02]|b1-5-[01]|c2-2-[01])\.mp3/.test(r.url)).map(r => c.delete(r))))).then(warm).catch(() => {}));
 });
 /* ---------- notifications ----------
    The page leaves a list (nt.json, 10h_bildirim.js): on; q = from and to which minute of the day; z = up to when everything has been shown;
