@@ -1,0 +1,21 @@
+# Geçici: Cloudflare anahtarı eklenmiş mi ve çalışıyor mu? Anahtarı ya da hesap bilgisini yazmaz.
+name: Anahtar kontrol
+on:
+  push:
+    branches: [anahtar-kontrol]
+permissions: {}
+jobs:
+  bak:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - env: { T: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
+        run: |
+          [ -n "$T" ] || { echo "::notice::SONUC anahtar YOK"; exit 0; }
+          A=https://api.cloudflare.com/client/v4
+          g(){ curl -s -m 20 -H "Authorization: Bearer $T" "$A$1" || echo '{}'; }
+          echo "::notice::SONUC anahtar var, durum: $(g /user/tokens/verify | jq -r '.result.status // ("hata " + ((.errors[0].code // "?")|tostring))')"
+          R=$(g /accounts); echo "::notice::SONUC hesap sayisi: $(jq -r '.result|length' <<<"$R")"
+          ID=$(jq -r '.result[0].id // empty' <<<"$R"); [ -n "$ID" ] || exit 0; echo "::add-mask::$ID"
+          echo "::notice::SONUC workers izni: $(g /accounts/$ID/workers/scripts | jq -r .success)"
+          echo "::notice::SONUC alt alan adi var: $(g /accounts/$ID/workers/subdomain | jq -r '(.result.subdomain // "") != ""')"
