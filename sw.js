@@ -1,12 +1,12 @@
 // TiloTalk: works offline after the first visit.
 // The page and its scripts are cached at install; sounds and pictures the first time they are used.
-const V = 'tilotalk-v90';
+const V = 'tilotalk-v91';
 const MEDIA = 'tilotalk-media-v2';
 const DATA = 'tilotalk-data';
 const NOTE = 'tilotalk-bildirim'; // what the page has planned to remind of
 // Words, sentences, books: the address carries the fingerprint of the content. A stored file opens at once and is never asked for again;
 // changed content has a new address. Both lists are filled in by the build. MORE is stored only when a book is read aloud.
-const FILES = ['words6.json?v=445fac9a', 'phrases.json?v=99cd5c9c', 'dialogs.json?v=25385a11', 'gram.json?v=4d6445ce', 'books.json?v=70bd9d98', 'sinav.json?v=0f742f53', 'pv.json?v=03ddbb1a', 'parca.json?v=01fb88e8', 'a/anl.json?v=b5bae82f', 'a/pl.json?v=5cde0896'];
+const FILES = ['words6.json?v=445fac9a', 'phrases.json?v=99cd5c9c', 'dialogs.json?v=25385a11', 'gram.json?v=4d6445ce', 'books.json?v=70bd9d98', 'sinav.json?v=0f742f53', 'parca.json?v=01fb88e8', 'a/anl.json?v=b5bae82f', 'a/pl.json?v=5cde0896'];
 const MORE = ['a/tilov.json?v=2ecb1e7f', 'ab/lmeta.json?v=1542cfcd', 'ab/lwt.json?v=41d6d5b5', 'a/idx.json?v=94ca42c7', 'a/pt.json?v=8617b318', 'ab/meta.json?v=e3d5fd2d', 'ab/wt.json?v=6da1d3f4'];
 const CORE = ['index.html', 'fb.js', 'live.js', 'lig.js', 'manifest.webmanifest',
   'icons/tilo-192.png', 'icons/tilo-512.png', 'icons/tilo-180.png', 'img/kapak.webp',
