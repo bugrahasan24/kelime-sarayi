@@ -11,22 +11,22 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        n: [0,1,2,3,4,5,6,7]
+        n: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: |
           sudo apt-get install -y -q ffmpeg >/dev/null
-          pip install -q kokoro-onnx==0.7.0 onnxruntime openvino numpy
+          pip install -q kokoro-onnx==0.7.0 onnxruntime openvino numpy onnx
           B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
           curl -sSfL -o kokoro.onnx $B/kokoro-v1.0.onnx
           curl -sSfL -o voices.bin $B/voices-v1.0.bin
           echo "7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5  kokoro.onnx" | sha256sum -c
           echo "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d  voices.bin" | sha256sum -c
-      - run: PYTHONPATH=kayit python kayit/ham.py ${{ matrix.n }}
+      - run: python kayit/sure.py && python kayit/kisa.py ${{ matrix.n }}
       - run: |
           mkdir /tmp/c && cp cikti/* /tmp/c/ && cd /tmp/c && git init -q -b c
           git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
           git add . && git commit -q -m "ses ${{ matrix.n }}"
-          for i in 1 2 3 4 5; do git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" c:refs/heads/ses-ham-${{ matrix.n }} && break; sleep $((i*5)); done
+          for i in 1 2 3 4 5; do git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" c:refs/heads/ses-kisa-${{ matrix.n }} && break; sleep $((i*5)); done
