@@ -6,7 +6,7 @@ on:
     paths: ['tilo-sunucu/**', '.github/workflows/tilo.yml']
   workflow_dispatch:
     inputs:
-      modeller: { description: 'Karşılaştırılacak modeller (g,q,l,z)', required: false, default: '' }
+      cok: { description: 'Uzun deneme için 1', required: false, default: '' }
 permissions:
   contents: read
 concurrency:
@@ -26,5 +26,5 @@ jobs:
           npx --yes wrangler@4.177.0 deploy 2>&1 | tee /tmp/w.txt; test ${PIPESTATUS[0]} -eq 0
           echo "ADRES=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' /tmp/w.txt | head -1)" >> "$GITHUB_ENV"
       - working-directory: tilo-sunucu
-        env: { M: "${{ inputs.modeller }}" }
+        env: { M: "${{ inputs.cok }}" }
         run: node deneme/dene.mjs "$ADRES" "$M"
