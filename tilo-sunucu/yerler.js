@@ -1,0 +1,9 @@
+// Tilo aramada nerede: uygulamadaki 08f_ara1.js ile aynı
+export default {
+ "kafe": "I’m at a small café in the city. I’m sitting at a table and drinking hot chocolate. There is a coffee machine behind me, and there are fresh cakes, too. They smell so good! I’m here with my mum. She is getting a coffee. I finished my homework, so we came here for something sweet. I’m having hot chocolate and a piece of cake.",
+ "okul": "I’m at school. I’m standing in the corridor. I’m having a break between two lessons. You can see our lockers, the classroom doors and a big window. My classmates are outside, so I’m alone in the corridor. I have lessons today. English is next! I had a cheese sandwich at lunch.",
+ "sehir": "I’m in the city centre, between the tall buildings. I’m taking a walk and looking at the skyscrapers. You can see skyscrapers, some trees and a long street behind me. I’m with my dad. He is waiting next to me. We’re on the way to a bookshop. I ate a pretzel on the way here.",
+ "ev": "I’m at home, in the living room. I’m relaxing at home. I was reading a book before you called. You can see our sofa, a lamp, a big plant and a lot of books. My mum and dad are in the kitchen, and my little brother is sleeping. I live here! We’re having a quiet day at home. We had soup and bread for dinner.",
+ "is": "I’m at my mum’s office. I’m visiting her today. I’m waiting for my mum and drawing a picture. You can see desks, computers and a big glass meeting room. My mum is in a meeting, so I’m waiting here. My mum works here, and we’re going home together later. I had an apple and some biscuits.",
+ "park": "I’m in the park near our home. I’m taking a walk and listening to the birds. You can see big trees, flowers, a bench and a small lake. I came with my little brother. He is playing near the lake with my dad. The weather is so nice, so we came here to play. We had a little picnic with sandwiches and fruit."
+};

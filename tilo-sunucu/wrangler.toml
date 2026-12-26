@@ -1,0 +1,19 @@
+name = "tilotalk"
+main = "sunucu.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[observability]
+enabled = false
+
+[ai]
+binding = "AI"
+
+[[durable_objects.bindings]]
+name = "SAYAC"
+class_name = "Sayac"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Sayac"]

@@ -1,0 +1,30 @@
+# Tilo'nun konuşma sunucusunu (tilo-sunucu/) Cloudflare'e yükler ve dener.
+name: Tilo sunucusu
+on:
+  push:
+    branches: [main]
+    paths: ['tilo-sunucu/**', '.github/workflows/tilo.yml']
+  workflow_dispatch:
+    inputs:
+      modeller: { description: 'Karşılaştırılacak modeller (g,q,l,z)', required: false, default: '' }
+permissions:
+  contents: read
+concurrency:
+  group: tilo
+jobs:
+  yukle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tilo-sunucu, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - working-directory: tilo-sunucu
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}", WRANGLER_SEND_METRICS: "false" }
+        run: |
+          npx --yes wrangler@4.177.0 deploy 2>&1 | tee /tmp/w.txt; test ${PIPESTATUS[0]} -eq 0
+          echo "ADRES=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' /tmp/w.txt | head -1)" >> "$GITHUB_ENV"
+      - working-directory: tilo-sunucu
+        env: { M: "${{ inputs.modeller }}" }
+        run: node deneme/dene.mjs "$ADRES" "$M"
