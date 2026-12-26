@@ -249,7 +249,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
     }, NEXT);
   }
 
-  // Çevrimiçi oyunların kendi XP’si vardır, level ve lige eklenmez. Cevapların XP’si oyun bitince, sonucun XP’si herkes bitirince gelir.
+  // Çevrimiçi oyunun XP’si öbür oyunlar gibi level ve lige eklenir. Yarışın XP’si oyun bitince, sonucun XP’si herkes bitirince gelir.
   function award() {
     if (R.awarded) return; R.awarded = true;
     R.xr = null; R.solo = R.players.length < 2;
@@ -271,9 +271,9 @@ export function createLive({ db, KS, getUser, openLogin }) {
   function settle(r) {
     const o = outcome(r);
     if (!o.fin || !r.xr || r.settled) return o;
-    r.settled = true;
-    try { if (o.won) KS.stat('win'); KS.onl.bonus(r.xr, o.n, o.t); } catch (e) {}
-    if (late === r) { unsub(r); late = null; KS.toast(`Yarış bitti: ${o.n ? `${o.t} · +${o.n} XP` : 'bu kez geçemedin'}`); }
+    r.settled = true; let g = 0;
+    try { if (o.won) KS.stat('win'); g = KS.onl.bonus(r.xr, o.n, o.t); } catch (e) {}
+    if (late === r) { unsub(r); late = null; KS.toast(`Yarış bitti: ${o.n ? o.t + (g ? ` · +${g} XP` : '') : 'bu kez geçemedin'}`); }
     return o;
   }
   const xpCard = () => { try { return R.solo || R.xr ? KS.onl.html(R.xr) : ''; } catch (e) { return ''; } };
@@ -506,7 +506,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
       const tps = C.mode === 'gramer' ? KS.GR().filter(t => t.lv === cl) : [];
       const mins = Math.round(C.n * QTS[C.mode] / 2 / 60000) || 1;
       return `${head('Yarışma odası')}<div class="card" style="text-align:center">${KS.mas('cheer', '')}<h2 style="font-size:calc(21px*var(--fz,1));font-weight:900;margin-top:6px">Arkadaşlarınla yarış</h2>
-<p class="muted" style="margin:6px 0 4px">Oda kur, bağlantıyı paylaş; 10 kişiye kadar aynı anda aynı soruları çözün. Doğru ve hızlı cevap daha çok XP getirir.</p>
+<p class="muted" style="margin:6px 0 4px">Oda kur, bağlantıyı paylaş; 10 kişiye kadar aynı anda aynı soruları çözün. Doğru ve hızlı cevaplayan öne geçer.</p>
 ${lab('Oyun türü')}<div class="chips" style="justify-content:center;margin:0">${MODES.map(([k, n]) => chip('lvmode', k, k === C.mode, n)).join('')}</div>
 ${lab('Seviye')}<div class="chips" style="justify-content:center;margin:0">${KS.L6.map(l => chip('lvlvl', l, l === cl, l)).join('')}</div>
 ${C.mode === 'gramer' ? `${lab('Dil bilgisi konusu')}<div class="chips" style="justify-content:center;margin:0;padding:2px 0 6px;flex-wrap:wrap;max-height:260px;overflow-y:auto">${chip('lvtopic', '', !C.topic, 'Karışık')}${tps.map(t => chip('lvtopic', t.id, t.id === C.topic, esc(plainT(t.t)))).join('')}</div>
@@ -612,7 +612,7 @@ ${xpCard()}
   function pending() {
     const c = sessionStorage.getItem('tt_oda');
     if (!c || !KS.S || !KS.S.onb || !KS.izin) return;
-    if (closed('canli')) { sessionStorage.removeItem('tt_oda'); return; } // sayfa zaten Pro bilgisini gösteriyor
+    if (closed('canli') || KS.onOn && !KS.onOn()) { sessionStorage.removeItem('tt_oda'); return; } // sayfa zaten Pro bilgisini gösteriyor
     if (!me()) { if (!pending.asked) { pending.asked = 1; KS.toast('Odaya katılmak için önce giriş yap'); openLogin(); } return; }
     sessionStorage.removeItem('tt_oda');
     join(c);
