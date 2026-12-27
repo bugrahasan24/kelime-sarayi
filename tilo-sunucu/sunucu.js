@@ -89,8 +89,11 @@ export class Sayac extends DurableObject {
 // ses → yazı; hiçbir şey duyulmadıysa boş
 async function duy(q, gec, env, say) {
   const son = [...gec].reverse().find(x => Array.isArray(x) && x[0]);
-  const r = await env.AI.run(SES, { audio: q.ses, task: 'transcribe', language: 'en', vad_filter: true, beam_size: 1, condition_on_previous_text: false, initial_prompt: 'A Turkish learner of English talks with Tilo the fox. ' + kisa(son && son[1], 200) });
-  say.n += harc(Math.max(1, q.ses.length * .75 / 32000), 0, 0);
+  const bir = () => { say.n += harc(Math.max(1, q.ses.length * .75 / 32000), 0, 0); return env.AI.run(SES, { audio: q.ses, task: 'transcribe', language: 'en', vad_filter: true, beam_size: 1, condition_on_previous_text: false, initial_prompt: 'A Turkish learner of English talks with Tilo the fox. ' + kisa(son && son[1], 200) }); };
+  // bazen saniyelerce takılıyor: 2 saniyede gelmezse bir kez daha sorulur, ilk gelen kalır
+  const a = bir(); a.catch(() => {});
+  let r = await Promise.race([a, new Promise(ok => setTimeout(() => ok(null), 2000))]).catch(() => null);
+  if (!r) { const b = bir(); b.catch(() => {}); r = await Promise.any([a, b]).catch(e => { throw e.errors ? e.errors[0] : e; }); }
   const me = kisa(r?.text ?? r?.transcription_info?.text, 400);
   return /[a-zçğıöşü0-9]/i.test(me) ? me : '';
 }
