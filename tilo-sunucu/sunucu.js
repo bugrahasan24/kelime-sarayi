@@ -87,7 +87,7 @@ export class Sayac extends DurableObject {
 }
 
 async function konus(q, env, say) {
-  const t0 = Date.now(), lv = LV[q.lv] ? q.lv : 'A2', gec = Array.isArray(q.gec) ? q.q.gec.slice(-20) : [];
+  const t0 = Date.now(), lv = LV[q.lv] ? q.lv : 'A2', gec = Array.isArray(q.gec) ? q.gec.slice(-20) : [];
   let me = kisa(q.me, 400), t1 = 0;
   if (typeof q.ses === 'string' && q.ses.length > 400) {
     const son = [...gec].reverse().find(x => Array.isArray(x) && x[0]);
