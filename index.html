@@ -98,13 +98,14 @@ input,textarea{font:inherit;color:var(--ink)}
 .dkt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;height:52px;color:var(--mut);-webkit-touch-callout:none}
 .dki{display:grid;place-items:center;width:44px;height:36px;transition:transform .2s ease}.dki .i{width:29px;height:29px}
 .dkt:active .dki{transform:scale(.9)}
-/* the coloured row lies still over the grey one, drawing upon drawing; only the opening it is seen through moves. So nothing can shift */
-.dkz{--zg:0px;position:absolute;z-index:2;inset:0;background:var(--dkw);clip-path:inset(5px 100% 5px 5px round 26px);transition:clip-path .36s cubic-bezier(.25,1,.35,1),opacity .2s,background .25s;pointer-events:none;font-style:normal}
-.dkc{position:absolute;inset:5px;display:grid;grid-template-columns:repeat(var(--dn,5),minmax(0,1fr))}
+/* a coloured ground (dkz) slides below the drawings; the drawings stay where they are and only change from grey to colour. Nothing but place and opacity is moved: the phone does that without painting anew */
+.dkz{position:absolute;z-index:0;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/var(--dn,5));border-radius:26px;background:var(--dkw);will-change:transform;transition:transform .34s cubic-bezier(.25,1,.35,1),opacity .2s;pointer-events:none;font-style:normal}
+.dkc{position:absolute;z-index:2;inset:5px;display:grid;grid-template-columns:repeat(var(--dn,5),minmax(0,1fr));pointer-events:none}
+.dkc .dkt{opacity:0}.dkc .dkt,.dock>.dkt .dki{transition:opacity .2s ease,transform .2s ease}
 .dkc .dkt{color:var(--co)}:root[data-theme=night] .dkc .dkt{color:#ff9a8d}.df9{fill:none;stroke:currentColor;stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}.df9 .f{fill:currentColor}.df9 .w{fill:none;stroke:var(--dkw)}.df9 .wd{fill:var(--dkw);stroke:none}.dki .df9{stroke-width:1.850}.df9 .wv{stroke-width:1.600}.df9 .k{stroke-width:1.500}.df9 .h{fill:none;stroke:var(--dkw);stroke-width:5}.o9 .h{stroke:var(--dkc);fill:var(--dkc)}.df9 .pg{opacity:0;fill:currentColor;stroke:var(--dkw);stroke-width:1.200}.o9 .f{fill:none}.o9 .w{stroke:currentColor}.o9 .wd{fill:currentColor}
-/* under the finger: the window is a little larger and is moved with it, without any transition of its own */
-.dock.dg .dkz{--zg:2px;transition:none}
-.dock.nw .dkz{transition:none}.dock.no .dkz{opacity:0}.dock.open::before{opacity:0}
+/* under the finger: the ground is moved with it, without any transition of its own */
+.dock.dg :is(.dkz,.dkc .dkt,.dkt .dki){transition:none}
+.dock.nw :is(.dkz,.dkc .dkt,.dkt .dki){transition:none}.dock.no .dkz{opacity:0}.dock.open::before{opacity:0}
 /* Pro */
 .dkp{color:#7a4be0;font-weight:900;gap:1px}:root[data-theme=night] .dkp{color:#b99bff}.dkp .dki{width:35px;height:35px;border-radius:50%;color:#fff;background:linear-gradient(160deg,#b08cff,#7c4df0 50%,#c04fc4);box-shadow:inset 0 1.500px 0 rgb(255 255 255/.4),inset 0 -2px 4px rgb(60 20 150/.3),0 4px 9px -3px rgb(90 40 190/.6)}
 .dkp .dki .i{width:20px;height:20px;stroke-width:2.200}.dkc .dkp{color:#7a4be0!important}:root[data-theme=night] .dkc .dkp{color:#c9b2ff!important}.dock.vp{--dkw:color-mix(in srgb,#8a5cf5 17%,var(--dkc))}
@@ -684,7 +685,7 @@ html.imm main{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:c
 .hero9 .ltsw button[aria-pressed=true]{background:#fff;color:var(--hc);box-shadow:0 3px 0 rgb(0 0 0/.12)}
 .hero9 .htx{min-height:130px;padding-right:120px}
 /* the shared frame of the clothes leaves room for hats above and wings at the sides: 147px shows Tilo as big as 128px did before */
-.hero9 .htilo{position:absolute;right:-29px;top:-22px;width:183px;height:196px;object-fit:fill;pointer-events:none;animation:tbob 3.4s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgb(0 0 0/.18))}
+.hero9 .htilo{position:absolute;right:-29px;top:-22px;width:183px;height:196px;object-fit:fill;pointer-events:none}.pgs.on .htilo{animation:tbob 3.4s ease-in-out infinite}.pgv.mv .htilo{animation-play-state:paused}
 .hero9 .htb{position:absolute;right:0;top:-8px;width:128px;height:166px;border-radius:40px;-webkit-tap-highlight-color:transparent}.hero9 .htb:active{background:none}
 .hero9 .lbl{color:rgb(255 255 255/.88);margin-top:4px}
 .hero9 h2{font-size:calc(23px*var(--fz,1));font-weight:900;margin:2px 0 0;line-height:1.2;letter-spacing:-.2px}
@@ -2502,22 +2503,26 @@ html:has(.arV),html:has(.arV) body{overflow:hidden;overscroll-behavior:none}.arV
 .prf .dock::before{background:linear-gradient(transparent,rgb(22 18 28/.82) 55%,#16121c)}
 @media(max-height:600px){.pqo .pqa{padding:30px 0 8px}.pqo .pqk{--u:calc(var(--ah,100vh)*.33/350)}.pqg{grid-auto-rows:minmax(78px,1fr)}}
 
-/* ---------- the lesson card fills the screen: from edge to edge, from the top bar to the bottom; the row of levels lies on it, the bottom bar floats over its foot ---------- */
-.hm main{padding-top:0}.hm .dock::before{display:none}
-.hm .lvrow{z-index:3;margin:10px 0 0;box-shadow:0 6px 18px -8px rgb(0 0 0/.45)}
-.pgv[data-p=lv]{margin:-70px -16px -34px;padding:0 0 34px}
-.pgs>.hero9{--fh:calc(100dvh - var(--tb) - env(safe-area-inset-top) - 8px);min-height:var(--fh);display:flex;flex-direction:column;border-radius:0 0 30px 30px;padding:84px 18px calc(var(--dks) + 16px);box-shadow:none}
-.pgs>.hero9>*{flex:none}.pgs>.hero9 .htx{flex:1 1 auto;min-height:clamp(120px,24vh,230px);padding-right:0}
-.pgs>.hero9 .htx :is(h2,.sub,.lbl){position:relative;z-index:1;max-width:64%}
-.pgs>.hero9 .htilo{top:auto;bottom:-4px;right:-26px;width:auto;height:min(96%,300px,calc(72*var(--vw)));aspect-ratio:183/196}
-.pgs>.hero9 .htb{top:auto;bottom:0;right:0;width:min(52%,205px);height:min(86%,268px,calc(64*var(--vw)))}
-.hrs{margin-top:18px}.pgv+.indc{margin-top:16px}
-@media(min-width:561px){.pgs>.hero9{border-radius:0 0 30px 30px}}
-@media(max-height:700px){.pgs>.hero9 .htx{min-height:118px}.hm .lvrow{margin-top:7px}.pgv[data-p=lv]{margin-top:-67px}.pgs>.hero9{padding:72px 16px calc(var(--dks) + 10px)}}
-@media(max-height:600px){.hm .lvrow button{height:42px}.pgv[data-p=lv]{margin-top:-57px}.pgs>.hero9{padding-top:60px}.pgs>.hero9 .htx{min-height:92px}}
+/* ---------- the lesson card: a card with round corners that ends above the bottom bar, a little air on all four sides. The row of levels waits behind the top bar (lvRow) ---------- */
+.hm main{padding-top:0}
+.pgv[data-p=lv]{margin:0 -16px -34px;padding:10px 10px 34px}
+.pgs>.hero9{--fh:calc(100dvh - var(--tb) - env(safe-area-inset-top) - var(--dks) - 20px);min-height:var(--fh);display:flex;flex-direction:column;border-radius:30px;padding:16px 18px 18px;box-shadow:none}
+.pgs>.hero9>*{flex:none}.pgs>.hero9 .htx{flex:1 1 auto;min-height:128px;padding-right:0}
+.pgs>.hero9 .htx :is(h2,.sub,.lbl){position:relative;z-index:1;max-width:62%}
+.pgs>.hero9 .htilo{top:auto;bottom:0;right:-10px;width:auto;height:min(90%,240px,calc(60*var(--vw)));aspect-ratio:183/196}
+.pgs>.hero9 .htb{top:auto;bottom:0;right:0;width:min(50%,190px);height:min(86%,226px,calc(56*var(--vw)))}
+.hero9 .hhb{display:flex;align-items:center;gap:10px;flex:1;min-width:0;padding:0;color:inherit;text-align:left}
+.hrs{margin-top:22px}.pgv+.indc{margin-top:22px}
+.hm .lvrow{position:absolute;z-index:3;left:2px;right:2px;top:18px;margin:0;box-shadow:0 8px 20px -10px rgb(0 0 0/.5);transform:translate3d(0,-100px,0);visibility:hidden;transition:transform .3s cubic-bezier(.25,.9,.3,1),visibility 0s .3s}
+.lvo.hm .lvrow{transform:none;visibility:visible;transition-delay:0s}
+.pgs>.hero9 .hh{transition:opacity .18s ease}.lvo .pgs>.hero9 .hh{opacity:0;pointer-events:none}
+/* on a landscape everything on the card is written in one dark tone of that landscape, not in the colour of the level: the two do not mix. The levels keep their colours in the row of levels */
+:root[data-vk="1"] .hero9{--hc:#33456f;--hg:#4b5f8c}:root[data-vk="2"] .hero9{--hc:#14568f;--hg:#1f6fb0}:root[data-vk="3"] .hero9{--hc:#6d4a20;--hg:#8d6a3c}:root[data-vk="4"] .hero9{--hc:#5d2558;--hg:#6d2f63}:root[data-vk="5"] .hero9{--hc:#1f3566;--hg:#16264d}
+@media(max-height:700px){.pgs>.hero9{padding:12px 16px 14px}.pgs>.hero9 .htx{min-height:104px}.hm .lvrow{top:14px}}
+@media(max-height:600px){.hm .lvrow button{height:44px}.pgs>.hero9{padding:10px 14px 12px}.pgs>.hero9 .htx{min-height:84px}}
 /* without a connection: one thin line below the top bar */
 .cvd9{position:absolute;left:0;right:0;top:100%;height:20px;display:grid;place-items:center;background:#4a4550;color:#fff;font-size:calc(12px*var(--fz,1));font-weight:800;line-height:1;letter-spacing:.1px}
-.hm.cvd main{padding-top:20px}.cvd main{padding-top:26px}.hm.cvd .pgs>.hero9{--fh:calc(100dvh - var(--tb) - env(safe-area-inset-top) - 28px)}
+.hm.cvd main{padding-top:20px}.cvd main{padding-top:26px}.hm.cvd .pgs>.hero9{--fh:calc(100dvh - var(--tb) - env(safe-area-inset-top) - var(--dks) - 40px)}
 
 </style>
 </head>
@@ -4475,13 +4480,13 @@ function kbGo(to){const e=$('#dock .dkc .n-kitaplar');if(!e)return;const put=()=
 const dkIc=(id,i,f)=>DKN[id]!=null?`<svg class="i df9 n-${id}${f?'':' o9'}" viewBox="0 0 24 24" aria-hidden="true">${id==='kitaplar'?kbDraw(f?KBT:0,f):DKN[id]}</svg>`:f&&DKI[i]?`<svg class="i df9" viewBox="0 0 24 24" aria-hidden="true">${DKI[i]}</svg>`:ic(i);
 function dkTab(id,f){const i=nvTx(id)[1];return `<i class="dki">${dkIc(id,i,f)}${gtOff(id)||id==='ara'&&need('ara')?`<em class="dkl">${ic('lock')}</em>`:''}</i>`}
 const dkNm=id=>nvTx(id)[0]+(gtOff(id)?`, Level ${GTL[id]} olunca açılır`:id==='ara'&&need('ara')?', Pro’da':'');
-/* A capsule that floats over the page. Behind the chosen page lies a window (dkz) with the whole row once more, in colour and with filled drawings (dkc); it slides to the
+/* A capsule that floats over the page. Behind the chosen page lies a coloured ground (dkz), over the row the same row once more in colour (dkc), of which only the chosen one is seen; the ground slides to the
    page that is chosen, or goes with the finger. The row is only built anew when other entries stand in it, otherwise the window could not slide */
 function renderDock(){const d=$('#dock');if(!d)return;const k=dkKey(),{fr,b,l}=nvNow(),on=CUR==='ayarlar'||CUR==='sahip'?'ayarlar':TBG[CUR]||'',h=document.documentElement.classList,mo=l.includes(on)&&!b.includes(on);DKF=k;
  h.toggle('hm',CUR==='home');h.toggle('prf',fr&&CUR==='pro');h.toggle('full',CUR==='seri'||CUR==='indir');dkMore(0);
  const pc=id=>id==='pro'&&fr?' dkp':'';
  if(DKT!==k||!d.firstChild){DKT=k;d.style.setProperty('--dn',b.length);
-  d.innerHTML=`<i class="dkz" aria-hidden="true"><span class="dkc">${b.map(id=>`<span class="dkt${pc(id)}">${dkTab(id,1)}</span>`).join('')}</span></i>`+b.map(id=>{const x=`class="dkt${pc(id)}" data-n="${id}"`,t=dkTab(id);
+  d.innerHTML=`<i class="dkz" aria-hidden="true"></i><span class="dkc" aria-hidden="true">${b.map(id=>`<span class="dkt${pc(id)}">${dkTab(id,1)}</span>`).join('')}</span>`+b.map(id=>{const x=`class="dkt${pc(id)}" data-n="${id}"`,t=dkTab(id);
    return id==='more'?`<button ${x} id="dkn" data-act="dkmore" aria-expanded="false" aria-controls="dkm" aria-label="${l.map(y=>nvTx(y)[0]).join(', ')}">${t}</button>`:id==='seviye'?`<button ${x} data-act="plcs" aria-label="${dkNm(id)}">${t}</button>`:`<a href="#${id}" ${x} aria-label="${dkNm(id)}">${t}</a>`}).join('')
    +(l.length?`<div class="dkm" id="dkm" hidden>${l.map(id=>{const[n,i,t]=nvTx(id),x=`<span class="ti ${t}">${ic(i)}</span><span>${n}</span>${gtOff(id)?`<small class="dkg">${ic('lock')}Level ${GTL[id]}</small>`:id==='ara'&&need('ara')?`<small class="dkg">${ic('lock')}Pro</small>`:''}`;return id==='seviye'?`<button data-act="plcs">${x}</button>`:`<a href="#${id}" data-n="${id}">${x}</a>`}).join('')}</div>`:'');d.classList.add('nw')}
  for(const e of d.querySelectorAll('[data-n]')){const o=e.dataset.n==='more'?mo:e.dataset.n===on;e.classList.toggle('on',o);if(o&&e.dataset.n!=='more')e.setAttribute('aria-current','page');else e.removeAttribute('aria-current')}
@@ -4489,8 +4494,8 @@ function renderDock(){const d=$('#dock');if(!d)return;const k=dkKey(),{fr,b,l}=n
 /* where the window stands: a number of a button, also between two of them; -1 = the page that is open (none of them: the window is not there) */
 const dkTs=()=>[...$('#dock').children].filter(x=>x.classList.contains('dkt'));
 /* moved directly, without a variable that would make the whole bar be worked out again for every step of the finger */
-function dkPos(d,n,k){const z=d.firstChild;if(!z||!z.firstChild)return;const w=x=>`calc(5px + (100% - 10px)*${(x/n).toFixed(5)} - var(--zg))`;z.style.clipPath=`inset(calc(5px - var(--zg)) ${w(n-1-k)} calc(5px - var(--zg)) ${w(k)} round 26px)`}
-function dkSet(k){const d=$('#dock'),a=dkTs(),o=a.findIndex(x=>x.classList.contains('on'));if(k<0)k=o;d.classList.toggle('no',k<0);if(k<0)return;dkPos(d,a.length,k);const t=a[Math.round(k)];d.classList.toggle('vp',!!t&&t.classList.contains('dkp'))}
+function dkPos(d,n,k){const z=d.firstChild,c=z&&z.nextSibling;if(!c)return;if(k>=0)z.style.transform=`translate3d(${(k*100).toFixed(2)}%,0,0)`;const a=dkTs();[...c.children].forEach((e,i)=>{const o=k<0?0:Math.max(0,1-Math.abs(k-i));e.style.opacity=o;const g=a[i]&&a[i].firstChild;if(g)g.style.opacity=1-o})}
+function dkSet(k){const d=$('#dock'),a=dkTs(),o=a.findIndex(x=>x.classList.contains('on'));if(k<0)k=o;d.classList.toggle('no',k<0);dkPos(d,a.length,k);if(k<0)return;const t=a[Math.round(k)];d.classList.toggle('vp',!!t&&t.classList.contains('dkp'))}
 /* the finger goes along the bar: the window follows it, the page stays; the page under the finger opens when it leaves. Away from the bar nothing is opened */
 let DKD=null;
 /* measured once, when the finger comes down */
@@ -4505,7 +4510,7 @@ function dkDraw(){const q=DKD,d=$('#dock');if(!q||!q.on||q.f)return;const t=Math
  const up=no=>{const q=DKD;DKD=null;if(!q)return;if(!q.on){if(q.pv===1&&!no)tapBack(q.el,Date.now()-q.t);return}d.classList.remove('dg');if(q.rf)cancelAnimationFrame(q.rf);const t=no||q.f?null:dkTs()[q.k];if(!t)return dkSet(-1);dkSet(q.k);if(t.classList.contains('on')&&t.dataset.n!=='more')return;/* the window comes to rest first, then the page is built */setTimeout(()=>t.click(),RM?0:90)};
  d.addEventListener('touchend',()=>up(0),{passive:true});d.addEventListener('touchcancel',()=>up(1),{passive:true})}
 /* every page of the bar answers a tap with a movement of its own: the house hops, the crown is thrown, the controller is shaken, the book opens (kbGo), the voice in the bubble swings, the cards fan out */
-$('#dock').addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.dkt');if(!t||RM)return;const a=dkTs(),k=a.indexOf(t),z=$('#dock').firstChild,l=[t,z&&z.firstChild&&z.firstChild.children[k]].filter(Boolean);for(const x of l)x.classList.remove('an');t.offsetWidth;for(const x of l)x.classList.add('an');clearTimeout(t._an);t._an=setTimeout(()=>l.forEach(x=>x.classList.remove('an')),950)},true);
+$('#dock').addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.dkt');if(!t||RM)return;const a=dkTs(),k=a.indexOf(t),z=$('#dock .dkc'),l=[t,z&&z.children[k]].filter(Boolean);for(const x of l)x.classList.remove('an');t.offsetWidth;for(const x of l)x.classList.add('an');clearTimeout(t._an);t._an=setTimeout(()=>l.forEach(x=>x.classList.remove('an')),950)},true);
 /* the list rises from the bar over the whole width, as high as its rows; a tap anywhere else or a finger down puts it away */
 const dkOpen=()=>{const m=$('#dkm');return!!m&&!m.hidden};let DKY=null;
 function dkMore(v){const m=$('#dkm'),n=$('#dkn'),b=$('#dkb');if(b&&!v)b.remove();if(!m||m.hidden!==!!v)return;m.hidden=!v;m.style.cssText='';n.setAttribute('aria-expanded',String(!!v));$('#dock').classList.toggle('open',!!v);dkSet(v?dkTs().indexOf(n):-1);
@@ -6143,7 +6148,7 @@ function hero9(){const t=ltype(),l=curLevel(),lk=!lvUnlocked(l);
  const extra=t==='kelime'?`${fmt(lvKnown(l))} kelime`:t==='cumle'?`${PH?fmt(PH.p.filter((p,k)=>p[3]===l&&S.ph[k]).length):0} cümle`:'';
  /* the buttons look the same for everybody: a lock on what is closed, no other sign of Pro on the card */
  return `<section class="hero9" data-l="${l}">
- <div class="hh"><span class="hcr">${lvImg(l,'pop')}</span><span class="grow"><b class="hlv">${l} · ${LVN[l]}</b><small>${LVE[l]}${pl?'':lk?' · kilitli':''}</small></span>${pl?'<span class="pr9">PRO</span>':''}</div>
+ <div class="hh"><button class="hhb" data-act="lvbar" aria-label="${l} ${LVN[l]}: seviye seç"><span class="hcr">${lvImg(l,'pop')}</span><span class="grow"><b class="hlv">${l} · ${LVN[l]}</b><small>${LVE[l]}${pl?'':lk?' · kilitli':''}</small></span></button>${pl?'<span class="pr9">PRO</span>':''}</div>
  <div class="ltsw" role="group" aria-label="Ders türü">${LTY.map(([k,nm,icn])=>{const pk=proT(k),dn=!lk&&!pk&&ltAll(k,l);return `<button data-act="ltsw" data-v="${k}" aria-pressed="${!lk&&k===t}" class="${lk||pk?'lk':dn?'dn':''}"${lk?` disabled aria-label="${nm} (kilitli)"`:pk?` aria-label="${nm} (Pro)"`:dn?` aria-label="${nm}: tamamlandı"`:''}>${ic(lk||pk?'lock':dn?'check':icn)}${nm}</button>`}).join('')}</div>
  <div class="htx"><img class="htilo" src="img/tilo-${tiloOf()}.webp" alt="" decoding="sync" draggable="false">${shown('dolap')?'<button class="htb" data-act="go" data-h="dolap" aria-label="Tilo’nun dolabını aç"></button>':''}<div class="lbl">${pl?'Pro ile açılır':lk?'Bu seviye kilitli':done>=n?`${LTY.find(x=>x[0]===t)[1]} dersleri tamamlandı`:st?ltRe(t,l,j)?'Pekiştirildi':'Tamamlandı':(j===lsNx(t,l)?'Sıradaki ':'Seçtiğin ')+unit}</div>
  <h2>${esc(ltTitle(t,l,j))}</h2><div class="sub">${esc(ltSub(t,l,j))}</div></div>
@@ -6152,7 +6157,7 @@ function hero9(){const t=ltype(),l=curLevel(),lk=!lvUnlocked(l);
 function home(){const t=ltype(),l=curLevel();
  if(t==='cumle'&&(!PH||!DL))needData().then(()=>{if(CUR!=='home')return;/* now it is known whether something is left there */if(!HTU)tabHome();else if(HTU===1)S.ui.lt=ltKeep(curLevel());refreshView()}).catch(()=>{});
  const lvrow=`<div class="lvrow" data-pr="lv" role="group" aria-label="Seviye seç">${L6.map(x=>{const u=lvUnlocked(x);return `<button data-act="lvl" data-l="${x}" aria-pressed="${x===l}" aria-label="${x} ${LVN[x]}${u?'':proLv(x)?' (Pro)':' (kilitli)'}" class="${u?'':'lk'}${proLv(x)?' pv9':''}" style="--lc:var(--${x})">${proLv(x)?'<em>PRO</em>':''}<b>${x}</b>${u?`<i><u style="width:${lesN(x)?Math.round(lesCount(x)/lesN(x)*100):0}%"></u></i>`:ic('lock')}</button>`}).join('')}${pgWin('lv',2,L6.map(x=>`<span><b>${x}</b>${lvUnlocked(x)?`<i><u style="width:${lesN(x)?Math.round(lesCount(x)/lesN(x)*100):0}%"></u></i>`:ic('lock')}</span>`).join(''))}</div>`;
- /* the card fills the screen, the row of levels lies on it */return lvrow+pgHost('lv')+indCard()+`<div class="hrs">${hrest()}</div>`}
+ /* the row of levels waits behind the top bar (lvRow) */return lvrow+pgHost('lv')+indCard()+`<div class="hrs">${hrest()}</div>`}
 /* all that stands below the card */
 function hrest(){return sesCard()+questCard()+pracBox()+topicCard()+proBan()+phCard()+bookCard()}
 /* where the learner stands: five numbers with the chosen lesson in the middle. Filled = finished, a ring = still to come. A tap goes there. The next lesson to do (t) keeps its
@@ -6277,7 +6282,7 @@ const pgNth=(q,i)=>[...q.t.children].find(x=>+x.dataset.i===i);
 function pgFill(q,a,b){for(let i=Math.max(0,a);i<=Math.min(q.c.n-1,b);i++){let e=pgNth(q,i);if(e&&e.classList.contains('on')||q.ok&&q.ok.has(i))continue;if(q.ok)q.ok.add(i);const h=q.c.h(i);if(!e){e=document.createElement('div');e.className='pgs';e.dataset.i=i;e.style.setProperty('--i',i);e.inert=true;q.t.append(e)}if(e._h!==h){e.innerHTML=h;e._h=h;for(const m of e.querySelectorAll('img[loading]'))m.loading='eager'}}}
 function pgOf(k){const e=$(`.pgv[data-p="${k}"]`);if(!e)return null;if(PGR&&PGR.e===e)return PGR;const c=PGC[k],i=c.at();return{k,c,e,t:e.firstChild,r:pgRow(k),i,to:i,p:i}}
 /* the neighbours are made ready while nothing else happens */
-function pgIdle(){clearTimeout(PGI);PGI=setTimeout(()=>{if(PGR||PGT||document.hidden)return;for(const k in PGC)if(PGC[k].r===CUR){const q=pgOf(k);if(q){if(k==='lv'){const e=$('.hrs');if(e&&!e._h)e._h=hrest()}pgFill(q,k==='lv'?0:q.i-1,k==='lv'?5:q.i+1)}}},RM?0:260)}
+function pgIdle(){clearTimeout(PGI);PGI=setTimeout(()=>{if(PGR||PGT||document.hidden)return;for(const k in PGC)if(PGC[k].r===CUR){const q=pgOf(k);if(q){if(k==='lv'){const e=$('.hrs');if(e&&!e._h)e._h=hrest()}pgFill(q,q.i-1,q.i+1);/* what is further away is made when it is needed: every page is a large picture for the phone */if(k==='lv')for(const e of[...q.t.children])if(Math.abs(e.dataset.i-q.i)>1)e.remove()}}},RM?0:260)}
 /* the place where the row is seen at this moment */
 function pgNow(q){const m=new DOMMatrixReadOnly(getComputedStyle(q.t).transform);return q.wd?-m.m41/q.wd:q.p}
 function pgOpen(q){q.wd=q.t.offsetWidth+PGG;q.e.classList.add('mv');if(!q.h){q.h=[...q.t.children].find(x=>x.classList.contains('on')).offsetHeight;/* a long page that has been scrolled: the neighbour begins where the row of buttons ends */
@@ -6313,6 +6318,21 @@ function pgTo(k,i){if(PGC[k].r!==CUR)return false;const q=pgOf(k);if(!q||!q.t)re
   /* the nearer page wins; a quick stroke goes one page on, counted from the page the row was running to */const to=no?g.a:!fl?Math.round(q.p):(g.a-g.p0)*d>.02?g.a+d:d>0?Math.floor(q.p+.98):Math.ceil(q.p-.98);pgRun(q,Math.max(0,g.a-1,Math.min(q.c.n-1,g.a+1,to)),vv)};
  v.addEventListener('touchend',e=>up(0,e),{passive:true});v.addEventListener('touchcancel',e=>up(1,e),{passive:true});
  v.addEventListener('click',e=>{if(Date.now()-PGK<350&&!e.target.closest('[data-pr]')){e.stopPropagation();e.preventDefault();return}if(PGR&&!e.target.closest('[data-pr]'))pgFlush()},true)}
+/* ---------- the row of levels ----------
+   It waits behind the top bar. At the very top of the home page a finger that pulls down brings it out; whoever comes up from below, however fast, only arrives at the top, it takes
+   a second pull. It goes away as soon as the page is scrolled down. The badge of the level on the card opens it as well */
+let LVO=0,LVPT=null,LVW=0;
+function lvRow(o){LVO=o?1:0;document.documentElement.classList.toggle('lvo',!!LVO)}
+{const v=$('#view'),row=()=>$('.lvrow'),clr=e=>{if(e)e.style.transition=e.style.transform=e.style.visibility=''};
+ v.addEventListener('touchstart',e=>{LVPT=null;if(CUR!=='home'||LVO||e.touches.length>1||scTop()>0||PGR)return;const[x,y]=vxy(e.touches[0].clientX,e.touches[0].clientY);LVPT={x,y,on:0,l:y,t:e.timeStamp,v:0,k:0}},{passive:true});
+ v.addEventListener('touchmove',e=>{const g=LVPT;if(!g)return;const[x,y]=vxy(e.touches[0].clientX,e.touches[0].clientY),dx=x-g.x,dy=y-g.y;
+  if(!g.on){if(dy<=0||Math.abs(dx)>=dy){if(Math.hypot(dx,dy)>8)LVPT=null;return}if(e.cancelable)e.preventDefault();if(dy<7)return;g.on=1;g.e=row();PGT=null;if(!g.e){LVPT=null;return}g.e.style.transition='none';g.e.style.visibility='visible'}
+  if(e.cancelable)e.preventDefault();const dt=e.timeStamp-g.t;if(dt>0){g.v=.6*(y-g.l)/dt+.4*g.v;g.l=y;g.t=e.timeStamp}g.k=Math.max(0,Math.min(1,(dy-7)/84));g.e.style.transform=`translate3d(0,${((g.k-1)*100).toFixed(1)}px,0)`},{passive:false});
+ const up=()=>{const g=LVPT;LVPT=null;if(!g||!g.on)return;PGK=Date.now();if(g.k>.35||g.v>.35)lvRow(1);g.e.offsetWidth;clr(g.e)};
+ v.addEventListener('touchend',up,{passive:true});v.addEventListener('touchcancel',up,{passive:true});
+ document.addEventListener('scroll',e=>{if(e.target!==document&&e.target.id!=='scr')return;if(scTop()>0)LVW=Date.now();if(LVO&&scTop()>6)lvRow(0)},{passive:true,capture:true});
+ /* a mouse wheel: the turn that arrives at the top does not count, only a new one */
+ v.addEventListener('wheel',e=>{const n=Date.now();if(CUR==='home'&&!LVO&&e.deltaY<0&&scTop()<=0&&n-LVW>320)lvRow(1);LVW=n},{passive:true})}
 
 /* ---------- the week in short ----------
    S.hf = {w: its Monday, and what the counters of hfNow() said when it began}. The window comes once, on Sunday, before the first lesson of the day.
@@ -9125,7 +9145,7 @@ function proHold(a,run){const c=cfg().pop,g=G;if(!g||g.po9||!PRGO.has(a)||!c.on|
  proSheet(n?prEndK():'');SHN=()=>{if(G===g)run()};return true}
 /* reading is a quest only while there is a book left to read */
 const readOk=()=>{if(dqToday().c.read>0)return true;const all=isPro()||!cfg().p.kitap,dn=Object.keys(S.books).filter(id=>S.books[id]&&S.books[id].d&&(all||cfg().bk.includes(id))).length;return dn<(all?BKT:cfg().bk.length)};
-const VER='97';
+const VER='98';
 
 /* ---------- the four screens of the offer ----------
    City: opens by itself. Gold card: Tilo’yu ara. Six pictures: every other closed part. Table: the page of Pro (10a_pro.js, rPro).
@@ -10074,7 +10094,7 @@ function route(){if(!(history.state&&history.state.t))his(hNow()||'home');const 
  if(r!=='kitap'){if(rdOn())rdStop();RDV=null}if(CUR==='sesim'&&r!=='sesim')sesStop();if(CUR==='arama'&&r!=='arama')arBye();
  if(!IMM.includes(r)&&G){stopTimers();G=null}
  yasOut();const prev=CUR;if(IMM.includes(r)&&!IMM.includes(prev)){BACK=prev;sadPre()}else if(LVR.includes(r))sadPre();if(prev!==r)PVR=prev;tabMove(r,prev);/* a folder of the settings opens or closes: the list is found again where it was left */const sm=prev===r&&sub!==STO,sy=sm&&!sub&&STB?STY:0;if(sm&&!STO)STY=scTop();if(sm||prev!==r){STB=sub&&prev===r?1:0;STO=sub;STA=sm&&sub?1:0}CUR=r;if(r==='home'&&(prev!==r||!HMQ))HMN=1;SHN=null;wpClose();if(prev!==r&&(prev==='kitap'||r==='kitap'))applySet();if(!$('#sheet').hidden){$('#sheet').hidden=true;document.body.style.overflow='';SH=null}if(QT)askEnd();
- if(r!=='seri')SRM=null;document.documentElement.classList.toggle('imm',IMM.includes(r));renderDock();top();refreshView();if(prev!==r||r==='kitap'||r==='sinavlar'||r==='ozel'||r==='ara')scGo(0);else if(sm)scGo(sy);if(r!=='home')bdClose(1);else yerSor();if(prev!==r){qsClose(1);if(prev==='onb')qsMark();else if(inAct(prev))QSA=1}setTimeout(celebrate,QSA&&!inAct(r)?300:650);/* the online parts hear of it: go() replaces the history entry, which fires no hashchange */setTimeout(()=>dispatchEvent(new Event('ttsayfa')),0)}
+ if(r!=='seri')SRM=null;document.documentElement.classList.toggle('imm',IMM.includes(r));renderDock();top();refreshView();if(prev!==r||r==='kitap'||r==='sinavlar'||r==='ozel'||r==='ara')scGo(0);else if(sm)scGo(sy);if(r!=='home'){bdClose(1);lvRow(0)}else yerSor();if(prev!==r){qsClose(1);if(prev==='onb')qsMark();else if(inAct(prev))QSA=1}setTimeout(celebrate,QSA&&!inAct(r)?300:650);/* the online parts hear of it: go() replaces the history entry, which fires no hashchange */setTimeout(()=>dispatchEvent(new Event('ttsayfa')),0)}
 const onRes=()=>(shRes(),document.documentElement.classList.toggle('onres',!!$('#view .res')));
 /* the home page is asked for again whenever something arrives from outside (account, settings, sentences). What is the same stays untouched, what differs is exchanged without a second entrance:
    the card appears once. HMQ: the text of the page as it was drawn, forgotten when somebody has leafed to another level */
@@ -10099,7 +10119,7 @@ function tick(f){if(!S||!W.length||document.hidden)return;vkSet();const t=DAY(),
 setInterval(tick,20000);if(!RM)setInterval(()=>{const b=$('.brd9');if(document.hidden||!b)return;b.classList.add('kirp9');setTimeout(()=>b.classList.remove('kirp9'),1000)},6e4);
 /* ---------- actions ---------- */
 const ACT={
- yerac:()=>yerAc(),yerkap:()=>yerKap(),vkac:()=>vkAc(),home:()=>{stopTimers();G=null;go('home')},go:b=>go(b.dataset.h),toq:()=>{go('home');setTimeout(()=>{const e=$('.qh');if(e&&CUR==='home')e.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})},RM?30:260)},closesheet:()=>closeSheet(),seri:()=>{closeSheet();go('seri')},srmon:b=>{SRM+=+b.dataset.d;const y=SCR()?SCR().scrollTop:scrollY;refreshView();scGo(y)},srchest:()=>openChest(),srshare:()=>shareSeri(),orcagir:()=>orCall(),orkod:()=>orKod(),orgir:()=>orJoin(),orkisi:b=>orWho(b.dataset.k),orbitir:b=>orEnd(b.dataset.k),orcopy:b=>copyTx(orMsg(b.dataset.k),'Davet kopyalandı'),shr:b=>shSheet(b.dataset.k),shgo:()=>shGo(),shcopy:()=>{if(SHW)copyTx(shMsg(SHW),'Mesaj ve bağlantı kopyalandı')},
+ lvbar:()=>{sfx('tap');lvRow(!LVO)},yerac:()=>yerAc(),yerkap:()=>yerKap(),vkac:()=>vkAc(),home:()=>{stopTimers();G=null;go('home')},go:b=>go(b.dataset.h),toq:()=>{go('home');setTimeout(()=>{const e=$('.qh');if(e&&CUR==='home')e.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})},RM?30:260)},closesheet:()=>closeSheet(),seri:()=>{closeSheet();go('seri')},srmon:b=>{SRM+=+b.dataset.d;const y=SCR()?SCR().scrollTop:scrollY;refreshView();scGo(y)},srchest:()=>openChest(),srshare:()=>shareSeri(),orcagir:()=>orCall(),orkod:()=>orKod(),orgir:()=>orJoin(),orkisi:b=>orWho(b.dataset.k),orbitir:b=>orEnd(b.dataset.k),orcopy:b=>copyTx(orMsg(b.dataset.k),'Davet kopyalandı'),shr:b=>shSheet(b.dataset.k),shgo:()=>shGo(),shcopy:()=>{if(SHW)copyTx(shMsg(SHW),'Mesaj ve bağlantı kopyalandı')},
  phsave:()=>savePhoto(),phdel:()=>{S.prof.img='';if(S.prof.av<0)S.prof.av=0;touchPic();save();closeSheet();top();refreshView();toast('Fotoğraf kaldırıldı')},phback:()=>{PC=null;if(CUR==='onb')closeSheet();else avPick()},
  lvl:b=>{const l=b.dataset.l;if(pgTo('lv',L6.indexOf(l))){sfx('tap');return}ljBase();S.ui.lg=l;if(lvUnlocked(l))S.ui.lh=l;S.ui.lt=ltKeep(l);HTU=1;touch();save();sfx('tap');refreshView()},
  lesj:b=>{const t=ltype(),l=curLevel(),n=ltN(t,l),j=ltStep(t,l,ltSel(t,l),+b.dataset.d);if(j<0||j>=n)return;if(+b.dataset.d>0&&!ltOpen(t,l,j)){buzz(30);toast(lvUnlocked(l)?'Önce “'+ltTitle(t,l,ltCur(t,l))+'” bitmeli':proLv(l)?l+' TiloTalk Pro’da':l+' seviyesi kilitli');return}S.ui.lj[ljKey(t,l)]=j;HTU=2;touch();save();refreshView()},
