@@ -1,6 +1,6 @@
 // TiloTalk: works offline after the first visit.
 // The page and its scripts are cached at install; sounds and pictures the first time they are used.
-const V = 'tilotalk-v99';
+const V = 'tilotalk-v100';
 const MEDIA = 'tilotalk-media-v2';
 const DATA = 'tilotalk-data';
 const NOTE = 'tilotalk-bildirim'; // what the page has planned to remind of
@@ -13,7 +13,7 @@ const CORE = ['index.html', 'fb.js', 'live.js', 'lig.js', 'manifest.webmanifest'
   'img/tilo-wave.webp', 'img/tilo-w-plain.webp', 'img/tilo-cheer.webp', 'img/tilo-think.webp', 'img/tilo-read.webp', 'img/tilo-star.webp', 'img/tilo-sleep.webp', 'a/fx1.mp3'];
 // Moving Tilo clips for the result screens and the league emblems: fetched ahead so they start without a wait. A failure here is harmless.
 const WARM = ['wave', 'cheer', 'trophy', 'dance', 'think', 'sad', 'heart', 'fire'].map(p => `img/tilof-${p}.webp`)
-  .concat(['tilo-q', 'tilo-v', 'ara-kafe', 'ara-okul', 'ara-sehir', 'ara-ev', 'ara-is', 'ara-park'].map(f => 'img/' + f + '.webp'))
+  .concat(['tilo-q', 'tilo-v', 'ara-kafe', 'ara-okul', 'ara-sehir', 'ara-ev', 'ara-is', 'ara-park', 'isik-1', 'isik-2', 'isik-3', 'isik-4', 'isik-5'].map(f => 'img/' + f + '.webp'))
   .concat(['cheer', 'trophy', 'dance'].map(p => `img/tilom-${p}.webp`))
   // the league emblem is in the top bar of every page
   .concat(Array.from({ length: 18 }, (_, k) => `img/ld/${k}.webp`))

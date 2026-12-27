@@ -110,13 +110,14 @@ input,textarea{font:inherit;color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.dkz,.dkc{transition:none!important}}
 /* the answer to a tap */
 .df9 :is(path,g,circle,rect){transform-origin:12px 12px}.dki .df9{overflow:visible}
-.an .n-home{transform-origin:50% 92%;animation:kHm .6s cubic-bezier(.3,.7,.4,1)}@keyframes kHm{0%{transform:none}18%{transform:scale(1.1,.86)}45%{transform:translateY(-4px) scale(.95,1.08)}70%{transform:scale(1.05,.95)}100%{transform:none}}.an .n-home .w{transform-origin:12px 20.300px;animation:kDr .6s ease}@keyframes kDr{35%{transform:scaleY(0)}}
-.an .n-lig .f{transform-origin:12px 17px;animation:kLg .75s cubic-bezier(.35,.7,.4,1)}@keyframes kLg{0%{transform:none}30%{transform:translateY(-3.500px) rotate(-14deg)}58%{transform:translateY(-1.500px) rotate(9deg)}78%{transform:rotate(-3deg)}100%{transform:none}}
-.an .n-oyunlar{animation:kOy .7s ease-in-out}@keyframes kOy{0%,100%{transform:none}18%{transform:translateX(-3px) rotate(-11deg)}42%{transform:translateX(3px) rotate(11deg)}64%{transform:translateX(-2px) rotate(-6deg)}82%{transform:translateX(1px) rotate(3deg)}}.an .n-oyunlar .wd circle{animation:kBt .7s ease}.an .n-oyunlar .wd circle+circle{animation-delay:.14s}@keyframes kBt{30%{opacity:.15}60%{opacity:1}}
-.an .n-kitaplar .pg{animation:kPg .72s cubic-bezier(.45,.1,.4,1)}@keyframes kPg{0%{opacity:1;transform:none}50%{transform:scaleX(.03) translateY(-1px)}90%{opacity:1}100%{opacity:0;transform:scaleX(-1)}}
-.an .n-ara .wv{transform-origin:12px 10.500px;animation:kWv .82s ease-in-out}.an .n-ara .wv:nth-child(2){animation-name:kWw}.an .n-ara .wv:nth-child(3){animation-delay:.05s}.an .n-ara .wv:nth-child(4){animation-name:kWw;animation-delay:.04s}@keyframes kWv{0%,100%{transform:none}20%{transform:scaleY(2.500)}45%{transform:scaleY(.6)}70%{transform:scaleY(1.900)}}@keyframes kWw{0%,100%{transform:none}22%{transform:scaleY(.35)}48%{transform:scaleY(1.200)}72%{transform:scaleY(.45)}}
-.an .n-ogren :is(.ca,.cb){transform-origin:12px 20px;animation:kCa .7s cubic-bezier(.3,.8,.4,1)}.an .n-ogren .cb{animation-name:kCb}@keyframes kCa{35%{transform:rotate(-4deg)}70%{transform:rotate(1deg)}}@keyframes kCb{35%{transform:rotate(4deg)}70%{transform:rotate(-1deg)}}
-.an .dki>svg:not(.n-home,.n-lig,.n-oyunlar,.n-kitaplar,.n-ara,.n-ogren){animation:kXx .5s cubic-bezier(.3,1.500,.5,1)}@keyframes kXx{40%{transform:scale(1.180) rotate(-5deg)}}
+/* one measure for all of them: .8 s, the same soft curve, the way out and the way back equally long */
+.dock{--kt:.8s cubic-bezier(.45,.05,.35,1)}
+.an .n-home{transform-origin:50% 92%;animation:kHm var(--kt)}@keyframes kHm{0%,100%{transform:none}22%{transform:scale(1.05,.92)}55%{transform:translateY(-2.500px) scale(.98,1.04)}80%{transform:scale(1.02,.98)}}.an .n-home .w{transform-origin:12px 20.300px;animation:kDr var(--kt)}@keyframes kDr{45%{transform:scaleY(.15)}}
+.an .n-lig .f{transform-origin:12px 17px;animation:kLg var(--kt)}@keyframes kLg{0%,100%{transform:none}35%{transform:translateY(-2.500px) rotate(-8deg)}70%{transform:translateY(-1px) rotate(5deg)}}
+.an .n-oyunlar{animation:kOy var(--kt)}@keyframes kOy{0%,100%{transform:none}30%{transform:translateX(-2px) rotate(-8deg)}70%{transform:translateX(2px) rotate(8deg)}}.an .n-oyunlar .wd circle{animation:kBt var(--kt)}@keyframes kBt{30%{opacity:.25}70%{opacity:1}}
+.an .n-ara .wv{transform-origin:12px 10.500px;animation:kWv var(--kt)}.an .n-ara .wv:nth-child(even){animation-name:kWw}@keyframes kWv{0%,100%{transform:none}35%{transform:scaleY(1.800)}70%{transform:scaleY(.7)}}@keyframes kWw{0%,100%{transform:none}35%{transform:scaleY(.45)}70%{transform:scaleY(1.100)}}
+.an .n-ogren :is(.ca,.cb){transform-origin:12px 20px;animation:kCa var(--kt)}.an .n-ogren .cb{animation-name:kCb}@keyframes kCa{0%,100%{transform:none}50%{transform:rotate(-4deg)}}@keyframes kCb{0%,100%{transform:none}50%{transform:rotate(4deg)}}
+.an .dki>svg:not(.n-home,.n-lig,.n-oyunlar,.n-kitaplar,.n-ara,.n-ogren){animation:kXx var(--kt)}@keyframes kXx{40%{transform:scale(1.180) rotate(-5deg)}}
 /* the list that rises from the bar: joined rows, nothing but icon and name, low enough for one thumb */
 .dkb{position:fixed;inset:0;z-index:39;background:rgb(20 10 25/.34);animation:dkf .18s ease}
 .dkm{position:absolute;z-index:-1;left:0;right:0;bottom:calc(100% + 9px);padding:7px 0;overflow:hidden;background:var(--dkc);border-radius:26px;box-shadow:0 14px 34px -10px rgb(20 10 30/.45);touch-action:auto;animation:dkr .22s cubic-bezier(.2,.8,.3,1)}.dkm[hidden]{display:none}
@@ -660,7 +661,11 @@ html.imm main{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:c
 .hero9[data-l=C2]{--hg:linear-gradient(150deg,#2e2463 0%,#6a3aa6 52%,#d9569a 104%);--hs:rgb(80 40 140/.9);--hc:#6a3aa6}
 /* a few still sparkles, the same on every card */
 .hero9::before{background:radial-gradient(circle at 70% 6.5%,rgb(255 255 255/.95) 0 1.1px,transparent 2.1px),radial-gradient(circle at 74% 15%,#ffd76a 0 1.5px,transparent 2.5px),radial-gradient(circle at 91% 6%,rgb(255 255 255/.95) 0 1.2px,transparent 2.2px),radial-gradient(circle at 96.5% 24%,#ffd76a 0 1.5px,transparent 2.5px),radial-gradient(circle at 60% 38%,#ffd76a 0 1.4px,transparent 2.4px),radial-gradient(circle at 97% 47%,rgb(255 255 255/.95) 0 1.1px,transparent 2.1px),radial-gradient(circle at 50% 60%,rgb(255 255 255/.95) 0 1px,transparent 2px),radial-gradient(circle at 83% 11%,rgb(255 255 255/.95) 0 0.9px,transparent 1.9px)}
-.hero9>*{position:relative}
+.hero9>*{position:relative;z-index:1}
+/* the light of the day (06a1_vakit.js) */
+.hero9::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;background:center/100% 100% no-repeat}
+:root[data-vk="1"] .hero9::after{background-image:url(img/isik-1.webp)}:root[data-vk="2"] .hero9::after{background-image:url(img/isik-2.webp)}:root[data-vk="3"] .hero9::after{background-image:url(img/isik-3.webp)}:root[data-vk="4"] .hero9::after{background-image:url(img/isik-4.webp)}:root[data-vk="5"] .hero9::after{background-image:url(img/isik-5.webp)}
+.vkr select{appearance:none;-webkit-appearance:none;max-width:132px;border:0;border-radius:12px;padding:9px 12px;background:var(--card2);color:var(--ink);font:800 15px/1.2 inherit;font-family:inherit;text-align:center;text-overflow:ellipsis}.vkr small{font-variant-numeric:tabular-nums}
 .hero9 .hh{display:flex;align-items:center;gap:10px}
 .hero9 .hcr .crest{width:56px;height:56px;filter:drop-shadow(0 3px 6px rgb(0 0 0/.25))}
 .hero9 .hlv{display:block;font-size:calc(19px*var(--fz,1));font-weight:900;line-height:1.15}
@@ -3362,7 +3367,7 @@ const DEF=()=>({v:2,fv:10,dv:6,v8:1,v9:1,pt:1,ov:85,pv:76,cx:75,mk:{n:null,w:'',
  les:{},les8:{},rl:{},sl:{},pl:{},dlg:{},ph:{},phq:{},pvq:{},rk:{},gr:{},gd:{},gd0:0,books:{},frz:0,frzd:{},dq:{d:0,c:{},got:{}},gs:{d:0,n:0,r:0},
  hp:{n:5,t:0},unl:{A1:1},place:{done:0,lv:''},onb:0,wr:{on:'',own:[],v:0},chs:{},lgk:0,bst:{hp:0,x2:0},trl:{t:0,p:'',x:0,r:0},skip:{lis:0,spk:0},
  lg:{w:0,t:0,p:0,last:null,s:0,x:1},yn:{},sn:{q:{},m:{}},prof:{name:'',av:-1,img:'',age:0},
- set:{theme:'auto',bnt:0,voice:'holden',auto:1,rate:.9,acc:'en-US',sfx:1,hap:1,tq:6,dl:1,lq:{en2tr:1,tr2en:1,listen:1,sent:1,ana:1,pair:1,say:1},qn:10,tts:'',emo:1,pro:0,own:0,lgr:1,lgi:1,ntf:{on:0,h:1140,rz:1,ders:1,tekrar:1,kitap:1,pratik:1,kelime:1,seri:1,can:1,gorev:1,oyun:1,lig:1,deneme:1}},
+ set:{theme:'auto',vil:0,bnt:0,voice:'holden',auto:1,rate:.9,acc:'en-US',sfx:1,hap:1,tq:6,dl:1,lq:{en2tr:1,tr2en:1,listen:1,sent:1,ana:1,pair:1,say:1},qn:10,tts:'',emo:1,pro:0,own:0,lgr:1,lgi:1,ntf:{on:0,h:1140,rz:1,ders:1,tekrar:1,kitap:1,pratik:1,kelime:1,seri:1,can:1,gorev:1,oyun:1,lig:1,deneme:1}},
  upd:{m:0,pic:0,b0:0,b1:0,b2:0,b3:0,b4:0,b5:0,b6:0,b7:0,b8:0}});
 /* v64: two games of a pair became one. The better record stays, the rounds are added */
 const GOL={ingsec:'anlamsec',bilmece:'tanimsec'};
@@ -4415,7 +4420,7 @@ let DKF=null,DKT='';const dkKey=()=>JSON.stringify([nvNow(),Object.keys(GTL).map
 const DKN={home:'<path class="f" d="M4 10.700 12 4l8 6.700V19a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 19z"/><path class="w" d="M12 20.300v-5"/>',
  lig:'<path class="f" d="M4.600 17 3 8.200l5 3.700L12 5l4 6.900 5-3.700L19.400 17z"/><path d="M5 20.500h14"/>',
  oyunlar:'<path class="f" d="M7.600 6.500h8.800a5 5 0 0 1 4.900 4l1.050 5.300a2.700 2.700 0 0 1-4.700 2.250L15.700 15.700H8.300l-1.950 2.350a2.700 2.700 0 0 1-4.700-2.250L2.700 10.500a5 5 0 0 1 4.900-4z"/><path class="w" d="M8 9.200v3.800M6.100 11.100h3.800"/><g class="wd"><circle cx="14.900" cy="12.500" r="1.150"/><circle cx="17.300" cy="9.900" r="1.150"/></g>',
- kitaplar:'<path class="f" d="M12 6.300C10.200 4.950 8 4.400 5.900 4.400q-1.600 0-1.900 1.500L2.600 13.300q-.300 1.700 1.400 1.600c3-.100 5.700.600 8 2.300 2.300-1.700 5-2.400 8-2.300q1.700.100 1.400-1.600L20 5.900q-.300-1.500-1.900-1.500c-2.100 0-4.300.550-6.100 1.900z"/><path class="w" d="M12 7v9.600"/><path class="pg" d="M12 6.700c1.800-1.300 3.900-1.800 6-1.800q1.300 0 1.500 1.200l1.300 7.100q.300 1.300-1 1.300c-2.900 0-5.500.700-7.800 2.300z"/><path d="M2.700 16.300q0 1.700 1.700 1.650c2.900-.050 5.400.550 7.600 2.250 2.200-1.700 4.700-2.300 7.600-2.250q1.700.050 1.700-1.650"/>',
+ kitaplar:'',
  ara:'<path class="f" d="M6.500 3.500h11A3.500 3.500 0 0 1 21 7v7a3.500 3.500 0 0 1-3.500 3.500h-5.300L7.600 21v-3.500H6.500A3.500 3.500 0 0 1 3 14V7a3.500 3.500 0 0 1 3.500-3.500z"/><g class="wvs"><path class="w wv" d="M7.300 9.500v2"/><path class="w wv" d="M9.650 7.700v5.600"/><path class="w wv" d="M12 9v3"/><path class="w wv" d="M14.350 6.900v7.200"/><path class="w wv" d="M16.700 9.300v2.400"/></g>',
  ogren:'<g class="ca"><rect x="4.700" y="4.200" width="10.200" height="14.600" rx="2.300" transform="rotate(-11 9.800 11.500)"/></g><g class="cb"><rect class="h" x="8.700" y="4.900" width="10.200" height="14.600" rx="2.300" transform="rotate(9 13.800 12.200)"/><rect class="f" x="8.700" y="4.900" width="10.200" height="14.600" rx="2.300" transform="rotate(9 13.800 12.200)"/></g>'};
 /* the filled drawings of the others: what the window over the chosen page shows. w = lines and dots cut out of the filled shape */
@@ -4428,7 +4433,21 @@ const DKI={home:'<path class="f" d="M4 10.700 12 4l8 6.700V19a1.500 1.500 0 0 1-
  crown:'<path class="f" d="M3 8l4.500 4L12 5l4.500 7L21 8l-2 10H5z"/><path d="M5 21h14"/>',pen:'<path class="f" d="M4 20h4L19 9l-4-4L4 16z"/><path class="w" d="M12.800 7.200l4 4"/>',
  shirt:'<path class="f" d="M8.500 3.500 4 6l1.800 4.200L8 9.400v11.100h8V9.400l2.200.800L20 6l-4.500-2.500c-.600 1.500-2 2.400-3.500 2.400s-2.900-.900-3.500-2.400z"/>',star:'<path class="f" d="M12 2.800l2.800 5.800 6.300.900-4.600 4.400 1.100 6.300-5.600-3-5.600 3 1.100-6.300L2.900 9.500l6.300-.900z"/>',
  target:'<circle class="f" cx="12" cy="12" r="9"/><circle class="w" cx="12" cy="12" r="5"/><circle class="wd" cx="12" cy="12" r="1.700"/>',user:'<circle class="f" cx="12" cy="8" r="3.800"/><path class="f" d="M4.500 20.500c.900-4 3.900-6.400 7.500-6.400s6.600 2.400 7.500 6.400z"/>'};
-const dkIc=(id,i,f)=>DKN[id]?`<svg class="i df9 n-${id}${f?'':' o9'}" viewBox="0 0 24 24" aria-hidden="true">${DKN[id]}</svg>`:f&&DKI[i]?`<svg class="i df9" viewBox="0 0 24 24" aria-hidden="true">${DKI[i]}</svg>`:ic(i);
+/* the book: closed on the row, on the chosen page its cover swings open and stays open. t = 0 closed … 1 open, on = the filled drawing. W is what lies behind it */
+const kbf=x=>(+x).toFixed(2),kbc=(x,a,b)=>Math.max(0,Math.min(1,(x-a)/(b-a))),kbl=(a,b,k)=>a+(b-a)*k,kbp=(d,at)=>`<path d="${d}" ${at}/>`;
+function kbDraw(t,on){const N='fill="none"',C='fill="currentColor"',B0='style="fill:var(--dkw)"',S0='style="stroke:var(--dkw)"';const k=(x=>x<.5?4*x*x*x:1-(2-2*x)**3/2)(t),a=Math.PI*k,c=Math.cos(a),s=Math.sin(a),x0=kbl(5,12,k),w=kbl(14,9,k),T=kbl(3,5,k),B=kbl(21,19,k),r=x0+w,q=kbl(0,1.1,k);
+  const block=`M${kbf(x0)} ${kbf(T+q)}Q${kbf(kbl(x0,r,.42))} ${kbf(T-q*.7)} ${kbf(r-1.6)} ${kbf(T-q*.3)}Q${kbf(r)} ${kbf(T-q*.3)} ${kbf(r)} ${kbf(T+1.6)}V${kbf(B-1.6)}Q${kbf(r)} ${kbf(B-q*.3)} ${kbf(r-1.6)} ${kbf(B-q*.3)}Q${kbf(kbl(x0,r,.42))} ${kbf(B-q*.7)} ${kbf(x0)} ${kbf(B+q)}Z`;
+  const p=2.1*s,ox=x0+w*c,m=c>=0?1:-1,cr=1.6*Math.min(1,Math.abs(c)*1.6),cov=`M${kbf(x0)} ${kbf(T+q)}Q${kbf(kbl(x0,ox,.42))} ${kbf(T-q*.7-p*.42)} ${kbf(ox-m*cr)} ${kbf(T-q*.3-p)}Q${kbf(ox)} ${kbf(T-q*.3-p)} ${kbf(ox)} ${kbf(T-p+1.6)}V${kbf(B+p-1.6)}Q${kbf(ox)} ${kbf(B-q*.3+p)} ${kbf(ox-m*cr)} ${kbf(B-q*.3+p)}Q${kbf(kbl(x0,ox,.42))} ${kbf(B-q*.7+p*.42)} ${kbf(x0)} ${kbf(B+q)}Z`;
+  const ln=(o,g)=>o>0?`<g opacity="${kbf(o)}">${g}</g>`:'',fr=c>0,ink=on?S0:'',tx=u=>kbf(x0+w*c*u);
+  const lines=m2=>[.34,.52,.70].map((v,i)=>kbp(`M${kbf(x0+m2*w*.26)} ${kbf(kbl(T,B,v)+.3)}L${kbf(x0+m2*w*(i===2?.56:.76))} ${kbf(kbl(T,B,v))}`,`${N} ${ink} stroke-width="1.150"`)).join('');
+  // the pages lie in the book, the cover is the strong shape
+  return kbp(block,k>0?B0:on?C:N)+(k>0?ln(.8*kbc(k,.15,.5),[.34,.52,.70].map((v,i)=>kbp(`M${kbf(x0+w*.26)} ${kbf(kbl(T,B,v)+.3)}L${kbf(x0+w*(i===2?.56:.76))} ${kbf(kbl(T,B,v))}`,`${N} stroke-width="1.150"`)).join('')):'')
+   +(on?ln(kbc(k,.78,1),kbp(block,C)+lines(1)):'')+kbp(cov,on?C:(k>0?B0:N))
+   +(fr?ln(Math.min(1,c*1.400),kbp(`M${tx(.2)} ${kbf(T-p*.2)}V${kbf(B+p*.2)}`,`${N} ${ink} stroke-width="1.500"`)+kbp(`M${tx(.42)} ${kbf(8-p*.2)}H${tx(.76)}M${tx(.42)} ${kbf(11.4)}H${tx(.64)}`,`${N} ${ink} stroke-width="1.500"`)):ln(kbc(-c,.35,.95),lines(-1)))
+   +kbp(`M${kbf(x0)} ${kbf(T+q)}V${kbf(B+q)}`,`${N} ${on&&k>.5?S0:''} stroke-width="1.500" opacity="${kbf(kbc(k,.3,.7))}"`)}
+let KBT=0,KBR=0;
+function kbGo(to){const e=$('#dock .dkc .n-kitaplar');if(!e)return;const put=()=>{e.innerHTML=kbDraw(KBT,1)};cancelAnimationFrame(KBR);if(RM||document.hidden){KBT=to;return put()}if(KBT===to)return put();let l=0;const st=n=>{const d=l?Math.min(50,n-l):0;l=n;KBT=to?Math.min(1,KBT+d/800):Math.max(0,KBT-d/260);put();if(KBT!==to)KBR=requestAnimationFrame(st)};KBR=requestAnimationFrame(st)}
+const dkIc=(id,i,f)=>DKN[id]!=null?`<svg class="i df9 n-${id}${f?'':' o9'}" viewBox="0 0 24 24" aria-hidden="true">${id==='kitaplar'?kbDraw(f?KBT:0,f):DKN[id]}</svg>`:f&&DKI[i]?`<svg class="i df9" viewBox="0 0 24 24" aria-hidden="true">${DKI[i]}</svg>`:ic(i);
 function dkTab(id,f){const i=nvTx(id)[1];return `<i class="dki">${dkIc(id,i,f)}${gtOff(id)||id==='ara'&&need('ara')?`<em class="dkl">${ic('lock')}</em>`:''}</i>`}
 const dkNm=id=>nvTx(id)[0]+(gtOff(id)?`, Level ${GTL[id]} olunca açılır`:id==='ara'&&need('ara')?', Pro’da':'');
 /* A capsule that floats over the page. Behind the chosen page lies a window (dkz) with the whole row once more, in colour and with filled drawings (dkc); it slides to the
@@ -4441,7 +4460,7 @@ function renderDock(){const d=$('#dock');if(!d)return;const k=dkKey(),{fr,b,l}=n
    return id==='more'?`<button ${x} id="dkn" data-act="dkmore" aria-expanded="false" aria-controls="dkm" aria-label="${l.map(y=>nvTx(y)[0]).join(', ')}">${t}</button>`:id==='seviye'?`<button ${x} data-act="plcs" aria-label="${dkNm(id)}">${t}</button>`:`<a href="#${id}" ${x} aria-label="${dkNm(id)}">${t}</a>`}).join('')
    +(l.length?`<div class="dkm" id="dkm" hidden>${l.map(id=>{const[n,i,t]=nvTx(id),x=`<span class="ti ${t}">${ic(i)}</span><span>${n}</span>${gtOff(id)?`<small class="dkg">${ic('lock')}Level ${GTL[id]}</small>`:id==='ara'&&need('ara')?`<small class="dkg">${ic('lock')}Pro</small>`:''}`;return id==='seviye'?`<button data-act="plcs">${x}</button>`:`<a href="#${id}" data-n="${id}">${x}</a>`}).join('')}</div>`:'');d.classList.add('nw')}
  for(const e of d.querySelectorAll('[data-n]')){const o=e.dataset.n==='more'?mo:e.dataset.n===on;e.classList.toggle('on',o);if(o&&e.dataset.n!=='more')e.setAttribute('aria-current','page');else e.removeAttribute('aria-current')}
- dkSet(-1);if(d.classList.contains('nw')){d.offsetWidth;d.classList.remove('nw')}}
+ dkSet(-1);kbGo(on==='kitaplar'?1:0);if(d.classList.contains('nw')){d.offsetWidth;d.classList.remove('nw')}}
 /* where the window stands: a number of a button, also between two of them; -1 = the page that is open (none of them: the window is not there) */
 const dkTs=()=>[...$('#dock').children].filter(x=>x.classList.contains('dkt'));
 /* moved directly, without a variable that would make the whole bar be worked out again for every step of the finger */
@@ -4460,7 +4479,7 @@ function dkDraw(){const q=DKD,d=$('#dock');if(!q||!q.on||q.f)return;const t=Math
   const f=far(y);if(f){if(!q.f){q.f=1;d.classList.remove('dg');dkSet(-1);q.k=-1}return}if(q.f){q.f=0;q.t0=performance.now();q.o0=Math.max(0,q.m.o);d.classList.add('dg')}const k=dkAt(x,q.m),r=Math.round(k);q.x1=k;dkDraw();if(r!==q.k){d.classList.remove('no');d.classList.toggle('vp',q.m.a[r].classList.contains('dkp'));if(q.k>=0)buzz(6);q.k=r}},{passive:false});
  const up=no=>{const q=DKD;DKD=null;if(!q)return;if(!q.on){if(q.pv===1&&!no)tapBack(q.el,Date.now()-q.t);return}d.classList.remove('dg');if(q.rf)cancelAnimationFrame(q.rf);const t=no||q.f?null:dkTs()[q.k];if(!t)return dkSet(-1);dkSet(q.k);if(t.classList.contains('on')&&t.dataset.n!=='more')return;/* the window comes to rest first, then the page is built */setTimeout(()=>t.click(),RM?0:90)};
  d.addEventListener('touchend',()=>up(0),{passive:true});d.addEventListener('touchcancel',()=>up(1),{passive:true})}
-/* every page of the bar answers a tap with a movement of its own: the house hops, the crown is thrown, the controller is shaken, a page is turned, the voice in the bubble swings, the cards fan out */
+/* every page of the bar answers a tap with a movement of its own: the house hops, the crown is thrown, the controller is shaken, the book opens (kbGo), the voice in the bubble swings, the cards fan out */
 $('#dock').addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.dkt');if(!t||RM)return;const a=dkTs(),k=a.indexOf(t),z=$('#dock').firstChild,l=[t,z&&z.firstChild&&z.firstChild.children[k]].filter(Boolean);for(const x of l)x.classList.remove('an');t.offsetWidth;for(const x of l)x.classList.add('an');clearTimeout(t._an);t._an=setTimeout(()=>l.forEach(x=>x.classList.remove('an')),950)},true);
 /* the list rises from the bar over the whole width, as high as its rows; a tap anywhere else or a finger down puts it away */
 const dkOpen=()=>{const m=$('#dkm');return!!m&&!m.hidden};let DKY=null;
@@ -6157,6 +6176,30 @@ function bookCard(){if(gtOff('kitaplar'))return'';if(!BK){loadBooks().then(()=>{
 const tbSync=()=>$$('.htilo').forEach(e=>{if(!e.getAnimations)return;for(const a of e.getAnimations())if(a.animationName==='tbob'&&a.startTime!==0)try{a.startTime=0}catch(x){}});
 document.addEventListener('animationstart',e=>{if(e.animationName==='tbob')tbSync()},true);
 new MutationObserver(l=>{if(l.some(m=>m.addedNodes.length))tbSync()}).observe($('#view')||document.body,{childList:true,subtree:true});
+
+/* ---------- the light of the day on the lesson card ----------
+   Light and leaf shadows as they fall through a window (img/isik-1…5.webp); which of the five lies on the card follows the prayer times of the chosen province: 1 sabah (from imsak),
+   2 öğle, 3 ikindi, 4 akşam, 5 yatsı. The times are worked out on the phone after the rules of the Diyanet (18° and 17°, asr at one length of the shadow, its minutes of precaution);
+   nothing is asked for and nothing is sent. S.set.vil: 0 = by itself, -1 = off, 1…81 = the province by its plate number */
+const VIL='Adana 37.00 35.32,Adıyaman 37.76 38.28,Afyonkarahisar 38.76 30.54,Ağrı 39.72 43.05,Amasya 40.65 35.83,Ankara 39.93 32.86,Antalya 36.89 30.71,Artvin 41.18 41.82,Aydın 37.85 27.84,Balıkesir 39.65 27.88,Bilecik 40.14 29.98,Bingöl 38.88 40.50,Bitlis 38.40 42.11,Bolu 40.74 31.61,Burdur 37.72 30.29,Bursa 40.19 29.06,Çanakkale 40.15 26.41,Çankırı 40.60 33.61,Çorum 40.55 34.95,Denizli 37.78 29.09,Diyarbakır 37.91 40.24,Edirne 41.68 26.56,Elazığ 38.67 39.22,Erzincan 39.75 39.49,Erzurum 39.90 41.27,Eskişehir 39.78 30.52,Gaziantep 37.07 37.38,Giresun 40.91 38.39,Gümüşhane 40.46 39.48,Hakkâri 37.57 43.74,Hatay 36.20 36.16,Isparta 37.76 30.55,Mersin 36.80 34.63,İstanbul 41.01 28.98,İzmir 38.42 27.14,Kars 40.60 43.10,Kastamonu 41.39 33.78,Kayseri 38.73 35.48,Kırklareli 41.74 27.22,Kırşehir 39.15 34.17,Kocaeli 40.77 29.94,Konya 37.87 32.48,Kütahya 39.42 29.98,Malatya 38.35 38.31,Manisa 38.61 27.43,Kahramanmaraş 37.58 36.93,Mardin 37.31 40.74,Muğla 37.22 28.36,Muş 38.74 41.49,Nevşehir 38.62 34.71,Niğde 37.97 34.68,Ordu 40.98 37.88,Rize 41.02 40.52,Sakarya 40.77 30.40,Samsun 41.29 36.33,Siirt 37.93 41.94,Sinop 42.03 35.15,Sivas 39.75 37.02,Tekirdağ 40.98 27.51,Tokat 40.31 36.55,Trabzon 41.00 39.72,Tunceli 39.11 39.55,Şanlıurfa 37.16 38.79,Uşak 38.68 29.41,Van 38.49 43.38,Yozgat 39.82 34.81,Zonguldak 41.45 31.79,Aksaray 38.37 34.03,Bayburt 40.26 40.22,Karaman 37.18 33.22,Kırıkkale 39.85 33.51,Batman 37.88 41.13,Şırnak 37.52 42.46,Bartın 41.63 32.34,Ardahan 41.11 42.70,Iğdır 39.92 44.05,Yalova 40.65 29.27,Karabük 41.20 32.62,Kilis 36.72 37.12,Osmaniye 37.07 36.25,Düzce 40.84 31.16'.split(',').map(x=>{const m=x.split(' ');return[m[0],+m[1],+m[2]]});
+/* without a choice: İstanbul on Turkish time, elsewhere the middle of the time zone */
+function vkYer(d){const v=S&&S.set.vil||0;if(v>0&&VIL[v-1])return VIL[v-1];const z=-d.getTimezoneOffset()/60;let t='';try{t=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}return z===3&&/Istanbul|Turkey|^$/.test(t)?VIL[33]:['',42,z*15]}
+/* minutes after midnight, on the clock of the phone: imsak, güneş, öğle, ikindi, akşam, yatsı */
+function vkler(d,yer){const[,la,lo]=yer,R=Math.PI/180,sn=x=>Math.sin(x*R),cs=x=>Math.cos(x*R),z=-d.getTimezoneOffset()/60;
+ const D=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),12)/864e5-10957.5-lo/360,g=357.529+.98560028*D,q=280.459+.98564736*D,L=q+1.915*sn(g)+.02*sn(2*g),e=23.439-.00000036*D;
+ const dec=Math.asin(sn(e)*sn(L))/R;let eq=(q/15-Math.atan2(cs(e)*sn(L),cs(L))/R/15)%24;if(eq>12)eq-=24;if(eq<-12)eq+=24;
+ const no=12+z-lo/15-eq,ha=a=>{const c=(sn(a)-sn(la)*sn(dec))/(cs(la)*cs(dec));return Math.abs(c)>1?null:Math.acos(c)/R/15},s=ha(-.833);
+ /* where the sky does not get dark in summer, a seventh of the night takes the place of the angle */
+ const h=s==null?6:s,n=(24-2*h)/7,f=ha(-18),y=ha(-17),as=ha(Math.atan(1/(1+Math.tan(Math.abs(la-dec)*R)))/R),m=x=>Math.round(x*60);
+ return[m(no-(f==null?h+n:f))-2,m(no-h)-6,m(no)+5,m(no+(as==null?h*.6:as))+4,m(no+h)+7,m(no+(y==null?h+n:y))+1].map((x,i)=>i===0?x-(x<0?-1440:0):x)}
+function vkNow(d=new Date()){if(S&&S.set.vil===-1)return 0;const v=vkler(d,vkYer(d)),t=d.getHours()*60+d.getMinutes();if(v[5]>=1440&&t<v[5]-1440)return 4;return t>=v[5]||t<v[0]?5:t>=v[4]?4:t>=v[3]?3:t>=v[2]?2:1}
+let VKN=-1;const VKI={};
+/* the picture is there before it is shown */
+function vkSet(){const n=vkNow();if(n===VKN)return VKI[n]||Promise.resolve();VKN=n;const r=document.documentElement;if(!n){delete r.dataset.vk;return Promise.resolve()}
+ return VKI[n]=VKI[n]||new Promise(k=>{const i=new Image();i.onload=()=>i.decode?i.decode().then(k,k):k();i.onerror=()=>{VKI[n]=null;VKN=-1;k()};i.src=`img/isik-${n}.webp`}).then(()=>{if(VKN===n)r.dataset.vk=n})}
+const vkTx=()=>{const d=new Date(),v=vkler(d,vkYer(d)),f=x=>{x=(x+1440)%1440;return String(x/60|0).padStart(2,'0')+'.'+String(x%60).padStart(2,'0')};return['İmsak','Öğle','İkindi','Akşam','Yatsı'].map((n,i)=>n+' '+f(v[i?i+1:0])).join(' · ')};
+const vkRow=()=>{const v=S.set.vil||0;return `<div class="grp"><label class="sr2 vkr"><span class="ti t-am">${ic('clock')}</span><span class="tx"><b>Kartta günün ışığı</b><small>${v===-1?'Kapalı':vkTx()}</small></span><select id="vksel" aria-label="Kartta günün ışığı için il"><option value="-1"${v===-1?' selected':''}>Kapalı</option>${VIL.map((x,i)=>[x[0],i+1]).sort((a,b)=>a[0].localeCompare(b[0],'tr')).map(([n,i])=>`<option value="${i}"${v===i||!v&&vkYer(new Date())===VIL[i-1]?' selected':''}>${n}</option>`).join('')}${!v&&!vkYer(new Date())[0]?'<option value="0" selected>Otomatik</option>':''}</select></label></div>`};
+document.addEventListener('change',e=>{if(e.target.id!=='vksel')return;S.set.vil=+e.target.value;touch();save();sfx('tap');vkSet();refreshView()});
 
 /* ---------- pages side by side: the levels on the home page and in the library, the two tabs of the games ----------
    The page of the open level and its neighbours stand in a row (.pgt) that is moved with the finger; the mark in the row of buttons above (data-pr) moves in the same step.
@@ -8698,7 +8741,7 @@ function stDers(){
  <div class="gl">Test soru türleri</div><div class="grp">${[...Object.entries(QK).map(([k,n])=>[k,n,'','q']),['say','Konuşma soruları','Derste kelimeyi sesli söyleme','mic']].map(([k,n,d,i])=>{const lk=need('q:'+k);return `<button class="sr2" ${lk?`data-act="prosh" data-k="soru"`:`role="switch" aria-checked="${k==='say'?S.set.lq.say!==0:!!S.set.lq[k]}" data-act="lq" data-k="${k}"`}><span class="ti t-lav">${ic(i)}</span><span class="tx"><b>${n}</b>${d?`<small>${d}</small>`:''}</span>${lk?proTag():'<span class="sw"></span>'}</button>`}).join('')}</div>`;}
 function stGor(){
  return `<div class="grp"><div class="thm" style="grid-template-columns:repeat(3,1fr)">${[['day','Gündüz','#faf6f1','#fff','#ff6f61'],['night','Gece','#16131a','#221e27','#ff7a6c'],['auto','Otomatik','linear-gradient(90deg,#faf6f1 50%,#16131a 50%)','#ccc','#ff6f61']].map(([k,n,bg,c,a])=>`<button data-act="setv" data-k="theme" data-v="${k}" aria-pressed="${S.set.theme===k}"><span class="pv" style="background:${bg}"><i style="background:${c}"></i><i style="background:${a}"></i></span>${n}</button>`).join('')}</div></div>
- <div class="grp">${ntRow()}${S.set.own?`<button class="sr2" data-act="own" data-k="fzac"><span class="ti t-co">${ic('abc')}</span><span class="tx"><b>Yazı boyutu</b><small>Bütün telefonlar için sen ayarlarsın</small></span>${ic('next')}</button>`:''}</div>
+ ${vkRow()}<div class="grp">${ntRow()}${S.set.own?`<button class="sr2" data-act="own" data-k="fzac"><span class="ti t-co">${ic('abc')}</span><span class="tx"><b>Yazı boyutu</b><small>Bütün telefonlar için sen ayarlarsın</small></span>${ic('next')}</button>`:''}</div>
  <div class="grp">${swR('emo','Kelime görselleri','Kartlarda ve kelime listesinde kelimenin resmini göster','spark','t-am')}</div>${isPro()&&PWA&&!NAT()&&(isIOS()||isAnd())?`<div class="grp"><button class="sr2" data-act="simg"><img class="smg" src="img/simge-pro.webp" alt=""><span class="tx"><b>Pro simgesi</b><small>Ana ekranındaki Tilo mor olsun</small></span>${ic('next')}</button></div>`:''}`;}
 function stSes(){
  const nv=need('ses');
@@ -9035,7 +9078,7 @@ function proHold(a,run){const c=cfg().pop,g=G;if(!g||g.po9||!PRGO.has(a)||!c.on|
  proSheet(n?prEndK():'');SHN=()=>{if(G===g)run()};return true}
 /* reading is a quest only while there is a book left to read */
 const readOk=()=>{if(dqToday().c.read>0)return true;const all=isPro()||!cfg().p.kitap,dn=Object.keys(S.books).filter(id=>S.books[id]&&S.books[id].d&&(all||cfg().bk.includes(id))).length;return dn<(all?BKT:cfg().bk.length)};
-const VER='93';
+const VER='94';
 
 /* ---------- the four screens of the offer ----------
    City: opens by itself. Gold card: Tilo’yu ara. Six pictures: every other closed part. Table: the page of Pro (10a_pro.js, rPro).
@@ -10005,7 +10048,7 @@ let HID9=0;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();else if(S&&W.length){tick(1);syncBack();/* the app comes back after a while: that is an opening, too */if(HID9&&Date.now()-HID9>6e5)tiloHi(700)}HID9=document.hidden?Date.now():0});
 /* a new day, a refilled heart: the top bar and the calendar follow without a reload */
 let DNOW=0;
-function tick(f){if(!S||!W.length||document.hidden)return;const t=DAY(),nd=DNOW&&DNOW!==t,im=IMM.includes(CUR);if(f||nd&&!im)visit();if(nd&&im)return;DNOW=t;if(nd){SRM=null;if($('#sheet').hidden)refreshView()}const pc=hpKey().includes('p')!==HPV.includes('p');if(f||nd||hpKey()!==HPV)top();/* a gift has run out or begun */if(pc&&!nd&&!im&&$('#sheet').hidden)refreshView()}
+function tick(f){if(!S||!W.length||document.hidden)return;vkSet();const t=DAY(),nd=DNOW&&DNOW!==t,im=IMM.includes(CUR);if(f||nd&&!im)visit();if(nd&&im)return;DNOW=t;if(nd){SRM=null;if($('#sheet').hidden)refreshView()}const pc=hpKey().includes('p')!==HPV.includes('p');if(f||nd||hpKey()!==HPV)top();/* a gift has run out or begun */if(pc&&!nd&&!im&&$('#sheet').hidden)refreshView()}
 setInterval(tick,20000);if(!RM)setInterval(()=>{const b=$('.brd9');if(document.hidden||!b)return;b.classList.add('kirp9');setTimeout(()=>b.classList.remove('kirp9'),1000)},6e4);
 /* ---------- actions ---------- */
 const ACT={
@@ -10162,7 +10205,7 @@ async function start(data){
  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
  /* saved before v51: the level that was open last is the one somebody was on */if(S.onb&&!S.ui.ll&&lvUnlocked(S.ui.lg))S.ui.ll=S.ui.lg;
  /* the phrasal verbs belong to the word lessons; the cover is still there while they come */await Promise.race([pv,new Promise(r=>setTimeout(r,350))]);for(const p of['home','ogren','oyunlar','kitaplar'])tabReset(p);top();
- /* the cover stays until the first page is whole: sentences, letters and every picture that can be seen. Nothing is added to it afterwards */await Promise.race([needData().catch(()=>0),nap9(2500)]);route();await Promise.race([Promise.all([document.fonts?document.fonts.ready.catch(()=>0):0,...[...document.querySelectorAll('#view img,.top img,#dock img')].map(i=>{i.loading='eager';return i.decode?i.decode().catch(()=>0):0})]),nap9(2500)]);bootOut();vxInit();
+ /* the cover stays until the first page is whole: sentences, letters and every picture that can be seen. Nothing is added to it afterwards */await Promise.race([needData().catch(()=>0),nap9(2500)]);route();await Promise.race([Promise.all([vkSet(),document.fonts?document.fonts.ready.catch(()=>0):0,...[...document.querySelectorAll('#view img,.top img,#dock img')].map(i=>{i.loading='eager';return i.decode?i.decode().catch(()=>0):0})]),nap9(2500)]);bootOut();vxInit();
  if(S.onb&&CUR==='home'){S.ui=S.ui||{};tiloHi(900);
   const ov=ligOff()?[]:lgPassed(board());if(ov.length)setTimeout(()=>{if(CUR==='home'&&!$('#bdg'))toast(ov[0].n+(ov.length>1?' ve '+(ov.length-1)+' kişi':'')+' ligde seni geçti')},4200)}
  try{window.claude&&window.claude.hot&&window.claude.hot.snapshot&&window.claude.hot.snapshot(()=>({S}))}catch(e){}
