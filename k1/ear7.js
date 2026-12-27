@@ -103,10 +103,13 @@ async function eat(q){const E=await step(q.F.slice(q.p*80,(q.p+45)*80),q.en);q.p
 let LK=Promise.resolve();const alone=f=>LK=LK.then(f,f);
 let FL=null;
 function pump(q){if(q.run)return;q.run=1;alone(async()=>{for(;q===FL;){chew(q,SR);if(q.p+45<=q.nf){if(await eat(q)&&q===FL)post({t:'wl',i:cur,w:[...q.ok]});continue}if(q.end&&!q.fl)continue;break}
-  q.run=0;if(q!==FL)return;if(q.fl){FL=null;busy=false;const i=cur;on=false;post({t:'res',i,w:[...q.ok]})}else if(q.end)pump(q)}).catch(e=>{q.run=0;if(q===FL){FL=null;busy=false;post({t:'none',m:String(e)})}})}
+  q.run=0;if(q!==FL)return;if(q.fl){FL=null;busy=false;const i=cur;on=false;lateI=i;lateT=Date.now();post({t:'res',i,w:[...q.ok]})}else if(q.end)pump(q)}).catch(e=>{q.run=0;if(q===FL){FL=null;busy=false;post({t:'none',m:String(e)})}})}
 
 /* ---------- microphone side: finds where speech starts and ends ---------- */
 let SR=48000,cur=-1,sen=null,/* free talk: so many hundredths of a second of silence end it; fin = the learner says it is finished */fre=0,fin=0,on=false,mute=false,busy=false,skip=0,buf=[],blen=0,sp=null,nf=-55,rest=new Float32Array(0),lvT=0,lvM=0,dead=0;
+/* what is said while the last piece is still being worked out is kept (late) and heard afterwards. In free talk everything since 'go' is kept as well (all), for a voice too soft for the threshold */
+let late=[],lateI=-1,lateT=0,all=[];
+function replay(){const l=late;late=[];for(const f of l)frame(f)}
 function reset(ms){if(FL){FL=null;busy=false}buf=[];blen=0;sp=null;skip=ms||0;rest=new Float32Array(0)}
 /* any rate → 16 kHz with a windowed-sinc low-pass */
 function to16(x,sr){if(sr===16000)return x;const r=sr/16000,n=Math.floor(x.length/r),o=new Float32Array(n),fc=Math.min(1,1/r)*.95,H=Math.ceil(12*Math.max(1,r));
@@ -114,19 +117,24 @@ function to16(x,sr){if(sr===16000)return x;const r=sr/16000,n=Math.floor(x.lengt
 function prep(x,sr){x=to16(x,sr);let p=0,m=0;for(const v of x)m+=v;m/=x.length||1;for(const v of x)p=Math.max(p,Math.abs(v-m));const g=Math.min(30,.5/Math.max(1e-4,p)),o=new Float32Array(x.length+1600+8000);for(let i=0;i<x.length;i++)o[1600+i]=(x[i]-m)*g;return o}
 function frame(f){let e=0,m=0;for(const v of f)m+=v;m/=f.length;for(const v of f)e+=(v-m)*(v-m);const db=10*Math.log10(e/f.length+1e-10);
  lvM=Math.max(lvM,db);if(++lvT>=8){post({t:'lv',z:dead,v:on&&!mute&&!busy?Math.max(0,Math.min(1,(lvM-nf-4)/32)):0});lvT=0;lvM=-99}
- if(!on||mute||busy)return;if(skip>0){skip-=10;return}
+ if(mute)return;if(busy||!on&&lateI>=0&&Date.now()-lateT<2500){if(late.length<500)late.push(f);return}if(!on)return;if(skip>0){skip-=10;return}
+ if(fre&&all.length<2800)all.push(f);
  buf.push(f);blen++;
  if(!sp){nf=db<nf?nf*.8+db*.2:Math.min(nf+.06,nf*.97+db*.03);if(blen>45){buf.shift();blen--}
-  const h=(frame.h=(frame.h||[]).slice(-7));h.push(db>Math.max(nf+9,-52));if(h.length>=8&&h.filter(Boolean).length>=6){sp={n:8,q:0,pk:db,v:6,lo:[db]};if(sen){FL=flow(sen.x,sen.lit);buf.forEach(b=>pour(FL,b));buf=[]}}return}
+  const h=(frame.h=(frame.h||[]).slice(-7));h.push(db>(fre?Math.max(nf+7,-57):sen?Math.max(nf+7,-55):Math.max(nf+9,-54)));if(h.length>=8&&h.filter(Boolean).length>=6){sp={n:8,q:0,pk:db,v:6,lo:[db]};if(sen){FL=flow(sen.x,sen.lit);buf.forEach(b=>pour(FL,b));buf=[]}}return}
  sp.n++;sp.lo.push(db);sp.pk=Math.max(sp.pk,db);const loud=db>Math.max(nf+6,sp.pk-28);if(loud){sp.q=0;sp.v++}else sp.q++;
  if(sen){const q=FL;pour(q,f);if(sp.q>=(sen.lg?120:62)||sp.n>=(sen.lg?3000:1200)){frame.h=[];if(sp.v<10){reset();return}sp=null;busy=true;q.end=1;post({t:'busy'})}if(q.end||sp.n%8===0)pump(q);return}
- if(fre){if(sp.q<fre&&sp.n<2800&&!(fin&&sp.v>=10))return;const s=sp;fin=0;frame.h=[];if(s.v<14){buf=buf.slice(-20);blen=buf.length;sp=null;return}
-  const L=f.length,x=new Float32Array(buf.length*L);buf.forEach((b,k)=>x.set(b,k*L));busy=true;const w=cur;reset();post({t:'busy'});
-  alone(async()=>beam(await encode(prep(x,SR)))).then(r=>{busy=false;if(!on||cur!==w)return;if(!r.x)return post({t:'none'});on=false;post({t:'res',i:w,h:r.x,ok:true})}).catch(e=>{busy=false;post({t:'none',m:String(e)})});return}
+ if(fre){/* a pause: {x: 1}; he goes on: {x: 0} */if(sp.q===50&&sp.v>=25){sp.z=1;post({t:'sus',x:1})}else if(sp.z&&loud){sp.z=0;post({t:'sus',x:0})}if(sp.q<fre&&sp.n<2800&&!(fin&&sp.v>=10))return;const s=sp;fin=0;frame.h=[];if(s.v<14){buf=buf.slice(-20);blen=buf.length;sp=null;return}
+  return write(buf)}
  if(sp.q>=(WL[cur]&&/ /.test(WL[cur])?42:32)||sp.n>=420){const s=sp;frame.h=[];if(s.n>=420){const a=s.lo.sort((x,y)=>x-y);nf=Math.max(nf,a[a.length>>2])}
   if(s.v<10){buf=buf.slice(-20);blen=buf.length;sp=null;return}
   const L=f.length,x=new Float32Array(buf.length*L);buf.forEach((b,k)=>x.set(b,k*L));busy=true;const w=cur;reset();post({t:'busy'});
-  alone(()=>judge(prep(x,SR),w)).then(r=>{busy=false;if(!on||cur!==w)return;if(r.none)return post({t:'none'});on=false;post({t:'res',i:w,...r})}).catch(e=>{busy=false;post({t:'none',m:String(e)})})}}
+  alone(()=>judge(prep(x,SR),w)).then(r=>{busy=false;if(!on||cur!==w)return;if(r.none){post({t:'none'});return replay()}late=[];on=false;post({t:'res',i:w,...r})}).catch(e=>{busy=false;post({t:'none',m:String(e)})})}}
+/* free talk: this piece is written down */
+function write(b){const L=b[0].length,x=new Float32Array(b.length*L);b.forEach((v,k)=>x.set(v,k*L));busy=true;all=[];const w=cur;reset();post({t:'busy'});
+ alone(async()=>beam(await encode(prep(x,SR)))).then(r=>{busy=false;if(!on||cur!==w)return;if(!r.x){post({t:'none'});return replay()}on=false;lateI=w;lateT=Date.now();post({t:'res',i:w,h:r.x,ok:true})}).catch(e=>{busy=false;post({t:'none',m:String(e)})})}
+/* "that was all", and nothing was loud enough to count as speech: if there was a soft voice at all, it is written down now */
+function soft(){const d=all.map(f=>{let e=0,m=0;for(const v of f)m+=v;m/=f.length;for(const v of f)e+=(v-m)*(v-m);return 10*Math.log10(e/f.length+1e-10)}),s=d.slice().sort((a,b)=>a-b),lo=s[s.length>>3],v=d.filter(x=>x>Math.max(lo+5,-66)).length;if(v>=18)write(all.slice())}
 /* a microphone that works is never perfectly still: only zeros = no sound comes at all */
 /* Kendini dinle: the last 40 seconds since 'rec' */
 let kp=null,kn=0;const keep=x=>{if(!kp)return;kp.push(x.slice());kn+=x.length;while(kn>SR*40&&kp.length>1)kn-=kp.shift().length};
@@ -137,9 +145,11 @@ self.onmessage=e=>{const m=e.data;
  else if(m.t==='pcm')pcm(m.x);
  else if(m.t==='rec'){kp=m.on?[]:null;kn=0}
  else if(m.t==='recend'){const l=kp||[],o=new Float32Array(kn);let p=0;for(const c of l){o.set(c,p);p+=c.length}kp=null;kn=0;post({t:'own',k:m.k,x:o,sr:SR})}
+ else if(m.t==='recnow'){const l=kp||[],o=new Float32Array(kn);let p=0;for(const c of l){o.set(c,p);p+=c.length}post({t:'own',k:m.k,x:o,sr:SR})}
  else if(m.t==='rate'){SR=m.sr;nf=-55}
- else if(m.t==='go'){cur=m.i;sen=m.x?{x:m.x,lit:m.lit,lg:m.lg}:null;fre=m.fr||0;fin=0;on=true;busy=false;reset(m.skip||0)}
- else if(m.t==='fin')fin=1;
- else if(m.t==='stop'){on=false;cur=-1;reset()}
- else if(m.t==='mute'){mute=m.on;reset(m.on?0:180)}
+ else if(m.t==='go'){cur=m.i;sen=m.x?{x:m.x,lit:m.lit,lg:m.lg}:null;fre=m.fr||0;fin=0;const again=(sen||fre)&&lateI===m.i&&Date.now()-lateT<2500&&late.length;on=true;busy=false;all=[];reset(again?0:m.skip||0);lateI=-1;if(again)replay();else late=[]}
+ else if(m.t==='ping')post({t:'pong',n:m.n});
+ else if(m.t==='fin'){fin=1;if(on&&fre&&!busy&&(!sp||sp.v<14))soft()}
+ else if(m.t==='stop'){on=false;cur=-1;late=[];all=[];lateI=-1;reset()}
+ else if(m.t==='mute'){mute=m.on;late=[];lateI=-1;reset(m.on?0:180)}
  else if(m.t==='test')init().then(async()=>{const t=performance.now(),r=m.s?await(async()=>{const q=flow(m.s,m.lit);pour(q,m.x);q.end=1;chew(q,m.sr);while(q.p+45<=q.nf)await eat(q);return{w:[...q.ok],g:said(q.h).map(([k,g])=>[k,g,q.h.ws[k][1]-q.h.ws[k][0]])}})():await judge(prep(m.x,m.sr),m.i);post({t:'test',k:m.k,ms:performance.now()-t,...r})}).catch(e=>post({t:'test',k:m.k,err:String(e)}))};

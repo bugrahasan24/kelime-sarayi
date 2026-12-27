@@ -60,6 +60,8 @@ body img,body svg,body a{-webkit-user-drag:none}
 body input,body textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 @media print{html,body{display:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.45 var(--font);min-height:100vh;min-height:100dvh;overscroll-behavior-y:none}
+/* the ground of the app; body and html have the colour of the strip with the clock (03c_ust.js) */
+#scr{background:var(--bg);min-height:inherit}#ust{position:fixed;left:0;right:0;top:0;height:4px;z-index:96;pointer-events:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 button:disabled{cursor:default;opacity:.45}
 a{color:inherit;text-decoration:none}
@@ -674,7 +676,7 @@ html.imm main{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:c
 .gol9{display:none}:root[data-vk] .gol9{display:block}
 /* on the pictures each level keeps its hue, a little fresher */
 :root[data-vk] .hero9[data-l=A1]{--hc:#2f9a67;--ht:#237a50}:root[data-vk] .hero9[data-l=A2]{--hc:#3a8fd6;--ht:#2468a5}:root[data-vk] .hero9[data-l=B1]{--hc:#eeb02e;--ht:#8a5a00}:root[data-vk] .hero9[data-l=B2]{--hc:#e5673f;--ht:#b5431f}:root[data-vk] .hero9[data-l=C1]{--hc:#7d66dc;--ht:#5b44b8}:root[data-vk] .hero9[data-l=C2]{--hc:#d64f93;--ht:#ab2f6c}
-:root[data-vk] .hero9 .ltsw button[aria-pressed=true],:root[data-vk] .hero9 .play,:root[data-vk] .vs9 .c.c,:root[data-vk] .vs9 .d.d,:root[data-vk] .hero9 .lvsh text{color:var(--ht)!important;fill:var(--ht)!important}:root[data-vk] .hero9[data-l=B1] .vs9 .t::after{border-color:#7a4a00}:root[data-vk] .hero9[data-l=B1] :is(.vs9 .t:not(.c),.vs9 .n,.play .pi){color:#402b00!important}
+:root[data-vk] .hero9 .ltsw button[aria-pressed=true],:root[data-vk] .hero9 .play:not(.pb9),:root[data-vk] .vs9 .c.c,:root[data-vk] .vs9 .d.d,:root[data-vk] .hero9 .lvsh text{color:var(--ht)!important;fill:var(--ht)!important}:root[data-vk] .hero9[data-l=B1] .vs9 .t::after{border-color:#7a4a00}:root[data-vk] .hero9[data-l=B1] :is(.vs9 .t:not(.c),.vs9 .n,.play .pi){color:#402b00!important}
 .yer9{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px;background:rgb(20 14 24/.5)}
 .yer9>div{width:min(100%,340px);padding:24px 20px 14px;border-radius:26px;background:var(--card);text-align:center;box-shadow:0 24px 50px -18px rgb(0 0 0/.55)}.yer9 h2{margin:0 0 6px;font-size:calc(22px*var(--fz,1))}.yer9 p{margin:0 0 16px}.yer9 .ink{width:100%;padding:13px;margin-top:4px;font-weight:800;color:var(--mut)}
 :root[data-vk] .hero9 :is(.htx,.hh,.hcr,.meta){text-shadow:0 1px 5px rgb(8 14 34/.55)}:root[data-vk] .hero9 .crest{text-shadow:none}
@@ -2122,7 +2124,7 @@ p.hcl.ok{display:flex;justify-content:center;align-items:center;gap:6px;color:va
 .ptl[data-l=B1]{--pc:#fffbe8 0,#ffecb0 10%,#fbd05f 28%,#f0b02c 54%,#dd9216 78%;--pe:#c67c0c}
 .ptl[data-l=B2]{--pc:#fff6ec 0,#ffdcc2 10%,#ffad83 28%,#ef7d4b 54%,#d25a2c 78%;--pe:#b2461e}
 .ptl[data-l=C1]{--pc:#faf8ff 0,#dcd6ff 10%,#aca0fd 28%,#8272f0 54%,#5e4bd8 78%;--pe:#4837b4}
-.pt0{position:absolute;inset:0;background:radial-gradient(circle at 50% 44%,var(--pc),var(--pe) 100%);clip-path:circle(0 at var(--x) var(--y));animation:ptin .34s cubic-bezier(.5,0,.6,1) forwards}
+.pt0{position:absolute;inset:0;background:linear-gradient(180deg,var(--pe) 10px,transparent 150px),radial-gradient(circle at 50% 44%,var(--pc),var(--pe) 100%);clip-path:circle(0 at var(--x) var(--y));animation:ptin .34s cubic-bezier(.5,0,.6,1) forwards}
 @keyframes ptin{to{clip-path:circle(150vmax at var(--x) var(--y))}}
 .pt1{position:absolute;left:50%;top:44%;width:0;height:0}
 .pt1 i{position:absolute;left:-150px;top:-150px;width:300px;height:300px;border-radius:50%;opacity:0;background:conic-gradient(from 0deg,transparent 0 8%,#fff6 14%,#ffe7b8 24%,transparent 38% 52%,#ffb7d8 64%,#fff8 74%,transparent 88%);-webkit-mask:radial-gradient(closest-side,transparent 86%,#000 88%,#000 97%,transparent);mask:radial-gradient(closest-side,transparent 86%,#000 88%,#000 97%,transparent);animation:ptrg 1.1s cubic-bezier(.3,.1,.3,1) .12s forwards}
@@ -2353,7 +2355,7 @@ button.lbr{width:100%;border:0;font:inherit;font-weight:800;color:inherit;text-a
 
 .lvn9{font-size:calc(13px*var(--fz,1));margin:9px 4px 0;text-align:center}
 .thi9{position:fixed;z-index:60;width:max-content;max-width:min(330px,calc(calc(100*var(--vw)) - 40px));padding:12px 18px 13px;border-radius:20px;background:#fff;color:#2b2540;text-align:center;box-shadow:0 14px 34px -10px rgb(20 10 40/.5),0 2px 6px rgb(20 10 40/.14);opacity:0;transform:translateY(12px) scale(.86);transform-origin:var(--tx,70%) calc(100% + 14px);transition:opacity .2s,transform .32s cubic-bezier(.2,1.35,.4,1);pointer-events:none}
-.thi9.on{pointer-events:auto}.thi9.go{padding-right:40px;cursor:pointer}.thi9.go>.i{position:absolute;right:13px;top:50%;width:18px;height:18px;margin-top:-9px;color:var(--co);stroke-width:3}
+.thi9.go{padding-right:40px;cursor:pointer}.thi9.go>.i{position:absolute;right:13px;top:50%;width:18px;height:18px;margin-top:-9px;color:var(--co);stroke-width:3}
 .thi9.on{opacity:1;transform:none}
 .thi9 b{display:block;font-size:calc(17px*var(--fz,1));font-weight:900;line-height:1.25}.thi9 span{display:block;margin-top:2px;font-size:calc(15px*var(--fz,1));font-weight:700;line-height:1.36}
 .thi9 i{position:absolute;left:var(--tx,70%);bottom:-13px;width:24px;height:15px;background:#fff;clip-path:path('M0 0C7 2 12 7 15 15C16 8 19 3 24 0Z')}
@@ -2373,17 +2375,17 @@ button.lbr{width:100%;border:0;font:inherit;font-weight:800;color:inherit;text-a
 .arV button{border:0;padding:0;display:grid;place-items:center;border-radius:50%;color:#fff;cursor:pointer;transition:transform .12s}.arV button:active{transform:scale(.93)}.arV button svg{width:46%;height:46%}
 .arV .no,.arV .x{background:#d64550}.arV .no svg,.arV .x svg{transform:rotate(135deg)}
 .arV.call .arbg{filter:blur(16px) brightness(.62);transform:scale(1.12)}.arV.call{transition:opacity .36s,transform .36s}.arV.call.pick{opacity:0;transform:scale(1.06)}
-.ark{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 13vh);display:flex;flex-direction:column;align-items:center}.ark .arhp i{background:#fff}.ark .arhp i:nth-child(1){animation-duration:2.1s}.ark .arhp i:nth-child(2){animation-duration:2.1s;animation-delay:.7s}.ark .arhp i:nth-child(3){animation-duration:2.1s;animation-delay:1.4s}.ark .arhp b{box-shadow:0 0 0 4px rgb(255 255 255/.9),0 14px 34px rgb(0 0 0/.3)}
+.ark{position:absolute;left:0;right:0;top:13vh;display:flex;flex-direction:column;align-items:center}.ark .arhp i{background:#fff}.ark .arhp i:nth-child(1){animation-duration:2.1s}.ark .arhp i:nth-child(2){animation-duration:2.1s;animation-delay:.7s}.ark .arhp i:nth-child(3){animation-duration:2.1s;animation-delay:1.4s}.ark .arhp b{box-shadow:0 0 0 4px rgb(255 255 255/.9),0 14px 34px rgb(0 0 0/.3)}
 .ark b{font-size:calc(32px*var(--fz,1));font-weight:900;margin-top:26px;line-height:1.2}.ark span{font-size:calc(17px*var(--fz,1));font-weight:700;opacity:.86}.ark em{font-style:normal;animation:arB 1.2s infinite}.ark em:nth-child(2){animation-delay:.2s}.ark em:nth-child(3){animation-delay:.4s}@keyframes arB{0%,60%,100%{opacity:.25}30%{opacity:1}}
 .arkb{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 8vh);display:flex;justify-content:center}.arkb button{width:78px;height:78px;box-shadow:0 8px 22px rgb(0 0 0/.28)}
 /* above the picture, below a black part with the buttons: a straight line between them */
 .arV.on{display:flex;flex-direction:column;animation:arI .42s ease-out}@keyframes arI{from{opacity:0}}
-.ars{position:relative;flex:1;min-height:0;overflow:hidden}.ars::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 64px);background:linear-gradient(var(--tc),transparent)}
+.ars{position:relative;flex:1;min-height:0;overflow:hidden}/* the strip with the clock is black like the lower part, the picture begins below it */.arV.on{padding-top:env(safe-area-inset-top)}
 .arw{position:absolute;inset:0;pointer-events:none}
 /* the phone is close to him: from the waist up, cut by the black part below, with the place to be seen on both sides and above him */
 .tlv{position:absolute;left:50%;bottom:-1px;width:min(calc(80*var(--vw)),calc(var(--ah)*.41),460px);aspect-ratio:1080/1190;transform:translateX(-47%)}
 html:has(.arV),html:has(.arV) body{overflow:hidden;overscroll-behavior:none}.arV{touch-action:none;overscroll-behavior:none}
-.art{position:absolute;z-index:3;left:18px;right:18px;top:calc(env(safe-area-inset-top) + 16px);display:flex;align-items:center;gap:12px}.arp{flex:1;height:12px;border-radius:9px;background:rgb(20 14 28/.42);overflow:hidden}.arp i{display:block;height:100%;width:0;border-radius:9px;background:#fff;transition:width .6s ease-out}
+.art{position:absolute;z-index:3;left:18px;right:18px;top:16px;display:flex;align-items:center;gap:12px}.arp{flex:1;height:12px;border-radius:9px;background:rgb(20 14 28/.42);overflow:hidden}.arp i{display:block;height:100%;width:0;border-radius:9px;background:#fff;transition:width .6s ease-out}
 .arxp{position:absolute;right:0;top:26px;padding:5px 13px;border-radius:99px;background:#fff;color:#a35a00;font-size:calc(18px*var(--fz,1));font-weight:900;opacity:0;pointer-events:none}.arxp.go{animation:arxp 2.6s ease-out}@keyframes arxp{0%{opacity:0;transform:translateY(10px) scale(.7)}9%{opacity:1;transform:translateY(0) scale(1.12)}16%,82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10px)}}
 .arsb{position:absolute;z-index:2;left:14px;right:14px;bottom:14px;margin:auto;width:fit-content;max-width:min(calc(100% - 28px),470px);padding:9px 14px 10px;border-radius:12px;background:rgb(0 0 0/.66);text-align:center;text-wrap:balance;font-size:calc(clamp(19px,calc(var(--ah)*.0255),23px)*var(--fz,1));line-height:1.36;font-weight:700}.arsb[hidden]{display:none}
 .arsb p{display:none;margin:0}.arsb p.cur{display:block}.arsb.all p{display:inline}.arsb.all{text-wrap:wrap}.sbw{opacity:.5;transition:opacity .12s}.sbw.on{opacity:1}.sbw.tw{cursor:pointer}.arsb.all .sbw.tw{text-decoration:underline dotted rgb(255 255 255/.45) 1.5px;text-underline-offset:5px}.arsb .sbw.sel{background:#ffd479;color:#2a1c08;border-radius:5px;text-decoration:none}.arsb small{display:block;font-size:calc(15.5px*var(--fz,1));line-height:1.36;opacity:.82;margin-top:5px}html:has(.arV) .wpop [data-act=open]{display:none}
@@ -2458,7 +2460,7 @@ html:has(.arV),html:has(.arV) body{overflow:hidden;overscroll-behavior:none}.arV
 .ppf .pp9x{top:calc(12px + env(safe-area-inset-top));right:16px;background:rgb(0 0 0/.34);z-index:9}html.ios .ppf .pp9x{top:calc(14px + env(safe-area-inset-top))}
 .pq{position:relative;flex:1;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 20px calc(10px + env(safe-area-inset-bottom));text-align:center;isolation:isolate}
 .pqbg{position:absolute;inset:0;z-index:-1;background:#0e101e url(img/ara-sehir.webp) 50% 0/100% auto no-repeat}
-.pqbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(15 18 34/.3) 0,rgb(15 18 34/.06) 24%,rgb(14 16 30/.72) 47%,#0e101e 58%)}
+.pqbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ust) 0,rgb(23 28 52/.5) 9%,rgb(15 18 34/.06) 26%,rgb(14 16 30/.72) 47%,#0e101e 58%)}
 .pqb{align-self:flex-start;font-size:calc(18px*var(--fz,1));font-weight:900;line-height:36px;text-shadow:0 1px 8px rgb(0 0 0/.45)}
 .pqc .pqa{flex:1 1 0;min-height:130px;position:relative}.pqc .pqa img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 22px 20px rgb(8 8 24/.5))}
 .pq h2{font-size:calc(clamp(28px,calc(9.4*var(--vw)),40px)*var(--fz,1));font-weight:900;letter-spacing:-1px;line-height:1.1;margin-top:6px;color:inherit;position:relative;z-index:1}
@@ -2481,7 +2483,7 @@ html:has(.arV),html:has(.arV) body{overflow:hidden;overscroll-behavior:none}.arV
 .pqs{font-size:calc(13px*var(--fz,1));font-weight:700;color:#a5abc6;text-align:center;margin-top:9px}.pqo .pqs,.prdk .pqs{color:#b3a7bb}
 .pqn{font-size:calc(11.5px*var(--fz,1));font-weight:600;line-height:1.4;color:#868ca8;text-align:center;margin-top:5px}.pqo .pqn,.prdk .pqn{color:#968a9f}.pqn button{display:inline;padding:0;min-height:0;font:inherit;font-weight:800;color:#c3c7da;text-decoration:underline;white-space:nowrap}
 /* six pictures */
-.pqv .pqbg{background-size:100% auto}.pqv .pqbg::after{background:linear-gradient(180deg,rgb(15 18 34/.5) 0,rgb(14 16 30/.72) 20%,#0e101e 36%)}
+.pqv .pqbg{background-size:100% auto}.pqv .pqbg::after{background:linear-gradient(180deg,var(--ust) 0,rgb(15 18 34/.55) 9%,rgb(14 16 30/.72) 20%,#0e101e 36%)}
 .pqv h2{margin-top:2px}.pqv .pqd{margin-top:2px}
 .pqg{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(88px,1fr);gap:10px;margin:12px -4px 0;max-height:540px}
 .pqt9{position:relative;border-radius:20px;overflow:hidden;background:linear-gradient(150deg,#4b4f86,#23264a)}.pqg.n5 .pqt9:last-child,.pqg.n3 .pqt9:last-child,.pqg.n1 .pqt9{grid-column:1/-1}
@@ -2558,6 +2560,17 @@ html:has(.arV),html:has(.arV) body{overflow:hidden;overscroll-behavior:none}.arV
 @media(prefers-reduced-motion:reduce){.ar3 b{animation-name:ar3o}}@keyframes ar3o{0%,55%,100%{opacity:.4}27%{opacity:1}}
 .tanr{width:100%;margin:0 0 16px;border-radius:20px;background:var(--card);box-shadow:var(--sh1,0 2px 8px rgb(60 40 20/.07))}.tanl{display:grid;gap:8px;margin:14px 0 18px;max-height:46vh;overflow-y:auto}.tanl>div{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:16px;background:var(--card2);font-size:calc(16px*var(--fz,1));font-weight:700;text-align:left}.tanl span{flex:1}.tanl button{display:grid;place-items:center;width:44px;height:44px;color:var(--mut)}
 .arhr.tanr{padding:12px 14px}.tanr .ti{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none}.tanr .grow{flex:1;min-width:0}
+/* v105: the colour at the upper edge where there is a picture or a round slope (03c_ust.js) */
+.pqc{--ust:#171c34}.pqo{--ust:#2a2039;background:linear-gradient(180deg,var(--ust) 0,rgb(42 32 57/0) 16%),radial-gradient(95% 46% at 50% 26%,#46325d 0,#2a2039 48%,#16121c 100%)}.arV{--ust:#0d0b12}.sheet:has(.pqo){background:#16121c}
+/* the three packets on the screens with the orange button */
+.pqc .pq3 button{border-color:rgb(255 255 255/.18)}.pqc .pq3 span{color:#c3c7da}.pqc .pq3 small{color:#9aa1bd}.pqc .pq3 [aria-checked=true]{border-color:#ffb27a;background:rgb(255 178 122/.12)}
+.pqc .pq3 .bst{background:linear-gradient(160deg,#fffaf4,#f6e8da);color:#2b1a12}.pqc .pq3 .bst span{color:#7a6456}.pqc .pq3 .bst small{color:#8b7566}.pqc .pq3 em{background:#e8683f}.pqc .pq3 .bst[aria-checked=true]{background:linear-gradient(160deg,#fffaf4,#f6e8da);box-shadow:0 0 0 2.5px #0e101e,0 0 0 5px #ff8a5f}
+/* free and Pro side by side, as a window */
+.pqtp{gap:0}.pqtp h2{margin-top:10px;font-size:calc(clamp(26px,calc(8*var(--vw)),34px)*var(--fz,1))}.pqtp .pqtb{flex:1;display:flex;flex-direction:column;text-align:left;max-height:460px;margin-bottom:auto}.pqtp .pqtb>div{flex:1}
+
+.pqtp .pqtb span:nth-child(2){white-space:nowrap}
+@media(max-height:700px){.pqtp h2{margin-top:4px;font-size:calc(24px*var(--fz,1))}.pqtp .pqtb>div{min-height:32px;padding-top:0;padding-bottom:0}.pqtp .pqtb span{padding-top:4px;padding-bottom:4px}}
+@media(max-width:350px){.pqtp .pqtb>div span:nth-child(2){font-size:calc(13px*var(--fz,1))}}
 
 </style>
 </head>
@@ -3863,7 +3876,7 @@ const LGK={quit:()=>lgQuit(),on(a){LGO=a;LGK.user()},user(){if(!S||!W.length||!L
    Every record carries the time of its last change (upd). BASE holds, on this device, the version it last had in common with the account:
    changed only there → taken, changed only here → written, changed on both sides → joined. A device that starts empty has nothing in common yet:
    it takes what is in the account and never writes over it. Before a write after a pause the account is asked again (another device may have been busy) */
-/* phone app microphone: the app itself listens and understands (k1/ear6.js, on the device); opened once, it stays with the app and sleeps between two exercises */
+/* phone app microphone: the app itself listens and understands (k1/ear7.js, on the device); opened once, it stays with the app and sleeps between two exercises */
 function webDict(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;let rec=null,on=false,base=[],last=[],tm=0,mu=0;const P=[],F=[],T=[],emit=(a,x)=>a.forEach(f=>{try{f(x)}catch(e){}}),take=()=>{clearTimeout(tm);base=last.slice()};
  /* one session goes on over many words; `base` is the part of every result that has been used already */
  return{re:true,take,active:()=>!!(rec&&on),onPartial:f=>P.push(f),onFinal:f=>F.push(f),onState:f=>T.push(f),
@@ -3880,13 +3893,16 @@ function earDict(){const web=webDict(),AX=window.AudioContext||window.webkitAudi
  let simd=false;try{simd=WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]))}catch(e){}
  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.Worker&&window.DecompressionStream&&AX&&simd))return web;
  const F=[],T=[],V=[],Q=[],X=[],emit=(a,x)=>a.forEach(f=>{try{f(x)}catch(e){}});
- let wk=null,rdy=null,ctx=null,st=null,src=null,node=null,opening=null,mod=null,want=-1,wo=null,gen=0,lvt=0,wt=0,hrd=0,rop=0;
+ let wk=null,rdy=null,ctx=null,st=null,src=null,node=null,opening=null,mod=null,want=-1,wo=null,gen=0,lvt=0,wt=0,hrd=0,rop=0,/* the number of the last start: an older one gives up; stg = one is under way */sq=0,stg=0,pn=0,chk=0;
  const D={ear:true,re:false,onFinal:f=>{F.push(f);if(web)web.onFinal(x=>{if(!D.ear)f(x)})},onPartial:f=>{if(web)web.onPartial(x=>{if(!D.ear)f(x)})},onState:f=>{T.push(f);if(web)web.onState(x=>{if(!D.ear)f(x)})},onLevel:f=>V.push(f),onLoad:f=>Q.push(f),onWords:f=>X.push(f)};
- const nap=ms=>new Promise(r=>setTimeout(r,ms)),boot=()=>{if(wk)return wk;wk=new Worker('k1/ear6.js');return wk};
+ const nap=ms=>new Promise(r=>setTimeout(r,ms)),boot=()=>{if(wk)return wk;wk=new Worker('k1/ear7.js');return wk};
  D.warm=()=>rdy||(rdy=new Promise((ok,no)=>{const w=boot();w.onmessage=e=>{const m=e.data;
    if(m.t==='load')emit(Q,m.p);else if(m.t==='ready'){emit(Q,null);ok()}else if(m.t==='fail')no(new Error(m.m));else if(m.t==='lv'){/* z = only empty sound for so long: after the phone has read something it can leave the microphone open but deaf */if(!m.z)hrd=Date.now();if(m.z<1200)lvt=Math.max(lvt,Date.now());emit(V,m.v)}
-   else if(m.t==='busy'){lvt=Date.now()+6000;emit(T,{state:'busy'})}else if(m.t==='none')emit(T,{state:'listening'});else if(m.t==='own'){const o=ry;if(o&&o.k===m.k){ry=null;o.ok(m.x.length>m.sr*.25?{x:m.x,sr:m.sr}:null)}}else if(m.t==='res'&&m.i===want)emit(F,{text:m.h||'',ok:m.ok,w:m.w});else if(m.t==='wl'&&m.i===want)X.forEach(f=>f(m.i,m.w))};
+   else if(m.t==='busy'){lvt=Date.now()+6000;emit(T,{state:'busy'})}else if(m.t==='sus'){if(D.onSus&&want!==-1)D.onSus(m.x)}else if(m.t==='none')emit(T,{state:'listening'});else if(m.t==='own'){const o=ry;if(o&&o.k===m.k){ry=null;o.ok(m.x.length>m.sr*.25?{x:m.x,sr:m.sr}:null)}}else if(m.t==='res'&&m.i===want)emit(F,{text:m.h||'',ok:m.ok,w:m.w});else if(m.t==='wl'&&m.i===want)X.forEach(f=>f(m.i,m.w))};
   w.onerror=()=>no(new Error('worker'));w.postMessage({t:'init',w:W.map(x=>x[0])})}).catch(e=>{rdy=null;if(wk){wk.terminate();wk=null}close();throw e}));
+ /* does the listener itself still answer? It may only be busy (a slow phone), or the phone has thrown it out to save memory */
+ const ping=ms=>new Promise(r=>{const w=wk,n=++pn;if(!w)return r(false);const end=x=>{clearTimeout(t);w.removeEventListener('message',f);r(x)},f=e=>{if(e.data.t==='pong'&&e.data.n===n)end(true)},t=setTimeout(()=>end(false),ms);w.addEventListener('message',f);w.postMessage({t:'ping',n})});
+ const kill=()=>{if(wk)wk.terminate();wk=null;rdy=null;close()};
  const live=()=>!!(st&&node&&st.getAudioTracks().some(t=>t.readyState==='live'));
  function close(){gen++;opening=null;if(st)st.getTracks().forEach(t=>{t.onended=null;t.stop()});try{src&&src.disconnect();node&&node.disconnect()}catch(e){}if(node)node.onaudioprocess=null;st=src=node=null;if(MICO){MICO=false;mediaSession()}if(ctx)ctx.suspend().catch(()=>{})}
  /* An iPhone app on the home screen asks for the microphone again whenever it is opened anew. So it is opened once and then only put to sleep between two exercises:
@@ -3910,17 +3926,18 @@ function earDict(){const web=webDict(),AX=window.AudioContext||window.webkitAudi
  async function rewire(){const s=st,o=ctx;if(!s)return;try{src&&src.disconnect();node&&node.disconnect()}catch(e){}if(node)node.onaudioprocess=null;src=node=null;o&&o.close().catch(()=>{});ctx=new AX();mod=null;ctx.resume().catch(()=>{});s.getAudioTracks().forEach(t=>{t.enabled=false;t.enabled=true});await wire(s,gen,boot())}
  /* does sound really arrive? First the engine is woken, then renewed, then the recording is opened again. The app says "Dinliyorum" only after this */
  const go=(i,skip)=>wk.postMessage({t:'go',i,skip,x:wo.x,lit:wo.lit,lg:wo.lg,fr:wo.fr}),mut=()=>!!st&&st.getAudioTracks().some(t=>t.muted);
- async function air(i,skip){const got=async ms=>{const t0=Date.now();while(Date.now()-t0<ms){await nap(40);if(want!==i)throw{code:'stopped'};if(hrd>=t0)return true}return false};
+ async function air(i,skip,k){const ck=()=>{if(want!==i||sq!==k)throw{code:'stopped'}},got=async ms=>{const t0=Date.now();while(Date.now()-t0<ms){await nap(40);ck();if(hrd>=t0)return true}return false};
   if(ctx.state!=='running')ctx.resume().catch(()=>{});if(await got(mut()?450:700))return;
-  if(!mut()){try{await rewire()}catch(e){if(e&&e.code)throw e}if(want!==i)throw{code:'stopped'};if(live()){go(i,skip);if(await got(900))return}}
-  close();await open();if(want!==i)throw{code:'stopped'};go(i,skip);if(await got(2200))return;throw{code:'deaf'}}
+  const t1=Date.now(),al=await ping(3500);ck();if(hrd>=t1)return;if(!al){kill();await D.warm();ck();await open();ck();go(i,skip);if(await got(1500))return}
+  if(!mut()){try{await rewire()}catch(e){if(e&&e.code)throw e}ck();if(live()){go(i,skip);if(await got(900))return}}
+  close();await open();ck();go(i,skip);if(await got(2200))return;throw{code:'deaf'}}
  /* the phone stopped the recording (a call, another app, a new headset) or no sound arrives any more: open it again by itself */
- function back(){const i=want;close();if(i===-1)return;setTimeout(()=>{if(want!==i||st||opening)return;open().then(()=>{if(want===i&&live()){lvt=Date.now()+1500;go(i,60)}}).catch(()=>{if(want===i)emit(T,{state:'idle',reason:'lost'})})},400)}
- function watch(){clearInterval(wt);wt=setInterval(()=>{if(want===-1||!st)return clearInterval(wt);if(document.hidden){lvt=Date.now();return}const q=Date.now()-lvt;if(q>1000&&ctx&&ctx.state!=='running')ctx.resume().catch(()=>{});if(q>[1300,5e3,15e3,4e4][Math.min(3,rop)]){rop++;lvt=Date.now()+3000;back()}else if(q<300&&hrd>Date.now()-300)rop=0},800)}
- D.start=async o=>{if(!D.ear)return web.start(o);want=o.i;wo=o;const m=open(),e=D.warm();e.catch(()=>{});await m;
+ function back(){if(stg)return;const i=want;close();if(i===-1)return;setTimeout(()=>{if(want!==i||st||opening||stg)return;open().then(()=>{if(want===i&&live()){lvt=Date.now()+1500;go(i,60)}}).catch(()=>{if(want===i)emit(T,{state:'idle',reason:'lost'})})},400)}
+ function watch(){clearInterval(wt);wt=setInterval(()=>{if(want===-1||!st)return clearInterval(wt);if(document.hidden||stg||chk){if(!chk)lvt=Date.now();return}const q=Date.now()-lvt;if(q>1000&&ctx&&ctx.state!=='running')ctx.resume().catch(()=>{});if(q>[1300,5e3,15e3,4e4][Math.min(3,rop)]){/* first ask: a listener that is only behind with its work is left alone, the recording goes on */const i=want,t0=Date.now();chk=1;ping(8000).then(async a=>{if(a)await nap(300);if(want!==i||stg||hrd>=t0)return;rop++;lvt=Date.now()+3000;if(a)return back();kill();try{await D.warm();if(want===i&&!stg)back()}catch(e){if(want===i)emit(T,{state:'idle',reason:'lost'})}}).finally(()=>{chk=0})}else if(q<300&&hrd>Date.now()-300)rop=0},800)}
+ D.start=async o=>{if(!D.ear)return web.start(o);want=o.i;wo=o;const k=stg=++sq;try{const m=open(),e=D.warm();e.catch(()=>{});await m;
   try{await e}catch(x){close();if(web){D.ear=false;D.re=true;return web.start(o)}throw{code:'offline'}}
-  if(want!==o.i)throw{code:'stopped'};if(!live())throw{code:'stopped'};lvt=Date.now()+1000;go(o.i,o.skip||120);await air(o.i,o.skip||120);lvt=Date.now()+1000;rop=0;watch();emit(T,{state:'listening'})};
- D.stop=()=>{if(!D.ear)return web.stop();want=-1;if(wk)wk.postMessage({t:'stop'});const was=!!(st||opening)&&!idle;park();if(was)emit(T,{state:'idle',reason:'stopped'});return Promise.resolve()};
+  if(want!==o.i||sq!==k)throw{code:'stopped'};if(!live())throw{code:'stopped'};lvt=Date.now()+1000;go(o.i,o.skip||120);await air(o.i,o.skip||120,k);lvt=Date.now()+1000;rop=0;watch();emit(T,{state:'listening'})}finally{if(stg===k)stg=0}};
+ D.stop=()=>{if(!D.ear)return web.stop();want=-1;sq++;stg=0;if(wk)wk.postMessage({t:'stop'});const was=!!(st||opening)&&!idle;park();if(was)emit(T,{state:'idle',reason:'stopped'});return Promise.resolve()};
  /* Tilo’yu ara is over: the recording is given back at once and the phone shows no microphone any more */
  D.off=()=>{if(!D.ear)return web.stop();D.stop();clearTimeout(pkT);close();return Promise.resolve()};
  /* the phone's question whether the app may listen, long before the first word: opened, and given back at once */
@@ -3930,12 +3947,14 @@ function earDict(){const web=webDict(),AX=window.AudioContext||window.webkitAudi
  /* free talk (08f_ara.js): what was said so far is all of it */
  D.fin=()=>{if(D.ear&&wk)wk.postMessage({t:'fin'})};
  /* stop listening but keep the recording open */
- D.pause=()=>{if(!D.ear)return web.pause();want=-1;if(wk)wk.postMessage({t:'stop'})};
+ D.pause=()=>{if(!D.ear)return web.pause();want=-1;sq++;stg=0;if(wk)wk.postMessage({t:'stop'})};
  /* Kendini dinle (08a_sesim.js): what is said now is kept by the listener as plain sound. (A second recorder beside it stays silent on an iPhone) */
  let ry=null,rk=0;D.recGo=()=>{if(!D.ear||!wk||!live())return;wk.postMessage({t:'rec',on:1})};
  /* Kendi sesin (08a_sesin.js): a free talk, recorded without listening for a word */
  D.recOpen=async()=>{if(!D.ear)throw{code:'unavailable'};want=-1;await open();if(!live())throw{code:'stopped'};/* the listener itself need not be loaded for this */if(!wk.rl){wk.rl=1;wk.addEventListener('message',e=>{const m=e.data,o=ry;if(m.t==='own'&&o&&o.k===m.k){ry=null;o.ok(m.x.length>m.sr*.25?{x:m.x,sr:m.sr}:null)}})}wk.postMessage({t:'rec',on:1})};
- D.recEnd=()=>new Promise(ok=>{if(!D.ear||!wk)return ok(null);const k=++rk;ry={k,ok};wk.postMessage({t:'recend',k});setTimeout(()=>{if(ry&&ry.k===k){ry=null;ok(null)}},1500)});
+ D.recEnd=()=>new Promise(ok=>{if(!D.ear||!wk)return ok(null);const k=++rk;ry={k,ok};wk.postMessage({t:'recend',k});setTimeout(()=>{if(ry&&ry.k===k){ry=null;ok(null)}},7000)});
+ /* what has been recorded until now; the recording goes on */
+ D.recNow=()=>new Promise(ok=>{if(!D.ear||!wk)return ok(null);const k=++rk;ry={k,ok};wk.postMessage({t:'recnow',k});setTimeout(()=>{if(ry&&ry.k===k){ry=null;ok(null)}},2000)});
  D.take=()=>{if(!D.ear)web.take()};D.active=()=>D.ear?live()&&!idle:web.active();
  D.mute=on=>{if(!D.ear)return web.mute(on);if(wk&&MICO)wk.postMessage({t:'mute',on:!!on})};
  return D}
@@ -4293,11 +4312,11 @@ function buzz(ms){if(S&&S.set.hap&&SBR()){try{Promise.resolve(SBR().titre({ms:ms
 /* ---------- TiloTalk's own sounds ----------
    One small file (a/fx1.mp3) with a wooden thumb piano, glass and breath: right, wrong, next card, a small feast, the portal at the start of a lesson
    and the tune at its end. A tap on a button makes no sound. FXO: [begin, length] in seconds */
-const FXO={ok:[.05,.62],no:[.84,.55],swR:[1.56,.26],swL:[1.99,.26],lvl:[2.42,1.7],start:[4.29,2.15],end:[6.61,2.7]};
+const FXO={ok:[.05,.62],no:[.84,.55],swR:[1.56,.26],swL:[1.99,.26],lvl:[2.42,1.7],/* its first .7 s are nearly silent: the door is open before they are over */start:[5,1.44],end:[6.61,2.7]};
 /* right answers in a row climb a little */
 const FXK=[0,0,2,4,5,7];
 /* a voice waits so long after a sound */
-const FXV={ok:300,no:280,swR:150,swL:120,lvl:560,start:1250,end:900};
+const FXV={ok:300,no:280,swR:150,swL:120,lvl:560,start:900,end:900};
 let FXB=null,FXP=null,FXS=null,FXE=0,FXT=0;
 const fxLoad=()=>FXB||FXP?FXP:FXP=fetch('a/fx1.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(decode).then(b=>FXB=b).catch(()=>{FXP=null});
 setTimeout(fxLoad,1800);
@@ -4307,17 +4326,14 @@ function sfx(type){if(!S||type==='tap'||!FXO[type])return;if(vcOn())stopSpeak();
  if(type==='lvl'&&FXS&&FXS.k==='lvl'&&now<FXE-900)return;
  if(!FXB){fxLoad();return}
  try{const c=actx();if(!c)return;if(c.state==='suspended')c.resume().catch(()=>{});mediaSession();fxOff(.02);
-  const s=c.createBufferSource(),g=c.createGain(),r=type==='ok'&&G&&G.combo>1?2**(FXK[Math.min(FXK.length-1,G.combo)]/12):1,[a,d]=FXO[type];s.buffer=FXB;s.playbackRate.value=r;s.connect(g);g.connect(c.destination);s.start(c.currentTime+.005,a,d);FXS={k:type,s,g};SFE=now+FXV[type];FXE=now+d/r*1000}catch(e){}}
+  const s=c.createBufferSource(),g=c.createGain(),r=type==='ok'&&G&&G.combo>1?2**(FXK[Math.min(FXK.length-1,G.combo)]/12):1,[a,d]=FXO[type];s.buffer=FXB;s.playbackRate.value=r;s.connect(g);g.connect(c.destination);if(type==='start'){g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(1,c.currentTime+.02)}s.start(c.currentTime+.005,a,d);FXS={k:type,s,g};SFE=now+FXV[type];FXE=now+d/r*1000}catch(e){}}
 /* the sound that is still ringing makes room */
 function fxOff(t){const x=FXS;FXS=null;if(x&&AC&&performance.now()<FXE)try{const n=AC.currentTime;x.g.gain.setValueAtTime(x.g.gain.value,n);x.g.gain.linearRampToValueAtTime(0,n+t);x.s.stop(n+t+.01)}catch(e){}}
 /* ---------- the portal ----------
    A lesson begins like a step through a door: rings of light grow out of the button that was touched, Tilo jumps through, then the door opens onto the lesson.
    f starts the lesson behind the closed door; p = where the finger was; l = its level: the door has the colour of the level, in Pro always the purple of C2.
    A touch opens the door at once. Beside the notch the phone paints with the colour of the page itself, so the page takes the colour of the door as well */
-/* the phone looks at three places for the colour beside the clock, each version at another one: the colour in the head (it notices a new tag sooner than a changed one),
-   the ground of the page, and what stands fixed at the upper edge (.ptt in v9.css) */
-function ptlBg(c){const m=$('meta[name=theme-color]');for(const e of[document.documentElement,document.body])c?e.style.setProperty('background',c,'important'):e.style.removeProperty('background');
- if(m){const n=m.cloneNode();if(c)n.content=c;m.replaceWith(n)}if(!c)applySet()}
+const ptlBg=c=>usSet(c);
 let PTL=null;
 /* closed; a message or a window instead of an exercise opens it at once */
 const ptlOn=()=>!!PTL&&!PTL.op,ptlLet=()=>{if(ptlOn()&&PTL.go&&!PTL.on)PTL.open()},PTR=['ders','tekrar','oyun'];
@@ -4364,7 +4380,7 @@ const bkNt=()=>S.set.bnt?S.set.bnt>0:APN;
 function bkNight(){const n=!bkNt();S.set.bnt=n===APN?0:n?1:-1;touch();save();sfx('tap');applySet();$$('[data-act=bknt]').forEach(e=>e.setAttribute('aria-checked',String(bkNt())))}
 function applySet(){const r=document.documentElement;let th=S.set.theme;if(th==='auto')th=matchMedia('(prefers-color-scheme: dark)').matches?'night':'day';APN=th==='night';/* a book may be dark on its own */if(CUR==='kitap'&&S.set.bnt)th=S.set.bnt>0?'night':'day';r.dataset.theme=th;
  fzUp();
- const m=$('meta[name=theme-color]');if(m)m.content=$('#boot')?'#fa5f50':th==='night'?'#16131a':'#faf6f1';/* the clock of the phone above the page, in the App Store build */if(SBR())try{Promise.resolve(SBR().tema({g:th==='night'?1:0})).catch(()=>{})}catch(e){}}
+ usGo()}
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(S&&S.set.theme==='auto')applySet()})}catch(e){}
 /* mascot + avatars */
 const MASP=['wave','cheer','think','read','sleep','star','sad','wow','listen','speak','teach','run','heart','trophy','dance','fire'];
@@ -4594,6 +4610,34 @@ let GDW=1;
 const hisTop=w=>{try{NOH?history.pushState({t:1},''):history.pushState({t:1},'','#'+(HSL||CUR));GDW=w}catch(e){}};
 addEventListener('popstate',e=>{const s=e.state;if(!S||!W.length||!(s&&(s.b||s.t)))return;hisTop(1);backNow()});
 document.addEventListener('click',()=>setTimeout(()=>{if(GDW&&S&&history.state&&history.state.t)hisTop(0)},0),true);
+
+/* ---------- the strip with the clock ----------
+   On the home screen of an iPhone the page begins below the clock, the strip itself is painted by the phone in the colour of the page. So the page always wears
+   the colour that stands at its upper edge: the cream of a tab, the dark blue of an offer, the wall of the room behind Tilo, the shade below a window.
+   #scr (app.css) carries the ground of the app, so that body and html are free for this. --ust on an element names its colour where it cannot be read (a picture) */
+let USX='',USL='',USN=0,USW=null;
+const usP=s=>{const m=/^rgba?\(([^)]+)\)/.exec(s);if(m){const a=m[1].split(/[\s,/]+/).map(Number);return[a[0],a[1],a[2],a[3]==null?1:a[3]]}const c=/^color\(srgb ([^)]+)\)/.exec(s);if(c){const a=c[1].split(/[\s/]+/).map(Number);return[a[0]*255,a[1]*255,a[2]*255,a[3]==null?1:a[3]]}return null};
+const usH=h=>{h=h.trim();if(h[0]!=='#')return usP(h);if(h.length===4)h='#'+[...h.slice(1)].map(x=>x+x).join('');const n=parseInt(h.slice(1,7),16);return[n>>16,n>>8&255,n&255,1]};
+/* the colour a slope from top to bottom has y px below its beginning */
+function usG(s,h,y){const m=/^linear-gradient\((?:180deg, |to bottom, )?((?:rgba?\(|color\().*)\)$/.exec(s);if(!m)return null;const st=[...m[1].matchAll(/((?:rgba?|color)\([^)]*\))\s*([\d.]+(?:px|%))?/g)].map(x=>[usP(x[1]),x[2]?x[2].endsWith('%')?parseFloat(x[2])/100*h:parseFloat(x[2]):null]);if(!st.length||!st[0][0])return null;
+ if(st[0][1]==null)st[0][1]=0;const z=st.length-1;if(st[z][1]==null)st[z][1]=h;for(let i=1;i<z;i++)if(st[i][1]==null){let k=i;while(st[k][1]==null)k++;st[i][1]=st[i-1][1]+(st[k][1]-st[i-1][1])/(k-i+1)}
+ if(y<=st[0][1])return st[0][0];for(let i=1;i<st.length;i++)if(y<=st[i][1]){const a=st[i-1],b=st[i],t=(y-a[1])/((b[1]-a[1])||1);return a[0].map((v,k)=>v+(b[0][k]-v)*t)}return st[z][0]}
+function usC(){const L=[];for(const e of document.elementsFromPoint(innerWidth/2,1)){if(e===document.body||e===document.documentElement)break;const c=getComputedStyle(e),u=c.getPropertyValue('--ust').trim();if(u){const q=usH(u);if(q){L.push(q);break}}
+  const r=e.getBoundingClientRect(),g=c.backgroundImage!=='none'?usG(c.backgroundImage,r.height,1-r.top):null,b=g||usP(c.backgroundColor);if(b&&b[3]>0){L.push(b);if(b[3]>=.99)break}}
+ let o=usH(getComputedStyle(document.documentElement).getPropertyValue('--bg'))||[250,246,241,1];for(const x of L.reverse())o=o.map((v,k)=>k<3?v+(x[k]-v)*x[3]:1);return '#'+o.slice(0,3).map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('')}
+/* the phone looks at several places for this colour, each version at another one: the colour in the head (it notices a new tag sooner than a changed one),
+   the ground of the page, and what stands fixed at the upper edge */
+function usPut(c){if(!c||c===USL)return;USL=c;for(const e of[document.documentElement,document.body])e.style.setProperty('background',c,'important');const m=$('meta[name=theme-color]');if(m){const n=m.cloneNode();n.content=c;m.replaceWith(n)}
+ if(document.documentElement.classList.contains('ios')&&!NAT()){let s=$('#ust');if(!s){s=document.createElement('i');s.id='ust';document.documentElement.appendChild(s)}s.style.backgroundColor=c}
+ /* the clock itself, in the App Store build */if(SBR()){const v=usH(c);try{Promise.resolve(SBR().tema({g:v[0]*.3+v[1]*.59+v[2]*.11<140?1:0})).catch(()=>{})}catch(e){}}}
+/* x: the colour is known (the door of a lesson, the call); '' = look again */
+function usSet(x){USX=x||'';USX?usPut(USX):usGo()}
+function usNow(){clearTimeout(USW);USW=null;USN=performance.now();if(USX||ROT||document.hidden)return;if($('#boot'))return usPut('#fa5f50');try{usPut(usC())}catch(e){}}
+function usGo(){if(USW||USX)return;USW=setTimeout(usNow,Math.max(0,110-(performance.now()-USN)))}
+new MutationObserver(usGo).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','data-theme']});
+addEventListener('scroll',e=>{const t=e.target;if(t===document||t.closest&&t.closest('#sheet,.yas'))usGo()},{passive:true,capture:true});document.addEventListener('visibilitychange',usGo);
+/* a window that slides in reaches the edge only when it stands still; opacity and colours fade as well */
+for(const n of['animationend','transitionend'])document.addEventListener(n,e=>{const t=e.target;if(t.nodeType===1&&t.offsetWidth>=innerWidth*.9)usGo()},{passive:true,capture:true});
 
 /* ---------- questions ---------- */
 const LTR='ABCDEF';
@@ -5709,7 +5753,7 @@ function bdShow(){if(!S||!S.onb||CUR!=='home'||!$('#sheet').hidden||WP||$('#bdg'
  e.addEventListener('click',()=>{if(Date.now()-BDS>400)bdNext()});document.body.append(e);BDS=Date.now();
  sfx('lvl');buzz(20);confetti();const arm=ms=>{clearTimeout(BDT);BDT=setTimeout(()=>document.hidden?arm(1000):bdNext(),ms)};arm(3000);return true}
 function bdClose(now){const e=$('#bdg');clearTimeout(BDT);if(!e)return;S.achq=S.achq.filter(x=>!BDN.includes(x));touch();save();e.removeAttribute('id');if(now||RM)e.remove();else{e.classList.add('out');setTimeout(()=>e.remove(),220)}}
-function bdNext(){if(!$('#bdg'))return;bdClose();if(!bdShow())setTimeout(()=>{if(QSA)return celebrate();const w=lvPend();top();setTimeout(flCheck,w)},300)}
+function bdNext(){if(!$('#bdg'))return;bdClose();if(!bdShow())setTimeout(celebrate,300)}
 /* the quests first, after a lesson, game or review that was left; then the badges, then the level in the top bar, then the flame, and the offer only when nothing else is there; nothing starts behind the opening cover */
 let CBT=0;
 function celebrate(){clearTimeout(CBT);if($('#boot')){CBT=setTimeout(celebrate,400);return}if($('#qsg')||$('#bdg'))return;if(QSA&&!inAct()&&$('#sheet').hidden){QSA=0;if(qsOpen())return}if(bdShow())return;/* now the level in the top bar, then the rest */{const w=lvPend();top();if(w){CBT=setTimeout(celebrate,w);return}}if(S.ui.gt&&CUR==='home'&&$('#sheet').hidden){gtNew();if(!$('#sheet').hidden)return}if(CUR==='home'&&$('#sheet').hidden&&chNew())return;flCheck();popCheck()}
@@ -6546,11 +6590,16 @@ function hiTx(){const n=(S.prof.name||'').trim(),h=new Date().getHours(),c=n?', 
  return[(h<5?'Merhaba':h<12?'Günaydın':h<18?'İyi günler':'İyi akşamlar')+c+'!',l[S.ui.thk]]}
 /* ms: how long to wait. What stands in front (a badge, a window, the quests) comes first */
 function tiloHi(ms){clearTimeout(THN);let n=0;const go=()=>{if(!S||!S.onb||CUR!=='home')return;
-  const t=$('.pgs.on .htilo')||$('.htilo');if(!t||document.hidden||$('#boot')||$('#bdg')||$('#qsg')||S.achq.length||!$('#sheet').hidden||PGR||LHM||scTop()>4){if(++n<40)THN=setTimeout(go,900);return}
+  const t=$('.pgs.on .htilo')||$('.htilo');if(!t||document.hidden||$('#boot')||$('#bdg')||$('#qsg')||S.achq.length||!$('#sheet').hidden||PGR||LHM||HTD||hiMv()||scTop()>4){if(++n<40)THN=setTimeout(go,900);return}
   hiShow(t)};THN=setTimeout(go,ms)}
 /* x: a sentence from hiNext; without it the words of the opening */
-function hiShow(t,x){hiOff();const o=x?0:hiTx();if(o){S.ui.tnt=0;saveLocal()}HIC=x||{k:'',a:o[0],t:o[1],d:'les'};if(!x)HIL=Date.now();const c=HIC,e=document.createElement(c.d?'button':'div');e.id='thi';e.className='thi9'+(c.d?' go':'');if(c.d)e.dataset.act='thi';else e.setAttribute('role','status');
+/* nothing comes up while a finger is on the glass or the cards are still on their way */
+let HTD=0;for(const n of['touchstart','touchend','touchcancel'])addEventListener(n,e=>{HTD=e.touches.length},{passive:true,capture:true});
+const hiMv=()=>{const v=$('.pgv[data-p=lv]');if(!v||!v.clientWidth)return false;const q=v.scrollLeft/v.clientWidth;return Math.abs(q-Math.round(q))>.01};
+function hiShow(t,x){if(HTD||hiMv())return;hiOff();const o=x?0:hiTx();if(o){S.ui.tnt=0;saveLocal()}HIC=x||{k:'',a:o[0],t:o[1],d:'les'};if(!x)HIL=Date.now();const c=HIC,e=document.createElement(c.d?'button':'div');e.id='thi';e.className='thi9'+(c.d?' go':'');if(c.d)e.dataset.act='thi';else e.setAttribute('role','status');
  e.innerHTML=`${c.a?`<b>${esc(c.a)}</b>`:''}<span>${esc(c.t)}</span>${c.d?ic('next'):''}<i aria-hidden="true"></i>`;document.body.append(e);hiPut(e,t);
+ /* it belongs to this Tilo: as soon as his card moves aside, or he is drawn anew, it goes */
+ const c0=t.closest('.pgs')||t,x0=crect(c0).left,wt=()=>{if(!e.isConnected)return;if(!t.isConnected||CUR!=='home'||Math.abs(crect(c0).left-x0)>4){if(e.id==='thi')hiOff();return e.remove()}if(!$('#sheet').hidden&&e.id==='thi')hiOff();requestAnimationFrame(wt)};requestAnimationFrame(wt);
  requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('on')));THT=setTimeout(hiOff,c.t.length>50?8500:6500)}
 const hiFox=()=>{const t=$('.pgs.on .htilo');if(!t)return null;const r=crect(t);return r.top>60&&r.top+r.height*.6<vpH()?t:null};
 /* he was tapped */
@@ -6561,7 +6610,10 @@ setInterval(()=>{if(!S||!S.onb||CUR!=='home'||Date.now()-HIL<HIE||homeBusy()||Da
 function hiPut(e,t){const r=crect(t),h=e.offsetHeight,w=e.offsetWidth,vw=document.documentElement.clientWidth;
  const y=r.top+r.height*.1-h-9;e.style.top=Math.max(8,y)+'px';const x=(vw-w)/2;e.style.left=x+'px';
  e.style.setProperty('--tx',Math.max(24,Math.min(w-34,r.left+r.width*.45-x))+'px')}
-for(const n of['pointerdown','wheel'])document.addEventListener(n,e=>{if($('#thi')&&!e.target.closest?.('#thi,.htb'))hiOff()},{capture:true,passive:true});
+/* the finger goes through the balloon to the card, so that a swipe that begins on it turns the card; a tap on it is recognised by its place */
+const hiIn=e=>{const t=$('#thi');if(!t||e.clientX==null)return false;const r=crect(t),[x,y]=vxy(e.clientX,e.clientY);return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom};
+for(const n of['pointerdown','wheel'])document.addEventListener(n,e=>{if($('#thi')&&!e.target.closest?.('#thi,.htb')&&(n==='wheel'||!hiIn(e)))hiOff()},{capture:true,passive:true});
+document.addEventListener('click',e=>{const t=$('#thi');if(!t||!e.detail||t.contains(e.target)||!hiIn(e))return;e.stopPropagation();e.preventDefault();if(t.dataset.act)ACT.thi(t);else hiOff()},true);
 
 /* ---------- learn: words, sentences and grammar on one page ----------
    One search box for everything, beside it one button (Süz) with the level and the lists, below three tabs. With Pro everything is there, the free version shows what the learner has met.
@@ -7500,7 +7552,7 @@ const arWarm=()=>{setTimeout(()=>{tlImg('tilo-q');Object.keys(ARP).forEach(k=>tl
 function arCall(){if(arNo())return proSheet('ara');if(gtOff('ara'))return go('ara');if(!DICT)return toast('Tilo ile konuşmak için mikrofon gerekiyor. Bu tarayıcı desteklemiyor');if(tnCan()&&(S.sn.az==null||S.sn.az===1&&!S.sn.az2))return tnSheet(arCall);closeSheet();stopSpeak();dvPrime();if(MIC||HF)micOff();HF=0;
  const L=tanLv(),g=arHi(),o=ARA={lv:L,q:g.q,k:'',ak:new Set(),x:'',lead:0,el:0,l:[],st:'call',n:0,nx:ARNX,xp:0,sd:new Set(),ws:0,mn:0,rc:0,sb:0,tr:0,pl:arPlace(),fl:'',si:0,dt:0,cf:0,ai:SAMPLE?1:tnOn()&&tnFree()?2:0,hr:0,fa:0,sv:[],hz:null,t0:0,t1:0,pk:0,go:0,rd:null};
  S.sn.arn=(S.sn.arn|0)+1;if(DICT&&DICT.warm)DICT.warm().catch(()=>{});spIdx();loadTv();loadPar().catch(()=>0);tlPre(o.pl).then(()=>{o.im=1;if(o.go)arPick()});setTimeout(()=>{o.im=1;if(o.go)arPick()},9000);
- CUR==='arama'?refreshView():go('arama');ptlBg(ARTC[o.pl]);
+ CUR==='arama'?refreshView():go('arama');ptlBg('#0d0b12');
  const hi=g.hi;
  /* the first words come from the tap that starts the call: that is when Claude may ask for leave */
  if(o.ai===2||PWA&&!SAMPLE&&vxHas())vxOpen();
@@ -7552,11 +7604,11 @@ function arMicOff(){const m=MIC;MIC=null;if(m&&DICT)(isIOS()&&DICT.off?DICT.off(
 /* the button. The learner's turn: open the microphone; listening: send; Tilo is still talking: he stops and listens */
 function arMic(){const o=ARA;if(!o||o.cf||['call','w','ask','end'].includes(o.st))return;clearTimeout(ARSI);wpClose();
  if(o.st==='t'){if(o.bye||o.ask)return;stopSpeak();arTurn()}
- if(!o.rc){if(!DICT)return toast('Mikrofon kullanılamıyor');clearTimeout(ART0);o.rc=1;o.sb=0;o.mn=0;o.bf='';ARH='';o.rt=0;HF=0;MRE=MFL=0;arPaint();o.rg=o.sg=0;micStart(ARI);return}
- if(o.rc===1){o.rc=0;arMicOff();return arPaint()}
+ if(!o.rc){if(!DICT)return toast('Mikrofon kullanılamıyor');clearTimeout(ART0);o.rc=1;o.tr0=Date.now();o.sb=0;o.mn=0;o.bf='';ARH='';o.rt=0;HF=0;MRE=MFL=0;arPaint();o.rg=o.sg=0;o.spn=o.spx=0;if(o.sp)o.sp.stop();o.sp=null;micStart(ARI);return}
+ if(o.rc===1){/* a second tap right after the first: the microphone is only just opening */if(Date.now()-(o.tr0||0)<1500)return;o.rc=0;arMicOff();return arPaint()}
  if(o.rc===2)arSend()}
 /* from micUI: what the microphone is doing */
-function arMicSt(){const o=ARA;if(!o||o.st!=='me'||!o.rc||o.rc===3)return;const v=MIC&&MIC.i===ARI&&MIC.on?2:1;if(v===2&&o.rc!==2){buzz(14);arBeep('go');/* once a turn: from here on the sound is kept for the server */if((o.ai===2||o.hr)&&!o.rg&&DICT.recGo){o.rg=1;DICT.recGo()}}if(v!==o.rc&&!(v===1&&o.rc===2)){o.rc=v}arPaint()}
+function arMicSt(){const o=ARA;if(!o||o.st!=='me'||!o.rc||o.rc===3)return;const v=MIC&&MIC.i===ARI&&MIC.on?2:1;if(v===2&&o.rc!==2){buzz(14);arBeep('go');/* once a turn: from here on the sound is kept for the server */if((o.ai===2||o.hr)&&!o.rg&&DICT.recGo){o.rg=1;DICT.recGo();if(o.ai===2)tnFlM(o)}}if(v!==o.rc&&!(v===1&&o.rc===2)){o.rc=v}arPaint()}
 /* it could not be opened */
 function arMicNo(c){const o=ARA;if(!o||o.st!=='me')return;o.rc=0;o.mn=['not_granted','no_mic','unavailable'].includes(c)?1:0;arPaint()}
 /* the phone or the page ended the listening by itself: what was said is kept, and it goes on */
@@ -7576,7 +7628,7 @@ const arCap=t=>{t=t.trim().replace(/\s+/g,' ').replace(/\bi\b(?=$|[ ',.!?’])/g
 /* ----- what the learner said ----- */
 function arSay(t,voice){const o=ARA;clearTimeout(ARSI);t=t.slice(0,o.ai===2?400:240);const gd=arGd(t),tk=gd||o.ai?'':arTurk(arToks(t));t=arMask(t);let x=arCap(t);const z=x.split(/[.!?] /).pop();if(voice&&!/[.!?]$/.test(x))x+=/^(what|where|when|why|who|how|which|do|does|did|are|is|can|could|would|will)\b/i.test(z)&&!/^(would|will) (like|be)/i.test(z)?'?':'.';
  const me=[0,x,0,'','',''];o.l.push(me);ARH=x;o.n++;if(o.n===1&&need('ara')){S.sn.arw=weekStart();touch();save()}o.si=0;if(!gd&&!tk){o.ws+=x.split(' ').length;const j=arToks(t).join(' ');if(!ARG.some(([r,a])=>a!=='b'&&j.split(' ').length<9&&r.test(j))){me[2]=arGive(o,t);if(!me[2]){}else if(!(me[3]=arCor(x)||'')&&me[2]<2&&!o.x&&o.q&&/^(yes|no|yeah|nope|ok|okay)\b/i.test(x)===/^(yes|no)\b/i.test(o.q[1]))me[5]=arP(o.q[1])[0]}}
- o.st='w';o.rc=0;o.nh=0;o.sb=0;o.fl='';arPaint();const at=Date.now(),go=r=>setTimeout(()=>{if(ARA!==o||o.st!=='w')return;if(r.bye)o.bye=1;o.ask=r.ask?1:0;o.fl=r.fl||'';arTilo(r.en,r.tr)},Math.max(0,(RM?100:900)-(Date.now()-at)));
+ o.st='w';o.rc=0;o.nh=0;o.sb=0;o.fl='';arPaint();const at=Date.now(),go=r=>setTimeout(()=>{if(ARA!==o||o.st!=='w')return;if(r.bye)o.bye=1;o.ask=r.ask?1:0;o.fl=r.fl||'';arTilo(r.en,r.tr)},Math.max(0,(RM?100:o.ai===2?250:900)-(Date.now()-at)));
  /* what he does not talk about, and Turkish: the same answer with and without Claude */
  if(gd){o.rdy=null;return go(arGuard(o,gd))}if(tk){o.n--;if(tk==='t')return go({...arB(ARTT[(o.tt=(o.tt|0)+1)%2?0:1],o.ai?'|':o.q[0]),fl:'ciddi'});return go(arB(ARTG,o.ai?'|':o.q[0]))}
  if(o.ai)return void arAsk(o).then(r=>{o.fa=0;go(r)}).catch(e=>{if(ARA===o)go(arLost(o,t,e))});
@@ -8258,7 +8310,7 @@ function tlArms(T,now,talk,dt,fe){const t=now/1000;if(talk&&T.ln!==ARF1){T.ln=AR
 function tlLid(T,now){if(now>T.bn){T.b0=now;T.bn=now+(Math.random()<.16?330:2400+Math.random()*3400)}const q=now-T.b0;return q<45?1:q<125?2:q<180?1:0}
 function tlStart(){const e=$('#tlv');if(!e)return;const now=performance.now();TL={c:e.getContext('2d'),e,t:now,im:null,op:0,nw2:0,tz:0,sm:.36,fe:'notr',al:1,ar:1,vl:0,vr:0,gl:0,gr:0,gt:0,hi:0,ln:'',b0:-1e4,bn:now+1600,lid:0,ss:null,sx:'',sn:1};const T=TL;tlImg('tilo-q').then(i=>{T.im=i;if(i&&TL===T&&ARA)tlDraw(performance.now())});
  const f=now=>{if(TL!==T)return;if(!T.e.isConnected||!ARA){TL=null;return}requestAnimationFrame(f);if(document.hidden||now-T.t<15)return;tlDraw(now)};requestAnimationFrame(f)}
-function tlDraw(now){const T=TL,o=ARA,dt=Math.max(.001,Math.min(.1,(now-T.t)/1000)),x=T.c,F=k=>1-Math.pow(1-k,dt*30);T.t=now;if(!T.im)return;const talk=o.st==='t'&&!!ARV;
+function tlDraw(now){const T=TL,o=ARA,dt=Math.max(.001,Math.min(.1,(now-T.t)/1000)),x=T.c,F=k=>1-Math.pow(1-k,dt*30);T.t=now;if(!T.im)return;const talk=(o.st==='t'||o.st==='w')&&!!ARV;
  const fe=o.cf?'uzgun':talk?tlSay():o.st==='t'?o.fl||'notr':o.st==='w'?'dusun':o.st==='ask'?'merak':o.fl==='uzgun'?'uzgun':'notr';T.fe=fe;
  /* the mouth */
  const vs=talk?tlVis():null,lp=vs||(talk?tlLip():null),lo=lp?lp[0]:fe==='saskin'?.3:0;T.op+=(lo-T.op)*(RM?1:F(vs?.8:lo>T.op?.62:.42));T.nw2+=((lp?lp[1]:0)-T.nw2)*F(vs?.6:.3);T.tz+=((vs?vs[2]:0)-T.tz)*F(.6);T.sm+=((TLE[fe]==null?.36:TLE[fe])-T.sm)*(1-Math.exp(-dt*7));
@@ -8405,19 +8457,43 @@ const tnCan=()=>PWA&&!SAMPLE&&!!(DICT&&DICT.ear&&DICT.recEnd)&&!(S.prof.age&&S.p
 let TNF=0;const tnDay=()=>Math.floor(Date.now()/864e5),tnFree=()=>navigator.onLine!==false&&TNF!==tnDay();
 async function tnAsk(q,ms=26000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);let k=tnG().k;if(!k)tnP({k:k=Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)});
  try{const r=await fetch(TNU+'/konus',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kim:k,...(q.yalniz?{}:tanQ()),...q}),signal:c.signal,credentials:'omit',referrerPolicy:'no-referrer'}),x=await r.json();if(!r.ok){if(['dolu','sinir'].includes(x.hata))TNF=tnDay();throw{code:x.hata||'net'}}return x}finally{clearTimeout(t)}}
+/* The answer comes in pieces (tilo-sunucu/sunucu.js, v 2), so that nobody waits for all of it: {me} what was heard, {p} his first sentence, whose sound is made at once, {en} all he says, and while he is already
+   speaking {tr, fix, why, sev, ogr}: translation, correction, note. me and en are promises. A server that answers in one piece is understood as well */
+function tnLive(q,o){const c=new AbortController(),R={en:'',tr:''};let k=tnG().k,okM,noM,okE,noE,T=0;if(!k)tnP({k:k=Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)});
+ const L={R,me:new Promise((a,b)=>{okM=a;noM=b}),en:new Promise((a,b)=>{okE=a;noE=b}),stop:()=>c.abort()},no=e=>{clearTimeout(T);noM(e);noE(e)},tm=ms=>{clearTimeout(T);T=setTimeout(()=>{no({code:'timeout'});c.abort()},ms)};L.me.catch(()=>{});L.en.catch(()=>{});
+ const got=x=>{if(x.hata){if(['dolu','sinir'].includes(x.hata))TNF=tnDay();throw{code:x.hata}}if(x.me!=null&&(x.me||!x.en)){okM(x.me);tm(8000);if(!x.me)return okE(null)}
+  if(x.p&&VX.st===2&&x.p.length>13&&arMask(x.p)===x.p&&vxCut(x.p).length===1&&!tilRec(x.p))vxClip(x.p);if(x.en){Object.assign(R,x);clearTimeout(T);okM(q.me||'');okE(R)}if(!x.en&&x.tr!=null)Object.assign(R,x);if(x.tr!=null)tnRest(o,R)};
+ tm(q.ses?12000:9000);(async()=>{const r=await fetch(TNU+'/konus',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kim:k,v:2,...tanQ(),...q}),signal:c.signal,credentials:'omit',referrerPolicy:'no-referrer'}),d=new TextDecoder();let b='';
+  if(!r.body||!r.body.getReader)for(const l of(await r.text()).split('\n'))l.trim()&&got(JSON.parse(l));else{const g=r.body.getReader();for(;;){const{done,value}=await g.read();if(done)break;b+=d.decode(value,{stream:true});let i;while((i=b.indexOf('\n'))>=0){const l=b.slice(0,i).trim();b=b.slice(i+1);if(l)got(JSON.parse(l))}}if(b.trim())got(JSON.parse(b))}no({code:'empty'})})().catch(no);return L}
+/* what comes afterwards finds its place in the talk */
+function tnRest(o,r){if(!o||r.dn||!r.en)return;r.dn=1;const i=o.l.findIndex(x=>x[0]&&x[1]===r.en),lm=r.lm;if(i>=0&&r.tr){o.l[i][2]=r.tr;const e=$('#arsb');if(ARA===o&&e&&e._x===o.l[i]){e._x=null;sbPaint(o)}}
+ if(lm){tanAl(o,r.sev,r.ogr,r.ogrtr);const f=arFx(r.fix,lm[1]);if(f.length>4&&arToks(f).join(' ')!==arToks(lm[1]).join(' ')){lm[3]=f.slice(0,240);lm[4]=(r.why||'').slice(0,160)}}else r.dn=0}
+/* the learner pauses: the answer is asked for already now, on trial. Whoever goes on speaking throws it away, whoever taps finds it (nearly) ready */
+const tnQ=(o,a)=>({ses:tnWav(a),lv:o.lv,yer:o.pl,gec:o.l.slice(-20).map(x=>[x[0],x[1]]),is:o.n+1>=o.nx?'son':''});
+function tnPause(on){const o=ARA;if(!o||o.st!=='me'||o.rc!==2||o.ai!==2||!o.rg)return;if(!on){if(o.sp){o.sp.stop();o.sp=null}return}if(o.sp||(o.spn|0)>2||!tnFree())return;o.spn=(o.spn|0)+1;const n=o.spn;
+ DICT.recNow().then(a=>{if(ARA!==o||o.rc!==2||o.spn!==n||o.spx===n||!a||a.x.length<a.sr*.5)return;o.sp=tnLive(tnQ(o,a),o)})}
 /* what was recorded, as a small sound file: 16 kHz, one channel, written as text */
 function tnWav(r){const k=r.sr/16000,n=Math.floor(r.x.length/k),y=new Float32Array(n);for(let i=0;i<n;i++){const a=Math.floor(i*k),b=Math.max(a+1,Math.floor((i+1)*k));let s=0;for(let j=a;j<b;j++)s+=r.x[j]||0;y[i]=s/(b-a)}
  let m=.02;for(const v of y)m=Math.max(m,Math.abs(v));const g=Math.min(8,.9/m),v=new DataView(new ArrayBuffer(44+n*2)),w=(o,t)=>{for(let i=0;i<4;i++)v.setUint8(o+i,t.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
  for(let i=0;i<n;i++)v.setInt16(44+i*2,y[i]*g*32767,true);const u=new Uint8Array(v.buffer);let s='';for(let i=0;i<u.length;i+=8190)s+=btoa(String.fromCharCode(...u.subarray(i,i+8190)));return s}
 /* the end of the learner's turn: the sound goes out, what was said and the answer come back. nix = nothing was said, old = the listener on the phone takes over */
-function tnSend(o,nix,old){const m=MIC,end=o.n+1>=o.nx;DICT.recEnd().then(async a=>{if(!a||a.x.length<a.sr*.35)return nix();
-  const q={ses:tnWav(a),lv:o.lv,yer:o.pl,gec:o.l.slice(-20).map(x=>[x[0],x[1]]),...(o.ai===2?{is:end?'son':''}:{yalniz:1})},t0=Date.now(),r=await tnAsk(q).catch(e=>{/* a short trouble: once more */if(ARA!==o||['dolu','sinir'].includes(e&&e.code)||Date.now()-t0>9000||navigator.onLine===false)throw e;return wait(500).then(()=>tnAsk(q,18000))});if(ARA!==o||o.rc!==3)return;if(!r.me)return nix();if(o.ai===2){r.end=end;o.rdy=r}arMicOff();arSay(r.me,1)})
+function tnSend(o,nix,old){const m=MIC,end=o.n+1>=o.nx;o.ts=Date.now();
+ if(o.ai===2){const go=async L=>{const me=await L.me;if(ARA!==o||o.rc!==3)return;if(!me)return nix();o.rdy=L.en.then(r=>{if(!r)throw{code:'empty'};r.end=end;return r});o.rdy.catch(()=>{});arMicOff();arSay(me,1)};
+  const sp=o.sp;o.sp=null;o.spx=o.spn;return void(async()=>{const t0=Date.now();if(sp)try{return await go(sp)}catch(e){}
+   const a=await DICT.recEnd();if(ARA!==o)return;if(!a)return old();if(a.x.length<a.sr*.35)return nix();const q=tnQ(o,a);
+   try{await go(tnLive(q,o))}catch(e){if(ARA!==o||o.rc!==3)return;if(!tnFree()||navigator.onLine===false||Date.now()-t0>7000)throw e;await go(tnLive(q,o))}})().catch(()=>{if(ARA!==o||o.rc!==3||MIC!==m)return;if(!tnFree())o.ai=0;old()})}
+ DICT.recEnd().then(async a=>{if(ARA!==o)return;/* the recording did not come: what the phone itself has heard */if(!a)return old();if(a.x.length<a.sr*.35)return nix();
+  const q={ses:tnWav(a),lv:o.lv,yer:o.pl,gec:o.l.slice(-20).map(x=>[x[0],x[1]]),yalniz:1},t0=Date.now(),r=await tnAsk(q).catch(e=>{/* a short trouble: once more */if(ARA!==o||['dolu','sinir'].includes(e&&e.code)||Date.now()-t0>9000||navigator.onLine===false)throw e;return wait(500).then(()=>tnAsk(q,18000))});if(ARA!==o||o.rc!==3)return;if(!r.me)return nix();arMicOff();arSay(r.me,1)})
  .catch(()=>{if(ARA!==o||o.rc!==3||MIC!==m)return;if(!tnFree())o.ai=0;o.hr=0;old()})}
 /* the answer: the one that came with the sound, or a new one */
 /* a correction that belongs to another sentence is not shown */
 const arFx=(f,me)=>{f=f||'';const a=arToks(f),b=new Set(arToks(me));return a.length&&a.filter(w=>b.has(w)).length>=a.length*.4?f:''};
-async function tnNext(o,more){const r=o.rdy||await tnAsk({lv:o.lv,yer:o.pl,gec:o.l.slice(-20).map(x=>[x[0],x[1]]),is:more?'devam':o.n>=o.nx?'son':''},16000);o.rdy=null;const lm=o.l[o.l.length-1];if(!r.en||arMask(r.en)!==r.en)throw{code:'empty'};tanAl(o,r.sev,r.ogr,r.ogrtr);if(r.end==null&&!more)r.end=o.n>=o.nx;
- if(lm&&!lm[0]){const f=arFx(r.fix,lm[1]);lm[3]=f.length>4&&arToks(f).join(' ')!==arToks(lm[1]).join(' ')?f.slice(0,240):'';lm[4]=lm[3]?(r.why||'').slice(0,160):''}
+/* The answer is late: like anybody who thinks, he says a word or two first. Made while the learner speaks, so it is there at once; the answer waits until he has said it */
+const TNFL=[['Oh, I see.','Okay, I see.'],['Hmm, let me think.','Well, let me think.']],tnFlM=o=>{if(VX.st===2)TNFL.forEach(x=>vxClip(x[((o.fi|0)+1)%2]))};
+async function tnFil(o,lm,w){let r=null;await Promise.race([w.then(x=>{r=x}),wait(Math.max(300,2000-(Date.now()-(o.ts||0))))]);if(r)return r;const live=()=>ARA===o&&o.st==='w';
+ if(VX.st===2&&live()&&!QT&&hasAudio()){const c=SP.clip.get('V'+TNFL[/\?$/.test(lm?lm[1]:'')?1:0][(o.fi=(o.fi|0)+1)%2]);if(c){const tok=VCT=++spTok;mediaSession();spStop();stopTTS();ARV=1;await spCtx(c,tok).catch(()=>{});await wait(Math.max(0,c.dur*1000-60));if(live())ARV=0;await w;await wait(120)}}return w}
+async function tnNext(o,more){const lm=o.l[o.l.length-1],L=o.rdy;o.rdy=null;const w=(L||tnLive({lv:o.lv,yer:o.pl,gec:o.l.slice(-20).map(x=>[x[0],x[1]]),is:more?'devam':o.n>=o.nx?'son':''},o).en),r=await(more?w:tnFil(o,lm,w));if(!r.en||arMask(r.en)!==r.en)throw{code:'empty'};if(r.end==null&&!more)r.end=o.n>=o.nx;
+ /* the rest may be here already, or it comes while he speaks */if(lm&&!lm[0]){r.lm=lm;if(r.tr||r.sev)tnRest(o,r)}
  return{en:r.en,tr:r.tr,bye:r.bye,ask:!!r.end&&!r.bye,fl:{happy:'mutlu',curious:'merak',surprised:'saskin',sad:'uzgun',serious:'ciddi',proud:'mutlu'}[r.mood]||''}}
 /* ----- his voice, made on the phone. VX.st: 0 not open, 1 opening, 2 ready, 3 does not run here ----- */
 const VX={w:null,st:0,p:-1,k:0,q:new Map(),op:null,a:5};
@@ -8435,7 +8511,8 @@ function vxGet(){if(!vxMay()||vxHas()||(tnG().b|0)>1||VX.p>=0||ARA||navigator.on
 function vxOpen(){const g=tnG();if(g.o===1)tnP({b:(g.b|0)+1,o:0});if(!vxHas()){VX.st=3;return}if(VX.st===3)VX.st=0;if(VX.st)return;VX.st=1;tnP({o:1});new Promise(ok=>{VX.op=ok;vxW().postMessage({t:'ac'})}).then(m=>{VX.op=null;if(m.t==='hazir'&&m.ms<7000){VX.st=2;VX.a=m.ms<500?8:5}else{tnP(m.t==='hazir'?{b:2}:{d:0,b:(tnG().b|0)+1});VX.st=3;vxOff()}})}
 document.addEventListener('visibilitychange',()=>{if(VX.st)tnP({o:document.hidden?0:1})});
 /* one sentence → a clip like the recorded ones */
-function vxClip(s){const key='V'+s,h=SP.clip.get(key);if(h)return Promise.resolve(lru(SP.clip,key,h,60));return new Promise(ok=>{const k=++VX.k;VX.q.set(k,m=>{if(!m.x||!m.x.length)return ok(null);const b=new AudioBuffer({length:m.x.length,sampleRate:m.sr,numberOfChannels:1});b.getChannelData(0).set(m.x);ok(lru(SP.clip,key,{b,off:0,dur:m.x.length/m.sr,r:1},60))});vxW().postMessage({t:'soy',k,s,a:VX.a})})}
+/* asked for twice while it is still being made: made once */const VXM=new Map();
+function vxClip(s){const key='V'+s,h=SP.clip.get(key);if(h)return Promise.resolve(lru(SP.clip,key,h,60));if(VXM.has(s))return VXM.get(s);const p=new Promise(ok=>{const k=++VX.k;VX.q.set(k,m=>{if(!m.x||!m.x.length)return ok(null);const b=new AudioBuffer({length:m.x.length,sampleRate:m.sr,numberOfChannels:1});b.getChannelData(0).set(m.x);ok(lru(SP.clip,key,{b,off:0,dur:m.x.length/m.sr,r:1},60))});vxW().postMessage({t:'soy',k,s,a:VX.a})});VXM.set(s,p);p.then(()=>VXM.delete(s),()=>VXM.delete(s));return p}
 /* sentence after sentence: the first is heard while the next one is being made. Very short ones go together with their neighbour */
 function vxCut(t){const p=t.match(/[^.!?…]+[.!?…]+["”’)]*\s*|[^.!?…]+$/g)||[t],o=[];for(const x of p){const l=o.length-1;if(l>=0&&(o[l].length<14||x.trim().length<8))o[l]+=x;else o.push(x)}return o.map(x=>x.trim()).filter(Boolean)}
 async function arVox(o,t,slow){const tok=VCT=++spTok,n=o.l.length,live=()=>ARA===o&&o.st==='t'&&tok===spTok&&o.l.length===n;mediaSession();spStop();stopTTS();o.vq=1;o.vw=1;SLO=0;arPaint();let nx=0;
@@ -9278,7 +9355,7 @@ function rPro(){const p=isPro(),g=p&&!S.set.own&&!S.set.pro?gfOn():null,on=PRB()
  all=`<div class="plns" role="radiogroup" aria-label="Pro planları">${v.map(row).join('')}</div>`;
  const det=!buy?"":`<details class="card prcm"><summary>Ayrıntılı karşılaştır${ic('down')}</summary><div class="prtb"><div class="hd9"><span></span><b>Ücretsiz</b><b>Pro</b></div>${prTab().map(([n,a,b])=>`<div><span>${esc(n)}</span><span class="c9"${a?'':' role="img" aria-label="Yok"'}>${cell(a)}</span><span class="c9 p9"${b?'':' role="img" aria-label="Yok"'}>${cell(b)}</span></div>`).join("")}</div></details>`;
  /* the free version: the table of 10a_pro2.js on a dark ground, everything else folded below it */
- if(buy)return `<div class="prpg prdk"><h1>Pro ile<br>kesintisiz öğren</h1>${pqTab()}${dscRow()}${pqP3()}${pqGo(1)}<p class="pqn kd">${kdBtn()}</p>
+ if(buy)return `<div class="prpg prdk"><h1>Pro ile<br>kesintisiz öğren</h1>${pqTab()}${dscRow()}${pqP3(1)}${pqGo(1)}<p class="pqn kd">${kdBtn()}</p>
  <details class="card prcm"><summary>Bütün ayrıcalıklar${ic('down')}</summary><div class="pxl">${A.map(x=>prCard(x)).join('')}</div></details>${det}
  <p class="prn">Ücretsiz deneme herkes için bir kezdir; bitmeden iptal edersen ücret alınmaz. Planlar seçtiğin sürenin sonunda yenilenir, istediğin zaman iptal edebilirsin. Fiyatlar ülkene göre değişebilir.</p></div>`;
  return `<div class="prpg"><div class="srh"><button class="ib sm" data-act="back" aria-label="Geri">${ic('back')}</button><h1>TiloTalk Pro</h1><span style="width:36px"></span></div>
@@ -9336,7 +9413,7 @@ const prArt=k=>k==='can'?`<div class="pra one">${mas('heart')}</div>`:cfg().p.ko
 /* ---------- the window with the offer, one of the screens in 10a_pro2.js. It opens over every closed part, from the hearts and now and then on the home page ---------- */
 function proPop(k){if(k==='can'&&trPl())PRP=trPl();prSel();
  /* the window on the home page does not follow one that was opened by a tap. Seen on this device: no reason to write to the account, where another device may just have saved something */if(S.ui.pop!==DAY()){S.ui.pop=DAY();saveLocal()}
- SH=null;$('#toasts').textContent='';sheet(`<button class="ib sm pp9x" data-act="closesheet" aria-label="Kapat">${ic('x')}</button>${!k?pqCity():k==='ara'||k==='aradz'?pqGold():pqAll(k)}`,'pps ppf')}
+ SH=null;$('#toasts').textContent='';sheet(`<button class="ib sm pp9x" data-act="closesheet" aria-label="Kapat">${ic('x')}</button>${k==='*'?pqRnd():!k?pqCity():k==='ara'||k==='aradz'?pqGold():pqAll(k)}`,'pps ppf')}
 const proSheet=k=>proPop(k);
 /* what the home page has to say by itself: news for the owner, the end of a gift, or the offer. The offer comes when the app is opened, at most once
    in cfg().pop.d days; none of them on top of anything else */
@@ -9355,15 +9432,15 @@ const PRE9={cumle:()=>['Şimdi cümle kur',nPH()+' cümle ve deyim seni bekliyor
 const PREO={lesson:['cumle','can','gramer','ses','kitap'],review:['cumle','ses','can','gramer'],game:['duel','can','kostum','cumle','ses']};
 function prEndK(){if(!G||isPro()||!PRB().length)return'';if(G.pk9==null){const a=(PREO[G.mode]||PREO.lesson).filter(needAny);G.pk9=a.length?a[(S.st.les+(S.ui.pn?S.ui.pn.n:0))%a.length]:''}return G.pk9}
 function prEnd(){if(!G||isPro()||!PRB().length)return'';const k=prEndK(),[t,d]=k?PRE9[k]():['TiloTalk Pro',proLine(2)];return `<button class="pre9" data-act="prosh" data-k="${k}"><img src="img/tl-w-crown.webp" alt="" draggable="false"><span class="grow"><em>TiloTalk Pro</em><b>${t}</b><small>${d}</small></span><span class="prgo">Gör${ic('next')}</span></button>`}
-/* the same as a window, when the result page is left: after the first one of the day and then after every third. What was tapped goes on once it is closed */
+/* the same as a window, when the result page is left: after every lesson one of the four screens (pqRnd); after a game or a review the first time on a day and then every third. What was tapped goes on once it is closed */
 const PRGO=new Set(['lesnext','lesagain','grretry','grback','home','bkto','quitg','replay','review','yn','bkq']);
 function proHold(a,run){const c=cfg().pop,g=G;if(!g||g.po9||!PRGO.has(a)||!c.on||isPro()||!PRB().length||!IMM.includes(CUR)||!$('#view .res')||!$('#sheet').hidden||running()||g.phase==='nohp'||g.kind==='place'||g.kind==='lvx'||g.from==='onb')return false;
- g.po9=1;const u=S.ui.pn&&S.ui.pn.d===DAY()?S.ui.pn:S.ui.pn={d:DAY(),n:0},n=u.n++;save();if(c.d>1?n:n%3)return false;
- /* on the way home the badges and the level come first, the window after them (popNow) */if(a==='home'){PRW=n?prEndK():'';return false}
- proSheet(n?prEndK():'');SHN=()=>{if(G===g)run()};return true}
+ g.po9=1;const u=S.ui.pn&&S.ui.pn.d===DAY()?S.ui.pn:S.ui.pn={d:DAY(),n:0},ls=g.mode==='lesson',n=ls?0:u.n++;save();if(!ls&&(c.d>1?n:n%3))return false;const k=ls?'*':n?prEndK():'';
+ /* on the way home the badges and the level come first, the window after them (popNow) */if(a==='home'){PRW=k;return false}
+ proSheet(k);SHN=()=>{if(G===g)run()};return true}
 /* reading is a quest only while there is a book left to read */
 const readOk=()=>{if(dqToday().c.read>0)return true;const all=isPro()||!cfg().p.kitap,dn=Object.keys(S.books).filter(id=>S.books[id]&&S.books[id].d&&(all||cfg().bk.includes(id))).length;return dn<(all?BKT:cfg().bk.length)};
-const VER='104';
+const VER='105';
 
 /* ---------- the four screens of the offer ----------
    City: opens by itself. Gold card: Tilo’yu ara. Six pictures: every other closed part. Table: the page of Pro (10a_pro.js, rPro).
@@ -9373,17 +9450,14 @@ const pqNm=id=>({ay:'1 ay',uc:'3 ay',alti:'6 ay',yil:'1 yıl'})[id];
 /* the price of a month stands large, what is paid at once below it */
 const pqPr=id=>{const m=planOf(id)[3];return `${prWas(id)}<b>${tl(prNow(id)/m)}${m>1?'<i>/ay</i>':''}</b><small>${m>1?'toplam '+tl(prNow(id)):'her ay'}</small>`};
 const pqBt=(id,c,x)=>`<button role="radio" class="${c}" data-act="prpl" data-v="${id}" aria-checked="${id===PRP}">${x}${pqPr(id)}</button>`;
-/* three: the best one in the middle and larger, the shortest on the left */
-function pqP3(){const v=plans().map(p=>p[0]),b=plBest()||v[v.length-1],o=v.filter(x=>x!==b),l=v.length===3?[o[0],b,o[1]]:v;if(!v.includes(PRP))PRP=b;
+/* three: the year in the middle and larger, the month on the left, six months on the right. all: every plan, on the page of Pro */
+function pqP3(all){let v=plans().map(p=>p[0]);if(!all&&v.length>3)v=v.filter(x=>x!=='uc');const b=v.includes('yil')?'yil':plBest()||v[v.length-1],o=v.filter(x=>x!==b),l=v.length===3?[o[0],b,o[1]]:v;if(!v.includes(PRP))PRP=b;
  return `<div class="pq3 n${v.length}" role="radiogroup" aria-label="Pro planları">${l.map(id=>pqBt(id,id===b&&v.length>1?'bst':'',(id===b&&v.length>1?'<em>Avantajlı paket</em>':'')+`<span>${pqNm(id)}</span>`)).join('')}</div>`}
-/* two: the month and the year */
-function pqP2(){const v=plans().map(p=>p[0]),a=v.includes('ay')?'ay':v[0],b=v.includes('yil')&&a!=='yil'?'yil':v.filter(x=>x!==a).pop(),l=b?[a,b]:[a];if(!l.includes(PRP))PRP=b||a;
- return `<div class="pq2 n${l.length}" role="radiogroup" aria-label="Pro planları">${l.map(id=>pqBt(id,'',`<span>${id==='ay'?'Aylık':id==='yil'?'Yıllık':pqNm(id)}${plOff(id)?` · %${plOff(id)} az`:''}</span>`)).join('')}</div>`}
 const pqGo=pg=>`<button class="pqgo" data-act="prbuy"><span class="prcta">${prCta()}</span></button><p class="pqs prsub"${prSub()?'':' hidden'}>${prSub()}</p><p class="pqn">${prNo()}${pg?'':` ${kdBtn()} · <button data-act="gopro">Karşılaştır</button>`}</p>`;
 const pqHas=()=>{const p=cfg().p,all=freeK('cumle').length<6||freeK('gramer').length<6;return{ara:p.ara,kitap:p.kitap,kostum:p.kostum,can:p.can,ses:p.ses,ders:1,gr:freeK('gramer').length<6,all}};
 /* ----- the city ----- */
 function pqCity(){const h=pqHas(),l=[[h.ara,'Sınırsız konuşma'],[1,'Bütün dersler'],[h.kitap,BKT+' sesli kitap'],[h.can,'Sınırsız can'],[h.gr,nGR()+' dil bilgisi konusu'],[h.ses,'Doğal ses'],[h.kostum&&!h.ara,'Efsane kostümler']].filter(x=>x[0]).slice(0,6);
- return `<div class="pq pqc"><i class="pqbg"></i><b class="pqb">TiloTalk Pro</b><div class="pqa"><img src="img/tl-w-C1.webp" alt="" draggable="false"></div><h2>Bu işi bitirelim.</h2><p class="pqd">İngilizceyi yarım bırakma, bu sefer sök.</p><ul class="pql">${l.map(x=>`<li>${PQT('#ffb27a')}${x[1]}</li>`).join('')}</ul>${pqP2()}${pqGo()}</div>`}
+ return `<div class="pq pqc"><i class="pqbg"></i><b class="pqb">TiloTalk Pro</b><div class="pqa"><img src="img/tl-w-C1.webp" alt="" draggable="false"></div><h2>Bu işi bitirelim.</h2><p class="pqd">İngilizceyi yarım bırakma, bu sefer sök.</p><ul class="pql">${l.map(x=>`<li>${PQT('#ffb27a')}${x[1]}</li>`).join('')}</ul>${pqP3()}${pqGo()}</div>`}
 /* ----- six pictures ----- */
 const PQA=(x,c='')=>`<svg class="pqar ${c}" viewBox="0 0 173 122" aria-hidden="true">${x}</svg>`;
 const pqBk=(u,x,y,r)=>`<g transform="rotate(${r} ${x+32} ${y+43})"><rect x="${x-1.5}" y="${y-1.5}" width="67" height="89" rx="8.500" fill="#f1ece4"/><svg x="${x}" y="${y}" width="64" height="86" viewBox="0 0 64 86"><image href="img/b/${u}.webp" width="64" height="86" preserveAspectRatio="xMidYMid slice"/></svg></g>`;
@@ -9395,13 +9469,18 @@ const PQV={
  ders:()=>['Bütün dersler','ds',PQA(L6.map((l,k)=>`<path d="M${12.5+25.3*k} 122V${91-12*k}q0-7 7-7h8q7 0 7 7V122z" fill="${['#3fae7d','#3b9fbd','#5b83dc','#8a6fe0','#c062b8','#e0785a'][k]}"/><text x="${23.5+25.3*k}" y="${102-12*k}" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="900">${l}</text>`).join(''))],
  ses:()=>['Doğal ses','ss',PQA([14,30,20,46,62,36,54,26,58,40,24,48,30,16].map((h,k)=>`<rect x="${17+10.4*k}" y="${64-h/2}" width="5" height="${h}" rx="2.5" fill="${k<8?'#ffb27a':'#b9a09c'}"/>`).join(''))]};
 function pqAll(k){const h=pqHas(),x=k&&k!=='can'?prs(k):null,T=['ara','kitap','kostum','can','ders','ses'].filter(i=>h[i]);
- return `<div class="pq pqc pqv"><i class="pqbg"></i><b class="pqb">TiloTalk Pro</b><h2>Hepsi seninle.</h2>${x?`<p class="pqd">${x[0]}</p>`:''}<div class="pqg n${T.length}">${T.map(i=>{const[t,c,a]=PQV[i]();return `<div class="pqt9 ${c}">${a}<p>${t}</p></div>`}).join('')}</div>${pqP2()}${pqGo()}</div>`}
+ return `<div class="pq pqc pqv"><i class="pqbg"></i><b class="pqb">TiloTalk Pro</b><h2>Hepsi seninle.</h2>${x?`<p class="pqd">${x[0]}</p>`:''}<div class="pqg n${T.length}">${T.map(i=>{const[t,c,a]=PQV[i]();return `<div class="pqt9 ${c}">${a}<p>${t}</p></div>`}).join('')}</div>${pqP3()}${pqGo()}</div>`}
 /* ----- the gold card ----- */
 const pqCard=()=>`<div class="pqk"><div class="pqk1"><i class="ct"></i><i class="tn"></i><i class="fl"></i><img src="img/tl-w-gent.webp" alt="" draggable="false"><i class="in"></i></div><b class="l">TiloTalk</b><b class="p">PRO</b><span class="n"><b>${esc((S.prof.name||'Senin kartın').slice(0,16))}</b><small>Sınırsız üye</small></span></div>`;
 function pqGold(){const h=pqHas();return `<div class="pq pqo"><div class="pqa">${pqCard()}</div><h2>Çekinmeden konuş.</h2><p class="pqd">Tilo seni dinler, cevap verir, hatanı düzeltir. Dilediğin kadar.</p><ul class="pql one">${[[1,'A1’den C2’ye bütün dersler'],[h.kitap,BKT+' sesli kitap'],[h.can,'Can ve bekleme yok']].filter(x=>x[0]).map(x=>`<li>${PQT('#e3c68e')}${x[1]}</li>`).join('')}</ul>${pqP3()}${pqGo()}</div>`}
 /* ----- the page: free and Pro side by side ----- */
 function pqTab(){const c=cfg(),p=c.p,fs=k=>{const a=freeK(k);return a.length?lvSpan(a):'–'},r=[[p.ara,'Tilo ile konuşma',FRAR?'Haftada 1':'–','Sınırsız'],[p.can,'Can',HPMAX+'','Sınırsız'],[proK('cumle').length,'Cümle dersleri',fs('cumle'),'A1–C2'],[proK('gramer').length,'Dil bilgisi',fs('gramer'),nGR()+' konu'],[p.kitap,'Sesli kitap',c.bk.length?c.bk.length+'':'–',BKT+''],[p.ses,'Doğal ses','–','Var'],[p.kostum&&!p.ara,'Efsane kostümler','–','Var']].filter(x=>x[0]);
  return `<div class="pqtb" role="table" aria-label="Ücretsiz ve Pro"><div role="row"><span></span><span role="columnheader">Ücretsiz</span><b role="columnheader">PRO</b></div>${r.map(x=>`<div role="row"><span role="rowheader">${x[1]}</span><span role="cell">${x[2]}</span><b role="cell">${x[3]}</b></div>`).join('')}</div>`}
+/* the same as a window */
+const pqPage=()=>`<div class="pq pqo pqtp"><b class="pqb">TiloTalk Pro</b><h2>Pro ile kesintisiz öğren.</h2>${pqTab()}${pqP3()}${pqGo()}</div>`;
+/* after a lesson: one of the four by chance, never the same twice running */
+const PQR=[()=>pqCity(),()=>pqAll(''),()=>pqGold(),()=>pqPage()];
+function pqRnd(){const l=S.ui.pqr,a=[0,1,2,3].filter(x=>x!==l&&(x!==2||cfg().p.ara)),k=a[rnd(a.length)];S.ui.pqr=k;saveLocal();return PQR[k]()}
 
 /* ---------- the owner's list of privileges (#sahip/ayricalik) ----------
    What the Pro page lists, in which order and in which words. A tap on a row changes it, the arrows move it. A new one is either only written, or brings a part
@@ -9585,8 +9664,8 @@ function owBol(){const c=cfg(),p=c.p,part=owPart,sec=owSec,bks=(BK||[]).map(b=>b
  ${sec('Alıştırmalar',`<div class="grp">${owFold('g',owTi('dice','t-sky'),'Oyunlar',owN(proGs().length,GAMES.length,'oyun'),GAMES.filter(g=>!gSen(g)).map(g=>owRow('g:'+g.id,c.g.includes(g.id),owTi(g.ic,g.t),g.n,g.d)).join('')+`<div class="gl">Cümle oyunları</div>`+GAMES.filter(gSen).map(g=>`<div class="sr2 owz">${owTi(g.ic,g.t)}<span class="tx"><b>${g.n}</b><small>Cümlesi açık olan seviyelerden sorar</small></span>${owTag(inPro('g:'+g.id))}</div>`).join(''))}${owFold('q',owTi('q','t-lav'),'Derslerdeki soru türleri',owN(c.q.length,QKP.length,'tür'),QKP.map(([k,n,i])=>owRow('q:'+k,c.q.includes(k),owTi(i,'t-lav'),n)).join(''))}</div>`)}
  ${sec('Kitaplar',`<div class="grp">${owRow('p:kitap',p.kitap,owTi('bookopen','t-co'),'Kitaplar',`${BKT} sesli hikâye`)}${p.kitap?owFold('b',owTi('book','t-am'),'Hangi kitaplar?',owN(nb,BKT,'kitap'),bks.length?L6.map(l=>`<div class="gl">${l}</div>${BK.filter(b=>b.l===l).map(b=>owRow('b:'+b.id,!c.bk.includes(b.id),`<img class="owk" src="img/b/${bkCv(b.id)}.webp" alt="" loading="lazy">`,esc(b.t))).join('')}`).join(''):'<p class="empty">Yükleniyor…</p>'):''}</div>`)}`}
 function owFiy(){const c=cfg();return owNote('Uygulamada görünen fiyatlar. App Store’a çıkarken mağazaya da aynı fiyatları gir.')+`<div class="grp">${PLANS.map(([id,n,per])=>{const on=!c.off.includes(id);return `<div class="sr2 owr${on?'':' off'}"><span class="tx"><b>${n}</b><small>${on?planTx(id):'Kullanıcılar bu planı görmez'}</small></span><label class="owi"><i>₺</i><input inputmode="decimal" autocomplete="off" enterkeyhint="done" data-pr="${id}" value="${owPr(prOf(id))}" aria-label="${n} plan fiyatı"></label><button class="owv" role="switch" aria-checked="${on}" data-act="own" data-k="plan:${id}" aria-label="${n} plan görünsün"><span class="sw"></span></button></div>`}).join('')}</div>`}
-function owPen(){const c=cfg();return `<div class="grp"><button class="sr2" role="switch" aria-checked="${!!c.pop.on}" data-act="own" data-k="pop">${owTi('spark','t-lav')}<span class="tx"><b>Kendiliğinden açılsın</b><small>Açılışta, ders ve oyun sonunda; yalnızca ücretsiz kullanıcılara</small></span><span class="sw"></span></button>
- ${c.pop.on?`<div class="sr2 owq">${owTi('clock','t-sky')}<span class="tx"><b>Ne sıklıkla?</b></span><span class="opts2">${[[1,'Her gün'],[3,'3 günde bir'],[7,'Haftada bir']].map(([v,n])=>`<button class="chip" data-act="own" data-k="sik:${v}" aria-pressed="${c.pop.d===v}">${n}</button>`).join('')}</span></div>`:''}
+function owPen(){const c=cfg();return `<div class="grp"><button class="sr2" role="switch" aria-checked="${!!c.pop.on}" data-act="own" data-k="pop">${owTi('spark','t-lav')}<span class="tx"><b>Kendiliğinden açılsın</b><small>Her dersten sonra 4 pencereden biri; ayrıca açılışta ve oyun sonunda. Yalnızca ücretsiz kullanıcılara</small></span><span class="sw"></span></button>
+ ${c.pop.on?`<div class="sr2 owq">${owTi('clock','t-sky')}<span class="tx"><b>Açılışta ne sıklıkla?</b></span><span class="opts2">${[[1,'Her gün'],[3,'3 günde bir'],[7,'Haftada bir']].map(([v,n])=>`<button class="chip" data-act="own" data-k="sik:${v}" aria-pressed="${c.pop.d===v}">${n}</button>`).join('')}</span></div>`:''}
  <button class="sr2" data-act="own" data-k="goster">${owTi('lens','t-am')}<span class="tx"><b>Pencereyi göster</b><small>Kullanıcıların gördüğü hâli</small></span>${ic('next')}</button></div>`}
 function owKvk(){const c=cfg();return owNote('Gizlilik ve KVKK metinlerinde veri sorumlusu olarak yazar, herkes görür. Yazdıktan sonra yukarıdan “Herkese gönder”e bas.')+`<div class="grp owvk"><div class="sr2">${owTi('user','t-sky')}<span class="tx"><b>Adın</b><small>Kişi ya da şirket</small></span><input class="search owv9" data-vs="ad" maxlength="80" autocomplete="off" placeholder="Ad soyad" value="${esc(c.vs.ad)}" aria-label="Veri sorumlusunun adı"></div><div class="sr2">${owTi('chat','t-ok')}<span class="tx"><b>İletişim</b><small>E-posta adresi</small></span><input class="search owv9" data-vs="ep" maxlength="80" type="email" inputmode="email" autocomplete="off" placeholder="E-posta" value="${esc(c.vs.ep)}" aria-label="İletişim e-postası"></div></div>`}
 function owFir(){return `<div class="grp"><button class="sr2" data-act="own" data-k="kurallar">${owTi('link','t-am')}<span class="tx"><b>Firebase kuralları</b><small>Hesap, lig, ortak seri, bildirimler ve “Herkese gönder” için</small></span>${ic('next')}</button></div>`}
@@ -10448,7 +10527,7 @@ async function loadWords(){const r=await fetch('words6.json?v=445fac9a');if(!r.o
  const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}return JSON.parse(new TextDecoder().decode(buf))}
 function initCaps(){
  use('tts').then(t=>{if(!t)return;TTS=t;try{t.onState(({state})=>spkFx(state==='speaking'))}catch(e){}refreshCaps()});
- use('dictation').then(d=>{if(!d)return;DICT=d;try{localStorage.setItem(MICK,'1')}catch(e){}try{d.onPartial(({text})=>micHeard(text,false));d.onFinal(x=>micHeard(x.text,true,x));d.onState(({state,reason})=>micState(state,reason));if(d.onWords)d.onWords((i,w)=>{if(MIC&&MIC.i===i)micHeard('',false,{w})});if(d.onLevel){d.onLevel(micLv);d.onLoad(p=>{if(MIC&&MIC.wait){MIC.ld=p;micUI()}})}}catch(e){}refreshCaps()});
+ use('dictation').then(d=>{if(!d)return;DICT=d;d.onSus=x=>tnPause(x);try{localStorage.setItem(MICK,'1')}catch(e){}try{d.onPartial(({text})=>micHeard(text,false));d.onFinal(x=>micHeard(x.text,true,x));d.onState(({state,reason})=>micState(state,reason));if(d.onWords)d.onWords((i,w)=>{if(MIC&&MIC.i===i)micHeard('',false,{w})});if(d.onLevel){d.onLevel(micLv);d.onLoad(p=>{if(MIC&&MIC.wait){MIC.ld=p;micUI()}})}}catch(e){}refreshCaps()});
  use('sample').then(s=>{if(s)SAMPLE=s});
  (SY0||initSync()).then(ownAuto)}
 window.KS={plSeq:l=>plSeq(l),get pro(){return isPro()},proAsk:k=>proSheet(k),need:k=>need(k),cfgTake:x=>pcTake(x),kodCheck:()=>kodCheck(),lig:LGK,onl:ONL,onOn:()=>onOn(),GR:()=>GR,get S(){return S},set S(v){S=ensure(norm(v));if(W.length)upg()},get W(){return W},get G(){return G},set G(v){G=v},L6,LVN,LVIDX:()=>LVIDX,LORD:()=>LORD,esc,ic,fmt,shuffle,rnd,toast,sfx,buzz,confetti,save,touchAll,addXp,checkAch,speak,speakW,sayBtn,plain,distract,mas,avImg,
