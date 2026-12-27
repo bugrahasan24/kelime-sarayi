@@ -509,7 +509,7 @@ html.imm .toasts{bottom:auto;top:calc(14px + env(safe-area-inset-top))}
 #fx{position:fixed;inset:0;z-index:90;pointer-events:none;width:100%;height:100%}
 /* the cover: Tilo before two rings of light, the name, the bar. The launch pictures in icons/ are taken from these very rules (v97/ac.js).
    Everything is measured from the lower edge and by the height of the whole screen (--sh, set before the first paint): whether the page begins below the clock or not, nothing moves */
-/* the first thing painted is already the cover: the same ground on the whole page, its picture is part of the page itself */html:has(#boot:not(.go)){background:#fa5f50!important}
+/* the first thing painted is already the cover: the same ground on the whole page, its picture is part of the page itself */html:has(#boot:not(.ust)){background:#fa5f50!important}
 .boot{position:fixed;inset:0;z-index:100;overflow:hidden;color:#fff;text-align:center;background:#fa5f50;container-type:size;transition:opacity .36s ease}
 .boot{--sc:var(--sh,100vh);--u:min(calc(100*var(--vw))/340,var(--sc)/737)}@supports(width:1cqw){.boot>*,.boot::before{--sc:var(--sh,100cqh);--u:min(100cqw/340,var(--sc)/737)}}
 /* the light ends before the edges: there the ground is the plain colour of the page */
@@ -2109,13 +2109,13 @@ p.hcl.ok{display:flex;justify-content:center;align-items:center;gap:6px;color:va
 
 /* ---------- the portal at the start of a lesson (02b_ses.js) ---------- */
 @property --hl{syntax:'<length>';inherits:false;initial-value:0px}
-.ptl{--pc:#ffd9a0 0,#ff9f6b 9%,#ee6a8a 24%,#8a4be0 48%,#3a2390 74%;--pe:#1c1152;position:fixed;inset:0;z-index:95;overflow:hidden;touch-action:none;box-shadow:0 0 0 160px var(--pe)}
+.ptl{--pc:#ffd9a0 0,#ff9f6b 9%,#ee6a8a 24%,#8a4be0 48%,#3a2390 74%;--pe:#1c1152;position:fixed;inset:0;z-index:95;overflow:hidden;touch-action:none;box-shadow:0 0 0 160px var(--bg)}
 .ptl[data-l=A1]{--pc:#f4ffe9 0,#c9f5d6 10%,#7fdcaa 28%,#3fb381 54%,#2a8f66 78%;--pe:#1f7552}
 .ptl[data-l=A2]{--pc:#f2fbff 0,#c4e8ff 10%,#79c3f4 28%,#3b93dc 54%,#2a6fbd 78%;--pe:#1f579b}
 .ptl[data-l=B1]{--pc:#fffbe8 0,#ffecb0 10%,#fbd05f 28%,#f0b02c 54%,#dd9216 78%;--pe:#c67c0c}
 .ptl[data-l=B2]{--pc:#fff6ec 0,#ffdcc2 10%,#ffad83 28%,#ef7d4b 54%,#d25a2c 78%;--pe:#b2461e}
 .ptl[data-l=C1]{--pc:#faf8ff 0,#dcd6ff 10%,#aca0fd 28%,#8272f0 54%,#5e4bd8 78%;--pe:#4837b4}
-.pt0{position:absolute;inset:0;background:linear-gradient(180deg,var(--pe) 10px,transparent 150px),radial-gradient(circle at 50% 44%,var(--pc),var(--pe) 100%);clip-path:circle(0 at var(--x) var(--y));animation:ptin .34s cubic-bezier(.5,0,.6,1) forwards}
+.pt0{position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 4px,color-mix(in srgb,var(--bg) 62%,transparent) 44px,color-mix(in srgb,var(--bg) 20%,transparent) 96px,transparent 150px),radial-gradient(circle at 50% 44%,var(--pc),var(--pe) 100%);clip-path:circle(0 at var(--x) var(--y));animation:ptin .34s cubic-bezier(.5,0,.6,1) forwards}
 @keyframes ptin{to{clip-path:circle(150vmax at var(--x) var(--y))}}
 .pt1{position:absolute;left:50%;top:44%;width:0;height:0}
 .pt1 i{position:absolute;left:-150px;top:-150px;width:300px;height:300px;border-radius:50%;opacity:0;background:conic-gradient(from 0deg,transparent 0 8%,#fff6 14%,#ffe7b8 24%,transparent 38% 52%,#ffb7d8 64%,#fff8 74%,transparent 88%);-webkit-mask:radial-gradient(closest-side,transparent 86%,#000 88%,#000 97%,transparent);mask:radial-gradient(closest-side,transparent 86%,#000 88%,#000 97%,transparent);animation:ptrg 1.1s cubic-bezier(.3,.1,.3,1) .12s forwards}
@@ -2202,7 +2202,7 @@ p.hcl.ok{display:flex;justify-content:center;align-items:center;gap:6px;color:va
 /* the lesson that is next keeps a golden ring around it, wherever somebody has leafed to */
 .vs9 .t::after{content:"";position:absolute;inset:-6.500px;border-radius:50%;border:3.500px solid #ffc93c;box-shadow:0 0 0 1px rgb(0 0 0/.12),inset 0 0 0 1px rgb(0 0 0/.1);pointer-events:none}.vs9 .t.c::after{inset:-7px}
 .vs9.w3 .c{font-size:calc(20px*var(--fz,1))}.vs9.w3 button:not(.c){font-size:calc(14px*var(--fz,1))}
-.ptt{position:fixed;left:0;right:0;top:0;height:12px;background-color:var(--pe);z-index:3}.ptl.op .ptt{display:none}
+.ptt{position:fixed;left:0;right:0;top:0;height:5px;background-color:var(--bg);z-index:3}.ptl.op .ptt{display:none}
 #ahp{position:fixed;left:0;top:0;bottom:0;width:0;visibility:hidden;pointer-events:none}#ahp i{position:absolute;left:0;top:0;width:0;height:100vh;height:100dvh}
 .meb.gho{display:none}
 
@@ -2581,7 +2581,7 @@ button.slot{border:0;border-bottom:3px solid var(--co);color:var(--ink);font-fam
 .top-in>.tp.fl{right:calc(var(--e) + 53px)}@media(max-width:380px){.top-in>.tp.fl{right:calc(var(--e) + 49px)}}@media(max-width:350px){.top-in>.tp.fl{right:calc(var(--e) + 43px)}}
 .hero9 [data-act=lesj],.hero9 [data-act=lspick],.hero9 [data-act=ltsw]{touch-action:manipulation}
 /* the door of a lesson */
-.ptl.oq{pointer-events:none}.ptl.oq .ptt{display:none}
+.ptl.oq{pointer-events:none}
 .ptl.op{animation:pthl .36s cubic-bezier(.3,.2,.6,.8) forwards}.ptl.op .pt1 img{animation-duration:.3s}
 /* the level of all games */
 .gmh{display:flex;align-items:center;gap:12px;margin:4px 2px 12px}.gmh .h1{margin:0;flex:1;min-width:0}
@@ -2628,6 +2628,21 @@ button.slot{border:0;border-bottom:3px solid var(--co);color:var(--ink);font-fam
 .fxk{min-height:58px;border-radius:20px;background:#fff;color:var(--g1);font-size:calc(18px*var(--fz,1));font-weight:900;box-shadow:0 4px 0 rgb(0 0 0/.24);transition:transform .08s,box-shadow .08s}.fxk:active{transform:translateY(3px);box-shadow:0 1px 0 rgb(0 0 0/.24)}.fxk:focus{outline:none}.fxk:focus-visible{outline:none}.fxk.y{background:var(--l1);color:#fff}
 .flx.rm *{animation:none!important}.flx.rm .fxg{clip-path:none}.flx.rm .fxr{transform:none}.flx.rm .fxt{transform:rotateY(180deg)}
 @media(max-height:620px){.flx{--fs:150px}.fxk{min-height:50px}.flx p{font-size:calc(15px*var(--fz,1))}}
+/* v108: the permissions on one page (05e_izin.js) */
+.pm9{position:fixed;inset:0;z-index:88;background:var(--bg);display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));animation:fadein .2s}.pmi{flex:1;min-height:0;overflow:auto;width:100%;max-width:470px;margin:0 auto;display:flex;flex-direction:column;justify-content:safe center}.pm9 .onh p{max-width:330px;margin:6px auto 0}.pm9 .sr2{cursor:default}.pm9 .sr2 small{line-height:1.35}
+.pmc{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#3b8577;color:#fff;opacity:0;transform:scale(.4);transition:opacity .2s,transform .25s cubic-bezier(.3,1.5,.5,1)}.pmc .i{width:15px;height:15px}.sr2.ok .pmc{opacity:1;transform:none}.pmn{text-align:center;font-size:calc(13.5px*var(--fz,1));margin:12px 0 0}.pmb{width:100%;max-width:470px;margin:14px auto 0}
+@media(max-height:640px){.pm9 .onh .mas{width:92px;height:92px}.pm9 .onh h1{font-size:calc(22px*var(--fz,1))}.pm9 .onh{margin-bottom:10px}}
+/* v109: the upper edge of the cover and of the flame run into the ground of the page, as the door of a lesson does: the strip with the clock need not change */
+.boot::after{content:"";position:absolute;left:0;right:0;top:0;height:170px;z-index:2;pointer-events:none;background:linear-gradient(180deg,var(--ubg,#faf6f1) 4px,color-mix(in srgb,var(--ubg,#faf6f1) 62%,transparent) 48px,color-mix(in srgb,var(--ubg,#faf6f1) 20%,transparent) 106px,transparent);opacity:0;transition:opacity .35s}.boot.ust{background-color:var(--ubg)}.boot.ust::after{opacity:1}.boot::before{background-color:#fa5f50}
+.flx{background-color:var(--bg)}.flx::before{background:radial-gradient(circle at 50% 36%,var(--l0),transparent 62%),var(--g0);opacity:1}.fxz{position:absolute;left:0;right:0;top:0;height:150px;pointer-events:none;background:linear-gradient(180deg,var(--bg) 4px,color-mix(in srgb,var(--bg) 62%,transparent) 44px,color-mix(in srgb,var(--bg) 20%,transparent) 96px,transparent)}
+/* the ears well away from the upper edge */
+.top{padding-top:calc(env(safe-area-inset-top) + 5px)}
+/* Tilo peeps out from behind the name: eyes free, no mouth (arma2 has none), the cheeks beside the letters; name and head stand a little higher than what is beside them */
+.top{padding-top:calc(env(safe-area-inset-top) + 8px)}
+.top-in>.brd9{top:-3px;height:46px}.top-in .brd9 .bt9{top:3px;width:30px;height:24px;margin-left:-15px}.top-in .brd9 .bt9 img,.top-in .brd9 .bt9 .lid{width:30px}.top-in .brd9>svg{top:22px}
+.brd9 .lid{visibility:visible!important}.brd9:not(.kirp9,.kis9) .lid g{visibility:hidden}.brd9 .tkw{fill:none;stroke:#8e4030;stroke-width:5px;stroke-linecap:round;transform-box:fill-box;transform-origin:50% 100%}
+.lid .h{fill:#fb8c6d;transform-origin:50% 75px;opacity:0}.lid .h2{fill:none;stroke:#6b2f28;stroke-width:4.500px;stroke-linecap:round;opacity:0}.brd9.kis9 .lid :is(.l,.s){opacity:0}.brd9.kis9 .lid .h{opacity:1;animation:kisl 2.500s ease-in-out both}.brd9.kis9 .lid .h2{animation:kish 2.500s ease-in-out both}.brd9.kis9 .tkw{animation:kisk 2.500s ease-in-out both}@keyframes kisl{0%,100%{transform:scaleY(0)}14%,84%{transform:none}}@keyframes kish{0%,8%,92%,100%{opacity:0;transform:translateY(-10px)}14%,84%{opacity:1;transform:none}}@keyframes kisk{0%,100%{transform:none}14%,84%{transform:translateY(8px)}}
+.brd9.kas9 .k2{animation:kas2 2.500s ease-in-out both}.brd9.kas9 .k1{animation:kas1 2.500s ease-in-out both}@keyframes kas2{0%,100%{transform:none}14%,34%{transform:translateY(-13px) rotate(9deg)}44%{transform:translateY(-7px) rotate(5deg)}54%,84%{transform:translateY(-13px) rotate(9deg)}}@keyframes kas1{0%,100%{transform:none}14%,84%{transform:translateY(4px)}}
 
 </style>
 </head>
@@ -4389,7 +4404,7 @@ function fxOff(t){const x=FXS;FXS=null;if(x&&AC&&performance.now()<FXE)try{const
 /* ---------- the portal ----------
    A lesson begins like a step through a door: rings of light grow out of the button that was touched, Tilo jumps through, then the door opens onto the lesson.
    f starts the lesson behind the closed door; p = where the finger was; l = its level: the door has the colour of the level, in Pro always the purple of C2.
-   A touch opens the door at once. Beside the notch the phone paints with the colour of the page itself, so the page takes the colour of the door as well */
+   A touch opens the door at once. The strip with the clock keeps the colour of the page: the door runs into it at its upper edge (03c_ust.js) */
 const ptlBg=c=>usSet(c);
 let PTL=null;
 /* closed; a message or a window instead of an exercise opens it at once */
@@ -4397,8 +4412,8 @@ const ptlOn=()=>!!PTL&&!PTL.op,ptlLet=()=>{if(ptlOn()&&PTL.go&&!PTL.on)PTL.open(
 function portal(f,p,l){if(PTL){if(!PTL.op)return;PTL.e.remove();PTL=null}sfx('start');if(RM||document.hidden)return f();
  const e=document.createElement('div'),w=vpW(),h=vpH(),x=p?p.x:w/2,y=p?p.y:h*.6;e.className='ptl';e.dataset.l=isPro()?'C2':l||'C2';e.setAttribute('aria-hidden','true');e.style.setProperty('--x',x+'px');e.style.setProperty('--y',y+'px');
  e.innerHTML=`<div class="ptt"></div><div class="pt0"></div><div class="pt1"><i></i><i></i><i></i><img src="img/tl-${tiloOf()}.webp" alt="">${Array.from({length:14},(_,k)=>`<s style="--a:${k*25.7}deg;--r:${120+k*37%90}px;--d:${(k*.037%.4).toFixed(2)}s"></s>`).join('')}</div>`;
- document.body.append(e);const t=PTL={e,go:0};ptlBg(getComputedStyle(e).getPropertyValue('--pe').trim());
- const open=()=>{if(t.op)return;t.op=1;/* the phone paints the strip with the clock a moment later than the page: it learns the new colour first, then the door opens, upwards quickly */e.classList.add('oq');USX='';usNow();setTimeout(()=>e.classList.add('op'),70);setTimeout(()=>{e.remove();if(PTL===t)PTL=null;usNow()},450)};
+ document.body.append(e);const t=PTL={e,go:0};
+ const open=()=>{if(t.op)return;t.op=1;e.classList.add('oq','op');setTimeout(()=>{e.remove();if(PTL===t)PTL=null;usNow()},380)};
  t.open=open;const start=()=>{if(t.go)return;t.go=1;try{f()}catch(x){open();throw x}},due=()=>{const n=Date.now()-t.t;if(t.op)return;if(PTR.includes(CUR))t.on=1;/* left again behind the door (the back button): it does not stay in the way */if(t.on&&(n>=880||!PTR.includes(CUR))||n>8000)return open();setTimeout(due,60)};
  t.t=Date.now();setTimeout(start,330);setTimeout(due,400);e.addEventListener('pointerdown',v=>{v.preventDefault();if(t.go&&PTR.includes(CUR))open()})}
 /* where the finger touched last */
@@ -4663,7 +4678,7 @@ const hNow=()=>NOH?HV:location.hash.slice(1);
 function his(h){if(NOH){HV=h;try{if(!(history.state&&history.state.t)){history.replaceState({b:1},'');history.pushState({t:1},'')}}catch(e){}return}const t='#'+h;try{if(!(history.state&&history.state.t)){history.replaceState({b:1},'',t);history.pushState({t:1},'',t)}else history.replaceState({t:1},'',t)}catch(e){location.hash=h}}
 function upOf(){if(STO)return CUR;if(CUR==='sahip')return'ayarlar';if(CUR==='ayarlar')return'profil';if(CUR==='kitap')return PVR==='home'?'home':'kitaplar';if(CUR==='sinavlar'&&SNR[0])return SNR[1]?'sinavlar/'+SNR[0]:'sinavlar/';if(CUR==='ozel'&&OZR&&ozP())return OZR==='amac'?'ayarlar/profil':'ozel';if(CUR==='ogren'&&S.ui.v3&&S.ui.ot==='kelime')return'ogren/kelime';if(CUR==='ogren'&&S.ui.gsel&&S.ui.ot==='gramer')return'ogren/gramer';if(LVR.includes(CUR))return'oyunlar/cevrimici';if(CUR==='arama'||CUR==='ara'&&hNow().split('/')[1])return'ara';return'home'}
 function goUp(){const u=upOf();if(u==='home'&&CUR==='home')return;if(u==='ogren/gramer'){S.ui.gsel='';GQ=null;touch();save()}go(u)}
-function backNow(){if($('#yas'))return yasOut();if($('#qsg'))return qsClose();if($('#bdg'))return bdNext();if($('#flx'))return flxTap();if(dkOpen())return dkMore(0);if(!$('#sheet').hidden)return closeSheet();if(WP)return wpClose();if(gdOn())return backAsk();
+function backNow(){if($('#yas'))return yasOut();if($('#pm9'))return;if($('#qsg'))return qsClose();if($('#bdg'))return bdNext();if($('#flx'))return flxTap();if(dkOpen())return dkMore(0);if(!$('#sheet').hidden)return closeSheet();if(WP)return wpClose();if(gdOn())return backAsk();
  if(G&&PMODE[CUR]===G.mode)return leave();if(CUR==='onb')return OB.step>1||OB.ad?ACT.obback():0;if(CUR==='indir'&&!S.onb)return;goUp()}
 /* GDW = the entry was made without a tap; Chrome passes over such a one, so the next tap makes another */
 let GDW=1;
@@ -4690,14 +4705,18 @@ function usC(){const L=[];for(const e of document.elementsFromPoint(innerWidth/2
 function usPut(c){if(!c||c===USL)return;USL=c;for(const e of[document.documentElement,document.body])e.style.setProperty('background',c,'important');const m=$('meta[name=theme-color]');if(m){const n=m.cloneNode();n.content=c;m.replaceWith(n)}
  if(document.documentElement.classList.contains('ios')&&!NAT()){let s=$('#ust');if(!s){s=document.createElement('i');s.id='ust';document.documentElement.appendChild(s)}s.style.backgroundColor=c}
  /* the clock itself, in the App Store build */if(SBR()){const v=usH(c);try{Promise.resolve(SBR().tema({g:v[0]*.3+v[1]*.59+v[2]*.11<140?1:0})).catch(()=>{})}catch(e){}}}
+/* The phone needs its time for a new colour of the strip, and nobody can hurry it. So the cover at the start and the door of a lesson do not ask for one: their upper edge runs softly into the ground of the page,
+   and the strip already wears that. For the cover this begins as soon as the app runs, long before it goes (bootOut waits for it). The ground of last time is remembered, for day and night */
+const USK='tilo-bg',usBg=()=>{let c='';try{c=localStorage.getItem(USK)||''}catch(e){}return /^#[0-9a-f]{6}$/.test(c)?c:'#faf6f1'},usKp=()=>{const c=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();try{if(c&&c!==localStorage.getItem(USK))localStorage.setItem(USK,c)}catch(e){}};
 /* x: the colour is known (the door of a lesson, the call); '' = look again */
 function usSet(x){USX=x||'';USX?usPut(USX):usGo()}
-function usNow(){clearTimeout(USW);USW=null;USN=performance.now();if(USX||ROT||document.hidden)return;if($('#boot:not(.go)'))return usPut('#fa5f50');try{usPut(usC())}catch(e){}}
+function usNow(){clearTimeout(USW);USW=null;USN=performance.now();if(USX||ROT||document.hidden)return;if($('#boot:not(.go)'))return usPut(usBg());try{const c=usC();usPut(c);if(CUR==='home'&&!$('#boot')&&$('#sheet').hidden)usKp()}catch(e){}}
 function usGo(){if(USW||USX)return;USW=setTimeout(usNow,Math.max(0,110-(performance.now()-USN)))}
 new MutationObserver(usGo).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','data-theme']});
 addEventListener('scroll',e=>{const t=e.target;if(t===document||t.closest&&t.closest('#sheet,.yas'))usGo()},{passive:true,capture:true});document.addEventListener('visibilitychange',usGo);
 /* a window that slides in reaches the edge only when it stands still; opacity and colours fade as well */
 for(const n of['animationend','transitionend'])document.addEventListener(n,e=>{const t=e.target;if(t.nodeType===1&&t.offsetWidth>=innerWidth*.9)usGo()},{passive:true,capture:true});
+let USB=0;{const b=$('#boot');if(b){b.style.setProperty('--ubg',usBg());b.classList.add('ust');USB=performance.now();usNow()}}
 
 /* ---------- questions ---------- */
 const LTR='ABCDEF';
@@ -5367,8 +5386,8 @@ function lvInfo(){SH=null;const l=lvMe(),w=(i,t,n,x)=>`<div><span class="ti ${t}
 /* the name of the app, drawn, with Tilo looking out from behind it: Tilo in coral, Talk in the colour of the text */
 const ADP=['M329 10Q277 10 249 -18Q221 -47 221 -99V-531H85Q42 -531 20 -554Q-3 -576 -3 -618Q-3 -660 20 -682Q42 -705 85 -705H572Q615 -705 638 -682Q660 -660 660 -618Q660 -576 638 -554Q615 -531 572 -531H436V-99Q436 -47 409 -18Q382 10 329 10ZM809 10Q759 10 732 -19Q705 -48 705 -103V-391Q705 -446 732 -475Q759 -504 809 -504Q859 -504 886 -475Q913 -446 913 -391V-103Q913 -48 886 -19Q860 10 809 10ZM809 -562Q754 -562 725 -587Q696 -612 696 -659Q696 -706 725 -731Q754 -756 809 -756Q864 -756 893 -731Q922 -706 922 -659Q922 -612 893 -587Q864 -562 809 -562ZM1196 12Q1092 12 1044 -42Q997 -96 997 -207V-610Q997 -661 1024 -688Q1051 -715 1101 -715Q1151 -715 1178 -688Q1205 -661 1205 -610V-212Q1205 -181 1217 -167Q1229 -153 1244 -153Q1251 -153 1259 -155Q1267 -157 1276 -157Q1296 -157 1306 -142Q1316 -127 1316 -80Q1316 -40 1300 -20Q1284 -1 1252 6Q1245 7 1228 10Q1210 12 1196 12ZM1621 12Q1536 12 1472 -19Q1408 -50 1372 -108Q1337 -167 1337 -247Q1337 -307 1357 -355Q1377 -403 1414 -437Q1452 -471 1504 -488Q1557 -506 1621 -506Q1707 -506 1770 -475Q1834 -444 1870 -386Q1905 -328 1905 -247Q1905 -187 1885 -139Q1865 -91 1828 -57Q1790 -23 1738 -6Q1685 12 1621 12ZM1621 -140Q1643 -140 1660 -150Q1676 -161 1686 -184Q1696 -208 1696 -247Q1696 -306 1674 -330Q1653 -354 1621 -354Q1600 -354 1583 -344Q1566 -333 1556 -310Q1546 -287 1546 -247Q1546 -188 1568 -164Q1589 -140 1621 -140Z','M2256 10Q2204 10 2176 -18Q2148 -47 2148 -99V-531H2012Q1969 -531 1946 -554Q1924 -576 1924 -618Q1924 -660 1946 -682Q1969 -705 2012 -705H2499Q2542 -705 2564 -682Q2587 -660 2587 -618Q2587 -576 2564 -554Q2542 -531 2499 -531H2363V-99Q2363 -47 2336 -18Q2309 10 2256 10ZM2743 12Q2684 12 2639 -10Q2594 -31 2569 -68Q2544 -106 2544 -154Q2544 -208 2572 -239Q2600 -270 2662 -284Q2724 -297 2825 -297H2883V-206H2824Q2798 -206 2780 -200Q2761 -195 2751 -186Q2741 -176 2741 -162Q2741 -144 2754 -132Q2766 -121 2792 -121Q2812 -121 2828 -130Q2844 -138 2854 -154Q2864 -169 2864 -190V-306Q2864 -335 2848 -346Q2832 -356 2791 -356Q2769 -356 2742 -352Q2714 -347 2676 -335Q2645 -325 2623 -334Q2601 -342 2590 -361Q2578 -380 2578 -403Q2579 -426 2594 -446Q2609 -467 2640 -478Q2688 -495 2728 -500Q2768 -506 2801 -506Q2889 -506 2946 -482Q3003 -457 3032 -406Q3060 -355 3060 -276V-95Q3060 -44 3036 -17Q3011 10 2964 10Q2917 10 2892 -17Q2867 -44 2867 -95V-108L2872 -87Q2868 -57 2851 -35Q2834 -13 2806 0Q2779 12 2743 12ZM3341 12Q3237 12 3190 -42Q3142 -96 3142 -207V-610Q3142 -661 3169 -688Q3196 -715 3246 -715Q3296 -715 3323 -688Q3350 -661 3350 -610V-212Q3350 -181 3362 -167Q3374 -153 3389 -153Q3396 -153 3404 -155Q3412 -157 3421 -157Q3441 -157 3451 -142Q3461 -127 3461 -80Q3461 -40 3445 -20Q3429 -1 3397 6Q3390 7 3372 10Q3355 12 3341 12ZM3606 10Q3556 10 3529 -17Q3502 -44 3502 -95V-610Q3502 -661 3529 -688Q3556 -715 3606 -715Q3656 -715 3683 -688Q3710 -661 3710 -610V-302H3712L3811 -435Q3838 -471 3864 -488Q3889 -504 3932 -504Q3975 -504 3998 -483Q4022 -462 4024 -430Q4025 -399 4000 -367L3892 -227V-295L4015 -120Q4039 -87 4034 -57Q4029 -27 4004 -8Q3978 10 3939 10Q3892 10 3864 -6Q3836 -23 3810 -60L3712 -198H3710V-95Q3710 10 3606 10Z'],
  /* Tilo looks over the name; once a minute the eyes close twice, as fast as a person blinks */
- TLID=`<svg class="lid" viewBox="0 0 168 153" aria-hidden="true">${[51,117].map(x=>`<g><ellipse class="l" cx="${x}" cy="93" rx="15.500" ry="17.500"/><path class="s" d="M${x-13} 98q13 9 26 0"/></g>`).join('')}</svg>`,
- brand=()=>`<button class="brd9" data-act="brd" aria-label="TiloTalk, ana sayfa"><i class="bt9"><img src="img/arma.webp" alt="" draggable="false">${TLID}</i><svg viewBox="-3 -760 4038 775" aria-hidden="true"><path class="a1" d="${ADP[0]}"/><path class="a2" d="${ADP[1]}"/></svg></button>`;
+ TLID=`<svg class="lid" viewBox="0 0 168 153" aria-hidden="true">${[51,117].map(x=>`<g><ellipse class="l" cx="${x}" cy="93" rx="15.500" ry="17.500"/><path class="s" d="M${x-13} 98q13 9 26 0"/><path class="h" d="M${x-17} 94V84q0-11 17-11t17 11v10q-17-5-34 0z"/><path class="h2" d="M${x-14} 94q14-5 28 0"/></g>`).join('')}<path class="tkw k1" d="M44 67q5-5 11-2.500"/><path class="tkw k2" d="M113 64.500q6-2.500 11 2.500"/></svg>`,
+ brand=()=>`<button class="brd9" data-act="brd" aria-label="TiloTalk, ana sayfa"><i class="bt9"><img src="img/arma2.webp" alt="" draggable="false">${TLID}</i><svg viewBox="-3 -760 4038 775" aria-hidden="true"><path class="a1" d="${ADP[0]}"/><path class="a2" d="${ADP[1]}"/></svg></button>`;
 
 /* ---------- the three forms of the irregular verbs ----------
    base:past:participle:meaning, a comma stands between two forms that are both right. The grammar lessons (05b_gram.js) show those they use, the page Öğren > Kelimeler has all of them (07c_fiil3.js) */
@@ -5802,20 +5821,19 @@ function flCheck(){if(!S||!S.onb||IMM.includes(CUR)||!$('#sheet').hidden||$('#bd
 function flxShow(o,k,n){const a=FLM[o],f=FLM[k],[cn,g,l]=FLN[k],[,g0,l0]=FLN[o],e=document.createElement('div'),gift=chReady(),R=(m,q)=>Array.from({length:m},(_,j)=>q(j)).join('');
  e.id='flx';e.className='flx';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');e.setAttribute('aria-label',`Alevin artık ${cn}. ${n} günlük seri.`);
  e.style.cssText=`--a0:${a.a};--b0:${a.b};--a1:${f.a};--b1:${f.b};--h1:${f.h};--g0:${g0};--l0:${l0};--g1:${g};--l1:${l}`;
- e.innerHTML=`<div class="fxg"></div><div class="fxc"><div class="fxs" aria-hidden="true"><i class="fxh"></i>${R(14,j=>`<s class="fxu" style="--x:${(j*53%150)-75}px;--d:${(.35+j*.07).toFixed(2)}s;--z:${5+j*7%6}px"></s>`)}
+ e.innerHTML=`<div class="fxg"></div><div class="fxz"></div><div class="fxc"><div class="fxs" aria-hidden="true"><i class="fxh"></i>${R(14,j=>`<s class="fxu" style="--x:${(j*53%150)-75}px;--d:${(.35+j*.07).toFixed(2)}s;--z:${5+j*7%6}px"></s>`)}
  <div class="fxr"><div class="fxt"><span class="fx0">${flame(o,'big')}</span><span class="fx1">${flame(k,'big')}</span></div></div>
  <i class="fxw"></i><i class="fxo"></i><i class="fxo b"></i>${R(26,j=>`<s class="fxp" style="--r:${Math.round(j*360/26+j*29%11)}deg;--l:${165+j*67%170}px;--z:${11+j*5%13}px;--d:${(j*3%7*.018).toFixed(3)}s;--c:${[f.a,f.h,f.i,'#fff'][j%4]}"></s>`)}
  ${R(9,j=>`<s class="fxe" style="--x:${(j*71%250)-125}px;--d:${(j*.41).toFixed(2)}s;--z:${4+j%4}px"></s>`)}</div>
  <div class="fxn"><b>${n}</b><span>günlük seri</span></div><h2>Alevin artık ${cn}!</h2><p>${n} gündür ateşini hiç söndürmedin.</p></div>
  <div class="fxb" inert>${gift?'<button class="fxk" data-fx="seri">Seri sandığını aç</button><button class="fxk y" data-fx="">Devam</button>':'<button class="fxk" data-fx="">Devam</button>'}</div>`;
  e.addEventListener('click',v=>{const b=v.target.closest('.fxk');if(!b)return flxTap();if(!$('.fxb',e).inert)flxOut(b.dataset.fx)});document.body.append(e);FLXT.forEach(clearTimeout);
- const end=()=>{const b=$('.fxb',e);b.inert=false;$('.fxk',b).focus({preventScroll:true})};e._n=()=>{FLXT.forEach(clearTimeout);ptlBg(g);end()};
- if(RM){e.classList.add('rm');ptlBg(g);end();return}ptlBg(g0);
- /* the phone paints the strip with the clock a moment later: it is told just before the new colour reaches the top */
- FLXT=[setTimeout(()=>sfx('start'),650),setTimeout(()=>ptlBg(g),2210),setTimeout(()=>{sfx('lvl');buzz(40)},2150),setTimeout(end,3300)]}
+ const end=()=>{const b=$('.fxb',e);b.inert=false;$('.fxk',b).focus({preventScroll:true})};e._n=()=>{FLXT.forEach(clearTimeout);end()};
+ if(RM){e.classList.add('rm');end();return}
+ FLXT=[setTimeout(()=>sfx('start'),650),setTimeout(()=>{sfx('lvl');buzz(40)},2150),setTimeout(end,3300)]}
 /* the first tap brings the end, the button closes */
 function flxTap(){const e=$('#flx');if(!e)return;const b=$('.fxb',e);if(!b.inert)return;for(const a of e.getAnimations({subtree:true})){const t=a.effect.getComputedTiming();if(t.endTime!==Infinity)a.finish()}e._n()}
-function flxOut(to){const e=$('#flx');if(!e)return;FLXT.forEach(clearTimeout);e.removeAttribute('id');ptlBg('');if(RM)e.remove();else{e.classList.add('out');setTimeout(()=>e.remove(),260)}if(to)ACT[to]();else setTimeout(celebrate,350)}
+function flxOut(to){const e=$('#flx');if(!e)return;FLXT.forEach(clearTimeout);e.removeAttribute('id');if(RM)e.remove();else{e.classList.add('out');setTimeout(()=>e.remove(),260)}if(to)ACT[to]();else setTimeout(celebrate,350)}
 /* ---------- new badges and clothes: full screen, only on the home page; a tap or 3 seconds closes them ---------- */
 /* "30 günlük seri yap" → "30 günlük seri yaptın" once it is earned */
 const PST={'öğren':'öğrendin','taşı':'taşıdın',bitir:'bitirdin',topla:'topladın',yap:'yaptın',kullan:'kullandın','çalış':'çalıştın',al:'aldın','geç':'geçtin',tamamla:'tamamladın','doğru':'doğru yaptın',et:'ettin',oyna:'oynadın','çık':'çıktın','ulaş':'ulaştın',katıl:'katıldın',giydir:'giydirdin',kazan:'kazandın','aç':'açtın','yüksel':'yükseldin','düzelt':'düzelttin',cevapla:'cevapladın','çöz':'çözdün',ol:'oldun'};
@@ -5838,7 +5856,7 @@ function bdClose(now){const e=$('#bdg');clearTimeout(BDT);if(!e)return;S.achq=S.
 function bdNext(){if(!$('#bdg'))return;bdClose();if(!bdShow())setTimeout(celebrate,300)}
 /* the quests first, after a lesson, game or review that was left; then the badges, then the level in the top bar, then the flame, and the offer only when nothing else is there; nothing starts behind the opening cover */
 let CBT=0;
-function celebrate(){clearTimeout(CBT);if($('#boot')){CBT=setTimeout(celebrate,400);return}if($('#qsg')||$('#bdg,#flx'))return;if(QSA&&!inAct()&&$('#sheet').hidden){QSA=0;if(qsOpen())return}if(bdShow())return;/* now the level in the top bar, then the rest */{const w=lvPend();top();if(w){CBT=setTimeout(celebrate,w);return}}if(S.ui.gt&&CUR==='home'&&$('#sheet').hidden){gtNew();if(!$('#sheet').hidden)return}if(CUR==='home'&&$('#sheet').hidden&&chNew())return;if(!flCheck())popCheck()}
+function celebrate(){clearTimeout(CBT);if($('#boot,#pm9')){CBT=setTimeout(celebrate,400);return}if($('#qsg')||$('#bdg,#flx'))return;if(QSA&&!inAct()&&$('#sheet').hidden){QSA=0;if(qsOpen())return}if(bdShow())return;/* now the level in the top bar, then the rest */{const w=lvPend();top();if(w){CBT=setTimeout(celebrate,w);return}}if(S.ui.gt&&CUR==='home'&&$('#sheet').hidden){gtNew();if(!$('#sheet').hidden)return}if(CUR==='home'&&$('#sheet').hidden&&chNew())return;if(!flCheck())popCheck()}
 
 /* ---------- the three quests of the day as bars ----------
    They stand one below the other on the home page. As soon as a lesson, a game, a review or a book is finished they fill the whole screen for a
@@ -6004,7 +6022,7 @@ function obNext(){if(OB.step===1&&!OB.ad){OB.name=(($('#obn')||{}).value||'').tr
 function obBack(){if(OB.step===4)return obStep(3);if(OB.step===3){if(OB.hv)OB.ad=0;return obStep(OB.hv?1:2)}if(OB.step===2)return obStep(1);if(OB.step===1&&OB.ad){OB.ad=0;obStep(1)}}
 /* the consents, then the way in: Google, mail, guest, an account that is signed in already */
 function obGo(v){
- if(v==='izin'||v==='cik'){const g=!!S.onb,me=g&&obMe()&&v!=='cik';if(izMiss(me))return;const t=izT();izSet(me);/* said yes: the phone asks for the microphone now, not in the middle of the first call */if(t&&OB.iz.t){S.sn.az=1;if(DICT&&DICT.ask)DICT.ask().catch(()=>{})}if(!g)return obNext();if(v==='cik'&&FB&&FB.out)FB.out();if(me)syUser(...SYP||[null]);OB=obNew();save();return go('home')}
+ if(v==='izin'||v==='cik'){const g=!!S.onb,me=g&&obMe()&&v!=='cik';if(izMiss(me))return;const t=izT();izSet(me);/* then everything the phone has to allow, on one page (05e_izin.js) */if(t&&OB.iz.t)S.sn.az=1;if(!g)return void pmShow(obNext);if(v==='cik'&&FB&&FB.out)FB.out();if(me)syUser(...SYP||[null]);OB=obNew();save();return go('home')}
  if(v==='misafir')return obFin();
  if(v!=='hesap'&&(!FB||!FB.login))return toast(navigator.onLine===false?'Giriş için internet gerekiyor. Misafir olarak başlayabilirsin.':'Giriş hazırlanıyor, birazdan yeniden dene');
  if(!rizaOk()){const e=$('#fbErr');if(e){e.textContent='Hesap için kutuyu işaretle.';e.hidden=false}return}
@@ -6055,9 +6073,9 @@ function rLvxRes(){const l=G.xl,n=G.qs.length;
 const IZV=7,IZD='27 Aralık 2026';
 const izOk=()=>!!(S.izn&&S.izn.v>=IZV),izA=()=>izOk()&&!!S.izn.a;
 const IZL=[['g','<b>Gizlilik Politikası</b>’nı okudum, kabul ediyorum','gizlilik','Gizlilik Politikası'],['k','<b>KVKK Aydınlatma Metni</b>’ni okudum','kvkk','KVKK Aydınlatma Metni'],['s','<b>Kullanım Koşulları</b>’nı okudum, kabul ediyorum','kosul','Kullanım Koşulları']],
- IZA=['a','E-posta adresimin ve ilerlememin <b>yurt dışındaki sunucularda</b> saklanmasına açık rızam var','riza','Açık Rıza Metni'];
+ IZA=['a','İlerlemem kaybolmasın diye e-posta adresimin ve ilerlememin <b>hesabımda saklanmasına</b> açık rızam var','riza','Açık Rıza Metni'];
 /* the talk with Tilo over the internet: a wish of its own, never needed to go on */
-const IZT=['t','Tilo benimle <b>her konuyu</b> konuşabilsin diye, konuşurken sesimin <b>yurt dışındaki sunuculara</b> gönderilmesine açık rızam var <small>(isteğe bağlı)</small>','riza','Açık Rıza Metni'],izT=()=>PWA&&!SAMPLE&&+(S.onb?S.prof.age:OB.age)>=18&&S.sn.az==null;
+const IZT=['t','Tilo beni duyup <b>her konuda</b> cevap verebilsin diye, konuşurken sesimin <b>internette işlenmesine</b> açık rızam var <small>(isteğe bağlı)</small>','riza','Açık Rıza Metni'],izT=()=>PWA&&!SAMPLE&&+(S.onb?S.prof.age:OB.age)>=18&&S.sn.az==null;
 const izRow=([k,t,d,n])=>`<div class="izr${OB.err&&k!=='t'&&!OB.iz[k]?' er':''}"><button class="izc" role="checkbox" aria-checked="${!!OB.iz[k]}" data-act="izn" data-k="${k}"><i>${ic('check')}</i><span>${t}</span></button>${d?`<button class="izo" data-act="yasal" data-k="${d}" aria-label="${n}, oku">Oku</button>`:''}</div>`;
 function izTog(b){const k=b.dataset.k;OB.iz[k]=OB.iz[k]?0:1;b.setAttribute('aria-checked',!!OB.iz[k]);const r=b.closest('.izr');if(OB.iz[k])r.classList.remove('er');sfx('tap');const h=$('#obh');if(h&&!$('.izr.er'))h.textContent='';
  /* taken back before the start */if(!OB.iz[k]&&k!=='a'&&k!=='t'&&S.izn&&!S.onb){delete S.izn;saveLocal()}}
@@ -6076,7 +6094,7 @@ const YAS={
   ['Kısaca','TiloTalk reklam göstermez, seni başka sitelerde izlemez ve bilgilerini kimseye satmaz. Misafir olarak kullanırsan adın, yaşın, resmin ve ilerlemen '+(PWA?'yalnızca telefonunda durur.':'Claude hesabında durur, onları yalnızca sen görürsün.')],
   ['Hangi bilgiler tutulur?',['<b>Senin yazdıkların:</b> isim, yaş, profil resmi ve İngilizceyi ne için öğrendiğin. İsim, yaş ve resim isteğe bağlıdır. Yaşın ve fotoğrafın kimseye gösterilmez.','<b>İlerlemen:</b> öğrendiğin kelimeler, dersler, XP, seri, rozetler ve ayarların.','<b>Hesap açarsan:</b> e-posta adresin ve giriş zamanların; Google ile girersen Google hesabındaki adın. Şifreni biz göremeyiz. İlerlemen, ismin, yaşın ve resmin de hesabına kaydedilir ki telefonun değişince geri gelsin.','<b>Lig:</b> hesabınla ligde yarışırken aynı gruptakiler ilk adını, soyadının baş harfini, karakterini ve haftalık XP’ni; adına dokununca da ilerlemeni (İngilizce seviyen, level, seri, ders, kelime, cümle, dil bilgisi, kitap ve rozet sayıların) görür. İkisini de Ayarlar > Hesap ayarları bölümünden kapatabilirsin.','<b>Çevrimiçi yarışlar:</b> aynı yarıştakiler ilk adını, soyadının baş harfini, karakterini ve skorunu görür.',...(PWA?['<b>Ortak seri:</b> davet kodunla eşleştiğin arkadaşın ilk adını, soyadının baş harfini, karakterini, son çalıştığın günü ve kaç gün üst üste çalıştığını görür. İkinizden biri bitirince kayıt silinir.','<b>Kod kullanırsan:</b> kodun tek kullanımlık kalması için, telefonuna verilen rastgele numaranın özeti ve kodu kullandığın an kaydedilir. Bu kayıtta adın ve e-postan yer almaz.','<b>Kullanım sayıları:</b> uygulamayı her gün kaç kişinin açtığı, çalıştığı, kaç ders bittiği ve kaç kişinin geri geldiği yalnızca sayı olarak tutulur. Adın, hesabın ya da telefonun yazılmaz, sayılardan sana ulaşılamaz. Ayarlar > Gizlilik ve koşullar bölümünden kapatabilirsin.']:[])]],
   ['Mikrofon',PWA?'Mikrofon yalnızca konuşma sorularında, sen izin verirsen açılır. Sesin telefonunda çözülür ve gönderilmez; tek istisna, ayrıca izin verirsen “Tilo’yu ara” bölümüdür. İzin verirsen aramada söylediklerinin sesi ve son cümleler, yazıya çevrilip cevap hazırlansın diye Cloudflare’a gönderilir, orada kaydedilmez. İznini Ayarlar > Gizlilik ve koşullar bölümünden geri alabilirsin; bu özellik 18 yaşından küçüklere kapalıdır. “Kendini dinle” için son söylediklerin yalnızca o alıştırma bitene kadar telefonunun belleğinde durur, sonra silinir. “Kendi sesin” bölümünde kaydettiklerin yalnızca bu telefonda saklanır, hesabına eklenmez ve gönderilmez; tek tek silebilirsin, ilerlemeni sıfırlayınca hepsi silinir. “Tilo’yu ara” bölümünde konuştuklarının yazısı da yalnızca bu telefonda durur: son 15 konuşma saklanır, tek tek silebilirsin. Tilo’nun seni tanımak için aldığı notlar (adın, hobin gibi) da bu telefonda durur; izin verdiysen cevap hazırlanırken Cloudflare’a gönderilir, orada kaydedilmez. Buna ayrıca izin verdiysen uygulamadaki durumun da (seviyen, XP’n, serin, okuduğun kitaplar, oyunların, lig sıran, tekrar edeceğin ve zorlandığın konular) aynı şekilde gönderilir ve kaydedilmez. Notları “Tilo’yu ara” bölümünden silebilirsin. Telefonun bunu yapamıyorsa tarayıcının kendi ses tanıması kullanılır; o zaman sesini tarayıcının üreticisi (Apple ya da Google) işler.':'Mikrofon yalnızca konuşma sorularında, sen izin verirsen açılır. Sesini Claude’un ses tanıması yazıya çevirir, TiloTalk ses kaydı tutmaz. “Tilo’yu ara” bölümündeki son 15 konuşmanın yazısı ve Tilo’nun seni tanımak için aldığı notlar yalnızca bu cihazda durur, tek tek silebilirsin.'],
-  ...(PWA?[['Konum','Ders kartındaki manzara bulunduğun yerdeki günün vaktine (sabah, öğle, ikindi, akşam, yatsı) göre değişsin diye, izin verirsen yaklaşık konumun (10 kilometre kadar yuvarlanarak) alınır. Vakitler telefonunda hesaplanır; konumun yalnızca telefonunda durur, hesabına eklenmez ve kimseye gönderilmez. İzin vermek zorunda değilsin; o zaman kart seviyenin renginde kalır. Ayarlar > Görünüm bölümünden kapatabilirsin.'],['Bildirimler','Bildirimler yalnızca sen açarsan gelir. Ne zaman ne hatırlatılacağı telefonunda hesaplanır. Uygulama kapalıyken de gelebilmesi için önümüzdeki bir haftanın hatırlatma yazıları (içinde ilk adın ve seri günün geçebilir) ve telefonunun bildirim adresi Google’daki (Firebase) sunucumuza kaydedilir; bildirimi telefonuna Apple, Google ya da tarayıcının üreticisi iletir. Bildirimleri kapatınca bu kayıt silinir. Ayarlar > Bildirim ayarları bölümünden her türünü ayrı ayrı kapatabilirsin.']]:[]),
+  ...(PWA?[['Konum','Ders kartındaki manzara bulunduğun yerdeki günün vaktine (sabah, öğle, ikindi, akşam, yatsı) göre değişsin diye, izin verirsen yaklaşık konumun (10 kilometre kadar yuvarlanarak) alınır. Vakitler telefonunda hesaplanır; konumun yalnızca telefonunda durur, hesabına eklenmez ve kimseye gönderilmez. İzin vermek zorunda değilsin; o zaman manzara ortalama saatlere göre değişir. Ayarlar > Görünüm bölümünden kapatabilirsin.'],['Bildirimler','Bildirimler yalnızca sen açarsan gelir. Ne zaman ne hatırlatılacağı telefonunda hesaplanır. Uygulama kapalıyken de gelebilmesi için önümüzdeki bir haftanın hatırlatma yazıları (içinde ilk adın ve seri günün geçebilir) ve telefonunun bildirim adresi Google’daki (Firebase) sunucumuza kaydedilir; bildirimi telefonuna Apple, Google ya da tarayıcının üreticisi iletir. Bildirimleri kapatınca bu kayıt silinir. Ayarlar > Bildirim ayarları bölümünden her türünü ayrı ayrı kapatabilirsin.']]:[]),
   ['Hangi şirketler hizmet verir?',['<b>Google (Firebase):</b> hesaplar, hesaba kaydedilen ilerleme, lig, yarışlar, ortak seri, bildirim listesi, kod kayıtları ve kullanım sayıları. Yazı tipleri de Google’dan gelir.','<b>GitHub:</b> telefon uygulamasının dosyaları buradan indirilir, bildirimleri gönderen program burada çalışır.',...(PWA?['<b>Cloudflare:</b> izin verdiysen “Tilo’yu ara” bölümünde söylediklerini yazıya çevirir ve cevabı yazar. Sesini ve konuşmanı saklamayız. Günlük sınırı saymak için yalnızca telefonuna verilen rastgele numaranın ve IP adresinin geri döndürülemeyen özeti tutulur, ertesi gün silinir.']:[]),'<b>Anthropic (Claude):</b> TiloTalk’u Claude içinde açarsan ilerlemen Claude hesabında saklanır, “Tilo’yu ara” bölümünde söylediklerine de cevabı Claude yazar.','Bu şirketler, dosyaları sana gönderirken IP adresini görür. Bilgilerin bunların dışında yalnızca yasa gerektirirse yetkili makamlarla paylaşılır.']],
   ['Ne kadar saklanır?',['Telefonundaki bilgiler sen silene kadar durur.','Hesabındaki bilgiler, hesabını silene kadar durur.','Lig grupları, hafta bittikten yaklaşık iki hafta sonra silinir.','Yarış kayıtların, ertesi günden sonra uygulamayı açtığında silinir.','Bildirim listesi, bildirimleri kapatınca ya da uygulamayı iki ay açmayınca silinir.','Kod kayıtları, kodun ikinci kez kullanılmaması için saklanmaya devam eder.']],
   ['Nasıl silerim?','Telefondaki ilerlemeni Ayarlar > Yedek ve sıfırlama bölümündeki “Tüm ilerlemeyi sıfırla” ile, hesabını ve hesabındaki her şeyi Ayarlar > Hesap ayarları bölümündeki “Hesabı sil” ile silebilirsin.'],
@@ -6170,6 +6188,26 @@ function egIn(){const v=$('#view');if(RM||!v||!v.animate||CUR==='home'||!$('#she
 document.addEventListener('touchcancel',()=>{EG=null},{passive:true,capture:true});
 /* a tap there is still a tap */
 document.addEventListener('touchend',()=>{const g=EG;EG=null;if(!g||g.s||!g.el.isConnected||Date.now()-FTU<700)return;const f=g.el.closest('input,textarea,select');if(f)f.focus();else g.el.click()},{passive:true,capture:true});
+
+/* ---------- what the phone has to allow, asked for once and together ----------
+   Phone app only. Straight after the consents of the first run, or (who has the app already) at the next opening: microphone, notifications, place, each with what it is good for. Only what is still open is
+   shown; when nothing is open there is no page. The phone itself then asks one after the other. Whoever goes on without is asked again only where the thing is used */
+const PMK='tilo-izin1',PMR={mic:['mic','t-co','Mikrofon','Söylediklerini duyup telaffuzunu düzeltebilmemiz için'],bil:['bell','t-am','Bildirimler','Dersini, serini ve tekrarlarını sana zamanında hatırlatabilmemiz için'],yer:['map','t-sky','Konum','Ders kartındaki manzarayı bulunduğun yerdeki güne göre ayarlayabilmemiz için']};
+let PMD=0;
+const pmGet=()=>{try{return localStorage.getItem(PMK)}catch(e){return'1'}},pmSt=async n=>{try{return(await navigator.permissions.query({name:n})).state}catch(e){return''}};
+async function pmList(){const l=[];if(!PWA||SAMPLE||pmGet())return l;if(DICT&&DICT.ear&&DICT.ask&&!['granted','denied'].includes(await pmSt('microphone')))l.push('mic');if(ntWhy()==='sor')l.push('bil');if(navigator.geolocation&&!yerVar()&&vkTm()!=='s'&&!['granted','denied'].includes(await yerSt()))l.push('yer');return l}
+/* then() goes on when the page is closed, or at once when there is nothing to ask */
+async function pmShow(then){if(PMD||$('#pm9'))return;PMD=1;const l=await pmList();PMD=0;if(!l.length)return then();
+ const e=document.createElement('div');e.id='pm9';e.className='pm9';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');e.setAttribute('aria-labelledby','pmh');e._t=then;e._l=l;
+ e.innerHTML=`<div class="pmi"><div class="onh">${mas('wave','big')}<h1 id="pmh">Sana daha iyi yardımcı olalım</h1><p class="muted">Sana daha iyi hizmet verebilmemiz için şu izinlere ihtiyacımız var.</p></div><div class="grp">${l.map(k=>{const[i,t,h,d]=PMR[k];return`<div class="sr2" data-p="${k}">${stI(i,t)}<span class="tx"><b>${h}</b><small>${d}</small></span><i class="pmc">${ic('check')}</i></div>`}).join('')}</div><p class="muted pmn">İstediğin zaman telefonunun ayarlarından değiştirebilirsin.</p></div><div class="pmb"><button class="btn pri wide" data-act="pmok">Devam</button></div>`;
+ document.body.append(e);usSet('');usNow()}
+function pmOff(){const e=$('#pm9');if(!e)return;try{localStorage.setItem(PMK,'1')}catch(x){}const f=e._t;e.remove();if(f)f()}
+/* all inside one tap: the question for the notifications has to come first, a phone allows it only then */
+async function pmGo(){const e=$('#pm9'),b=e&&$('.btn',e);if(!b||b.disabled)return;b.disabled=true;const done=(k,ok)=>{const r=$(`[data-p=${k}]`,e);if(r&&ok)r.classList.add('ok')},lim=(p,ms)=>Promise.race([p,wait(ms)]).catch(()=>0);
+ if(e._l.includes('bil')){await lim(NAT()?ntAskN():new Promise((a,z)=>{try{const p=Notification.requestPermission(a);if(p&&p.then)p.then(a,z)}catch(x){a()}}),6e4);const ok=!ntWhy();if(ok){S.set.ntf.on=1;touch();save();try{ntReg();ntSave();ntFb(1)}catch(x){}}done('bil',ok)}
+ if(e._l.includes('mic')){const ok=await lim(DICT.ask(),6e4);if(ok===true)arMk=1;done('mic',ok===true)}
+ if(e._l.includes('yer')){const t0=Date.now(),r=await lim(yerBul(),42e3);/* a "no" to the phone's question counts; an answer that comes at once means that it is switched off: then the window of 06a1_vakit.js says so, once */if(r===0&&Date.now()-t0>900)try{localStorage.setItem(YERS,'1')}catch(x){}done('yer',r===1)}
+ if(e.isConnected){await wait(450);pmOff()}}
 
 /* ---------- "Yanlışlarım": what was answered wrong in a lesson, a level exam or a game comes back until it is right ----------
    S.yn: where the question comes from → [day, how it was asked]. The oldest one is asked first; right at the first try takes it off the list.
@@ -6417,20 +6455,28 @@ function yerSet(y){YER=y;try{localStorage.setItem(YERK,JSON.stringify(y))}catch(
 const yerVar=()=>!!YER&&(YER.k||YER.v>0||YER.la!=null);
 /* the name for the place: the nearest province, when one is near */
 function yerAd(){if(!YER||YER.la==null)return'';let b='',m=1.3;for(const[n,a,o]of VIL){const d=Math.hypot(a-YER.la,(o-YER.lo)*.78);if(d<m){m=d;b=n}}return b}
-/* without a place: İstanbul on Turkish time, elsewhere the middle of the time zone */
+
 function vkYer(d){if(YER&&YER.v>0&&VIL[YER.v-1])return VIL[YER.v-1];if(YER&&YER.la!=null)return['',YER.la,YER.lo];const z=-d.getTimezoneOffset()/60;let t='';try{t=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}return z===3&&/Istanbul|Turkey|^$/.test(t)?VIL[33]:['',42,z*15]}
-/* asks the phone where it is. 1 = known now, 0 = not allowed, -1 = not found */
-const yerBul=()=>new Promise(r=>{if(!navigator.geolocation)return r(-1);const h=setTimeout(()=>r(-1),20000);navigator.geolocation.getCurrentPosition(p=>{clearTimeout(h);const q=x=>Math.round(x*10)/10;yerSet({la:q(p.coords.latitude),lo:q(p.coords.longitude),t:Date.now()});r(1)},e=>{clearTimeout(h);r(e.code===1?0:-1)},{enableHighAccuracy:false,timeout:15000,maximumAge:6e5})});
+/* asks the phone where it is. 1 = known now, 0 = not allowed, -1 = not found. An iPhone often says "not found" to the first, rough question although it knows: then once more, exactly and by watching */
+const yerAl=(f,o,ms)=>new Promise(r=>{let id=null,on=1;const g=navigator.geolocation,end=v=>{if(!on)return;on=0;clearTimeout(h);if(id!=null)g.clearWatch(id);r(v)},h=setTimeout(()=>end(-1),ms);
+ try{const n=g[f](p=>{const q=x=>Math.round(x*10)/10;if(on)yerSet({la:q(p.coords.latitude),lo:q(p.coords.longitude),t:Date.now()});end(1)},e=>{if(e.code===1)end(0);else if(f!=='watchPosition')end(-1)},o);if(f==='watchPosition'){id=n;if(!on)g.clearWatch(n)}}catch(e){end(-1)}});
+let YBP=null;const yerBul=()=>YBP||(YBP=(async()=>{if(!navigator.geolocation)return-1;const r=await yerAl('getCurrentPosition',{enableHighAccuracy:false,timeout:9000,maximumAge:864e5},25000);return r===-1?yerAl('watchPosition',{enableHighAccuracy:true,timeout:14000,maximumAge:864e5},15000):r})().finally(()=>{YBP=null}));
+const yerSt=async()=>{try{return(await navigator.permissions.query({name:'geolocation'})).state}catch(e){return''}};
 /* at every opening, in silence where it is allowed for good; where the phone would ask each time only once a week */
-let YRT=0;async function yerTaze(){if(!PWA||!YER||YER.la==null||Date.now()-YRT<18e5)return;YRT=Date.now();let g='';try{g=(await navigator.permissions.query({name:'geolocation'})).state}catch(e){}if(g==='granted'||g!=='denied'&&Date.now()-(YER.t||0)>6048e5)yerBul()}
-/* asked for when the app is entered and the place is not known: where it is allowed already nothing is asked, otherwise once a day */
-let YSR=0;async function yerSor(){if(!PWA||YSR||yerVar()||vkTm()==='s'||!S.onb||CUR!=='home')return;YSR=1;let g='';try{g=(await navigator.permissions.query({name:'geolocation'})).state}catch(e){}if(g==='granted'){yerBul();return}
- let d='';try{d=localStorage.getItem('tilo-yersor')}catch(e){}if(d===String(DAY()))return;if(CUR!=='home'||$('#yer9')||!navigator.geolocation){YSR=0;return}try{localStorage.setItem('tilo-yersor',String(DAY()))}catch(e){}
+let YRT=0;async function yerTaze(){if(!PWA||!YER||YER.la==null||Date.now()-YRT<18e5)return;YRT=Date.now();const g=await yerSt();if(g==='granted'||g!=='denied'&&Date.now()-(YER.t||0)>6048e5)yerBul()}
+/* The place is not known: the phone itself is asked, without a word of ours. Our window comes only when the place is switched off, once; whoever leaves it off gets the lights by the clock (VKO).
+   Who has just said no to the phone's own question (that takes a while) is not asked a second time */
+let YSR=0;const YERS='tilo-yersor2',yerDe=()=>{try{return localStorage.getItem(YERS)}catch(e){return'1'}};
+async function yerSor(){if(!PWA||PMD||$('#pm9'))return;if(S.onb&&CUR==='home'&&!pmGet()){for(let i=0;$('#boot,#bdg,#qsg,#flx')||!$('#sheet').hidden;i++){if(i>80||CUR!=='home')return;await wait(400)}if(CUR!=='home'||pmGet())return;return void pmShow(()=>{try{localStorage.setItem(PMK,'1')}catch(e){}yerSor();celebrate()})}
+ if(YSR||yerVar()||vkTm()==='s'||!S.onb||CUR!=='home'||!navigator.geolocation)return;YSR=1;const g=await yerSt();if(yerDe()&&g!=='granted')return;const t0=Date.now(),r=g==='denied'?0:await yerBul();if(r!==0||yerVar()||yerDe())return;
+ if(g==='prompt'&&Date.now()-t0>900){try{localStorage.setItem(YERS,'1')}catch(e){}return}
+ for(let i=0;homeBusy()||CUR!=='home';i++){if(i>60){YSR=0;return}await wait(1000)}if($('#yer9'))return;try{localStorage.setItem(YERS,'1')}catch(e){}
  const e=document.createElement('div');e.id='yer9';e.className='yer9';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');e.setAttribute('aria-labelledby','yerh');
- e.innerHTML=`<div><h2 id="yerh">Konumunuzu açın</h2><p class="muted" id="yerr" role="status">Ders kartı bulunduğunuz yerdeki saate göre değişir. Konumunuz yalnızca telefonunuzda kalır.</p><button class="btn pri wide" data-act="yerac">Konumu aç</button><button class="ink" data-act="yerkap">Şimdi değil</button></div>`;document.body.append(e)}
+ e.innerHTML=`<div><h2 id="yerh">Konumun kapalı</h2><p class="muted" id="yerr" role="status">Açarsan ders kartındaki manzara bulunduğun yerdeki vakte göre değişir. Açmazsan saate göre değişir. Konumun yalnızca telefonunda kalır.</p><button class="btn pri wide" data-act="yerac">Konumu aç</button><button class="ink" data-act="yerkap">Şimdi değil</button></div>`;document.body.append(e)}
 const yerKap=()=>{const d=$('#yer9');if(d)d.remove()};
-const yerYok=r=>r===0?'Konum kapalı. Telefonunuzun ayarlarından TiloTalk için konumu açın.':'Konumunuz bulunamadı. Biraz sonra yeniden deneyin.';
-async function yerAc(){const b=$('#yer9 .btn'),e=$('#yerr');if(!b||b.disabled)return;b.disabled=true;b.textContent='Bulunuyor…';const r=await yerBul();if(r===1)return yerKap();if(!b.isConnected)return;b.disabled=false;b.textContent='Yeniden dene';e.textContent=yerYok(r)}
+const YERN=/iPhone|iPad|Macintosh/.test(navigator.userAgent)?'Telefon buna izin vermiyor. Açmak için: Ayarlar > Gizlilik ve Güvenlik > Konum Servisleri > Safari Web Siteleri > “Uygulamayı Kullanırken”. Sonra uygulamayı kapatıp aç.':'Telefon buna izin vermiyor. Açmak için telefonunun ayarlarından TiloTalk’a (ya da tarayıcına) konum izni ver.';
+/* allowed but not found just now: no fault of the learner, nothing to do; it is looked for again at the next opening */
+async function yerAc(){const b=$('#yer9 .btn'),e=$('#yerr');if(!b||b.disabled)return;b.disabled=true;b.textContent='Bulunuyor…';const r=await yerBul();if(!b.isConnected)return;if(r!==0){yerKap();if(r<0)toast('Konum şu an alınamadı. Kart şimdilik saate göre değişecek');return}b.disabled=false;b.textContent='Yeniden dene';e.textContent=YERN}
 /* minutes after midnight, on the clock of the phone: imsak, güneş, öğle, ikindi, akşam, yatsı */
 function vkler(d,yer){const[,la,lo]=yer,R=Math.PI/180,sn=x=>Math.sin(x*R),cs=x=>Math.cos(x*R),z=-d.getTimezoneOffset()/60;
  const D=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),12)/864e5-10957.5-lo/360,g=357.529+.98560028*D,q=280.459+.98564736*D,L=q+1.915*sn(g)+.02*sn(2*g),e=23.439-.00000036*D;
@@ -6439,9 +6485,10 @@ function vkler(d,yer){const[,la,lo]=yer,R=Math.PI/180,sn=x=>Math.sin(x*R),cs=x=>
  /* where the sky does not get dark in summer, a seventh of the night takes the place of the angle */
  const h=s==null?6:s,n=(24-2*h)/7,f=ha(-18),y=ha(-17),as=ha(Math.atan(1/(1+Math.tan(Math.abs(la-dec)*R)))/R),m=x=>Math.round(x*60);
  return[m(no-(f==null?h+n:f))-2,m(no-h)-6,m(no)+5,m(no+(as==null?h*.6:as))+4,m(no+h)+7,m(no+(y==null?h+n:y))+1].map((x,i)=>i===0?x-(x<0?-1440:0):x)}
+/* no place known: by the clock. Sabah 8, öğle 13, ikindi 16, akşam 18, gece 20 */const VKO=[480,500,780,960,1080,1200],vkVar=()=>!!YER&&(YER.v>0||YER.la!=null);
 const VKW=[['1','Göl terası'],['2','Ağaç evi'],['3','Kasaba meydanı'],['s','Sade']],vkTm=()=>S&&S.set&&VKW.some(x=>x[0]===S.set.ort)?S.set.ort:YER&&YER.k?'s':'1';
 /* [the time now, the one that follows, how far it has come up: 0–1] */
-function vkBl(d=new Date()){const v=vkler(d,vkYer(d)),t=d.getHours()*60+d.getMinutes(),n=v[5]>=1440&&t<v[5]-1440?4:t>=v[5]||t<v[0]?5:t>=v[4]?4:t>=v[3]?3:t>=v[2]?2:1;let e=v[[0,2,3,4,5,0][n]];if(n===5&&t>=e||n===4&&t<v[4]&&e<1440)e+=1440;if(n===4&&t<v[4]&&e>=1440)e-=1440;
+function vkBl(d=new Date()){const v=vkVar()?vkler(d,vkYer(d)):VKO,t=d.getHours()*60+d.getMinutes(),n=v[5]>=1440&&t<v[5]-1440?4:t>=v[5]||t<v[0]?5:t>=v[4]?4:t>=v[3]?3:t>=v[2]?2:1;let e=v[[0,2,3,4,5,0][n]];if(n===5&&t>=e||n===4&&t<v[4]&&e<1440)e+=1440;if(n===4&&t<v[4]&&e>=1440)e-=1440;
  const x=1-(e-t)/45,f=x>0?x*x*(3-2*x):0;return[n,n%5+1,Math.round(f*100)/100]}
 const vkNow=()=>vkTm()==='s'?0:vkBl()[0];
 let VKN='',VKL=null,VKH=0;const VKI={};
@@ -6593,7 +6640,7 @@ setInterval(hfSec,1000);
 const hfMin=s=>{const m=Math.round(s/60);return s&&s<60?`${s} sn`:m<60?`${m} dk`:`${Math.floor(m/60)} sa${m%60?` ${m%60} dk`:''}`};
 let HFT=0;const hfDue=()=>S&&S.onb&&DAY()-weekStart()===6&&S.ui.hfd!==DAY();
 /* something is on the screen or in the hand: the window waits */
-const homeBusy=()=>document.hidden||!!$('#boot,#bdg,#qsg,#thi,#yer9')||!$('#sheet').hidden||S.achq.length>0||!!PGR||!!PGT||!!LHM||!!LHD||!!LVO||Date.now()-HFU<1500;
+const homeBusy=()=>document.hidden||!!$('#boot,#bdg,#qsg,#thi,#yer9,#pm9,#flx')||!$('#sheet').hidden||S.achq.length>0||!!PGR||!!PGT||!!LHM||!!LHD||!!LVO||Date.now()-HFU<1500;
 function hfSoon(ms){clearTimeout(HFT);if(CUR!=='home'||!hfDue())return;HFT=setTimeout(()=>{if(CUR!=='home'||!hfDue())return;if(homeBusy())return hfSoon(2000);const z=hfSum();S.ui.hfd=DAY();touch();save();if(z.d||z.k||z.p||z.g)hfSheet(z)},ms||5000)}
 const CLD='<svg class="hfc" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path class="c1" d="M0 90V52c14-20 40-20 52-6 10-26 50-30 66-6 14-18 44-16 54 4 16-24 56-24 70 0 12-16 38-16 50 2 14-24 52-24 66 0 12-12 32-10 42 4v40z"/><path class="c2" d="M0 90V70c18-16 38-12 48 0 14-22 52-22 66-2 16-16 42-14 52 2 18-22 56-20 68 0 14-16 42-14 52 0 16-20 50-20 64 0 14-12 36-10 50 4v16z"/></svg>';
 function hfSheet(z){SH=null;const lg=need('lig')?['Pro’da','lig']:gtOff('lig')?[`Level ${GTL.lig}’${lvEk(GTL.lig)}`,'lig açılır']:(()=>{const x=lgLines(board());return[x.rk+'. sıra',tierName(x.t)]})(),
@@ -6705,7 +6752,7 @@ function hiTx(){const n=(S.prof.name||'').trim(),h=new Date().getHours(),c=n?', 
  return[(h<5?'Merhaba':h<12?'Günaydın':h<18?'İyi günler':'İyi akşamlar')+c+'!',l[S.ui.thk]]}
 /* ms: how long to wait. What stands in front (a badge, a window, the quests) comes first */
 function tiloHi(ms){clearTimeout(THN);let n=0;const go=()=>{if(!S||!S.onb||CUR!=='home')return;
-  const t=$('.pgs.on .htilo')||$('.htilo');if(!t||document.hidden||$('#boot')||$('#bdg,#flx')||$('#qsg')||S.achq.length||!$('#sheet').hidden||PGR||LHM||HTD||hiMv()||scTop()>4){if(++n<40)THN=setTimeout(go,900);return}
+  const t=$('.pgs.on .htilo')||$('.htilo');if(!t||document.hidden||$('#boot,#pm9')||$('#bdg,#flx')||$('#qsg')||S.achq.length||!$('#sheet').hidden||PGR||LHM||HTD||hiMv()||scTop()>4){if(++n<40)THN=setTimeout(go,900);return}
   hiShow(t)};THN=setTimeout(go,ms)}
 /* x: a sentence from hiNext; without it the words of the opening */
 /* nothing comes up while a finger is on the glass or the cards are still on their way */
@@ -7710,8 +7757,8 @@ function arPaint(){const o=ARA,e=$('.arV.on');if(!o||!e)return;e.className=`arV 
 /* when he began to say the line, and the line: for the mouth (08f_ara2.js) */
 let ARF0=0,ARF1='';
 /* Tilo says something; when the voice is over it is the learner's turn. The clock below is for phones that do not report the end, or have no voice */
-function arTilo(en,tr,quiet){const o=ARA;if(!o)return;clearTimeout(ART0);clearTimeout(ARSI);if(!quiet){o.l.push([1,en,tr]);o.sb=!hasAudio()||QT||o.tr?1:0}o.st='t';o.rc=0;o.nh=0;ARH='';ARV=0;ARF1=en;arMicOff();arPaint();
- const n=o.l.length,au=hasAudio()&&!QT;if(au){SLO=quiet?2:arHz()>1.05?3:0;o.vq=o.vw=0;o.ai===1?synth(en,1):o.ai!==1&&(o.ai===2||VX.st===2)&&(!tilRec(en)||VX.st===2&&arHz()>1.05)||SP.clip.has(vxK(vxCut(en)[0]))?arVox(o,en,quiet):speakT(en,1)}const t0=Date.now(),mx=en.length*150+5000,ck=()=>{if(ARA!==o||o.st!=='t'||o.l.length!==n)return;const q=Date.now()-t0;if(!au||q>mx&&!o.vw&&!o.vq||!ARV&&!o.vw&&!o.vq&&q>3500)return arTurn();ART0=setTimeout(ck,400)};ART0=setTimeout(ck,au?1500:Math.min(6000,1200+en.length*45))}
+function arTilo(en,tr,quiet){const o=ARA;if(!o)return;clearTimeout(ART0);clearTimeout(ARSI);if(!quiet&&o.ai!==2)[en,tr]=arSee(en,tr);if(!quiet){o.l.push([1,en,tr]);o.sb=!hasAudio()||QT||o.tr?1:0}o.st='t';o.rc=0;o.nh=0;ARH='';ARV=0;ARF1=en;arMicOff();arPaint();
+ const n=o.l.length,au=hasAudio()&&!QT;if(au){SLO=quiet?2:0;o.vq=o.vw=0;o.ai===1?synth(en,1):o.ai!==1&&(o.ai===2||VX.st===2)&&!tilRec(en)||SP.clip.has(vxK(vxCut(en)[0]))?arVox(o,en,quiet):speakT(en,1)}const t0=Date.now(),mx=en.length*150+5000,ck=()=>{if(ARA!==o||o.st!=='t'||o.l.length!==n)return;const q=Date.now()-t0;if(!au||q>mx&&!o.vw&&!o.vq||!ARV&&!o.vw&&!o.vq&&q>3500)return arTurn();ART0=setTimeout(ck,400)};ART0=setTimeout(ck,au?1500:Math.min(6000,1200+en.length*45))}
 /* from spkFx: a voice begins or ends */
 function arVoice(on){const o=ARA;if(!o||CUR!=='arama'||o.st!=='t')return;if(on){if(!ARV)ARF0=Date.now();const p=!ARV;ARV=1;if(p)arPaint();return}if(ARV){ARV=0;if(o.vq){if(o.vn)o.vn();return}setTimeout(()=>{if(ARA===o&&o.st==='t'&&!ARV)arTurn()},60)}}
 function arTurn(){const o=ARA;if(!o)return;clearTimeout(ART0);if(o.bye)return arEnd();o.st=o.ask?'ask':'me';o.rc=0;arPaint();arHush();if(!document.hidden&&o.st==='me')buzz(10)}
@@ -8590,7 +8637,7 @@ async function tnAsk(q,ms=26000){const c=new AbortController(),t=setTimeout(()=>
 function tnLive(q,o){const c=new AbortController(),R={en:'',tr:''};let k=tnG().k,okM,noM,okE,noE,T=0;if(!k)tnP({k:k=Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)});
  const L={R,me:new Promise((a,b)=>{okM=a;noM=b}),en:new Promise((a,b)=>{okE=a;noE=b}),stop:()=>c.abort()},no=e=>{clearTimeout(T);noM(e);noE(e)},tm=ms=>{clearTimeout(T);T=setTimeout(()=>{no({code:'timeout'});c.abort()},ms)};L.me.catch(()=>{});L.en.catch(()=>{});
  const got=x=>{if(x.hata){if(['dolu','sinir'].includes(x.hata))TNF=tnDay();throw{code:x.hata}}if(x.me!=null&&(x.me||!x.en)){okM(x.me);tm(8000);if(!x.me)return okE(null)}
-  if(x.p&&VX.st===2&&x.p.length>13&&arMask(x.p)===x.p&&vxCut(x.p).length===1&&!tilRec(x.p))vxClip(x.p);if(x.en){Object.assign(R,x);clearTimeout(T);okM(q.me||'');okE(R)}if(!x.en&&x.tr!=null)Object.assign(R,x);if(x.tr!=null)tnRest(o,R)};
+  if(x.p)x.p=tnSee(x.p);if(x.en)x.en=tnSee(x.en);if(x.p&&VX.st===2&&x.p.length>13&&arMask(x.p)===x.p&&vxCut(x.p).length===1&&!tilRec(x.p))vxClip(x.p);if(x.en){Object.assign(R,x);clearTimeout(T);okM(q.me||'');okE(R)}if(!x.en&&x.tr!=null)Object.assign(R,x);if(x.tr!=null)tnRest(o,R)};
  tm(q.ses?12000:9000);(async()=>{const r=await fetch(TNU+'/konus',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kim:k,v:2,...tanQ(),...q}),signal:c.signal,credentials:'omit',referrerPolicy:'no-referrer'}),d=new TextDecoder();let b='';
   if(!r.body||!r.body.getReader)for(const l of(await r.text()).split('\n'))l.trim()&&got(JSON.parse(l));else{const g=r.body.getReader();for(;;){const{done,value}=await g.read();if(done)break;b+=d.decode(value,{stream:true});let i;while((i=b.indexOf('\n'))>=0){const l=b.slice(0,i).trim();b=b.slice(i+1);if(l)got(JSON.parse(l))}}if(b.trim())got(JSON.parse(b))}no({code:'empty'})})().catch(no);return L}
 /* what comes afterwards finds its place in the talk */
@@ -8617,17 +8664,24 @@ function tnSend(o,nix,old){const m=MIC,end=o.n+1>=o.nx;o.ts=Date.now();
 /* a correction that belongs to another sentence is not shown */
 const arFx=(f,me,z=.4)=>{f=f||'';const a=arToks(f),b=new Set(arToks(me));return a.length&&a.filter(w=>b.has(w)).length>=a.length*z?f:''};
 /* The answer is late: like anybody who thinks, he says a word or two first. Made while the learner speaks, so it is there at once; the answer waits until he has said it */
-const TNFL=[['Oh, I see.','Okay, I see.'],['Hmm, let me think.','Well, let me think.']],tnFlM=o=>{if(VX.st===2)TNFL.forEach(x=>vxClip(x[((o.fi|0)+1)%2]))};
+const TNFL=[['Oh, okay.','Right, got it.','Mm, I hear you.','Okay, I understand.','Ah, good to know.','Oh, really?','Got it, thanks.','Okay, I’m with you.','Ah, now I get it.','Right, I follow you.'],['Hmm, let me think.','Well, let me think.','Hmm, one second.','Okay, let me see.','Well, how do I say this?','Hmm, good one.']];
+/* another one every time, and another beginning in every call */
+const TNFI=TNFL.map(l=>Math.floor(Math.random()*l.length)),tnFlN=k=>TNFL[k][TNFI[k]%TNFL[k].length],tnFlM=()=>{if(VX.st===2)TNFL.forEach((x,k)=>vxClip(tnFlN(k)))};
+/* "I see." at the beginning of an answer again and again: left out, the rest says it better */
+const tnSee=t=>{const x=String(t).replace(/^\s*(?:(?:oh|ah|okay|ok|hmm|well|right|yes|yeah),?\s+)?I see(?:[.!…]+|,)\s+(?=\S)/i,'');return x===t?t:x.charAt(0).toUpperCase()+x.slice(1)};
+/* the same for the talks without the server: always other words */
+const ARSE=['Okay, I understand.|Tamam, anladım.','Right, got it.|Peki, anladım.','Ah, now I get it.|Ha, şimdi anladım.','Oh, okay.|Ha, tamam.','Okay, I’m with you.|Tamam, seni takip ediyorum.','That makes sense.|Mantıklı.'];let ARSN=Math.floor(Math.random()*6);
+function arSee(en,tr){if(VX.st!==2||!/^I see[.!] /.test(en))return[en,tr];const[a,b]=ARSE[ARSN++%ARSE.length].split('|');return[en.replace(/^I see[.!]/,a),(tr||'').replace(/^(Anlıyorum|Anladım)[.!]/,b)]}
 async function tnFil(o,lm,w){let r=null;await Promise.race([w.then(x=>{r=x}),wait(Math.max(300,2000-(Date.now()-(o.ts||0))))]);if(r)return r;const live=()=>ARA===o&&o.st==='w';
- if(VX.st===2&&live()&&!QT&&hasAudio()){const c=SP.clip.get(vxK(TNFL[/\?$/.test(lm?lm[1]:'')?1:0][(o.fi=(o.fi|0)+1)%2]));if(c){const tok=VCT=++spTok;mediaSession();spStop();stopTTS();ARV=1;await spCtx(c,tok).catch(()=>{});await wait(Math.max(0,c.dur*1000-60));if(live())ARV=0;await w;await wait(120)}}return w}
+ if(VX.st===2&&live()&&!QT&&hasAudio()){const k=/\?$/.test(lm?lm[1]:'')?1:0,c=SP.clip.get(vxK(tnFlN(k)));if(c){TNFI[k]++;const tok=VCT=++spTok;mediaSession();spStop();stopTTS();ARV=1;await spCtx(c,tok).catch(()=>{});await wait(Math.max(0,c.dur*1000-60));if(live())ARV=0;await w;await wait(120)}}return w}
 async function tnNext(o,more){const lm=o.l[o.l.length-1],L=o.rdy;o.rdy=null;const w=(L||tnLive({lv:o.lv,yer:o.pl,gec:o.l.slice(-20).map(x=>[x[0],x[1]]),is:more?'devam':o.n>=o.nx?'son':''},o).en),r=await(more?w:tnFil(o,lm,w));if(!r.en||arMask(r.en)!==r.en)throw{code:'empty'};if(r.end==null&&!more)r.end=o.n>=o.nx;
  /* the rest may be here already, or it comes while he speaks */if(lm&&!lm[0]){r.lm=lm;if(r.tr||r.sev)tnRest(o,r)}
  return{en:r.en,tr:r.tr,bye:r.bye,ask:!!r.end&&!r.bye,fl:{happy:'mutlu',curious:'merak',surprised:'saskin',sad:'uzgun',serious:'ciddi',proud:'mutlu'}[r.mood]||''}}
 /* ----- his voice, made on the phone. VX.st: 0 not open, 1 opening, 2 ready, 3 does not run here ----- */
 const VX={w:null,st:0,p:-1,k:0,q:new Map(),op:null,a:5};
-function vxW(){if(VX.w)return VX.w;const w=VX.w=new Worker('k1/ses3.js');w.onmessage=e=>{const m=e.data;if(m.t==='yuk'){VX.p=m.p;const b=$('#tnp');if(b)b.textContent='%'+m.p}else if(m.t==='indi'){VX.p=-1;tnP({d:1});vxOff();if(CUR==='ara')refreshView()}else if(m.t==='hazir'||m.t==='kotu'&&m.w==='ac'){if(VX.op)VX.op(m)}else if(m.t==='kotu'){VX.p=-1;vxOff()}else if(m.t==='ses'){const f=VX.q.get(m.k);VX.q.delete(m.k);if(f)f(m)}};w.onerror=()=>{if(VX.op)VX.op({t:'kotu'});VX.q.forEach(f=>f({}));VX.q.clear();VX.p=-1;VX.w=null;VX.st=0};return w}
+function vxW(){if(VX.w)return VX.w;const w=VX.w=new Worker('k1/ses3.js');w.onmessage=e=>{const m=e.data;if(m.t==='yuk'){VX.p=m.p;const b=$('#tnp');if(b)b.textContent='%'+m.p}else if(m.t==='indi'){VX.p=-1;tnP({d:1});vxOff();if(CUR==='ara')refreshView()}else if(m.t==='hazir'||m.t==='kotu'&&m.w==='ac'){if(VX.op)VX.op(m)}else if(m.t==='kotu'){VX.p=-1;vxOff()}else if(m.t==='ses'){const f=VX.q.get(m.k);VX.q.delete(m.k);if(f)f(m)}};w.onerror=()=>{if(VX.op)VX.op({t:'kotu'});VX.w=null;vxClr();VX.q.forEach(f=>f({}));VX.q.clear();VX.p=-1;VX.st=0};return w}
 /* while the voice is still being fetched (VX.p) the end of a call leaves the worker alone */
-function vxOff(){if(VX.p>=0){VX.st=VX.st===3?3:0;return}if(VX.w)VX.w.terminate();VX.w=null;VX.st=VX.st===3?3:0;VX.op=null;VX.q.forEach(f=>f({}));VX.q.clear();tnP({o:0})}
+function vxOff(){if(VX.p>=0){VX.st=VX.st===3?3:0;return}if(VX.w)VX.w.terminate();VX.w=null;vxClr();VX.st=VX.st===3?3:0;VX.op=null;VX.q.forEach(f=>f({}));VX.q.clear();tnP({o:0})}
 const vxHas=()=>tnG().d===1&&(tnG().b|0)<2;
 /* comes by itself some time after the app was opened, whether or not somebody has said yes to the server already: with the yes everything is there */
 const vxMay=()=>tnCan()&&S.prof.age>=18&&S.onb&&!arNo()&&S.sn.az!==0;
@@ -8638,21 +8692,27 @@ function vxGet(){if(!vxMay()||vxHas()||(tnG().b|0)>1||VX.p>=0||ARA||navigator.on
 /* opened while the phone rings. o:1 stays behind when the phone could not carry it and closed the app: after the second time it is never tried again */
 function vxOpen(){const g=tnG();if(g.o===1)tnP({b:(g.b|0)+1,o:0});if(!vxHas()){VX.st=3;return}if(VX.st===3)VX.st=0;if(VX.st)return;VX.st=1;tnP({o:1});new Promise(ok=>{VX.op=ok;vxW().postMessage({t:'ac'})}).then(m=>{VX.op=null;if(m.t==='hazir'&&m.ms<7000){VX.st=2;VX.a=m.ms<500?8:5}else{tnP(m.t==='hazir'?{b:2}:{d:0,b:(tnG().b|0)+1});VX.st=3;vxOff()}})}
 document.addEventListener('visibilitychange',()=>{if(VX.st)tnP({o:document.hidden?0:1})});
-/* how fast he speaks depends on the level: ARHZ is how much longer a sentence takes than usual. The voice itself is made slower or quicker, nothing is stretched afterwards, so it stays clear.
-   ARGP: the rest between two sentences in ms. Said once more on request: slower still */
-const ARHZ={A1:1.3,A2:1.2,B1:1.02,B2:1,C1:.93,C2:.9},ARGP={A1:430,A2:300,B1:150,B2:110,C1:80,C2:70},arHz=sl=>+((ARA&&ARHZ[ARA.lv]||1)*(sl?1.15:1)).toFixed(2),vxK=(s,h=arHz())=>'V'+h+s;
-/* one sentence → a clip like the recorded ones */
-/* asked for twice while it is still being made: made once */const VXM=new Map();
-function vxClip(s,z=arHz()){const key=vxK(s,z),h=SP.clip.get(key);if(h)return Promise.resolve(lru(SP.clip,key,h,60));if(VXM.has(key))return VXM.get(key);const p=new Promise(ok=>{const k=++VX.k;VX.q.set(k,m=>{if(!m.x||!m.x.length)return ok(null);const b=new AudioBuffer({length:m.x.length,sampleRate:m.sr,numberOfChannels:1});b.getChannelData(0).set(m.x);ok(lru(SP.clip,key,{b,off:0,dur:m.x.length/m.sr,r:1},60))});vxW().postMessage({t:'soy',k,s,a:VX.a,h:z})});VXM.set(key,p);p.then(()=>VXM.delete(key),()=>VXM.delete(key));return p}
+/* the same natural speed at every level: a voice that is made slower than it wants to be gets rough (A1 and A2 had 1.3 and 1.2 until v108). VXG: the rest between two sentences in ms */
+const VXG=130,vxK=s=>'V'+s;
+/* one sentence → a clip like the recorded ones. The voice makes one at a time; what waits stands in VXL, so that what is to be said now can go first. Asked for twice: made once */
+const VXM=new Map();let VXL=[],VXB=0,VXR=.6;
+function vxClip(s){const key=vxK(s),h=SP.clip.get(key);if(h)return Promise.resolve(lru(SP.clip,key,h,60));const w=VXM.get(key);if(w)return w.p;const j={s,key};j.p=new Promise(ok=>{j.ok=ok});VXM.set(key,j);VXL.push(j);vxRun();return j.p}
+function vxRun(){if(VXB||!VXL.length)return;const j=VXL.shift(),k=++VX.k,t0=Date.now();VXB=k;VX.q.set(k,m=>{if(VXB===k)VXB=0;VXM.delete(j.key);let c=null;if(m.x&&m.x.length){const d=m.x.length/m.sr,b=new AudioBuffer({length:m.x.length,sampleRate:m.sr,numberOfChannels:1});b.getChannelData(0).set(m.x);VXR=VXR*.6+(Date.now()-t0)/1000/d*.4;c=lru(SP.clip,j.key,{b,off:0,dur:d,r:1},60)}j.ok(c);if(VX.w)vxRun()});vxW().postMessage({t:'soy',k,s:j.s,a:VX.a,h:1})}
+/* these are said now: first in the row. What was only made on trial and is not needed any more is dropped */
+function vxNow(l){const p=l.map(vxClip),k=new Set(l.map(vxK)),a=VXL.filter(j=>k.has(j.key));VXL.forEach(j=>{if(!k.has(j.key)){VXM.delete(j.key);j.ok(null)}});VXL=a;return p}
+const vxClr=()=>{VXL.forEach(j=>j.ok(null));VXL=[];VXM.clear();VXB=0};
+/* once more and slower, on request: the finished sentence is drawn out, as in the lessons */
+function vxSlow(x){const d=spStretch(x.b.getChannelData(0),.8,x.b.sampleRate),b=new AudioBuffer({length:d.length,sampleRate:x.b.sampleRate,numberOfChannels:1});b.getChannelData(0).set(d);return{b,off:0,dur:d.length/x.b.sampleRate,r:1}}
 /* sentence after sentence: the first is heard while the next one is being made. Very short ones go together with their neighbour */
 function vxCut(t){const p=t.match(/[^.!?…]+[.!?…]+["”’)]*\s*|[^.!?…]+$/g)||[t],o=[];for(const x of p){const l=o.length-1;if(l>=0&&(o[l].length<14||x.trim().length<8))o[l]+=x;else o.push(x)}return o.map(x=>x.trim()).filter(Boolean)}
 async function arVox(o,t,slow){const tok=VCT=++spTok,n=o.l.length,live=()=>ARA===o&&o.st==='t'&&tok===spTok&&o.l.length===n;mediaSession();spStop();stopTTS();o.vq=1;o.vw=1;SLO=0;arPaint();let nx=0;
  /* his own voice is not here yet or does not run on this phone: the phone reads what is left, a little higher. He goes on answering what was said */
  const bad=()=>{if(!live())return;o.vq=o.vw=0;clearTimeout(ART0);const x=vxCut(t).slice(nx).join(' ')||t;if(!DEVOK){o.sb=1;arPaint();ART0=setTimeout(()=>{if(live())arTurn()},1500+x.length*55);return}
-  ARV=0;arPaint();SLO=slow?2:arHz()>1.05?3:0;synth(x,1);const t0=Date.now(),ck=()=>{if(ARA!==o||o.st!=='t'||o.l.length!==n)return;const q=Date.now()-t0;if(q>x.length*150+5000||!ARV&&q>3500)return arTurn();ART0=setTimeout(ck,400)};ART0=setTimeout(ck,1500)};
+  ARV=0;arPaint();SLO=slow?2:0;synth(x,1);const t0=Date.now(),ck=()=>{if(ARA!==o||o.st!=='t'||o.l.length!==n)return;const q=Date.now()-t0;if(q>x.length*150+5000||!ARV&&q>3500)return arTurn();ART0=setTimeout(ck,400)};ART0=setTimeout(ck,1500)};
  for(let i=0;VX.st===1&&i<100;i++){await wait(120);if(!live())return}if(VX.st!==2)return bad();
- const z=arHz(slow),c=vxCut(t).map(s=>vxClip(s,z));for(let i=0;i<c.length;i++){nx=i;let x=await Promise.race([c[i],wait(25000)]);if(!live())return;if(!x)return bad();
-  o.vq=i<c.length-1?1:0;o.vw=0;const done=new Promise(ok=>{o.vn=ok});if(!await spCtx(x,tok)&&live()&&!await spEl(x,tok)&&live())return bad();if(o.vq){await Promise.race([done,wait(x.dur*1000+1500)]);if(!live())return;await wait((ARGP[o.lv]||110)*(slow?1.4:1))}}}
+ const g=vxCut(t),c=vxNow(g);for(let i=0;i<c.length;i++){nx=i;let x=await Promise.race([c[i],wait(25000)]);if(!live())return;if(!x)return bad();if(slow)x=vxSlow(x);
+  /* the next sentence takes longer than this one lasts: a moment later, but then without a hole in the middle */if(i<c.length-1){const w=g[i+1].length*.07*VXR-x.dur;if(w>.15){await Promise.race([c[i+1],wait(Math.min(1.4,w)*1000)]);if(!live())return}}
+  o.vq=i<c.length-1?1:0;o.vw=0;const done=new Promise(ok=>{o.vn=ok});if(!await spCtx(x,tok)&&live()&&!await spEl(x,tok)&&live())return bad();if(o.vq){await Promise.race([done,wait(x.dur*1000+1500)]);if(!live())return;await wait(slow?320:VXG)}}}
 /* the first words, made for this learner while the phone rings; the ready ones are there in any case */
 function tnHi(o){const g=tanG();tnAsk({lv:o.lv,yer:o.pl,gec:[],is:'basla',ara:g.d?Math.max(0,dayNo()-g.d):-1,dk:S.sn.arz?Math.max(0,Math.round((Date.now()-S.sn.arz)/6e4)):-1,son:(S.sn.arl||[]).slice(-5),saat:new Date().getHours()},9000).then(r=>{if(ARA===o&&o.st==='call'&&r.en&&arMask(r.en)===r.en){o.hz={en:r.en,tr:r.tr};S.sn.arl=[...(S.sn.arl||[]),r.en.slice(0,120)].slice(-6);touch()}}).catch(()=>{})}
 /* ----- what Tilo knows about the learner: on this phone only. {f: [[English, Turkish]], lv: the level he speaks on, d: day of the last talk} ----- */
@@ -8689,11 +8749,11 @@ const arMeL=o=>[...o.l].reverse().find(x=>!x[0]);
 const tanRow=()=>{const n=tanG().f.length;return n?`<button class="arhr tanr" data-act="tan">${stI('heart','t-ok')}<span class="grow"><b>Tilo’nun aldığı notlar</b><small>${n} not · yalnızca bu ${PWA?'telefonda':'cihazda'}</small></span>${ic('next')}</button>`:''};
 function tanSheet(){const f=tanG().f;if(!f.length){closeSheet();return refreshView()}SH=null;sheet(`${shX()}<h2 class="tnt">Tilo seni tanıyor</h2><div class="tanl">${f.map((x,i)=>`<div><span>${esc(x[1]||x[0])}</span><button data-act="tansil" data-i="${i}" aria-label="Bu notu sil">${ic('trash')}</button></div>`).reverse().join('')}</div><div class="btns"><button class="btn soft wide" data-act="tanyok">Hepsini unut</button></div>`,'tns')}
 /* ----- consent ----- */
-function tnSheet(f){SH=null;const a=S.prof.age;sheet(`${shX()}<div class="tnh">${mas('wave')}</div><h2 class="tnt">${S.sn.az===1?'Tilo artık ilerlemeni de bilecek':'Tilo artık her şeyi konuşabiliyor'}</h2><p class="tnx">${S.sn.az===1?'Okuduğun kitapları, oyunlarını, ligdeki yerini konuşabilir, sana göre öneri verebilir. Bunun için bu bilgiler de internete gider.':'Aklına ne gelirse sor, Türkçe karıştırsan da anlar. Bunun için konuşurken söylediklerin internete gider.'}</p>
- <ul class="tnl"><li>Sesin ve son cümlelerin, cevap yazılsın diye Cloudflare’ın yurt dışındaki sunucularına gönderilir.</li><li>Seni tanıması için adın ve ona anlattığın küçük şeyler (hobin, evcil hayvanın gibi) bu telefonda not edilir, cevapla birlikte gönderilir. İstediğin an silebilirsin.</li><li>Sana göre konuşabilmesi için uygulamadaki durumun da gönderilir: seviyen, XP’n, serin, okuduğun kitaplar, oyunların, lig sıran, tekrar edeceğin kelimeler.</li><li>Orada hiçbiri saklanmaz. Konuşmanın yazısı ve notlar yalnızca bu telefonda durur.</li><li>Cevapları ve sesi yapay zekâ üretir, yanılabilir.</li></ul>
+function tnSheet(f){SH=null;const a=S.prof.age;sheet(`${shX()}<div class="tnh">${mas('wave')}</div><h2 class="tnt">${S.sn.az===1?'Tilo artık ilerlemeni de bilecek':'Tilo artık her şeyi konuşabiliyor'}</h2><p class="tnx">${S.sn.az===1?'Okuduğun kitapları, oyunlarını, ligdeki yerini konuşabilir, sana göre öneri verebilir.':'Aklına ne gelirse sor, Türkçe karıştırsan da anlar.'} Sana daha iyi cevap verebilmesi için şu bilgilere ihtiyacı var:</p>
+ <ul class="tnl"><li><b>Sesin ve son cümlelerin:</b> seni anlayıp cevap verebilsin diye.</li><li><b>Adın ve ona anlattıkların:</b> hobin, evcil hayvanın gibi şeyleri hatırlasın diye. İstediğin an silebilirsin.</li><li><b>Uygulamadaki durumun:</b> seviyen, XP’n, serin, kitapların, oyunların, lig sıran ve tekrar kelimelerin; sana göre konuşsun diye.</li><li>Bunlar yalnızca konuşurken internetteki sunucuda işlenir, orada saklanmaz. Cevapları yapay zekâ üretir, yanılabilir.</li></ul>
  ${a?'':`<label class="tna"><span>Yaşın</span><input id="tny" class="search obn" maxlength="3" inputmode="numeric" pattern="[0-9]*" autocomplete="off" enterkeyhint="done"></label>`}
- <button class="tnc" role="checkbox" aria-checked="false" data-act="tnck"><i>${ic('check')}</i><span>Ses kaydımın, konuşmamın, notların ve uygulamadaki durumumun yurt dışına gönderilmesine <b>açık rızam var</b></span></button>
- <div class="btns"><button class="btn pri wide" data-act="tnok" disabled>Tamam, konuşalım</button><button class="btn soft wide" data-act="tnno">${S.sn.az===1&&S.sn.az2?'Durumumu gönderme, öyle konuşalım':'İnternetsiz Tilo ile konuş'}</button></div><button class="tnm" data-act="yasal" data-k="riza">Açık Rıza Metni</button>`,'tns');TNC=f}
+ <button class="tnc" role="checkbox" aria-checked="false" data-act="tnck"><i>${ic('check')}</i><span>Bu bilgilerin Tilo’nun cevap verebilmesi için internette işlenmesine <b>açık rızam var</b></span></button>
+ <div class="btns"><button class="btn pri wide" data-act="tnok" disabled>Tamam, konuşalım</button><button class="btn soft wide" data-act="tnno">${S.sn.az===1&&S.sn.az2?'Durumumu gönderme, öyle konuşalım':'İnternetsiz Tilo ile konuş'}</button></div><button class="tnm" data-act="yasal" data-k="riza">Nerede ve nasıl işlendiğini oku (Açık Rıza Metni)</button>`,'tns');TNC=f}
 let TNC=null;
 function tnDo(y){const f=TNC,e=$('#tny');if(y){if(e){const a=ageOk(e.value);if(!a)return toast('Yaşını yazar mısın?');S.prof.age=a}if(S.prof.age<18){S.sn.az=0;toast('Bu özellik 18 yaşından itibaren açık. Tilo seninle internetsiz konuşacak')}else S.sn.az=S.sn.az2=S.sn.az3=1}/* who has agreed to the rest before only says no to what is new */else if(S.sn.az===1&&S.sn.az2)S.sn.az3=0;else S.sn.az=0;TNC=null;touch();save();closeSheet();if(S.sn.az)vxGet();if(f)setTimeout(f,60)}
 /* the line on the page before the call */
@@ -9562,7 +9622,7 @@ const proSheet=k=>proPop(k);
 let POT=0,PRW=null;
 function popNow(){if(!S||!S.onb)return null;if(S.ui.ctn)return crtPop;if(ownNew())return ownHi;if(PRW!=null){if(!isPro())return()=>{const k=PRW;PRW=null;proSheet(k)};PRW=null}if(gfOver())return gfBye;if(S.trl.t&&!S.trl.x&&!trOn()&&isPro()){S.trl.x=1;touch()}if(trOver())return trBye;if(trSoon())return trWarn;if(lvAsk())return lvAskSh;const c=cfg().pop;return c.on&&!isPro()&&DAY()>=(S.ui.pop||0)+c.d&&PRB().length?()=>proPop(''):null}
 function popCheck(n=0){clearTimeout(POT);if(!popNow())return;
- POT=setTimeout(()=>{if(CUR!=='home'||document.hidden)return;if($('#boot')||$('#bdg,#flx')||$('#qsg')||$('#tsay')||S.achq.length||!$('#sheet').hidden){if(n<6)popCheck(n+1);return}const f=popNow();if(f)f()},1300)}
+ POT=setTimeout(()=>{if(CUR!=='home'||document.hidden)return;if($('#boot,#pm9')||$('#bdg,#flx')||$('#qsg')||$('#tsay')||S.achq.length||!$('#sheet').hidden){if(n<6)popCheck(n+1);return}const f=popNow();if(f)f()},1300)}
 /* the same as a page: the closed tabs of Öğren, a book or a room opened by its address */
 function proPanel(k,more=''){const x=prs(k);return `<div class="card prpn">${mas(x[2])}${proTag()}<h2>${x[0]}</h2><p class="muted">${x[1]()}</p>${more}<div class="btns"><button class="btn pri wide prbtn" data-act="prosh" data-k="${k}">${ic('crown')}Pro’ya geç</button></div></div>`}
 /* home page: the offer, with Pro the way to all that belongs to it */
@@ -9582,7 +9642,7 @@ function proHold(a,run){const c=cfg().pop,g=G;if(!g||g.po9||!PRGO.has(a)||!c.on|
  proSheet(k);SHN=()=>{if(G===g)run()};return true}
 /* reading is a quest only while there is a book left to read */
 const readOk=()=>{if(dqToday().c.read>0)return true;const all=isPro()||!cfg().p.kitap,dn=Object.keys(S.books).filter(id=>S.books[id]&&S.books[id].d&&(all||cfg().bk.includes(id))).length;return dn<(all?BKT:cfg().bk.length)};
-const VER='108';
+const VER='109';
 
 /* ---------- the four screens of the offer ----------
    City: opens by itself. Gold card: Tilo’yu ara. Six pictures: every other closed part. Table: the page of Pro (10a_pro.js, rPro).
@@ -10557,10 +10617,11 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();els
 /* a new day, a refilled heart: the top bar and the calendar follow without a reload */
 let DNOW=0;
 function tick(f){if(!S||!W.length||document.hidden)return;vkSet();const t=DAY(),nd=DNOW&&DNOW!==t,im=IMM.includes(CUR);if(f||nd&&!im)visit();if(nd&&im)return;DNOW=t;if(nd){SRM=null;if($('#sheet').hidden)refreshView()}const pc=hpKey().includes('p')!==HPV.includes('p');if(f||nd||hpKey()!==HPV)top();/* a gift has run out or begun */if(pc&&!nd&&!im&&$('#sheet').hidden)refreshView()}
-setInterval(tick,20000);if(!RM)setInterval(()=>{const b=$('.brd9');if(document.hidden||!b)return;b.classList.add('kirp9');setTimeout(()=>b.classList.remove('kirp9'),1000)},6e4);
+/* the head behind the name moves once a minute, each time in another way: it blinks twice, narrows its eyes, raises a brow */let BRM=0;function brMv(n){const b=$('.brd9'),c=['kirp9','kis9','kas9'][n==null?BRM:n];if(document.hidden||!b)return;BRM=(BRM+1)%3;b.classList.remove('kirp9','kis9','kas9');b.classList.add(c);setTimeout(()=>b.classList.remove(c),c==='kirp9'?1000:2600)}
+setInterval(tick,20000);if(!RM)setInterval(()=>brMv(),6e4);
 /* ---------- actions ---------- */
 const ACT={
- lvbar:()=>{sfx('tap');lvRow(!LVO)},yerac:()=>yerAc(),yerkap:()=>yerKap(),ort:b=>vkTa(b.dataset.v),home:()=>{stopTimers();G=null;go('home')},go:b=>go(b.dataset.h),toq:()=>{go('home');setTimeout(()=>{const e=$('.qh');if(e&&CUR==='home')e.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})},RM?30:260)},closesheet:()=>closeSheet(),seri:()=>{closeSheet();go('seri')},srmon:b=>{SRM+=+b.dataset.d;const y=SCR()?SCR().scrollTop:scrollY;refreshView();scGo(y)},srchest:()=>openChest(),srshare:()=>shareSeri(),orcagir:()=>orCall(),orkod:()=>orKod(),orgir:()=>orJoin(),orkisi:b=>orWho(b.dataset.k),orbitir:b=>orEnd(b.dataset.k),orcopy:b=>copyTx(orMsg(b.dataset.k),'Davet kopyalandı'),shr:b=>shSheet(b.dataset.k),shgo:()=>shGo(),shcopy:()=>{if(SHW)copyTx(shMsg(SHW),'Mesaj ve bağlantı kopyalandı')},
+ lvbar:()=>{sfx('tap');lvRow(!LVO)},yerac:()=>yerAc(),pmok:()=>pmGo(),yerkap:()=>yerKap(),ort:b=>vkTa(b.dataset.v),home:()=>{stopTimers();G=null;go('home')},go:b=>go(b.dataset.h),toq:()=>{go('home');setTimeout(()=>{const e=$('.qh');if(e&&CUR==='home')e.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})},RM?30:260)},closesheet:()=>closeSheet(),seri:()=>{closeSheet();go('seri')},srmon:b=>{SRM+=+b.dataset.d;const y=SCR()?SCR().scrollTop:scrollY;refreshView();scGo(y)},srchest:()=>openChest(),srshare:()=>shareSeri(),orcagir:()=>orCall(),orkod:()=>orKod(),orgir:()=>orJoin(),orkisi:b=>orWho(b.dataset.k),orbitir:b=>orEnd(b.dataset.k),orcopy:b=>copyTx(orMsg(b.dataset.k),'Davet kopyalandı'),shr:b=>shSheet(b.dataset.k),shgo:()=>shGo(),shcopy:()=>{if(SHW)copyTx(shMsg(SHW),'Mesaj ve bağlantı kopyalandı')},
  phsave:()=>savePhoto(),phdel:()=>{S.prof.img='';if(S.prof.av<0)S.prof.av=0;touchPic();save();closeSheet();top();refreshView();toast('Fotoğraf kaldırıldı')},phback:()=>{PC=null;if(CUR==='onb')closeSheet();else avPick()},
  lvl:b=>{const l=b.dataset.l;if(pgTo('lv',L6.indexOf(l))){sfx('tap');return}ljBase();S.ui.lg=l;if(lvUnlocked(l))S.ui.lh=l;S.ui.lt=ltKeep(l);HTU=1;touch();save();sfx('tap');refreshView()},
  lesj:b=>{const t=ltype(),l=curLevel(),n=ltN(t,l),j=ltStep(t,l,ltSel(t,l),+b.dataset.d);if(j<0||j>=n)return;if(+b.dataset.d>0&&!ltOpen(t,l,j)){buzz(30);toast(lvUnlocked(l)?'Önce “'+ltTitle(t,l,ltCur(t,l))+'” bitmeli':proLv(l)?l+' TiloTalk Pro’da':l+' seviyesi kilitli');return}S.ui.lj[ljKey(t,l)]=j;HTU=2;touch();save();heroNow()},
@@ -10689,7 +10750,7 @@ ahFix();addEventListener('resize',()=>setTimeout(ahFix,60));addEventListener('pa
  vv.addEventListener('resize',f);document.addEventListener('focusout',()=>setTimeout(f,120));document.addEventListener('focusin',()=>setTimeout(f,350))}}
 {const rt=()=>{rotFix();setTimeout(rotFix,250);setTimeout(rotFix,700)};addEventListener('orientationchange',rt);try{screen.orientation&&screen.orientation.addEventListener('change',rt)}catch(e){}}
 /* the cover stays for a second, then clears away over the page that is ready below it */
-function bootOut(){const b=$('#boot');if(!b)return;/* the strip with the clock is painted by the phone, a moment later than the page: it gets the colour of the home page just before the cover goes */setTimeout(()=>{b.classList.add('go');usNow();setTimeout(()=>{b.classList.add('out');setTimeout(()=>{b.remove();applySet();usNow()},RM?0:380)},130)},Math.max(0,970-performance.now()))}
+function bootOut(){const b=$('#boot');if(!b)return;/* the strip with the clock is painted by the phone, a moment later than the page: it gets the colour of the home page just before the cover goes */setTimeout(()=>{b.classList.add('go');usNow();setTimeout(()=>{b.classList.add('out');setTimeout(()=>{b.remove();applySet();usNow()},RM?0:380)},130)},Math.max(0,970-performance.now(),USB+700-performance.now()))}
 let SY0=null;const nap9=ms=>new Promise(r=>setTimeout(r,ms));
 /* everything the pages need is fetched right after the cover opens, one after the other so that the page in front stays quick: texts, pictures, the sounds of the lesson that is next, the listener of the microphone */
 const PREI=['cheer','think','trophy','read','star','sleep','wave','speak','listen','fire','heart','teach','run','dance','sad','wow'];
