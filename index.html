@@ -2509,17 +2509,19 @@ html:has(.arV),html:has(.arV) body{overflow:hidden;overscroll-behavior:none}.arV
 .pgs>.hero9{--fh:calc(100dvh - var(--tb) - env(safe-area-inset-top) - var(--dks) - 20px);min-height:var(--fh);display:flex;flex-direction:column;border-radius:30px;padding:16px 18px 18px;box-shadow:none}
 .pgs>.hero9>*{flex:none}.pgs>.hero9 .htx{flex:1 1 auto;min-height:128px;padding-right:0}
 .pgs>.hero9 .htx :is(h2,.sub,.lbl){position:relative;z-index:1;max-width:62%}
-.pgs>.hero9 .htilo{top:auto;bottom:0;right:-10px;width:auto;height:min(90%,240px,calc(60*var(--vw)));aspect-ratio:183/196}
-.pgs>.hero9 .htb{top:auto;bottom:0;right:0;width:min(50%,190px);height:min(86%,226px,calc(56*var(--vw)))}
+/* Tilo in his own proportions (the drawings are square), low on the right; the feet stand just above the lessons. The dragon's wings are wider than the rest */
+.pgs>.hero9 .htilo{top:auto;bottom:-32px;right:-28px;width:auto;height:min(94%,216px,calc(54*var(--vw)));aspect-ratio:1;object-fit:contain}.pgs>.hero9 .htilo[src*="-dragon"]{right:-14px}
+.pgs>.hero9 .htb{top:auto;bottom:0;right:0;width:min(48%,170px);height:min(80%,180px,calc(46*var(--vw)))}
 .hero9 .hhb{display:flex;align-items:center;gap:10px;flex:1;min-width:0;padding:0;color:inherit;text-align:left}
 .hrs{margin-top:22px}.pgv+.indc{margin-top:22px}
-.hm .lvrow{position:absolute;z-index:3;left:2px;right:2px;top:18px;margin:0;box-shadow:0 8px 20px -10px rgb(0 0 0/.5);transform:translate3d(0,-100px,0);visibility:hidden;transition:transform .3s cubic-bezier(.25,.9,.3,1),visibility 0s .3s}
-.lvo.hm .lvrow{transform:none;visibility:visible;transition-delay:0s}
-.pgs>.hero9 .hh{transition:opacity .18s ease}.lvo .pgs>.hero9 .hh{opacity:0;pointer-events:none}
-/* on a landscape everything on the card is written in one dark tone of that landscape, not in the colour of the level: the two do not mix. The levels keep their colours in the row of levels */
-:root[data-vk="1"] .hero9{--hc:#33456f;--hg:#4b5f8c}:root[data-vk="2"] .hero9{--hc:#14568f;--hg:#1f6fb0}:root[data-vk="3"] .hero9{--hc:#6d4a20;--hg:#8d6a3c}:root[data-vk="4"] .hero9{--hc:#5d2558;--hg:#6d2f63}:root[data-vk="5"] .hero9{--hc:#1f3566;--hg:#16264d}
-@media(max-height:700px){.pgs>.hero9{padding:12px 16px 14px}.pgs>.hero9 .htx{min-height:104px}.hm .lvrow{top:14px}}
-@media(max-height:600px){.hm .lvrow button{height:44px}.pgs>.hero9{padding:10px 14px 12px}.pgs>.hero9 .htx{min-height:84px}}
+.hm .lvrow{position:absolute;z-index:3;left:2px;right:2px;top:18px;margin:0;box-shadow:0 8px 20px -10px rgb(0 0 0/.5);transform:translate3d(0,calc(-100% - 30px),0);transition:transform .32s cubic-bezier(.25,.9,.3,1);will-change:transform}
+/* it covers the whole line with the badge and the name of the level */
+.hm .lvrow button{height:70px;gap:8px}.lvo.hm .lvrow{transform:none}
+/* below the landscape lies a tone of that landscape; numbers, the button and the badge keep the colour of the level, and a white rim keeps them apart from a sky of the same colour */
+:root[data-vk="1"] .hero9{--hg:#4b5f8c}:root[data-vk="2"] .hero9{--hg:#1f6fb0}:root[data-vk="3"] .hero9{--hg:#8d6a3c}:root[data-vk="4"] .hero9{--hg:#6d2f63}:root[data-vk="5"] .hero9{--hg:#16264d}
+:root[data-vk] .vs9 .n{background:var(--hc);box-shadow:0 0 0 2.500px #fff}:root[data-vk] .vs9 .d{box-shadow:0 0 0 2.500px var(--hc)}
+@media(max-height:700px){.pgs>.hero9{padding:12px 16px 14px}.pgs>.hero9 .htx{min-height:104px}.hm .lvrow{top:14px}.hm .lvrow button{height:68px}}
+@media(max-height:600px){.hm .lvrow button{height:47px;gap:5px}.pgs>.hero9 .htilo{bottom:-24px}.pgs>.hero9{padding:10px 14px 12px}.pgs>.hero9 .htx{min-height:84px}}
 /* without a connection: one thin line below the top bar */
 .cvd9{position:absolute;left:0;right:0;top:100%;height:20px;display:grid;place-items:center;background:#4a4550;color:#fff;font-size:calc(12px*var(--fz,1));font-weight:800;line-height:1;letter-spacing:.1px}
 .hm.cvd main{padding-top:20px}.cvd main{padding-top:26px}.hm.cvd .pgs>.hero9{--fh:calc(100dvh - var(--tb) - env(safe-area-inset-top) - var(--dks) - 40px)}
@@ -5184,7 +5186,7 @@ function xpCard(r){if(!r.gain)return'';const a=lvOf(r.a),b=lvOf(r.b),up=b.n>a.n,
 /* what the level stands for and what fills it */
 function lvInfo(){SH=null;const l=lvMe(),w=(i,t,n,x)=>`<div><span class="ti ${t}">${ic(i)}</span><span>${n}</span><b>${x}</b></div>`;
  sheet(`${shX()}<div class="lvi9">${lvEm(l.n)}<h2>Level ${l.n}</h2>${lvBar(l.p)}<p class="muted">${lvTx(l)}</p>${bstOn('x2')?`<p class="lvx9"><i class="x2">2×</i>İki kat XP, ${bstTx('x2')} kaldı</p>`:''}</div>
- <div class="lvw9">${w('cards','t-co','Kelime dersi','doğru başına 1 XP')}${w('chat','t-sky','Cümle dersi','doğru başına 2 XP')}${w('abc','t-lav','Dil bilgisi testi','doğru başına 2 XP')}${w('mic','t-ok','Tekrar, konuşma, dinleme',PXP+' XP')}${w('dice','t-lav','Oyun',GMXP+' XP')}${w('target','t-co','Her görev',QPT+' XP')}${w('bookopen','t-am','Kitap testi',BKXP+' XP')}${w('repeat','t-sky','Bitmiş dersi tekrarlamak',XPRE+' XP')}</div><p class="muted lvn9">Oyun ve alıştırmada günün ilk ${RNDN} turu tam XP, sonrakiler ${RNDL} XP verir.</p>
+ <div class="lvw9">${w('cards','t-co','Kelime dersi','doğru başına 1 XP')}${w('chat','t-sky','Cümle dersi','doğru başına 2 XP')}${w('abc','t-lav','Dil bilgisi testi','doğru başına 2 XP')}${w('mic','t-ok','Alıştırma, konuşma, dinleme',PXP+' XP')}${w('dice','t-lav','Oyun',GMXP+' XP')}${w('target','t-co','Her görev',QPT+' XP')}${w('bookopen','t-am','Kitap testi',BKXP+' XP')}${w('repeat','t-sky','Bitmiş dersi tekrarlamak',XPRE+' XP')}</div><p class="muted lvn9">Oyun ve alıştırmada günün ilk ${RNDN} turu tam XP, sonrakiler ${RNDL} XP verir.</p>
  <div class="btns"><button class="btn pri wide" data-act="lvplay">${ic('play')}Derse başla</button></div>`)}
 /* the name of the app, drawn, with Tilo looking out from behind it: Tilo in coral, Talk in the colour of the text */
 const ADP=['M329 10Q277 10 249 -18Q221 -47 221 -99V-531H85Q42 -531 20 -554Q-3 -576 -3 -618Q-3 -660 20 -682Q42 -705 85 -705H572Q615 -705 638 -682Q660 -660 660 -618Q660 -576 638 -554Q615 -531 572 -531H436V-99Q436 -47 409 -18Q382 10 329 10ZM809 10Q759 10 732 -19Q705 -48 705 -103V-391Q705 -446 732 -475Q759 -504 809 -504Q859 -504 886 -475Q913 -446 913 -391V-103Q913 -48 886 -19Q860 10 809 10ZM809 -562Q754 -562 725 -587Q696 -612 696 -659Q696 -706 725 -731Q754 -756 809 -756Q864 -756 893 -731Q922 -706 922 -659Q922 -612 893 -587Q864 -562 809 -562ZM1196 12Q1092 12 1044 -42Q997 -96 997 -207V-610Q997 -661 1024 -688Q1051 -715 1101 -715Q1151 -715 1178 -688Q1205 -661 1205 -610V-212Q1205 -181 1217 -167Q1229 -153 1244 -153Q1251 -153 1259 -155Q1267 -157 1276 -157Q1296 -157 1306 -142Q1316 -127 1316 -80Q1316 -40 1300 -20Q1284 -1 1252 6Q1245 7 1228 10Q1210 12 1196 12ZM1621 12Q1536 12 1472 -19Q1408 -50 1372 -108Q1337 -167 1337 -247Q1337 -307 1357 -355Q1377 -403 1414 -437Q1452 -471 1504 -488Q1557 -506 1621 -506Q1707 -506 1770 -475Q1834 -444 1870 -386Q1905 -328 1905 -247Q1905 -187 1885 -139Q1865 -91 1828 -57Q1790 -23 1738 -6Q1685 12 1621 12ZM1621 -140Q1643 -140 1660 -150Q1676 -161 1686 -184Q1696 -208 1696 -247Q1696 -306 1674 -330Q1653 -354 1621 -354Q1600 -354 1583 -344Q1566 -333 1556 -310Q1546 -287 1546 -247Q1546 -188 1568 -164Q1589 -140 1621 -140Z','M2256 10Q2204 10 2176 -18Q2148 -47 2148 -99V-531H2012Q1969 -531 1946 -554Q1924 -576 1924 -618Q1924 -660 1946 -682Q1969 -705 2012 -705H2499Q2542 -705 2564 -682Q2587 -660 2587 -618Q2587 -576 2564 -554Q2542 -531 2499 -531H2363V-99Q2363 -47 2336 -18Q2309 10 2256 10ZM2743 12Q2684 12 2639 -10Q2594 -31 2569 -68Q2544 -106 2544 -154Q2544 -208 2572 -239Q2600 -270 2662 -284Q2724 -297 2825 -297H2883V-206H2824Q2798 -206 2780 -200Q2761 -195 2751 -186Q2741 -176 2741 -162Q2741 -144 2754 -132Q2766 -121 2792 -121Q2812 -121 2828 -130Q2844 -138 2854 -154Q2864 -169 2864 -190V-306Q2864 -335 2848 -346Q2832 -356 2791 -356Q2769 -356 2742 -352Q2714 -347 2676 -335Q2645 -325 2623 -334Q2601 -342 2590 -361Q2578 -380 2578 -403Q2579 -426 2594 -446Q2609 -467 2640 -478Q2688 -495 2728 -500Q2768 -506 2801 -506Q2889 -506 2946 -482Q3003 -457 3032 -406Q3060 -355 3060 -276V-95Q3060 -44 3036 -17Q3011 10 2964 10Q2917 10 2892 -17Q2867 -44 2867 -95V-108L2872 -87Q2868 -57 2851 -35Q2834 -13 2806 0Q2779 12 2743 12ZM3341 12Q3237 12 3190 -42Q3142 -96 3142 -207V-610Q3142 -661 3169 -688Q3196 -715 3246 -715Q3296 -715 3323 -688Q3350 -661 3350 -610V-212Q3350 -181 3362 -167Q3374 -153 3389 -153Q3396 -153 3404 -155Q3412 -157 3421 -157Q3441 -157 3451 -142Q3461 -127 3461 -80Q3461 -40 3445 -20Q3429 -1 3397 6Q3390 7 3372 10Q3355 12 3341 12ZM3606 10Q3556 10 3529 -17Q3502 -44 3502 -95V-610Q3502 -661 3529 -688Q3556 -715 3606 -715Q3656 -715 3683 -688Q3710 -661 3710 -610V-302H3712L3811 -435Q3838 -471 3864 -488Q3889 -504 3932 -504Q3975 -504 3998 -483Q4022 -462 4024 -430Q4025 -399 4000 -367L3892 -227V-295L4015 -120Q4039 -87 4034 -57Q4029 -27 4004 -8Q3978 10 3939 10Q3892 10 3864 -6Q3836 -23 3810 -60L3712 -198H3710V-95Q3710 10 3606 10Z'],
@@ -6156,7 +6158,7 @@ function hero9(){const t=ltype(),l=curLevel(),lk=!lvUnlocked(l);
  <div class="go"><button class="nav" data-act="lesj" data-d="-1" ${ltStep(t,l,j,-1)<0?'disabled':''} aria-label="Önceki ${unit}">${ic('back')}</button><button class="play${pl?' pb9':''}" data-act="play">${pl?`<span class="pi">${ic('crown')}</span>Pro al`:lk?`<span class="pi">${ic('lock')}</span>Kilidi aç`:`<span class="pi">${ic(st?'repeat':'play')}</span>${t==='gramer'?st?'Konuyu tekrarla':'Konuyu aç':st?'Dersi tekrarla':'Derse başla'}`}</button><button class="nav${nextOpen||nj>=n?'':' lk'}" data-act="lesj" data-d="1" ${nj>=n?'disabled':''} aria-label="${nextOpen?'Sonraki '+unit:'Sonraki '+unit+' kilitli'}">${ic(nextOpen||nj>=n?'next':'lock')}</button></div>${up?`<button class="lvup" data-act="lvl" data-l="${up}">${up} · ${LVN[up]} seviyesine geç${ic('next')}</button>`:''}</section>`}
 function home(){const t=ltype(),l=curLevel();
  if(t==='cumle'&&(!PH||!DL))needData().then(()=>{if(CUR!=='home')return;/* now it is known whether something is left there */if(!HTU)tabHome();else if(HTU===1)S.ui.lt=ltKeep(curLevel());refreshView()}).catch(()=>{});
- const lvrow=`<div class="lvrow" data-pr="lv" role="group" aria-label="Seviye seç">${L6.map(x=>{const u=lvUnlocked(x);return `<button data-act="lvl" data-l="${x}" aria-pressed="${x===l}" aria-label="${x} ${LVN[x]}${u?'':proLv(x)?' (Pro)':' (kilitli)'}" class="${u?'':'lk'}${proLv(x)?' pv9':''}" style="--lc:var(--${x})">${proLv(x)?'<em>PRO</em>':''}<b>${x}</b>${u?`<i><u style="width:${lesN(x)?Math.round(lesCount(x)/lesN(x)*100):0}%"></u></i>`:ic('lock')}</button>`}).join('')}${pgWin('lv',2,L6.map(x=>`<span><b>${x}</b>${lvUnlocked(x)?`<i><u style="width:${lesN(x)?Math.round(lesCount(x)/lesN(x)*100):0}%"></u></i>`:ic('lock')}</span>`).join(''))}</div>`;
+ const lvrow=`<div class="lvrow" data-pr="lv" role="group" aria-label="Seviye seç"${LVO?'':' inert'}>${L6.map(x=>{const u=lvUnlocked(x);return `<button data-act="lvl" data-l="${x}" aria-pressed="${x===l}" aria-label="${x} ${LVN[x]}${u?'':proLv(x)?' (Pro)':' (kilitli)'}" class="${u?'':'lk'}${proLv(x)?' pv9':''}" style="--lc:var(--${x})">${proLv(x)?'<em>PRO</em>':''}<b>${x}</b>${u?`<i><u style="width:${lesN(x)?Math.round(lesCount(x)/lesN(x)*100):0}%"></u></i>`:ic('lock')}</button>`}).join('')}${pgWin('lv',2,L6.map(x=>`<span><b>${x}</b>${lvUnlocked(x)?`<i><u style="width:${lesN(x)?Math.round(lesCount(x)/lesN(x)*100):0}%"></u></i>`:ic('lock')}</span>`).join(''))}</div>`;
  /* the row of levels waits behind the top bar (lvRow) */return lvrow+pgHost('lv')+indCard()+`<div class="hrs">${hrest()}</div>`}
 /* all that stands below the card */
 function hrest(){return sesCard()+questCard()+pracBox()+topicCard()+proBan()+phCard()+bookCard()}
@@ -6177,7 +6179,7 @@ function lsSheet(t0){const t=LST=t0||ltype(),l=curLevel();if(t==='cumle'&&(!PH||
 function lsPick(j,h){const t=!h&&LST||ltype(),l=curLevel();if(!lvUnlocked(l))return lockSheet(l);if(!ltOpen(t,l,j)){buzz(30);toast('Önce “'+ltTitle(t,l,ltCur(t,l))+'” bitmeli');return}
  S.ui.lt=S.ui.lts[l]=t;S.ui.lh=l;S.ui.lj[ljKey(t,l)]=j;HTU=2;touch();save();sfx('tap');closeSheet();refreshView();scGo(0)}
 /* ---------- the three boxes below the lessons: Tekrar with the number of what is waiting, Konuşma, Dinleme ---------- */
-const PRX=[['tekrar','Tekrar','repeat'],['soyle','Konuşma','mic'],['dinle','Dinleme','ear']];
+const PRX=[['tekrar','Alıştırmalar','repeat'],['soyle','Konuşma','mic'],['dinle','Dinleme','ear']];
 const prxLk=id=>id==='tekrar'?need('tekrar'):need('g:'+id);
 /* the number on Tekrar: the words and sentences of the open level that wait */
 function pracBox(){const n=need('tekrar')?0:rvOf(curLevel()).flat().length;
@@ -6319,16 +6321,23 @@ function pgTo(k,i){if(PGC[k].r!==CUR)return false;const q=pgOf(k);if(!q||!q.t)re
  v.addEventListener('touchend',e=>up(0,e),{passive:true});v.addEventListener('touchcancel',e=>up(1,e),{passive:true});
  v.addEventListener('click',e=>{if(Date.now()-PGK<350&&!e.target.closest('[data-pr]')){e.stopPropagation();e.preventDefault();return}if(PGR&&!e.target.closest('[data-pr]'))pgFlush()},true)}
 /* ---------- the row of levels ----------
-   It waits behind the top bar. At the very top of the home page a finger that pulls down brings it out; whoever comes up from below, however fast, only arrives at the top, it takes
-   a second pull. It goes away as soon as the page is scrolled down. The badge of the level on the card opens it as well */
+   It waits behind the top bar. At the very top of the home page a finger that pulls down brings it out, and it goes with the finger; whoever comes up from below, however fast, only
+   arrives at the top, it takes a second pull. While it is out, the first stroke upwards puts it away, the next one moves the page. A stroke to the side never touches it.
+   The badge of the level on the card opens it as well */
 let LVO=0,LVPT=null,LVW=0;
-function lvRow(o){LVO=o?1:0;document.documentElement.classList.toggle('lvo',!!LVO)}
-{const v=$('#view'),row=()=>$('.lvrow'),clr=e=>{if(e)e.style.transition=e.style.transform=e.style.visibility=''};
- v.addEventListener('touchstart',e=>{LVPT=null;if(CUR!=='home'||LVO||e.touches.length>1||scTop()>0||PGR)return;const[x,y]=vxy(e.touches[0].clientX,e.touches[0].clientY);LVPT={x,y,on:0,l:y,t:e.timeStamp,v:0,k:0}},{passive:true});
- v.addEventListener('touchmove',e=>{const g=LVPT;if(!g)return;const[x,y]=vxy(e.touches[0].clientX,e.touches[0].clientY),dx=x-g.x,dy=y-g.y;
-  if(!g.on){if(dy<=0||Math.abs(dx)>=dy){if(Math.hypot(dx,dy)>8)LVPT=null;return}if(e.cancelable)e.preventDefault();if(dy<7)return;g.on=1;g.e=row();PGT=null;if(!g.e){LVPT=null;return}g.e.style.transition='none';g.e.style.visibility='visible'}
-  if(e.cancelable)e.preventDefault();const dt=e.timeStamp-g.t;if(dt>0){g.v=.6*(y-g.l)/dt+.4*g.v;g.l=y;g.t=e.timeStamp}g.k=Math.max(0,Math.min(1,(dy-7)/84));g.e.style.transform=`translate3d(0,${((g.k-1)*100).toFixed(1)}px,0)`},{passive:false});
- const up=()=>{const g=LVPT;LVPT=null;if(!g||!g.on)return;PGK=Date.now();if(g.k>.35||g.v>.35)lvRow(1);g.e.offsetWidth;clr(g.e)};
+function lvRow(o){LVO=o?1:0;document.documentElement.classList.toggle('lvo',!!LVO);const e=$('.lvrow');if(e)e.inert=!LVO}
+{const v=$('#view');
+ v.addEventListener('touchstart',e=>{LVPT=null;if(CUR!=='home'||e.touches.length>1||scTop()>0||PGR)return;const[x,y]=vxy(e.touches[0].clientX,e.touches[0].clientY);LVPT={x,y,m:LVO,on:0,l:y,t:e.timeStamp,v:0,k:LVO}},{passive:true});
+ v.addEventListener('touchmove',e=>{const g=LVPT;if(!g)return;const[x,y]=vxy(e.touches[0].clientX,e.touches[0].clientY),dx=Math.abs(x-g.x),dy=(y-g.y)*(g.m?-1:1);
+  if(!g.on){if(PGR||PGT&&PGT.on){LVPT=null;return}
+   /* clearly up or down, otherwise it is not meant for the row */
+   if(dy<=dx*1.5){if(Math.hypot(dx,dy)>12)LVPT=null;return}
+   if(e.cancelable)e.preventDefault();else if(g.m){LVPT=null;return}if(dy<12)return;const r=$('.lvrow');if(!r){LVPT=null;return}
+   g.on=1;PGT=null;g.e=r;g.h=r.offsetHeight+30;g.y=y;g.p0=new DOMMatrix(getComputedStyle(r).transform).m42;r.style.transition='none'}
+  if(e.cancelable)e.preventDefault();const dt=e.timeStamp-g.t;if(dt>0){g.v=.6*(y-g.l)/dt+.4*g.v;g.l=y;g.t=e.timeStamp}
+  const p=Math.max(-g.h,Math.min(0,g.p0+y-g.y));g.k=1+p/g.h;g.e.style.transform=`translate3d(0,${p.toFixed(1)}px,0)`},{passive:false});
+ const up=e=>{const g=LVPT;LVPT=null;if(!g||!g.on)return;PGK=Date.now();const w=e.timeStamp-g.t<80?g.v:0;
+  lvRow(g.m?!(g.k<.55||w<-.45&&g.k<.8):g.k>.45||w>.45&&g.k>.2);g.e.offsetWidth;g.e.style.transition=g.e.style.transform=''};
  v.addEventListener('touchend',up,{passive:true});v.addEventListener('touchcancel',up,{passive:true});
  document.addEventListener('scroll',e=>{if(e.target!==document&&e.target.id!=='scr')return;if(scTop()>0)LVW=Date.now();if(LVO&&scTop()>6)lvRow(0)},{passive:true,capture:true});
  /* a mouse wheel: the turn that arrives at the top does not count, only a new one */
@@ -8960,7 +8969,7 @@ function PRB(){const c=cfg(),p=c.p,o=[],lv=proLvs(),gn=proGs().filter(g=>!gSen(g
  add(gn.length,'g','dice','t-sky',gn.length>1?gn.length+' oyun daha':gn[0]+' oyunu',gn.length>1?gn.slice(0,3).join(', ')+(gn.length>3?' ve dahası':''):'Yeni bir alıştırma yolu');
  add(qn.length,'q','q','t-lav','Daha çok alıştırma',qn.slice(0,3).join(', ')+(qn.length>3?' ve dahası':''));
  add(p.sinav,'sinav','target','t-co','Seviye atlama','Sınavı geç, sonraki seviyeye hemen başla');
- add(p.tekrar,'tekrar','repeat','t-ok','Tekrar','Tekrar edeceğim dediğin kelime ve cümleler');add(p.yanlis,'yanlis','x','t-co','Yanlışlarım','Yanlış yaptığın sorular tek yerde');
+ add(p.tekrar,'tekrar','repeat','t-ok','Alıştırmalar','Tekrar edeceğim dediğin kelime ve cümleler');add(p.yanlis,'yanlis','x','t-co','Yanlışlarım','Yanlış yaptığın sorular tek yerde');
  add(o.length,'gecit','bolt','t-am','Lig, oyunlar ve kitaplar','Level atlamayı beklemeden hemen açılır');
  /* always part of Pro; alone it is no reason for an offer */
  if(o.length&&!lv.length)o.splice((p.ozel?1:0)+(p.ara?1:0)+(p.can?1:0)+(p.ses?1:0),0,['path','t-ok','Tüm seviyeler açık','Sıra ve sınav beklemeden istediğin dersten başla','sv']);
@@ -8998,7 +9007,7 @@ function prTab(all){const c=cfg(),p=c.p,fl=freeLvs(),o=[],r=(id,n,a,b='v')=>o.pu
  r('ggorev','Günlük görevler','Level '+GTL.gorev,'Hemen');r('grozet','Rozetler','Level '+GTL.rozetler,'Hemen');r('glig','Lig','Level '+GTL.lig,'Hemen');r('goyun','Oyunlar','Level '+GTL.oyunlar,'Hemen');r('gkitap','Kitaplar','Level '+GTL.kitaplar,'Hemen');
  r('kelime','Kelimeler',wn(fl),wn(L6));if(!p.kelimeler)r('tumk','Kelime listesinin tamamı','');r('kostum','Efsane kostümler',yn('kostum'));r('ses','Holden’ın sesi',yn('ses'));
  r('cumle','Cümle dersleri',...lk('cumle'));r('deyim','Deyimler ve phrasal verb',yn('deyim'));r('diyalog','Diyalog ve konuşma',...lk('diyalog'));r('gramer','Dil bilgisi dersleri',...lk('gramer'));r('kitap','Sesli kitaplar',p.kitap?c.bk.length?c.bk.length+'':'':BKT+'',BKT+'');if(shown('sinavlar'))r('hazirlik','Sınav hazırlığı',yn('hazirlik'));
- for(const[k,n]of[['lig','Haftalık lig'],['rozetler','Rozetler'],['duel','Rakip bul'],['canli','Yarışma odası'],['sinav','Seviye atlama sınavı'],['tekrar','Tekrar'],['yanlis','Yanlışlarım'],['kelimeler','Kelime listesi'],['gorev','Günlük görevler'],['sandik','Seri sandıkları'],['dolap','Tilo’nun dolabı'],['foto','Kendi fotoğrafın']])if(p[k]&&(k!=='duel'&&k!=='canli'||onOn()))r(k,n,'');if(c.q.length)r('soru','Bütün soru türleri','');
+ for(const[k,n]of[['lig','Haftalık lig'],['rozetler','Rozetler'],['duel','Rakip bul'],['canli','Yarışma odası'],['sinav','Seviye atlama sınavı'],['tekrar','Alıştırmalar'],['yanlis','Yanlışlarım'],['kelimeler','Kelime listesi'],['gorev','Günlük görevler'],['sandik','Seri sandıkları'],['dolap','Tilo’nun dolabı'],['foto','Kendi fotoğrafın']])if(p[k]&&(k!=='duel'&&k!=='canli'||onOn()))r(k,n,'');if(c.q.length)r('soru','Bütün soru türleri','');
  if(all===2)return o;const t=c.kt;if(t){for(const x of o){if(t.e[x.id])x.r=t.e[x.id];if(t.h.includes(x.id))x.h=1}for(const id in t.n)o.push({id,r:t.n[id]});const at=x=>{const k=t.o.indexOf(x.id);return k<0?999:k};o.map((x,k)=>[at(x),k,x]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).forEach((x,k)=>{o[k]=x[2]})}
  return all?o:o.filter(x=>!x.h).map(x=>x.r)}
 /* every single thing Pro brings with the settings c, in the words of the app: name, icon, tone, the number that counts, title, line, pictures */
@@ -9029,7 +9038,7 @@ function PRI(c=cfg()){const p=c.p,sL=L6.filter(l=>c.ls.includes(l)),gL=L6.filter
  for(const g of GAMES)if(!gSen(g)&&c.g.includes(g.id))add(1,'g:'+g.id,'dice','sky','',g.n+' oyunu','Yeni bir alıştırma yolu.');
  for(const q of QKP)if(c.q.includes(q[0]))add(1,'q:'+q[0],q[2],'lav','',q[1]+' soruları','Derslerine yeni bir soru türü eklenir.');
  add(p.sinav,'sinav','target','co','','Seviye atlama sınavı','Sınavı geç, sonraki seviyeye hemen başla.');
- add(p.tekrar,'tekrar','repeat','ok','','Tekrar','Tekrar edeceğim dediğin kelime ve cümleler, öğrenene kadar.');
+ add(p.tekrar,'tekrar','repeat','ok','','Alıştırmalar','Tekrar edeceğim dediğin kelime ve cümleler, öğrenene kadar.');
  add(p.yanlis,'yanlis','x','co','','Yanlışlarım','Yanlış yaptığın sorular tek yerde toplanır.');
  return o}
 /* the same as the owner wants it: own words, own privileges, own order. What the owner has not moved keeps its order and stands behind. all = with the hidden ones (.h) */
@@ -9145,7 +9154,7 @@ function proHold(a,run){const c=cfg().pop,g=G;if(!g||g.po9||!PRGO.has(a)||!c.on|
  proSheet(n?prEndK():'');SHN=()=>{if(G===g)run()};return true}
 /* reading is a quest only while there is a book left to read */
 const readOk=()=>{if(dqToday().c.read>0)return true;const all=isPro()||!cfg().p.kitap,dn=Object.keys(S.books).filter(id=>S.books[id]&&S.books[id].d&&(all||cfg().bk.includes(id))).length;return dn<(all?BKT:cfg().bk.length)};
-const VER='98';
+const VER='99';
 
 /* ---------- the four screens of the offer ----------
    City: opens by itself. Gold card: Tilo’yu ara. Six pictures: every other closed part. Table: the page of Pro (10a_pro.js, rPro).
