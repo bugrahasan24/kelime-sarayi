@@ -7,7 +7,7 @@ const SITE = ['https://bugrahasan24.github.io'];
 const SES = '@cf/openai/whisper-large-v3-turbo';
 const AKIL = '@cf/google/gemma-4-26b-a4b-it';
 // bir telefon günde en çok KISI, bir ağ en çok AG cevap alır; bütün uygulama Cloudflare'in ücretsiz günlük hakkının (10.000 nöron) altında kalır
-const KISI = 90, AG = 240, HAK = 9000;
+const KISI = 180, AG = 400, HAK = 9000;
 // harcanan nöron: dinlenen saniye, okunan ve yazılan parça
 const harc = (sn, oku, yaz) => sn * 46.63 / 60 + oku * 9091 / 1e6 + yaz * 27273 / 1e6;
 
@@ -89,7 +89,7 @@ export class Sayac extends DurableObject {
 // ses → yazı; hiçbir şey duyulmadıysa boş
 async function duy(q, gec, env, say) {
   const son = [...gec].reverse().find(x => Array.isArray(x) && x[0]);
-  const r = await env.AI.run(SES, { audio: q.ses, task: 'transcribe', language: 'en', vad_filter: true, initial_prompt: 'A Turkish learner of English talks with Tilo the fox. ' + kisa(son && son[1], 200) });
+  const r = await env.AI.run(SES, { audio: q.ses, task: 'transcribe', language: 'en', vad_filter: true, beam_size: 1, condition_on_previous_text: false, initial_prompt: 'A Turkish learner of English talks with Tilo the fox. ' + kisa(son && son[1], 200) });
   say.n += harc(Math.max(1, q.ses.length * .75 / 32000), 0, 0);
   const me = kisa(r?.text ?? r?.transcription_info?.text, 400);
   return /[a-zçğıöşü0-9]/i.test(me) ? me : '';
