@@ -978,18 +978,8 @@ html.kbd .qp{min-height:80px;padding:10px 14px}
 @keyframes flk{0%,100%{transform:scale(1)}30%{transform:scale(.95,1.07)}65%{transform:scale(1.05,.95)}}
 .srt{font-size:calc(19px*var(--fz,1));font-weight:900;margin:4px 0 2px}
 .srw{font-size:calc(13px*var(--fz,1));margin-top:12px}
-.evo h2{font-size:calc(26px*var(--fz,1));font-weight:900;margin-top:8px}
-.evo .srt{font-size:calc(22px*var(--fz,1))}
-.evo .btn{margin-top:18px;min-height:56px;font-size:calc(17.5px*var(--fz,1));border-radius:20px}
-.evw{position:relative;width:210px;height:210px;margin:14px auto 0}
-.evw span{position:absolute;inset:0}
-.evr{position:absolute;inset:-26px;border-radius:50%;animation:evr .7s ease .72s both}
-.ev0{animation:ev0 .85s ease-in both}
-.ev1{animation:ev1 .7s cubic-bezier(.3,1.55,.5,1) .78s both}
-@keyframes ev0{0%{transform:scale(.72)}20%,50%{transform:scale(.72) rotate(-5deg)}35%,65%{transform:scale(.72) rotate(5deg)}85%{transform:scale(.95);opacity:1}to{transform:scale(.2);opacity:0}}
 @keyframes ev1{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}
 @keyframes evr{from{transform:scale(.3);opacity:0}to{transform:none;opacity:.75}}
-@media(prefers-reduced-motion:reduce){.ev0{display:none}.evr{opacity:.75}}
 @media(max-width:380px){.pill.fl{padding:0 9px 0 6px;gap:4px}}
 /* new badge, full screen */
 .bdg{position:fixed;inset:0;z-index:85;background:radial-gradient(circle at 50% 42%,var(--col) 0,var(--bg) 62%),var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(24px + env(safe-area-inset-top)) 24px calc(86px + env(safe-area-inset-bottom));animation:fadein .2s;cursor:pointer;-webkit-user-select:none;user-select:none}
@@ -2605,6 +2595,39 @@ button.slot{border:0;border-bottom:3px solid var(--co);color:var(--ink);font-fam
 .gb2 .gbh{background:#3b8577;box-shadow:0 3px 0 #296357}.gb2 .gbk{background:#5f69b0;box-shadow:0 3px 0 #454e8c}
 /* the Turkish of a gap sentence: hidden until it is asked for, in a place that is kept free */
 .trs9{display:grid;justify-items:center;align-items:center;margin-top:10px}.trs9>*{grid-area:1/1}.trs9 .q-sub{margin:0;visibility:hidden}.trs9.on .q-sub{visibility:visible}.trs9.on .chip{visibility:hidden}
+
+/* ================= v108: the flame takes its next colour (05c_flame.js) =================
+   0 – .55 s the old flame, – 1.35 it flares up and climbs, – 2.15 it spins, 2.15 the burst, – 2.9 the new flame lands */
+.flx{position:fixed;inset:0;z-index:85;overflow:hidden;display:flex;flex-direction:column;padding:calc(20px + env(safe-area-inset-top)) 22px calc(20px + env(safe-area-inset-bottom));background:var(--g0);color:#fff;text-align:center;--fs:clamp(170px,29vh,260px);animation:fadein .22s;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.flx::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 36%,var(--l0),transparent 62%);opacity:.75}
+.flx.out{pointer-events:none;opacity:0;transition:opacity .24s}
+.fxg{position:absolute;inset:0;background:radial-gradient(circle at 50% 36%,var(--l1),transparent 62%),var(--g1);clip-path:circle(0 at 50% 32%);animation:fxg .55s cubic-bezier(.3,.6,.4,1) 2.17s forwards}@keyframes fxg{to{clip-path:circle(130vmax at 50% 32%)}}
+.fxc{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.fxs{position:relative;width:var(--fs);height:var(--fs);flex:none;perspective:900px}.fxs>*{position:absolute}
+.fxh{inset:-34%;border-radius:50%;background:radial-gradient(circle,#fff,var(--a0) 32%,transparent 68%);opacity:0;animation:fxh 1.6s ease-in .55s forwards}
+@keyframes fxh{0%{opacity:0;transform:translateY(22%) scale(.5)}50%{opacity:.6;transform:translateY(-6%) scale(1)}99%{opacity:.95;transform:translateY(-6%) scale(.62)}100%{opacity:0;transform:scale(.6)}}
+.fxr{inset:0;transform-origin:50% 88%;transform:translateY(22%) scale(.8);animation:fxi .5s cubic-bezier(.3,1.4,.5,1) both,fxr .8s cubic-bezier(.5,0,.3,1) .55s forwards,fxq .8s ease-in 1.35s forwards,fxl .75s cubic-bezier(.25,1.5,.45,1) 2.16s forwards;transform-style:preserve-3d}
+@keyframes fxi{from{transform:translateY(30%) scale(.3)}to{transform:translateY(22%) scale(.8)}}
+@keyframes fxr{0%{transform:translateY(22%) scale(.8)}22%{transform:translateY(26%) scale(.95,.66)}70%{transform:translateY(-8%) scale(.92,1.24)}100%{transform:translateY(-6%) scale(1)}}
+@keyframes fxq{0%{transform:translateY(-6%) scale(1)}70%{transform:translateY(-6%) scale(1.08)}100%{transform:translateY(-6%) scale(.42)}}
+@keyframes fxl{0%{transform:translateY(-6%) scale(.42)}100%{transform:none}}
+/* two sides like a coin; two and a half turns, so that the new one is in front at the end */
+.fxt{position:absolute;inset:0;transform-style:preserve-3d;animation:fxt .82s cubic-bezier(.6,.05,.75,.75) 1.35s forwards}@keyframes fxt{to{transform:rotateY(900deg)}}
+.fxt>span{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}.fx1{transform:rotateY(180deg)}.fxt .flm{width:100%;height:100%}
+/* the flash, two rings, drops of fire, and embers that go on rising */
+.fxw{inset:-10%;border-radius:50%;background:radial-gradient(circle,#fff 30%,var(--h1) 52%,transparent 70%);opacity:0;animation:fxw .55s ease-out 2.1s forwards}@keyframes fxw{0%{opacity:0;transform:scale(.2)}22%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(2.1)}}
+.fxo{inset:0;border-radius:50%;border:10px solid var(--h1);opacity:0;animation:fxo .8s cubic-bezier(.1,.6,.4,1) 2.16s forwards}.fxo.b{border-width:4px;animation-delay:2.28s}@keyframes fxo{0%{opacity:.95;transform:scale(.2)}100%{opacity:0;transform:scale(2.7)}}
+.fxp{left:50%;top:44%;width:var(--z);height:calc(var(--z)*1.5);margin:calc(var(--z)*-.75) calc(var(--z)*-.5);border-radius:50% 50% 50% 50%/68% 68% 32% 32%;background:var(--c);opacity:0;animation:fxp .95s cubic-bezier(.1,.65,.35,1) calc(2.16s + var(--d)) forwards}
+@keyframes fxp{0%{opacity:1;transform:rotate(var(--r)) translateY(-20px) scale(.5)}60%{opacity:1}100%{opacity:0;transform:rotate(var(--r)) translateY(calc(var(--l)*-1)) scale(.35)}}
+.fxu{left:50%;top:84%;width:var(--z);height:var(--z);border-radius:50%;background:var(--a0);opacity:0;animation:fxu .95s ease-in var(--d) forwards}@keyframes fxu{0%{opacity:0;transform:translate(var(--x),60px)}35%{opacity:1}100%{opacity:0;transform:translate(0,-90px) scale(.4)}}
+.fxe{left:50%;top:80%;width:var(--z);height:var(--z);border-radius:50%;background:var(--h1);opacity:0;animation:fxe 3.6s ease-out calc(2.9s + var(--d)) infinite}@keyframes fxe{0%{opacity:0;transform:translate(var(--x),20px)}20%{opacity:.8}100%{opacity:0;transform:translate(calc(var(--x)*1.25),-250px) scale(.3)}}
+.fxn{margin-top:clamp(8px,2.4vh,24px);line-height:1;animation:fxx .5s cubic-bezier(.3,1.4,.5,1) 2.55s both}.fxn b{display:block;font-size:calc(clamp(58px,11vh,92px)*var(--fz,1));font-weight:900;letter-spacing:-2px}.fxn span{display:block;margin-top:4px;font-size:calc(19px*var(--fz,1));font-weight:900}
+.flx h2{margin-top:clamp(12px,2.6vh,24px);font-size:calc(clamp(23px,calc(6.9*var(--vw)),29px)*var(--fz,1));font-weight:900;line-height:1.2;text-wrap:balance;animation:fxx .5s cubic-bezier(.3,1.4,.5,1) 2.7s both}.flx p{margin-top:7px;font-size:calc(16.5px*var(--fz,1));font-weight:700;line-height:1.4;text-wrap:balance;animation:fxx .5s cubic-bezier(.3,1.4,.5,1) 2.82s both}
+@keyframes fxx{from{opacity:0;transform:translateY(26px) scale(.92)}to{opacity:1;transform:none}}
+.fxb{position:relative;flex:none;display:grid;gap:11px;width:100%;max-width:440px;margin:14px auto 0;animation:fxx .45s ease 3s both}
+.fxk{min-height:58px;border-radius:20px;background:#fff;color:var(--g1);font-size:calc(18px*var(--fz,1));font-weight:900;box-shadow:0 4px 0 rgb(0 0 0/.24);transition:transform .08s,box-shadow .08s}.fxk:active{transform:translateY(3px);box-shadow:0 1px 0 rgb(0 0 0/.24)}.fxk:focus{outline:none}.fxk:focus-visible{outline:none}.fxk.y{background:var(--l1);color:#fff}
+.flx.rm *{animation:none!important}.flx.rm .fxg{clip-path:none}.flx.rm .fxr{transform:none}.flx.rm .fxt{transform:rotateY(180deg)}
+@media(max-height:620px){.flx{--fs:150px}.fxk{min-height:50px}.flx p{font-size:calc(15px*var(--fz,1))}}
 
 </style>
 </head>
@@ -4640,7 +4663,7 @@ const hNow=()=>NOH?HV:location.hash.slice(1);
 function his(h){if(NOH){HV=h;try{if(!(history.state&&history.state.t)){history.replaceState({b:1},'');history.pushState({t:1},'')}}catch(e){}return}const t='#'+h;try{if(!(history.state&&history.state.t)){history.replaceState({b:1},'',t);history.pushState({t:1},'',t)}else history.replaceState({t:1},'',t)}catch(e){location.hash=h}}
 function upOf(){if(STO)return CUR;if(CUR==='sahip')return'ayarlar';if(CUR==='ayarlar')return'profil';if(CUR==='kitap')return PVR==='home'?'home':'kitaplar';if(CUR==='sinavlar'&&SNR[0])return SNR[1]?'sinavlar/'+SNR[0]:'sinavlar/';if(CUR==='ozel'&&OZR&&ozP())return OZR==='amac'?'ayarlar/profil':'ozel';if(CUR==='ogren'&&S.ui.v3&&S.ui.ot==='kelime')return'ogren/kelime';if(CUR==='ogren'&&S.ui.gsel&&S.ui.ot==='gramer')return'ogren/gramer';if(LVR.includes(CUR))return'oyunlar/cevrimici';if(CUR==='arama'||CUR==='ara'&&hNow().split('/')[1])return'ara';return'home'}
 function goUp(){const u=upOf();if(u==='home'&&CUR==='home')return;if(u==='ogren/gramer'){S.ui.gsel='';GQ=null;touch();save()}go(u)}
-function backNow(){if($('#yas'))return yasOut();if($('#qsg'))return qsClose();if($('#bdg'))return bdNext();if(dkOpen())return dkMore(0);if(!$('#sheet').hidden)return closeSheet();if(WP)return wpClose();if(gdOn())return backAsk();
+function backNow(){if($('#yas'))return yasOut();if($('#qsg'))return qsClose();if($('#bdg'))return bdNext();if($('#flx'))return flxTap();if(dkOpen())return dkMore(0);if(!$('#sheet').hidden)return closeSheet();if(WP)return wpClose();if(gdOn())return backAsk();
  if(G&&PMODE[CUR]===G.mode)return leave();if(CUR==='onb')return OB.step>1||OB.ad?ACT.obback():0;if(CUR==='indir'&&!S.onb)return;goUp()}
 /* GDW = the entry was made without a tap; Chrome passes over such a one, so the next tap makes another */
 let GDW=1;
@@ -5324,7 +5347,7 @@ function lvGo(e,a,b){if(e._f)e._f();const r=$('.q1',e),m=$('.lve,.lvn',e),t=$('t
  h=setTimeout(()=>{e._f=null;end();at(0,0);void r.getBoundingClientRect();at(b.p,800)},bu?1140:720);e._f=()=>{clearTimeout(h0);clearTimeout(h);e._f=null;m.classList.remove('bu');fresh();at(b.p,0)}}
 /* top bar: the bar waits at what was last seen there and runs on as soon as it is in view again, so that nobody misses the rise */
 let LVS=null,LVT=0;
-const lvTx=(l=lvMe())=>`Level ${nTo(l.n+1)} ${fmt(l.left)} XP kaldı`,/* quests, badges and clothes come first: the bar runs when nothing stands in front of it any more */barOn=()=>!document.hidden&&$('#sheet').hidden&&!$('#boot')&&!$('#qsg')&&!$('#bdg')&&!QSA&&!(CUR==='home'&&S.achq.length)&&!IMM.includes(CUR)&&!document.documentElement.classList.contains('full');
+const lvTx=(l=lvMe())=>`Level ${nTo(l.n+1)} ${fmt(l.left)} XP kaldı`,/* quests, badges and clothes come first: the bar runs when nothing stands in front of it any more */barOn=()=>!document.hidden&&$('#sheet').hidden&&!$('#boot')&&!$('#qsg')&&!$('#bdg,#flx')&&!QSA&&!(CUR==='home'&&S.achq.length)&&!IMM.includes(CUR)&&!document.documentElement.classList.contains('full');
 /* in the top bar: LV and the number over the bar, together as high as the middle of the picture; the width is the same on every level */
 function lvPill(){if(!LVS)LVS=lvMe();return `<button class="tp lv" data-act="lvinfo"><span class="lvq"><span class="lvk">LV <b class="lvn">${LVS.n}</b></span>${lvBar(LVS.p)}</span></button>`}
 function lvTop(e){const l=lvMe(),x=bstOn('x2'),m=$('.x2',e);e.setAttribute('aria-label',`Level ${l.n}. ${lvTx(l)}${x?`, iki kat XP ${bstTx('x2')} daha sürüyor`:''}`);if(!!m!==!!x){if(m)m.remove();else e.insertAdjacentHTML('beforeend','<i class="x2">2×</i>')}
@@ -5769,11 +5792,30 @@ const flPill=()=>{const n=streak(),k=flStage(n);return `<button class="tp fl k${
 /* ---- the first lesson of the day: at its end the flame of the streak is lit. n = days now; w = after so many ms, so that XP and level are seen first ---- */
 function firH(r){if(!r.fir)return'';const n=r.fir,k=flStage(n),run=!r.frn&&!RM;if(run){r.frn=1;const up=lvOf(r.b).n>lvOf(r.a).n;setTimeout(()=>{const e=$('#view .fir9');if(!e||!G||G.res!==r)return;e.classList.add('go');e.classList.remove('off');$('.frn',e).textContent=n;buzz(25);/* small phones: up to where it can be seen */if(e.getBoundingClientRect().bottom>vpH()-12&&!ROT)e.scrollIntoView({block:'center',behavior:'smooth'})},up?2500:1500)}
  return `<div class="card fir9${run?' off':''}" style="${flV(k)}" role="status" aria-label="Seri ateşin yandı. ${n} günlük seri."><span class="frf"><i></i>${flame(k)}</span><div><b><span class="frn">${run?n-1:n}</span> günlük seri</b><small class="s0">Bugünün ateşi yanıyor…</small><small class="s1">Bugünün ateşi yandı!</small></div></div>`}
-/* the flame has another colour since the last visit to a normal page: celebrate it there, never in the middle of a lesson */
-function flCheck(){if(!S||!S.onb||IMM.includes(CUR)||!$('#sheet').hidden||$('#bdg'))return;const n=streak(),k=n?flStage(n):0,o=S.fl||0;if(k===o)return;S.fl=k;touch();save();if(k<o)return;
- SH=null;const f=FLM[k];
- sheet(`<div class="srs evo"><div class="evw"><i class="evr" style="background:radial-gradient(circle,${f.h} 0,transparent 68%)"></i><span class="ev0">${flame(o,'big')}</span><span class="ev1">${flame(k,'big')}</span></div><h2>Alevinin rengi değişti!</h2><p class="muted">${n} gündür serini koruyorsun.</p>${chReady()?`<button class="btn pri wide" data-act="seri">Seri sandığını aç</button><button class="btn wide" data-act="closesheet">Devam</button>`:`<button class="btn pri wide" data-act="closesheet">Devam</button>`}</div>`);
- setTimeout(()=>{sfx('lvl');buzz(30);confetti()},RM?0:750)}
+/* ---------- the flame takes its next colour: full screen ----------
+   The old flame flares up and climbs, turns faster and faster round itself, showing its new colour with every half turn, and bursts: the new colour fills the screen from there and the
+   new flame lands in the middle. Everything that is said stands in the new colour. A tap jumps to the end. n name of the colour, g the ground of the screen, l the light in it */
+const FLN=[['sarı','#a4570b','#e08a1e'],['turuncu','#a83c08','#ee6a1c'],['kırmızı','#86121f','#cf2f38'],['pembe','#951654','#d94690'],['mor','#43199a','#7b47dc'],['elektrik mavisi','#0b3590','#2a78ee']];
+let FLXT=[];
+/* never in the middle of a lesson, only on a normal page */
+function flCheck(){if(!S||!S.onb||IMM.includes(CUR)||!$('#sheet').hidden||$('#bdg,#flx'))return false;const n=streak(),k=n?flStage(n):0,o=S.fl||0;if(k===o)return false;S.fl=k;touch();save();if(k<o)return false;flxShow(o,k,n);return true}
+function flxShow(o,k,n){const a=FLM[o],f=FLM[k],[cn,g,l]=FLN[k],[,g0,l0]=FLN[o],e=document.createElement('div'),gift=chReady(),R=(m,q)=>Array.from({length:m},(_,j)=>q(j)).join('');
+ e.id='flx';e.className='flx';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');e.setAttribute('aria-label',`Alevin artık ${cn}. ${n} günlük seri.`);
+ e.style.cssText=`--a0:${a.a};--b0:${a.b};--a1:${f.a};--b1:${f.b};--h1:${f.h};--g0:${g0};--l0:${l0};--g1:${g};--l1:${l}`;
+ e.innerHTML=`<div class="fxg"></div><div class="fxc"><div class="fxs" aria-hidden="true"><i class="fxh"></i>${R(14,j=>`<s class="fxu" style="--x:${(j*53%150)-75}px;--d:${(.35+j*.07).toFixed(2)}s;--z:${5+j*7%6}px"></s>`)}
+ <div class="fxr"><div class="fxt"><span class="fx0">${flame(o,'big')}</span><span class="fx1">${flame(k,'big')}</span></div></div>
+ <i class="fxw"></i><i class="fxo"></i><i class="fxo b"></i>${R(26,j=>`<s class="fxp" style="--r:${Math.round(j*360/26+j*29%11)}deg;--l:${165+j*67%170}px;--z:${11+j*5%13}px;--d:${(j*3%7*.018).toFixed(3)}s;--c:${[f.a,f.h,f.i,'#fff'][j%4]}"></s>`)}
+ ${R(9,j=>`<s class="fxe" style="--x:${(j*71%250)-125}px;--d:${(j*.41).toFixed(2)}s;--z:${4+j%4}px"></s>`)}</div>
+ <div class="fxn"><b>${n}</b><span>günlük seri</span></div><h2>Alevin artık ${cn}!</h2><p>${n} gündür ateşini hiç söndürmedin.</p></div>
+ <div class="fxb" inert>${gift?'<button class="fxk" data-fx="seri">Seri sandığını aç</button><button class="fxk y" data-fx="">Devam</button>':'<button class="fxk" data-fx="">Devam</button>'}</div>`;
+ e.addEventListener('click',v=>{const b=v.target.closest('.fxk');if(!b)return flxTap();if(!$('.fxb',e).inert)flxOut(b.dataset.fx)});document.body.append(e);FLXT.forEach(clearTimeout);
+ const end=()=>{const b=$('.fxb',e);b.inert=false;$('.fxk',b).focus({preventScroll:true})};e._n=()=>{FLXT.forEach(clearTimeout);ptlBg(g);end()};
+ if(RM){e.classList.add('rm');ptlBg(g);end();return}ptlBg(g0);
+ /* the phone paints the strip with the clock a moment later: it is told just before the new colour reaches the top */
+ FLXT=[setTimeout(()=>sfx('start'),650),setTimeout(()=>ptlBg(g),2210),setTimeout(()=>{sfx('lvl');buzz(40)},2150),setTimeout(end,3300)]}
+/* the first tap brings the end, the button closes */
+function flxTap(){const e=$('#flx');if(!e)return;const b=$('.fxb',e);if(!b.inert)return;for(const a of e.getAnimations({subtree:true})){const t=a.effect.getComputedTiming();if(t.endTime!==Infinity)a.finish()}e._n()}
+function flxOut(to){const e=$('#flx');if(!e)return;FLXT.forEach(clearTimeout);e.removeAttribute('id');ptlBg('');if(RM)e.remove();else{e.classList.add('out');setTimeout(()=>e.remove(),260)}if(to)ACT[to]();else setTimeout(celebrate,350)}
 /* ---------- new badges and clothes: full screen, only on the home page; a tap or 3 seconds closes them ---------- */
 /* "30 günlük seri yap" → "30 günlük seri yaptın" once it is earned */
 const PST={'öğren':'öğrendin','taşı':'taşıdın',bitir:'bitirdin',topla:'topladın',yap:'yaptın',kullan:'kullandın','çalış':'çalıştın',al:'aldın','geç':'geçtin',tamamla:'tamamladın','doğru':'doğru yaptın',et:'ettin',oyna:'oynadın','çık':'çıktın','ulaş':'ulaştın',katıl:'katıldın',giydir:'giydirdin',kazan:'kazandın','aç':'açtın','yüksel':'yükseldin','düzelt':'düzelttin',cevapla:'cevapladın','çöz':'çözdün',ol:'oldun'};
@@ -5782,7 +5824,7 @@ const achDone=d=>d.replace(/\S+$/,w=>PST[w]||w);
 const bdItem=id=>{if(!id.startsWith('w:'))return ACH.find(a=>a[0]===id);const w=WR.find(x=>x[0]===id.slice(2));return w&&[id,w[1],'Level '+w[3]+' oldun. Tilo’nun dolabından giydirebilirsin.',`tilo-${w[2]}`,1]};
 const bdTxt=a=>a[4]===1?a[2]:achDone(a[2]);
 let BDT=0,BDS=0,BDN=[];
-function bdShow(){if(!S||!S.onb||CUR!=='home'||!$('#sheet').hidden||WP||$('#bdg')||$('#qsg'))return false;
+function bdShow(){if(!S||!S.onb||CUR!=='home'||!$('#sheet').hidden||WP||$('#bdg,#flx')||$('#qsg'))return false;
  const q=S.achq.map(bdItem).filter(Boolean),wn=q.some(x=>x[4]===1);if(!q.length){S.achq=[];return false}
  /* many at once (after a placement test, say) share one screen */
  const all=q.length>4,a=q[0];BDN=all?q.map(x=>x[0]):[a[0]];
@@ -5796,7 +5838,7 @@ function bdClose(now){const e=$('#bdg');clearTimeout(BDT);if(!e)return;S.achq=S.
 function bdNext(){if(!$('#bdg'))return;bdClose();if(!bdShow())setTimeout(celebrate,300)}
 /* the quests first, after a lesson, game or review that was left; then the badges, then the level in the top bar, then the flame, and the offer only when nothing else is there; nothing starts behind the opening cover */
 let CBT=0;
-function celebrate(){clearTimeout(CBT);if($('#boot')){CBT=setTimeout(celebrate,400);return}if($('#qsg')||$('#bdg'))return;if(QSA&&!inAct()&&$('#sheet').hidden){QSA=0;if(qsOpen())return}if(bdShow())return;/* now the level in the top bar, then the rest */{const w=lvPend();top();if(w){CBT=setTimeout(celebrate,w);return}}if(S.ui.gt&&CUR==='home'&&$('#sheet').hidden){gtNew();if(!$('#sheet').hidden)return}if(CUR==='home'&&$('#sheet').hidden&&chNew())return;flCheck();popCheck()}
+function celebrate(){clearTimeout(CBT);if($('#boot')){CBT=setTimeout(celebrate,400);return}if($('#qsg')||$('#bdg,#flx'))return;if(QSA&&!inAct()&&$('#sheet').hidden){QSA=0;if(qsOpen())return}if(bdShow())return;/* now the level in the top bar, then the rest */{const w=lvPend();top();if(w){CBT=setTimeout(celebrate,w);return}}if(S.ui.gt&&CUR==='home'&&$('#sheet').hidden){gtNew();if(!$('#sheet').hidden)return}if(CUR==='home'&&$('#sheet').hidden&&chNew())return;if(!flCheck())popCheck()}
 
 /* ---------- the three quests of the day as bars ----------
    They stand one below the other on the home page. As soon as a lesson, a game, a review or a book is finished they fill the whole screen for a
@@ -5809,7 +5851,7 @@ const qsV=q=>Math.min(q.goal,dqVal(q));
 /* what is there now counts as seen */
 function qsMark(){const d=dqToday();d.sh={};for(const q of dqList())d.sh[q.id]=qsV(q);touch()}
 /* f = what comes afterwards. false: no quest was finished, or something else is in front */
-function qsOpen(f){if(!S||!S.onb||dqOff()||$('#qsg')||$('#bdg')||WP||!$('#sheet').hidden)return false;
+function qsOpen(f){if(!S||!S.onb||dqOff()||$('#qsg')||$('#bdg,#flx')||WP||!$('#sheet').hidden)return false;
  const d=dqToday(),sh=d.sh||{},l=dqList().map(q=>({q,a:Math.min(q.goal,sh[q.id]||0),b:qsV(q)})),dn=l.filter(x=>x.b>x.a&&x.b>=x.q.goal).length;if(!dn)return false;
  const all=l.every(x=>x.b>=x.q.goal);qsMark();save();
  const e=document.createElement('div');e.id='qsg';e.className='qsg';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');e.setAttribute('aria-label','Bugünün görevleri. '+l.map(x=>`${x.q.n}: ${x.b}/${x.q.goal}`).join(', '));
@@ -6663,7 +6705,7 @@ function hiTx(){const n=(S.prof.name||'').trim(),h=new Date().getHours(),c=n?', 
  return[(h<5?'Merhaba':h<12?'Günaydın':h<18?'İyi günler':'İyi akşamlar')+c+'!',l[S.ui.thk]]}
 /* ms: how long to wait. What stands in front (a badge, a window, the quests) comes first */
 function tiloHi(ms){clearTimeout(THN);let n=0;const go=()=>{if(!S||!S.onb||CUR!=='home')return;
-  const t=$('.pgs.on .htilo')||$('.htilo');if(!t||document.hidden||$('#boot')||$('#bdg')||$('#qsg')||S.achq.length||!$('#sheet').hidden||PGR||LHM||HTD||hiMv()||scTop()>4){if(++n<40)THN=setTimeout(go,900);return}
+  const t=$('.pgs.on .htilo')||$('.htilo');if(!t||document.hidden||$('#boot')||$('#bdg,#flx')||$('#qsg')||S.achq.length||!$('#sheet').hidden||PGR||LHM||HTD||hiMv()||scTop()>4){if(++n<40)THN=setTimeout(go,900);return}
   hiShow(t)};THN=setTimeout(go,ms)}
 /* x: a sentence from hiNext; without it the words of the opening */
 /* nothing comes up while a finger is on the glass or the cards are still on their way */
@@ -9520,7 +9562,7 @@ const proSheet=k=>proPop(k);
 let POT=0,PRW=null;
 function popNow(){if(!S||!S.onb)return null;if(S.ui.ctn)return crtPop;if(ownNew())return ownHi;if(PRW!=null){if(!isPro())return()=>{const k=PRW;PRW=null;proSheet(k)};PRW=null}if(gfOver())return gfBye;if(S.trl.t&&!S.trl.x&&!trOn()&&isPro()){S.trl.x=1;touch()}if(trOver())return trBye;if(trSoon())return trWarn;if(lvAsk())return lvAskSh;const c=cfg().pop;return c.on&&!isPro()&&DAY()>=(S.ui.pop||0)+c.d&&PRB().length?()=>proPop(''):null}
 function popCheck(n=0){clearTimeout(POT);if(!popNow())return;
- POT=setTimeout(()=>{if(CUR!=='home'||document.hidden)return;if($('#boot')||$('#bdg')||$('#qsg')||$('#tsay')||S.achq.length||!$('#sheet').hidden){if(n<6)popCheck(n+1);return}const f=popNow();if(f)f()},1300)}
+ POT=setTimeout(()=>{if(CUR!=='home'||document.hidden)return;if($('#boot')||$('#bdg,#flx')||$('#qsg')||$('#tsay')||S.achq.length||!$('#sheet').hidden){if(n<6)popCheck(n+1);return}const f=popNow();if(f)f()},1300)}
 /* the same as a page: the closed tabs of Öğren, a book or a room opened by its address */
 function proPanel(k,more=''){const x=prs(k);return `<div class="card prpn">${mas(x[2])}${proTag()}<h2>${x[0]}</h2><p class="muted">${x[1]()}</p>${more}<div class="btns"><button class="btn pri wide prbtn" data-act="prosh" data-k="${k}">${ic('crown')}Pro’ya geç</button></div></div>`}
 /* home page: the offer, with Pro the way to all that belongs to it */
@@ -9540,7 +9582,7 @@ function proHold(a,run){const c=cfg().pop,g=G;if(!g||g.po9||!PRGO.has(a)||!c.on|
  proSheet(k);SHN=()=>{if(G===g)run()};return true}
 /* reading is a quest only while there is a book left to read */
 const readOk=()=>{if(dqToday().c.read>0)return true;const all=isPro()||!cfg().p.kitap,dn=Object.keys(S.books).filter(id=>S.books[id]&&S.books[id].d&&(all||cfg().bk.includes(id))).length;return dn<(all?BKT:cfg().bk.length)};
-const VER='107';
+const VER='108';
 
 /* ---------- the four screens of the offer ----------
    City: opens by itself. Gold card: Tilo’yu ara. Six pictures: every other closed part. Table: the page of Pro (10a_pro.js, rPro).
@@ -10576,7 +10618,7 @@ let BLT=0;const QTAP=new Set(['ans','phans','opick','ounpick','lt','unlt','anacl
 /* tiles one taps quickly, often with two thumbs: they answer as soon as the finger touches them. A browser makes no click out of two fingers that overlap, both touches would be lost.
    The click that follows such a touch is skipped, whatever lies under the finger by then. On a page that scrolls the click decides as always */
 const FTAP=new Set(['pr','mL','mR','lt','opick','bY','bN']),FTP=new Set();let FTU=0;
-document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'||!S)return;const b=e.target.closest&&e.target.closest('[data-act]');if(!b||b.disabled||!FTAP.has(b.dataset.act)||!$('#sheet').hidden||$('#bdg')||$('#qsg')||document.scrollingElement.scrollHeight>innerHeight+2)return;FTP.add(e.pointerId);tapDo(b,e)});
+document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'||!S)return;const b=e.target.closest&&e.target.closest('[data-act]');if(!b||b.disabled||!FTAP.has(b.dataset.act)||!$('#sheet').hidden||$('#bdg,#flx')||$('#qsg')||document.scrollingElement.scrollHeight>innerHeight+2)return;FTP.add(e.pointerId);tapDo(b,e)});
 document.addEventListener('pointerup',e=>{FTU=FTP.delete(e.pointerId)?Date.now():0},true);document.addEventListener('pointercancel',e=>FTP.delete(e.pointerId),true);
 const ftSkip=e=>e.detail>0&&Date.now()-FTU<700;
 document.addEventListener('click',e=>{const kw=e.target.closest('.tw');if(kw)return twTap(kw);const b=e.target.closest('[data-act]');if(!b||b.disabled)return;if(ftSkip(e)){e.preventDefault();return}tapDo(b,e)});
@@ -10608,6 +10650,7 @@ document.addEventListener('change',e=>{const t=e.target;if(t.classList.contains(
 const optKey=k=>/^[1-4]$/.test(k)?+k-1:/^[a-d]$/i.test(k)?LTR.indexOf(k.toUpperCase()):-1;
 document.addEventListener('keydown',e=>{const k=e.key;
  if($('#qsg')){if(k==='Escape'||k==='Enter'||k===' '){e.preventDefault();if(Date.now()-QSD>400)qsClose()}return}
+ if($('#flx')&&$('#flx .fxb').inert){if(k==='Escape'||k==='Enter'||k===' '){e.preventDefault();flxTap()}return}
  if($('#bdg')){if(k==='Escape'||k==='Enter'||k===' '){e.preventDefault();bdNext()}return}
  if(k==='Escape'&&$('#yas'))return yasClose();
  if(k==='Escape'&&dkOpen()){dkMore(0);$('#dkn').focus();return}
