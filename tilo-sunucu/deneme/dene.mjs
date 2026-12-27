@@ -6,6 +6,12 @@ let kotu = 0;
 for (let i = 0; i < 12; i++) { try { if ((await fetch(adres + '/')).ok) break; } catch {} await new Promise(r => setTimeout(r, 5000)); }
 const T = [['A1', 'merhaba.mp3'], ['A2', 'sinema.mp3'], ['B1', 'soru.mp3'], ['C1', 'fikir.mp3']];
 for (const [lv, f] of T.slice(0, 2)) { const r = await sor({ lv, gec: [[1, 'Hi! How was your day?']], ses: fs.readFileSync(new URL(f, bak)).toString('base64') }); console.log(lv, f, JSON.stringify(r)); if (!r.en || !r.me) kotu++; }
+// hızlı konuşma: her parça kaçıncı milisaniyede geldi?
+const hiz = async q => { const t = Date.now(), r = await fetch(adres + '/konus', { method: 'POST', headers: H, body: JSON.stringify({ kim: 'deneme2', yer: 'park', v: 2, ...q }) }), d = new TextDecoder(); let b = '', o = {}, z = {}; for await (const c of r.body) { b += d.decode(c, { stream: true }); let k; while ((k = b.indexOf('\n')) >= 0) { const x = JSON.parse(b.slice(0, k)); b = b.slice(k + 1); z[Object.keys(x)[0]] = Date.now() - t; o = { ...o, ...x }; } } return { ...o, z }; };
+const Z = [];
+for (const [lv, f] of [...T, ...(cok ? [...T, ...T] : [])]) { const r = await hiz({ lv, gec: [[1, 'Hi! How was your day?']], ses: fs.readFileSync(new URL(f, bak)).toString('base64') }).catch(e => ({ hata: String(e) })); console.log('HIZLI', lv, JSON.stringify(r)); if (r.me && r.en && r.tr) Z.push(r.z); else kotu++; }
+const ort = k => { const a = Z.map(x => x[k]).filter(Boolean).sort((x, y) => x - y); return a.length ? `${k}: ortanca ${a[a.length >> 1]} ms, en çok ${a[a.length - 1]} ms` : k + ': yok'; };
+console.log('SÜRE', ['me', 'p', 'en', 'tr'].map(ort).join(' | '));
 // uzun deneme: her seviyeden kısa bir konuşma, öğrenci hep aynı şeyi söyler
 const K = {
   A1: ['Hello Tilo. I am good. What are you doing?', 'I have a cat. Name is Boncuk.', 'Do you have a pet?', 'Pizza.', 'Where is your mother?'],
@@ -18,7 +24,7 @@ const K = {
 if (cok) await Promise.all(Object.entries(K).map(async ([lv, l]) => {
   const gec = [[1, 'Hey! What are you up to right now?']], tan = lv === 'B1' ? ['has a sister called Elif', 'plays basketball on Saturdays'] : []; let y = lv + '\n';
   if (tan.length) y += '  BAŞLA ' + (await sor({ lv, tan, ad: 'Ece', is: 'basla', ara: 2, saat: 18, gec: [] })).en + '\n';
-  for (const me of l) { const r = await sor({ lv, me, gec, tan, ad: 'Ece' }); gec.push([0, me], [1, r.en || '']); y += `  > ${me}\n  < ${r.en} | ${r.tr} | ${r.sev} | ${r.ogr} | ${r.ogrtr} | ${r.fix} | ${r.ms} ms ${r.hata || ''}\n`; }
+  for (const me of l) { const r = await hiz({ lv, me, gec, tan, ad: 'Ece' }); gec.push([0, me], [1, r.en || '']); y += `  > ${me}\n  < ${r.en} | ${r.tr} | ${r.sev} | ${r.ogr} | ${r.ogrtr} | ${r.fix} | ${JSON.stringify(r.z)} ${r.hata || ''}\n`; }
   console.log(y);
 }));
 const w = fs.readFileSync(new URL('sinema.mp3', bak)); console.log('yalnız yazı', JSON.stringify(await sor({ yalniz: 1, ses: w.toString('base64') })));
