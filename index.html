@@ -109,13 +109,13 @@ input,textarea{font:inherit;color:var(--ink)}
 .dkp .dki .i{width:20px;height:20px;stroke-width:2.200}.dkc .dkp{color:#7a4be0!important}:root[data-theme=night] .dkc .dkp{color:#c9b2ff!important}.dock.vp{--dkw:color-mix(in srgb,#8a5cf5 17%,var(--dkc))}
 @media(prefers-reduced-motion:reduce){.dkz,.dkc{transition:none!important}}
 /* the answer to a tap */
-.df9 :is(path,g,circle,rect){transform-origin:12px 12px}
+.df9 :is(path,g,circle,rect){transform-origin:12px 12px}.dki .df9{overflow:visible}
 .an .n-home{transform-origin:50% 92%;animation:kHm .6s cubic-bezier(.3,.7,.4,1)}@keyframes kHm{0%{transform:none}18%{transform:scale(1.1,.86)}45%{transform:translateY(-4px) scale(.95,1.08)}70%{transform:scale(1.05,.95)}100%{transform:none}}.an .n-home .w{transform-origin:12px 20.300px;animation:kDr .6s ease}@keyframes kDr{35%{transform:scaleY(0)}}
 .an .n-lig .f{transform-origin:12px 17px;animation:kLg .75s cubic-bezier(.35,.7,.4,1)}@keyframes kLg{0%{transform:none}30%{transform:translateY(-3.500px) rotate(-14deg)}58%{transform:translateY(-1.500px) rotate(9deg)}78%{transform:rotate(-3deg)}100%{transform:none}}
 .an .n-oyunlar{animation:kOy .7s ease-in-out}@keyframes kOy{0%,100%{transform:none}18%{transform:translateX(-3px) rotate(-11deg)}42%{transform:translateX(3px) rotate(11deg)}64%{transform:translateX(-2px) rotate(-6deg)}82%{transform:translateX(1px) rotate(3deg)}}.an .n-oyunlar .wd circle{animation:kBt .7s ease}.an .n-oyunlar .wd circle+circle{animation-delay:.14s}@keyframes kBt{30%{opacity:.15}60%{opacity:1}}
 .an .n-kitaplar .pg{animation:kPg .72s cubic-bezier(.45,.1,.4,1)}@keyframes kPg{0%{opacity:1;transform:none}50%{transform:scaleX(.03) translateY(-1px)}90%{opacity:1}100%{opacity:0;transform:scaleX(-1)}}
 .an .n-ara .wv{transform-origin:12px 10.500px;animation:kWv .82s ease-in-out}.an .n-ara .wv:nth-child(2){animation-name:kWw}.an .n-ara .wv:nth-child(3){animation-delay:.05s}.an .n-ara .wv:nth-child(4){animation-name:kWw;animation-delay:.04s}@keyframes kWv{0%,100%{transform:none}20%{transform:scaleY(2.500)}45%{transform:scaleY(.6)}70%{transform:scaleY(1.900)}}@keyframes kWw{0%,100%{transform:none}22%{transform:scaleY(.35)}48%{transform:scaleY(1.200)}72%{transform:scaleY(.45)}}
-.an .n-ogren :is(.ca,.cb){transform-origin:12px 20px;animation:kCa .7s cubic-bezier(.3,.8,.4,1)}.an .n-ogren .cb{animation-name:kCb}@keyframes kCa{40%{transform:rotate(-13deg) translateX(-1px)}72%{transform:rotate(3deg)}}@keyframes kCb{40%{transform:rotate(13deg) translateX(1px)}72%{transform:rotate(-3deg)}}
+.an .n-ogren :is(.ca,.cb){transform-origin:12px 20px;animation:kCa .7s cubic-bezier(.3,.8,.4,1)}.an .n-ogren .cb{animation-name:kCb}@keyframes kCa{35%{transform:rotate(-4deg)}70%{transform:rotate(1deg)}}@keyframes kCb{35%{transform:rotate(4deg)}70%{transform:rotate(-1deg)}}
 .an .dki>svg:not(.n-home,.n-lig,.n-oyunlar,.n-kitaplar,.n-ara,.n-ogren){animation:kXx .5s cubic-bezier(.3,1.500,.5,1)}@keyframes kXx{40%{transform:scale(1.180) rotate(-5deg)}}
 /* the list that rises from the bar: joined rows, nothing but icon and name, low enough for one thumb */
 .dkb{position:fixed;inset:0;z-index:39;background:rgb(20 10 25/.34);animation:dkf .18s ease}
@@ -6449,7 +6449,8 @@ let IVL=null;const ivLv=k=>{if(!IVL||IVL.n!==W.length){IVL=IV.map(x=>{const i=ID
 const ivSet=l=>IV.map((x,k)=>k).filter(k=>ivLv(k)===l),ivLs=()=>L6.filter(l=>lvUnlocked(l)&&!need(l)&&ivSet(l).length);
 /* the forms that stand nowhere else among the words (went, gone …): they belong to the number of words, each counted once */
 let IVN=null;function ivAdd(ls){if(!IVN||IVN.n!==W.length){IVN={n:W.length};const d=new Set();IV.forEach((x,k)=>{const l=ivLv(k);for(const f of[x[0],...x[1].split(', '),...x[2].split(', ')])if(!IDX.has(f)&&!d.has(f)){d.add(f);IVN[l]=(IVN[l]||0)+1}})}return ls.reduce((a,l)=>a+(IVN[l]||0),0)}
-const wTot=()=>W.length+ivAdd(L6);
+/* and the phrasal verbs that are not words of the list already (101 of 176; the number is known before pv.json is there) */
+const wTot=()=>W.length+ivAdd(L6)+(PVB?PVB.filter((x,k)=>pvWd(k)<0).length:101);
 function rIv(){const ls=ivLs(),off=L6.filter(l=>!ls.includes(l)&&ivSet(l).length);
  return `<div class="row" style="margin:2px 0 12px;flex-wrap:nowrap"><button class="ib sm" data-act="v3b" aria-label="Kelimelere dön">${ic('back')}</button><h2 class="grow" style="font-size:calc(21px*var(--fz,1));font-weight:900;line-height:1.2">Fiillerin 3 hâli</h2></div>
  <div class="card ivt"><p><b>1. hâli</b> geniş zamanda: <i class="en">I <b>go</b></i></p><p><b>2. hâli</b> geçmişte: <i class="en">I <b>went</b> yesterday</i></p><p><b>3. hâli</b> have, had ve edilgen ile: <i class="en">I have <b>gone</b></i></p><p class="muted">Bu listede olmayan fiiller düzenlidir, sonuna -ed alır: play, played, played.</p></div>
@@ -9034,7 +9035,7 @@ function proHold(a,run){const c=cfg().pop,g=G;if(!g||g.po9||!PRGO.has(a)||!c.on|
  proSheet(n?prEndK():'');SHN=()=>{if(G===g)run()};return true}
 /* reading is a quest only while there is a book left to read */
 const readOk=()=>{if(dqToday().c.read>0)return true;const all=isPro()||!cfg().p.kitap,dn=Object.keys(S.books).filter(id=>S.books[id]&&S.books[id].d&&(all||cfg().bk.includes(id))).length;return dn<(all?BKT:cfg().bk.length)};
-const VER='92';
+const VER='93';
 
 /* ---------- the four screens of the offer ----------
    City: opens by itself. Gold card: Tilo’yu ara. Six pictures: every other closed part. Table: the page of Pro (10a_pro.js, rPro).
