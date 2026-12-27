@@ -27,6 +27,11 @@ if (cok) await Promise.all(Object.entries(K).map(async ([lv, l]) => {
   for (const me of l) { const r = await hiz({ lv, me, gec, tan, ad: 'Ece' }); gec.push([0, me], [1, r.en || '']); y += `  > ${me}\n  < ${r.en} | ${r.tr} | ${r.sev} | ${r.ogr} | ${r.ogrtr} | ${r.fix} | ${JSON.stringify(r.z)} ${r.hata || ''}\n`; }
   console.log(y);
 }));
+// durum, kimlik, konu seçme, öneri türü
+if (cok) { const dur = ['level tab open in the app: B1; experience level 24; 12 days in a row; 60 XP today, 140 yesterday', 'words put aside to repeat: service, borrow, crowd', 'books read to the end: 3, the last ones "The Lost Key"; reading now: "The Old Lighthouse" (45%)', 'league: Silver 2, place 9 of 30 with 410 XP this week, 65 XP to the promotion places, 3 days left'];
+  await Promise.all([['A2', 'Where are you from?'], ['B1', 'You choose the topic.'], ['B1', 'How am I doing in the league?'], ['B1', 'Which book should I finish?'], ['B1', 'How can I improve my English?'], ['A2', 'I make sport every day.'], ['A2', 'I am going to the park with my sister.'], ['B1', 'He don\'t like coffee.']].map(async ([lv, me]) => { const r = await hiz({ lv, me, dur, ad: 'Ece', gec: [[1, 'Hey! What are you up to?']] }); console.log('YENİ', lv, me, '→', r.en, '|', r.metr, '|', r.tip, '|', r.fix, '|', r.why); }));
+  for (let i = 0; i < 4; i++) console.log('AÇILIŞ', (await sor({ lv: 'A2', is: 'basla', ara: 0, dk: i ? 200 : 8, son: ['Hey! What did you eat today?'], saat: 18, gec: [], ad: 'Ece' })).en);
+  console.log('ÇEVİRİ', JSON.stringify(await sor({ yalniz: 1, cevir: 'Do you go there often?' }))); }
 const w = fs.readFileSync(new URL('sinema.mp3', bak)); console.log('yalnız yazı', JSON.stringify(await sor({ yalniz: 1, ses: w.toString('base64') })));
 console.log('kota', await (await fetch(adres + '/kota')).text());
 const y = await fetch(adres + '/konus', { method: 'POST', headers: { ...H, Origin: 'https://ornek.com' }, body: '{}' }); console.log('başka site', y.status); if (y.status !== 403) kotu++;
