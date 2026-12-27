@@ -2331,8 +2331,21 @@ button.lbr{width:100%;border:0;font:inherit;font-weight:800;color:inherit;text-a
 .ozc{margin-top:9px;padding:6px 12px;border-radius:12px;background:rgb(255 255 255/.18);color:#fff;font-size:calc(12.5px*var(--fz,1));font-weight:800}.ozb{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:calc(12.5px*var(--fz,1));font-weight:800}.ozb i{flex:1;height:8px;border-radius:4px;background:rgb(0 0 0/.22);overflow:hidden}.ozb u{display:block;height:100%;border-radius:4px;background:#fff}
 .ozg{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin-top:14px;border-radius:17px;background:#fff;color:var(--z2);font-size:calc(16.5px*var(--fz,1));font-weight:900;box-shadow:0 3px 0 rgb(0 0 0/.18)}.ozg.pb9{color:#fff;background:linear-gradient(180deg,#ab8cff,#7c4df0 52%,#6a3be2);box-shadow:inset 0 2px 0 rgb(255 255 255/.42),0 0 0 2px rgb(255 255 255/.35),0 4px 0 2px #4622a8}.ozg .i{width:20px;height:20px}
 .ozw{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ozw>div{padding:13px 12px;border-radius:18px;background:var(--card);box-shadow:var(--sh1)}.ozw .ti{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;margin-bottom:8px}.ozw b{display:block;font-size:calc(15.5px*var(--fz,1));font-weight:900}.ozw small{display:block;font-size:calc(12.5px*var(--fz,1));font-weight:700;line-height:1.3;color:var(--mut);margin-top:2px}
+/* the levels above the card, drawn out by a second pull (06_home.js) */
+.lvd{position:relative;height:0;margin:0 -16px;overflow:hidden;overflow:clip}.lvd.op{height:78px}.lvd>div{position:absolute;left:0;right:0;bottom:0;height:78px;padding:6px 16px 12px}.lvd .lvrow{margin:0}
+/* the card fills every phone: what is left between the top bar and the menu, less the heading of the quests and the upper edge of their card */
+.pgv[data-p=lv]{margin-top:4px}
+.pgs>.hero9{display:flex;flex-direction:column;min-height:calc(var(--ah) - env(safe-area-inset-top) - var(--tb) - 10px - var(--dks) - 82px)}
+.pgs>.hero9>*{flex:none}.pgs>.hero9>.htx{flex:1 0 auto}
+.pgs>.hero9 .htilo{top:auto;bottom:-44px;height:min(calc(100% + 66px),calc(56*var(--vw)),290px);width:auto;aspect-ratio:183/196}
+.pgs>.hero9 .htb{top:auto;bottom:-28px;height:min(calc(100% + 36px),calc(51*var(--vw)),246px);width:min(calc(37*var(--vw)),150px)}
+.hrs>.h2:first-child{margin-top:18px}
+@media(min-height:780px){.pgs>.hero9{padding-top:18px;padding-bottom:20px}.pgs>.hero9>.htx{padding-right:min(calc(32*var(--vw)),170px)}.hero9 .ltsw{margin:18px 0 16px}.hero9 h2{font-size:calc(26px*var(--fz,1))}.hero9 .sub{font-size:calc(15px*var(--fz,1))}.vs9{margin:12px 0 20px}.hero9 .play,.hero9 .nav{height:62px}}
+/* a long title must not make the card higher than a small phone */
+@media(min-height:701px){.hero9 h2.uz{font-size:calc(22px*var(--fz,1))!important}}@media(max-height:600px){.hrs>.h2:first-child{margin:11px 2px 7px}}
+@media(max-height:700px){.hero9 h2.uz{font-size:calc(17px*var(--fz,1))!important;line-height:1.16;text-wrap:balance}.hero9 .htx .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 /* short screens (small phones, a browser with its bars): "Derse başla" is in sight without scrolling */
-@media(max-height:660px){.lvrow{margin-top:0}.pgv[data-p=lv]{margin-top:9px}.hero9{padding-top:11px;padding-bottom:13px}.hero9 .hcr .crest{width:46px;height:46px}.hero9 .ltsw{margin:10px 0 7px}.hero9 .htx{min-height:112px}.hero9 .htilo{width:158px;height:169px;top:-16px;right:-26px}.hero9 .htb{width:106px;height:146px}.hero9 button.meta{margin-top:0}}
+@media(max-height:700px){.pgs>.hero9{padding-top:11px;padding-bottom:13px}.hero9 .hcr .crest{width:46px;height:46px}.hero9 .ltsw{margin:10px 0 7px}.hero9 .htx{min-height:112px}.hero9 .htilo{width:158px;height:169px;top:-16px;right:-26px}.hero9 .htb{width:106px;height:146px}.hero9 button.meta{margin-top:0}}
 @media(max-height:600px){.hero9 .hcr .crest{width:38px;height:38px}.hero9 .hlv{font-size:calc(17px*var(--fz,1))}.hero9 .hh small{font-size:calc(12px*var(--fz,1))}.hero9 .ltsw{margin:8px 0 5px}.hero9 .ltsw button{height:34px}.hero9 .htx{min-height:86px}.hero9 .htilo{width:138px;height:147px;top:-14px;right:-23px}.hero9 .htb{width:92px;height:126px}.hero9 h2{font-size:calc(20px*var(--fz,1))}.hero9 .sub{font-size:calc(13px*var(--fz,1));margin-top:1px}.hero9 .lbl{margin-top:2px}.hero9 button.meta{min-height:24px}.hero9 .play{height:50px}.hero9 .nav{height:50px}}
 @media(max-height:580px){.vs9{height:46px;margin:4px 0 10px}.vs9 button{width:34px;height:34px}.vs9 .c{width:43px;height:43px;font-size:calc(19px*var(--fz,1))}}
 
@@ -6125,15 +6138,15 @@ function hero9(){const t=ltype(),l=curLevel(),lk=!lvUnlocked(l);
  <div class="hh"><span class="hcr">${lvImg(l,'pop')}</span><span class="grow"><b class="hlv">${l} · ${LVN[l]}</b><small>${LVE[l]}${pl?'':lk?' · kilitli':''}</small></span>${pl?'<span class="pr9">PRO</span>':''}</div>
  <div class="ltsw" role="group" aria-label="Ders türü">${LTY.map(([k,nm,icn])=>{const pk=proT(k),dn=!lk&&!pk&&ltAll(k,l);return `<button data-act="ltsw" data-v="${k}" aria-pressed="${!lk&&k===t}" class="${lk||pk?'lk':dn?'dn':''}"${lk?` disabled aria-label="${nm} (kilitli)"`:pk?` aria-label="${nm} (Pro)"`:dn?` aria-label="${nm}: tamamlandı"`:''}>${ic(lk||pk?'lock':dn?'check':icn)}${nm}</button>`}).join('')}</div>
  <div class="htx"><img class="htilo" src="img/tilo-${tiloOf()}.webp" alt="" decoding="sync" draggable="false">${shown('dolap')?'<button class="htb" data-act="go" data-h="dolap" aria-label="Tilo’nun dolabını aç"></button>':''}<div class="lbl">${pl?'Pro ile açılır':lk?'Bu seviye kilitli':done>=n?`${LTY.find(x=>x[0]===t)[1]} dersleri tamamlandı`:st?ltRe(t,l,j)?'Pekiştirildi':'Tamamlandı':(j===lsNx(t,l)?'Sıradaki ':'Seçtiğin ')+unit}</div>
- <h2>${esc(ltTitle(t,l,j))}</h2><div class="sub">${esc(ltSub(t,l,j))}</div></div>
+ <h2${ltTitle(t,l,j).length>13?' class="uz"':''}>${esc(ltTitle(t,l,j))}</h2><div class="sub">${esc(ltSub(t,l,j))}</div></div>
  <button class="meta" data-act="lslist" aria-label="${done}/${n} ${unit} tamam, bütün listeyi aç"><span>${done}/${n} ${unit}${extra?` · ${extra}`:' tamam'}${ic('down')}</span></button>${lsStrip(t,l,j,n)}
  <div class="go"><button class="nav" data-act="lesj" data-d="-1" ${ltStep(t,l,j,-1)<0?'disabled':''} aria-label="Önceki ${unit}">${ic('back')}</button><button class="play${pl?' pb9':''}" data-act="play">${pl?`<span class="pi">${ic('crown')}</span>Pro al`:lk?`<span class="pi">${ic('lock')}</span>Kilidi aç`:`<span class="pi">${ic(st?'repeat':'play')}</span>${t==='gramer'?st?'Konuyu tekrarla':'Konuyu aç':st?'Dersi tekrarla':'Derse başla'}`}</button><button class="nav${nextOpen||nj>=n?'':' lk'}" data-act="lesj" data-d="1" ${nj>=n?'disabled':''} aria-label="${nextOpen?'Sonraki '+unit:'Sonraki '+unit+' kilitli'}">${ic(nextOpen||nj>=n?'next':'lock')}</button></div>${up?`<button class="lvup" data-act="lvl" data-l="${up}">${up} · ${LVN[up]} seviyesine geç${ic('next')}</button>`:''}</section>`}
 function home(){const t=ltype(),l=curLevel();
  if(t==='cumle'&&(!PH||!DL))needData().then(()=>{if(CUR!=='home')return;/* now it is known whether something is left there */if(!HTU)tabHome();else if(HTU===1)S.ui.lt=ltKeep(curLevel());refreshView()}).catch(()=>{});
  const lvrow=`<div class="lvrow" data-pr="lv" role="group" aria-label="Seviye seç">${L6.map(x=>{const u=lvUnlocked(x);return `<button data-act="lvl" data-l="${x}" aria-pressed="${x===l}" aria-label="${x} ${LVN[x]}${u?'':proLv(x)?' (Pro)':' (kilitli)'}" class="${u?'':'lk'}${proLv(x)?' pv9':''}" style="--lc:var(--${x})">${proLv(x)?'<em>PRO</em>':''}<b>${x}</b>${u?`<i><u style="width:${lesN(x)?Math.round(lesCount(x)/lesN(x)*100):0}%"></u></i>`:ic('lock')}</button>`}).join('')}${pgWin('lv',2,L6.map(x=>`<span><b>${x}</b>${lvUnlocked(x)?`<i><u style="width:${lesN(x)?Math.round(lesCount(x)/lesN(x)*100):0}%"></u></i>`:ic('lock')}</span>`).join(''))}</div>`;
- /* on a short screen the button that starts the lesson comes first */const lo=innerHeight<700;return(lo?'':indCard())+lvrow+pgHost('lv')+(lo?indCard():'')+`<div class="hrs">${hrest()}</div>`}
-/* all that stands below the card */
-function hrest(){return sesCard()+pracBox()+questCard()+topicCard()+proBan()+phCard()+bookCard()}
+ return `<div class="lvd${LDO?' op':''}"><div>${lvrow}</div></div>`+pgHost('lv')+`<div class="hrs">${hrest()}</div>`}
+/* all that stands below the card: the quests first, their upper edge is in sight below the card */
+function hrest(){return questCard()+pracBox()+indCard()+sesCard()+topicCard()+proBan()+phCard()+bookCard()}
 /* where the learner stands: five numbers with the chosen lesson in the middle. Filled = finished, a ring = still to come. A tap goes there. The next lesson to do (t) keeps its
    own colour wherever somebody has leafed to, as today does in a calendar; when it lies outside the five it stands at their edge */
 const lsNx=(t,l)=>{const j=ltCur(t,l);return!proT(t,l)&&lvUnlocked(l)&&!ltDone(t,l,j)?j:-1};
@@ -6286,6 +6299,29 @@ function pgTo(k,i){if(PGC[k].r!==CUR)return false;const q=pgOf(k);if(!q||!q.t)re
   /* the nearer page wins; a quick stroke goes one page on, counted from the page the row was running to */const to=no?g.a:!fl?Math.round(q.p):(g.a-g.p0)*d>.02?g.a+d:d>0?Math.floor(q.p+.98):Math.ceil(q.p-.98);pgRun(q,Math.max(0,g.a-1,Math.min(q.c.n-1,g.a+1,to)),vv)};
  v.addEventListener('touchend',e=>up(0,e),{passive:true});v.addEventListener('touchcancel',e=>up(1,e),{passive:true});
  v.addEventListener('click',e=>{if(Date.now()-PGK<350&&!e.target.closest('[data-pr]')){e.stopPropagation();e.preventDefault();return}if(PGR&&!e.target.closest('[data-pr]'))pgFlush()},true)}
+
+/* ---------- the levels above the card ----------
+   They are out of sight (.lvd has no height), so a page that runs to its top stops at the card, however fast it was. Only a new pull that begins at the top draws them
+   out, with the finger; a stroke up, or scrolling on, puts them away again. LDO: they are out */
+const LDH=78;let LDO=0;
+const lvdEl=()=>CUR==='home'?$('.lvd'):null;
+function lvdPut(h,ms){const e=lvdEl();if(!e)return;e.style.transition=ms&&!RM?`height ${ms}ms cubic-bezier(.2,.8,.3,1)`:'none';e.style.height=h+'px'}
+function lvdTo(o){LDO=o?1:0;const e=lvdEl();if(!e)return;e.offsetHeight;e.classList.toggle('op',!!o);lvdPut(o?LDH:0,240)}
+/* the page has been scrolled on while they were out: they go, and what is on the screen stays where it is */
+function lvdFit(){const y=scTop(),e=lvdEl();if(!LDO||!e||y<=0)return;lvdPut(Math.max(0,LDH-y));e.offsetHeight;scGo(Math.max(0,y-LDH));lvdTo(0)}
+{let g=null,dn=0,tm=0,wt=0;const later=()=>{clearTimeout(tm);if(LDO)tm=setTimeout(()=>{if(!dn)lvdFit()},140)};
+ document.addEventListener('touchstart',e=>{dn=e.touches.length;g=null;if(dn>1||!lvdEl()||!e.target.closest('#view'))return;lvdFit();if(scTop()>0||!$('#sheet').hidden)return;const t=e.touches[0],[x,y]=vxy(t.clientX,t.clientY);g={x,y,l:y,t:e.timeStamp,v:0,on:0,h0:LDO?LDH:0,h:LDO?LDH:0}},{passive:true});
+ document.addEventListener('touchmove',e=>{if(!g)return;const t=e.touches[0],[x,y]=vxy(t.clientX,t.clientY),dx=x-g.x,dy=y-g.y;
+  if(!g.on){if(PGT&&PGT.on||Math.hypot(dx,dy)>8&&(Math.abs(dx)>=Math.abs(dy)||(dy>0)===!!g.h0)){g=null;return}if(Math.abs(dy)<4||Math.abs(dx)>=Math.abs(dy)||(dy>0)===!!g.h0)return;/* the phone scrolls already */if(g.h0&&!e.cancelable){g=null;return}g.on=1;PGT=null}
+  if(e.cancelable)e.preventDefault();const dt=e.timeStamp-g.t;if(dt>0){g.v=.6*(y-g.l)/dt+.4*g.v;g.l=y;g.t=e.timeStamp}
+  const h=g.h0+dy;g.h=h>LDH?LDH+(h-LDH)*.2:Math.max(0,h);lvdPut(g.h);/* the finger goes on after they are away: the page follows it */if(h<0||scTop()>0)scGo(-h)},{passive:false});
+ const up=(e,no)=>{dn=e.touches.length;const q=g;g=null;if(q&&q.on){const v=e.timeStamp-q.t<70?q.v:0;lvdTo(no?q.h0:q.h>0&&(v>.25||v>=-.25&&q.h>LDH*.45))}later()};
+ document.addEventListener('touchend',e=>up(e,0),{passive:true});document.addEventListener('touchcancel',e=>up(e,1),{passive:true});
+ document.addEventListener('scroll',later,{passive:true,capture:true});
+ /* a mouse wheel: a new turn that begins at the top */
+ document.addEventListener('wheel',e=>{const nw=e.timeStamp-wt>260;wt=e.timeStamp;if(!lvdEl()||!$('#sheet').hidden||scTop()>0||e.ctrlKey)return;if(!LDO&&nw&&e.deltaY<0)lvdTo(1);else if(LDO&&e.deltaY>0){e.preventDefault();if(nw)lvdTo(0)}},{passive:false});
+ /* reached with the keyboard or a screen reader */
+ document.addEventListener('focusin',e=>{if(!LDO&&e.target.closest&&e.target.closest('.lvd')){scGo(0);lvdTo(1)}})}
 
 /* ---------- the week in short ----------
    S.hf = {w: its Monday, and what the counters of hfNow() said when it began}. The window comes once, on Sunday, before the first lesson of the day.
@@ -10046,7 +10082,7 @@ function route(){if(!(history.state&&history.state.t))his(hNow()||'home');const 
  const sub=(r==='ayarlar'&&STF[parts[1]]||r==='sahip'&&S.set.own&&OWF[parts[1]]||r==='rozetler'&&!need('rozetler')&&!gtOff('rozetler')&&acF().some(x=>x[0]===parts[1]))?parts[1]:'';if(!sub&&parts[1]&&(r==='ayarlar'||r==='sahip'||r==='rozetler'))his(r);
  if(r!=='kitap'){if(rdOn())rdStop();RDV=null}if(CUR==='sesim'&&r!=='sesim')sesStop();if(CUR==='arama'&&r!=='arama')arBye();
  if(!IMM.includes(r)&&G){stopTimers();G=null}
- yasOut();const prev=CUR;if(IMM.includes(r)&&!IMM.includes(prev)){BACK=prev;sadPre()}else if(LVR.includes(r))sadPre();if(prev!==r)PVR=prev;tabMove(r,prev);/* a folder of the settings opens or closes: the list is found again where it was left */const sm=prev===r&&sub!==STO,sy=sm&&!sub&&STB?STY:0;if(sm&&!STO)STY=scTop();if(sm||prev!==r){STB=sub&&prev===r?1:0;STO=sub;STA=sm&&sub?1:0}CUR=r;if(r==='home'&&(prev!==r||!HMQ))HMN=1;SHN=null;wpClose();if(prev!==r&&(prev==='kitap'||r==='kitap'))applySet();if(!$('#sheet').hidden){$('#sheet').hidden=true;document.body.style.overflow='';SH=null}if(QT)askEnd();
+ yasOut();const prev=CUR;if(IMM.includes(r)&&!IMM.includes(prev)){BACK=prev;sadPre()}else if(LVR.includes(r))sadPre();if(prev!==r)PVR=prev;tabMove(r,prev);/* a folder of the settings opens or closes: the list is found again where it was left */const sm=prev===r&&sub!==STO,sy=sm&&!sub&&STB?STY:0;if(sm&&!STO)STY=scTop();if(sm||prev!==r){STB=sub&&prev===r?1:0;STO=sub;STA=sm&&sub?1:0}CUR=r;if(r==='home'&&(prev!==r||!HMQ))HMN=1;if(prev!==r)LDO=0;SHN=null;wpClose();if(prev!==r&&(prev==='kitap'||r==='kitap'))applySet();if(!$('#sheet').hidden){$('#sheet').hidden=true;document.body.style.overflow='';SH=null}if(QT)askEnd();
  if(r!=='seri')SRM=null;document.documentElement.classList.toggle('imm',IMM.includes(r));renderDock();top();refreshView();if(prev!==r||r==='kitap'||r==='sinavlar'||r==='ozel'||r==='ara')scGo(0);else if(sm)scGo(sy);if(r!=='home')bdClose(1);else yerSor();if(prev!==r){qsClose(1);if(prev==='onb')qsMark();else if(inAct(prev))QSA=1}setTimeout(celebrate,QSA&&!inAct(r)?300:650);/* the online parts hear of it: go() replaces the history entry, which fires no hashchange */setTimeout(()=>dispatchEvent(new Event('ttsayfa')),0)}
 const onRes=()=>(shRes(),document.documentElement.classList.toggle('onres',!!$('#view .res')));
 /* the home page is asked for again whenever something arrives from outside (account, settings, sentences). What is the same stays untouched, what differs is exchanged without a second entrance:
