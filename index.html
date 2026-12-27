@@ -9917,10 +9917,9 @@ function ntPlan(now=Date.now()){const n=S.set.ntf,z=new Date(now),T=DAY(),at=(d,
 /* ---------- showing ---------- */
 let NTL=[],NTT=0,NTZ=0;/* the stored list; the timer; up to when everything has been shown */
 async function ntSave(){if(!S||!W.length)return;NTL=ntOn()?ntPlan():[];if(NAT()){wgPut();return ntPutN()}ntSend();if(ntWhy()&&ntWhy()!=='sor'||!window.caches)return;try{const c=await caches.open(NTC);await c.put('nt.json',new Response(JSON.stringify({on:ntOn()?1:0,q:NTQ,z:NTZ,s:NPS?1:0,l:NTL}),{headers:{'content-type':'application/json'}}))}catch(e){}}
-/* an iPhone puts its own line "from TiloTalk" under the title: with the name on top the message stays in one piece */
-const ntHd=x=>isIOS()&&x.b!=='TiloTalk'?['TiloTalk',x.b+'\n'+x.m]:[x.b,x.m];
-const ntOpt=x=>({body:ntHd(x)[1],icon:'icons/tilo-192.png',badge:'icons/tilo-rozet.png',tag:'tilotalk-'+x.k,lang:'tr',data:{u:x.u}});
-async function ntShow(x){try{const r=await navigator.serviceWorker.ready;await r.showNotification(ntHd(x)[0],ntOpt(x));return true}catch(e){return false}}
+/* the bold line says what it is about. The name of the app is never written here: the phone adds it by itself */
+const ntOpt=x=>({body:x.m,icon:'icons/tilo-192.png',badge:'icons/tilo-rozet.png',tag:'tilotalk-'+x.k,lang:'tr',data:{u:x.u}});
+async function ntShow(x){try{const r=await navigator.serviceWorker.ready;await r.showNotification(x.b,ntOpt(x));return true}catch(e){return false}}
 /* in the background: the next one of the list, as long as the page is allowed to run */
 function ntArm(){clearTimeout(NTT);if(NAT()||!document.hidden||!ntOn()||NPS)return;const x=NTL.find(y=>y.t>Math.max(NTZ,Date.now()-6e4));if(!x)return;
  NTT=setTimeout(async()=>{if(!document.hidden||!ntOn())return;if(Date.now()>=x.t-1e3){NTZ=x.t;if(Date.now()<x.e){await ntShow(x);try{const c=await caches.open(NTC),r=await c.match('nt.json');if(r){const d=await r.json();d.z=Math.max(d.z||0,NTZ);await c.put('nt.json',new Response(JSON.stringify(d),{headers:{'content-type':'application/json'}}))}}catch(e){}}}ntArm()},Math.min(Math.max(0,x.t-Date.now()),6e5))}
@@ -9938,7 +9937,7 @@ function ntBadge(){if(!navigator.setAppBadge||!PWA)return;try{const c=ntOn()&&S.
 /* opened again: what has been shown is no news any more */
 async function ntClear(){if(ntWhy())return;try{const r=await navigator.serviceWorker.ready;(await r.getNotifications()).forEach(n=>{if(/^tilotalk-/.test(n.tag)&&n.tag!=='tilotalk-test')n.close()})}catch(e){}}
 async function ntReg(){if(!ntOn())return;try{const r=await navigator.serviceWorker.ready;if(!r.periodicSync||!APP())return;const p=await navigator.permissions.query({name:'periodic-background-sync'});if(p.state!=='granted')return;await r.periodicSync.register('tilotalk',{minInterval:3*36e5});NTB=1}catch(e){}}
-async function ntTest(){if(NAT()){try{await LNB().schedule({notifications:[{id:1,title:'TiloTalk',body:'Bildirimler çalışıyor. Hadi bir ders yapalım!',schedule:{at:new Date(Date.now()+3e3)}}]});toast('3 saniye sonra gelecek')}catch(e){toast('Bildirim gösterilemedi')}return}const ok=await ntShow({k:'test',b:'TiloTalk',m:'Bildirimler çalışıyor. Hadi bir ders yapalım!',u:'home'});if(!ok)toast('Bildirim gösterilemedi')}
+async function ntTest(){if(NAT()){try{await LNB().schedule({notifications:[{id:1,title:'Bildirimler çalışıyor',body:'Hadi bir ders yapalım!',schedule:{at:new Date(Date.now()+3e3)}}]});toast('3 saniye sonra gelecek')}catch(e){toast('Bildirim gösterilemedi')}return}const ok=await ntShow({k:'test',b:'Bildirimler çalışıyor',m:'Hadi bir ders yapalım!',u:'home'});if(!ok)toast('Bildirim gösterilemedi')}
 const ntHid=()=>{if(!S||!W.length||!S.onb)return;if(document.hidden){if(ntOn()){ntSave().then(ntArm);ntArm()}}else{clearTimeout(NTT);ntClear();ntFb();orLoad()}ntBadge()};
 document.addEventListener('visibilitychange',ntHid);
 /* a notification was tapped while the app was still there (sw.js) */

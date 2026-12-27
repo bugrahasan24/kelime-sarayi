@@ -75,9 +75,9 @@ self.addEventListener('activate', e => {
    The page leaves a list (nt.json, 10h_bildirim.js): on; q = from and to which minute of the day; z = up to when everything has been shown;
    l = [{t when, e until when it makes sense, k kind, b title, m text, u page, p order, f 1 = may come a few hours earlier}].
    The phone wakes an installed app only now and then, so what would come within the next hours is shown right away. One at a time, never over an open app. */
-// an iPhone writes its own line "from TiloTalk" under the title: with the name on top the message below stays in one piece
+// the bold line says what it is about; the name of the app is left to the phone
 const APPLE = /iP(hone|ad|od)|Macintosh/.test(navigator.userAgent);
-const note = x => { const b = String(x.b || 'Bugünkü dersin hazır'), m = String(x.m || 'Kısa bir ders seni bekliyor.'); return self.registration.showNotification(APPLE ? 'TiloTalk' : b, { body: APPLE ? b + '\n' + m : m, icon: 'icons/tilo-192.png', badge: 'icons/tilo-rozet.png', tag: 'tilotalk-' + (x.k || 'ders'), lang: 'tr', data: { u: x.u } }); };
+const note = x => { const b = String(x.b || 'Bugünkü dersin hazır'), m = String(x.m || 'Kısa bir ders seni bekliyor.'); return self.registration.showNotification(b, { body: m, icon: 'icons/tilo-192.png', badge: 'icons/tilo-rozet.png', tag: 'tilotalk-' + (x.k || 'ders'), lang: 'tr', data: { u: x.u } }); };
 const noteRead = () => caches.open(NOTE).then(c => c.match('nt.json')).then(r => (r ? r.json() : null)).catch(() => null);
 const noteDue = async now => {
   const d = await noteRead();
