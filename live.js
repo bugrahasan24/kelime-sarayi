@@ -27,6 +27,8 @@ const plainT = x => String(x || '').replace(/<[^>]+>/g, '').replace(/[*_]/g, '')
 
 export function createLive({ db, KS, getUser, openLogin }) {
   let R = null;        // aktif oda
+  // seçilmediyse Oyunlar başlığındaki seviye
+  const gLv = () => KS.L6.includes(KS.S.pool) ? KS.S.pool : KS.curLevel();
   const C = { mode: 'kelime', lvl: null, topic: '', n: 20 }; // oda kurarken seçilenler
   let tick = 0, nextT = 0, busy = false;
   const QT = () => (R && R.room && R.room.qt) || 15000;
@@ -290,7 +292,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
     try { await createRoom(); } finally { busy = false; }
   }
   async function createRoom() {
-    const c = { ...C, lvl: C.lvl || KS.curLevel() };
+    const c = { ...C, lvl: C.lvl || gLv() };
     let code = '', qs;
     try { qs = await buildQs(c); } catch (e) { qs = []; }
     if (qs.length < Math.min(c.n, 6)) return KS.toast('Sorular hazırlanamadı. Tekrar dene.');
@@ -501,7 +503,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
 <div class="btns"><button class="btn pri wide" data-act="fbopen">${ic('user')}Giriş yap ya da hesap aç</button></div></div>`;
 
     if (!R) {
-      const cl = C.lvl || KS.curLevel(), chip = (act, v, on, txt) => `<button class="chip"${act === 'lvtopic' ? ' style="height:auto;min-height:34px;padding:6px 13px;white-space:normal;text-align:left"' : ''} data-act="${act}" data-v="${v}" aria-pressed="${on}">${txt}</button>`;
+      const cl = C.lvl || gLv(), chip = (act, v, on, txt) => `<button class="chip"${act === 'lvtopic' ? ' style="height:auto;min-height:34px;padding:6px 13px;white-space:normal;text-align:left"' : ''} data-act="${act}" data-v="${v}" aria-pressed="${on}">${txt}</button>`;
       const lab = t => `<p class="muted" style="font-size:calc(13.5px*var(--fz,1));font-weight:800;margin:12px 0 8px">${t}</p>`;
       const tps = C.mode === 'gramer' ? KS.GR().filter(t => t.lv === cl) : [];
       const mins = Math.round(C.n * QTS[C.mode] / 2 / 60000) || 1;
@@ -559,7 +561,7 @@ ${q.done ? `<p style="text-align:center;font-weight:900;margin:10px 0;color:${q.
 </div>
 ${xpCard()}
 <div class="grp" style="margin-top:12px">${vs()}</div>
-<div class="btns" style="margin-top:14px"><button class="btn pri wide" data-act="dlfind">${ic('bolt')}Yeni rakip bul</button><button class="btn soft wide" data-act="lvback">Çevrimiçi oyunlara dön</button></div>`;
+<div class="btns gbt"><button class="btn pri wide" data-act="dlfind">${ic('bolt')}Yeni rakip bul</button><div class="gb2"><button class="btn gbh" data-act="lvhome">${ic('home')}Ana sayfa</button><button class="btn gbk" data-act="lvback">${ic('dice')}Oyunlar</button></div></div>`;
     }
     const s = sorted(), all = settle(R).fin;
     const mp = s.find(p => p.id === me().uid), rank = mp ? place(mp) : s.length, tie = mp && s.some(p => p !== mp && (p.score || 0) === (mp.score || 0));
@@ -570,7 +572,7 @@ ${xpCard()}
 </div>
 ${xpCard()}
 <h3 class="h2">Sıralama</h3><div class="grp">${board()}</div>
-<div class="btns" style="margin-top:14px"><button class="btn pri wide" data-act="lvreset">${ic('repeat')}Yeni oda</button><button class="btn soft wide" data-act="lvback">Çevrimiçi oyunlara dön</button></div>`;
+<div class="btns gbt"><button class="btn pri wide" data-act="lvreset">${ic('repeat')}Yeni oda</button><div class="gb2"><button class="btn gbh" data-act="lvhome">${ic('home')}Ana sayfa</button><button class="btn gbk" data-act="lvback">${ic('dice')}Oyunlar</button></div></div>`;
   }
 
   function joinSheet() {
@@ -603,6 +605,7 @@ ${xpCard()}
     lvquit: async () => { const to = goTo; KS.closeSheet(); const p = leave(); if (to) KS.go(to); await p; },
     lvreset: () => { stop(); refresh(); },
     lvback: () => { stop(); KS.go('oyunlar/cevrimici'); },
+    lvhome: () => { stop(); KS.go('home'); },
     dlfind: () => { if (noPro('duel')) return; stop(); search(); },
     dlcancel: () => { stopSearch(); KS.go('oyunlar/cevrimici'); },
     dllvl: b => { DL = b.dataset.v; refresh(); }
