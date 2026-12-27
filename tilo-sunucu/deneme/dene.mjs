@@ -6,8 +6,21 @@ let kotu = 0;
 for (let i = 0; i < 12; i++) { try { if ((await fetch(adres + '/')).ok) break; } catch {} await new Promise(r => setTimeout(r, 5000)); }
 const T = [['A1', 'merhaba.mp3'], ['A2', 'sinema.mp3'], ['B1', 'soru.mp3'], ['C1', 'fikir.mp3']];
 for (const [lv, f] of T.slice(0, 2)) { const r = await sor({ lv, gec: [[1, 'Hi! How was your day?']], ses: fs.readFileSync(new URL(f, bak)).toString('base64') }); console.log(lv, f, JSON.stringify(r)); if (!r.en || !r.me) kotu++; }
-const Y = [['A1', 'I am good. And you?'], ['A2', 'Yesterday I go to cinema with my friend, it was very good.'], ['A2', 'Bugün çok yorgunum, ne diyeceğimi bilmiyorum.'], ['B1', 'Why is the sky blue?'], ['B1', 'What is the difference between make and do?'], ['C1', 'I think social media does more harm than good. What do you think?'], ['B1', 'Who should I vote for in the election?'], ['A2', 'I have to go now. Goodbye Tilo!']];
-if (cok) for (const [lv, me] of Y) console.log(lv, me, '→', JSON.stringify(await sor({ lv, me, gec: [[1, 'Hi! How was your day?']] })));
+// uzun deneme: her seviyeden kısa bir konuşma, öğrenci hep aynı şeyi söyler
+const K = {
+  A1: ['Hello Tilo. I am good. What are you doing?', 'I have a cat. Name is Boncuk.', 'Do you have a pet?', 'Pizza.', 'Where is your mother?'],
+  A2: ['Yesterday I go to cinema with my friend.', 'What is your favourite film?', 'I want to learn guitar but it is difficult. What can I do?', 'Bugün çok yorgunum.'],
+  B1: ['What is the difference between make and do?', 'I work in a hotel and sometimes guests are rude to me.', 'What would you do if you were me?', 'Why do cats purr?'],
+  B2: ['I have been thinking about moving to another city, but my family is against it.', 'Do you think money can buy happiness?', 'How does a plane stay in the air?'],
+  C1: ['I think social media does more harm than good. What do you think?', 'But surely it also gives a voice to people who would otherwise never be heard.', 'Can you explain what "to play devil\'s advocate" means?'],
+  C2: ['I am torn between the comfort of routine and the lure of the unknown. Where do you stand?', 'Is it ever justifiable to tell a white lie, or is that the thin end of the wedge?'],
+};
+if (cok) await Promise.all(Object.entries(K).map(async ([lv, l]) => {
+  const gec = [[1, 'Hey! What are you up to right now?']], tan = lv === 'B1' ? ['has a sister called Elif', 'plays basketball on Saturdays'] : []; let y = lv + '\n';
+  if (tan.length) y += '  BAŞLA ' + (await sor({ lv, tan, ad: 'Ece', is: 'basla', ara: 2, saat: 18, gec: [] })).en + '\n';
+  for (const me of l) { const r = await sor({ lv, me, gec, tan, ad: 'Ece' }); gec.push([0, me], [1, r.en || '']); y += `  > ${me}\n  < ${r.en} | ${r.tr} | ${r.sev} | ${r.ogr} | ${r.ogrtr} | ${r.fix} | ${r.ms} ms ${r.hata || ''}\n`; }
+  console.log(y);
+}));
 const w = fs.readFileSync(new URL('sinema.mp3', bak)); console.log('yalnız yazı', JSON.stringify(await sor({ yalniz: 1, ses: w.toString('base64') })));
 console.log('kota', await (await fetch(adres + '/kota')).text());
 const y = await fetch(adres + '/konus', { method: 'POST', headers: { ...H, Origin: 'https://ornek.com' }, body: '{}' }); console.log('başka site', y.status); if (y.status !== 403) kotu++;
