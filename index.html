@@ -513,11 +513,11 @@ html.imm .toasts{bottom:auto;top:calc(14px + env(safe-area-inset-top))}
 /* the light ends before the edges: there the ground is the plain colour of the page */
 .boot::before{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--sc);background:radial-gradient(circle calc(var(--u)*320) at 50% 50%,#ff9a88 0,#ff7b6b 50%,#fa5f50 100%)}
 .boot .bst{position:absolute;left:calc(50% - var(--u)*170);bottom:calc(var(--sc)/2 - var(--u)*368.5);width:calc(var(--u)*340);height:calc(var(--u)*737)}
-.bst>*{position:absolute}.bst .bh1,.bst .bh2{border-radius:50%;background:rgb(255 255 255/.17);left:calc(var(--u)*35);top:calc(var(--u)*170);width:calc(var(--u)*270);height:calc(var(--u)*270)}.bst .bh2{left:calc(var(--u)*62);top:calc(var(--u)*197);width:calc(var(--u)*216);height:calc(var(--u)*216)}
-.bst .bsh{left:calc(var(--u)*92);top:calc(var(--u)*423);width:calc(var(--u)*150);height:calc(var(--u)*18);background:radial-gradient(closest-side,rgb(120 20 20/.34),rgb(120 20 20/0))}
-.bst .bim{left:calc(var(--u)*68);top:calc(var(--u)*158);width:calc(var(--u)*212);height:calc(var(--u)*274.8);max-width:none;-webkit-user-drag:none}
-.bst svg{display:block;left:calc(var(--u)*54);top:calc(var(--u)*486);width:calc(var(--u)*232);height:auto;fill:#fff}
-.bst .blo{left:0;right:0;top:calc(var(--u)*578);opacity:0;animation:blo .4s 1.3s forwards}@keyframes blo{to{opacity:1}}
+.boot .bst>*{position:absolute}.boot .bst .bh1,.boot .bst .bh2{border-radius:50%;background:rgb(255 255 255/.17);left:calc(var(--u)*35);top:calc(var(--u)*170);width:calc(var(--u)*270);height:calc(var(--u)*270)}.boot .bst .bh2{left:calc(var(--u)*62);top:calc(var(--u)*197);width:calc(var(--u)*216);height:calc(var(--u)*216)}
+.boot .bst .bsh{left:calc(var(--u)*92);top:calc(var(--u)*423);width:calc(var(--u)*150);height:calc(var(--u)*18);background:radial-gradient(closest-side,rgb(120 20 20/.34),rgb(120 20 20/0))}
+.boot .bst .bim{left:calc(var(--u)*68);top:calc(var(--u)*158);width:calc(var(--u)*212);height:calc(var(--u)*274.8);max-width:none;-webkit-user-drag:none}
+.boot .bst svg{display:block;left:calc(var(--u)*54);top:calc(var(--u)*486);width:calc(var(--u)*232);height:auto;fill:#fff}
+.boot .bst .blo{left:0;right:0;top:calc(var(--u)*578);opacity:0;animation:blo .4s 1.3s forwards}@keyframes blo{to{opacity:1}}
 .boot .bar{width:calc(var(--u)*120);height:6px;margin:0 auto 6px;background:rgb(255 255 255/.32)}.boot .bar i{background:#fff}
 .boot p{font-weight:800;line-height:1.4;padding:0 24px}.boot.err .blo{opacity:1;animation:none}.boot.err .bar{display:none}.boot.err p{margin:0;font-size:calc(17px*var(--fz,1))}.boot.err .btn{background:#fff;color:#d9483b;box-shadow:none}
 .boot.out{opacity:0;pointer-events:none}
@@ -685,7 +685,7 @@ html.imm main{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:c
 .hero9 .ltsw button[aria-pressed=true]{background:#fff;color:var(--hc);box-shadow:0 3px 0 rgb(0 0 0/.12)}
 .hero9 .htx{min-height:130px;padding-right:120px}
 /* the shared frame of the clothes leaves room for hats above and wings at the sides: 147px shows Tilo as big as 128px did before */
-.hero9 .htilo{position:absolute;right:-29px;top:-22px;width:183px;height:196px;object-fit:fill;pointer-events:none}.pgs.on .htilo{animation:tbob 3.4s ease-in-out infinite}.pgv.mv .htilo{animation-play-state:paused}
+.hero9 .htilo{position:absolute;right:-29px;top:-22px;width:183px;height:196px;object-fit:fill;pointer-events:none}.hero9 .htilo{animation:tbob 3.4s ease-in-out infinite;will-change:transform}
 .hero9 .htb{position:absolute;right:0;top:-8px;width:128px;height:166px;border-radius:40px;-webkit-tap-highlight-color:transparent}.hero9 .htb:active{background:none}
 .hero9 .lbl{color:rgb(255 255 255/.88);margin-top:4px}
 .hero9 h2{font-size:calc(23px*var(--fz,1));font-weight:900;margin:2px 0 0;line-height:1.2;letter-spacing:-.2px}
@@ -731,7 +731,7 @@ html.imm main{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:c
 .lbw.mv .kmb{animation:kmv .65s cubic-bezier(.2,.9,.3,1) var(--d) both}
 @keyframes kmv{from{left:var(--a);transform:translateX(calc(var(--a)*-1))}to{left:var(--b);transform:translateX(calc(var(--b)*-1))}}
 .lbw.tm .kmb{left:50%;transform:translateX(-50%)}
-.kmb.pop b{transform-origin:50% 100%;animation:kmp .45s cubic-bezier(.3,1.5,.5,1) var(--e) both}@keyframes kmp{0%{transform:scale(.6)}45%{transform:scale(1.14)}100%{transform:none}}
+.kmb.pop b{transform-origin:var(--b) 100%;animation:kmp .45s cubic-bezier(.3,1.5,.5,1) var(--e) both}@keyframes kmp{0%{transform:scale(.6)}45%{transform:scale(1.14)}100%{transform:none}}
 .kmb.off b{color:var(--mut);animation:kmo .38s ease-in var(--e) both}@keyframes kmo{to{opacity:0;transform:translateY(5px) scale(.9)}}
 
 /* the first lesson of the day: the flame is lit */
@@ -2291,7 +2291,7 @@ p.hcl.ok{display:flex;justify-content:center;align-items:center;gap:6px;color:va
 .qp .sayt .q-sent.kar{font-size:calc(calc(clamp(23px,calc(var(--ah)*.035),29px)*var(--sf,1))*var(--fz,1))}.qp .sayt .q-sent.kar.pg{font-size:calc(calc(clamp(18px,calc(var(--ah)*.0262),23px)*var(--sf,1))*var(--fz,1))}
 .sayt .q-sub{font-size:calc(calc(16px*var(--sf,1))*var(--fz,1))}
 /* ---------- pages side by side (06a_kaydir.js) ---------- */
-.pgv{position:relative;margin:0 -16px -34px;padding:0 16px 34px;overflow:hidden;overflow:clip;pointer-events:none}.pgt{position:relative;will-change:transform}.pgs{position:absolute;top:0;left:calc(var(--i)*(100% + 22px));width:100%;pointer-events:auto}.pgs.on{position:relative}
+.pgv{position:relative;margin:0 -16px -34px;padding:0 16px 34px;overflow:hidden;overflow:clip;pointer-events:none}.pgt{position:relative;will-change:transform}/* each page is a picture of its own for the phone: painted once, then only moved */.pgs{will-change:transform;position:absolute;top:0;left:calc(var(--i)*(100% + 22px));width:100%;pointer-events:auto}.pgs.on{position:relative}
 .pgs:not(.on) .pop{animation:none!important}.pgs:not(.on) .vgp *,.pgv.mv .vgp *{animation-play-state:paused!important}
 .sgs{position:sticky;top:calc(var(--tb) + env(safe-area-inset-top));z-index:6;margin:0 -16px;padding:4px 16px 10px;background:var(--bg)}.sgs .seg{position:relative;margin:0}.sgs .seg button{position:relative;z-index:1;transition:color .18s}.sgs .seg button[aria-pressed=true]{background:none;box-shadow:none}
 .sgp{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px - (var(--n) - 1)*4px)/var(--n));border-radius:11px;background:var(--card);box-shadow:var(--sh1);will-change:transform}
@@ -2507,7 +2507,7 @@ html:has(.arV),html:has(.arV) body{overflow:hidden;overscroll-behavior:none}.arV
 .hm main{padding-top:0}
 .pgv[data-p=lv]{margin:0 -16px -34px;padding:10px 10px 34px}
 .pgs>.hero9{--fh:calc(100dvh - var(--tb) - env(safe-area-inset-top) - var(--dks) - 20px);min-height:var(--fh);display:flex;flex-direction:column;border-radius:30px;padding:16px 18px 18px;box-shadow:none}
-.pgs>.hero9>*{flex:none}.pgs>.hero9 .htx{flex:1 1 auto;min-height:128px;padding-right:0}
+.pgs>.hero9>*{flex:none}.pgs>.hero9 .htx{flex:1 1 auto;min-height:128px;padding-right:0;z-index:2}.pgv .hcr .pop{animation:none}.hero9 .hcr .crest{filter:none;border-radius:50%;box-shadow:0 3px 6px rgb(0 0 0/.25)}
 .pgs>.hero9 .htx :is(h2,.sub,.lbl){position:relative;z-index:1;max-width:62%}
 /* Tilo in his own proportions (the drawings are square), low on the right; the feet stand just above the lessons. The dragon's wings are wider than the rest */
 .pgs>.hero9 .htilo{top:auto;bottom:-32px;right:-28px;width:auto;height:min(94%,216px,calc(54*var(--vw)));aspect-ratio:1;object-fit:contain}.pgs>.hero9 .htilo[src*="-dragon"]{right:-14px}
@@ -4032,7 +4032,7 @@ async function acReady(){const c=actx();if(!c||ACB)return null;if(c.state==='run
 function unlockAudio(){mediaSession();elPrime();if(ACB){ACB=0;const o=AC;AC=null;try{o&&o.close().catch(()=>{})}catch(e){}}
  const c=actx();if(!c)return;try{if(c.state!=='running')c.resume().catch(()=>{});const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0)}catch(e){}}
 /* swiping cards makes no click: the end of any touch wakes a sleeping engine too */
-for(const ev of['touchend','click'])document.addEventListener(ev,()=>{if(ACB||!AC||AC.state!=='running'){if(Date.now()-WKT>300){WKT=Date.now();unlockAudio()}}},{capture:true,passive:true});
+for(const ev of['touchend','click'])document.addEventListener(ev,()=>{/* not while a page is being pushed: starting the sound takes the phone a moment */if(PGT&&PGT.on)return;if(ACB||!AC||AC.state!=='running'){if(Date.now()-WKT>300){WKT=Date.now();unlockAudio()}}},{capture:true,passive:true});
 /* the second way to play, for when the engine does not wake up: an ordinary player with the same recording */
 let EL=null,ELU='',ELP=0;
 function elGet(){if(!EL){EL=new Audio();EL.preload='auto';EL.setAttribute('playsinline','')}return EL}
@@ -6205,9 +6205,7 @@ function bookCard(){if(gtOff('kitaplar'))return'';if(!BK){loadBooks().then(()=>{
  const b=nextBook();if(!b)return '<div id="nbk"></div>';const p=bookProg(b),o=bookOpen(b);
  return `<div id="nbk"><h3 class="h2">Sıradaki kitap</h3><button class="card nb" data-act="book" data-b="${b.id}"><span class="cv"><img src="img/b/${bkCv(b.id)}.webp" alt="" loading="lazy"></span><span class="grow"><b>${esc(b.t)}</b><span class="tags"><span class="tag lv" style="background:var(--${b.l})">${b.l}</span><span class="tag">~${Math.max(5,Math.round(b.n/150))}&nbsp;dk</span>${o?p?`<span class="tag">%${p}</span>`:'':proTag()}</span><span class="muted" style="font-size:calc(14px*var(--fz,1));display:block">${esc(b.s)}</span><span class="go-l">${!o?'Pro’da oku':p?'Devam et':'Oku'}${ic('next')}</span></span></button></div>`}
 /* Tilo sways by the clock of the page, not by the card he stands on: another tab, lesson or level draws a new card, and he goes on where he was */
-const tbSync=()=>$$('.htilo').forEach(e=>{if(!e.getAnimations)return;for(const a of e.getAnimations())if(a.animationName==='tbob'&&a.startTime!==0)try{a.startTime=0}catch(x){}});
-document.addEventListener('animationstart',e=>{if(e.animationName==='tbob')tbSync()},true);
-new MutationObserver(l=>{if(l.some(m=>m.addedNodes.length))tbSync()}).observe($('#view')||document.body,{childList:true,subtree:true});
+const tbAt=r=>{for(const e of(r||$('#view')).querySelectorAll('.htilo'))if(!e.style.animationDelay)e.style.animationDelay=-Math.round(performance.now()%3400)+'ms'};
 
 /* ---------- the hour of the day on the lesson card ----------
    One town by the water in five lights (img/gun-1…5.webp). Which of them lies on the card follows the five times of the day at the place where the phone is: 1 sabah (from imsak), 2 öğle,
@@ -6262,7 +6260,8 @@ for(const n of['online','offline'])addEventListener(n,cvdSet);
 const PGG=22,PGC={
  lv:{r:'home',n:6,g:2,at:()=>L6.indexOf(curLevel()),h:i=>L6[i]===curLevel()?hero9():heroOf(L6[i]),
   set(i){const l=L6[i];ljBase();S.ui.lg=l;if(lvUnlocked(l))S.ui.lh=l;S.ui.lt=ltKeep(l);HTU=1},
-  sync(){const e=$('.hrs'),h=hrest();if(e&&e._h!==h){e.innerHTML=h;e._h=h}}},
+  /* only what differs is put in anew */
+  sync(){const e=$('.hrs'),h=hrest();if(!e||e._h===h)return;const d=document.createElement('div');d.innerHTML=h;const a=[...e.children],b=[...d.children];if(a.length!==b.length)e.replaceChildren(...b);else b.forEach((n,i)=>{if(a[i].outerHTML!==n.outerHTML)a[i].replaceWith(n)});e._h=h}},
  bk:{r:'kitaplar',n:6,g:4,at:()=>Math.max(0,L6.indexOf(S.ui.bl)),h:i=>bkPage(L6[i]),set(i){S.ui.bl=L6[i]}},
  gm:{r:'oyunlar',n:2,g:4,at:()=>GTB==='on'?1:0,h:i=>i?rOnl():gmTek(),set(i){GTB=i?'on':'tek'}}};
 /* what ACT.lvl would show for the level, without choosing it */
@@ -6275,35 +6274,43 @@ const pgWin=(k,g,inn)=>{const i=PGC[k].at();return `<span class="lvp9" aria-hidd
 /* PGR: the row that is held or runs out. e host, t row, i the page of the state, to the page it goes to */
 let PGR=null,PGT=null,PGK=0,PGI=0;
 const pgRow=k=>$(`[data-pr="${k}"]`);
-function pgPut(q,p,tr){const c=q.c,z=tr||'none',s=(e,v)=>{if(e){e.style.transition=z==='none'?z:'transform '+z;e.style.transform=v}};s(q.t,pgX(-p,PGG));const r=q.r;if(!r)return;/* before the first and behind the last page only the page gives way, the mark above stays */p=Math.max(0,Math.min(c.n-1,p));
+/* fin: at rest. The row of levels that waits behind the top bar is only set then */
+function pgPut(q,p,tr,fin){const c=q.c,z=tr||'none',s=(e,v)=>{if(e){e.style.transition=z==='none'?z:'transform '+z;e.style.transform=v}};s(q.t,pgX(-p,PGG));const r=q.r;if(!r||q.k==='lv'&&!LVO&&!fin)return;/* before the first and behind the last page only the page gives way, the mark above stays */p=Math.max(0,Math.min(c.n-1,p));
  if(q.k!=='lv')return s(r.querySelector('.sgp'),pgX(p,c.g));const w=q.w||(q.w=r.querySelector('.lvp9'));if(!w)return;s(w,pgX(p,c.g));const a=w.children;s(a[a.length-1],`translate3d(calc(${+(-p).toFixed(4)}*(100% + ${c.g}px)/6),0,0)`);
  for(let n=0;n<c.n;n++){a[n].style.transition=z==='none'?z:'opacity '+z;a[n].style.opacity=Math.max(0,Math.min(1,p-n+1))}}
 /* the pages from a to b exist, up to date. While the row moves each is written only once: the finger may lie on one of them */
 /* a page by its number: only the pages themselves, the books and games inside have numbers too */
 const pgNth=(q,i)=>[...q.t.children].find(x=>+x.dataset.i===i);
-function pgFill(q,a,b){for(let i=Math.max(0,a);i<=Math.min(q.c.n-1,b);i++){let e=pgNth(q,i);if(e&&e.classList.contains('on')||q.ok&&q.ok.has(i))continue;if(q.ok)q.ok.add(i);const h=q.c.h(i);if(!e){e=document.createElement('div');e.className='pgs';e.dataset.i=i;e.style.setProperty('--i',i);e.inert=true;q.t.append(e)}if(e._h!==h){e.innerHTML=h;e._h=h;for(const m of e.querySelectorAll('img[loading]'))m.loading='eager'}}}
+/* id: from pgIdle, which looks whether a page is still up to date; under the finger the levels are taken as they are */
+function pgFill(q,a,b,id){for(let i=Math.max(0,a);i<=Math.min(q.c.n-1,b);i++){let e=pgNth(q,i);if(e&&(e.classList.contains('on')||q.k==='lv'&&!id&&e._h)||q.ok&&q.ok.has(i))continue;if(q.ok)q.ok.add(i);const h=q.c.h(i);if(!e){e=document.createElement('div');e.className='pgs';e.dataset.i=i;e.style.setProperty('--i',i);e.inert=true;q.t.append(e)}if(e._h!==h){e.innerHTML=h;e._h=h;if(q.k==='lv')tbAt(e);else for(const m of e.querySelectorAll('img[loading]'))m.loading='eager'}}}
 function pgOf(k){const e=$(`.pgv[data-p="${k}"]`);if(!e)return null;if(PGR&&PGR.e===e)return PGR;const c=PGC[k],i=c.at();return{k,c,e,t:e.firstChild,r:pgRow(k),i,to:i,p:i}}
-/* the neighbours are made ready while nothing else happens */
-function pgIdle(){clearTimeout(PGI);PGI=setTimeout(()=>{if(PGR||PGT||document.hidden)return;for(const k in PGC)if(PGC[k].r===CUR){const q=pgOf(k);if(q){if(k==='lv'){const e=$('.hrs');if(e&&!e._h)e._h=hrest()}pgFill(q,q.i-1,q.i+1);/* what is further away is made when it is needed: every page is a large picture for the phone */if(k==='lv')for(const e of[...q.t.children])if(Math.abs(e.dataset.i-q.i)>1)e.remove()}}},RM?0:260)}
+/* what can wait is done while no finger is on the glass and nothing runs, one small step after the other: saving, the part below the card, then the other pages, the nearest first.
+   All six levels stand ready, so a quick row of strokes meets nothing that would first have to be built */
+let PGD=0;
+function pgIdle(ms){clearTimeout(PGI);PGI=setTimeout(()=>{PGI=0;if(PGT||PGR)return pgIdle(300);if(PGD===2){PGD=1;touch();save();return pgIdle(60)}if(document.hidden)return;
+ for(const k in PGC)if(PGC[k].r===CUR){const q=pgOf(k);if(!q)continue;if(k!=='lv'){pgFill(q,q.i-1,q.i+1);continue}
+  if(PGD){PGD=0;PGC.lv.sync();return pgIdle(60)}const e=$('.hrs');if(e&&!e._h)e._h=hrest();
+  const o=[0,1,-1,2,-2,3,-3,4,-4,5,-5].map(d=>q.i+d).filter(i=>i>=0&&i<6);let n=0;const step=()=>{PGI=0;if(PGT||PGR||CUR!=='home'||!q.e.isConnected)return pgIdle(300);const i=o[n++];
+   if(n===1){const c=pgNth(q,i),h=q.c.h(i);if(c&&c._h&&c._h!==h){c.innerHTML=h;c._h=h;tbAt(c)}}else pgFill(q,i,i,1);if(n<o.length)PGI=setTimeout(step,30)};step()}},RM?0:ms||260)}
 /* the place where the row is seen at this moment */
 function pgNow(q){const m=new DOMMatrixReadOnly(getComputedStyle(q.t).transform);return q.wd?-m.m41/q.wd:q.p}
-function pgOpen(q){q.wd=q.t.offsetWidth+PGG;q.e.classList.add('mv');if(!q.h){q.h=[...q.t.children].find(x=>x.classList.contains('on')).offsetHeight;/* a long page that has been scrolled: the neighbour begins where the row of buttons ends */
+function pgOpen(q){q.wd=q.t.offsetWidth+PGG;if(q.k!=='lv')q.e.classList.add('mv');if(!q.h){q.h=[...q.t.children].find(x=>x.classList.contains('on')).offsetHeight;/* a long page that has been scrolled: the neighbour begins where the row of buttons ends */
   q.of=q.k!=='lv'&&q.r?Math.max(0,scTop()-pgHome(q)):0;q.ok=new Set()}PGR=q}
 /* the scroll position at which the row of buttons comes to stand below the top bar */
 function pgHome(q){return Math.max(0,scTop()+crect(q.e).top-q.r.offsetHeight-(parseFloat(getComputedStyle(q.r).top)||0))}
-function pgNear(q,a,b){pgFill(q,a,b);for(const e of q.t.children)if(!e.classList.contains('on'))e.style.top=q.of+'px';if(q.k!=='lv'){let h=0;for(const e of q.t.children)h=Math.max(h,e.offsetHeight+(e.classList.contains('on')?0:q.of));q.e.style.minHeight=h+34+'px'}}
+function pgNear(q,a,b){pgFill(q,a,b);if(q.k==='lv')return;for(const e of q.t.children)if(!e.classList.contains('on'))e.style.top=q.of+'px';{let h=0;for(const e of q.t.children)h=Math.max(h,e.offsetHeight+(e.classList.contains('on')?0:q.of));q.e.style.minHeight=h+34+'px'}}
 /* the row runs to page i; v = speed of the finger in pages per ms */
 function pgRun(q,i,v,ms){if(!pgNth(q,i))pgNear(q,i,i);/* several quick strokes run ahead of what the finger has prepared */q.to=i;clearTimeout(q.tm);const d=Math.abs(i-q.p),dir=i>q.p?1:-1,sp=Math.max(0,(v||0)*dir);
  ms=ms||Math.round(Math.max(260,Math.min(460,sp?Math.min(300+260*d,2.6*d/sp):300+260*Math.min(1,d))));if(RM||d<.002)ms=0;
  const y1=ms&&d?Math.min(.95,.3*sp*ms/d):0,z=ms?`${ms}ms cubic-bezier(.3,${Math.max(.06,y1).toFixed(2)},.25,1)`:'none';
- for(const e of q.t.children)e.inert=+e.dataset.i!==i;pgBtn(q,i);if(ms)q.t.offsetWidth;pgPut(q,i,z);q.p=i;
+ if(q.k!=='lv')for(const e of q.t.children)e.inert=+e.dataset.i!==i;if(q.k!=='lv'||LVO)pgBtn(q,i);if(ms)q.t.offsetWidth;pgPut(q,i,z);q.p=i;
  if(q.k==='lv'){const n=pgNth(q,i),h=n?n.offsetHeight:q.h;if(!q.hs)q.hs=q.h;if(Math.abs(h-q.hs)>1){q.e.style.transition='none';q.e.style.height=q.e.offsetHeight+'px';q.e.offsetWidth;q.e.style.transition=ms?`height ${ms}ms ease`:'none';q.e.style.height=h+34+'px';q.hs=h}}
  q.tm=setTimeout(()=>pgRest(q),ms?ms+40:0)}
 const pgBtn=(q,i)=>{if(q.r)[...q.r.querySelectorAll('button')].forEach((b,n)=>{const o=String(n===i);if(b.getAttribute('aria-pressed')!==o){b.setAttribute('aria-pressed',o);if(b.hasAttribute('aria-selected'))b.setAttribute('aria-selected',o)}})};
 /* at rest: the page becomes the one of the state, without being built anew */
 function pgRest(q){clearTimeout(q.tm);if(PGR===q)PGR=null;PGT=null;const i=q.to,ch=i!==q.i;if(ch){q.c.set(i);HMQ=null}if(!q.e.isConnected){if(ch){touch();save()}return}
- const n=pgNth(q,i),o=[...q.t.children].find(x=>x.classList.contains('on')),mv=ch&&q.of>0;if(n&&n!==o){o.classList.remove('on');o._h=null;n.classList.add('on')}for(const e of q.t.children){e.style.top='';e.inert=e!==n}
- q.e.style.cssText='';q.e.classList.remove('mv');pgPut(q,i);pgBtn(q,i);if(mv)scGo(scTop()-q.of);if(ch){if(q.c.sync)q.c.sync();touch();save()}pgIdle()}
+ const n=pgNth(q,i),o=[...q.t.children].find(x=>x.classList.contains('on')),mv=ch&&q.of>0;if(n&&n!==o){o.classList.remove('on');if(q.k!=='lv')o._h=null;n.classList.add('on')}for(const e of q.t.children){if(e.style.top)e.style.top='';if(e.inert!==(e!==n))e.inert=e!==n}
+ q.e.style.cssText='';q.e.classList.remove('mv');pgPut(q,i,0,1);pgBtn(q,i);if(mv)scGo(scTop()-q.of);if(ch)PGD=2;pgIdle(420)}
 /* something else is to happen: what is running is brought to its end at once */
 function pgFlush(){const q=PGR;if(!q)return;if(PGT)q.to=Math.round(q.p);PGT=null;pgRest(q)}
 /* a tap on a button of the row; false = there is no such row on the page */
@@ -9154,7 +9161,7 @@ function proHold(a,run){const c=cfg().pop,g=G;if(!g||g.po9||!PRGO.has(a)||!c.on|
  proSheet(n?prEndK():'');SHN=()=>{if(G===g)run()};return true}
 /* reading is a quest only while there is a book left to read */
 const readOk=()=>{if(dqToday().c.read>0)return true;const all=isPro()||!cfg().p.kitap,dn=Object.keys(S.books).filter(id=>S.books[id]&&S.books[id].d&&(all||cfg().bk.includes(id))).length;return dn<(all?BKT:cfg().bk.length)};
-const VER='99';
+const VER='100';
 
 /* ---------- the four screens of the offer ----------
    City: opens by itself. Gold card: Tilo’yu ara. Six pictures: every other closed part. Table: the page of Pro (10a_pro.js, rPro).
@@ -9773,10 +9780,12 @@ const FZS=[['ana','home','t-co','Ana sayfa'],['kelime','cards','t-lav','Kelime d
 const FZ0=80,FZ1=130,FZD=5,fzOk=v=>{v=Math.round(+v/FZD)*FZD;return v>=FZ0&&v<=FZ1?v:100},fzGet=k=>(cfg().fs||{})[k]||100;
 const FZP={home:'ana',seri:'ana',oyunlar:'oyun',oyun:'oyun',canli:'oyun',duel:'oyun',kitaplar:'kitap',kitap:'kitap',lig:'lig',profil:'profil',dolap:'profil',rozetler:'profil',ayarlar:'profil',sinavlar:'snv',ozel:'ana',pro:'pro',onb:'giris',indir:'giris',tekrar:'tekrar'},
  FZK={w:'kelime',p:'cumle',d:'cumle',g:'gramer',place:'sinav',lvx:'sinav',y:'tekrar',b:'kitap',s:'snv'};
+/* the width is asked for once: every question makes the phone lay out the whole page */
+let FZW=0;addEventListener('resize',()=>{FZW=0});
 /* the part that is on the screen; the owner's own page keeps its size */
 const fzSec=()=>CUR==='ders'?G?FZK[G.kind]||'kelime':'ana':CUR==='ogren'?S.ui.ot==='cumle'&&!otLk('cumle')?'ogc':S.ui.ot==='gramer'&&!otLk('gramer')?'ogg':'ogk':FZP[CUR]||'',
  /* a narrow phone cannot hold the largest letters */
- fzV=()=>{const k=S&&fzSec(),w=Math.min(innerWidth,innerHeight);return k?Math.min(fzGet(k)/100,w<350?1.1:w<372?1.2:1.3):1};
+ fzV=()=>{const k=S&&fzSec(),w=FZW||(FZW=Math.min(innerWidth,innerHeight));return k?Math.min(fzGet(k)/100,w<350?1.1:w<372?1.2:1.3):1};
 function fzUp(){const z=fzV();for(const e of[$('#view'),$('#sheet')])if(e&&e.style.getPropertyValue('--fz')!==String(z))e.style.setProperty('--fz',z);fzBar()}
 const fzCnt=()=>FZS.filter(x=>fzGet(x[0])!==100).length;
 const fzBtn=(k,n,v)=>`<span class="fz9" role="group" aria-label="${n}"><button data-act="own" data-k="fz-:${k}" ${v<=FZ0?'disabled':''} aria-label="Küçült">A</button><b>%${v}</b><button class="b" data-act="own" data-k="fz+:${k}" ${v>=FZ1?'disabled':''} aria-label="Büyüt">A</button></span>`;
@@ -10113,7 +10122,7 @@ function homeDraw(v){const h=home(),o=HMQ,f=v.firstElementChild,bt=!!$('#boot:no
  else b.forEach((n,i)=>{if(a[i].outerHTML===n.outerHTML)return;const k=[...a[i].children],m=[...n.children];if(n.classList.contains('hrs')&&k.length===m.length&&c[i].children.length===m.length)m.forEach((y,j)=>{if(k[j].outerHTML!==y.outerHTML)c[i].children[j].replaceWith(y)});else c[i].replaceWith(n);if(n.classList.contains('hrs'))c[i]._h=null});HMQ.f=v.firstElementChild}
 function refreshView(){const v=$('#view');if(!v||!S)return;pgFlush();fzUp();if(CUR==='home'){const p=v.classList.contains('np');v.className='view'+(p?' np':'');homeDraw(v)}else{HMQ=null;v.innerHTML=ROUTES[CUR]();v.className='view'}onRes();after();pgIdle()}
 function rerender(){const v=$('#view');if(!v||!S)return;pgFlush();fzUp();if(CUR==='home')homeDraw(v);else{HMQ=null;v.innerHTML=ROUTES[CUR]()}onRes();after();pgIdle()}
-function after(){if(HF)autoMic();if(CUR==='ders'||CUR==='tekrar'){if(G&&(G.phase==='cards'||(G.mode==='review'&&!G.over)))afterSwipe();else if(G&&G.phase==='chat')afterChat();else if(G&&G.phase==='learn')afterGr();else afterQ()}else if(CUR==='onb')afterOnb();else if(CUR==='indir')afterInd();else if(CUR==='oyun'){if(G&&G.q&&!G.over&&!G.g.sp)afterQ();if(G&&G.s&&!G.over){sayFit();sayGo()}}else if(CUR==='ogren')afterLearn();else if(CUR==='kitap')afterReader();
+function after(){if(CUR==='home')tbAt();if(HF)autoMic();if(CUR==='ders'||CUR==='tekrar'){if(G&&(G.phase==='cards'||(G.mode==='review'&&!G.over)))afterSwipe();else if(G&&G.phase==='chat')afterChat();else if(G&&G.phase==='learn')afterGr();else afterQ()}else if(CUR==='onb')afterOnb();else if(CUR==='indir')afterInd();else if(CUR==='oyun'){if(G&&G.q&&!G.over&&!G.g.sp)afterQ();if(G&&G.s&&!G.over){sayFit();sayGo()}}else if(CUR==='ogren')afterLearn();else if(CUR==='kitap')afterReader();
  const pn=$('#pname');if(pn)pn.addEventListener('change',()=>{S.prof.name=pn.value.trim().slice(0,24);touch();save();top()});
  const py=$('#page');if(py)py.addEventListener('change',()=>{const a=ageOk(py.value);if(py.value.trim()&&!a)toast('Yaşını kontrol et');S.prof.age=a;py.value=a||'';touch();save()})}
 function refreshCaps(){if(CUR==='sesim'&&SSO&&!SSO.st)rerender();if(!S||!W.length)return;const s=$('#spell');if(s&&G&&G.q&&!G.q.done)G.q.typed=s.value;if($('#sheet').hidden)rerender()}
@@ -10203,7 +10212,7 @@ $('#dock').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)retu
 document.addEventListener('click',()=>{if(HF&&!micLive()){MRE=0;autoMic()}});
 document.addEventListener('click',e=>{if(WP&&!e.target.closest('.wpop')&&!e.target.closest('.w,.tw,.kar.pg .kw'))wpClose()});
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'&&!$('.sh.hfs'))closeSheet()});shDrag();wnBind();
-document.addEventListener('pointerdown',()=>unlockAudio(),{once:true,capture:true});
+{const f=e=>{if(e.pointerType==='touch')return;document.removeEventListener('pointerdown',f,true);unlockAudio()};document.addEventListener('pointerdown',f,true)}/* a finger: at the end of the touch (02_audio.js) */
 /* nothing is taken out of the page by hand; the fields one writes in keep their menu, and the copy buttons of the app go on working */
 const inFld=e=>{const t=e.target&&e.target.nodeType===3?e.target.parentElement:e.target;return!!(t&&t.closest&&t.closest('input,textarea'))};
 for(const n of['contextmenu','selectstart','dragstart','copy','cut'])document.addEventListener(n,e=>{if(!inFld(e))e.preventDefault()});
