@@ -48,7 +48,7 @@ const SEMA = {
     why: { type: 'string', description: 'if fix is not empty: one short explanation in simple Turkish, otherwise empty' },
     bye: { type: 'boolean', description: 'true only if the learner has just said goodbye' },
     sev: { type: 'string', enum: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], description: "level of the learner's own English in this talk" },
-    ogr: { type: 'string', description: 'only if the learner has just told you something new and lasting about themselves (family, pet, job, hobby, plan, taste): it in at most ten English words without a subject, like "has a cat called Boncuk"; otherwise empty' },
+    ogr: { type: 'string', description: 'only if the learner\'s newest sentence tells a fact about them that will still be true in a month (family, pet, job, hobby, long-term plan, favourite things; not what they did, not feelings, not opinions): it in at most ten English words without a subject, like "has a cat called Boncuk"; otherwise empty' },
     ogrtr: { type: 'string', description: 'ogr in Turkish as a short note, like "Boncuk adında bir kedisi var"; otherwise empty' },
   },
   required: ['en', 'tr', 'mood', 'fix', 'why', 'bye', 'sev', 'ogr', 'ogrtr'],
@@ -98,7 +98,7 @@ async function konus(q, env, say) {
     if (!/[a-zçğıöşü0-9]/i.test(me)) return { me: '', sure: [t1] };
   }
   if (q.yalniz) return { me, sure: [t1] };
-  const m = [{ role: 'system', content: kural(lv, q.yer, q) + '\nAnswer only with one JSON object: {"en": your line, "tr": its natural Turkish translation, spoken to a friend (sen, never siz), "mood": happy|curious|surprised|sad|serious|proud, "fix": the learner\'s last sentence corrected, only if it had a clear mistake, else "", "why": one short explanation in simple Turkish, else "", "bye": true only if the learner has just said goodbye, "sev": A1|A2|B1|B2|C1|C2, the level of the learner\'s own English in this talk, "ogr": something new and lasting the learner has just told you about themselves (family, pet, job, hobby, plan, taste) in at most ten English words without a subject, like "has a cat called Boncuk", else "" (never health, religion, politics, money, surname, address or numbers), "ogrtr": the same as a short Turkish note, else ""}' }];
+  const m = [{ role: 'system', content: kural(lv, q.yer, q) + '\nAnswer only with one JSON object: {"en": your line, "tr": its natural Turkish translation, spoken to a friend (sen, never siz), "mood": happy|curious|surprised|sad|serious|proud, "fix": the learner\'s newest sentence corrected, only if that very sentence had a clear mistake, else "", "why": one short explanation in simple Turkish, else "", "bye": true only if the learner has just said goodbye, "sev": A1|A2|B1|B2|C1|C2, the level of the learner\'s own English in this talk, "ogr": a fact about the learner from their newest sentence that will still be true in a month (family, pet, job, hobby, long-term plan, favourite things) in at most ten English words without a subject, like "has a cat called Boncuk", else "" (never what they did, how they feel today or an opinion, never health, religion, politics, money, surname, address or numbers), "ogrtr": the same as a short Turkish note, else ""}' }];
   if (!gec.length || !gec[0][0]) m.push({ role: 'user', content: '(The call begins.)' });
   else m.push({ role: 'user', content: '(The call begins.)' });
   for (const x of gec) if (Array.isArray(x)) m.push({ role: x[0] ? 'assistant' : 'user', content: x[0] ? JSON.stringify({ en: kisa(x[1], 400) }) : kisa(x[1], 400) });
