@@ -30,4 +30,5 @@
 
 ## Durum
 - Yapıldı: revize paketi, gramer denetimi (`GRAMER-DENETIM.md`), 2. revize paketi (yukarıdaki kurallar), `us` sesi düzeltildi. Yayında (önbellek v119).
+- Yapıldı, yayında değil: logodaki göz kırpma ve dersten çıkma penceresi düzeltildi (`.qt9` çıkma penceresinindir, görev kartları `.qgr9`); ders bitiş tuşları oyun bitişindekilerle aynı (`.gbt`).
 - Denenmedi: gerçek iPhone (saat alanı, sağa çekince açılış resmi); Tilo’nun dil tanıması gerçek sesle (`sunucu.js` `EMIN` eşiği 0,8).
