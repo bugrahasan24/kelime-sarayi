@@ -1364,6 +1364,10 @@ html.imm:not(.rot) #scr{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){.qsl .gvp9 i{transition:none}.qsl .gvr9.ok.dn .gvi9{animation:none}}
 .qhn{text-align:center;font-size:calc(13px*var(--fz,1));font-weight:700;color:var(--mut);margin:8px 6px 0;padding-top:10px;border-top:1px solid var(--line)}
 .qhn b{color:var(--ink);font-weight:900}
+/* the chest of the quests: on the card, and on the whole screen */
+.qcb9{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:8px 10px 8px 12px;border-radius:18px;background:var(--aml);color:var(--ink);text-align:left}.qcb9 img{width:52px;height:52px;object-fit:contain;flex:none}.qcb9 b{flex:1;min-width:0;font-size:calc(16px*var(--fz,1));font-weight:900;line-height:1.2}.qcb9 span{flex:none;padding:10px 18px;border-radius:14px;background:var(--co);color:#fff;font-size:calc(15px*var(--fz,1));font-weight:900}.qcb9:active{transform:scale(.98)}
+.qcs9 .qci9{height:min(210px,calc(var(--ah)*.28))}.qcs9 .qci9:not(.chop){animation:chw 1.6s ease-in-out infinite}.qcs9 .chr{width:min(380px,100%);min-height:72px;margin:0 0 20px}.qcs9 .chr p{display:block;margin:0;color:var(--ink)}.qcs9 .btn{width:min(380px,100%)}
+@media(prefers-reduced-motion:reduce){.qcs9 .qci9:not(.chop){animation:none}}
 /* the three quests side by side: a ring that fills around the sign, the name, how far */
 .qh{padding:12px;border-radius:26px}.qgr9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .qgr9 .qhc{display:flex;flex-direction:column;align-items:center;gap:0;min-width:0;padding:14px 5px 11px;border-radius:20px;text-align:center;background:color-mix(in srgb,var(--ql) 62%,var(--card));transition:transform .1s}.qgr9 .qhc:active{transform:scale(.97);background:var(--ql)}
@@ -3725,7 +3729,9 @@ const QP=[['les','Ders bitir',[1],'play','t-co'],['star','XP kazan',[30,40,60],'
 const qpOpen=q=>q[0]==='game'?!gtOff('oyunlar')&&GAMES.some(g=>!need('g:'+g.id)):q[0]==='read'?!gtOff('kitaplar')&&(!need('kitap')||cfg().bk.length>0):q[0]==='cl'||q[0]==='gr'?!!kLv(q[5]):q[0]==='lis'||q[0]==='spk'?!need(q[5])&&!gtOff(q[5].slice(2)):q[0]==='ph'||q[0]==='dey'?!need(q[5])&&chAny('cumle'):q[0]==='onl'?!gtOff('oyunlar')&&PWA&&onOn()&&!(need('duel')&&need('canli')):!q[5]||!need(q[5]);
 /* what can be done today: a book that is left, mistakes on the list, a microphone, somebody who has played online before */
 const MICK='tilotalk-mic',qpCan=q=>({read:readOk,fix:()=>ynN()>=5,lis:canListen,spk:()=>{let m=!!DICT;try{m=m||localStorage.getItem(MICK)==='1'}catch(e){}return m&&S.set.lq.say!==0&&!(S.skip.spk>Date.now())},onl:()=>S.st.live>0}[q[0]]||(()=>true))();
-function dqToday(){const t=DAY();if(!S.dq||S.dq.d!==t)S.dq={d:t,c:{},got:{}};return S.dq}
+function dqToday(){const t=DAY();if(!S.dq||S.dq.d!==t){const w=qcOn(S.dq);S.dq={d:t,c:{},got:{}};if(w)S.dq.w=1}return S.dq}
+/* the chest of the three quests. got.all: 3 = it waits, 4 = it has been opened (1 and 2 come from the time before the chests). w: one from the day before that was not opened, 1 = waits, 2 = opened. The numbers only go up, so two devices agree */
+const qcOn=d=>!!d&&(!!d.got&&d.got.all===3||d.w===1);
 /* chosen once a day; chosen again only when something opens or closes (Pro switched on or off, another setting by the owner) */
 function dqList(){const d=dqToday(),op=QP.filter(qpOpen),key=(isPro()?'p':'f')+op.map(q=>q[0]).join();
  if(d.k!==key||!Array.isArray(d.l)||d.l.length!==3){let x=(d.d*7919+(isPro()?31:0))%233280;const rest=op.filter(q=>q[0]!=='les'&&qpCan(q)),l=['les'],
@@ -3740,7 +3746,7 @@ const dqOff=()=>need('gorev')||gtOff('gorev');
 let dqBusy=false;
 function dqCheck(){if(!S||!W.length||dqBusy||dqOff())return;dqBusy=true;const d=dqToday(),qs=dqList(),s0=S.lx;let all=true;
  for(const q of qs){if(dqVal(q)>=q.goal){if(!d.got[q.id]){d.got[q.id]=1;touch();/* three a day bring XP, also when the list has changed. It is told by the bars (05c_gorev.js): at the end of a lesson or a game, elsewhere at once */if(Object.keys(d.got).filter(k=>k!=='all').length<=3)xpPut(QPT);if(S.onb&&!inAct()){QSA=1;setTimeout(celebrate,450)}}}else all=false}
- if(all&&!d.got.all){d.got.all=S.frz<2?2:1;S.st.gorev=(S.st.gorev||0)+1;touch();/* 2 = it brought a protection of the streak */if(S.frz<2)S.frz++}dqBusy=false;if(S.lx!==s0)checkAch();top()}
+ if(all&&!d.got.all){d.got.all=3;S.st.gorev=(S.st.gorev||0)+1;touch()}dqBusy=false;if(S.lx!==s0)checkAch();top()}
 
 /* ---------- achievements ---------- */
 function lvDone(l){const m=S.les8[l]||{};return Object.keys(m).length>=lesN(l)}
@@ -5916,8 +5922,8 @@ function qsOpen(f){if(!S||!S.onb||dqOff()||$('#qsg')||$('#bdg,#flx')||WP||!$('#s
  const d=dqToday(),sh=d.sh||{},l=dqList().map(q=>({q,a:Math.min(q.goal,sh[q.id]||0),b:qsV(q)})),dn=l.filter(x=>x.b>x.a&&x.b>=x.q.goal).length;if(!dn)return false;
  const all=l.every(x=>x.b>=x.q.goal);qsMark();save();
  const e=document.createElement('div');e.id='qsg';e.className='qsg';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');e.setAttribute('aria-label','Bugünün görevleri. '+l.map(x=>`${x.q.n}: ${x.b}/${x.q.goal}`).join(', '));
- e.innerHTML=`${mas('cheer')}<h2>${all?'Üç görev de tamam!':dn>1?`${dn} görev tamamlandı!`:'Görev tamamlandı!'}</h2><div class="qsl">${l.map(x=>`<div class="gvr9${x.b>=x.q.goal?' ok':''}${x.b>x.a?' mv':''}" style="${qC(x.q)}">${qRow(x.q,x.a)}</div>`).join('')}</div>${all&&d.got.all===2?`<p>${ic('shield')}+1 seri koruması kazandın</p>`:''}<div class="bdh"><span class="bdb"><i style="animation-duration:${QSMS}ms"></i></span>Geçmek için dokun</div>`;
- e.addEventListener('click',()=>{if(Date.now()-QSD>400)qsClose()});document.body.append(e);QSD=Date.now();QSF=f||null;
+ e.innerHTML=`${mas('cheer')}<h2>${all?'Üç görev de tamam!':dn>1?`${dn} görev tamamlandı!`:'Görev tamamlandı!'}</h2><div class="qsl">${l.map(x=>`<div class="gvr9${x.b>=x.q.goal?' ok':''}${x.b>x.a?' mv':''}" style="${qC(x.q)}">${qRow(x.q,x.a)}</div>`).join('')}</div>${all&&qcOn(d)?`<p>${ic('gift')}Görev sandığını kazandın</p>`:''}<div class="bdh"><span class="bdb"><i style="animation-duration:${QSMS}ms"></i></span>Geçmek için dokun</div>`;
+ e.addEventListener('click',()=>{if(Date.now()-QSD>400)qsClose()});document.body.append(e);e._c=all&&qcOn(d);QSD=Date.now();QSF=f||null;
  /* the bars run, the numbers go along */
  const run=()=>{if(!e.isConnected)return;const rs=$$('.gvr9',e),T=RM?1:900,t0=performance.now();l.forEach((x,k)=>{if(x.b>x.a)$('.gvp9 i',rs[k]).style.width=x.b/x.q.goal*100+'%'});
   const st=()=>{const p=Math.min(1,(performance.now()-t0)/T);l.forEach((x,k)=>{if(x.b<=x.a)return;const s=$('small',rs[k]);if(p<1)s.textContent=Math.round(x.a+(x.b-x.a)*p)+'/'+x.q.goal;else{s.innerHTML=x.b>=x.q.goal?ic('check')+qPay(x.q):x.b+'/'+x.q.goal;rs[k].classList.add('dn')}});
@@ -5925,7 +5931,15 @@ function qsOpen(f){if(!S||!S.onb||dqOff()||$('#qsg')||$('#bdg,#flx')||WP||!$('#s
  setTimeout(run,RM?0:380);
  const arm=ms=>{clearTimeout(QST);QST=setTimeout(()=>document.hidden?arm(1000):qsClose(),ms)};arm(QSMS);return true}
 /* now: the page has changed, what was to follow is no longer wanted */
-function qsClose(now){const e=$('#qsg'),f=QSF;clearTimeout(QST);if(!e)return;QSF=null;e.removeAttribute('id');if(now||RM)e.remove();else{e.classList.add('out');setTimeout(()=>e.remove(),220)}if(now)return;if(f)f();else setTimeout(celebrate,200)}
+function qsClose(now){const e=$('#qsg'),f=QSF;clearTimeout(QST);if(!e)return;QSF=null;e.removeAttribute('id');if(!now&&e._c&&qcOn(dqToday())){e.remove();qcShow(f);return}if(now||RM)e.remove();else{e.classList.add('out');setTimeout(()=>e.remove(),220)}if(now)return;if(f)f();else setTimeout(celebrate,200)}
+/* ---------- the chest of the quests ----------
+   Whoever finishes all three gets one: after the bars on the whole screen, or later from the card on the home page. One gift; without a protection of the streak it is always that */
+const QCM=15,QCX=20,QCP={frz:['snow','Seri koruması','Kaçırdığın bir günü kurtarır'],x2:['bolt',QCM+' dakika iki kat XP','Süre başladı, kazandığın XP ikiye katlanır'],xp:['lvl','+'+QCX+' XP','Hemen hesabına eklendi'],hp:['','Canların doldu','Beş canın da hazır']};
+function qcPick(){if(S.frz<1)return'frz';const l=['x2','x2','xp'];if(S.frz<2)l.push('frz');if(!hpInf()&&hpNow()<HPMAX)l.push('hp');return l[Math.floor(Math.random()*l.length)]}
+function qcTake(){const d=dqToday();if(!qcOn(d))return'';if(d.w===1)d.w=2;else d.got.all=4;const k=qcPick();if(k==='frz')S.frz++;else if(k==='x2')S.bst.x2=Date.now()+bstOn('x2')+QCM*6e4;else if(k==='hp')S.hp={n:HPMAX,t:Date.now()};else xpPut(QCX);touch();save();checkAch();top();return k}
+function qcShow(f){if($('#qsg')||!qcOn(dqToday())){if(f)f();return}hiOff();const e=document.createElement('div');e.id='qsg';e.className='qsg qcs9';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');e.setAttribute('aria-label','Görev sandığı');
+ e.innerHTML=`<img class="qci9" src="img/sr/sandik0.webp" alt="" draggable="false"><h2>Görev sandığın hazır!</h2><div class="chr"></div><button class="btn pri wide">Sandığı aç</button>`;document.body.append(e);QSF=f||null;let o=0;new Image().src='img/sr/sandik1.webp';
+ e.addEventListener('click',v=>{if(o){if(v.target.closest('.btn')&&Date.now()-o>400)qsClose();return}const k=qcTake();if(!k)return qsClose();o=Date.now();const[i,n,t]=QCP[k],m=$('.qci9',e);m.src='img/sr/sandik1.webp';m.classList.add('chop');$('h2',e).textContent='Sandık açıldı!';$('.chr',e).innerHTML=`<div class="c-${k}" role="status"><span>${k==='hp'?heart():ic(i)}</span><p><b>${n}</b><small>${t}</small></p></div>`;$('.btn',e).textContent='Harika!';if(CUR==='home'||CUR==='seri')refreshView();sfx('lvl');buzz(30);confetti()})}
 /* the end of a lesson, a game or a review: first the quests, then the result */
 function qsThen(f){const g=G,h=()=>{if(G===g)f()};if(!qsOpen(h))f()}
 
@@ -5961,7 +5975,7 @@ function srCal(){const t=DAY(),cur=mOf(t),g=srGoal(),ks=Object.keys(S.days).filt
  <div class="srlg"><span><i class="l1"></i>Çalıştın</span><span><i class="l2"></i>Tam Hafta</span><span><i class="l3">${ic('snow')}</i>Koruma</span>${g?`<span><i class="l4">${ic('gift')}</i>Sandık günü</span>`:''}</div></div>`}
 function srProt(){const d=dqToday(),qs=dqList(),q=qs.filter(x=>dqVal(x)>=x.goal).length,full=S.frz>=2;
  return `<div class="card srrow"><img src="img/sr/kalkan.webp" alt=""><div class="grow"><h3>${S.frz?`<span class="n">${S.frz}</span> koruman var`:'Koruman yok'}</h3><p>${S.frz?`Kaçırdığın ${S.frz>1?S.frz+' günü':'bir günü'} kurtarır, serin bozulmaz.`:'Koruma, kaçırdığın bir günü kurtarır.'}</p>
- ${full?`<p class="ok">${ic('check')}Koruman hazır</p>`:d.got.all?`<p class="ok">${ic('check')}Bugünün görevleri tamam, yarın yeniden kazanabilirsin</p>`:gtOff('gorev')&&!need('gorev')?`<p>Level ${GTL.gorev} olunca açılan günlük görevlerle kazanılır.</p>`:need('gorev')?`<button class="btn sm soft" data-act="prosh" data-k="gorev">Görevleri aç ${proTag()}</button>`:`<button class="btn sm soft" data-act="toq">Görevleri bitir, kazan · ${q}/3</button>`}</div></div>`}
+ ${full?`<p class="ok">${ic('check')}Koruman hazır</p>`:qcOn(d)?`<button class="btn sm pri" data-act="qcopen">Görev sandığını aç</button>`:d.got.all?`<p class="ok">${ic('check')}Bugünün görevleri tamam, yarın yeniden kazanabilirsin</p>`:gtOff('gorev')&&!need('gorev')?`<p>Level ${GTL.gorev} olunca açılan günlük görevlerle kazanılır.</p>`:need('gorev')?`<button class="btn sm soft" data-act="prosh" data-k="gorev">Görevleri aç ${proTag()}</button>`:`<button class="btn sm soft" data-act="toq">Görevleri bitir, sandık kazan · ${q}/3</button>`}</div></div>`}
 /* what a chest can hold. Only things that are of use right now are drawn, each once; longer streaks bring more of them */
 const CHP={lgk:['shield','Lig koruması','Haftayı düşme bölgesinde bitirsen de ligin düşmez'],frz:['snow','Seri koruması','Kaçırdığın bir günü kurtarır'],x2:['bolt','1 saat iki kat XP','Süre başladı, kazandığın XP ikiye katlanır']};
 const chN=d=>d<30?1:d<180?2:3,chPool=()=>[S.lgk<2&&!ligOff()&&'lgk',S.frz<FRMAX&&'frz','x2'].filter(Boolean);
@@ -6458,8 +6472,8 @@ function lsPick(j,h){const t=!h&&LST||ltype(),l=curLevel();if(!lvUnlocked(l))ret
 /* ---------- Tekrar, Konuşma, Dinleme: they stand among the exercises (rGames) ---------- */
 const prxLk=id=>id==='tekrar'?need('tekrar'):need('g:'+id);
 /* the three quests of the day; a tap opens what the quest asks for */
-function questCard(){if(gtOff('gorev')&&!need('gorev'))return'';if(need('gorev'))return `<button class="card ynr" data-act="prosh" data-k="gorev"><span class="ti t-ok">${ic('target')}</span><span class="grow"><b>Günlük görevler</b><small>Her gün üç görev, XP ve seri koruması</small></span>${proTag()}</button>`;const d=dqToday(),qs=dqList(),n=qs.filter(q=>dqVal(q)>=q.goal).length;
- return `<h3 class="h2">Bugünün görevleri <small>${n}/3</small></h3><div class="card qh"><div class="qgr9">${qs.map(q=>{const v=qsV(q),ok=v>=q.goal;return `<button class="qhc${ok?' ok':''}" style="${qC(q)};--p:${Math.round(v/q.goal*100)}" data-act="qgo" data-q="${q.id}" aria-label="${q.n}: ${v}/${q.goal}${ok?', tamam':''}"><span class="qr9"><i>${ic(q.ic)}</i>${ok?`<em>${ic('check')}</em>`:''}</span><b>${q.n}</b><small>${ok?qPay(q):v+' / '+q.goal}</small></button>`}).join('')}</div><p class="qhn">${ic(n>2?'check':S.frz<2&&!d.got.all?'shield':'gift')}<span>${n>2?'Üç görev de tamam, yarın yenileri gelir':S.frz<2&&!d.got.all?'Üçünü bitir, <b>+1 seri koruması</b> kazan':`Her görev <b>+${QPT} XP</b>`}</span></p></div>`}
+function questCard(){if(gtOff('gorev')&&!need('gorev'))return'';if(need('gorev'))return `<button class="card ynr" data-act="prosh" data-k="gorev"><span class="ti t-ok">${ic('target')}</span><span class="grow"><b>Günlük görevler</b><small>Her gün üç görev, XP ve ödül sandığı</small></span>${proTag()}</button>`;const d=dqToday(),qs=dqList(),n=qs.filter(q=>dqVal(q)>=q.goal).length;
+ return `<h3 class="h2">Bugünün görevleri <small>${n}/3</small></h3><div class="card qh"><div class="qgr9">${qs.map(q=>{const v=qsV(q),ok=v>=q.goal;return `<button class="qhc${ok?' ok':''}" style="${qC(q)};--p:${Math.round(v/q.goal*100)}" data-act="qgo" data-q="${q.id}" aria-label="${q.n}: ${v}/${q.goal}${ok?', tamam':''}"><span class="qr9"><i>${ic(q.ic)}</i>${ok?`<em>${ic('check')}</em>`:''}</span><b>${q.n}</b><small>${ok?qPay(q):v+' / '+q.goal}</small></button>`}).join('')}</div>${qcOn(d)?`<button class="qcb9" data-act="qcopen"><img src="img/sr/sandik0.webp" alt=""><b>Görev sandığın hazır</b><span>Aç</span></button>`:`<p class="qhn">${ic(d.got.all?'check':'gift')}<span>${d.got.all?'Üç görev de tamam, yarın yenileri gelir':'Üçünü bitir, <b>ödül sandığını</b> aç'}</span></p>`}</div>`}
 /* the level for a lesson of kind t: the open one, else the nearest one below, then above, that has such lessons left; '' = there is none.
    Whether the sentences of a level are finished is only known once they are loaded, so it is remembered (cld) */
 const kLeft=(t,l)=>{if(t!=='cumle')return!ltAll(t,l);const m=S.ui.cld||(S.ui.cld={});if(PH&&DL)m[l]=ltAll(t,l)?1:0;return!m[l]};
@@ -6787,8 +6801,9 @@ function hiAll(){const o=[],add=(c,...x)=>{if(c&&x[1])o.push(x)},t=DAY(),st=stre
  const fk=FLM.findIndex(x=>x.d>st);add(st>0&&fk>0,'alev',fk>0&&`Alevin ${FLM[fk].d}. günde ${FLN[fk][0]} olacak. ${FLM[fk].d-st} gün kaldı.`,()=>go('seri'));
  add(S.best>st&&st>1&&S.best-st<15,'rekor',`En uzun serin ${S.best} gün. ${S.best-st+1} gün sonra onu geçiyorsun.`,()=>go('seri'));
  add(S.frz>0&&st>2,'koruma',`${S.frz} seri koruman var. Bir gün gelemezsen serin kendiliğinden kurtulur.`,()=>go('seri'));
- /* quests: the one that is nearest to its end */
- {const r=qs.filter(q=>dqVal(q)<q.goal).sort((a,b)=>dqVal(b)/b.goal-dqVal(a)/a.goal),q=r[0];add(q,'gorev',q&&(!dqVal(q)&&r.length===3?`Bugünün 3 görevi duruyor. Her biri ${QPT} XP${S.frz<2?', üçü birden bir seri koruması':''} getirir.`:r.length===1?`Günün son görevi: ${q.n}, ${dqVal(q)}/${q.goal}. Bitince ${QPT} XP${S.frz<2?' ve bir seri koruması':''} kazanırsın.`:S.frz<1&&st>1?`Seri koruman yok. Bugünün ${r.length} görevini bitirirsen bir tane kazanırsın.`:`“${q.n}” görevinde ${dqVal(q)}/${q.goal} oldu. Bitince ${QPT} XP kazanırsın.`),'gorev')}
+ /* quests: the chest that waits, then the one that is nearest to its end */
+ add(!dqOff()&&qcOn(dqToday()),'gsandik','Görev sandığın hazır. Dokun, içindeki ödülü al.',()=>qcShow());
+ {const d3=dqToday().got.all,r=qs.filter(q=>dqVal(q)<q.goal).sort((a,b)=>dqVal(b)/b.goal-dqVal(a)/a.goal),q=r[0];add(q,'gorev',q&&(!dqVal(q)&&r.length===3?`Bugünün 3 görevi duruyor. Her biri ${QPT} XP${d3?'':', üçü birden bir ödül sandığı'} getirir.`:r.length===1?`Günün son görevi: ${q.n}, ${dqVal(q)}/${q.goal}. Bitince ${QPT} XP${d3?'':' ve bir ödül sandığı'} kazanırsın.`:!d3&&S.frz<1&&st>1?`Seri koruman yok. Bugünün ${r.length} görevini bitirirsen sandıktan bir tane çıkar.`:`“${q.n}” görevinde ${dqVal(q)}/${q.goal} oldu. Bitince ${QPT} XP kazanırsın.`),'gorev')}
  /* how much of everyday English is known already */
  add(cv>.02&&kn.length>9,'kapsam',`Öğrendiğin ${fmt(kn.length)} kelime, günlük İngilizcenin yaklaşık ${hiPc(cv,'n')} karşılıyor.`);
  if(kn.length>9){const m=[.1,.2,.3,.4,.5,.6,.7,.75,.8,.85].find(x=>x>cv+.005),s=new Set(kn),r=f.map((x,i)=>i).filter(i=>!s.has(i)).sort((a,b)=>f[b]-f[a]);let c=cv,n=0;if(m)while(c<m&&n<r.length)c+=f[r[n++]];add(m&&c>=m,'hedef',m&&`Günlük İngilizcenin ${hiPc(m,'n')} tanımana, en sık kullanılanlardan ${fmt(n)} kelime kaldı.`,'les')}
@@ -6816,7 +6831,7 @@ function hiAll(){const o=[],add=(c,...x)=>{if(c&&x[1])o.push(x)},t=DAY(),st=stre
    fr: the tab or the level has just been changed, so the lesson comes first */
 function hiNext(fr){const t=DAY(),c=hiCx();let q=S.ui.thl;if(!q||q.d!==t)q=S.ui.thl={d:t,s:[],n:0};const pick=l=>l.filter(x=>!q.s.includes(x[0]));let A=pick(hiSpot()),B=pick(hiAll());
  if(!A.length&&!B.length){const z=q.s[q.s.length-1];q.s=[z];A=pick(hiSpot());B=pick(hiAll());if(!A.length&&!B.length){q.s=[];A=hiSpot();B=hiAll()}}
- /* what is urgent comes first, the rest in another order every day */const mx=a=>{const u=a.find(x=>/^(sandik|seri|ligdus|can)$/.test(x[0]));return u||a[(t*7+q.n*3)%a.length]},x=(fr||q.n%2===0||!B.length)&&A.length?fr?A[0]:A[(t+q.n)%A.length]:B.length?mx(B):A[0];if(!x)return null;q.s.push(x[0]);q.n++;saveLocal();return{k:x[0],t:x[1],d:x[2]||0,c}}
+ /* what is urgent comes first, the rest in another order every day */const mx=a=>{const u=a.find(x=>/^(sandik|gsandik|seri|ligdus|can)$/.test(x[0]));return u||a[(t*7+q.n*3)%a.length]},x=(fr||q.n%2===0||!B.length)&&A.length?fr?A[0]:A[(t+q.n)%A.length]:B.length?mx(B):A[0];if(!x)return null;q.s.push(x[0]);q.n++;saveLocal();return{k:x[0],t:x[1],d:x[2]||0,c}}
 /* the words of the opening: a greeting and at once the most useful thing to know */
 function hiTx(){const n=(S.prof.name||'').trim(),h=new Date().getHours(),x=hiNext(!(streak()>1&&!act(DAY())||chReady()));
  return{...(x||{k:'',t:'Bugün hangi dersi yapalım?',d:'les',c:hiCx()}),a:(h<5?'Merhaba':h<12?'Günaydın':h<18?'İyi günler':'İyi akşamlar')+(n?', '+n:'')+'!'}}
@@ -9522,7 +9537,7 @@ function PRB(){const c=cfg(),p=c.p,o=[],lv=proLvs(),gn=proGs().filter(g=>!gSen(g
  add(p.kitap,'kitap','bookopen','t-co','Sesli kitaplar',BKT+' hikâye, okunan kelimeyi takip ederek');
  add((p.duel||p.canli)&&onOn(),'online','trophy','t-am',p.duel&&p.canli?'Çevrimiçi oyunlar':p.duel?'Rakip bul':'Yarışma odası',p.duel?p.canli?'Rakip bul ya da 10 kişiye kadar aynı anda yarış':'Seviyendeki biriyle bire bir yarış':'10 kişiye kadar aynı anda oyna');
  add(p.lig,'lig','medal','t-am','Haftalık lig','Haftalık grubunda yarış, üst liglere yüksel');
- add(p.gorev,'gorev','target','t-ok','Günlük görevler','Her gün üç görev, XP ve seri koruması');
+ add(p.gorev,'gorev','target','t-ok','Günlük görevler','Her gün üç görev, XP ve ödül sandığı');
  add(p.kelimeler,'kelimeler','cards','t-sky','Kelime listesi','Öğrendiğin bütün kelimeler tek yerde');
  add(p.sandik,'sandik','gift','t-lav','Seri sandıkları','Serin uzadıkça sürpriz ödüller');
  add(p.dolap,'dolap','shirt','t-ok','Tilo’nun dolabı','Level atladıkça yeni kıyafetler');
@@ -9592,7 +9607,7 @@ function PRI(c=cfg()){const p=c.p,sL=L6.filter(l=>c.ls.includes(l)),gL=L6.filter
  add(p.hazirlik&&!c.hd.includes('sinavlar'),'hazirlik','book','sky','','Sınav hazırlığı','LGS, YDT, YDS, YÖKDİL, TOEFL ve IELTS için kelimeler, cümleler, ders anlatımı, açıklamalı sorular, kısa deneme ve sınav gününe göre günlük plan.');
  add((p.duel||p.canli)&&onOn(),'online','trophy','sky','',p.duel&&p.canli?'Çevrimiçi oyunlar':p.duel?'Rakip bul':'Yarışma odası',p.duel?p.canli?'Gerçek kişilerle bire bir ya da arkadaşlarınla aynı odada oyna.':'Seviyendeki biriyle aynı anda, bire bir yarış.':'Oda kur, arkadaşlarınla aynı anda oyna.');
  add(p.lig,'lig','medal','am','30','Haftalık lig','Haftalık grubunda yarış, üst liglere yüksel.');
- add(p.gorev,'gorev','target','ok','3','Günlük görevler','Her gün üç görev: bitir, XP ve seri koruması kazan.');
+ add(p.gorev,'gorev','target','ok','3','Günlük görevler','Her gün üç görev: bitir, XP ve ödül sandığı kazan.');
  add(p.sandik,'sandik','gift','lav',CHS.length+'','Seri sandıkları','Serin uzadıkça sürpriz ödüllü sandıklar açılır.');
  add(p.dolap,'dolap','shirt','ok',WRPR-1+'','Tilo’nun dolabı','Level atladıkça yeni kıyafetler açılır, Tilo’yu sen giydirirsin.');
  add(p.rozetler,'rozetler','medal','co',achL().length+'','Rozetler','Çalıştıkça rozet kazan, hepsini topla.');
@@ -9677,7 +9692,7 @@ const PRS={gecit:['Beklemeden başla',()=>'Görevler, kitaplar, rozetler, lig ve
  yanlis:['Yanlışlarım Pro’da',()=>'Yanlış yaptığın sorular tek yerde toplanır, doğrusunu öğrenene kadar karşına çıkar.','teach'],
  lig:['Haftalık lig Pro’da',()=>'Her hafta bir grupta yarış, üst liglere yüksel.','run'],
  kelimeler:['Kelime listesi Pro’da',()=>`${fmt(wTot())} kelime tek yerde: ara, dinle, tekrar et.`,'read'],
- gorev:['Günlük görevler Pro’da',()=>'Her gün üç görev: bitir, XP ve seri koruması kazan.','cheer'],
+ gorev:['Günlük görevler Pro’da',()=>'Her gün üç görev: bitir, XP ve ödül sandığı kazan.','cheer'],
  sandik:['Seri sandıkları Pro’da',()=>'Serin uzadıkça sürpriz ödüllü sandıklar açılır.','star'],
  dolap:['Tilo’nun dolabı Pro’da',()=>'Level atladıkça yeni kıyafetler açılır, Tilo’yu sen giydirirsin.','star'],
  rozetler:['Rozetler Pro’da',()=>`Çalıştıkça kazanacağın ${achL().length} rozet seni bekliyor.`,'star'],
@@ -10697,7 +10712,7 @@ function tick(f){if(!S||!W.length||document.hidden)return;vkSet();const t=DAY(),
 setInterval(tick,20000);if(!RM)setInterval(()=>brMv(),45e3);
 /* ---------- actions ---------- */
 const ACT={
- lvbar:()=>{sfx('tap');lvRow(!LVO)},yerac:()=>yerAc(),pmok:()=>pmGo(),yerkap:()=>yerKap(),ort:b=>vkTa(b.dataset.v),home:()=>{stopTimers();G=null;go('home')},go:b=>go(b.dataset.h),toq:()=>{go('home');setTimeout(()=>{const e=$('.qh');if(e&&CUR==='home')e.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})},RM?30:260)},closesheet:()=>closeSheet(),seri:()=>{closeSheet();go('seri')},srmon:b=>{SRM+=+b.dataset.d;const y=SCR()?SCR().scrollTop:scrollY;refreshView();scGo(y)},srchest:()=>openChest(),srshare:()=>shareSeri(),orcagir:()=>orCall(),orkod:()=>orKod(),orgir:()=>orJoin(),orkisi:b=>orWho(b.dataset.k),orbitir:b=>orEnd(b.dataset.k),orcopy:b=>copyTx(orMsg(b.dataset.k),'Davet kopyalandı'),shr:b=>shSheet(b.dataset.k),shgo:()=>shGo(),shcopy:()=>{if(SHW)copyTx(shMsg(SHW),'Mesaj ve bağlantı kopyalandı')},
+ lvbar:()=>{sfx('tap');lvRow(!LVO)},yerac:()=>yerAc(),pmok:()=>pmGo(),yerkap:()=>yerKap(),ort:b=>vkTa(b.dataset.v),home:()=>{stopTimers();G=null;go('home')},go:b=>go(b.dataset.h),toq:()=>{go('home');setTimeout(()=>{const e=$('.qh');if(e&&CUR==='home')e.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})},RM?30:260)},closesheet:()=>closeSheet(),seri:()=>{closeSheet();go('seri')},srmon:b=>{SRM+=+b.dataset.d;const y=SCR()?SCR().scrollTop:scrollY;refreshView();scGo(y)},srchest:()=>openChest(),qcopen:()=>{sfx('tap');qcShow()},srshare:()=>shareSeri(),orcagir:()=>orCall(),orkod:()=>orKod(),orgir:()=>orJoin(),orkisi:b=>orWho(b.dataset.k),orbitir:b=>orEnd(b.dataset.k),orcopy:b=>copyTx(orMsg(b.dataset.k),'Davet kopyalandı'),shr:b=>shSheet(b.dataset.k),shgo:()=>shGo(),shcopy:()=>{if(SHW)copyTx(shMsg(SHW),'Mesaj ve bağlantı kopyalandı')},
  phsave:()=>savePhoto(),phdel:()=>{S.prof.img='';if(S.prof.av<0)S.prof.av=0;touchPic();save();closeSheet();top();refreshView();toast('Fotoğraf kaldırıldı')},phback:()=>{PC=null;if(CUR==='onb')closeSheet();else avPick()},
  lvl:b=>{const l=b.dataset.l;if(pgTo('lv',L6.indexOf(l))){sfx('tap');return}ljBase();S.ui.lg=l;if(lvUnlocked(l))S.ui.lh=l;S.ui.lt=ltKeep(l);HTU=1;touch();save();sfx('tap');refreshView()},
  lesj:b=>{const t=ltype(),l=curLevel(),n=ltN(t,l),j=ltStep(t,l,ltSel(t,l),+b.dataset.d);if(j<0||j>=n)return;if(+b.dataset.d>0&&!ltOpen(t,l,j)){buzz(30);toast(lvUnlocked(l)?'Önce “'+ltTitle(t,l,ltCur(t,l))+'” bitmeli':proLv(l)?l+' TiloTalk Pro’da':l+' seviyesi kilitli');return}S.ui.lj[ljKey(t,l)]=j;HTU=2;touch();save();heroNow()},
