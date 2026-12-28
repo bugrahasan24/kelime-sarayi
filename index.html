@@ -3561,7 +3561,7 @@ const DEF=()=>({v:2,fv:10,dv:6,v8:1,v9:1,pt:1,ov:85,pv:76,cx:75,mk:{n:null,w:'',
 /* v64: two games of a pair became one. The better record stays, the rounds are added */
 const GOL={ingsec:'anlamsec',bilmece:'tanimsec'};
 function gOld(g){for(const k in GOL){const a=g[k];if(!a)continue;const b=g[GOL[k]]||{};g[GOL[k]]={...b,best:Math.max(a.best||0,b.best||0),st:Math.max(a.st||0,b.st||0),plays:(a.plays||0)+(b.plays||0)};delete g[k]}}
-function ensure(st){const d=DEF();st.ui={...d.ui,...(st.ui||{})};/* idioms and set phrases have their own page since v32 */if(st.ui.pcat==='kalip'||st.ui.pcat==='deyim')st.ui.pcat='all';st.ui.lj=st.ui.lj||{};st.ui.lts=st.ui.lts&&typeof st.ui.lts==='object'?st.ui.lts:{};st.ui.lk=st.ui.lk&&typeof st.ui.lk==='object'?st.ui.lk:{};st.vis=st.vis||{};st.td=st.td&&Array.isArray(st.td.ids)?st.td:d.td;st.wd=st.wd||{};
+function ensure(st){const d=DEF();/* a damaged record */if(!Array.isArray(st.achq))st.achq=[];if(!st.w||typeof st.w!=='object')st.w={};for(const k in st.w)if(!Array.isArray(st.w[k]))delete st.w[k];st.best=Math.max(0,+st.best||0);st.ui={...d.ui,...(st.ui||{})};/* idioms and set phrases have their own page since v32 */if(st.ui.pcat==='kalip'||st.ui.pcat==='deyim')st.ui.pcat='all';st.ui.lj=st.ui.lj||{};st.ui.lts=st.ui.lts&&typeof st.ui.lts==='object'?st.ui.lts:{};st.ui.lk=st.ui.lk&&typeof st.ui.lk==='object'?st.ui.lk:{};st.vis=st.vis||{};st.td=st.td&&Array.isArray(st.td.ids)?st.td:d.td;st.wd=st.wd||{};
  st.set={...d.set,...(st.set||{})};st.set.lq={...d.set.lq,...(st.set.lq||{})};st.set.ntf={...d.set.ntf,...(st.set.ntf||{})};delete st.set.lq.def;delete st.set.free;/* the protection of the streak is always on since v64 */delete st.set.frzon;/* the size of the letters belongs to the owner since v56 */delete st.set.font;delete st.set.cfs;delete st.set.bfs;st.les=st.les||{};st.les8=st.les8||{};st.ph=st.ph||{};st.gr=st.gr||{};st.books=st.books||{};st.frzd=st.frzd||{};st.frz=st.frz||0;
  st.dq=st.dq&&st.dq.c?st.dq:d.dq;st.gs=st.gs&&st.gs.d!=null?st.gs:d.gs;st.st={...d.st,...(st.st||{})};st.upd={...d.upd,...(st.upd||{})};st.days=st.days||{};st.sd=st.sd||{};delete st.rsl;delete st.rsm;st.yn=st.yn&&typeof st.yn==='object'?st.yn:{};st.ach=st.ach||{};st.sn={q:{},m:{},...(st.sn||{})};st.g=st.g||{};gOld(st.g);st.w=st.w||{};
  /* v85: Holden with Pro, the phone's voice without */if(st.set.voice!=='claude')st.set.voice='holden';st.pl=st.pl||{};st.dlg=st.dlg||{};st.phq=st.phq||{};st.pvq=st.pvq||{};st.rk=st.rk||{};st.gd=st.gd||{};st.gd0=st.gd0||DAY();st.hp={...d.hp,...(st.hp||{})};st.unl={A1:1,...(st.unl||{})};st.place={...d.place,...(st.place||{})};st.wr={...d.wr,...(st.wr||{})};st.skip={...d.skip,...(st.skip||{})};
@@ -3654,7 +3654,7 @@ const seen=i=>(S.w[i]&&S.w[i][0]||0)>0;
 function wv(i){let v=S.w[i];if(!v)v=S.w[i]=[0,0,0,0,0,0];while(v.length<6)v.push(0);return v}
 const lst=i=>S.w[i]&&S.w[i][5]||0;
 function listN(k){let n=0;for(const x in S.w)if(S.w[x][5]===k)n++;return n}
-function listIdx(k){const o=[];for(const x in S.w)if(S.w[x][5]===k)o.push(+x);return o.sort((a,b)=>a-b)}
+function listIdx(k){const o=[];for(const x in S.w)if(S.w[x][5]===k&&(!W.length||W[x]))o.push(+x);return o.sort((a,b)=>a-b)}
 function favIdx(){const o=[];for(const x in S.w)if(S.w[x][4])o.push(+x);return o.sort((a,b)=>a-b)}
 function markList(i,k){const v=wv(i),t=DAY();if(k===3&&v[0]<5){v[0]=5;v[1]=t+INT[5];fsNew(v)}else if(k===2&&(v[0]===0||v[0]>2)){v[0]=2;v[1]=t+1;fsNew(v)}else if(k===1){v[0]=1;v[1]=t}if(k!==1||v[5]!==1)delete S.rk[i];v[5]=k;touch(i);touch()}
 function learnedN(){let n=0;for(const k in S.w)if(S.w[k][0]>0)n++;return n}
@@ -3735,12 +3735,12 @@ const QP=[['les','Ders bitir',[1],'play','t-co'],['star','XP kazan',[30,40,60],'
 const qpOpen=q=>q[0]==='game'?!gtOff('oyunlar')&&GAMES.some(g=>!need('g:'+g.id)):q[0]==='read'?!gtOff('kitaplar')&&(!need('kitap')||cfg().bk.length>0):q[0]==='cl'||q[0]==='gr'?!!kLv(q[5]):q[0]==='lis'||q[0]==='spk'?!need(q[5])&&!gtOff(q[5].slice(2)):q[0]==='ph'||q[0]==='dey'?!need(q[5])&&chAny('cumle'):q[0]==='onl'?!gtOff('oyunlar')&&PWA&&onOn()&&!(need('duel')&&need('canli')):!q[5]||!need(q[5]);
 /* what can be done today: a book that is left, mistakes on the list, a microphone, somebody who has played online before */
 const MICK='tilotalk-mic',qpCan=q=>({read:readOk,fix:()=>ynN()>=5,lis:canListen,spk:()=>{let m=!!DICT;try{m=m||localStorage.getItem(MICK)==='1'}catch(e){}return m&&S.set.lq.say!==0&&!(S.skip.spk>Date.now())},onl:()=>S.st.live>0}[q[0]]||(()=>true))();
-function dqToday(){const t=DAY();if(!S.dq||S.dq.d!==t){const w=qcOn(S.dq);S.dq={d:t,c:{},got:{}};if(w)S.dq.w=1}return S.dq}
-/* the chest of the three quests. got.all: 3 = it waits, 4 = it has been opened (1 and 2 come from the time before the chests). w: one from the day before that was not opened, 1 = waits, 2 = opened. The numbers only go up, so two devices agree */
-const qcOn=d=>!!d&&(!!d.got&&d.got.all===3||d.w===1);
-/* chosen once a day; chosen again only when something opens or closes (Pro switched on or off, another setting by the owner) */
+function dqToday(){const t=DAY();if(!S.dq||S.dq.d!==t){const w=qcN(S.dq);S.dq={d:t,c:{},got:{}};if(w)S.dq.w=w}return S.dq}
+/* the chest of the three quests. got.all: 3 = it waits, 4 = it has been opened (1 and 2 come from the time before the chests). w: how many from earlier days were not opened, wo: how many of those have been opened since. The numbers only go up, so two devices agree */
+const qcN=d=>d?(d.got&&d.got.all===3?1:0)+Math.max(0,(d.w|0)-(d.wo|0)):0,qcOn=d=>qcN(d)>0;
+/* chosen once a day; chosen again only when one of them has been closed (Pro switched off, another setting by the owner) */
 function dqList(){const d=dqToday(),op=QP.filter(qpOpen),key=(isPro()?'p':'f')+op.map(q=>q[0]).join();
- if(d.k!==key||!Array.isArray(d.l)||d.l.length!==3){let x=(d.d*7919+(isPro()?31:0))%233280;const rest=op.filter(q=>q[0]!=='les'&&qpCan(q)),l=['les'],
+ /* what opens in the middle of the day comes tomorrow: a quest that is under way or done is not taken away */if(!Array.isArray(d.l)||d.l.length!==3||d.k!==key&&d.l.some(id=>!op.some(q=>q[0]===id))){let x=(d.d*7919+(isPro()?31:0))%233280;const rest=op.filter(q=>q[0]!=='les'&&qpCan(q)),l=['les'],
   take=a=>{x=(x*9301+49297)%233280;const q=a[x%a.length];if(q){l.push(q[0]);rest.splice(rest.indexOf(q),1);/* two kinds of the same thing do not come together */for(const[m,n]of[['cl','ph'],['ph','cl']])if(q[0]===m)rest.splice(0,99,...rest.filter(r=>r[0]!==n))}};
   const pr=isPro()?rest.filter(q=>q[5]&&(q[0]==='onl'?inPro('duel')||inPro('canli'):LVK[q[5]]?proK(q[5]).length>0:inPro(q[5]))):[];take(pr.length?pr:rest);take(rest);d.k=key;d.l=l}
  /* every quest has its own colour: a tone that is taken already gives way to a free one */
@@ -4082,7 +4082,7 @@ const dpath=k=>`data/users/${UID}/${k}`,BSK=KEY+'-es',SYGAP=45e3;
 let BASE={},SYC={},SYT=0,syOn=0,syR=0,syN=0;
 function baseGet(){try{const o=JSON.parse(localStorage.getItem(BSK)||'null');BASE=o&&o.id===UID&&o.u||{}}catch(e){BASE={}}}
 /* only after the progress itself is stored: a mark without it would let old progress pass for new */
-function baseSet(k,u){BASE[k]=u;try{localStorage.setItem(BSK,JSON.stringify({id:UID,u:BASE}))}catch(e){}}
+function baseSet(k,u){BASE[k]=u;/* nothing newer than what lies on this phone */if(!saveBad)try{localStorage.setItem(BSK,JSON.stringify({id:UID,u:BASE}))}catch(e){}}
 /* the picture has its own record, so that ordinary progress never carries it along */
 function bucketData(st,k){if(k==='pic')return{upd:st.upd.pic||0,img:st.prof.img||''};if(k==='m'){const{w,upd,...m}=st,{img,...pr}=st.prof;m.prof=pr;return{upd:st.upd.m,m:JSON.stringify(m)}}const b=+k.slice(1),out=[];for(const[i,v]of Object.entries(st.w))if(bkt(i)===b)out.push(i+':'+v.join(','));return{upd:st.upd[k],s:out.join(';')}}
 /* which tab is open and whether the offer was shown belong to this device and not to the account */
@@ -4099,9 +4099,9 @@ const jnN=o=>{let n=0;for(const l in o||{})n+=Object.keys(o[l]||{}).length;retur
 function jnMain(a,b){const o={...a};for(const k of['xp','stars','lx','xd','best','frz','fl','onb','sd','days','vis','wd','frzd','st','les','g','gr','gd','dlg','books','chs','unl','lgk','bst','sn','sl'])o[k]=jn(a[k],b[k]);
  if(a.ox!=null||b.ox!=null)o.ox=jn(a.ox,b.ox);o.trl=trMin(a.trl,b.trl);
  {const x=a.hf,y=b.hf;if(x&&y&&x.w===y.w){o.hf={...x};for(const k of['k','p','g','l','tb','tl','ts','ta']){const v=[x[k],y[k]].filter(n=>n!=null);if(v.length)o.hf[k]=Math.min(...v)}}else o.hf=!y||x&&x.w>y.w?x:y}
- o.izn=(a.izn||{}).a||!b.izn?a.izn||b.izn:b.izn;o.ach={...b.ach,...a.ach};for(const k of['yn','pvq','rk'])o[k]={...b[k],...a[k]};for(const k in(o.sn||{}).v||{})delete o.pvq[k];o.gd0=Math.min(a.gd0||b.gd0||0,b.gd0||a.gd0||0);o.wr={...a.wr,own:jn((a.wr||{}).own||[],(b.wr||{}).own||[])};{const p=a.place||{},q=b.place||{},ask={...q.ask};for(const l in p.ask||{})ask[l]=Math.max(ask[l]|0,p.ask[l]|0);o.place={...(p.done&&(!q.done||(p.d||0)>=(q.d||0))?p:q.done?q:p),ask,sd:Math.max(p.sd||0,q.sd||0)}}
+ o.izn=(a.izn||{}).a||!b.izn?a.izn||b.izn:b.izn;o.ach={...b.ach,...a.ach};for(const k of['yn','pvq','rk'])o[k]={...b[k],...a[k]};for(const k in(o.sn||{}).v||{})if(!(a.pvq||{})[k])delete o.pvq[k];/* who has said no to the speech service anywhere stays with no */{const p=(a.sn||{}).az,q=(b.sn||{}).az;if((p===0||q===0)&&o.sn)o.sn={...o.sn,az:0}}o.gd0=Math.min(a.gd0||b.gd0||0,b.gd0||a.gd0||0);o.wr={...a.wr,own:jn((a.wr||{}).own||[],(b.wr||{}).own||[])};{const p=a.place||{},q=b.place||{},ask={...q.ask};for(const l in p.ask||{})ask[l]=Math.max(ask[l]|0,p.ask[l]|0);o.place={...(p.done&&(!q.done||(p.d||0)>=(q.d||0))?p:q.done?q:p),ask,sd:Math.max(p.sd||0,q.sd||0)}}
  if(!(a.prof||{}).name)o.prof=b.prof||a.prof;o.set={...b.set,...a.set};if((b.set||{}).oa&&!(a.set||{}).oa)for(const k of['oa','own','pro'])o.set[k]=b.set[k];
- for(const k of['td','dq','gs']){const x=a[k]||{},y=b[k]||{};o[k]=(x.d||0)===(y.d||0)?jn(x,y):(x.d||0)>(y.d||0)?x:y}
+ for(const k of['td','dq','gs']){const x=a[k]||{},y=b[k]||{};o[k]=(x.d||0)===(y.d||0)?jn(x,y):(x.d||0)>(y.d||0)?x:y;/* a chest that waits on the side of the day before */if(k==='dq'&&(x.d||0)!==(y.d||0)){const n=qcN((x.d||0)>(y.d||0)?y:x);if(n>(o.dq.w|0))o.dq={...o.dq,w:n}}}
  {const x=a.mk||{},y=b.mk||{},d={...y.d,...x.d},w=x.w&&!d[x.w]?x.w:y.w&&!d[y.w]?y.w:'';o.mk={n:x.n==null?y.n??null:y.n==null?x.n:Math.max(x.n,y.n),w,d}}o.cx=Math.max(a.cx||0,b.cx||0);
  const p=a.lg||{},q=b.lg||{},c=['w','t','p'].map(k=>(q[k]||0)-(p[k]||0)).find(Boolean)||0;o.lg=c>0?q:p;
  const ks=new Map();for(const x of[...(b.kis||[]),...(a.kis||[])]){const y=ks.get(x[0]);ks.set(x[0],y&&y[3]?y:x)}if(ks.size)o.kis=[...ks.values()].sort((x,y)=>(y[2]||0)-(x[2]||0));
@@ -4110,7 +4110,7 @@ function jnMain(a,b){const o={...a};for(const k of['xp','stars','lx','xd','best'
   if(same){o[ls]=jn(a[ls]||{},b[ls]||{});for(const k of ord)o[k]=k==='phq'?{...b[k],...a[k]}:jn(a[k]||{},b[k]||{})}
   else{const w=jnN(b[ls])>jnN(a[ls])?b:a;for(const k of[v,ls,...ord])o[k]=w[k]}}
  {const p=(a.rl||{}),q=(b.rl||{});o.rl={...o.rl,g:jn(p.g||{},q.g||{})};for(const k in o.rl)if(k[0]==='c')o.rl[k]=jn(p[k]||{},q[k]||{})}
- for(const k in o.phq||{})if((o.ph||{})[k])delete o.phq[k];
+ for(const k in o.phq||{})if((o.ph||{})[k]&&!(a.phq||{})[k])delete o.phq[k];
  return o}
 /* the account's record d meets the one here, both changed. mine = what is set here (name, settings) counts */
 function syJoin(k,d,mine){if(k==='pic'){if(!mine&&d.img||!S.prof.img)S.prof.img=picOk(d.img);return}
@@ -5816,7 +5816,7 @@ const EXP={A1:['I think so.','You\'re right.','Don\'t worry about it.','Wait a m
 A2:['I\'m on my way.','It\'s almost done.','I\'m proud of you.','I\'m feeling better now.','It\'s not your fault.','I haven\'t decided yet.','Could you do me a favor?','My phone is on silent.','I couldn\'t sleep last night.','I need a day off.','I need some fresh air.','Where did you put the remote?'],
 B1:['I\'m getting used to it.','We\'re running out of time.','I can always count on you.','I\'m so relieved!','Make sure you lock the door.','What if it rains?','There\'s a power cut.','Could you keep an eye on my bag?','I didn\'t mean to hurt you.','We get along really well.','The restaurant is fully booked.'],
 B2:['I\'m swamped with work.','I take after my father.','I\'m fed up with this.','It\'s a piece of cake.','I\'ve been meaning to call you.','I\'m getting my car fixed.','By the time you arrive, I\'ll be gone.','I couldn\'t care less.','I\'m on a tight budget.','We hit it off straight away.','I\'ve got a splitting headache.','I could eat a horse.'],
-C1:['I\'m over the moon!','Once in a blue moon.','I can\'t put my finger on it.','I\'m in two minds about it.','We don\'t always see eye to eye.','It\'s raining cats and dogs.','I\'d like to brush up on my French.','We had a falling-out.','I\'m living from hand to mouth.','I tend to put things off until the last minute.','Hit the nail on the head.','She let the cat out of the bag.'],
+C1:['I\'m over the moon!','Once in a blue moon.','I can\'t put my finger on it.','I\'m in two minds about it.','We don\'t always see eye to eye.','It\'s raining cats and dogs.','I\'d like to brush up on my French.','We had a falling-out.','I\'m living from hand to mouth.','I tend to put things off until the last minute.','You\'ve hit the nail on the head.','She let the cat out of the bag.'],
 C2:['I\'m keeping my head above water.','Still waters run deep.','He\'s the spitting image of his father.','I\'m on the mend.','I\'m on tenterhooks.','We\'re cutting it fine with the deadline.','I splashed out on a new coat.','It really hit the spot.','He\'d bend over backwards for his friends.','I\'m at a loose end today.','Let\'s not split hairs.','He\'s a jack of all trades.']};
 let EXI=null;
 /* a line's Turkish and its recording, from the phrase and dialog data */
@@ -5942,7 +5942,7 @@ function qsClose(now){const e=$('#qsg'),f=QSF;clearTimeout(QST);if(!e)return;QSF
    Whoever finishes all three gets one: after the bars on the whole screen, or later from the card on the home page. One gift; without a protection of the streak it is always that */
 const QCM=15,QCX=20,QCP={frz:['snow','Seri koruması','Kaçırdığın bir günü kurtarır'],x2:['bolt',QCM+' dakika iki kat XP','Süre başladı, kazandığın XP ikiye katlanır'],xp:['lvl','+'+QCX+' XP','Hemen hesabına eklendi'],hp:['','Canların doldu','Beş canın da hazır']};
 function qcPick(){if(S.frz<1)return'frz';const l=['x2','x2','xp'];if(S.frz<2)l.push('frz');if(!hpInf()&&hpNow()<HPMAX)l.push('hp');return l[Math.floor(Math.random()*l.length)]}
-function qcTake(){const d=dqToday();if(!qcOn(d))return'';if(d.w===1)d.w=2;else d.got.all=4;const k=qcPick();if(k==='frz')S.frz++;else if(k==='x2')S.bst.x2=Date.now()+bstOn('x2')+QCM*6e4;else if(k==='hp')S.hp={n:HPMAX,t:Date.now()};else xpPut(QCX);touch();save();checkAch();top();return k}
+function qcTake(){const d=dqToday();if(!qcOn(d))return'';if((d.w|0)>(d.wo|0))d.wo=(d.wo|0)+1;else d.got.all=4;const k=qcPick();if(k==='frz')S.frz++;else if(k==='x2')S.bst.x2=Date.now()+bstOn('x2')+QCM*6e4;else if(k==='hp')S.hp={n:HPMAX,t:Date.now()};else xpPut(QCX);touch();save();checkAch();top();return k}
 function qcShow(f){if($('#qsg')||!qcOn(dqToday())){if(f)f();return}hiOff();const e=document.createElement('div');e.id='qsg';e.className='qsg qcs9';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');e.setAttribute('aria-label','Görev sandığı');
  e.innerHTML=`<img class="qci9" src="img/sr/sandik0.webp" alt="" draggable="false"><h2>Görev sandığın hazır!</h2><div class="chr"></div><button class="btn pri wide">Sandığı aç</button>`;document.body.append(e);QSF=f||null;let o=0;new Image().src='img/sr/sandik1.webp';
  e.addEventListener('click',v=>{if(o){if(v.target.closest('.btn')&&Date.now()-o>400)qsClose();return}const k=qcTake();if(!k)return qsClose();o=Date.now();const[i,n,t]=QCP[k],m=$('.qci9',e);m.src='img/sr/sandik1.webp';m.classList.add('chop');$('h2',e).textContent='Sandık açıldı!';$('.chr',e).innerHTML=`<div class="c-${k}" role="status"><span>${k==='hp'?heart():ic(i)}</span><p><b>${n}</b><small>${t}</small></p></div>`;$('.btn',e).textContent='Harika!';if(CUR==='home'||CUR==='seri')refreshView();sfx('lvl');buzz(30);confetti()})}
@@ -7026,7 +7026,7 @@ function rGram(){const id=S.ui.gsel,t=GR.find(x=>x.id===id);
 /* ---------- phrasal verbs: among the words of the lessons (seqMake) and of Öğren > Kelimeler; they come with the words (words6.json) ----------
    pv.json (built by build/v65/kur_pv.py): [verb, meaning, level, example with the particle in [ ], translation, 1 = the object may stand between, particles that would be right as well] */
 let PVB=null,PVP=null;
-function pvLoad(){if(PVB)return Promise.resolve(PVB);return PVP=PVP||fetch('pv.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{PVW=null;return PVB=d}).catch(e=>{PVP=null;throw e})}
+function pvLoad(){if(PVB)return Promise.resolve(PVB);return PVP=PVP||fetch('pv.json?v=03ddbb1a').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{PVW=null;PVB=d;/* they belong to the word lessons: what was put together without them is not kept */LSQ={};LSH=null;if(S&&S.onb&&CUR==='home'&&!$('#boot')&&$('#view').firstChild)refreshView();return d}).catch(e=>{PVP=null;throw e})}
 let PVW=null;
 const pvOf=t=>{if(!PVB)return null;PVW=PVW||new Map(PVB.map((x,k)=>[x[0].toLowerCase(),k]));const k=PVW.get(String(t).toLowerCase());return k==null?null:PVB[k]};
 const PVX={id:'pv',n:'Phrasal verb',d:'',t:[],m:[{},0,0]},pvEx=x=>x[3].replace(/[[\]]/g,''),pvGap=x=>x[3].match(/\[([^\]]+)\]/)[1],pvKn=()=>S.sn.v||(S.sn.v={}),PVTG='<span class="dyt">Phrasal verb</span>';

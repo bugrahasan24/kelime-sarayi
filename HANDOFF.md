@@ -37,5 +37,5 @@
 - Yapıldı, yayında (önbellek v121): ders kartı yerleşimi, İngilizce tanım ayarı, ders kapısı ve alev ekranında saat alanı rengi.
 - Yapıldı, yayında (önbellek v122): kart açılınca kaymıyor, İngilizce kelime büyüdü, saat alanı `#ust` ile boyanıyor.
 - Yapıldı, yayında (önbellek v123): ana sayfadaki ders kartı tek ve sabit, yalnız yazılar kayıyor.
-- Yapıldı, yayında değil: görev sandığı; alıştırmalar tekrar ve yanlış listesinden oynanıyor.
+- Yapıldı, yayında değil: görev sandığı; alıştırmalar tekrar ve yanlış listesinden oynanıyor. Hata taraması düzeltmeleri: günün görevleri gün içinde değişmez, `pv.json` önbellekte, iki cihaz birleşmesi, dolu telefon, C1 sınavındaki boş şık.
 - Denenmedi: gerçek iPhone (saat alanı, sağa çekince açılış resmi); Tilo’nun dil tanıması gerçek sesle (`sunucu.js` `EMIN` eşiği 0,8).
