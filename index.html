@@ -5573,7 +5573,7 @@ const say3=k=>speak(IV[k].slice(0,3).map(f=>f.split(',')[0]).join(', '));
 
 /* ---------- grammar lessons: swipe pages from gram.json, then a quiz (gaps with choices, gaps to type, multiple choice) ---------- */
 let GM=null,GMP=null;const GQN=20;
-function loadGM(){if(GM)return Promise.resolve(GM);return GMP=GMP||fetch('gram.json?v=5ca7d403').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{return GM=d.t}).catch(e=>{GMP=null;throw e})}
+function loadGM(){if(GM)return Promise.resolve(GM);return GMP=GMP||fetch('gram.json?v=3d7beeb4').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{return GM=d.t}).catch(e=>{GMP=null;throw e})}
 /* without gram.json (very first start offline) the short built-in text is shown as cards */
 function grCards(t){const d=GM&&GM[t.id];return d?d.c:[['Konu anlatımı',['h',t.b]],['Örnekler',...t.x.map(([e,tr])=>['x',e,tr])]]}
 const grExs=t=>grCards(t).flatMap(c=>c.slice(1)).filter(b=>b[0]==='x');

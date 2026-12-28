@@ -45,9 +45,9 @@ Derslerin genel sırası referansla uyumlu. Kaynakların kendi aralarında da ay
 | `asif` | C2 | EGP B1, GSELO B2–C1 | B2’ye alınabilir |
 | `mightaw` might as well | C1 | Core Inventory C2, may well EGP C1 | Kalsın |
 
-## 3. Eksik ya da zayıf kalan konular
+## 3. Eksik konular (eklendi)
 
-Bunlar öneridir, uygulamaya eklenmedi.
+Hepsi ilgili derse “Sık yapılan hatalar”dan önce yeni bir sayfa olarak eklendi (dolaylı soru ve diğerlerinde test soruları aynı kaldı).
 
 | Ders | Eksik | Öneri |
 |---|---|---|
