@@ -4432,8 +4432,8 @@ const ptlOn=()=>!!PTL&&!PTL.op,ptlLet=()=>{if(ptlOn()&&PTL.go&&!PTL.on)PTL.open(
 function portal(f,p,l){if(PTL){if(!PTL.op)return;PTL.e.remove();PTL=null}sfx('start');if(RM||document.hidden)return f();
  const e=document.createElement('div'),w=vpW(),h=vpH(),x=p?p.x:w/2,y=p?p.y:h*.6;e.className='ptl';e.dataset.l=l||'C2';e.setAttribute('aria-hidden','true');e.style.setProperty('--x',x+'px');e.style.setProperty('--y',y+'px');
  e.innerHTML=`<div class="pt0"></div><div class="pt1"><i></i><i></i><i></i><img src="img/tl-${tiloOf()}.webp" alt="">${Array.from({length:14},(_,k)=>`<s style="--a:${k*25.7}deg;--r:${120+k*37%90}px;--d:${(k*.037%.4).toFixed(2)}s"></s>`).join('')}</div>`;
- document.body.append(e);const t=PTL={e,go:0};
- const open=()=>{if(t.op)return;t.op=1;e.classList.add('oq','op');setTimeout(()=>{e.remove();if(PTL===t)PTL=null;usNow()},380)};
+ document.body.append(e);const t=PTL={e,go:0},pe=getComputedStyle(e).getPropertyValue('--pe').trim();/* the colour has reached the upper edge */setTimeout(()=>{if(!t.op&&PTL===t)ptlBg(pe)},200);
+ const open=()=>{if(t.op)return;t.op=1;e.classList.add('oq','op');ptlBg('');usNow();setTimeout(()=>{e.remove();if(PTL===t)PTL=null;usNow()},380)};
  t.open=open;const start=()=>{if(t.go)return;t.go=1;try{f()}catch(x){open();throw x}},due=()=>{const n=Date.now()-t.t;if(t.op)return;if(PTR.includes(CUR))t.on=1;/* left again behind the door (the back button): it does not stay in the way */if(t.on&&(n>=880||!PTR.includes(CUR))||n>8000)return open();setTimeout(due,60)};
  t.t=Date.now();setTimeout(start,330);setTimeout(due,400);e.addEventListener('pointerdown',v=>{v.preventDefault();if(t.go&&PTR.includes(CUR))open()})}
 /* where the finger touched last */
@@ -4721,8 +4721,13 @@ function usC(){const L=[];for(const e of document.elementsFromPoint(innerWidth/2
  let o=usH(getComputedStyle(document.documentElement).getPropertyValue('--bg'))||[250,246,241,1];for(const x of L.reverse())o=o.map((v,k)=>k<3?v+(x[k]-v)*x[3]:1);return '#'+o.slice(0,3).map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('')}
 /* the phone looks at several places for this colour, each version at another one: the colour in the head (it notices a new tag sooner than a changed one),
    the ground of the page, and what stands fixed at the upper edge */
+/* the clock and the battery in the app of the App Store, the only place that sets them: dark letters (LIGHT) on a light, pale ground, white ones (DARK) on a dark or coloured one.
+   usPut calls it with every new ground, the cover and the door of a lesson as well */
+let SBL='';
+const sbStyle=c=>{const v=usH(c)||[250,246,241],l=v[0]*.3+v[1]*.59+v[2]*.11;return l>=160&&Math.max(v[0],v[1],v[2])-Math.min(v[0],v[1],v[2])<=70?'LIGHT':'DARK'};
+function sbSet(c){if(!NAT())return;const s=sbStyle(c),P=window.Capacitor.Plugins||{},ok=p=>Promise.resolve(p).catch(()=>{});try{if(P.StatusBar&&s!==SBL){SBL=s;ok(P.StatusBar.setStyle({style:s}))}if(P.TiloPro)ok(P.TiloPro.tema({g:s==='DARK'?1:0}))}catch(e){}}
 function usPut(c){if(!c||c===USL)return;USL=c;for(const e of[document.documentElement,document.body])e.style.setProperty('background',c,'important');const m=$('meta[name=theme-color]');if(m){const n=m.cloneNode();n.content=c;m.replaceWith(n)}
- /* the clock itself, in the App Store build */if(SBR()){const v=usH(c);try{Promise.resolve(SBR().tema({g:v[0]*.3+v[1]*.59+v[2]*.11<140?1:0})).catch(()=>{})}catch(e){}}}
+ sbSet(c)}
 /* x: the colour is known (the door of a lesson, the call); '' = look again */
 function usSet(x){USX=x||'';USX?usPut(USX):usGo()}
 function usNow(){clearTimeout(USW);USW=null;USN=performance.now();if(USX||ROT||document.hidden)return;if($('#boot:not(.go)'))return usPut('#fa5f50');try{const c=usC();usPut(c);}catch(e){}}

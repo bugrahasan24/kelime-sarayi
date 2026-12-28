@@ -114,11 +114,10 @@ public class TiloProPlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
-    /// Üstteki saat ve pil: gece görünümünde açık, gündüz koyu.
+    /// Sayfanın arkasındaki zemin: koyu ekranda koyu, açık ekranda krem. Saat ve pilin rengini StatusBar eklentisi ayarlar.
     @objc func tema(_ call: CAPPluginCall) {
         let gece = (call.getInt("g") ?? 0) > 0
         DispatchQueue.main.async {
-            self.bridge?.statusBarStyle = gece ? .lightContent : .darkContent
             self.bridge?.viewController?.view.backgroundColor = UIColor(red: gece ? 0.086 : 0.98, green: gece ? 0.075 : 0.965, blue: gece ? 0.102 : 0.945, alpha: 1)
             call.resolve()
         }
