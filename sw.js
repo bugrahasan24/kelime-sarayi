@@ -13,7 +13,7 @@ const CORE = ['index.html', 'fb.js', 'live.js', 'lig.js', 'manifest.webmanifest'
   'img/tl-wave.webp', 'img/tl-w-plain.webp', 'img/tl-cheer.webp', 'img/tl-think.webp', 'img/tl-read.webp', 'img/tl-star.webp', 'img/tl-sleep.webp', 'a/fx1.mp3'];
 // Moving Tilo clips for the result screens and the league emblems: fetched ahead so they start without a wait. A failure here is harmless.
 const WARM = ['wave', 'cheer', 'trophy', 'dance', 'think', 'sad', 'heart', 'fire'].map(p => `img/tilof-${p}.webp`)
-  .concat(['tilo-q', 'tilo-v', 'ara-kafe', 'ara-okul', 'ara-sehir', 'ara-ev', 'ara-is', 'ara-park', 'ort-1', 'ort-2', 'ort-3'].map(f => 'img/' + f + '.webp'))
+  .concat(['tilo-q', 'tilo-v', 'ara-kafe', 'ara-okul', 'ara-sehir', 'ara-ev', 'ara-is', 'ara-park', 'ort-1', 'ort-2', 'ort-3', 'al-dinle', 'al-soyle'].map(f => 'img/' + f + '.webp'))
   .concat(['cheer', 'trophy', 'dance'].map(p => `img/tilom-${p}.webp`))
   // the league emblem is in the top bar of every page
   .concat(Array.from({ length: 18 }, (_, k) => `img/ld/${k}.webp`))

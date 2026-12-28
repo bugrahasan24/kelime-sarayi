@@ -18,8 +18,16 @@
 - Konum ve vakit: Konuma ulaşılıyorsa sorulmaz; konumla ezan vakti, konumsuz 08–13 sabah, 13–16 öğle, 16–18 ikindi, 18–20 akşam, 20–08 gece.
 - Saat alanı: ayrı boyanan katman yok; her ekran kendi zeminiyle tepeye uzanır (`black-translucent`). Krem ekranlarda beyaz saat yazısı kabul edildi. App Store sürümünde yazı rengi `sbSet` ile değişir.
 - Logo: Tilo harflerin arkasından bakar, ağzı görünmez; TiloTalk yazısı seviye çubuğu ve alevden biraz yukarıda.
-- Logo hareketleri: Dakikada bir sırayla çift göz kırpma, göz kısma, kaş kaldırma.
+- Logo hareketleri: Yalnız 45 saniyede bir iki kez göz kırpar; göz kısma ve kaş kaldırma yok.
+- Saat alanı, renkli tam ekranlar: ders kapısı ve alev ekranı saat alanını kendi rengiyle doldurur.
+- Alt sekmeler: Ana sayfa, Alıştırmalar, Öğren, Tilo ile konuş, Lig. Kitaplar Profil’den açılır.
+- Ana sayfa: yalnız ders kartı ve görevler. Günün cümlesi, Günün konusu, Sıradaki kitap ve Pro ayrıcalıkları Sahip ayarları > Ana sayfada görünsün bölümünden açılır (başta kapalı).
+- Alıştırmalar (eski adı Oyunlar): soru sayısı 10 ya da 20, Sahip ayarlarından. Dinleme ve Konuşma kapaklı kart. “Tekrar edeceklerim” ve “Yanlışlarım” seviye penceresinde, Karışık’ın altında; bütün seviyeleri kapsar.
+- Kelime kartı: tam ekrana sığar, kaymaz; Öğrendim / Tekrar edeceğim ikinci basışta kalkar; Akılda kalsın Ayarlar > Ders ayarlarından kapanır.
+- Tilo araması: kimseyi tanımaz, ad / not / ilerleme gönderilmez; İngilizce dışındaki dile XP yok, İngilizce konuşulmasını ister; sorular açık uçlu, iki seçenekli soru çok nadir.
 
 ## Durum
-- Yapıldı: revize paketinin tamamı, gramer denetimi ve 10 eksik konu (`GRAMER-DENETIM.md`), saat alanı, status-bar eklentisi.
-- Denenmedi: gerçek iPhone (saat alanı, `little` ve ders giriş sesi).
+- Yapıldı: revize paketi, gramer denetimi (`GRAMER-DENETIM.md`), 2. revize paketi (yukarıdaki kurallar), `us` sesi düzeltildi. `claude/laughing-bohr-7i8ohf` dalında; yayında değil.
+- Onay bekliyor: Alıştırmalar sekmesinin geri dönüşüm simgesi (3 seçenek gönderildi; şimdilik oyun kolu duruyor).
+- Yayında yapılacak: `sw.js` `V` artır; `tilo-sunucu/` `main`e girince kendisi yüklenir.
+- Denenmedi: gerçek iPhone (saat alanı); Tilo’nun dil tanıması gerçek sesle (`sunucu.js` `EMIN` eşiği 0,8).
