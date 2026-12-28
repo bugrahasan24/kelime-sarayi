@@ -728,13 +728,13 @@ html.imm main{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:c
 .kt2{--so:.44}.kt3{--so:.48}.kt4{--so:.52}.kt5{--so:.56}.kt6{--so:.6;--k1:#ffc48a;--k2:#e0762a}.kt7{--so:.64;--k1:#ff9d92;--k2:#cf4540}.kt8{--so:.7;--k1:#ffe08a;--k2:#d99a1c}
 /* a step has been reached: the bar swells and glows once, each time a trace more (--h 1 to 7) */
 .lbar9.hit{animation:kmh .85s cubic-bezier(.3,1.3,.5,1) var(--hd,0s) both}@keyframes kmh{0%,100%{transform:none;box-shadow:0 0 0 0 transparent}30%{transform:scaleY(calc(1.06 + var(--h)*.025));box-shadow:0 0 calc(5px + var(--h)*1.6px) color-mix(in srgb,var(--k2) 60%,transparent)}}
-.kmb{position:absolute;bottom:calc(100% + 3px);left:var(--b);transform:translateX(calc(var(--b)*-1));white-space:nowrap;pointer-events:none;--kc:#c86f00}
+.kmb{position:absolute;bottom:calc(100% + 3px);right:calc(100% - var(--b));transform:translateX(calc(100% - var(--b)));white-space:nowrap;pointer-events:none;--kc:#c86f00}
 .kmb b{display:flex;align-items:center;gap:2px;font-size:calc(12.500px*var(--fz,1));line-height:1;font-weight:900;letter-spacing:.3px;color:var(--kc)}.kmb em{font-style:normal;font-size:calc(14.500px*var(--fz,1));letter-spacing:0}.kmb .i{width:13px;height:13px}
 .kmb.k2{--kc:#1f66d1}.kmb.k3{--kc:#6a3bd8}.kmb.k4{--kc:#c0267c}.kmb.k5{--kc:#0877b8}.kmb.k6{--kc:#b8560f}.kmb.k7{--kc:#b8332f}.kmb.k8{--kc:#96650a}
 :root[data-theme=night] .kmb{--kc:#ffb04d}:root[data-theme=night] .kmb.k2{--kc:#8dbbff}:root[data-theme=night] .kmb.k3{--kc:#c2a6ff}:root[data-theme=night] .kmb.k4{--kc:#ff97cc}:root[data-theme=night] .kmb.k5{--kc:#86dcff}:root[data-theme=night] .kmb.k6{--kc:#ffb27a}:root[data-theme=night] .kmb.k7{--kc:#ff9d92}:root[data-theme=night] .kmb.k8{--kc:#ffd873}
 .lbw.mv .kmb{animation:kmv .65s cubic-bezier(.2,.9,.3,1) var(--d) both}
-@keyframes kmv{from{left:var(--a);transform:translateX(calc(var(--a)*-1))}to{left:var(--b);transform:translateX(calc(var(--b)*-1))}}
-.lbw.tm .kmb{left:50%;transform:translateX(-50%)}
+@keyframes kmv{from{right:calc(100% - var(--a));transform:translateX(calc(100% - var(--a)))}to{right:calc(100% - var(--b));transform:translateX(calc(100% - var(--b)))}}
+.lbw.tm .kmb{right:auto;left:50%;transform:translateX(-50%)}
 .kmb.pop b{transform-origin:var(--b) 100%;animation:kmp .45s cubic-bezier(.3,1.5,.5,1) var(--e) both}@keyframes kmp{0%{transform:scale(.6)}45%{transform:scale(1.14)}100%{transform:none}}
 .kmb.off b{color:var(--mut);animation:kmo .38s ease-in var(--e) both}@keyframes kmo{to{opacity:0;transform:translateY(5px) scale(.9)}}
 
@@ -1251,6 +1251,12 @@ html.ios.rot .srh{padding-top:10px}
 .crr input::-moz-range-track{height:8px;border-radius:8px;background:var(--card3)}
 .crr input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--co);border:3px solid #fff}
 html.full .tsay{display:none}
+/* over the head of the page, so that the question below can be read */
+.tsay.ust9{top:calc(4px + env(safe-area-inset-top));padding:3px 14px 3px 4px;border-radius:18px;width:max-content}.tsay.ust9 img{width:46px;height:46px}.tsay.ust9 span{font-size:min(calc(15px*var(--fz,1)),calc(4.2*var(--vw)))}
+@media(max-width:350px){.fbh{gap:8px}.fbh b{font-size:min(calc(25px*var(--fz,1)),23px);min-width:0}.chip.why{padding:0 10px;font-size:min(calc(15px*var(--fz,1)),14px)}}
+/* the tag goes to a line of its own before the word is cut */
+.wr .tx b:has(.dyt){white-space:normal}
+.lsb .lsn{font-size:min(calc(11.5px*var(--fz,1)),calc(2.9*var(--vw)))}
 
 /* ================= games page ================= */
 /* panels: one deep, quiet colour per kind of game */
@@ -1408,6 +1414,7 @@ html.onres.tson .toasts{top:calc(92px + env(safe-area-inset-top))}
 .bar2{position:relative;display:block;height:7px;border-radius:7px;background:var(--card3);overflow:hidden;margin-top:5px}.bar2 i,.bar2 u{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--ok)}.bar2 i{opacity:.34}
 .plg{display:inline-flex;align-items:center;gap:5px}.plg i{width:9px;height:9px;border-radius:3px;background:var(--ok)}.plg i.s{opacity:.34;margin-left:6px}
 .plvh{display:flex;align-items:center;gap:12px;padding-right:42px;margin:2px 0 8px}.plvh .crest{width:58px;height:58px}.plvh h2{font-size:calc(21px*var(--fz,1));font-weight:900;line-height:1.2}.plvb{padding-bottom:4px}
+#p-ogren .plg{font-size:min(calc(14px*var(--fz,1)),calc(3.75*var(--vw)))}
 @media(max-width:350px){.plg{font-size:calc(12px*var(--fz,1));letter-spacing:-.1px;gap:4px}.plg i.s{margin-left:4px}}
 @media(max-width:374px){.plvh .crest{width:48px;height:48px}.plvh h2{font-size:calc(18.5px*var(--fz,1));letter-spacing:-.3px}.pov b{font-size:calc(15px*var(--fz,1))}.pov small{font-size:calc(11px*var(--fz,1));letter-spacing:-.1px}.plr{gap:9px}.plc3{padding:7px 11px}.plw{gap:5px}.plw small{font-size:calc(11px*var(--fz,1));letter-spacing:-.1px}.plw>span{font-size:calc(12px*var(--fz,1))}.plw>span b{font-size:calc(14.5px*var(--fz,1))}}
 .lvrs{padding:8px 14px}
@@ -1964,7 +1971,7 @@ html.prf .top{display:none}html.prf main{padding-top:0}
 .fzb9 small{display:block;font-size:calc(11px*var(--fz,1));font-weight:800;opacity:.8;max-width:130px;overflow:hidden;text-overflow:ellipsis}
 .fzb9 b{font-size:calc(16px*var(--fz,1));font-weight:900}
 /* what has a fixed place does not grow out of it */
-.sact .btn,.lbar .btn{font-size:min(calc(clamp(13.5px,calc(3.95*var(--vw)),15.5px)*var(--fz,1)),calc(4.7*var(--vw)),22px)}
+.sact .btn,.lbar .btn{font-size:min(calc(clamp(13.5px,calc(3.95*var(--vw)),15.5px)*var(--fz,1)),calc(4.15*var(--vw)),22px)}
 .gka{--fz:1}
 .match .tile{font-size:min(max(17.5px,calc(var(--ah)*.027)),calc(17.5px*var(--fz,1)),calc((min(calc(100*var(--vw)),560px) - 92px)/2/var(--tw,6)*1.6))}
 .match .tile.lg{font-size:min(max(14.5px,calc(var(--ah)*.0225)),calc(14.5px*var(--fz,1)),calc((min(calc(100*var(--vw)),560px) - 92px)/2/var(--tw,6)*1.6))}
@@ -2238,7 +2245,7 @@ p.hcl.ok{display:flex;justify-content:center;align-items:center;gap:6px;color:va
 .gcv.nom .mas{display:none}.gcv.nom .gcl{font-size:calc(13.5px*var(--fz,1));padding:6px 10px}
 
 /* v69: Öğren: one search box with the filter button, one door */
-.osr{margin:2px 0 10px}
+.osr{margin:2px 0 10px}.osr .search::placeholder{font-size:min(1em,calc(4.1*var(--vw)))}
 .osr{display:flex;align-items:center;gap:8px}.osr .search{flex:1;min-width:0;width:auto}.osr .osz{flex:none;height:48px;margin:0}.osr .osz.on{color:var(--cod);border-color:var(--co)}
 .osz{flex:none;height:44px;border-radius:14px;padding:0 14px}.osz small{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--co);color:#fff;font-size:calc(12px*var(--fz,1));font-weight:900;margin-left:2px}
 .ocn{color:var(--mut);font-size:calc(14px*var(--fz,1));font-weight:800;margin:0}.ocn b{color:var(--ink);font-weight:900}
@@ -2676,7 +2683,7 @@ button.slot{border:0;border-bottom:3px solid var(--co);color:var(--ink);font-fam
 .lbar9:is(.kt5,.kt6,.kt7,.kt8,.ful){background:color-mix(in srgb,var(--k2) 26%,var(--card3));box-shadow:0 0 0 2px color-mix(in srgb,var(--k2) 16%,transparent),0 0 10px color-mix(in srgb,var(--k2) 32%,transparent)}
 @media(prefers-reduced-motion:reduce){.lbar9,.lbar9 s{animation:none!important}}
 .wc{clear:both}.wc .big{align-items:stretch;background:var(--card);border-radius:22px;padding:12px;box-shadow:var(--sh1)}.wc .big .emo,.wc .big>:first-child{align-self:center}.wc .big .emo{background:var(--card2);box-shadow:none}.wc .big .grow{align-self:center}.wbt{display:flex;flex-direction:column;justify-content:space-between;gap:12px;flex:none}
-.wst .i{fill:none}.wst.on{color:#e09a10}.wst.on .i{fill:currentColor}
+.wst .i{fill:none}.wst.on{color:#fff}.wst.on .i{fill:currentColor}
 .wdf9{margin:8px 0 0;padding:9px 12px;border-left:3px solid var(--line2);border-radius:4px 12px 12px 4px;background:var(--card2);color:var(--mut);font-weight:700}.wdf9 p{margin:0;font-size:calc(14px*var(--cfz,1)*var(--fz,1));line-height:1.4}.wdf9 small,.sc .def small{display:block;font-size:calc(11px*var(--fz,1));font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
 .sc .exb .ex{font-size:calc(18px*var(--cfz,1)*var(--fz,1));font-weight:700;color:var(--ink);line-height:1.4}.sc .exb{margin-top:0}
 .sc .exz{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px 0 14px;max-width:100%}.sc:has(>.exz)::before{content:"";flex:1 1 0;min-height:14px}
@@ -4834,7 +4841,7 @@ function qBody(q){
  return ''}
 /* the question card and the choices fill the screen; the answer panel opens over the bottom, so nothing moves */
 function qView(q){if(!q.t0)q.t0=Date.now();const k=q.kind;
- return `<div class="qz k-${k==='res'?'mc k-res':q.opts?'mc':lisWr(q)?'spell ls':k}${q.ex?' ex9':''}${k==='ord'&&q.tiles.length>10?q.tiles.length>15?' mny mny2':' mny':''}"><div class="qp">${q.tag&&k!=='mc'&&k!=='ord'?`<p class="qtag">${q.tag}</p>`:''}${qPrompt(q)}</div>${qBody(q)}</div>${q.done?fbHTML(q):''}`}
+ return `<div class="qz k-${k==='res'?'mc k-res':q.opts?'mc':lisWr(q)?'spell':k}${q.ex===1?' ex9':''}${k==='ord'&&q.tiles.length>10?q.tiles.length>15?' mny mny2':' mny':''}"><div class="qp">${q.tag&&k!=='mc'&&k!=='ord'?`<p class="qtag">${q.tag}</p>`:''}${qPrompt(q)}</div>${qBody(q)}</div>${q.done?fbHTML(q):''}`}
 const OKT=['Harika, doğru!','Çok iyi, doğru!','Süper, doğru!','Aynen böyle, doğru!'];
 /* PT = when it opened, so a double tap on a choice cannot close it at once */
 let PT=0;
@@ -5186,7 +5193,7 @@ function again(q,tag='Bir daha dene'){if(q.kind==='pair')return mkPair(q.ids,{ta
  if(q.kind==='mc'){const r=shuffle(q.o.map((x,j)=>j));o.o=r.map(j=>q.o[j]);o.a=r.indexOf(q.a)}
  else if(q.kind==='ord'){o.tiles=shuffle(q.tiles.map(t=>({c:t.c,u:0})));o.built=[]}else if(q.kind==='fill')o.typed='';
  if(q.lis&&!canListen())o.lis=0;return o}
-function redo(){const w=G.wr.concat(G.qs.filter(q=>q.ok===false));if(!w.length)return false;G.rd=1;G.n0=G.tot+G.qs.length;G.combo=0;G.qs=w.map(q=>again(q));G.qi=0;G.q=G.qs[0];save();rerender();tiloSay('teach',w.length>1?`Yanlış yaptığın ${w.length} soruya bir daha bakalım`:'Yanlış yaptığın soruya bir daha bakalım',2200);return true}
+function redo(){const w=G.wr.concat(G.qs.filter(q=>q.ok===false));if(!w.length)return false;G.rd=1;G.n0=G.tot+G.qs.length;G.combo=0;G.qs=w.map(q=>again(q));G.qi=0;G.q=G.qs[0];save();rerender();tiloSay('teach',w.length>1?`Yanlış yaptığın ${w.length} soruya bir daha bakalım`:'Yanlış yaptığın soruya bir daha bakalım',2200);$('#tsay').classList.add('ust9');return true}
 function finishLesson(){const{l,j,kind}=G,bad=G.bad,n=G.n0||G.tot+G.qs.length;let st;
  if(kind==='g'){const sc=Math.round(G.ok/n*100);st=grStars(sc);G.sc=sc}else st=bad<=(n>15?1:0)?3:bad<=n*.25?2:1;
  const t=G.t,prev=ltDone(t,l,j)||0,a=S.lx;let gain=st>0||prev>0?lesXp(kind,n,kind==='g'?n-G.ok:bad,prev>0):0;LVQ=1;
@@ -7149,7 +7156,7 @@ function gameInner(){const g=G.g;if(G.over&&G.sc)return rolRes();
   return `<div class="res">${masA(G.stars>=2?'cheer':G.stars?'think':'sad','pop')}<h2>${['Pratik şart','İyi gidiyorsun','Çok iyi','Muhteşem'][G.stars]}</h2><p class="muted">${G.dy?'Deyim Avı':g.n}${tm?' · '+MSEC+' sn':''}${G.newBest?' · yeni rekor!':''}</p>
   <div class="kp"><div><b>${G.ok}</b><span>${tm?'eşleşme':'doğru'}</span></div><div><b>${G.bad}</b><span>hata</span></div><div><b style="color:var(--am)">${G.gain?'+'+G.gain:'0'}</b><span>XP</span></div></div>
   ${G.fin?`<p class="gfn">${ic('check')}<span>${gFin()}</span></p>`:''}
-  ${tm&&!G.fin?`<p class="muted" style="font-size:calc(14px*var(--fz,1))">${G.newBest?'Yeni rekorun':'Rekorun'}: ${mBest()}</p>`:''}
+  ${tm&&!G.fin&&mBest()?`<p class="muted" style="font-size:calc(14px*var(--fz,1))">${G.newBest?'Yeni rekorun':'Rekorun'}: ${mBest()}</p>`:''}
   ${ph?`<div class="rw">${pl.map(k=>`<div class="prw"><div class="tx"><b>${esc(PH.p[k][0])}</b><span>${esc(PH.p[k][1])}</span></div>${sayP(k)}</div>`).join('')}</div>`:''}
   ${ms.length?`<div class="rw">${ms.slice(0,ph?3:6).map(wRow).join('')}</div>${G.added?'':`<button class="btn sm" data-act="missadd">${ic('repeat')}Hatalıları “Tekrar edeceğim” listesine ekle</button>`}`:''}
   ${pgMis()}${g.sp==='say'?meRows():''}${prEnd()}${gBtns()}</div>`}
