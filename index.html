@@ -661,12 +661,12 @@ html.imm main{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:c
 /* level-themed hero */
 .hero9{position:relative;overflow:hidden;border-radius:28px;padding:14px 16px 16px;color:#fff;margin-top:12px;background:var(--hg);box-shadow:0 16px 32px -18px var(--hs)}
 .hero9::before{content:"";position:absolute;inset:0;pointer-events:none}
-.hero9[data-l=A1]{--hg:linear-gradient(150deg,#0f4238 0%,#2b8f68 52%,#a3cf62 104%);--hs:rgb(43 143 104/.9);--hc:#23795a}
-.hero9[data-l=A2]{--hg:linear-gradient(150deg,#112f5c 0%,#2673b8 52%,#4cc6c4 104%);--hs:rgb(38 100 170/.9);--hc:#215f9c}
-.hero9[data-l=B1]{--hg:linear-gradient(150deg,#3b2a07 0%,#7d6413 52%,#cdb43c 104%);--hs:rgb(110 88 20/.9);--hc:#6f560c}
-.hero9[data-l=B2]{--hg:linear-gradient(150deg,#2f0c1d 0%,#7f1d3a 52%,#c9506c 104%);--hs:rgb(120 30 60/.9);--hc:#8c2342}
-.hero9[data-l=C1]{--hg:linear-gradient(150deg,#1c1f5e 0%,#4a45b8 52%,#9a86f2 104%);--hs:rgb(70 64 180/.9);--hc:#423da6}
-.hero9[data-l=C2]{--hg:linear-gradient(150deg,#2e2463 0%,#6a3aa6 52%,#d9569a 104%);--hs:rgb(80 40 140/.9);--hc:#6a3aa6}
+:is(.hero9,.hgl>i)[data-l=A1]{--hg:linear-gradient(150deg,#0f4238 0%,#2b8f68 52%,#a3cf62 104%);--hs:rgb(43 143 104/.9);--hc:#23795a}
+:is(.hero9,.hgl>i)[data-l=A2]{--hg:linear-gradient(150deg,#112f5c 0%,#2673b8 52%,#4cc6c4 104%);--hs:rgb(38 100 170/.9);--hc:#215f9c}
+:is(.hero9,.hgl>i)[data-l=B1]{--hg:linear-gradient(150deg,#3b2a07 0%,#7d6413 52%,#cdb43c 104%);--hs:rgb(110 88 20/.9);--hc:#6f560c}
+:is(.hero9,.hgl>i)[data-l=B2]{--hg:linear-gradient(150deg,#2f0c1d 0%,#7f1d3a 52%,#c9506c 104%);--hs:rgb(120 30 60/.9);--hc:#8c2342}
+:is(.hero9,.hgl>i)[data-l=C1]{--hg:linear-gradient(150deg,#1c1f5e 0%,#4a45b8 52%,#9a86f2 104%);--hs:rgb(70 64 180/.9);--hc:#423da6}
+:is(.hero9,.hgl>i)[data-l=C2]{--hg:linear-gradient(150deg,#2e2463 0%,#6a3aa6 52%,#d9569a 104%);--hs:rgb(80 40 140/.9);--hc:#6a3aa6}
 /* a few still sparkles, the same on every card */
 .hero9::before{background:radial-gradient(circle at 70% 6.5%,rgb(255 255 255/.95) 0 1.1px,transparent 2.1px),radial-gradient(circle at 74% 15%,#ffd76a 0 1.5px,transparent 2.5px),radial-gradient(circle at 91% 6%,rgb(255 255 255/.95) 0 1.2px,transparent 2.2px),radial-gradient(circle at 96.5% 24%,#ffd76a 0 1.5px,transparent 2.5px),radial-gradient(circle at 60% 38%,#ffd76a 0 1.4px,transparent 2.4px),radial-gradient(circle at 97% 47%,rgb(255 255 255/.95) 0 1.1px,transparent 2.1px),radial-gradient(circle at 50% 60%,rgb(255 255 255/.95) 0 1px,transparent 2px),radial-gradient(circle at 83% 11%,rgb(255 255 255/.95) 0 0.9px,transparent 1.9px)}
 .hero9>*{position:relative;z-index:1}
@@ -2524,7 +2524,7 @@ html:has(.arV),html:has(.arV) body{overflow:hidden;overscroll-behavior:none}.arV
 .pgs>.hero9 .htilo{top:auto;bottom:-32px;right:-28px;width:auto;height:min(94%,216px,calc(54*var(--vw)));aspect-ratio:1;object-fit:contain}.pgs>.hero9 .htilo[src*="-dragon"]{right:-14px}
 .pgs>.hero9 .htb{top:auto;bottom:0;right:0;width:min(48%,170px);height:min(80%,180px,calc(46*var(--vw)))}
 .hero9 .hhb{display:flex;align-items:center;gap:10px;flex:1;min-width:0;padding:0;color:inherit;text-align:left}
-.hrs{margin-top:22px}.pgv+.indc{margin-top:22px}
+.hrs{margin-top:22px}.hst9+.indc{margin-top:22px}
 .hm .lvrow{position:absolute;z-index:3;left:2px;right:2px;top:18px;margin:0;box-shadow:0 8px 20px -10px rgb(0 0 0/.5);transform:translate3d(0,calc(-100% - 30px),0);transition:transform .32s cubic-bezier(.25,.9,.3,1);will-change:transform}
 /* it covers the whole line with the badge and the name of the level */
 .hm .lvrow button{height:70px;gap:8px}.lvo.hm .lvrow{transform:none}
@@ -2640,6 +2640,15 @@ button.slot{border:0;border-bottom:3px solid var(--co);color:var(--ink);font-fam
 .pmc{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#3b8577;color:#fff;opacity:0;transform:scale(.4);transition:opacity .2s,transform .25s cubic-bezier(.3,1.5,.5,1)}.pmc .i{width:15px;height:15px}.sr2.ok .pmc{opacity:1;transform:none}.pmn{text-align:center;font-size:calc(13.5px*var(--fz,1));margin:12px 0 0}.pmb{width:100%;max-width:470px;margin:14px auto 0}
 @media(max-height:640px){.pm9 .onh .mas{width:92px;height:92px}.pm9 .onh h1{font-size:calc(22px*var(--fz,1))}.pm9 .onh{margin-bottom:10px}}
 /* every full screen carries its own ground up to the upper edge, in one layer */.flx{--ust:var(--g0);box-shadow:0 0 0 160px var(--ust)}.flx.nw{--ust:var(--g1);background:var(--g1)}.flx::before{background:radial-gradient(circle calc(var(--ah)*.28) at 50% 36%,var(--l0),transparent),var(--g0);opacity:1}
+/* ---------- one lesson card for all levels: ground and Tilo stand still, only the writing moves (hbSet, 06a_kaydir.js) ---------- */
+.hst9{position:relative;margin:0 -16px;padding:10px 10px 0}.hst9>.pgv[data-p=lv]{margin:0;padding:0;border-radius:30px}.hst9>.pgv[data-p=lv] .pgs{padding:0}
+.hst9 .pgs>.hero9{background:none}.hst9 .pgs>.hero9::before,.hst9 .pgs>.hero9::after{display:none}
+.hst9>.hbg9{position:absolute;inset:10px 10px 0;margin:0;padding:0;border-radius:30px;box-shadow:none;isolation:isolate;pointer-events:none}
+.hbg9>.hgl{position:absolute;inset:0;z-index:-1}.hgl>i{position:absolute;inset:0;background:var(--hg)}:root[data-vk] .hgl{display:none}
+.hst9>.hbg9 .htilo,.hst9>.hbg9 .gol9{position:absolute;top:auto;right:var(--tr,-10px);bottom:calc(var(--hb,190px) - 32px);width:auto;height:min(calc(var(--hh,230px)*.94),216px,calc(54*var(--vw)));aspect-ratio:1;object-fit:contain}
+.hst9>.hbg9 .gol9{z-index:0;background:radial-gradient(closest-side,rgb(20 12 20/.5),rgb(20 12 20/.26) 58%,transparent) 47% 101%/50% 11% no-repeat}
+.hst9>.hbg9 .htilo[src*="-dragon"],.hst9>.hbg9 .gol9:has(+[src*="-dragon"]){right:4px}
+@media(max-height:700px){.hst9>.hbg9{--tr:-12px}}@media(max-height:600px){.hst9>.hbg9{--tr:-14px}.hst9>.hbg9 .htilo,.hst9>.hbg9 .gol9{bottom:calc(var(--hb,170px) - 24px)}}
 /* the ears well away from the upper edge */
 .top{padding-top:calc(env(safe-area-inset-top) + 5px)}
 /* Tilo peeps out from behind the name: eyes free, no mouth (arma2 has none), the cheeks beside the letters; name and head stand a little higher than what is beside them */
@@ -6420,7 +6429,7 @@ function hero9(){const t=ltype(),l=curLevel(),lk=!lvUnlocked(l);
  return `<section class="hero9" data-l="${l}">
  <div class="hh"><button class="hhb" data-act="lvbar" aria-label="${l} ${LVN[l]}: seviye seç"><span class="hcr">${lvImg(l,'pop')}</span><span class="grow"><b class="hlv">${l} · ${LVN[l]}</b><small>${LVE[l]}${pl?'':lk?' · kilitli':''}</small></span></button>${pl?'<span class="pr9">PRO</span>':''}</div>
  <div class="ltsw" role="group" aria-label="Ders türü">${LTY.map(([k,nm,icn])=>{const pk=proT(k,l),no=!lk&&!pk&&!chOk(k,l),dn=!lk&&!pk&&!no&&ltAll(k,l);return `<button data-act="ltsw" data-v="${k}" aria-pressed="${!lk&&k===t}" class="${lk||pk?'lk':no?'no':dn?'dn':''}"${lk?` disabled aria-label="${nm} (kilitli)"`:pk?` aria-label="${nm} (Pro)"`:no?` aria-label="${nm}: ${chTx(k,l)}"`:dn?` aria-label="${nm}: tamamlandı"`:''}>${ic(lk||pk?'lock':dn?'check':icn)}${nm}</button>`}).join('')}</div>
- <div class="htx"><i class="gol9" aria-hidden="true"></i><img class="htilo" src="img/tl-${tiloOf()}.webp" alt="" decoding="sync" draggable="false"><button class="htb" data-act="tilo" aria-label="Tilo konuşsun"></button><div class="lbl"${nx>=0&&nx!==j?` data-act="lspick" data-j="${nx}" role="button" tabindex="0"`:''}>${pl?'Pro ile açılır':lk?'Bu seviye kilitli':done>=n?`${LTY.find(x=>x[0]===t)[1]} dersleri tamamlandı`:st?ltRe(t,l,j)?'Pekiştirildi':'Tamamlandı':`Sıradaki ${unit}${nx>=0?' '+(nx+1):''}`}</div>
+ <div class="htx"><button class="htb" data-act="tilo" aria-label="Tilo konuşsun"></button><div class="lbl"${nx>=0&&nx!==j?` data-act="lspick" data-j="${nx}" role="button" tabindex="0"`:''}>${pl?'Pro ile açılır':lk?'Bu seviye kilitli':done>=n?`${LTY.find(x=>x[0]===t)[1]} dersleri tamamlandı`:st?ltRe(t,l,j)?'Pekiştirildi':'Tamamlandı':`Sıradaki ${unit}${nx>=0?' '+(nx+1):''}`}</div>
  <h2>${esc(ltTitle(t,l,j))}</h2><div class="sub">${esc(ltSub(t,l,j))}</div></div>
  <button class="meta" data-act="lslist" aria-label="${done}/${n} ${unit} tamam, bütün listeyi aç"><span>${done}/${n} ${unit}${extra?` · ${extra}`:' tamam'}${ic('down')}</span></button>${lsStrip(t,l,j,n)}
  <div class="go"><button class="nav" data-act="lesj" data-d="-1" ${ltStep(t,l,j,-1)<0?'disabled':''} aria-label="Önceki ${unit}">${ic('back')}</button><button class="play${pl?' pb9':''}" data-act="play">${pl?`<span class="pi">${ic('crown')}</span>Pro al`:lk?`<span class="pi">${ic('lock')}</span>Kilidi aç`:`<span class="pi">${ic(st?'repeat':'play')}</span>${t==='gramer'?st?'Konuyu tekrarla':'Konuyu aç':st?'Dersi tekrarla':'Derse başla'}`}</button><button class="nav${nextOpen||nj>=n?'':' lk'}" data-act="lesj" data-d="1" ${nj>=n?'disabled':''} aria-label="${nextOpen?'Sonraki '+unit:'Sonraki '+unit+' kilitli'}">${ic(nextOpen||nj>=n?'next':'lock')}</button></div>${up?`<button class="lvup" data-act="lvl" data-l="${up}">${up} · ${LVN[up]} seviyesine geç${ic('next')}</button>`:''}</section>`}
@@ -6471,7 +6480,13 @@ function bookCard(){if(gtOff('kitaplar'))return'';if(!BK){loadBooks().then(()=>{
  const b=nextBook();if(!b)return '<div id="nbk"></div>';const p=bookProg(b),o=bookOpen(b);
  return `<div id="nbk"><h3 class="h2">Sıradaki kitap</h3><button class="card nb" data-act="book" data-b="${b.id}"><span class="cv"><img src="img/b/${bkCv(b.id)}.webp" alt="" loading="lazy"></span><span class="grow"><b>${esc(b.t)}</b><span class="tags"><span class="tag lv" style="background:var(--${b.l})">${b.l}</span><span class="tag">~${Math.max(5,Math.round(b.n/150))}&nbsp;dk</span>${o?p?`<span class="tag">%${p}</span>`:'':proTag()}</span><span class="muted" style="font-size:calc(14px*var(--fz,1));display:block">${esc(b.s)}</span><span class="go-l">${!o?'Pro’da oku':p?'Devam et':'Oku'}${ic('next')}</span></span></button></div>`}
 /* Tilo sways by the clock of the page, not by the card he stands on: another tab, lesson or level draws a new card, and he goes on where he was */
-const tbAt=r=>{for(const e of(r||$('#view')).querySelectorAll('.htilo'))if(!e.style.animationDelay)e.style.animationDelay=-Math.round(performance.now()%3400)+'ms'};
+const tbAt=r=>{for(const e of(r||$('#view')).querySelectorAll('.htilo'))if(!e.style.animationDelay)e.style.animationDelay=-Math.round(performance.now()%3400)+'ms';hbSet()};
+/* There is only one card: its ground and Tilo stand still (.hbg9), the writing of the six levels lies in the scroller above it and moves alone. Tilo stands where the lessons of the level begin; the highest
+   place that a level needs counts for all, so that he never moves. Without a landscape each level has its own colour: they run into each other with the finger (hbMix) */
+const HBR=window.ResizeObserver?new ResizeObserver(()=>hbPut()):null;
+function hbSet(){const g=$('.hbg9');if(!g)return;if(HBR)for(const x of $$('.hst9 .pgs .htx'))HBR.observe(x);const t=$('.htilo',g),u=`img/tl-${tiloOf()}.webp`;if(t&&t.getAttribute('src')!==u)t.setAttribute('src',u);hbPut()}
+function hbPut(){const g=$('.hbg9');if(!g||!g.offsetHeight)return;let b=0,h=1e4;for(const x of $$('.hst9 .pgs .htx')){const c=x.parentElement;b=Math.max(b,c.offsetHeight-x.offsetTop-x.offsetHeight);h=Math.min(h,x.offsetHeight)}if(h===1e4)return;g.style.setProperty('--hb',b+'px');g.style.setProperty('--hh',h+'px')}
+function hbMix(p){$$('.hbg9 .hgl>i').forEach((e,n)=>e.style.opacity=Math.max(0,Math.min(1,p-n+1)))}
 
 /* ---------- the hour of the day on the lesson card ----------
    Three places, each in five lights (img/ort-<place><time>.webp): 1 the deck by the lake, 2 Tilo's tree house, 3 the square; 's' = none, the card in the colour of its level.
@@ -6551,7 +6566,7 @@ const PGG=22,PGC={
  gm:{r:'oyunlar',n:2,g:4,at:()=>GTB==='on'?1:0,h:i=>i?rOnl():gmTek(),set(i){GTB=i?'on':'tek'}}};
 /* what ACT.lvl would show for the level, without choosing it */
 function heroOf(l){const u=S.ui,k=[u.lg,u.lt];u.lg=l;u.lt=ltKeep(l);try{return hero9()}finally{[u.lg,u.lt]=k}}
-const pgHost=k=>{const c=PGC[k],i=c.at();if(k==='lv')return `<div class="pgv" data-p="lv"><div class="pgt">${L6.map((_,n)=>`<div class="pgs${n===i?' on':''}" data-i="${n}"${n===i?'':' inert'}>${n===i?c.h(i):''}</div>`).join('')}</div></div>`;return `<div class="pgv" data-p="${k}"><div class="pgt" style="transform:${pgX(-i,PGG)}"><div class="pgs on" data-i="${i}" style="--i:${i}">${c.h(i)}</div></div></div>`};
+const pgHost=k=>{const c=PGC[k],i=c.at();if(k==='lv')return `<div class="hst9"><div class="hero9 hbg9" aria-hidden="true"><div class="hgl">${L6.map((l,n)=>`<i data-l="${l}" style="opacity:${n<=i?1:0}"></i>`).join('')}</div><i class="gol9"></i><img class="htilo" src="img/tl-${tiloOf()}.webp" alt="" decoding="sync" draggable="false"></div><div class="pgv" data-p="lv"><div class="pgt">${L6.map((_,n)=>`<div class="pgs${n===i?' on':''}" data-i="${n}"${n===i?'':' inert'}>${n===i?c.h(i):''}</div>`).join('')}</div></div></div>`;return `<div class="pgv" data-p="${k}"><div class="pgt" style="transform:${pgX(-i,PGG)}"><div class="pgs on" data-i="${i}" style="--i:${i}">${c.h(i)}</div></div></div>`};
 const pgX=(p,g)=>`translate3d(calc(${+p.toFixed(4)}*(100% + ${g}px)),0,0)`;
 /* the mark of a row: a window over the chosen button; in the row of levels with a coloured ground for each level and the names once more in white */
 const pgSeg=k=>`<i class="sgp" style="--n:${PGC[k].n};transform:${pgX(PGC[k].at(),PGC[k].g)}" aria-hidden="true"></i>`;
@@ -6620,13 +6635,13 @@ function pgTo(k,i){if(PGC[k].r!==CUR)return false;if(k==='lv')return lvTo(i);con
 let LHM=0,LHD=0,LHS=0,LHZ=0;
 const lvE=()=>$('.pgv[data-p=lv]'),lvAt=e=>Math.max(0,Math.min(5,e.scrollLeft/(e.clientWidth||1)));
 /* after the page has been drawn: the open level is in the middle */
-function lvSet(){const e=lvE();if(!e||LHM)return;const x=PGC.lv.at()*e.clientWidth;if(Math.abs(e.scrollLeft-x)>.5)e.scrollLeft=x}
+function lvSet(){const e=lvE();if(!e||LHM)return;const x=PGC.lv.at()*e.clientWidth;if(Math.abs(e.scrollLeft-x)>.5)e.scrollLeft=x;hbMix(PGC.lv.at())}
 function lvMark(p){const r=pgRow('lv'),w=r&&r.querySelector('.lvp9');if(!w)return;const g=PGC.lv.g,a=w.children;w.style.transform=pgX(p,g);a[a.length-1].style.transform=`translate3d(calc(${+(-p).toFixed(4)}*(100% + ${g}px)/6),0,0)`;for(let n=0;n<6;n++)a[n].style.opacity=Math.max(0,Math.min(1,p-n+1))}
 function lvEnd(now){clearTimeout(LHS);const e=lvE();if(!e){LHM=0;return}const p=lvAt(e),i=Math.round(p);
  if(!now){if(LHD)return;/* touchend asks again */if(Math.abs(p-i)>.01){if(++LHZ>8){LHZ=0;e.scrollTo({left:i*e.clientWidth,behavior:'smooth'})}LHS=setTimeout(lvEnd,90);return}}
- LHM=LHZ=0;const q=pgOf('lv'),ch=i!==q.i;if(ch){pgFill(q,i,i);q.c.set(i);HMQ=null;for(const c of q.t.children){const o=+c.dataset.i===i;c.classList.toggle('on',o);if(c.inert===o)c.inert=!o}}lvMark(i);pgBtn(q,i);if(ch){PGD=2;pgIdle(700)}}
+ LHM=LHZ=0;const q=pgOf('lv'),ch=i!==q.i;if(ch){pgFill(q,i,i);q.c.set(i);HMQ=null;for(const c of q.t.children){const o=+c.dataset.i===i;c.classList.toggle('on',o);if(c.inert===o)c.inert=!o}}lvMark(i);hbMix(i);pgBtn(q,i);if(ch){PGD=2;pgIdle(700)}}
 function lvTo(i){const e=lvE();if(!e)return false;const q=pgOf('lv');pgFill(q,0,5);pgBtn(q,i);if(Math.abs(e.scrollLeft-i*e.clientWidth)<2){if(LHM)lvEnd(1);return true}LHM=1;clearTimeout(LHS);LHS=setTimeout(lvEnd,200);e.scrollTo({left:i*e.clientWidth,behavior:RM?'auto':'smooth'});return true}
-document.addEventListener('scroll',e=>{const t=e.target;if(t===document||!t.matches||!t.matches('.pgv[data-p=lv]'))return;const p=lvAt(t);if(!LHM&&!LHD&&Math.abs(p-PGC.lv.at())<.01)return;LHM=1;if(LVO)lvMark(p);clearTimeout(LHS);LHS=setTimeout(lvEnd,110)},{passive:true,capture:true});
+document.addEventListener('scroll',e=>{const t=e.target;if(t===document||!t.matches||!t.matches('.pgv[data-p=lv]'))return;const p=lvAt(t);if(!LHM&&!LHD&&Math.abs(p-PGC.lv.at())<.01)return;LHM=1;hbMix(p);if(LVO)lvMark(p);clearTimeout(LHS);LHS=setTimeout(lvEnd,110)},{passive:true,capture:true});
 {const v=$('#view'),up=e=>{if(!LHD||e.touches.length)return;LHD=0;if(LHM){clearTimeout(LHS);LHS=setTimeout(lvEnd,110)}};
  v.addEventListener('touchstart',e=>{if(CUR!=='home'||!e.target.closest('.pgv'))return;LHD=1;const q=pgOf('lv');/* right after a new drawing the neighbours may still be missing */if(!LHM&&q)pgFill(q,q.i-1,q.i+1)},{passive:true});
  for(const n of['touchend','touchcancel'])document.addEventListener(n,up,{passive:true,capture:true});
@@ -6807,7 +6822,7 @@ function hiTx(){const n=(S.prof.name||'').trim(),h=new Date().getHours(),x=hiNex
  return{...(x||{k:'',t:'Bugün hangi dersi yapalım?',d:'les',c:hiCx()}),a:(h<5?'Merhaba':h<12?'Günaydın':h<18?'İyi günler':'İyi akşamlar')+(n?', '+n:'')+'!'}}
 /* ms: how long to wait. What stands in front (a badge, a window, the quests) comes first */
 function tiloHi(ms){clearTimeout(THN);let n=0;const go=()=>{if(!S||!S.onb||CUR!=='home')return;
-  const t=$('.pgs.on .htilo')||$('.htilo');if(!t||document.hidden||$('#boot,#pm9')||$('#bdg,#flx')||$('#qsg')||S.achq.length||!$('#sheet').hidden||PGR||LHM||HTD||hiMv()||scTop()>4){if(++n<40)THN=setTimeout(go,900);return}
+  const t=$('.hbg9 .htilo');if(!t||document.hidden||$('#boot,#pm9')||$('#bdg,#flx')||$('#qsg')||S.achq.length||!$('#sheet').hidden||PGR||LHM||HTD||hiMv()||scTop()>4){if(++n<40)THN=setTimeout(go,900);return}
   hiShow(t)};THN=setTimeout(go,ms)}
 /* x: a sentence from hiNext; without it the words of the opening */
 /* nothing comes up while a finger is on the glass or the cards are still on their way */
@@ -6816,9 +6831,9 @@ const hiMv=()=>{const v=$('.pgv[data-p=lv]');if(!v||!v.clientWidth)return false;
 function hiShow(t,x){if(HTD||hiMv())return;hiOff();if(!x){x=hiTx();S.ui.tnt=0;saveLocal();HIL=Date.now()}HIC=x;HCX=hiCx();HCS.add(HCX);const c=HIC,e=document.createElement(c.d?'button':'div');e.id='thi';e.className='thi9'+(c.d?' go':'');if(c.d)e.dataset.act='thi';else e.setAttribute('role','status');
  e.innerHTML=`${c.a?`<b>${esc(c.a)}</b>`:''}<span>${esc(c.t)}</span>${c.d?ic('next'):''}<i aria-hidden="true"></i>`;document.body.append(e);hiPut(e,t);
  /* it belongs to this Tilo: as soon as his card moves aside, or he is drawn anew, it goes */
- const c0=t.closest('.pgs')||t,x0=crect(c0).left,wt=()=>{if(!e.isConnected)return;if(!t.isConnected||CUR!=='home'||Math.abs(crect(c0).left-x0)>4){if(e.id==='thi')hiOff();return e.remove()}if(!$('#sheet').hidden&&e.id==='thi')hiOff();requestAnimationFrame(wt)};requestAnimationFrame(wt);
+ const c0=t.closest('.pgs,.hbg9')||t,x0=crect(c0).left,wt=()=>{if(!e.isConnected)return;if(!t.isConnected||CUR!=='home'||hiMv()||Math.abs(crect(c0).left-x0)>4){if(e.id==='thi')hiOff();return e.remove()}if(!$('#sheet').hidden&&e.id==='thi')hiOff();requestAnimationFrame(wt)};requestAnimationFrame(wt);
  requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('on')));THT=setTimeout(hiOff,Math.max(6500,3500+c.t.length*75))}
-const hiFox=()=>{const t=$('.pgs.on .htilo');if(!t)return null;const r=crect(t);return r.top>60&&r.top+r.height*.6<vpH()?t:null};
+const hiFox=()=>{const t=$('.hbg9 .htilo');if(!t)return null;const r=crect(t);return r.top>60&&r.top+r.height*.6<vpH()?t:null};
 /* is the point that was touched on Tilo himself? His drawing is looked at (small, once per picture): where it is transparent, he is not. Without a finger (keyboard) yes */
 const HIM=new Map();
 function hiHit(t){const p=PXY;if(!p||Date.now()-p.t>1200)return true;try{const u=t.currentSrc||t.src;let m=HIM.get(u);

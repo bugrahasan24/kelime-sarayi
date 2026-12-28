@@ -23,6 +23,7 @@
 - Alt sekmeler: Ana sayfa, Alıştırmalar (yataya yakın çapraz dambıl; büyük ve küçük plaka tek parça, köşeleri yuvarlak), Öğren, Kitaplar, Tilo ile konuş, Lig.
 - Tilo’nun baloncuğu (`hiSpot`, `hiAll`): yalnız o anki verilerden hesaplanan bilgi; öğüt, atasözü, dil bilgisi hatırlatması yok. Açık sekme ve seviyeye göre değişir, sekme ya da seviye değişince o yerin sözünü söyler. Günlük İngilizce payı `FRQ` kelime sıklıklarından hesaplanır (kelime listesi `words6.json` sırasıyla; listeye kelime eklenirse sona eklenir).
 - Ana sayfa: yalnız ders kartı ve görevler. Günün cümlesi, Günün konusu, Sıradaki kitap ve Pro ayrıcalıkları Sahip ayarları > Ana sayfada görünsün bölümünden açılır (başta kapalı).
+- Ders kartı (ana sayfa): bütün seviyeler için tek kart. Manzara ve Tilo sabit (`.hbg9`), kaydırınca yalnız yazılar, sekmeler, ders sayıları ve tuşlar kayar (`.hst9 > .pgv`). “Sade” görünümde zemin rengi seviyeden seviyeye parmakla geçer (`hbMix`).
 - Alıştırmalar (eski adı Oyunlar): soru sayısı 10 ya da 20, Sahip ayarlarından. Dinleme ve Konuşma kapaklı kart. “Tekrar edeceklerim” ve “Yanlışlarım” seviye penceresinde, Karışık’ın altında; bütün seviyeleri kapsar.
 - Kelime kartı: tam ekrana sığar, kaymaz; Öğrendim / Tekrar edeceğim ikinci basışta kalkar; Akılda kalsın Ayarlar > Ders ayarlarından kapanır.
 - Ders kartı: kelime ve Türkçesi ortada, örnek cümle altta boşluklu (`.exz`); Türkçenin yeri baştan ayrılır (`.hd9`), açılınca hiçbir şey kaymaz; İngilizce tanım başta kapalı, Ayarlar > Ders ayarlarından açılır (`S.set.tn`).
@@ -34,4 +35,5 @@
 - Yapıldı, yayında (önbellek v120): logodaki göz kırpma ve dersten çıkma penceresi düzeltildi (`.qt9` çıkma penceresinindir, görev kartları `.qgr9`); ders bitiş tuşları oyun bitişindekilerle aynı (`.gbt`).
 - Yapıldı, yayında (önbellek v121): ders kartı yerleşimi, İngilizce tanım ayarı, ders kapısı ve alev ekranında saat alanı rengi.
 - Yapıldı, yayında (önbellek v122): kart açılınca kaymıyor, İngilizce kelime büyüdü, saat alanı `#ust` ile boyanıyor.
+- Yapıldı, yayında değil: ana sayfadaki ders kartı tek ve sabit, yalnız yazılar kayıyor.
 - Denenmedi: gerçek iPhone (saat alanı, sağa çekince açılış resmi); Tilo’nun dil tanıması gerçek sesle (`sunucu.js` `EMIN` eşiği 0,8).
