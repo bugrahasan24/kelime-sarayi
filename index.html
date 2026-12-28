@@ -4201,7 +4201,7 @@ const txJ=b=>JSON.parse(new TextDecoder().decode(b));
 function anMake(d){const o={s:d.s,l:d.l,a:{},ti:new Map(d.t.map((t,i)=>[t,i]))};for(const k in d.l){const l=d.l[k],n=d.s[k],a=o.a[k]=new Uint32Array(l.length);for(let i=1;i<l.length;i++)a[i]=i%n?a[i-1]+l[i-1]:0}return o}
 function spIdx(){if(!SP.idx)SP.idx=getB('a/anl.json?v=6b24f170',{},9000).catch(()=>getB('a/anl.json?v=6b24f170',{},15000)).then(([,b])=>{SP.ok=true;SP.fail=0;return SP.an=anMake(txJ(b))}).catch(()=>{SP.idx=null;if(++SP.fail>2){SP.ok=false;setTimeout(()=>{SP.ok=true;SP.fail=0},30000)}return null});
  return S&&vcNow()==='holden'?holIdx().then(()=>SP.idx):SP.idx}
-let HOP=null;const holIdx=()=>HOP=HOP||getB('a/idx.json?v=43bdf719',{},12000).then(([,b])=>SP.ix=txJ(b)).catch(()=>{HOP=null;return null});
+let HOP=null;const holIdx=()=>HOP=HOP||getB('a/idx.json?v=52165b8c',{},12000).then(([,b])=>SP.ix=txJ(b)).catch(()=>{HOP=null;return null});
 /* one recording: {n: pack, c: where it is in it, d: length in ms, a: 1 = Tilo}; null when there is none */
 function spEnt(k,i){if(k!=='t'&&SP.ix&&vcNow()==='holden'){const e=SP.ix[k]&&SP.ix[k][i];if(e)return{n:spName(k,i,SP.ix),c:cutOf(e),d:e[1],h:1}}
  const A=SP.an;if(!A)return null;if(k==='t')i=A.ti.get(i);const l=A.l[k]&&A.l[k][i];return l?{n:(k==='t'?'tn':k)+p2(Math.floor(i/A.s[k])),c:cutL(A.a[k][i],l),d:l*FRM,a:1}:null}
