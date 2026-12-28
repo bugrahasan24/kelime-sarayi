@@ -19,13 +19,13 @@
 - Saat alanı: ayrı boyanan katman yok; her ekran kendi zeminiyle tepeye uzanır (`black-translucent`). Krem ekranlarda beyaz saat yazısı kabul edildi. App Store sürümünde yazı rengi `sbSet` ile değişir.
 - Logo: Tilo harflerin arkasından bakar, ağzı görünmez; TiloTalk yazısı seviye çubuğu ve alevden biraz yukarıda.
 - Logo hareketleri: Yalnız 45 saniyede bir iki kez göz kırpar; göz kısma ve kaş kaldırma yok.
-- Saat alanı, renkli tam ekranlar: ders kapısı ve alev ekranı saat alanını kendi rengiyle doldurur; ortadaki ışık tepeye varmadan biter, ekranın üstü ile saat alanı birebir aynı renktir (`--pe`, `--g0`/`--g1`).
+- Saat alanı, renkli tam ekranlar: ders kapısı ve alev ekranı saat alanını kendi rengiyle doldurur; ortadaki ışık tepeye varmadan biter, ekranın üstü ile saat alanı birebir aynı renktir (`--pe`, `--g0`/`--g1`). iPhone şeridin rengini üst kenara sabit, yeni eklenen öğeden okur: her renk değişiminde `#ust` yeniden eklenir (`usBar`), ders kapısı ve alev ekranı boyunca kalır. Simge ana ekrana hangi durum çubuğu ayarıyla eklendiyse büyük olasılıkla onu korur; değişmesi için silinip yeniden eklenmesi gerekebilir.
 - Alt sekmeler: Ana sayfa, Alıştırmalar (yataya yakın çapraz dambıl; büyük ve küçük plaka tek parça, köşeleri yuvarlak), Öğren, Kitaplar, Tilo ile konuş, Lig.
 - Tilo’nun baloncuğu (`hiSpot`, `hiAll`): yalnız o anki verilerden hesaplanan bilgi; öğüt, atasözü, dil bilgisi hatırlatması yok. Açık sekme ve seviyeye göre değişir, sekme ya da seviye değişince o yerin sözünü söyler. Günlük İngilizce payı `FRQ` kelime sıklıklarından hesaplanır (kelime listesi `words6.json` sırasıyla; listeye kelime eklenirse sona eklenir).
 - Ana sayfa: yalnız ders kartı ve görevler. Günün cümlesi, Günün konusu, Sıradaki kitap ve Pro ayrıcalıkları Sahip ayarları > Ana sayfada görünsün bölümünden açılır (başta kapalı).
 - Alıştırmalar (eski adı Oyunlar): soru sayısı 10 ya da 20, Sahip ayarlarından. Dinleme ve Konuşma kapaklı kart. “Tekrar edeceklerim” ve “Yanlışlarım” seviye penceresinde, Karışık’ın altında; bütün seviyeleri kapsar.
 - Kelime kartı: tam ekrana sığar, kaymaz; Öğrendim / Tekrar edeceğim ikinci basışta kalkar; Akılda kalsın Ayarlar > Ders ayarlarından kapanır.
-- Ders kartı: kelime ve Türkçesi ortada, örnek cümle altta boşluklu (`.exz`); İngilizce tanım başta kapalı, Ayarlar > Ders ayarlarından açılır (`S.set.tn`).
+- Ders kartı: kelime ve Türkçesi ortada, örnek cümle altta boşluklu (`.exz`); Türkçenin yeri baştan ayrılır (`.hd9`), açılınca hiçbir şey kaymaz; İngilizce tanım başta kapalı, Ayarlar > Ders ayarlarından açılır (`S.set.tn`).
 - Tilo araması: kimseyi tanımaz, ad / not / ilerleme gönderilmez; İngilizce dışındaki dile XP yok, İngilizce konuşulmasını ister; sorular açık uçlu, iki seçenekli soru çok nadir.
 - Geri kaydırma: ana ekrana eklenmiş iPhone uygulamasında geçmişe kayıt eklenmez (`HSO`), yoksa sağa çekince açılış resmi görünür; soldan geri hareketi uygulamanın kendisindedir (`EG`).
 
@@ -33,4 +33,5 @@
 - Yapıldı: revize paketi, gramer denetimi (`GRAMER-DENETIM.md`), 2. revize paketi (yukarıdaki kurallar), `us` sesi düzeltildi.
 - Yapıldı, yayında (önbellek v120): logodaki göz kırpma ve dersten çıkma penceresi düzeltildi (`.qt9` çıkma penceresinindir, görev kartları `.qgr9`); ders bitiş tuşları oyun bitişindekilerle aynı (`.gbt`).
 - Yapıldı, yayında (önbellek v121): ders kartı yerleşimi, İngilizce tanım ayarı, ders kapısı ve alev ekranında saat alanı rengi.
+- Yapıldı, yayında değil: kart açılınca kaymıyor, İngilizce kelime büyüdü, saat alanı `#ust` ile boyanıyor.
 - Denenmedi: gerçek iPhone (saat alanı, sağa çekince açılış resmi); Tilo’nun dil tanıması gerçek sesle (`sunucu.js` `EMIN` eşiği 0,8).

@@ -61,7 +61,7 @@ body input,body textarea{-webkit-user-select:text;user-select:text;-webkit-touch
 @media print{html,body{display:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.45 var(--font);min-height:100vh;min-height:100dvh;overscroll-behavior-y:none}
 /* the ground of the app; it reaches the upper edge of the phone, the clock stands on it (03c_ust.js) */
-#scr{background:var(--bg);min-height:inherit}
+#scr{background:var(--bg);min-height:inherit}/* what the iPhone takes the colour of the strip from (usBar) */#ust{position:fixed;left:0;right:0;top:0;height:max(16px,env(safe-area-inset-top));z-index:96;pointer-events:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 button:disabled{cursor:default;opacity:.45}
 a{color:inherit;text-decoration:none}
@@ -1854,8 +1854,8 @@ html.ios .yah{padding-top:calc(24px + env(safe-area-inset-top))}
 .plr.lk{min-height:46px}.plk{box-shadow:none}
 /* --cfz: how much a word card shrinks its text until it fits (cardFit) */
 .sc .emo{font-size:calc(58px*min(1,var(--cfz,1)*var(--fz,1)))}
-.sc .w{font-size:min(calc(38px*var(--cfz,1)*var(--fz,1)),calc((min(calc(100*var(--vw)),560px) - 78px)/var(--n,8)*1.63));overflow-wrap:anywhere;word-break:normal;max-width:100%}
-.sc .w.ph{font-size:calc(27px*var(--cfz,1)*var(--fz,1))}
+.sc .hd9{visibility:hidden}.sc .w{font-size:min(calc(46px*var(--cfz,1)*var(--fz,1)),calc((min(calc(100*var(--vw)),560px) - 78px)/var(--n,8)*1.63));overflow-wrap:anywhere;word-break:normal;max-width:100%}
+.sc .w.ph{font-size:calc(31px*var(--cfz,1)*var(--fz,1))}
 .sc .ok{font-size:calc(17px*var(--cfz,1)*var(--fz,1))}.sc .def{font-size:calc(16.5px*var(--cfz,1)*var(--fz,1))}.sc .tr{font-size:calc(24px*var(--cfz,1)*var(--fz,1));line-height:1.25;overflow-wrap:anywhere;max-width:100%}
 .sc .ex{font-size:calc(15px*var(--cfz,1)*var(--fz,1))}.sc .ext{font-size:calc(14.5px*var(--cfz,1)*var(--fz,1))}
 .wc .big h2{font-size:clamp(15px,calc((min(calc(100*var(--vw)),560px) - 172px)/var(--n,8)*1.63),calc(32px*var(--cfz,1)*var(--fz,1)))}
@@ -4438,7 +4438,7 @@ const ptlOn=()=>!!PTL&&!PTL.op,ptlLet=()=>{if(ptlOn()&&PTL.go&&!PTL.on)PTL.open(
 function portal(f,p,l){if(PTL){if(!PTL.op)return;PTL.e.remove();PTL=null}sfx('start');if(RM||document.hidden)return f();
  const e=document.createElement('div'),w=vpW(),h=vpH(),x=p?p.x:w/2,y=p?p.y:h*.6;e.className='ptl';e.dataset.l=l||'C2';e.setAttribute('aria-hidden','true');e.style.setProperty('--x',x+'px');e.style.setProperty('--y',y+'px');
  e.innerHTML=`<div class="pt0"></div><div class="pt1"><i></i><i></i><i></i><img src="img/tl-${tiloOf()}.webp" alt="">${Array.from({length:14},(_,k)=>`<s style="--a:${k*25.7}deg;--r:${120+k*37%90}px;--d:${(k*.037%.4).toFixed(2)}s"></s>`).join('')}</div>`;
- document.body.append(e);const t=PTL={e,go:0},pe=getComputedStyle(e).getPropertyValue('--pe').trim();/* the colour has reached the upper edge */setTimeout(()=>{if(!t.op&&PTL===t){e.classList.add('dl');ptlBg(pe)}},150);
+ document.body.append(e);const t=PTL={e,go:0},pe=getComputedStyle(e).getPropertyValue('--pe').trim();/* the strip with the clock at once, the phone needs a moment for it */ptlBg(pe);setTimeout(()=>{if(!t.op&&PTL===t)e.classList.add('dl')},150);
  const open=()=>{if(t.op)return;t.op=1;e.classList.add('oq','op');ptlBg('');usNow();setTimeout(()=>{e.remove();if(PTL===t)PTL=null;usNow()},380)};
  t.open=open;const start=()=>{if(t.go)return;t.go=1;try{f()}catch(x){open();throw x}},due=()=>{const n=Date.now()-t.t;if(t.op)return;if(PTR.includes(CUR))t.on=1;/* left again behind the door (the back button): it does not stay in the way */if(t.on&&(n>=880||!PTR.includes(CUR))||n>8000)return open();setTimeout(due,60)};
  t.t=Date.now();setTimeout(start,330);setTimeout(due,400);e.addEventListener('pointerdown',v=>{v.preventDefault();if(t.go&&PTR.includes(CUR))open()})}
@@ -4734,8 +4734,12 @@ function usC(){const L=[];for(const e of document.elementsFromPoint(innerWidth/2
 let SBL='';
 const sbStyle=c=>{const v=usH(c)||[250,246,241],l=v[0]*.3+v[1]*.59+v[2]*.11;return l>=160&&Math.max(v[0],v[1],v[2])-Math.min(v[0],v[1],v[2])<=70?'LIGHT':'DARK'};
 function sbSet(c){if(!NAT())return;const s=sbStyle(c),P=window.Capacitor.Plugins||{},ok=p=>Promise.resolve(p).catch(()=>{});try{if(P.StatusBar&&s!==SBL){SBL=s;ok(P.StatusBar.setStyle({style:s}))}if(P.TiloPro)ok(P.TiloPro.tema({g:s==='DARK'?1:0}))}catch(e){}}
+/* On the home screen the iPhone looks for the colour of the strip at the elements fixed to the upper edge, and only when one of them is new; a changed style it does not notice.
+   So every colour comes with a new element. In front of a full screen of one colour (door of a lesson, flame) it stays as long as that, elsewhere for a few frames */
+let USK=0;const usFull=()=>!!$('.ptl:not(.op),#flx');
+function usBar(c){if(NAT()||!document.documentElement.classList.contains('ios'))return;const o=$('#ust'),s=document.createElement('i');s.id='ust';s.style.backgroundColor=c;if(o)o.remove();document.body.append(s);clearTimeout(USK);if(!usFull())USK=setTimeout(()=>s.remove(),90)}
 function usPut(c){if(!c||c===USL)return;USL=c;for(const e of[document.documentElement,document.body])e.style.setProperty('background',c,'important');const m=$('meta[name=theme-color]');if(m){const n=m.cloneNode();n.content=c;m.replaceWith(n)}
- sbSet(c)}
+ usBar(c);sbSet(c)}
 /* x: the colour is known (the door of a lesson, the call); '' = look again */
 function usSet(x){USX=x||'';USX?usPut(USX):usGo()}
 function usNow(){clearTimeout(USW);USW=null;USN=performance.now();if(USX||ROT||document.hidden)return;if($('#boot:not(.go)'))return usPut('#fa5f50');try{const c=usC();usPut(c);}catch(e){}}
@@ -5062,15 +5066,15 @@ function qhead(pc,x){const e=x?`<span class="cnt">${x}</span>`:'';if(!(G&&G.hp)&
 /* a lesson that is done again: where this card was put the last time, small at its upper right */
 const crdWas=(k,l)=>!G||G.mode==='review'||!k||G.marks&&G.marks[l]!=null?'':`<span class="was9 ${LS[k].c}">${LS[k].n}</span>`;
 const stampR=mode=>mode==='review'?['HATIRLADIM','HATIRLAMADIM']:['ÖĞRENDİM','TEKRAR EDECEĞİM'];
-/* the word stands in the middle of the card, the example in the middle of what is left below it */
+/* the word stands in the middle of the card, the example in the middle of what is left below it. The Turkish has its place from the beginning (.hd9 = not yet seen), so nothing moves when it is shown (reveal) */
 const exZ=h=>h?`<div class="exz">${h}</div>`:'';
 function cardHTML(i,rev,mode){if(isPv(i))return pvCardHTML(pvI(i),rev,mode);if(i<0)return phCardHTML(-1-i,rev,mode);if(G&&G.kind==='p')return phCardHTML(i,rev);const w=W[i],def=w[15],R=stampR(mode);
  return `<span class="stamp r">${R[0]}</span><span class="stamp l">${R[1]}</span><span class="lvb">${lvdot(w[2])}${pvOf(w[0])?'<span class="dyt">Phrasal verb</span>':''}</span>${crdWas(lst(i),i)}
  ${S.set.emo?wPic(i,'kc')||(w[6]?`<div class="emo">${w[6]}</div>`:''):''}<div class="w" style="--n:${wdMax(w[0])}">${esc(w[0])}</div>${w[5]?`<div class="ok">${oknHTML(w[5])}</div>`:''}
  ${hasAudio()?`<button class="ib co say" data-act="say" data-i="${i}" aria-label="Dinle">${ic('sound')}</button>`:''}
- ${rev?`<p class="tr">${esc(w[1])}</p>`:''}
- ${exZ((w[8]?`<div class="exb"><p class="ex">${esc(w[8]).replace(/\*([^*]+)\*/,'<b>$1</b>')}</p>${rev&&w[9]?`<p class="ext">${esc(w[9])}</p>`:''}</div>`:'')+(!rev&&def&&S.set.tn===1?`<div class="def"><small>Tanım</small><p>${esc(def)}</p></div>`:''))}
- ${rev?'':`<p class="hint">Türkçesi için karta dokun</p>`}`}
+ <p class="tr${rev?'':' hd9'}">${esc(w[1])}</p>
+ ${exZ((w[8]?`<div class="exb"><p class="ex">${esc(w[8]).replace(/\*([^*]+)\*/,'<b>$1</b>')}</p>${w[9]?`<p class="ext${rev?'':' hd9'}">${esc(w[9])}</p>`:''}</div>`:'')+(def&&S.set.tn===1?`<div class="def"><small>Tanım</small><p>${esc(def)}</p></div>`:''))}
+ <p class="hint${rev?' hd9':''}">Türkçesi için karta dokun</p>`}
 /* the longest part of a word: a long one is set smaller so that it stays in one piece */
 const wdMax=s=>Math.max(...String(s).split(/[\s-]+/).map(x=>x.length));
 /* is a word of e broken over two lines? */
@@ -5084,11 +5088,11 @@ const DYN={d:'Deyim',k:'Kalıp',a:'Atasözü'},phDyT=k=>DYN[PHD.get(k)]?`<span c
 function pvCardHTML(k,rev,mode){const x=PVB[k],R=stampR(mode);
  return `<span class="stamp r">${R[0]}</span><span class="stamp l">${R[1]}</span><span class="lvb">${lvdot(x[2])}<span class="dyt">Phrasal verb</span></span>${crdWas(S.pvq[x[0]]?1:pvKn()[x[0]]?3:0,'pv'+k)}
  <div class="w" style="--n:${wdMax(x[0])}">${esc(x[0])}</div>${hasAudio()?`<button class="ib co say" data-act="say" data-t="${esc(x[0])}" aria-label="Dinle">${ic('sound')}</button>`:''}
- ${rev?`<p class="tr">${esc(x[1])}</p>`:''}${exZ(`<div class="exb"><p class="ex">${esc(x[3]).replace(/\[([^\]]+)\]/,'<b>$1</b>')}</p>${rev?`<p class="ext">${esc(x[4])}</p>`:''}</div>`)}${rev?'':`<p class="hint">Türkçesi için karta dokun</p>`}`}
+ <p class="tr${rev?'':' hd9'}">${esc(x[1])}</p>${exZ(`<div class="exb"><p class="ex">${esc(x[3]).replace(/\[([^\]]+)\]/,'<b>$1</b>')}</p><p class="ext${rev?'':' hd9'}">${esc(x[4])}</p></div>`)}<p class="hint${rev?' hd9':''}">Türkçesi için karta dokun</p>`}
 function phCardHTML(k,rev,mode){const p=PH.p[k],R=stampR(mode);
  return `<span class="stamp r">${R[0]}</span><span class="stamp l">${R[1]}</span><span class="lvb">${lvdot(p[3])}${phDyT(k)}</span>${crdWas(S.phq[k]?1:S.ph[k]?3:0,k)}
  <div class="w ph">${esc(p[0])}</div>${hasAudio()?`<button class="ib co say" data-act="sayp" data-i="${k}" aria-label="Dinle">${ic('sound')}</button>`:''}
- ${rev?`<p class="tr">${esc(p[1])}</p>`:`<p class="hint">Türkçesi için karta dokun</p>`}`}
+ <p class="tr${rev?'':' hd9'}">${esc(p[1])}</p><p class="hint${rev?' hd9':''}">Türkçesi için karta dokun</p>`}
 const swBar=()=>{const rv=G.mode==='review',n=G.ids.length,N=rv?n:G.all.length,at=(rv?0:G.c0)+G.ci;return[rv?barF(G.ci,n):barF(at+G.tot,N+lesQ()),`${at+1}/${N}`]};
 function rSwipe(){const rv=G.mode==='review',n=G.ids.length,i=G.ids[G.ci],[pc,nr]=swBar(),L=rv?['Hatırlamadım','Hatırladım']:['Tekrar edeceğim','Öğrendim'];
  return `<div class="ls swl">${lhead(pc,nr)}
@@ -5109,7 +5113,7 @@ function swTop(){const i=G.ids[G.ci],pk=x=>isPv(x)?null:x<0?-1-x:G.kind==='p'?x:
 /* the next card lies finished under the open one: written and measured before it is needed */
 let SWP=0;
 function swNext(){const e=$('#stage>.back1'),i=G&&G.ids&&G.ids[G.ci+1];if(!e||i==null||e.dataset.i===String(i))return e;e.dataset.i=i;e.inert=true;cardFit(e,i,false);return e}
-function reveal(){if(!G)return;G.rev=!G.rev;const c=$('#topc');if(c){c.innerHTML=cardHTML(G.ids[G.ci],G.rev,G.mode)}}
+function reveal(){if(!G)return;G.rev=!G.rev;const c=$('#topc');if(c){for(const e of $$('.tr,.ext',c))e.classList.toggle('hd9',!G.rev);for(const e of $$('.hint',c))e.classList.toggle('hd9',G.rev)}}
 function swipe(dir){const g=G;if(!g||g.busy||g.over||g.ci>=g.ids.length||!(g.mode==='review'||g.phase==='cards'))return;const c=$('#topc'),i=G.ids[G.ci],end=g.ci+1>=g.ids.length;if(end)G.busy=1;
  if(G.mode==='review')rvSwipe(i,dir>0);
  else if(isPv(i)){const n=PVB[pvI(i)][0];if(dir>0){pvKn()[n]=1;delete S.pvq[n]}else S.pvq[n]=[0,0];touch()}
