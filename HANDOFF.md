@@ -20,7 +20,8 @@
 - Logo: Tilo harflerin arkasından bakar, ağzı görünmez; TiloTalk yazısı seviye çubuğu ve alevden biraz yukarıda.
 - Logo hareketleri: Yalnız 45 saniyede bir iki kez göz kırpar; göz kısma ve kaş kaldırma yok.
 - Saat alanı, renkli tam ekranlar: ders kapısı ve alev ekranı saat alanını kendi rengiyle doldurur.
-- Alt sekmeler: Ana sayfa, Alıştırmalar, Öğren, Tilo ile konuş, Lig. Kitaplar Profil’den açılır.
+- Alt sekmeler: Ana sayfa, Alıştırmalar (çapraz dambıl; her yanda büyük plaka, dışında küçük plaka), Öğren, Kitaplar, Tilo ile konuş, Lig.
+- Tilo’nun baloncuğu (`hiSpot`, `hiAll`): yalnız o anki verilerden hesaplanan bilgi; öğüt, atasözü, dil bilgisi hatırlatması yok. Açık sekme ve seviyeye göre değişir, sekme ya da seviye değişince o yerin sözünü söyler. Günlük İngilizce payı `FRQ` kelime sıklıklarından hesaplanır (kelime listesi `words6.json` sırasıyla; listeye kelime eklenirse sona eklenir).
 - Ana sayfa: yalnız ders kartı ve görevler. Günün cümlesi, Günün konusu, Sıradaki kitap ve Pro ayrıcalıkları Sahip ayarları > Ana sayfada görünsün bölümünden açılır (başta kapalı).
 - Alıştırmalar (eski adı Oyunlar): soru sayısı 10 ya da 20, Sahip ayarlarından. Dinleme ve Konuşma kapaklı kart. “Tekrar edeceklerim” ve “Yanlışlarım” seviye penceresinde, Karışık’ın altında; bütün seviyeleri kapsar.
 - Kelime kartı: tam ekrana sığar, kaymaz; Öğrendim / Tekrar edeceğim ikinci basışta kalkar; Akılda kalsın Ayarlar > Ders ayarlarından kapanır.
@@ -28,6 +29,5 @@
 
 ## Durum
 - Yapıldı: revize paketi, gramer denetimi (`GRAMER-DENETIM.md`), 2. revize paketi (yukarıdaki kurallar), `us` sesi düzeltildi. `claude/laughing-bohr-7i8ohf` dalında; yayında değil.
-- Onay bekliyor: Alıştırmalar sekmesinin geri dönüşüm simgesi (3 seçenek gönderildi; şimdilik oyun kolu duruyor).
 - Yayında yapılacak: `sw.js` `V` artır; `tilo-sunucu/` `main`e girince kendisi yüklenir.
 - Denenmedi: gerçek iPhone (saat alanı); Tilo’nun dil tanıması gerçek sesle (`sunucu.js` `EMIN` eşiği 0,8).
