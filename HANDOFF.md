@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v136`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v137`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -22,7 +22,7 @@
 - Saat alanı, renkli tam ekranlar: ders kapısı ve alev ekranı saat alanını kendi rengiyle doldurur; ortadaki ışık tepeye varmadan biter, ekranın üstü ile saat alanı birebir aynı renktir (`--pe`, `--g0`/`--g1`). iPhone şeridin rengini üst kenara sabit, yeni eklenen öğeden okur: her renk değişiminde `#ust` yeniden eklenir (`usBar`), ders kapısı ve alev ekranı boyunca kalır. Simge ana ekrana hangi durum çubuğu ayarıyla eklendiyse büyük olasılıkla onu korur; değişmesi için silinip yeniden eklenmesi gerekebilir.
 - Alt sekmeler: Ana sayfa, Alıştırmalar (yataya yakın çapraz dambıl; büyük ve küçük plaka tek parça, köşeleri yuvarlak), Öğren, Kitaplar, Tilo ile konuş, Lig.
 - Tilo’nun baloncuğu (`hiSpot`, `hiAll`): yalnız o anki verilerden hesaplanan bilgi; öğüt, atasözü, dil bilgisi hatırlatması yok. Açık sekme ve seviyeye göre değişir, sekme ya da seviye değişince o yerin sözünü söyler. Günlük İngilizce payı `FRQ` kelime sıklıklarından hesaplanır (kelime listesi `words6.json` sırasıyla; listeye kelime eklenirse sona eklenir).
-- Ana sayfa: yalnız ders kartı ve görevler. Günün cümlesi, Günün konusu, Sıradaki kitap ve Pro ayrıcalıkları Sahip ayarları > Ana sayfada görünsün bölümünden açılır (başta kapalı).
+- Ana sayfa: yalnız ders kartı, sabit ekran; görevler aşağıdan çekilen panelde. Ek kartlar (Günün cümlesi vb.) ve sahip ayarındaki bölümleri kaldırıldı.
 - Ders kartı (ana sayfa): bütün seviyeler için tek kart. Manzara ve Tilo sabit (`.hbg9`), kaydırınca yalnız yazılar, sekmeler, ders sayıları ve tuşlar kayar (`.hst9 > .pgv`). “Sade” görünümde zemin rengi seviyeden seviyeye parmakla geçer (`hbMix`).
 - Alıştırmalar (eski adı Oyunlar): soru sayısı 10 ya da 20, Sahip ayarlarından. Dinleme ve Konuşma kapaklı kart. “Tekrar edeceklerim” ve “Yanlışlarım” seviye penceresinde, Karışık’ın altında, bir seviye gibi seçilir (`S.pool` = `tk` / `yn`): kart açılmaz, alıştırmalar o listedeki kelime ve cümleleri sorar, bilinen yalnız “Yanlışlarım”dan çıkar; “Tekrar edeceklerim” kullanıcı “Öğrendim” diyene kadar azalmaz (`gmRes`). Eş Bul ve Yıldırım kısa listeyi 12’ye tamamlar. Dinleme ve Konuşma kitap parçasıdır, listeye uymaz. `tk` seçiliyken “Günün oyunu”nun yerinde “Tekrar edilecek kartlar” durur (`tkStrip`: bütün kartlar yan yana kayar; “Öğrendim” kartı listeden çıkarır), `yn` seçiliyken “Yanlışlarım” (`ynBan`: kelime, cümle, diyalog ve dil bilgisi yanlışları tek turda).
 - Çevrimiçi: oyun, galibiyet ve kazanma oranı yalnız Rakip bul ve Yarışma odası sayfalarının üstünde; “Oda kodun var mı?” yalnız Yarışma odasında (`live.js`).
@@ -34,8 +34,8 @@
 - Geri kaydırma: ana ekrana eklenmiş iPhone uygulamasında geçmişe kayıt eklenmez (`HSO`), yoksa sağa çekince açılış resmi görünür; soldan geri hareketi uygulamanın kendisindedir (`EG`).
 
 ## Durum
-- Yapıldı, yayında (önbellek v136): ücretsiz sürümde Alıştırmalar, Öğren, Kitaplar, Tilo’yu ara ve Lig sekmeleri ilk günden açık (`GTL`de yalnız görevler 4 ve rozetler 8 kaldı); içerikteki Pro kilitleri duruyor. Günlük görevler birbiriyle çakışmaz (`QNX`, `QLK`): günde tek ders türü (`kel` = kelime dersi, `cl`, `gr`), “XP kazan” ve “Doğru cevap ver” yalnız yedek.
-- Bekliyor (kullanıcı üç tasarımdan birini seçecek): ana ekran tamamen sabit; aşağıdan yukarı çekince görevler Tilo’nun ayaklarına kadar gelen panelde açılır; “Bugünün görevleri” başlığı ve kaç görevin bittiği sayısı yok.
+- Yapıldı, yayında (önbellek v136): ücretsiz sürümde Alıştırmalar, Öğren, Kitaplar, Tilo’yu ara ve Lig sekmeleri ilk günden açık (`GTL`de yalnız rozetler 8 kaldı); içerikteki Pro kilitleri duruyor. Günlük görevler birbiriyle çakışmaz (`QNX`, `QLK`): günde tek ders türü (`kel` = kelime dersi, `cl`, `gr`), “XP kazan” ve “Doğru cevap ver” yalnız yedek.
+- Yapıldı, yayında (önbellek v137): ana ekran sabit, hiç kaymaz (`.hm` taşma kapalı); kartın altında bir şey yoktur (“Telefonuna indir” kartı ve sahip ayarındaki ek kartlar kalktı; indirme Ayarlar’da). Aşağıdan yukarı çekince ya da karttaki ince çizgiye dokununca görev paneli açılır (`qPan`, `questPan`, `.qpn9`), üst kenarı Tilo’nun ayağıdır (`--qh`, `hbPut`): solda sandık ve üç taş, sağda dolan üç görev; başlık ve sayı yok. Aşağı çekince ya da dışına dokununca kapanır; seviye satırı açıkken ilk yukarı çekiş onu kapatır. Günlük görevler ücretsizde ilk günden açık.
 - Yapıldı: revize paketi, gramer denetimi (`GRAMER-DENETIM.md`), 2. revize paketi (yukarıdaki kurallar), `us` sesi düzeltildi.
 - Yapıldı, yayında (önbellek v120): logodaki göz kırpma ve dersten çıkma penceresi düzeltildi (`.qt9` çıkma penceresinindir, görev kartları `.qgr9`); ders bitiş tuşları oyun bitişindekilerle aynı (`.gbt`).
 - Yapıldı, yayında (önbellek v121): ders kartı yerleşimi, İngilizce tanım ayarı, ders kapısı ve alev ekranında saat alanı rengi.

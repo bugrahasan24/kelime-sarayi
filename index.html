@@ -1339,9 +1339,6 @@ html.full .tsay{display:none}
 html.imm:not(.rot) #scr{overflow-x:clip}
 @supports not (overflow:clip){html.imm:not(.rot) body{overflow-x:hidden}}
 /* daily quests on the home page */
-.qh{display:grid;gap:2px;padding:8px 8px 12px}
-.qhc{width:100%;padding:10px 8px;border-radius:16px;text-align:left}
-.qhc:active{background:var(--card2)}
 /* a quest as a bar, in its own colour: the same row on the home page and after a lesson */
 .gvr9{display:flex;align-items:center;gap:12px;min-width:0}
 .gvi9{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--ql);color:var(--qc)}.gvi9 .i{width:22px;height:22px}
@@ -1368,21 +1365,9 @@ html.imm:not(.rot) #scr{overflow-x:clip}
 .qsg p{display:flex;align-items:center;gap:7px;margin-top:18px;font-size:calc(16px*var(--fz,1));font-weight:800;color:var(--sky)}.qsg p .i{width:20px;height:20px}
 @media(max-height:600px){.qsg h2{margin-bottom:12px;font-size:calc(22px*var(--fz,1))}.qsl{gap:9px}.qsl .gvr9{padding:11px 12px}}
 @media(prefers-reduced-motion:reduce){.qsl .gvp9 i{transition:none}.qsl .gvr9.ok.dn .gvi9{animation:none}}
-.qhn{text-align:center;font-size:calc(13px*var(--fz,1));font-weight:700;color:var(--mut);margin:8px 6px 0;padding-top:10px;border-top:1px solid var(--line)}
-.qhn b{color:var(--ink);font-weight:900}
 /* the chest of the quests: on the card, and on the whole screen */
-.qcb9{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:8px 10px 8px 12px;border-radius:18px;background:var(--aml);color:var(--ink);text-align:left}.qcb9 img{width:52px;height:52px;object-fit:contain;flex:none}.qcb9 b{flex:1;min-width:0;font-size:calc(16px*var(--fz,1));font-weight:900;line-height:1.2}.qcb9 span{flex:none;padding:10px 18px;border-radius:14px;background:var(--co);color:#fff;font-size:calc(15px*var(--fz,1));font-weight:900}.qcb9:active{transform:scale(.98)}
 .qcs9 .qci9{height:min(210px,calc(var(--ah)*.28))}.qcs9 .qci9:not(.chop){animation:chw 1.6s ease-in-out infinite}.qcs9 .chr{width:min(380px,100%);min-height:72px;margin:0 0 20px}.qcs9 .chr p{display:block;margin:0;color:var(--ink)}.qcs9 .btn{width:min(380px,100%)}
 @media(prefers-reduced-motion:reduce){.qcs9 .qci9:not(.chop){animation:none}}
-/* the three quests side by side: a ring that fills around the sign, the name, how far */
-.qh{padding:12px;border-radius:26px}.qgr9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.qgr9 .qhc{display:flex;flex-direction:column;align-items:center;gap:0;min-width:0;padding:14px 5px 11px;border-radius:20px;text-align:center;background:color-mix(in srgb,var(--ql) 62%,var(--card));transition:transform .1s}.qgr9 .qhc:active{transform:scale(.97);background:var(--ql)}
-.qr9{position:relative;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--qc) calc(var(--p)*1%),color-mix(in srgb,var(--qc) 20%,var(--card)) 0)}
-.qr9 i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--qc)}.qr9 i .i{width:25px;height:25px}
-.qgr9 .ok .qr9 i{background:var(--qc);color:#fff}.qr9 em{position:absolute;right:-3px;bottom:-3px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#fff;box-shadow:0 0 0 3px var(--card)}.qr9 em .i{width:14px;height:14px;stroke-width:3.5}
-.qgr9 b{display:grid;place-items:center;min-height:2.4em;margin-top:9px;font-size:calc(14px*var(--fz,1));font-weight:900;line-height:1.2;text-wrap:balance;overflow-wrap:anywhere}
-.qgr9 small{margin-top:6px;padding:3px 10px;border-radius:99px;background:var(--card);color:var(--qc);font-size:calc(13px*var(--fz,1));font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
-.qh .qhn{display:flex;align-items:center;justify-content:center;gap:7px;margin:12px 0 0;padding:10px 12px;border:0;border-radius:15px;background:var(--card2);text-wrap:balance}.qhn .i{flex:none;width:19px;height:19px;color:var(--ok)}
 /* half-finished lesson, next level */
 .hero9 .play{white-space:nowrap;padding:0 6px;min-width:0}.hero9 .play .pi{flex:none}.hero9 .nav{min-width:0}
 @media (max-width:374px){.hero9 .go{gap:7px}.hero9 .nav{width:42px}.hero9 .play{font-size:calc(15.5px*var(--fz,1));gap:6px}.hero9 .play .pi{width:26px;height:26px}}
@@ -2535,7 +2520,24 @@ html:has(.arV),html:has(.arV) body{overflow:hidden;overscroll-behavior:none}.arV
 .pgs>.hero9 .htilo{top:auto;bottom:-32px;right:-28px;width:auto;height:min(94%,216px,calc(54*var(--vw)));aspect-ratio:1;object-fit:contain}.pgs>.hero9 .htilo[src*="-dragon"]{right:-14px}
 .pgs>.hero9 .htb{top:auto;bottom:0;right:0;width:min(48%,170px);height:min(80%,180px,calc(46*var(--vw)))}
 .hero9 .hhb{display:flex;align-items:center;gap:10px;flex:1;min-width:0;padding:0;color:inherit;text-align:left}
-.hrs{margin-top:22px}.hst9+.indc{margin-top:22px}
+/* the home page is one screen that does not move; to the side the cards of the levels still go */
+.hm,.hm body{overflow:hidden;overscroll-behavior:none}.hm main{padding-bottom:0}.hm #scr{overflow:hidden!important}.hm #view{touch-action:pan-x}
+/* the quests of the day: pulled up from the lower edge of the card as far as the feet of Tilo (--qh, hbPut) */
+.hrs{position:absolute;z-index:3;left:-6px;right:-6px;bottom:0;height:var(--qh,170px);overflow:hidden;border-radius:0 0 30px 30px;pointer-events:none}.hrs>*{pointer-events:auto}
+.qhd9{position:absolute;left:50%;bottom:0;width:92px;height:12px;margin-left:-46px}.qhd9::after{content:"";position:absolute;left:28px;bottom:4px;width:36px;height:4px;border-radius:9px;background:rgb(255 255 255/.6)}.qpo .qhd9{visibility:hidden}
+.qpn9{position:absolute;inset:0;display:flex;align-items:center;gap:10px;padding:23px 14px 12px 10px;border-radius:28px 28px 0 0;background:var(--card);color:var(--ink);transform:translate3d(0,calc(100% + 16px),0);transition:transform .32s cubic-bezier(.25,.9,.3,1);will-change:transform}
+.qpo .qpn9{transform:none}
+.qpg9{position:absolute;left:50%;top:0;width:110px;height:22px;margin-left:-55px}.qpg9::after{content:"";position:absolute;left:36px;top:9px;width:38px;height:5px;border-radius:9px;background:var(--card3)}
+.qpb9{flex:0 0 32%;max-width:124px;height:100%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}.qpb9 img{flex:0 1 auto;min-height:0;width:100%;object-fit:contain}
+.qpb9 p{flex:none;display:flex;gap:10px;margin:0;padding:3px 0 4px}.qpb9 p i{width:14px;height:14px;border-radius:4px;transform:rotate(45deg);background:var(--card3)}.qpb9 p .ok{background:var(--qc);box-shadow:0 0 9px var(--qc)}
+.qpo9{flex:none;padding:4px 20px;border-radius:99px;background:var(--co);color:#fff;font-size:calc(14.5px*var(--fz,1));font-weight:900}.qpn9.rd .qpb9 img{animation:chw 1.6s ease-in-out infinite}
+.qpl9{flex:1;min-width:0;height:100%;display:grid;grid-auto-rows:minmax(0,1fr);gap:6px}
+.qpr9{position:relative;min-width:0;overflow:hidden;display:flex;align-items:center;gap:10px;padding:0 10px 0 6px;border-radius:15px;background:color-mix(in srgb,var(--qc) 14%,var(--card));color:var(--ink);text-align:left;transition:transform .1s}.qpr9:active{transform:scale(.98)}
+.qpr9::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:color-mix(in srgb,var(--qc) 40%,var(--card))}
+.qpr9 i{position:relative;flex:none;display:grid;place-items:center;height:min(32px,80%);aspect-ratio:1;border-radius:11px;background:var(--qc);color:#fff}.qpr9 i .i{width:19px;height:19px}.qpr9.ok i .i{stroke-width:3.2}
+.qpr9 b{position:relative;min-width:0;font-size:min(calc(15px*var(--fz,1)),17px);font-weight:900;line-height:1.1}
+.qpp9{flex:1;min-width:0;display:grid;justify-items:start;gap:5px;text-align:left}.qpp9 b{font-size:calc(17px*var(--fz,1));font-weight:900}.qpp9 small{font-size:calc(13px*var(--fz,1));color:var(--mut);font-weight:700}
+@media(prefers-reduced-motion:reduce){.qpn9{transition:none}.qpn9.rd .qpb9 img{animation:none}}
 .hm .lvrow{position:absolute;z-index:3;left:2px;right:2px;top:18px;margin:0;box-shadow:0 8px 20px -10px rgb(0 0 0/.5);transform:translate3d(0,calc(-100% - 30px),0);transition:transform .32s cubic-bezier(.25,.9,.3,1);will-change:transform}
 /* it covers the whole line with the badge and the name of the level */
 .hm .lvrow button{height:70px;gap:8px}.lvo.hm .lvrow{transform:none}
@@ -6045,7 +6047,7 @@ function srCal(){const t=DAY(),cur=mOf(t),g=srGoal(),ks=Object.keys(S.days).filt
  <div class="srlg"><span><i class="l1"></i>Çalıştın</span><span><i class="l2"></i>Tam Hafta</span><span><i class="l3">${ic('snow')}</i>Koruma</span>${g?`<span><i class="l4">${ic('gift')}</i>Sandık günü</span>`:''}</div></div>`}
 function srProt(){const d=dqToday(),qs=dqList(),q=qs.filter(x=>dqVal(x)>=x.goal).length,full=S.frz>=2;
  return `<div class="card srrow"><img src="img/sr/kalkan.webp" alt=""><div class="grow"><h3>${S.frz?`<span class="n">${S.frz}</span> koruman var`:'Koruman yok'}</h3><p>${S.frz?`Kaçırdığın ${S.frz>1?S.frz+' günü':'bir günü'} kurtarır, serin bozulmaz.`:'Koruma, kaçırdığın bir günü kurtarır.'}</p>
- ${full?`<p class="ok">${ic('check')}Koruman hazır</p>`:qcOn(d)?`<button class="btn sm pri" data-act="qcopen">Görev sandığını aç</button>`:d.got.all?`<p class="ok">${ic('check')}Bugünün görevleri tamam, yarın yeniden kazanabilirsin</p>`:gtOff('gorev')&&!need('gorev')?`<p>Level ${GTL.gorev} olunca açılan günlük görevlerle kazanılır.</p>`:need('gorev')?`<button class="btn sm soft" data-act="prosh" data-k="gorev">Görevleri aç ${proTag()}</button>`:`<button class="btn sm soft" data-act="toq">Görevleri bitir, sandık kazan · ${q}/3</button>`}</div></div>`}
+ ${full?`<p class="ok">${ic('check')}Koruman hazır</p>`:qcOn(d)?`<button class="btn sm pri" data-act="qcopen">Görev sandığını aç</button>`:d.got.all?`<p class="ok">${ic('check')}Bugünün görevleri tamam, yarın yeniden kazanabilirsin</p>`:need('gorev')?`<button class="btn sm soft" data-act="prosh" data-k="gorev">Görevleri aç ${proTag()}</button>`:`<button class="btn sm soft" data-act="toq">Görevleri bitir, sandık kazan · ${q}/3</button>`}</div></div>`}
 /* what a chest can hold. Only things that are of use right now are drawn, each once; longer streaks bring more of them */
 const CHP={lgk:['shield','Lig koruması','Haftayı düşme bölgesinde bitirsen de ligin düşmez'],frz:['snow','Seri koruması','Kaçırdığın bir günü kurtarır'],x2:['bolt','1 saat iki kat XP','Süre başladı, kazandığın XP ikiye katlanır']};
 const chN=d=>d<30?1:d<180?2:3,chPool=()=>[S.lgk<2&&!ligOff()&&'lgk',S.frz<FRMAX&&'frz','x2'].filter(Boolean);
@@ -6520,9 +6522,9 @@ function hero9(){const t=ltype(),l=curLevel(),lk=!lvUnlocked(l);
 function home(){const t=ltype(),l=curLevel();
  if(t==='cumle'&&(!PH||!DL))needData().then(()=>{if(CUR!=='home')return;/* now it is known whether something is left there */if(!HTU)tabHome();else if(HTU===1)S.ui.lt=ltKeep(curLevel());refreshView()}).catch(()=>{});
  const lvrow=`<div class="lvrow" data-pr="lv" role="group" aria-label="Seviye seç"${LVO?'':' inert'}>${L6.map(x=>{const u=lvUnlocked(x);return `<button data-act="lvl" data-l="${x}" aria-pressed="${x===l}" aria-label="${x} ${LVN[x]}${u?'':proLv(x)?' (Pro)':' (kilitli)'}" class="${u?'':'lk'}${proLv(x)?' pv9':''}" style="--lc:var(--${x})">${proLv(x)?'<em>PRO</em>':''}<b>${x}</b>${u?`<i><u style="width:${lesN(x)?Math.round(lesCount(x)/lesN(x)*100):0}%"></u></i>`:ic('lock')}</button>`}).join('')}${pgWin('lv',2,L6.map(x=>`<span><b>${x}</b>${lvUnlocked(x)?`<i><u style="width:${lesN(x)?Math.round(lesCount(x)/lesN(x)*100):0}%"></u></i>`:ic('lock')}</span>`).join(''))}</div>`;
- /* the row of levels waits behind the top bar (lvRow) */return lvrow+pgHost('lv')+indCard()+`<div class="hrs">${hrest()}</div>`}
-/* all that stands below the card */
-function hrest(){return questCard()+(hmOn('propan')?proBan():'')+(hmOn('gcumle')?phCard():'')+(hmOn('gkonu')?topicCard():'')+(hmOn('gkitap')?bookCard():'')}
+ /* the row of levels waits behind the top bar (lvRow) */return lvrow+pgHost('lv')+`<div class="hrs">${hrest()}</div>`}
+/* the page does not move: nothing stands below the card. What lies over its lower part, the handle and the quests */
+function hrest(){return `<button class="qhd9" data-act="qpan" aria-label="Görevleri aç"></button>`+questPan()}
 /* where the learner stands: five numbers with the chosen lesson in the middle. Filled = finished, a ring = still to come. A tap goes there. The next lesson to do (t) keeps its
    own colour wherever somebody has leafed to, as today does in a calendar; when it lies outside the five it stands at their edge */
 const lsNx=(t,l)=>{const j=ltCur(t,l);return!ltNo(t,l)&&lvUnlocked(l)&&!ltDone(t,l,j)?j:-1};
@@ -6541,9 +6543,12 @@ function lsPick(j,h){const t=!h&&LST||ltype(),l=curLevel();if(!lvUnlocked(l))ret
  S.ui.lt=S.ui.lts[l]=t;S.ui.lh=l;S.ui.lj[ljKey(t,l)]=j;HTU=2;touch();save();sfx('tap');if(h)return heroNow();closeSheet();refreshView();scGo(0)}
 /* ---------- Tekrar, Konuşma, Dinleme: they stand among the exercises (rGames) ---------- */
 const prxLk=id=>id==='tekrar'?need('tekrar'):need('g:'+id);
-/* the three quests of the day; a tap opens what the quest asks for */
-function questCard(){if(gtOff('gorev')&&!need('gorev'))return'';if(need('gorev'))return `<button class="card ynr" data-act="prosh" data-k="gorev"><span class="ti t-ok">${ic('target')}</span><span class="grow"><b>Günlük görevler</b><small>Her gün üç görev, XP ve ödül sandığı</small></span>${proTag()}</button>`;const d=dqToday(),qs=dqList(),n=qs.filter(q=>dqVal(q)>=q.goal).length;
- return `<h3 class="h2">Bugünün görevleri <small>${n}/3</small></h3><div class="card qh"><div class="qgr9">${qs.map(q=>{const v=qsV(q),ok=v>=q.goal;return `<button class="qhc${ok?' ok':''}" style="${qC(q)};--p:${Math.round(v/q.goal*100)}" data-act="qgo" data-q="${q.id}" aria-label="${q.n}: ${v}/${q.goal}${ok?', tamam':''}"><span class="qr9"><i>${ic(q.ic)}</i>${ok?`<em>${ic('check')}</em>`:''}</span><b>${q.n}</b><small>${ok?qPay(q):v+' / '+q.goal}</small></button>`}).join('')}</div>${qcOn(d)?`<button class="qcb9" data-act="qcopen"><img src="img/sr/sandik0.webp" alt=""><b>Görev sandığın hazır</b><span>Aç</span></button>`:`<p class="qhn">${ic(d.got.all?'check':'gift')}<span>${d.got.all?'Üç görev de tamam, yarın yenileri gelir':'Üçünü bitir, <b>ödül sandığını</b> aç'}</span></p>`}</div>`}
+/* the three quests of the day in the panel that is pulled up over the card (qPan, 06a_kaydir.js): the chest with a stone for each quest, beside it the quests, filled as far as they are done; a tap opens what the quest asks for */
+const QNG={rev:n=>`${n} kelime tekrar et`,game:n=>n>1?`${n} oyun oyna`:'Oyun oyna',fix:n=>`${n} yanlışını düzelt`,ph:n=>`${n} cümle çalış`,dey:n=>`${n} deyim bil`,star:n=>`${n} XP kazan`,ok:n=>`${n} doğru cevap ver`};
+function questPan(){const w=(c,h)=>`<div class="qpn9${c}"${QPO?'':' inert'} role="group" aria-label="Günlük görevler"><button class="qpg9" data-act="qpan" aria-label="Görevleri kapat"></button>${h}</div>`;
+ if(need('gorev'))return w(' lk',`<div class="qpb9"><img src="img/sr/sandik0.webp" alt="" draggable="false"></div><button class="qpp9" data-act="prosh" data-k="gorev"><b>Günlük görevler</b><small>Her gün üç görev, XP ve ödül sandığı</small>${proTag()}</button>`);
+ const d=dqToday(),qs=dqList(),rd=qcOn(d),op=!rd&&d.got.all===4,ok=q=>dqVal(q)>=q.goal,im=`<img src="img/sr/sandik${op?1:0}.webp" alt="" draggable="false">`;
+ return w(rd?' rd':'',`${rd?`<button class="qpb9" data-act="qcopen" aria-label="Görev sandığını aç">${im}<span class="qpo9">Aç</span></button>`:`<div class="qpb9">${im}<p aria-hidden="true">${qs.map(q=>`<i class="${ok(q)?'ok':''}" style="${qC(q)}"></i>`).join('')}</p></div>`}<div class="qpl9">${qs.map(q=>{const o=ok(q),n=(QNG[q.id]||(()=>q.n))(q.goal);return `<button class="qpr9${o?' ok':''}" style="${qC(q)};--p:${Math.round(qsV(q)/q.goal*100)}%" data-act="qgo" data-q="${q.id}" aria-label="${n}: ${o?'tamam':'yüzde '+Math.round(qsV(q)/q.goal*100)}"><i>${ic(o?'check':q.ic)}</i><b>${n}</b></button>`}).join('')}</div>`)}
 /* the level for a lesson of kind t: the open one, else the nearest one below, then above, that has such lessons left; '' = there is none.
    Whether the sentences of a level are finished is only known once they are loaded, so it is remembered (cld) */
 const kLeft=(t,l)=>{if(t!=='cumle')return!ltAll(t,l);const m=S.ui.cld||(S.ui.cld={});if(PH&&DL)m[l]=ltAll(t,l)?1:0;return!m[l]};
@@ -6569,7 +6574,7 @@ const tbAt=r=>{for(const e of(r||$('#view')).querySelectorAll('.htilo'))if(!e.st
    place that a level needs counts for all, so that he never moves. Without a landscape each level has its own colour: they run into each other with the finger (hbMix) */
 const HBR=window.ResizeObserver?new ResizeObserver(()=>hbPut()):null;
 function hbSet(){const g=$('.hbg9');if(!g)return;if(HBR)for(const x of $$('.hst9 .pgs .htx'))HBR.observe(x);const t=$('.htilo',g),u=`img/tl-${tiloOf()}.webp`;if(t&&t.getAttribute('src')!==u)t.setAttribute('src',u);hbPut()}
-function hbPut(){const g=$('.hbg9');if(!g||!g.offsetHeight)return;let b=0,h=1e4;for(const x of $$('.hst9 .pgs .htx')){const c=x.parentElement;b=Math.max(b,c.offsetHeight-x.offsetTop-x.offsetHeight);h=Math.min(h,x.offsetHeight)}if(h===1e4)return;g.style.setProperty('--hb',b+'px');g.style.setProperty('--hh',h+'px')}
+function hbPut(){const g=$('.hbg9');if(!g||!g.offsetHeight)return;let b=0,h=1e4;for(const x of $$('.hst9 .pgs .htx')){const c=x.parentElement;b=Math.max(b,c.offsetHeight-x.offsetTop-x.offsetHeight);h=Math.min(h,x.offsetHeight)}if(h===1e4)return;g.style.setProperty('--hb',b+'px');g.style.setProperty('--hh',h+'px');/* the panel of the quests ends at the feet of Tilo */const t=$('.htilo',g);if(t)$('#view').style.setProperty('--qh',Math.floor((parseFloat(getComputedStyle(t).bottom)||0)+t.offsetHeight*.03)+'px')}
 function hbMix(p){$$('.hbg9 .hgl>i').forEach((e,n)=>e.style.opacity=Math.max(0,Math.min(1,p-n+1)))}
 
 /* ---------- the hour of the day on the lesson card ----------
@@ -6735,9 +6740,9 @@ document.addEventListener('scroll',e=>{const t=e.target;if(t===document||!t.matc
    arrives at the top, it takes a second pull. While it is out, the first stroke upwards puts it away, the next one moves the page. A stroke to the side never touches it.
    The badge of the level on the card opens it as well */
 /* LVC: when a tap on Tilo has put it away */let LVC=0,LVO=0,LVPT=null,LVW=0;
-function lvRow(o){LVO=o?1:0;document.documentElement.classList.toggle('lvo',!!LVO);const e=$('.lvrow');if(e)e.inert=!LVO}
+function lvRow(o){if(o)qPan(0);LVO=o?1:0;document.documentElement.classList.toggle('lvo',!!LVO);const e=$('.lvrow');if(e)e.inert=!LVO}
 {const v=$('#view');
- v.addEventListener('touchstart',e=>{LVPT=null;if(CUR!=='home'||e.touches.length>1||scTop()>0||PGR||LHM)return;const[x,y]=vxy(e.touches[0].clientX,e.touches[0].clientY);LVPT={x,y,m:LVO,on:0,l:y,t:e.timeStamp,v:0,k:LVO}},{passive:true});
+ v.addEventListener('touchstart',e=>{LVPT=null;if(CUR!=='home'||QPO||e.touches.length>1||scTop()>0||PGR||LHM)return;const[x,y]=vxy(e.touches[0].clientX,e.touches[0].clientY);LVPT={x,y,m:LVO,on:0,l:y,t:e.timeStamp,v:0,k:LVO}},{passive:true});
  v.addEventListener('touchmove',e=>{const g=LVPT;if(!g)return;const[x,y]=vxy(e.touches[0].clientX,e.touches[0].clientY),dx=Math.abs(x-g.x),dy=(y-g.y)*(g.m?-1:1);
   if(!g.on){if(PGR||LHM||PGT&&PGT.on){LVPT=null;return}
    /* clearly up or down, otherwise it is not meant for the row */
@@ -6753,7 +6758,25 @@ function lvRow(o){LVO=o?1:0;document.documentElement.classList.toggle('lvo',!!LV
  /* a tap anywhere on the card puts the row away as well; a button under the finger still does its work */
  v.addEventListener('click',e=>{if(LVO&&e.target.closest('.hero9')&&!e.target.closest('[data-act=lvbar],.lvrow')){if(e.target.closest('.htb'))LVC=Date.now();lvRow(0)}});
  /* a mouse wheel: the turn that arrives at the top does not count, only a new one */
- v.addEventListener('wheel',e=>{const n=Date.now();if(CUR==='home'&&!LVO&&e.deltaY<0&&scTop()<=0&&n-LVW>320)lvRow(1);LVW=n},{passive:true})}
+ v.addEventListener('wheel',e=>{const n=Date.now();if(CUR==='home'&&n-LVW>320&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){if(e.deltaY<0)QPO?qPan(0):lvRow(1);else LVO?lvRow(0):qPan(1)}LVW=n},{passive:true})}
+/* ---------- the quests of the day ----------
+   The home page stands still. A finger that pulls up brings the quests out from the lower edge of the card, as far as the feet of Tilo, and goes with them; pulling down, a tap beside
+   them or on the handle puts them away. While the row of levels is out, the stroke upwards belongs to that row */
+let QPO=0,QPT9=null;
+function qPan(o){o=o?1:0;if(o&&LVO)lvRow(0);QPO=o;document.documentElement.classList.toggle('qpo',!!o);const e=$('.qpn9');if(e)e.inert=!o}
+{const v=$('#view');
+ v.addEventListener('touchstart',e=>{QPT9=null;if(CUR!=='home'||LVO||e.touches.length>1||PGR||LHM)return;const[x,y]=vxy(e.touches[0].clientX,e.touches[0].clientY);QPT9={x,y,m:QPO,on:0,l:y,t:e.timeStamp,v:0,k:QPO}},{passive:true});
+ v.addEventListener('touchmove',e=>{const g=QPT9;if(!g)return;const[x,y]=vxy(e.touches[0].clientX,e.touches[0].clientY),dx=Math.abs(x-g.x),dy=(g.y-y)*(g.m?-1:1);
+  if(!g.on){if(PGR||LHM||PGT&&PGT.on){QPT9=null;return}
+   if(dy<=dx*1.5){if(Math.hypot(dx,dy)>12)QPT9=null;return}
+   if(e.cancelable)e.preventDefault();if(dy<12)return;const r=$('.qpn9');if(!r){QPT9=null;return}
+   g.on=1;PGT=null;g.e=r;g.h=r.offsetHeight+16;g.y=y;g.p0=new DOMMatrix(getComputedStyle(r).transform).m42;r.style.transition='none'}
+  if(e.cancelable)e.preventDefault();const dt=e.timeStamp-g.t;if(dt>0){g.v=.6*(g.l-y)/dt+.4*g.v;g.l=y;g.t=e.timeStamp}
+  const p=Math.max(0,Math.min(g.h,g.p0+y-g.y));g.k=1-p/g.h;g.e.style.transform=`translate3d(0,${p.toFixed(1)}px,0)`},{passive:false});
+ const up=e=>{const g=QPT9;QPT9=null;if(!g||!g.on)return;PGK=Date.now();const w=e.timeStamp-g.t<80?g.v:0;
+  qPan(g.m?!(g.k<.55||w<-.45&&g.k<.8):g.k>.45||w>.45&&g.k>.2);g.e.offsetWidth;g.e.style.transition=g.e.style.transform=''};
+ v.addEventListener('touchend',up,{passive:true});v.addEventListener('touchcancel',up,{passive:true});
+ v.addEventListener('click',e=>{if(QPO&&!e.target.closest('.qpn9,.qhd9,[data-act=lvbar]')){if(e.target.closest('.htb'))LVC=Date.now();qPan(0)}})}
 
 /* ---------- the week in short ----------
    S.hf = {w: its Monday, and what the counters of hfNow() said when it began}. The window comes once, on Sunday, on the home page: five seconds after it has been opened or come back to, when nothing else is going on.
@@ -6769,7 +6792,7 @@ setInterval(hfSec,1000);
 const hfMin=s=>{const m=Math.round(s/60);return s&&s<60?`${s} sn`:m<60?`${m} dk`:`${Math.floor(m/60)} sa${m%60?` ${m%60} dk`:''}`};
 let HFT=0;const hfDue=()=>S&&S.onb&&DAY()-weekStart()===6&&S.ui.hfd!==DAY();
 /* something is on the screen or in the hand: the window waits */
-const homeBusy=()=>document.hidden||!!$('#boot,#bdg,#qsg,#thi,#yer9,#pm9,#flx')||!$('#sheet').hidden||S.achq.length>0||!!PGR||!!PGT||!!LHM||!!LHD||!!LVO||Date.now()-HFU<1500;
+const homeBusy=()=>document.hidden||!!$('#boot,#bdg,#qsg,#thi,#yer9,#pm9,#flx')||!$('#sheet').hidden||S.achq.length>0||!!PGR||!!PGT||!!LHM||!!LHD||!!LVO||!!QPO||Date.now()-HFU<1500;
 function hfSoon(ms){clearTimeout(HFT);if(CUR!=='home'||!hfDue())return;HFT=setTimeout(()=>{if(CUR!=='home'||!hfDue())return;if(homeBusy())return hfSoon(2000);const z=hfSum();S.ui.hfd=DAY();touch();save();if(z.d||z.k||z.p||z.g)hfSheet(z)},ms||5000)}
 const CLD='<svg class="hfc" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path class="c1" d="M0 90V52c14-20 40-20 52-6 10-26 50-30 66-6 14-18 44-16 54 4 16-24 56-24 70 0 12-16 38-16 50 2 14-24 52-24 66 0 12-12 32-10 42 4v40z"/><path class="c2" d="M0 90V70c18-16 38-12 48 0 14-22 52-22 66-2 16-16 42-14 52 2 18-22 56-20 68 0 14-16 42-14 52 0 16-20 50-20 64 0 14-12 36-10 50 4v16z"/></svg>';
 function hfSheet(z){SH=null;const lg=need('lig')?['Pro’da','lig']:gtOff('lig')?[`Level ${GTL.lig}’${lvEk(GTL.lig)}`,'lig açılır']:(()=>{const x=lgLines(board());return[x.rk+'. sıra',tierName(x.t)]})(),
@@ -6794,7 +6817,7 @@ function heroNow(){if(CUR!=='home'||ltype()==='cumle'&&(!PH||!DL))return refresh
  v.addEventListener('touchend',e=>{for(const t of e.changedTouches){const g=T.get(t.identifier);if(!g)continue;T.delete(t.identifier);
   /* the page or the cards went along with the finger, or it stayed very long: no tap */
   if(!g.b.isConnected||Date.now()-g.t>900||Math.abs(scTop()-g.s)>6||Math.abs(((lvE()||{}).scrollLeft||0)-g.l)>8)continue;
-  if(e.cancelable)e.preventDefault();if(LVO)lvRow(0);if(!g.b.disabled)tapDo(g.b,e)}},{passive:false})}
+  if(e.cancelable)e.preventDefault();if(LVO)lvRow(0);if(QPO)qPan(0);if(!g.b.disabled)tapDo(g.b,e)}},{passive:false})}
 
 /* ---------- Tekrar, Konuşma, Dinleme ----------
    One tap starts right away with the chosen level, or with the one that is open */
@@ -6817,7 +6840,7 @@ const hiOff=()=>{const e=$('#thi');clearTimeout(THT);if(e){e.classList.remove('o
 function hiTo(sel,btn){const f=()=>{const e=$(sel);if(!e||CUR!=='home')return;e.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});if(btn)setTimeout(()=>hiBeat($(btn,e)||$(btn)),RM?0:420)};if(CUR!=='home'){go('home');setTimeout(f,350)}else f()}
 const hiEx=id=>{go('oyunlar/tek');setTimeout(()=>{const e=CUR==='oyunlar'&&$(`.gk[data-g=${id}]`);if(e){e.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});hiBeat(e)}},500)};
 function hiBeat(e){if(!e)return;$$('.kalp9').forEach(x=>x.classList.remove('kalp9'));e.offsetWidth;e.classList.add('kalp9');clearTimeout(e._k);e._k=setTimeout(()=>e.classList.remove('kalp9'),6800)}
-const HID={les:()=>{const t=ltype(),l=curLevel(),j=lsNx(t,l);if(j>=0&&ltSel(t,l)!==j)lsPick(j,1);scGo(0);setTimeout(()=>hiBeat($('.pgs.on .play')),80)},gorev:()=>hiTo('.qh'),tekrar:()=>startReview('A'),soyle:()=>hiEx('soyle'),dinle:()=>hiEx('dinle'),
+const HID={les:()=>{const t=ltype(),l=curLevel(),j=lsNx(t,l);if(j>=0&&ltSel(t,l)!==j)lsPick(j,1);scGo(0);setTimeout(()=>hiBeat($('.pgs.on .play')),80)},gorev:()=>ACT.toq(),tekrar:()=>startReview('A'),soyle:()=>hiEx('soyle'),dinle:()=>hiEx('dinle'),
  cumle:()=>hiTo('#phd','.sb,.say,button'),konu:()=>hiTo('.tpc'),ogren:()=>go('ogren'),ara:()=>go('ara'),kitaplar:()=>go('kitaplar'),dolap:()=>go('dolap'),lig:()=>go('lig'),yanlis:()=>startYn(),oyun:()=>{go('oyunlar/tek');setTimeout(()=>{if(CUR==='oyunlar')hiBeat($('.gday'))},500)}};
 function hiGo(){const x=HIC;hiOff();if(!x||!x.d)return;sfx('tap');typeof x.d==='function'?x.d():HID[x.d]&&HID[x.d]()}
 /* ---------- what Tilo has to say ----------
@@ -9595,16 +9618,16 @@ function pcTake(x){let c=null;try{c=typeof x==='string'?JSON.parse(x):x}catch(e)
 const LVK={cumle:'ls',diyalog:'ls',gramer:'lg'},lvIn=(k,l)=>cfg()[LVK[k]].includes(l),proK=k=>L6.filter(l=>lvIn(k,l)),freeK=k=>L6.filter(l=>!lvIn(k,l));
 /* scenarios for speaking: the 48 dialogs and the ones of 08e_ozel.js */
 const SCN=60;
-const shown=k=>!cfg().hd.includes(k),hmOn=k=>cfg().sh.includes(k),exN=()=>cfg().qa;
+const shown=k=>!cfg().hd.includes(k),/* the home page is one fixed screen, its former extra cards are gone */hmOn=()=>false,exN=()=>cfg().qa;
 const inPro=(k,l)=>{if(LVK[k])return l?lvIn(k,l):!freeK(k).length;const c=cfg(),x=k.slice(2);return k[1]!==':'?!!c.p[k]&&(k!=='hazirlik'||shown('sinavlar'))&&(k!=='duel'&&k!=='canli'||shown('cevrimici')):k[0]==='g'?c.g.includes(x)||!freeK('cumle').length&&GAMES.some(g=>g.id===x&&gSen(g)):k[0]==='q'?c.q.includes(x):!!c.p.kitap&&!c.bk.includes(x)},need=(k,l)=>!isPro()&&inPro(k,l);
 /* closed at least in part: enough for an offer */
 const needAny=k=>LVK[k]?!isPro()&&proK(k).length>0:need(k);
 /* ---------- what opens with the level of XP ----------
-   In the free version the quests and the badges come one after the other, each with its level; with Pro they are open from the first day */
+   In the free version the badges come with their level; with Pro they are open from the first day */
 /* 5’te, 10’da, 20’de */
 const lvEk=n=>n%10?['','de','de','te','te','te','da','de','de','da'][n%10]:({1:'da',2:'de',3:'da',4:'ta',5:'de',6:'ta',7:'te',8:'de',9:'da'})[n/10%10]||'de';
 /* the tabs themselves are open to everybody from the first day; what is inside may belong to Pro */
-const GTL={gorev:4,rozetler:8},/* a call belongs to Pro, once a week it is free for everybody (arFw, 08f_ara.js); its level counts only when the owner has made it free */gtOff=k=>!!GTL[k]&&!(k==='ara'&&need('ara'))&&!isPro()&&lvMe().n<GTL[k],ligOff=()=>need('lig')||gtOff('lig');
+const GTL={rozetler:8},/* a call belongs to Pro, once a week it is free for everybody (arFw, 08f_ara.js); its level counts only when the owner has made it free */gtOff=k=>!!GTL[k]&&!(k==='ara'&&need('ara'))&&!isPro()&&lvMe().n<GTL[k],ligOff=()=>need('lig')||gtOff('lig');
 /* [name, picture, what waits there] */
 const GTX={gorev:['Günlük görevler','tl-cheer',`Her gün üç küçük görev, her biri +${QPT} XP. Ana sayfada seni bekliyor.`],rozetler:['Rozetler','tl-star','Gerçekten emek verince kazanılan ödüller. İlki için şimdiden çalışmaya başla.'],lig:['Lig','tl-trophy','Her hafta 30 kişiye kadar bir grupta yarış, topladığın XP ile yüksel.'],oyunlar:['Alıştırmalar','tl-cheer','Öğrendiğin kelimelerle oyna, zamana karşı yarış.'],soyle:['Konuşma','tl-wave','Gördüğün cümleyi sesli oku, telaffuzunu dinleyelim.'],dinle:['Dinleme','tl-teach','Duyduğun cümleyi diz ve yaz, kulağın alışsın.'],ara:['Tilo’yu ara','tl-heart','Tilo ile İngilizce görüntülü konuş.'],kitaplar:['Kitaplar','tl-read','Seviyene uygun hikâyeler oku, bilmediğin kelimeye dokun.']};
 /* the page of a part that is still waiting for its level */
@@ -9688,7 +9711,7 @@ const PRNO='Satın alma, TiloTalk App Store’a gelince açılacak. Şu an ödem
 /* free and Pro side by side. all: 0 = the rows as the page shows them, 1 = with the hidden ones as {id,r,h}, 2 = the app's own rows without the owner's changes */
 function prTab(all){const c=cfg(),p=c.p,fl=freeLvs(),o=[],r=(id,n,a,b='v')=>o.push({id,r:[n,a,b]}),yn=k=>p[k]?'':'v',lk=k=>{const a=freeK(k);return a.length>5?['v']:[a.length?lvSpan(a):'','A1–C2']},wn=a=>fmt(a.reduce((s,l)=>s+(LVIDX[l]||[]).length,0));
  if(p.ozel)r('ozel','Sana özel çalışma','İlk konu','Hepsi');if(p.ara)r('ara','Tilo’yu ara',FRAR?'Haftada 1':'','Sınırsız'),r('aradz','Konuşmanda düzeltmeler','');r('can','Sınırsız can',yn('can'));r('acik','Bütün dersler hemen açık','');r('seviye','Seviyeler','A1–'+(fl[fl.length-1]||'A1'),'A1–C2');
- r('ggorev','Günlük görevler','Level '+GTL.gorev,'Hemen');r('grozet','Rozetler','Level '+GTL.rozetler,'Hemen');
+ r('grozet','Rozetler','Level '+GTL.rozetler,'Hemen');
  r('kelime','Kelimeler',wn(fl),wn(L6));if(!p.kelimeler)r('tumk','Kelime listesinin tamamı','');r('kostum','Efsane kostümler',yn('kostum'));r('ses','Holden’ın sesi',yn('ses'));
  r('cumle','Cümle dersleri',...lk('cumle'));r('deyim','Deyimler ve phrasal verb',yn('deyim'));r('diyalog','Diyalog ve konuşma',...lk('diyalog'));r('gramer','Dil bilgisi dersleri',...lk('gramer'));r('kitap','Sesli kitaplar',p.kitap?c.bk.length?c.bk.length+'':'':BKT+'',BKT+'');if(shown('sinavlar'))r('hazirlik','Sınav hazırlığı',yn('hazirlik'));
  for(const[k,n]of[['lig','Haftalık lig'],['rozetler','Rozetler'],['duel','Rakip bul'],['canli','Yarışma odası'],['sinav','Seviye atlama sınavı'],['tekrar','Tekrar'],['yanlis','Yanlışlarım'],['kelimeler','Kelime listesi'],['gorev','Günlük görevler'],['sandik','Seri sandıkları'],['dolap','Tilo’nun dolabı'],['foto','Kendi fotoğrafın']])if(p[k]&&(k!=='duel'&&k!=='canli'||onOn()))r(k,n,'');if(c.q.length)r('soru','Bütün soru türleri','');
@@ -10043,7 +10066,7 @@ function rOwn(){const p=OWF[STO];setTimeout(()=>{if(STO==='kisiler'||!STO)kusAll
  return stPg('Sahip ayarları',`<div class="owp"><p class="muted own">Bu sayfayı yalnızca sen görürsün.</p>${owTop()}
  <div class="grp"><button class="sr2" role="switch" aria-checked="${isPro()}" data-act="protog">${owTi('crown','t-am')}<span class="tx"><b>Pro sürüm</b><small>${isPro()?'Şu an Pro kullanıcı gibi görüyorsun':'Şu an ücretsiz kullanıcı gibi görüyorsun'}</small></span><span class="sw"></span></button></div>
  <div class="grp">${r('olcum')}<button class="sr2" role="switch" aria-checked="${shown('sinavlar')}" data-act="own" data-k="gz:sinavlar">${owTi('pen','t-sky')}<span class="tx"><b>Sınavlar bölümü</b><small>${shown('sinavlar')?'Uygulamada görünüyor':'Gizli, uygulamada hiçbir yerde yok'}</small></span><span class="sw"></span></button><button class="sr2" role="switch" aria-checked="${onOn()}" data-act="own" data-k="gz:cevrimici">${owTi('trophy','t-am')}<span class="tx"><b>Çevrimiçi oyunlar</b><small>${onOn()?'Rakip bul ve Yarışma odası açık':'Kapalı, uygulamada hiçbir yerde yok'}</small></span><span class="sw"></span></button></div>
- <div class="gl">Ana sayfada görünsün</div><div class="grp">${SHP.map(([k,n,i,t])=>`<button class="sr2" role="switch" aria-checked="${hmOn(k)}" data-act="own" data-k="gs:${k}">${owTi(i,t)}<span class="tx"><b>${n}</b><small>${hmOn(k)?'Ana sayfada görünüyor':'Gizli'}</small></span><span class="sw"></span></button>`).join('')}</div>
+
  <div class="gl">Alıştırmalar</div><div class="grp"><div class="sr2">${owTi('list','t-ok')}<span class="tx"><b>Soru sayısı</b><small>Her alıştırmada, herkes için</small></span><span class="opts2">${QAS.map(n=>`<button class="chip" data-act="own" data-k="qa:${n}" aria-pressed="${exN()===n}">${n}</button>`).join('')}</span></div></div>
  ${OWG9.map(g=>`<div class="grp">${g.map(r).join('')}</div>`).join('')}
  <div class="btns owe"><button class="btn soft wide" data-act="own" data-k="kopya">Ayarları kopyala</button><button class="btn soft wide" data-act="own" data-k="sil">Hazır ayarlara dön</button></div></div>`)}
@@ -10793,7 +10816,7 @@ function route(){if(!(history.state&&history.state.t))his(hNow()||'home');const 
  if(r!=='kitap'){if(rdOn())rdStop();RDV=null}if(CUR==='sesim'&&r!=='sesim')sesStop();if(CUR==='arama'&&r!=='arama')arBye();
  if(!IMM.includes(r)&&G){stopTimers();G=null}
  yasOut();const prev=CUR;if(IMM.includes(r)&&!IMM.includes(prev)){BACK=prev;sadPre()}else if(LVR.includes(r))sadPre();if(prev!==r)PVR=prev;tabMove(r,prev);/* a folder of the settings opens or closes: the list is found again where it was left */const sm=prev===r&&sub!==STO,sy=sm&&!sub&&STB?STY:0;if(sm&&!STO)STY=scTop();if(sm||prev!==r){STB=sub&&prev===r?1:0;STO=sub;STA=sm&&sub?1:0}CUR=r;if(r==='home'&&(prev!==r||!HMQ))HMN=1;SHN=null;wpClose();if(prev!==r&&(prev==='kitap'||r==='kitap'))applySet();if(!$('#sheet').hidden){$('#sheet').hidden=true;document.body.style.overflow='';SH=null}if(QT)askEnd();
- if(r!=='seri')SRM=null;document.documentElement.classList.toggle('imm',IMM.includes(r));renderDock();top();refreshView();if(prev!==r||r==='kitap'||r==='sinavlar'||r==='ozel'||r==='ara')scGo(0);else if(sm)scGo(sy);if(r!=='home'){bdClose(1);lvRow(0)}else yerSor();hfSoon();if(prev!==r){qsClose(1);if(prev==='onb')qsMark();else if(inAct(prev))QSA=1}setTimeout(celebrate,QSA&&!inAct(r)?300:650);/* the online parts hear of it: go() replaces the history entry, which fires no hashchange */setTimeout(()=>dispatchEvent(new Event('ttsayfa')),0)}
+ if(r!=='seri')SRM=null;document.documentElement.classList.toggle('imm',IMM.includes(r));renderDock();top();refreshView();if(prev!==r||r==='kitap'||r==='sinavlar'||r==='ozel'||r==='ara')scGo(0);else if(sm)scGo(sy);if(r!=='home'){bdClose(1);lvRow(0);qPan(0)}else yerSor();hfSoon();if(prev!==r){qsClose(1);if(prev==='onb')qsMark();else if(inAct(prev))QSA=1}setTimeout(celebrate,QSA&&!inAct(r)?300:650);/* the online parts hear of it: go() replaces the history entry, which fires no hashchange */setTimeout(()=>dispatchEvent(new Event('ttsayfa')),0)}
 const onRes=()=>(shRes(),document.documentElement.classList.toggle('onres',!!$('#view .res')));
 /* the home page is asked for again whenever something arrives from outside (account, settings, sentences). What is the same stays untouched, what differs is exchanged without a second entrance:
    the card appears once. HMQ: the text of the page as it was drawn, forgotten when somebody has leafed to another level */
@@ -10819,7 +10842,7 @@ function tick(f){if(!S||!W.length||document.hidden)return;vkSet();const t=DAY(),
 setInterval(tick,20000);if(!RM)setInterval(()=>brMv(),45e3);
 /* ---------- actions ---------- */
 const ACT={
- lvbar:()=>{sfx('tap');lvRow(!LVO)},yerac:()=>yerAc(),pmok:()=>pmGo(),yerkap:()=>yerKap(),ort:b=>vkTa(b.dataset.v),home:()=>{stopTimers();G=null;go('home')},go:b=>go(b.dataset.h),toq:()=>{go('home');setTimeout(()=>{const e=$('.qh');if(e&&CUR==='home')e.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})},RM?30:260)},closesheet:()=>closeSheet(),seri:()=>{closeSheet();go('seri')},srmon:b=>{SRM+=+b.dataset.d;const y=SCR()?SCR().scrollTop:scrollY;refreshView();scGo(y)},srchest:()=>openChest(),qcopen:()=>{sfx('tap');qcShow()},srshare:()=>shareSeri(),orcagir:()=>orCall(),orkod:()=>orKod(),orgir:()=>orJoin(),orkisi:b=>orWho(b.dataset.k),orbitir:b=>orEnd(b.dataset.k),orcopy:b=>copyTx(orMsg(b.dataset.k),'Davet kopyalandı'),shr:b=>shSheet(b.dataset.k),shgo:()=>shGo(),shcopy:()=>{if(SHW)copyTx(shMsg(SHW),'Mesaj ve bağlantı kopyalandı')},
+ lvbar:()=>{sfx('tap');lvRow(!LVO)},yerac:()=>yerAc(),pmok:()=>pmGo(),yerkap:()=>yerKap(),ort:b=>vkTa(b.dataset.v),home:()=>{stopTimers();G=null;go('home')},go:b=>go(b.dataset.h),toq:()=>{if(CUR!=='home')go('home');setTimeout(()=>{if(CUR==='home')qPan(1)},RM?30:260)},qpan:()=>{sfx('tap');qPan(!QPO)},closesheet:()=>closeSheet(),seri:()=>{closeSheet();go('seri')},srmon:b=>{SRM+=+b.dataset.d;const y=SCR()?SCR().scrollTop:scrollY;refreshView();scGo(y)},srchest:()=>openChest(),qcopen:()=>{sfx('tap');qcShow()},srshare:()=>shareSeri(),orcagir:()=>orCall(),orkod:()=>orKod(),orgir:()=>orJoin(),orkisi:b=>orWho(b.dataset.k),orbitir:b=>orEnd(b.dataset.k),orcopy:b=>copyTx(orMsg(b.dataset.k),'Davet kopyalandı'),shr:b=>shSheet(b.dataset.k),shgo:()=>shGo(),shcopy:()=>{if(SHW)copyTx(shMsg(SHW),'Mesaj ve bağlantı kopyalandı')},
  phsave:()=>savePhoto(),phdel:()=>{S.prof.img='';if(S.prof.av<0)S.prof.av=0;touchPic();save();closeSheet();top();refreshView();toast('Fotoğraf kaldırıldı')},phback:()=>{PC=null;if(CUR==='onb')closeSheet();else avPick()},
  lvl:b=>{const l=b.dataset.l;if(pgTo('lv',L6.indexOf(l))){sfx('tap');return}ljBase();S.ui.lg=l;if(lvUnlocked(l))S.ui.lh=l;S.ui.lt=ltKeep(l);HTU=1;touch();save();sfx('tap');refreshView()},
  lesj:b=>{const t=ltype(),l=curLevel(),n=ltN(t,l),j=ltStep(t,l,ltSel(t,l),+b.dataset.d);if(j<0||j>=n)return;if(+b.dataset.d>0&&!ltOpen(t,l,j)){buzz(30);toast(lvUnlocked(l)?'Önce “'+ltTitle(t,l,ltCur(t,l))+'” bitmeli':proLv(l)?l+' TiloTalk Pro’da':l+' seviyesi kilitli');return}S.ui.lj[ljKey(t,l)]=j;HTU=2;touch();save();heroNow()},
