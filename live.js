@@ -22,7 +22,6 @@ const GQT = 10000;      // grup oyununda soru süresi (ms)
 const GRACE = 2500;     // süre dolunca öbürlerinin cevabı en çok bu kadar beklenir (ms)
 const SHOW = 2300;      // doğru cevabın göründüğü süre (ms)
 const RANK = 5000;      // sıralama ekranının süresi (ms)
-const ROWH = 62;        // sıralama satırının yüksekliği (px)
 const DAY = 864e5;
 const STALE = 20000;    // bu kadar süredir haber vermeyen bekleyen kişi kuyruktan sayılmaz (ms)
 
@@ -571,12 +570,40 @@ export function createLive({ db, KS, getUser, openLogin }) {
       const m = mine(); if (m && place(m) === 1 && R.players.length > 1) try { KS.confetti(); } catch (e) {}
     }, RANK);
   }
-  // Satırlar önce eski yerinde durur, sonra yeni yerine kayar; puan sayarak artar.
-  const HOLD = 900, MOVE = 900;
+  // Satırlar önce eski yerinde durur. Sonra geçen satır yukarı fırlar; geçilen darbe alır, aşağı düşer ve yere çakılır. Puan sayarak artar.
+  const HOLD = 900, MOVE = 900, UP = 760, FALL = 820, HIT = .62; // HIT: düşüşün yere değdiği an (FALL içinde oran)
+  const still = () => KS.RM || matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const rowAt = k => `translateY(${k * 100}%)`;
+  const medal = (rank, score) => score > 0 && rank < 4 ? ' m' + rank : '';
   function moveRk() {
-    const cur = R, rk = R.rk, el = document.getElementById('lrk');
-    if (!el) return;
-    setTimeout(() => { if (R === cur && R.rk === rk) { const e = document.getElementById('lrk'); if (e) { e.classList.add('go'); rk.forEach(x => { const w = e.querySelector(`[data-u="${x.p.id}"]`); if (w) { w.style.transform = `translateY(${x.to * ROWH}px)`; w.querySelector('.lrn').textContent = x.r1; } }); } if (rk.some(x => x.p.id === me().uid && x.r1 < x.r0)) try { KS.sfx('ok'); } catch (e) {} } }, HOLD);
+    const cur = R, rk = R.rk;
+    const live = () => R === cur && R.rk === rk && document.getElementById('lrk');
+    if (!live()) return;
+    setTimeout(() => {
+      const e = live(); if (!e) return;
+      const calm = still(), my = me().uid;
+      e.classList.add('go');
+      rk.forEach(x => {
+        const w = e.querySelector(`[data-u="${x.p.id}"]`); if (!w) return;
+        const land = () => { w.querySelector('.lrn').textContent = x.r1; w.classList.remove('m1', 'm2', 'm3'); const m = medal(x.r1, x.s1).trim(); if (m) w.classList.add(m); };
+        w.style.transform = rowAt(x.to);
+        if (calm || x.to === x.from || !w.animate) return land();
+        const y = (k, d, rest) => ({ transform: `translateY(${k * 100 + d}%) ${rest}` });
+        if (x.to < x.from) {
+          w.animate([{ ...y(x.from, 0, 'scale(1)'), easing: 'ease-out' }, { ...y(x.from, 9, 'scale(.97)'), offset: .16, easing: 'cubic-bezier(.3,.7,.3,1)' }, { ...y(x.to, -9, 'scale(1.05)'), offset: .72, easing: 'ease-in' }, { ...y(x.to, 0, 'scale(1.01,.95)'), offset: .87, easing: 'ease-out' }, y(x.to, 0, 'scale(1)')], { duration: UP, fill: 'backwards' });
+          w.classList.add('fly');
+          setTimeout(() => { if (live()) { land(); w.classList.remove('fly'); w.classList.add('won'); } }, UP * .87);
+          return;
+        }
+        // yukarı çıkan satır alttan geldiği için alttaki önce darbe alır
+        const by = rk.filter(z => z.from > x.from && z.to < x.to).sort((a, b) => b.from - a.from)[0];
+        const wait = UP * (.16 + (by ? .5 * (by.from - x.from - .6) / (by.from - by.to) : .2)), sd = x.from % 2 ? 1 : -1, t = Math.min(6, 3 + (x.to - x.from));
+        w.animate([{ ...y(x.from, 0, 'rotate(0)'), easing: 'ease-out' }, { ...y(x.from, -7, `translateX(${sd * 9}px) rotate(${sd * t * .6}deg)`), offset: .2, easing: 'cubic-bezier(.6,0,.95,.6)' }, { ...y(x.to, 4, `translateX(${sd * 4}px) rotate(${-sd * t}deg)`), offset: HIT - .03 }, { ...y(x.to, 7, 'scale(1.025,.84)'), offset: HIT, easing: 'ease-out' }, { ...y(x.to, -8, `rotate(${sd * 1.2}deg)`), offset: .78, easing: 'ease-in' }, { ...y(x.to, 2, 'scale(1.01,.95)'), offset: .91, easing: 'ease-out' }, y(x.to, 0, 'rotate(0)')], { duration: FALL, delay: wait, fill: 'backwards' });
+        setTimeout(() => { if (live()) w.classList.add('hurt'); }, wait + FALL * .08);
+        setTimeout(() => { const l = live(); if (!l) return; land(); w.classList.replace('hurt', 'fell'); crash(l, w, x.to); if (x.p.id === my) try { KS.buzz(30); } catch (er) {} }, wait + FALL * HIT);
+      });
+      if (rk.some(x => x.p.id === my && x.r1 < x.r0)) try { KS.sfx('ok'); } catch (er) {}
+    }, HOLD);
     const step = () => {
       if (R !== cur || R.rk !== rk) return;
       const f = Math.min(1, Math.max(0, (Date.now() - R.rkT - HOLD) / MOVE));
@@ -585,34 +612,79 @@ export function createLive({ db, KS, getUser, openLogin }) {
     };
     requestAnimationFrame(step);
   }
+  // Yere çakılma: tablo hafifçe sarsılır, satırın altından iki yana toz kalkar.
+  function crash(el, w, to) {
+    el.animate([{ transform: 'none' }, { transform: 'translateY(5px)' }, { transform: 'translateY(-3px)' }, { transform: 'translateY(1px)' }, { transform: 'none' }], { duration: 260 });
+    const d = document.createElement('div'); d.className = 'ldst'; d.style.top = `${w.offsetHeight * (to + 1) - 7}px`;
+    el.append(d);
+    for (let k = 0; k < 16; k++) {
+      const i = document.createElement('i'), s = k % 2 ? 1 : -1, z = 9 + Math.random() * 13; i.style.cssText = `left:${50 + s * (8 + Math.random() * 36)}%;width:${z}px;height:${z}px`;
+      d.append(i);
+      i.animate([{ transform: 'scale(.4)', opacity: .9 }, { transform: `translate(${s * (16 + Math.random() * 40)}px,${-12 - Math.random() * 30}px) scale(1.3)`, opacity: 0 }], { duration: 420 + Math.random() * 260, easing: 'ease-out', fill: 'forwards' });
+    }
+    setTimeout(() => d.remove(), 760);
+  }
 
   /* ---------- grup: görünüm ---------- */
   function css() {
     if (document.getElementById('grcss')) return;
     const e = document.createElement('style'); e.id = 'grcss';
-    e.textContent = `.lrk{position:relative}.lrw{position:absolute;left:0;right:0;top:0;height:${ROWH - 8}px;display:flex;align-items:center;gap:10px;padding:0 14px 0 10px;border-radius:17px;background:var(--card);border:2px solid var(--line);font-weight:800;will-change:transform}
-.lrk.go .lrw{transition:transform ${MOVE}ms cubic-bezier(.35,1.25,.45,1)}.lrw.me{border-color:var(--am)}.lrk.go .lrw.up{z-index:3;box-shadow:0 8px 22px rgba(0,0,0,.2)}.lrk.go .lrw.dn{z-index:1}.lrw.off{opacity:.5}
-.lrn{width:24px;text-align:center;font-weight:900;font-size:calc(18px*var(--fz,1));flex:none}.lrx{flex:1;min-width:0;line-height:1.2}.lrx b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lrc{display:inline-block;font-size:calc(12px*var(--fz,1));font-weight:900;color:#fff;background:#c0420f;border-radius:99px;padding:2px 8px;letter-spacing:.3px;margin-top:2px}.lrc.b{background:#a51d63}.lrc.c{background:#5b30c4}
-.lrd{flex:none;font-size:calc(14px*var(--fz,1));font-weight:900;opacity:0;transition:opacity .3s .5s;white-space:nowrap}.lrk.go .lrd{opacity:1}.lrd.u{color:var(--ok)}.lrd.d{color:var(--no)}.lsc{flex:none;min-width:44px;text-align:right;color:var(--am);font-weight:900;font-size:calc(17px*var(--fz,1));font-variant-numeric:tabular-nums}
+    e.textContent = `.lhead .ib[data-act=lvleave]{background:none;box-shadow:none;border:0;width:40px;margin:0 -8px 0 -6px;color:var(--mut)}.lhead .ib[data-act=lvleave] .i{width:27px;height:27px;stroke-width:2.6}
+.lhead #lbar{transition:width .1s linear}.lfb{flex:none;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800}
+.lrs{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}.lrs>.mas{flex:0 1 auto;width:auto;height:min(calc(var(--ah)*.2),180px);min-height:0;margin:0 auto 2px}
+.ltb{--gd:linear-gradient(160deg,#ffe9a3,#e9a92c 32%,#b8741a 52%,#ffd970 76%,#c9861f);position:relative;display:flex;flex-direction:column;border:4px solid transparent;border-radius:28px;background:linear-gradient(var(--card3),var(--card3)) padding-box,var(--gd) border-box;box-shadow:0 14px 34px -14px rgb(120 72 10/.55)}
+.lrs .ltb{flex:1 1 auto;min-height:calc(var(--n)*46px + 116px);max-height:calc(var(--n)*124px + 122px)}
+.lth{position:relative;flex:none;overflow:hidden;border-radius:23px 23px 0 0;padding:13px 14px 12px;text-align:center;color:#fff;background:radial-gradient(120% 150% at 50% 0,#6a45b8,#3a2673 55%,#251a50)}
+.lth::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:32%;background:linear-gradient(100deg,transparent,rgb(255 255 255/.22),transparent);animation:lshn 3.2s ease-in-out .5s infinite}@keyframes lshn{0%{transform:none}45%,100%{transform:translateX(560%)}}
+.lth h1,.lth h2{display:flex;align-items:center;justify-content:center;gap:10px;margin:0;font-size:calc(27px*var(--fz,1));font-weight:900;letter-spacing:.3px;line-height:1.15;color:#ffdc7c;text-shadow:0 2px 0 rgb(0 0 0/.3)}.lth .i{width:25px;height:25px;flex:none}
+.lth :is(h1,h2)::before,.lth :is(h1,h2)::after{content:"";flex:1;max-width:62px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#ffdc7c)}.lth :is(h1,h2)::after{transform:scaleX(-1)}
+.lth p{margin:3px 0 0;font-size:calc(14.5px*var(--fz,1));font-weight:800;color:#e4daff}
+.ltc{flex:none;display:flex;justify-content:space-between;padding:7px 20px 5px;font-size:calc(12.5px*var(--fz,1));font-weight:900;color:var(--mut)}
+.lrk{position:relative;flex:1;min-height:0;margin:0 7px 7px}
+.lrw{position:absolute;left:0;right:0;top:0;height:calc(100%/var(--n));padding:3px 0;will-change:transform;transform-origin:50% 100%}
+.lrc0{position:relative;height:100%;display:flex;align-items:center;gap:11px;padding:0 15px 0 10px;border-radius:18px;background:var(--card);border:2px solid var(--line);font-weight:800;transition:background-color .3s,border-color .3s,box-shadow .3s}
+.lrk.st{flex:none}.lrk.st .lrw{position:relative;height:auto}.lrk.st .lrc0{min-height:66px}
+.lrn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:900;font-size:calc(18px*var(--fz,1));background:var(--card3);color:var(--mut)}
+.lra{flex:none;height:76%;max-height:66px;aspect-ratio:1;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--line)}.lrk.st .lra{height:48px}
+.m1 .lrn{background:linear-gradient(150deg,#ffe58f,#e39d17);color:#5c3a00}.m2 .lrn{background:linear-gradient(150deg,#f3f6fb,#a9b4c4);color:#37414f}.m3 .lrn{background:linear-gradient(150deg,#f3bd8f,#b8692f);color:#4a2204}
+.m1 .lrc0{border-color:#eab02f;background:linear-gradient(90deg,rgb(244 178 42/.3),rgb(244 178 42/.06)),var(--card)}.m2 .lrc0{border-color:#b4bfce;background:linear-gradient(90deg,rgb(150 166 190/.28),rgb(150 166 190/.05)),var(--card)}.m3 .lrc0{border-color:#cf8a54;background:linear-gradient(90deg,rgb(200 120 62/.25),rgb(200 120 62/.05)),var(--card)}
+.lrw.me .lrc0{border-color:var(--co);box-shadow:0 0 0 2px var(--co)}.lrw.off{opacity:.5}
+.lrk.go .lrw.up{z-index:3}.lrk.go .lrw.dn{z-index:2}.lrk.go .lrw:is(.hurt,.fell){z-index:4}
+.lrw.fly .lrc0{box-shadow:0 0 0 2px #ffc93c,0 14px 26px -4px rgb(255 140 20/.65)}.lrw.fly .lrc0::before{content:"";position:absolute;z-index:-1;left:9%;right:9%;top:70%;height:115%;border-radius:0 0 50% 50%;background:linear-gradient(rgb(255 176 40/.7),rgb(255 110 40/.25) 55%,transparent);filter:blur(5px)}
+.lrw.won .lrc0{animation:lwon .7s ease-out}@keyframes lwon{0%{box-shadow:0 0 0 2px #ffc93c,0 0 0 0 rgb(255 190 50/.75)}100%{box-shadow:0 0 0 2px transparent,0 0 0 17px rgb(255 190 50/0)}}
+.lrw.hurt .lrc0{border-color:var(--no);box-shadow:0 -10px 20px -6px rgb(224 86 91/.55)}.lrw.fell .lrc0{animation:lfel 1.1s ease-out}@keyframes lfel{0%{border-color:var(--no);filter:grayscale(.5) brightness(.86)}45%{border-color:var(--no);filter:grayscale(.5) brightness(.93)}}
+.ldst{position:absolute;left:0;right:0;height:0;z-index:5;pointer-events:none}.ldst i{position:absolute;border-radius:50%;background:radial-gradient(circle at 40% 35%,#e2d0b8,#b39a7d)}
+.lrx{flex:1;min-width:0;line-height:1.2}.lrx b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:calc(17.5px*var(--fz,1));font-weight:900}.lrx small{display:block;font-size:calc(13px*var(--fz,1));color:var(--mut)}
+.lrc{display:inline-block;font-size:calc(12px*var(--fz,1));font-weight:900;color:#fff;background:#c0420f;border-radius:99px;padding:1px 8px;letter-spacing:.3px;margin-top:1px;white-space:nowrap}.lrc.b{background:#a51d63}.lrc.c{background:#5b30c4}
+.ltb.sk .lrx b{font-size:calc(15.5px*var(--fz,1));line-height:1.1}.ltb.sk .lrc{font-size:calc(10.5px*var(--fz,1));padding:0 7px;line-height:1.35}.ltb.sk .lrn{width:32px;height:32px}
+@media(max-width:400px){.lrc0{gap:8px;padding:0 11px 0 7px}.lrn{width:32px;height:32px}.lra{max-height:50px}.lrx b{font-size:calc(16.5px*var(--fz,1))}.lsc{min-width:0}}
+.lrd{flex:none;font-size:calc(14px*var(--fz,1));font-weight:900;opacity:0;transition:opacity .3s .9s;white-space:nowrap}.lrk.go .lrd{opacity:1}.lrd.u{color:var(--ok)}.lrd.d{color:var(--no)}.lsc{flex:none;min-width:48px;text-align:right;font-weight:900;font-size:calc(21px*var(--fz,1));font-variant-numeric:tabular-nums}
 .lgg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.lgb{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--card);border:2.5px solid var(--line);font-weight:800;font-size:calc(12.5px*var(--fz,1));line-height:1.15;text-align:center;min-width:0}.lgb .gka{height:62px;width:100%}.lgb .gka svg,.lgb .gka img{max-height:58px}.lgb>b{flex:1;display:grid;place-items:center;padding:6px 4px;min-height:38px;overflow-wrap:anywhere}.lgb[aria-pressed=true]{border-color:var(--am);box-shadow:0 0 0 2px var(--am)}
 .lgc{flex-wrap:wrap;justify-content:center;gap:7px;margin:0!important;padding:0!important;overflow:visible}.lgc .chip{padding:0 12px}
-.lgt{display:flex;flex-wrap:wrap;gap:8px;max-height:236px;overflow-y:auto;padding:2px 0 6px}.lgt .chip{height:auto;min-height:36px;padding:7px 13px;white-space:normal;text-align:left}.lgl{font-size:calc(14px*var(--fz,1));font-weight:900;margin:16px 0 8px;color:var(--mut)}.lpl{display:flex;flex-wrap:wrap;gap:12px 14px;justify-content:center}.lpp{width:64px;text-align:center;font-size:calc(12.5px*var(--fz,1));font-weight:800;line-height:1.2;overflow:hidden;text-overflow:ellipsis}.lpp>span{margin:0 auto 4px}
-.opt.lpk{border-color:var(--am);box-shadow:0 3px 0 var(--am);opacity:1!important}@media (prefers-reduced-motion:reduce){.lrk.go .lrw,.lrd{transition:none}}`;
+.lgt{display:flex;flex-wrap:wrap;gap:8px;max-height:236px;overflow-y:auto;padding:2px 0 6px}.lgt .chip{height:auto;min-height:36px;padding:7px 13px;white-space:normal;text-align:left}.lgl{font-size:calc(14px*var(--fz,1));font-weight:900;margin:16px 0 8px;color:var(--mut)}.lpl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;text-align:left}.lrs .lpl:not(.bg) .lpp{min-height:62px;padding:5px 12px}.lpp{display:flex;align-items:center;gap:11px;min-width:0;min-height:68px;padding:9px 12px;border-radius:20px;background:var(--card2);border:2px solid var(--line);font-size:calc(16px*var(--fz,1));font-weight:900;line-height:1.2}.lpp:only-child{grid-column:1/-1}.lpp.me{border-color:var(--co);background:var(--col)}.lpp b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrs .lpp{background:var(--card);box-shadow:var(--sh1)}.lrs .lpp.me{background:var(--col)}.lrs .lpl.bg .lpp{flex-direction:column;justify-content:center;text-align:center;min-height:118px}.lrs .lpl.bg .lpp b{max-width:100%}
+.opt.lpk{border-color:var(--am);box-shadow:0 3px 0 var(--am);opacity:1!important}@media (prefers-reduced-motion:reduce){.lrd{transition:none}.lth::after,.lrw .lrc0{animation:none!important}}`;
     document.head.appendChild(e);
   }
   const lobbyP = () => L.players.slice().sort((a, b) => (b.id === me().uid) - (a.id === me().uid) || a.name.localeCompare(b.name));
-  const face = p => `<div class="lpp">${av(p.av, 48)}${KS.esc(p.id === me().uid ? 'Sen' : p.name)}</div>`;
+  const face = p => `<div class="lpp${p.id === me().uid ? ' me' : ''}">${av(p.av, 48)}<b>${KS.esc(p.id === me().uid ? 'Sen' : p.name)}</b></div>`;
   const lobbyIn = () => `<div class="lpl">${lobbyP().map(face).join('')}</div>${L.players.length < 2 ? '<p class="muted" style="font-size:calc(13.5px*var(--fz,1));margin:12px 0 0">Arkadaşların katılınca burada görünür. XP için en az iki kişi gerekir.</p>' : ''}`;
   function paintLobby() { const e = document.getElementById('llb'), n = document.getElementById('llc'); if (e) e.innerHTML = lobbyIn(); else refresh(); if (n) n.textContent = `${L.players.length}/${MAX}`; }
 
-  function rankHTML() {
-    const d = Date.now() - R.rkT, go = d > HOLD, me1 = me().uid;
-    return `<div class="lrk${go ? ' go' : ''}" id="lrk" style="height:${R.rk.length * ROWH}px">${R.rk.map(x => {
-      const mv = x.r0 - x.r1, off = left(x.p);
-      return `<div class="lrw${x.p.id === me1 ? ' me' : ''}${x.to < x.from ? ' up' : x.to > x.from ? ' dn' : ''}${off ? ' off' : ''}" data-u="${KS.esc(x.p.id)}" style="transform:translateY(${(go ? x.to : x.from) * ROWH}px)"><span class="lrn">${go ? x.r1 : x.r0}</span>${av(x.p.av, 38)}<span class="lrx"><b>${KS.esc(x.p.name)}${x.p.id === me1 ? ' (sen)' : ''}</b>${off ? '<small class="muted">Ayrıldı</small>' : x.st > 1 ? `<span class="lrc${x.st > 7 ? ' c' : x.st > 4 ? ' b' : ''}">KOMBO ×${x.st}</span>` : ''}</span>${mv ? `<span class="lrd ${mv > 0 ? 'u' : 'd'}" aria-label="${Math.abs(mv)} sıra ${mv > 0 ? 'yükseldi' : 'düştü'}">${mv > 0 ? '▲' : '▼'}${Math.abs(mv)}</span>` : ''}<span class="lsc">${go ? x.s1 : x.s0}</span></div>`;
-    }).join('')}</div>`;
+  // Lig tablosu: başlık şeridi, sütun adları ve satırlar. st: 1 ise satırlar sabittir (sonuç sayfası).
+  const board = (tag, sub, rows, st, go) => `<div class="ltb${rows.length > 7 ? ' sk' : ''}" style="--n:${rows.length}"><div class="lth"><${tag}>${KS.ic('trophy')}Sıralama</${tag}>${sub ? `<p>${sub}</p>` : ''}</div><div class="ltc" aria-hidden="true"><span>Oyuncu</span><span>Puan</span></div><div class="lrk${st ? ' st' : go ? ' go' : ''}"${st ? '' : ' id="lrk"'}>${rows.join('')}</div></div>`;
+  const rowHTML = (p, rank, score, cls, style, info, move) => `<div class="lrw${p.id === me().uid ? ' me' : ''}${medal(rank, score)}${left(p) ? ' off' : ''}${cls}" data-u="${KS.esc(p.id)}"${style}><div class="lrc0"><span class="lrn">${rank}</span><span class="lra">${KS.avImg(p.av)}</span><span class="lrx"><b>${KS.esc(p.name)}${p.id === me().uid ? ' (sen)' : ''}</b>${left(p) ? '<small>Ayrıldı</small>' : info}</span>${move}<span class="lsc">${score}</span></div></div>`;
+  function rankHTML(sub) {
+    const go = Date.now() - R.rkT > HOLD;
+    return board('h1', sub, R.rk.map(x => {
+      const mv = x.r0 - x.r1;
+      return rowHTML(x.p, go ? x.r1 : x.r0, go ? x.s1 : x.s0, x.to < x.from ? ' up' : x.to > x.from ? ' dn' : '', ` style="transform:${rowAt(go ? x.to : x.from)}"`,
+        x.st > 1 ? `<span class="lrc${x.st > 7 ? ' c' : x.st > 4 ? ' b' : ''}">KOMBO ×${x.st}</span>` : '',
+        mv ? `<span class="lrd ${mv > 0 ? 'u' : 'd'}" aria-label="${Math.abs(mv)} sıra ${mv > 0 ? 'yükseldi' : 'düştü'}">${mv > 0 ? '▲' : '▼'}${Math.abs(mv)}</span>` : '');
+    }), 0, go);
   }
+  // Oyun ekranlarının başı, derslerdeki gibi: çıkış, çubuk, soru sayısı.
+  const gHead = (bar, n) => `<div class="lhead"><button class="ib sm" data-act="lvleave" aria-label="Oyundan çık">${KS.ic('x')}</button>${bar}<span class="cnt" aria-label="Soru ${R.k + 1}/${n}">${R.k + 1}/${n}</span></div>`;
 
   function groupView() {
     css();
@@ -646,19 +718,19 @@ ${lab('Soru sayısı')}<div class="chips lgc">${NS.map(n => chip('lvn', n, n ===
 
   function gameView() {
     const { ic, esc } = KS, r = R.room, n = r.qs.length, name = gName(r.mode), sub = [r.level, r.topic].filter(Boolean).join(' · ');
-    if (r.state === 'lobby' || R.k < 0) return `${head(esc(name))}<div class="card" style="text-align:center">${KS.mas('cheer', 'pop')}<h2 style="font-size:calc(24px*var(--fz,1));font-weight:900;margin-top:6px">Hazırlan!</h2><p class="muted" style="margin:4px 0 16px">${esc(sub)} · ${n} soru · soru başına ${GQT / 1000} saniye</p><div class="lpl">${R.players.map(face).join('')}</div></div>`;
+    if (r.state === 'lobby' || R.k < 0) return `<div class="ls">${head(esc(name))}<div class="lrs" style="text-align:center">${KS.mas('cheer', 'pop')}<h2 style="font-size:calc(24px*var(--fz,1));font-weight:900;margin-top:6px">Hazırlan!</h2><p class="muted" style="margin:4px 0 16px">${esc(sub)} · ${n} soru · soru başına ${GQT / 1000} saniye</p><div class="lpl${R.players.length < 7 ? ' bg' : ''}">${R.players.map(face).join('')}</div></div></div>`;
     if (R.k < n && R.ph === 'r') {
       const x = R.rk.find(y => y.p.id === me().uid), last = R.k + 1 === n;
-      return `${head('Sıralama')}<p class="muted" style="text-align:center;font-weight:800;margin:0 0 12px">${last ? 'Son soru bitti' : `Soru ${R.k + 1}/${n} bitti`}${x && x.st > 1 ? ` · ${x.st} doğru üst üste!` : ''}</p>${rankHTML()}`;
+      const sub = `${last ? 'Son soru bitti' : `Soru ${R.k + 1}/${n} bitti`}${x && x.st > 1 ? ` · ${x.st} doğru üst üste!` : ''}`;
+      return `<div class="ls">${gHead('<span style="flex:1"></span>', n)}<div class="lrs">${R.rk.length < 5 ? KS.mas('cheer', '') : ''}${rankHTML(sub)}</div></div>`;
     }
     if (R.k < n && R.q) {
       const qd = r.qs[R.k], q = R.q, show = R.ph === 'a', lf = Math.max(0, GQT - (Date.now() - q.t0)), big = qd.p.length < 28;
       const opts = qd.o.map((x, j) => `<button class="opt ${show ? (j === qd.a ? 'right' : j === q.pick ? 'wrong' : 'dim') : q.done ? (j === q.pick ? 'lpk' : 'dim') : ''}" data-act="lvans" data-j="${j}" ${q.done ? 'disabled' : ''}><span class="k">${LTR[j]}</span><span>${esc(x)}</span></button>`).join('');
       const say = qd.l ? KS.lsSay('data-act="lvsay"') : '';
-      return `${head(`Soru ${R.k + 1}/${n}`)}
-<div style="height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:-4px 0 10px"><div id="lbar" style="height:100%;width:${show ? 0 : lf / GQT * 100}%;background:var(--am);transition:width .1s linear"></div></div>
+      return `<div class="ls">${gHead(`<div class="lbw"><div class="bar lbar9"><i id="lbar" style="width:${show ? 0 : lf / GQT * 100}%"></i></div></div>`, n)}
 <div class="qz k-mc"><div class="qp">${say}${qd.p ? `<p class="q-sent" style="${big ? 'font-size:calc(28px*var(--fz,1));' : ''}font-weight:900">${esc(qd.p).replace(/___/g, '<span class="blank">&nbsp;</span>')}</p>` : ''}<p class="q-sub">${esc(qd.s)}${show ? '' : ` · <span id="ltm">${Math.ceil(lf / 1000)}</span> sn`}</p></div><div class="opts">${opts}</div></div>
-<div style="text-align:center;margin:12px 0;min-height:48px" aria-live="polite">${show ? `<b style="font-size:calc(18px*var(--fz,1));color:${q.ok ? 'var(--ok)' : 'var(--no)'}">${q.ok ? `Doğru! +${q.gain}` : q.pick < 0 ? 'Süre doldu' : 'Yanlış'}</b>${qd.f ? `<p class="muted" style="margin:3px 0 0;font-weight:800">${esc(qd.f)}</p>` : ''}` : `<span class="muted" style="font-weight:800">${q.done ? 'Cevabın alındı, diğerleri bekleniyor' : ''}<br><span id="lcnt">${cntT()}</span></span>`}</div>`;
+<div class="lfb" aria-live="polite">${show ? `<b style="font-size:calc(18px*var(--fz,1));color:${q.ok ? 'var(--ok)' : 'var(--no)'}">${q.ok ? `Doğru! +${q.gain}` : q.pick < 0 ? 'Süre doldu' : 'Yanlış'}</b>${qd.f ? `<p class="muted" style="margin:3px 0 0;font-weight:800">${esc(qd.f)}</p>` : ''}` : `<span class="muted" style="font-weight:800">${q.done ? 'Cevabın alındı, diğerleri bekleniyor' : ''}<br><span id="lcnt">${cntT()}</span></span>`}</div></div>`;
     }
     // sonuç
     { const m0 = mine(); if (m0 && R.score < (m0.score || 0)) { R.score = m0.score; R.ok = m0.ok || 0; } }
@@ -667,7 +739,7 @@ ${lab('Soru sayısı')}<div class="chips lgc">${NS.map(n => chip('lvn', n, n ===
 <h2>${s.length > 1 ? (rank === 1 ? (tie ? 'Birinciliği paylaştın!' : 'Birinci oldun!') : `${rank}. oldun`) : 'Oyun bitti'}</h2><p class="muted" style="margin:2px 0 0">${esc(name)} · ${esc(sub)}</p>
 <div class="kp"><div><b>${R.ok}</b><span>doğru</span></div><div><b>${n - R.ok}</b><span>hata</span></div><div><b style="color:var(--am)">${R.score}</b><span>skor</span></div></div></div>
 ${all || R.solo ? xpCard() : ''}
-<h3 class="h2">Sıralama</h3><div class="grp">${s.map(p => `<div class="sr2"${mp === p ? ' style="background:var(--line)"' : ''}><b style="width:22px;text-align:center">${place(p)}</b>${av(p.av, 36)}<span class="tx"><b>${esc(p.name)}${mp === p ? ' (sen)' : ''}</b><small>${left(p) ? 'Ayrıldı' : `${p.ok || 0} doğru`}</small></span><b style="color:var(--am)">${p.score || 0}</b></div>`).join('')}</div>
+<div style="margin-top:16px">${board('h2', '', s.map(p => rowHTML(p, place(p), p.score || 0, '', '', `<small>${p.ok || 0} doğru</small>`, '')), 1)}</div>
 <div class="btns gbt"><button class="btn pri wide" data-act="lvreset">${ic('repeat')}Yeni oyun seç</button><div class="gb2"><button class="btn gbh" data-act="lvhome">${ic('home')}Ana sayfa</button><button class="btn gbk" data-act="lvback">${ic('dice')}Oyunlar</button></div></div>`;
   }
 
@@ -933,5 +1005,8 @@ ${xpCard()}
     pending();
   }
 
-  return { render, act, onUser, pending, playing, askLeave, moved, sweep };
+  // Grup oyunu ekranın tamamını kaplar: üst çubuk ve alt sekmeler görünmez.
+  const full = () => !!(me() && onLive() && grp());
+
+  return { render, act, onUser, pending, playing, full, askLeave, moved, sweep };
 }
