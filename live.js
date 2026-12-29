@@ -208,7 +208,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
   const IMM = ['ders', 'tekrar', 'oyun', 'onb', 'arama'];
   function begin() {
     if (!onLive()) { // yarış, oyuncu başka sayfadayken başladı: ders ya da oyun ortasında değilse sayfaya götürülür
-      if (!R.told) { R.told = true; KS.toast(IMM.includes(KS.CUR) ? 'Yarış başladı! Oyunlar > Çevrimiçi’den gir' : 'Yarış başladı!'); if (!IMM.includes(KS.CUR)) KS.go(R.room.mode === 'duel' ? 'duel' : 'canli'); }
+      if (!R.told) { R.told = true; if (IMM.includes(KS.CUR)) KS.news('Yarış başladı!', 'Alıştırmalar > Çevrim içi’nden gir', 'run', 'yaris'); else KS.toast('Yarış başladı!'); if (!IMM.includes(KS.CUR)) KS.go(R.room.mode === 'duel' ? 'duel' : 'canli'); }
       return;
     }
     const m = mine();
@@ -289,7 +289,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
     if (!o.fin || !r.xr || r.settled) return o;
     r.settled = true; let g = 0;
     try { if (o.won) KS.stat('win'); g = KS.onl.bonus(r.xr, o.n, o.t); } catch (e) {}
-    if (late === r) { unsub(r); late = null; KS.toast(`Yarış bitti: ${o.n ? o.t + (g ? ` · +${g} XP` : '') : 'bu kez geçemedin'}`); }
+    if (late === r) { unsub(r); late = null; KS.news('Yarış bitti', o.n ? o.t + (g ? ` · +${g} XP` : '') : 'Bu kez geçemedin', o.won ? 'trophy' : 'wave', 'yaris'); }
     return o;
   }
   const xpCard = () => { try { return R.solo || R.xr ? KS.onl.html(R.xr) : ''; } catch (e) { return ''; } };
@@ -424,7 +424,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
       const m = await getDoc(plRef(code, u));
       if (L !== cur || cur.g !== g) return;
       if (m.exists() ? m.data().done : d.state !== 'lobby' || busyNow) {
-        if (!m.exists() && busyNow) KS.toast('Grubunda yeni bir oyun başladı');
+        if (!m.exists() && busyNow) KS.news('Grubunda yeni oyun başladı', 'Alıştırmalar > Çevrim içi’nden katıl', 'run', 'grupoyun');
         return setRun(code, d);
       }
       if (!m.exists()) await setDoc(plRef(code, u), newP());

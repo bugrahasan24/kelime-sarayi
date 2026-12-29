@@ -937,6 +937,10 @@ html.imm main{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:c
 .wr .tx:first-child{padding-left:4px}
 /* messages never cover Tilo on result screens */
 .tsay{width:max-content}
+.nw9{position:fixed;z-index:81;top:calc(24px + env(safe-area-inset-top));left:50%;width:min(352px,calc(100*var(--vw) - 28px));min-height:64px;box-sizing:border-box;padding:10px 24px 10px 94px;display:flex;align-items:center;border-radius:32px;color:var(--ink);background:linear-gradient(100deg,rgb(var(--c)/.34),rgb(var(--c)/0) 62%),var(--card);box-shadow:0 16px 36px -12px rgb(20 18 50/.42),inset 0 0 0 1.5px rgb(255 255 255/.5);transform:translate(-50%,-150px);opacity:0;transition:transform .5s cubic-bezier(.2,1.15,.35,1),opacity .25s;cursor:pointer}
+.nw9.on{transform:translate(-50%,0);opacity:1}.nw9 img{position:absolute;left:6px;top:-19px;width:80px;height:80px;object-fit:contain;filter:drop-shadow(0 4px 5px rgb(60 30 20/.25))}
+.nw9 b{display:block;font-size:calc(16px*var(--fz,1));font-weight:900;line-height:1.2;letter-spacing:-.1px}.nw9 small{display:block;margin-top:2px;font-size:calc(13.5px*var(--fz,1));font-weight:700;line-height:1.3;color:var(--mut)}
+.top>*{transition:opacity .25s}html.nwon .top>*{opacity:0}html[data-theme=night] .nw9{box-shadow:0 16px 36px -12px rgb(0 0 0/.7),inset 0 0 0 1.5px rgb(255 255 255/.1)}@media(prefers-reduced-motion:reduce){.nw9{transition:none}}
 html.onres .toasts{top:calc(10px + env(safe-area-inset-top));bottom:auto}
 html.onres .tsay{top:calc(6px + env(safe-area-inset-top))}
 html.onres .ls.res9,html.onres .ls.gm.over{padding-top:0;box-sizing:border-box}
@@ -3745,7 +3749,7 @@ const act=(d,s=S)=>s.days[d]>0||!!s.frzd[d];
 function streak(s=S){const t=DAY();let d=act(t,s)?t:t-1,n=0;while(act(d,s)){n++;d--}return n}
 function activity(){const t=DAY(),was=act(t);
  S.days[t]=(S.days[t]||0)+1;/* mornings, each counted once */const h=new Date().getHours();if(h>4&&h<8&&S.ui.erk!==t){S.ui.erk=t;S.st.early=(+S.st.early||0)+1}
- const st=streak();if(st>S.best)S.best=st;touch();if(!was){/* a lesson shows the flame at its end */if(!(G&&G.mode==='lesson'))setTimeout(()=>toast(st>1?st+' günlük seri!':'Seri başladı!'),400);setTimeout(()=>{orSend();ntSave();olSend()},2500)}top()}
+ const st=streak();if(st>S.best)S.best=st;touch();if(!was){/* a lesson shows the flame at its end */if(!(G&&G.mode==='lesson'))news(st>1?st+' günlük seri!':'Seri başladı!','Yarın da gel, alevin sönmesin','fire','seri');setTimeout(()=>{orSend();ntSave();olSend()},2500)}top()}
 const weekStart=(d=DAY())=>d-((new Date((d)*864e5).getUTCDay()+6)%7);
 /* the double hour of a chest counts for everything that is earned here; what comes back is what was really given */
 function addXp(n){n=Math.max(0,Math.round(n||0))*(bstOn('x2')?2:1);if(!n)return 0;xpPut(n);touch();dqInc('star',n);checkAch();top();return n}
@@ -3759,7 +3763,7 @@ function pracXp(n,mx=PXP){if(!(n>0))return 0;const m=rdLow()?RNDL:mx;dqInc('rnd'
 function visit(){wrMig();hfTick();const t=DAY();if(!S.vis[t]){S.vis[t]=1;if(S.onb)touch();save()}leagueRoll();
  /* each protection saves one missed day */
  let g=0;while(g<=S.frz&&!act(t-1-g))g++;
- if(g>0&&g<=S.frz){for(let k=1;k<=g;k++)S.frzd[t-k]=1;S.frz-=g;S.st.frzu=(S.st.frzu||0)+g;touch();save();setTimeout(()=>toast(g>1?g+' seri koruması kullanıldı: serin devam ediyor':'Seri koruması kullanıldı: serin devam ediyor'),800)}
+ if(g>0&&g<=S.frz){for(let k=1;k<=g;k++)S.frzd[t-k]=1;S.frz-=g;S.st.frzu=(S.st.frzu||0)+g;touch();save();news(g>1?g+' seri koruman kullanıldı':'Seri koruman kullanıldı','Serin devam ediyor','cheer','frz')}
  /* badges that came with an update may be earned already */
  const q=S.achq.length;checkAch();if(S.achq.length>q)save()}
 
@@ -3979,7 +3983,7 @@ function lgPassed(bd){const h=S.lg.bh;if(!h||h.w!==S.lg.w||h.t!==S.lg.t)return[]
 let lgT=0,lgA=null;
 function lgAdd(n){if(ligOff())return;const a=board(),ra=a.findIndex(r=>r.me);if(!lgA)lgA={r:ra+1,up:new Set(a.slice(0,ra).map(r=>r.k))};S.lg.p+=n;const bd=board();lgSee(bd);lgNet();clearTimeout(lgT);
  lgT=setTimeout(()=>{const x=lgA;lgA=null;if(!x||!S||!W.length)return;const b=board(),r=b.findIndex(q=>q.me),got=b.slice(r+1).filter(q=>x.up.has(q.k)),U=lgUp(S.lg.t,b.length);if(r+1>=x.r||!got.length)return;
-  const nm=got[0].n+(got.length>1?' ve '+(got.length-1)+' kişi daha':'');if(!running())tiloSay(r===0?'trophy':'run',(r===0?'Ligde birincisin! ':U&&r<U&&x.r>U?'Yükselme bölgesine girdin! ':'Ligde '+(r+1)+'. oldun! ')+'Geçtiğin: '+nm,2600)},1500)}
+  const nm=got[0].n+(got.length>1?' ve '+(got.length-1)+' kişi daha':'');news((r===0?'Ligde birincisin!':U&&r<U&&x.r>U?'Yükselme bölgesine girdin!':'Ligde '+(r+1)+'. oldun!'),'Geçtiğin: '+nm,r===0?'trophy':'run','lig')},1500)}
 function myRank(){return board().findIndex(r=>r.me)+1}
 /* a new week. Without points in the old one nobody was in a group: the league stays as it is */
 function leagueRoll(){const w=weekStart(),o=S.lg;if(!o.w){o.w=w;o.p=o.p||0;o.s=lgSeed();return}
@@ -3994,7 +3998,7 @@ function lgClose(q,m){delete S.lg.old;clearTimeout(lgW);lgW=0;if(m)q.gm=lgCut(m)
   /* the reward of the promotion quest is not counted in the new week */if(rank<=lgUp(t,n)){nt=t+1;mv=1;lxAdd(LGPT)}else if(rank>n-lgDn(t,n)){if(S.lgk>0){S.lgk--;kr=1}else{nt=t-1;mv=-1}}
   S.lg.last={rank,mv,from:t,kr}}
  S.lg.t=nt;delete S.lg.bh;touch();save();
- if(!ligOff())setTimeout(()=>toast(mv>0?'Tebrikler! '+tierTo(nt)+' yükseldin · +'+LGPT+' XP':mv<0?tierTo(nt)+' düştün':kr?'Lig koruman kullanıldı: '+tierName(nt)+' liginde kaldın':'Yeni hafta başladı: '+tierName(nt)),900)}
+ if(!ligOff())news(mv>0?tierTo(nt)+' yükseldin':mv<0?tierTo(nt)+' düştün':kr?'Lig koruman kullanıldı':'Yeni hafta başladı',mv>0?`Tebrikler, +${LGPT} XP kazandın`:mv<0?'Bu hafta yeniden yükselebilirsin':kr?tierName(nt)+' liginde kaldın':tierName(nt)+' liginde yarışıyorsun',mv>0?'trophy':mv<0?'sad':kr?'cheer':'wave','hafta')}
 function weekLeft(){const end=(S.lg.w+7)*864e5+new Date().getTimezoneOffset()*6e4,ms=Math.max(0,end-Date.now()),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);return d?d+' gün '+h+' sa':h+' saat'}
 
 /* ---- real people. lig.js (phone app) hands in LGO={uid,join,push,pull,end,leave,watch}; without it, without an account or
@@ -4021,7 +4025,7 @@ function lgNet(){const o=S.lg;if(!lgOn()||!o.w||!o.p||o.old)return;const u=LGO.u
  if(lgJ||Date.now()<lgJt)return;lgJ=1;const w=o.w,t=o.t,q={w,t,d:lgWin(lgOff(w)),b:Math.round(lgTarget(w,t)),s:lgSeed()};
  LGO.join(q,lgMe()).then(r=>{lgJ=0;const o=S.lg;if(r&&o.w===w&&o.t===t&&!o.old&&LGO.uid()===u)lgTook(r,u)},()=>{lgJ=0;lgJt=Date.now()+6e4}).then(lgDraw)}
 function lgTook(r,u){const o=S.lg;Object.assign(o,{g:r.id,gu:u,gs:r.s,gb:r.b,gd:r.d,gm:lgCut(r.m)});delete o.bh;lgA=null;clearTimeout(lgT);touch();save();top();
- let nu=0;if(!S.st.lgn){S.st.lgn=1;if(S.set.lgi&&!S.ui.lgi)S.ui.lgi=nu=1;setTimeout(()=>toast(`Bu haftaki lig grubuna girdin. Gruptakiler seni “${lgMe().n}” olarak görür${S.set.lgi?', adına dokununca ilerlemeni de':''}`),900)}
+ let nu=0;if(!S.st.lgn){S.st.lgn=1;if(S.set.lgi&&!S.ui.lgi)S.ui.lgi=nu=1;news('Lig grubuna girdin',`Gruptakiler seni “${lgMe().n}” olarak görür${S.set.lgi?', adına dokununca ilerlemeni de':''}`,'wave','grup')}
  if(nu||o.p>((o.gm[u]||{}).p||0))lgNet()}
 function lgQuit(){const o=S.lg,p=o.g&&LGO&&LGO.uid()===o.gu?LGO.leave(o.g):null;for(const k of['g','gu','gs','gb','gd','gm','bh'])delete o[k];lgA=null;touch();save();return p}
 /* last week's group: the last points of the others come from the server, or the ones known here count */
@@ -4531,6 +4535,16 @@ function wPic(i,c='',s=0){const n=krC(i);if(n<0)return'';const u=krU(i,s),p=KRL.
 /* ---------- ui helpers ---------- */
 const TQ=[];let tBusy=0;
 function toast(m){ptlLet();if(TQ.includes(m))return;if(TQ.length>=4)TQ.shift();TQ.push(m);if(!tBusy)tNext()}
+/* news (a level, the league, the streak, a race) as opposed to the answer to a tap: only on the home page and only when nothing else is in front. It waits until then; of one kind (k) only the latest.
+   m headline, u the line below (or a function that makes it when it is shown), p how Tilo stands: Tilo looks out of the top of an oval at the top of the screen; a tap closes it. f runs when it is shown */
+const NWQ=[],NWC={trophy:'255 196 84',star:'255 206 92',fire:'255 140 84',run:'146 126 246',sad:'140 170 214',cheer:'112 206 178',wave:'255 150 132',teach:'120 184 240'};let NWT=0,NWK=0,NWE=0;
+function news(m,u,p,k,f){const j=NWQ.findIndex(x=>x[3]===k);if(j>=0)NWQ.splice(j,1);if(NWQ.length>3)NWQ.shift();NWQ.push([m,u,p,k,f]);clearTimeout(NWT);NWT=setTimeout(nwTick,60)}
+const nwOk=()=>CUR==='home'&&!document.hidden&&!tBusy&&!NWE&&!QPO&&$('#sheet').hidden&&!$('#boot,#pm9,#bdg,#qsg,#flx,#tsay')&&!ptlOn();
+function nwTick(){clearTimeout(NWT);if(!NWQ.length){NWK=0;return}if(!nwOk())NWK=0;else if(++NWK>2){NWK=0;nwShow(NWQ.shift())}NWT=setTimeout(nwTick,350)}
+async function nwShow(x){NWE=1;const i=new Image();i.alt='';i.draggable=false;i.src=`img/tilo-${x[2]}.webp`;await Promise.race([i.decode().catch(()=>{}),wait(1500)]);NWE=0;if(!nwOk()){if(!NWQ.some(y=>y[3]===x[3]))NWQ.unshift(x);clearTimeout(NWT);NWT=setTimeout(nwTick,350);return}
+ const u=typeof x[1]==='function'?x[1]():x[1],e=NWE=document.createElement('div');e.className='nw9';e.setAttribute('role','status');e.style.setProperty('--c',NWC[x[2]]||NWC.wave);e.innerHTML=`<span><b>${esc(x[0])}</b>${u?`<small>${esc(u)}</small>`:''}</span>`;e.prepend(i);
+ e.addEventListener('click',()=>nwOff());document.body.append(e);document.documentElement.classList.add('nwon');requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('on')));if(x[4])x[4]();e._t=setTimeout(nwOff,u&&u.length>60?7500:3400)}
+function nwOff(now){const e=NWE;if(!e||e===1)return;clearTimeout(e._t);NWE=0;document.documentElement.classList.remove('nwon');e.classList.remove('on');if(now===1||RM)e.remove();else setTimeout(()=>e.remove(),380)}
 function tNext(){const m=TQ.shift();if(m===undefined){tBusy=0;return}tBusy=1;const t=document.createElement('div');t.className='toast';t.textContent=m;$('#toasts').append(t);setTimeout(()=>{t.remove();tNext()},2100)}
 function confetti(){if(RM)return;const c=$('#fx');if(!c)return;const x=c.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1),Wd=vpW(),Hd=vpH();c.width=Wd*dpr;c.height=Hd*dpr;c.hidden=false;
  const cols=['#ff6f61','#ffb25b','#5fbf92','#4ea6e6','#8b7cf6','#f4a62a','#e2609f'];
@@ -5350,7 +5364,7 @@ const lsFree=l=>L6.some((x,k)=>k>L6.indexOf(l)&&S.unl[x]);
 function unlockTo(l){const k=L6.indexOf(l);for(let j=0;j<=k;j++)S.unl[L6[j]]=1;touch()}
 /* the level whose lessons open l: the nearest one below it whose words are not in Pro */
 const lvPrev=l=>{for(let k=L6.indexOf(l)-1;k>0;k--)if(!need(L6[k]))return L6[k];return'A1'};
-function lvAuto(){for(let k=1;k<6;k++){const l=L6[k],v=lvPrev(l);if(!S.unl[l]&&lvDone(v)){S.unl[l]=1;touch();setTimeout(()=>toast(proLv(l)?`${v} kelimeleri tamam! ${l} ${LVN[l]} TiloTalk Pro’da`:allOpen()?`${v} kelimeleri tamam! Sıradaki seviye: ${l} ${LVN[l]}`:l+' seviyesi açıldı!'),700)}}}
+function lvAuto(){for(let k=1;k<6;k++){const l=L6[k],v=lvPrev(l);if(!S.unl[l]&&lvDone(v)){S.unl[l]=1;touch();news(proLv(l)||allOpen()?`${v} kelimeleri tamam!`:l+' seviyesi açıldı!',proLv(l)?`${l} ${LVN[l]} TiloTalk Pro’da`:allOpen()?`Sıradaki seviye: ${l} ${LVN[l]}`:`${v} kelimeleri tamam`,'cheer','sev')}}}
 /* level symbol: the level name in a rounded square of the level's colour (league crests stay pictures) */
 /* level symbol: a dial of six steps, lit up to the level */
 const lvSvg=(l,c='')=>{const n=L6.indexOf(l)+1,seg='8.2 1.8 '.repeat(n);return `<svg class="lvsh ${c}" viewBox="0 0 100 100" aria-hidden="true" focusable="false" style="--lc:var(--${n?l:'dim'},var(--ac))"><circle class="d" cx="50" cy="50" r="49"/><g transform="rotate(-86.8 50 50)"><circle class="t" cx="50" cy="50" r="42" pathLength="60" stroke-dasharray="8.2 1.8"/>${n?`<circle class="s" cx="50" cy="50" r="42" pathLength="60" stroke-dasharray="${seg}0 60"/>`:''}</g><text x="50" y="61.5" text-anchor="middle" font-size="33" font-weight="900" letter-spacing="-1">${l}</text></svg>`};
@@ -5490,7 +5504,7 @@ const lvMe=()=>lvOf(S.lx);
 const nTo=n=>`${n}’${n%10?['','e','ye','e','e','e','ya','ye','e','a'][n%10]:['e','a','ye','a','a','ye','a','e','e','a'][n/10%10]}`;
 /* a new level is told by the bar at the end of a lesson (LVQ) and by a message everywhere else */
 let LVQ=0;
-function lxAdd(n){const a=lvMe().n;S.lx+=n;const b=lvMe().n;if(!isPro())for(const k in GTL)if(a<GTL[k]&&b>=GTL[k]&&!need(k)&&!((k==='soyle'||k==='dinle')&&prxLk(k)))(S.ui.gt||(S.ui.gt={}))[k]=1;if(b>a&&!LVQ)setTimeout(()=>{toast(`Level ${b} oldun!`);sfx('lvl');buzz(20)},500)}
+function lxAdd(n){const a=lvMe().n;S.lx+=n;const b=lvMe().n;if(!isPro())for(const k in GTL)if(a<GTL[k]&&b>=GTL[k]&&!need(k)&&!((k==='soyle'||k==='dinle')&&prxLk(k)))(S.ui.gt||(S.ui.gt={}))[k]=1;if(b>a&&!LVQ)news(`Level ${b} oldun!`,()=>lvTx(),'star','lv',()=>{sfx('lvl');buzz(20)})}
 /* ---- the level: an emblem with its number and a bar that fills with XP. o = the share before the lesson, drawn over the new part ---- */
 const LVH='M20 5.500 32.600 12.750V27.250L20 34.500 7.400 27.250V12.750Z',lvFs=n=>n>99?12.300:n>9?17:19,lvY=n=>20+lvFs(n)*.355,
  lvEm=n=>`<svg class="lve" viewBox="4.400 2.500 31.200 36.700" aria-hidden="true"><path class="e0" d="${LVH}" transform="translate(0 1.700)"/><path class="e1" d="${LVH}"/><path class="e2" d="M20 5.500 32.600 12.750V20H7.400V12.750Z"/><path class="e3" d="M20 8.100 30.300 14.050V25.950L20 31.900 9.700 25.950V14.050Z"/><text x="20" y="${lvY(n)}" font-size="${lvFs(n)}">${n}</text></svg>`,
@@ -5942,8 +5956,8 @@ function firH(r){if(!r.fir)return'';const n=r.fir,k=flStage(n),run=!r.frn&&!RM;i
    new flame lands in the middle. Everything that is said stands in the new colour. A tap jumps to the end. n name of the colour, g the ground of the screen, l the light in it */
 const FLN=[['sarı','#a4570b','#e08a1e'],['turuncu','#a83c08','#ee6a1c'],['kırmızı','#86121f','#cf2f38'],['pembe','#951654','#d94690'],['mor','#43199a','#7b47dc'],['elektrik mavisi','#0b3590','#2a78ee']];
 let FLXT=[];
-/* never in the middle of a lesson, only on a normal page */
-function flCheck(){if(!S||!S.onb||IMM.includes(CUR)||!$('#sheet').hidden||$('#bdg,#flx'))return false;const n=streak(),k=n?flStage(n):0,o=S.fl||0;if(k===o)return false;S.fl=k;touch();save();if(k<o)return false;flxShow(o,k,n);return true}
+/* only on the home page */
+function flCheck(){if(!S||!S.onb||CUR!=='home'||!$('#sheet').hidden||$('#bdg,#flx'))return false;const n=streak(),k=n?flStage(n):0,o=S.fl||0;if(k===o)return false;S.fl=k;touch();save();if(k<o)return false;flxShow(o,k,n);return true}
 function flxShow(o,k,n){const a=FLM[o],f=FLM[k],[cn,g,l]=FLN[k],[,g0,l0]=FLN[o],e=document.createElement('div'),gift=chReady(),R=(m,q)=>Array.from({length:m},(_,j)=>q(j)).join('');
  e.id='flx';e.className='flx';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');e.setAttribute('aria-label',`Alevin artık ${cn}. ${n} günlük seri.`);
  e.style.cssText=`--a0:${a.a};--b0:${a.b};--a1:${f.a};--b1:${f.b};--h1:${f.h};--g0:${g0};--l0:${l0};--g1:${g};--l1:${l}`;
@@ -5982,7 +5996,7 @@ function bdClose(now){const e=$('#bdg');clearTimeout(BDT);if(!e)return;S.achq=S.
 function bdNext(){if(!$('#bdg'))return;bdClose();if(!bdShow())setTimeout(celebrate,300)}
 /* the quests first, after a lesson, game or review that was left; then the badges, then the level in the top bar, then the flame, and the offer only when nothing else is there; nothing starts behind the opening cover */
 let CBT=0;
-function celebrate(){clearTimeout(CBT);if($('#boot,#pm9')){CBT=setTimeout(celebrate,400);return}if($('#qsg')||$('#bdg,#flx'))return;if(QSA&&!inAct()&&$('#sheet').hidden){QSA=0;if(qsOpen())return}if(bdShow())return;/* now the level in the top bar, then the rest */{const w=lvPend();top();if(w){CBT=setTimeout(celebrate,w);return}}if(S.ui.gt&&CUR==='home'&&$('#sheet').hidden){gtNew();if(!$('#sheet').hidden)return}if(CUR==='home'&&$('#sheet').hidden&&chNew())return;if(!flCheck())popCheck()}
+function celebrate(){clearTimeout(CBT);if($('#boot,#pm9')){CBT=setTimeout(celebrate,400);return}if($('#qsg')||$('#bdg,#flx'))return;if(QSA&&CUR==='home'&&$('#sheet').hidden){QSA=0;if(qsOpen())return}if(bdShow())return;/* now the level in the top bar, then the rest */{const w=lvPend();top();if(w){CBT=setTimeout(celebrate,w);return}}if(S.ui.gt&&CUR==='home'&&$('#sheet').hidden){gtNew();if(!$('#sheet').hidden)return}if(CUR==='home'&&$('#sheet').hidden&&chNew())return;if(!flCheck())popCheck()}
 
 /* ---------- the three quests of the day as bars ----------
    They stand one below the other on the home page. As soon as a lesson, a game, a review or a book is finished they fill the whole screen for a
@@ -9376,7 +9390,7 @@ function snPg(j){const p=snPl(),t=snDay(),a=t&&t[j];if(!a)return;const x=snX(p[0
 /* called at the end of every round. The test of a set counts from 6 out of 10 */
 function snPm(md,ty,ex,sc){if(md==='w'&&sc>=.6){const o=S.sn.wd||(S.sn.wd={}),e=o[G.fk]||(o[G.fk]={});e[ty]=(e[ty]||0)+1}
  const p=snPl(),u=S.ui.spl;if(!p||p[0]!==ex||!u||u.d!==DAY())return;const a=u.t.find(y=>!y[2]&&y[0]===md&&(md==='c'||md==='x'||String(y[1])===String(ty)));if(!a||md==='w'&&sc<.6)return;a[2]=1;touch();
- if(u.t.every(y=>y[2]))setTimeout(()=>toast('Bugünün sınav planı tamam!'),900)}
+ if(u.t.every(y=>y[2]))news('Bugünün sınav planı tamam!','Bugünkü çalışmaların bitti','teach','plan')}
 /* exam and day */
 let SNE=null;
 function snPe(){if(need('hazirlik'))return proSheet('hazirlik');const p=snPl();SNE={x:p?p[0]:(snX(SNR[0])||SNX[0]).id,f:p&&p[2]||S.ui.snf||'fen',d:p&&p[1]>DAY()?p[1]:0};snPeDraw()}
@@ -9468,7 +9482,7 @@ function wear(id){if(need('dolap'))return proSheet('dolap');const w=WR.find(x=>x
 function rLeague(){if(need('lig'))return `<h1 class="h1">Lig</h1>${proPanel('lig')}`;if(gtOff('lig'))return gtPage('lig');const bd=board(),ov=lgPassed(bd),x=lgLines(bd);lgSee(bd);const o=S.lg,{t,U,D}=x,d=Math.floor(t/3),last=o.last,pc=U?Math.min(100,x.p/x.up*100):100,re=lgReal(o).length,net=lgOn()&&o.g&&o.gu===LGO.uid(),seek=lgJ&&!o.g;
  if(net)LGO.watch(o.g);
  const sub=U&&!x.need?`Yükselme hattının ${fmt(x.p-x.up)} XP üstündesin.`:x.safe?`Düşme bölgesindesin. Çıkmak için ${fmt(x.safe)} XP daha gerekiyor.`:U?`Şu an ${fmt(x.up)} XP yükselmeye yetiyor.`:`Düşme hattının ${fmt(x.p-x.dn)} XP üstündesin.`;
- if(net&&S.set.lgi&&!S.ui.lgi&&S.st.lgn){S.ui.lgi=1;save();lgNet();setTimeout(()=>toast('Yeni: Gerçek kişilere dokununca ilerlemesini görürsün. Onlar da seninkini görür; Ayarlar > Hesap ayarları bölümünden kapatabilirsin'),700)}
+ if(net&&S.set.lgi&&!S.ui.lgi&&S.st.lgn){S.ui.lgi=1;save();lgNet();news('Gerçek kişilerle yarışıyorsun','Birine dokun, ilerlemesini gör. Onlar da seninkini görür, Hesap ayarlarından kapatabilirsin','wave','kisi')}
  const row=(r,k)=>`<${r.re?`button data-act="lgp" data-u="${esc(r.k)}"`:'div'} class="lbr ${r.me?'me':''} ${k<U?'zu':''} ${k>=x.n-D?'zd':''}"${r.me?' id="lgme"':''}><span class="n">${k+1}</span><span class="a">${r.me?myAv():avImg(r.av)}</span><span class="nm">${esc(r.n)}${r.re?`<i class="rl" role="img" aria-label="gerçek kişi">${ic('user')}</i>`:''}</span>${lgToday(r)?`<span class="td"><i>bugün </i>+${fmt(lgToday(r))}</span>`:''}<span class="s">${fmt(r.p)}<small>XP</small></span></${r.re?'button':'div'}>`;
  const list=!x.p||seek?`<div class="card lgj">${masA('run','')}<h2>${seek?'Grubun hazırlanıyor…':'Bu haftaki grubuna gir'}</h2>${seek?'':`<p class="muted">İlk XP’ni kazan, ${tierName(t)} liginde grubunla yarış.</p><button class="btn pri wide" data-act="play">${ic('play')}Derse başla</button>`}</div>`
  :`<button class="card lgst ${U&&!x.need?'ok':x.safe?'no':''}" data-act="lgme"><span class="rk">${x.rk}.</span><span class="grow"><b>${lgStatus(x)}</b><small>${sub}</small>${U?`<span class="bar"><i style="width:${pc}%"></i></span>`:''}</span></button>`;
@@ -10400,7 +10414,7 @@ const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platfor
 const APP=()=>NAT()||PWA&&(navigator.standalone===true||['standalone','minimal-ui'].some(m=>matchMedia(`(display-mode: ${m})`).matches)),phWeb=()=>PWA&&!APP()&&(isIOS()||isAnd());
 let BIP=null,INS=0;/* the browser's own offer; 1 after it was accepted */
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e;if(S&&W.length&&CUR==='indir'&&$('#sheet').hidden)refreshView()});
-addEventListener('appinstalled',()=>{BIP=null;INS=1;if(!S||!W.length)return;if(CUR==='indir')refreshView();else toast('TiloTalk ana ekranına eklendi')});
+addEventListener('appinstalled',()=>{BIP=null;INS=1;if(!S||!W.length)return;if(CUR==='indir')refreshView();else news('TiloTalk ana ekranında','Artık tek dokunuşla açılır','wave','kur')});
 async function instGo(){const p=BIP;if(!p)return go('indir');BIP=null;try{await p.prompt()}catch(e){}if(CUR==='indir'&&!INS)refreshView()}
 /* claude · app · iosic, andic: a window inside another app, nothing can be added from there · saf26, saf: Safari · ios: another browser on an iPhone · bip: the browser installs it itself · and · pc */
 function insEnv(){const u=navigator.userAgent;if(!PWA)return'claude';if(APP())return'app';
@@ -10812,6 +10826,7 @@ function route(){if(!(history.state&&history.state.t))his(hNow()||'home');const 
  /* the same in a live race: the back button and the bottom menu ask first */
  if(LVR.includes(CUR)&&!LVR.includes(r)&&window.KSFB&&KSFB.playing&&KSFB.playing()){his(CUR);if($('#sheet').hidden)KSFB.askLeave(r);else closeSheet();return}
  if(r==='profil'&&parts[1]){r=parts[1]==='lig'?'lig':parts[1]==='ayar'?'ayarlar':'profil';his(r)}
+ if(r!=='home')nwOff(1);
  if(r!=='indir'&&!(r==='ders'&&G&&G.kind==='place')&&indFirst()){r='indir';his('indir')}
  if((!S.onb||!izOk())&&r!=='onb'&&r!=='indir'&&!(r==='ders'&&G&&G.kind==='place')){r='onb';his('onb')}
  if(r==='onb'&&S.onb&&izOk()){r='home';his('home')}
@@ -10967,7 +10982,7 @@ function initCaps(){
  use('dictation').then(d=>{if(!d)return;DICT=d;d.onSus=x=>tnPause(x);try{localStorage.setItem(MICK,'1')}catch(e){}try{d.onPartial(({text})=>micHeard(text,false));d.onFinal(x=>micHeard(x.text,true,x));d.onState(({state,reason})=>micState(state,reason));if(d.onWords)d.onWords((i,w)=>{if(MIC&&MIC.i===i)micHeard('',false,{w})});if(d.onLevel){d.onLevel(micLv);d.onLoad(p=>{if(MIC&&MIC.wait){MIC.ld=p;micUI()}})}}catch(e){}refreshCaps()});
  use('sample').then(s=>{if(s)SAMPLE=s});
  (SY0||initSync()).then(ownAuto)}
-window.KS={plSeq:l=>plSeq(l),get pro(){return isPro()},proAsk:k=>proSheet(k),need:k=>need(k),cfgTake:x=>pcTake(x),kodCheck:()=>kodCheck(),lig:LGK,onl:ONL,onOn:()=>onOn(),onc:()=>onCard(),GR:()=>GR,get S(){return S},set S(v){S=ensure(norm(v));if(W.length)upg()},get W(){return W},get G(){return G},set G(v){G=v},L6,LVN,LVIDX:()=>LVIDX,LORD:()=>LORD,esc,ic,fmt,shuffle,rnd,toast,sfx,buzz,confetti,save,touchAll,addXp,checkAch,speak,speakW,sayBtn,plain,distract,mas,avImg,GAMES,EXD,IDX,sentForm,gArt:id=>gPrev(id),lsSay:a=>lsSay(a),gTone:id=>gTone(id),RM,
+window.KS={plSeq:l=>plSeq(l),get pro(){return isPro()},proAsk:k=>proSheet(k),need:k=>need(k),cfgTake:x=>pcTake(x),kodCheck:()=>kodCheck(),lig:LGK,onl:ONL,onOn:()=>onOn(),onc:()=>onCard(),GR:()=>GR,get S(){return S},set S(v){S=ensure(norm(v));if(W.length)upg()},get W(){return W},get G(){return G},set G(v){G=v},L6,LVN,LVIDX:()=>LVIDX,LORD:()=>LORD,esc,ic,fmt,shuffle,rnd,toast,news,sfx,buzz,confetti,save,touchAll,addXp,checkAch,speak,speakW,sayBtn,plain,distract,mas,avImg,GAMES,EXD,IDX,sentForm,gArt:id=>gPrev(id),lsSay:a=>lsSay(a),gTone:id=>gTone(id),RM,
  set FB(v){FB=v;olSoon(6000)},get FB(){return FB},refresh:()=>{ensure(S);applySet();imSet();renderDock();top();/* what is being typed on the first pages stays */if(CUR!=='onb'||OB.step>1)refreshView()},hesap:(d,id,nm)=>syUser(d,id,nm),hesapSon:()=>syEnd(),hesapSil:x=>syForget(x),get nat(){return NAT()},ortak:()=>orUser(),bildirim:()=>ntFb(),rizaRow:()=>rizaRow(),rizaOk:()=>rizaOk(),get izin(){return izOk()},ad:()=>lgNm(S.prof.name),route,go,sheet,closeSheet,quitAsk:(t,a,b,yes)=>qtSheet(t,a,b,'closesheet',yes),curLevel,get CUR(){return CUR},stat:k=>{S.st[k]=(S.st[k]||0)+1;touch();save();checkAch()}};
 rotFix();addEventListener('resize',rotFix);if(RMQ.addEventListener)RMQ.addEventListener('change',rotFix);addEventListener('pointerup',lockP,{once:true});
 /* iPhone home-screen app: the system blurs a strip under the status bar, so headers start a little lower */
@@ -11017,7 +11032,7 @@ async function start(data){
  /* the phrasal verbs belong to the word lessons; the cover is still there while they come */await Promise.race([pv,new Promise(r=>setTimeout(r,350))]);for(const p of['home','ogren','oyunlar','kitaplar'])tabReset(p);top();cvdSet();
  /* the cover stays until the first page is whole: sentences, letters and every picture that can be seen. Nothing is added to it afterwards */await Promise.race([needData().catch(()=>0),nap9(2500)]);route();await Promise.race([Promise.all([vkSet(),document.fonts?document.fonts.ready.catch(()=>0):0,...[...document.querySelectorAll('#view img,.top img,#dock img')].map(i=>{i.loading='eager';return i.decode?i.decode().catch(()=>0):0})]),nap9(2500)]);bootOut();vxInit();yerTaze();
  if(S.onb&&CUR==='home'){S.ui=S.ui||{};tiloHi(900);hfSoon();
-  const ov=ligOff()?[]:lgPassed(board());if(ov.length)setTimeout(()=>{if(CUR==='home'&&!$('#bdg'))toast(ov[0].n+(ov.length>1?' ve '+(ov.length-1)+' kişi':'')+' ligde seni geçti')},4200)}
+  const ov=ligOff()?[]:lgPassed(board());if(ov.length)setTimeout(()=>news(ov[0].n+(ov.length>1?' ve '+(ov.length-1)+' kişi':'')+' seni geçti',()=>`Ligde ${myRank()}. sıradasın`,'run','lig'),3200)}
  try{window.claude&&window.claude.hot&&window.claude.hot.snapshot&&window.claude.hot.snapshot(()=>({S}))}catch(e){}
  if('speechSynthesis' in window)try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=checkVoices;setTimeout(checkVoices,1500)}catch(e){}
  initCaps();if(window.KSFB&&window.KSFB.init)try{window.KSFB.init(window.KS)}catch(e){}
