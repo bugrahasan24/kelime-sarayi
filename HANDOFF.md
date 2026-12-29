@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v146`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v147`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -21,7 +21,8 @@
 - Logo hareketleri: Yalnız 45 saniyede bir iki kez göz kırpar; göz kısma ve kaş kaldırma yok.
 - Saat alanı, renkli tam ekranlar: ders kapısı ve alev ekranı saat alanını kendi rengiyle doldurur; ortadaki ışık tepeye varmadan biter, ekranın üstü ile saat alanı birebir aynı renktir (`--pe`, `--g0`/`--g1`). iPhone şeridin rengini üst kenara sabit, yeni eklenen öğeden okur: her renk değişiminde `#ust` yeniden eklenir (`usBar`), ders kapısı ve alev ekranı boyunca kalır. Simge ana ekrana hangi durum çubuğu ayarıyla eklendiyse büyük olasılıkla onu korur; değişmesi için silinip yeniden eklenmesi gerekebilir.
 - Alt sekmeler: Ana sayfa, Alıştırmalar (yataya yakın çapraz dambıl; büyük ve küçük plaka tek parça, köşeleri yuvarlak), Öğren, Kitaplar, Tilo ile konuş, Lig.
-- Tilo’nun baloncuğu (`hiSpot`, `hiAll`): yalnız o anki verilerden hesaplanan bilgi; öğüt, atasözü, dil bilgisi hatırlatması yok. Açık sekme ve seviyeye göre değişir, sekme ya da seviye değişince o yerin sözünü söyler. Günlük İngilizce payı `FRQ` kelime sıklıklarından hesaplanır (kelime listesi `words6.json` sırasıyla; listeye kelime eklenirse sona eklenir).
+- Tilo’nun baloncuğu (`hiSpot`, `hiAll`): yalnız o anki verilerden hesaplanan bilgi; öğüt, atasözü, dil bilgisi hatırlatması yok. Açık sekme ve seviyeye göre değişir, sekme ya da seviye değişince o yerin sözünü söyler. Günlük İngilizce yüzdesi, “kaç kelimede bir geçer” ve açılmamış dersin kelime ya da cümle listesi söylenmez (kullanıcı kararı).
+- Bildirimler (`ntPlan`, `ntPick`): günde 3 kez, her seferinde başka bir kelime (önce “Tekrar edeceğim” listesi, sonra unutulmaya yakın olanlar; anlamıyla, soru olarak ya da boşluklu cümleyle), yanında en çok 2 hatırlatma. Ders sonu tekrarı dersin akşamı (dersten en az 2 saat sonra; Pro’daki tekrar bölümüne bağlı), ders pekiştirme 2 gün sonra ders hatırlatmasından ayrı saatte 10 soruluk test (`startPek`, `startLt`). Pazartesi haftalık özet. 4 gündür gelmeyene günde 1 kelime. Suçluluk veren, genel geçer söz yok; “Günün oyunu” ve “Konuşma ve dinleme” hatırlatmaları kalktı. Dokunuş `#hat/k|t|p/…` ile doğrudan yerine gider (`ntGo`).
 - Ana sayfa: yalnız ders kartı, sabit ekran; görevler aşağıdan çekilen panelde. Ek kartlar (Günün cümlesi vb.) ve sahip ayarındaki bölümleri kaldırıldı.
 - Ders kartı (ana sayfa): bütün seviyeler için tek kart. Manzara ve Tilo sabit (`.hbg9`), kaydırınca yalnız yazılar, sekmeler, ders sayıları ve tuşlar kayar (`.hst9 > .pgv`). “Sade” görünümde zemin rengi seviyeden seviyeye parmakla geçer (`hbMix`).
 - Alıştırmalar (eski adı Oyunlar): soru sayısı 10 ya da 20, Sahip ayarlarından. Dinleme ve Konuşma kapaklı kart. “Tekrar edeceklerim” ve “Yanlışlarım” seviye penceresinde, Karışık’ın altında, bir seviye gibi seçilir (`S.pool` = `tk` / `yn`): kart açılmaz, alıştırmalar o listedeki kelime ve cümleleri sorar, bilinen yalnız “Yanlışlarım”dan çıkar; “Tekrar edeceklerim” kullanıcı “Öğrendim” diyene kadar azalmaz (`gmRes`). Eş Bul ve Yıldırım kısa listeyi 12’ye tamamlar. Dinleme ve Konuşma kitap parçasıdır, listeye uymaz. Dinleme yalnız kelime kutucuğu dizmedir, cümlede olmayan 2 kutucuk eklenir (`lisMk`, `lisX`); yazma sorusu yoktur. Konuşma’da cümle bir kez okunur, sonra gizlenir (`sayHd`); duyulan kelimeler yerinde açılır, doğru bilinince hepsi açılır. “Dinle” yeniden okuyup yine gizler, “Göster” ses çıkarmadan açık tutar (`sayShow`); “Geç” yoktur. `tk` seçiliyken “Günün oyunu”nun yerinde “Tekrar edilecek kartlar” durur (`tkStrip`: bütün kartlar yan yana kayar; “Öğrendim” kartı listeden çıkarır), `yn` seçiliyken “Yanlışlarım” (`ynBan`: kelime, cümle, diyalog ve dil bilgisi yanlışları tek turda).
@@ -34,6 +35,7 @@
 - Geri kaydırma: ana ekrana eklenmiş iPhone uygulamasında geçmişe kayıt eklenmez (`HSO`), yoksa sağa çekince açılış resmi görünür; soldan geri hareketi uygulamanın kendisindedir (`EG`).
 
 ## Durum
+- Yapıldı (önbellek v147, `claude/lucid-babbage-777f8i` dalında; `main`e alınması bekliyor): bildirimler ve Tilo’nun sözleri yenilendi (yukarıdaki iki kural). Bütün hatırlatma saatlerinde plan ve dokununca açılan sayfalar tarayıcıda denendi; gerçek telefona gelen bildirim denenmedi.
 - Yapıldı, yayında (önbellek v146): yarışma odasının oyunu tam ekran, sıralama lig tablosu, geniş kişi kartları (yukarıdaki kural). Sahte sunucuyla 2, 5 ve 10 kişiyle denendi; gerçek telefonlar arasında denenmedi.
 - Yapıldı, yayında, metinleri kullanıcı onayladı (önbellek v145): haberler “Taşan Tilo” tasarımında: üstte oval, Tilo habere göre duruyor (`nwShow`, `.nw9`, `NWC`), başlık ve kısa açıklama; dokununca kapanır, o sırada üst çubuğun içi gizlenir.
 - Yapıldı, yayında (önbellek v144): haberler (level, lig, seri, yarış) yalnız ana ekranda çıkar (`news`, `nwOk`); başka sayfada sırada bekler, ana ekrandan çıkınca kapanır. Dokunuşa verilen cevap ve hata yazıları (`toast`) olduğu yerde çıkar. Ders dışı görev penceresi ve alev dönüşümü de yalnız ana ekranda.

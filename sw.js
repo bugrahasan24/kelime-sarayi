@@ -1,6 +1,6 @@
 // TiloTalk: works offline after the first visit.
 // The page and its scripts are cached at install; sounds and pictures the first time they are used.
-const V = 'tilotalk-v146';
+const V = 'tilotalk-v147';
 const MEDIA = 'tilotalk-media-v2';
 const DATA = 'tilotalk-data';
 const NOTE = 'tilotalk-bildirim'; // what the page has planned to remind of
@@ -77,7 +77,7 @@ self.addEventListener('activate', e => {
    The phone wakes an installed app only now and then, so what would come within the next hours is shown right away. One at a time, never over an open app. */
 // an iPhone writes its own line "from TiloTalk" under the title: with the name on top the message below stays in one piece
 const APPLE = /iP(hone|ad|od)|Macintosh/.test(navigator.userAgent);
-const note = x => { const b = String(x.b || 'Bugünkü dersin hazır'), m = String(x.m || 'Kısa bir ders seni bekliyor.'); return self.registration.showNotification(APPLE ? 'TiloTalk' : b, { body: APPLE ? b + '\n' + m : m, icon: 'icons/tilo-192.png', badge: 'icons/tilo-rozet.png', tag: 'tilotalk-' + (x.k || 'ders'), lang: 'tr', data: { u: x.u } }); };
+const note = x => { const b = String(x.b || 'Bugünkü dersin hazır'), m = String(x.m || 'Kısa bir ders seni bekliyor.'); return self.registration.showNotification(APPLE ? 'TiloTalk' : b, { body: APPLE ? b + '\n' + m : m, icon: 'icons/tilo-192.png', badge: 'icons/tilo-rozet.png', tag: 'tilotalk-' + (x.k || 'ders') + (x.k === 'kelime' ? '-' + x.t : ''), lang: 'tr', data: { u: x.u } }); };
 const noteRead = () => caches.open(NOTE).then(c => c.match('nt.json')).then(r => (r ? r.json() : null)).catch(() => null);
 const noteDue = async now => {
   const d = await noteRead();
