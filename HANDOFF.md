@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v143`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v144`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -24,7 +24,7 @@
 - Tilo’nun baloncuğu (`hiSpot`, `hiAll`): yalnız o anki verilerden hesaplanan bilgi; öğüt, atasözü, dil bilgisi hatırlatması yok. Açık sekme ve seviyeye göre değişir, sekme ya da seviye değişince o yerin sözünü söyler. Günlük İngilizce payı `FRQ` kelime sıklıklarından hesaplanır (kelime listesi `words6.json` sırasıyla; listeye kelime eklenirse sona eklenir).
 - Ana sayfa: yalnız ders kartı, sabit ekran; görevler aşağıdan çekilen panelde. Ek kartlar (Günün cümlesi vb.) ve sahip ayarındaki bölümleri kaldırıldı.
 - Ders kartı (ana sayfa): bütün seviyeler için tek kart. Manzara ve Tilo sabit (`.hbg9`), kaydırınca yalnız yazılar, sekmeler, ders sayıları ve tuşlar kayar (`.hst9 > .pgv`). “Sade” görünümde zemin rengi seviyeden seviyeye parmakla geçer (`hbMix`).
-- Alıştırmalar (eski adı Oyunlar): soru sayısı 10 ya da 20, Sahip ayarlarından. Dinleme ve Konuşma kapaklı kart. “Tekrar edeceklerim” ve “Yanlışlarım” seviye penceresinde, Karışık’ın altında, bir seviye gibi seçilir (`S.pool` = `tk` / `yn`): kart açılmaz, alıştırmalar o listedeki kelime ve cümleleri sorar, bilinen yalnız “Yanlışlarım”dan çıkar; “Tekrar edeceklerim” kullanıcı “Öğrendim” diyene kadar azalmaz (`gmRes`). Eş Bul ve Yıldırım kısa listeyi 12’ye tamamlar. Dinleme ve Konuşma kitap parçasıdır, listeye uymaz. Dinleme yalnız kelime kutucuğu dizmedir, cümlede olmayan 2 kutucuk eklenir (`lisMk`, `lisX`); yazma sorusu yoktur. Konuşma’da cümle bir kez okunur, sonra gizlenir (`sayHd`); duyulan kelimeler yerinde açılır, doğru bilinince hepsi açılır. “Dinle” yeniden okuyup yine gizler, “Göster” ses çıkarmadan açık tutar (`sayShow`); “Geç” yoktur. `tk` seçiliyken “Günün oyunu”nun yerinde “Tekrar edilecek kartlar” durur (`tkStrip`: bütün kartlar yan yana kayar; “Öğrendim” kartı listeden çıkarır), `yn` seçiliyken “Yanlışlarım” (`ynBan`: kelime, cümle, diyalog ve dil bilgisi yanlışları tek turda).
+- Alıştırmalar (eski adı Oyunlar): soru sayısı 10 ya da 20, Sahip ayarlarından. Dinleme ve Konuşma kapaklı kart. Sayfa tek ekrandır, aşağı kaymaz (`rGames`, `.ax9`, `axFit`): üstte “Tekrar / Yanlışlarım” seçimi (`axPick`) ve altında kartı, sonra Rakip bul ve Yarışma odası, en altta iki sıra, yana kayan, hareketli resimli alıştırmalar (`.axg9`). “Tek kişilik / Çevrimiçi” sekmeleri, “Günün oyunu” kartı ve alıştırma kartlarındaki rekor kalktı. Tekrar kartında (`tkCard`) sol üstte seviye, büyük İngilizce kelime; dokununca Türkçesi ipucunun, Türkçe cümle İngilizcesinin yerine gelir, kart kaymaz; uzun yazı karta sığana kadar küçülür (`tkFit`). Seviye penceresinde yalnız seviyeler ve Karışık vardır; alıştırmalar artık tekrar ve yanlış listesinden sormaz. “Tekrar edeceklerim”den yalnız “Öğrendim” çıkarır. Dinleme ve Konuşma kitap parçasıdır. Dinleme yalnız kelime kutucuğu dizmedir, cümlede olmayan 2 kutucuk eklenir (`lisMk`, `lisX`); yazma sorusu yoktur. Konuşma’da cümle bir kez okunur, sonra gizlenir (`sayHd`); duyulan kelimeler yerinde açılır, doğru bilinince hepsi açılır. “Dinle” yeniden okuyup yine gizler, “Göster” ses çıkarmadan açık tutar (`sayShow`); “Geç” yoktur.
 - Çevrimiçi: oyun, galibiyet ve kazanma oranı yalnız Rakip bul ve Yarışma odası sayfalarının üstünde; “Oda kodun var mı?” yalnız Yarışma odasında (`live.js`).
 - Fiillerin 3 hâli ve phrasal verb’ler: Öğren > Kelimeler’de yan yana iki sekme (`S.ui.v3` 1 / 2). Toplam kelime sayısına tek tek girer, aynı yazılan iki kez sayılmaz (toplam 9.879; seviye toplamı `lvWn9`). Kelime derslerinde 3 hâl kartı ve sorusu yoktur (kullanıcı kararı); yalnız Öğren sekmesinde çalışılır. Kaydı `S.pvq` / `S.sn.v` içinde `3|go` biçiminde.
 - Görev sandığı (`qcShow`, `qcPick`): üç görev bitince tek ödül. Koruması olmayana hep seri koruması; yoksa eşit şansla 15 dakika iki kat XP, seri koruması (en çok 2), lig koruması (en çok 2), ücretsiz hesapta 15 dakika sınırsız can. XP ve can doldurma çıkmaz. Süreli ödüller birikir (`S.bst.kx2`, `S.bst.khp`) ve kullanıcı başlatınca çalışır (`bstUse`): sandıkta, Seri sayfasında, can ve Level penceresinde, “Canın bitti” sayfasında. Açılmayan sandık ertesi güne kalır.
@@ -34,7 +34,8 @@
 - Geri kaydırma: ana ekrana eklenmiş iPhone uygulamasında geçmişe kayıt eklenmez (`HSO`), yoksa sağa çekince açılış resmi görünür; soldan geri hareketi uygulamanın kendisindedir (`EG`).
 
 ## Durum
-- Yapıldı, yayında (önbellek v143): Alıştırmalar’da “Tekrar edeceklerim” seçiliyken kart Çevrim içi sekmesinin kenarında görünmüyor; yan yana sayfaların arası 36 px (`PGG`, `.pgs`), 32’nin altına inmez.
+- Yapıldı, yayında (önbellek v144): Alıştırmalar tek ekrana sığan yeni sayfa (yukarıdaki kural). Beş ekran boyunda tarayıcıda denendi, gerçek telefonda denenmedi.
+- Yapıldı (v143): yan yana sayfaların arası 36 px (`PGG`, `.pgs`), 32’nin altına inmez.
 - Yapıldı, yayında (önbellek v142): Dinleme ve Konuşma alıştırmaları yenilendi (yukarıdaki kural). Gerçek telefonda ve gerçek sesle denenmedi.
 - Yapıldı, yayında (önbellek v141): görev sandığının ödülleri değişti (yukarıdaki kural).
 - Yapıldı, yayında (önbellek v140): derste çıkış tuşu öğrenme kartlarında da sorularda da hep sol başta, kalp sorularda sağ başta (`qhead`); ücretsizde kırmızı kalp ve sayı, Pro’da mor sonsuz kalp.
