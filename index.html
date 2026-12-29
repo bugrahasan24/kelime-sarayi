@@ -2556,6 +2556,11 @@ html:has(.arV),html:has(.arV) body{overflow:hidden;overscroll-behavior:none}.arV
 .ort9 .pv:has([data-l]){display:grid!important;grid-template:repeat(3,1fr)/1fr 1fr;align-items:stretch;gap:0!important}.ort9 .pv i{width:auto!important;height:auto!important;border-radius:0!important}.ort9 i[data-l=A1]{background:#2b8f68}.ort9 i[data-l=A2]{background:#2673b8}.ort9 i[data-l=B1]{background:#8f7318}.ort9 i[data-l=B2]{background:#8f2342}.ort9 i[data-l=C1]{background:#4a45b8}.ort9 i[data-l=C2]{background:#7d3fa8}.mt9{margin-top:14px}
 .kr9{display:grid;place-items:center;flex:none;overflow:hidden;aspect-ratio:.96;border-radius:18%/17.3%;background-size:1070% 428%;background-repeat:no-repeat;background-color:var(--card3);line-height:1}
 .kr9.kc{height:calc(min(calc(44*var(--vw)),176px,23vh)*var(--cfz,1));margin:0 auto 14px;font-size:calc(72px*var(--fz,1));box-shadow:0 3px 10px -4px rgb(60 30 10/.35)}
+/* the sentence card (ckHTML) */
+.ck9{--ckb:#FFF1D6;--cki:#3b2a20;--ckt:#C93F2F;align-self:stretch;flex:none;margin:0 0 calc(18px*var(--cfz,1));padding:calc(24px*var(--cfz,1)) 14px calc(22px*var(--cfz,1));border-radius:26px;background:var(--ckb);box-shadow:0 3px 10px -4px rgb(60 30 10/.3);color:var(--cki)}:root[data-theme=night] .ck9{--ckb:#43372a;--cki:#fff3e0;--ckt:#FF9C8F}
+.ck9 p{margin:0}.ck9 .cke{font-size:min(calc(29px*var(--cfz,1)*var(--fz,1)),calc((min(calc(100*var(--vw)),560px) - 134px)/var(--n,8)*1.63));font-weight:900;line-height:1.38}.ck9 .cke b{background:#FF6F61;color:#fff;border-radius:12px;padding:1px 9px 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ck9 .ckt{margin-top:calc(12px*var(--cfz,1));font-size:calc(19px*var(--cfz,1)*var(--fz,1));font-weight:700;line-height:1.35}.ck9 .ckt b{color:var(--ckt);font-weight:900}
+.sc .ckh{margin:calc(14px*var(--cfz,1)) 0 0;padding:calc(10px*var(--cfz,1)) 16px;border-radius:16px;background:rgb(127 110 90/.13);font-size:calc(16px*var(--cfz,1)*var(--fz,1));font-weight:700;line-height:1.35;max-width:100%}
 .kr9.kwp{width:92px;font-size:calc(42px*var(--fz,1))}.kr9.kl{width:44px;font-size:calc(22px*var(--fz,1))}
 .k-res .op4{display:grid;grid-template-columns:auto auto;justify-content:center;gap:12px}.op4 .opt{position:relative;padding:5px;width:auto;min-height:0;border-radius:31px;display:block}.op4 .kq{height:min(calc(38*var(--vw)),150px,18.5vh);font-size:calc(64px*var(--fz,1))}.op4 .opt .k{position:absolute;left:10px;top:10px;margin:0;box-shadow:0 1px 4px rgb(0 0 0/.25)}.kq.em9{display:grid;place-items:center;font-size:calc(56px*var(--fz,1))}
 /* the first card of a page keeps its distance inside the page: otherwise it moved by 4px when the page came to rest */
@@ -5101,12 +5106,17 @@ const crdWas=(k,l)=>!G||G.mode==='review'||!k||G.marks&&G.marks[l]!=null?'':`<sp
 const stampR=mode=>mode==='review'?['HATIRLADIM','HATIRLAMADIM']:['ÖĞRENDİM','TEKRAR EDECEĞİM'];
 /* the word stands in the middle of the card, the example in the middle of what is left below it. The Turkish has its place from the beginning (.hd9 = not yet seen), so nothing moves when it is shown (reveal) */
 const exZ=h=>h?`<div class="exz">${h}</div>`:'';
-function cardHTML(i,rev,mode){if(isPv(i))return pvCardHTML(pvI(i),rev,mode);if(i<0)return phCardHTML(-1-i,rev,mode);if(G&&G.kind==='p')return phCardHTML(i,rev);const w=W[i],def=w[15],R=stampR(mode);
+/* a word without a picture: its sentence stands in the place of the picture. ipucu.json: {word: [a line that says when it is used, the part of the Turkish sentence that is this word, where it begins when it is not the first]} */
+let CKD=null;const ckLoad=()=>fetch('ipucu.json?v=1102bd2d').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{CKD=d}).catch(()=>{});
+const ckOf=i=>CKD&&krC(i)<0&&W[i][8]&&W[i][9]?CKD[i]:null;
+function ckHTML(i,x,hd){const e=W[i][8],t=W[i][9],k=x[2]??t.indexOf(x[1]),n=x[1].length,ok=n&&k>=0&&t.substr(k,n)===x[1];
+ return `<div class="ck9" style="--n:${wdMax(e.replace(/\*/g,''))}"><p class="cke">${esc(e).replace(/\*([^*]+)\*/,'<b>$1</b>')}</p><p class="ckt${hd}">${ok?`${esc(t.slice(0,k))}<b>${esc(x[1])}</b>${esc(t.slice(k+n))}`:esc(t)}</p></div>`}
+function cardHTML(i,rev,mode){if(isPv(i))return pvCardHTML(pvI(i),rev,mode);if(i<0)return phCardHTML(-1-i,rev,mode);if(G&&G.kind==='p')return phCardHTML(i,rev);const w=W[i],def=w[15],R=stampR(mode),ck=ckOf(i),hd=rev?'':' hd9';
  return `<span class="stamp r">${R[0]}</span><span class="stamp l">${R[1]}</span><span class="lvb">${lvdot(w[2])}${pvOf(w[0])?'<span class="dyt">Phrasal verb</span>':''}</span>${crdWas(lst(i),i)}
- ${S.set.emo?wPic(i,'kc')||(w[6]?`<div class="emo">${w[6]}</div>`:''):''}<div class="w" style="--n:${wdMax(w[0])}">${esc(w[0])}</div>${w[5]?`<div class="ok">${oknHTML(w[5])}</div>`:''}
+ ${ck?ckHTML(i,ck,hd):S.set.emo?wPic(i,'kc')||(w[6]?`<div class="emo">${w[6]}</div>`:''):''}<div class="w" style="--n:${wdMax(w[0])}">${esc(w[0])}</div>${w[5]?`<div class="ok">${oknHTML(w[5])}</div>`:''}
  ${hasAudio()?`<button class="ib co say" data-act="say" data-i="${i}" aria-label="Dinle">${ic('sound')}</button>`:''}
- <p class="tr${rev?'':' hd9'}">${esc(w[1])}</p>
- ${exZ((w[8]?`<div class="exb"><p class="ex">${esc(w[8]).replace(/\*([^*]+)\*/,'<b>$1</b>')}</p>${w[9]?`<p class="ext${rev?'':' hd9'}">${esc(w[9])}</p>`:''}</div>`:'')+(def&&S.set.tn===1?`<div class="def"><small>Tanım</small><p>${esc(def)}</p></div>`:''))}
+ <p class="tr${hd}">${esc(w[1])}</p>${ck?`<p class="ckh${hd}">${esc(ck[0])}</p>`:''}
+ ${exZ((w[8]&&!ck?`<div class="exb"><p class="ex">${esc(w[8]).replace(/\*([^*]+)\*/,'<b>$1</b>')}</p>${w[9]?`<p class="ext${rev?'':' hd9'}">${esc(w[9])}</p>`:''}</div>`:'')+(def&&S.set.tn===1?`<div class="def"><small>Tanım</small><p>${esc(def)}</p></div>`:''))}
  <p class="hint${rev?' hd9':''}">Türkçesi için karta dokun</p>`}
 /* the longest part of a word: a long one is set smaller so that it stays in one piece */
 const wdMax=s=>Math.max(...String(s).split(/[\s-]+/).map(x=>x.length));
@@ -5114,8 +5124,8 @@ const wdMax=s=>Math.max(...String(s).split(/[\s-]+/).map(x=>x.length));
 function wdBrk(e){const n=e&&e.firstChild;if(!n||n.nodeType!==3)return false;const R=document.createRange();for(const m of n.textContent.matchAll(/[^\s–—-]{8,}/g)){R.setStart(n,m.index);R.setEnd(n,m.index+m[0].length);if([...R.getClientRects()].filter(x=>x.width>.5).length>1)return true}return false}
 /* large letters, a small phone or a long sentence: the text of the card shrinks until all of it fits. Both sides are measured, so that nothing changes its size when the card is turned */
 function cardFit(c=$('#topc'),i=G&&G.ids[G.ci],R=!!(G&&G.rev)){if(!c||!G||i==null)return;c.style.removeProperty('--cfz');let z=1;const H=c.clientHeight-76;
- for(const rev of[!R,R]){c.innerHTML=cardHTML(i,rev,G.mode);const k=[...c.children].filter(e=>!e.matches('.stamp,.lvb,.hint,.was9,.exz')),x=$('.exz',c),ht=l=>l.length?l[l.length-1].offsetTop+l[l.length-1].offsetHeight-l[0].offsetTop:0,ws=$$('.w,.tr',c);
-  for(let n=0;k[0]&&n<14&&(ht(k)+(x?ht([...x.children])+22:0)>H||ws.some(wdBrk));n++){z*=.94;c.style.setProperty('--cfz',z.toFixed(3))}}}
+ for(const rev of[!R,R]){c.innerHTML=cardHTML(i,rev,G.mode);const k=[...c.children].filter(e=>!e.matches('.stamp,.lvb,.hint,.was9,.exz')),x=$('.exz',c),ht=l=>l.length?l[l.length-1].offsetTop+l[l.length-1].offsetHeight-l[0].offsetTop:0,ws=$$('.w,.tr',c),bx=$('.ck9',c);
+  for(let n=0;k[0]&&n<14&&(ht(k)+(x?ht([...x.children])+22:0)>H||bx&&bx.scrollWidth>bx.clientWidth||ws.some(wdBrk));n++){z*=.94;c.style.setProperty('--cfz',z.toFixed(3))}}}
 /* what kind of saying it is stands on the card */
 const DYN={d:'Deyim',k:'Kalıp',a:'Atasözü'},phDyT=k=>DYN[PHD.get(k)]?`<span class="dyt">${DYN[PHD.get(k)]}</span>`:'';
 function pvCardHTML(k,rev,mode){const x=PVB[k],R=stampR(mode);
@@ -5146,7 +5156,7 @@ function swTop(){const i=G.ids[G.ci],pk=x=>isPv(x)?null:x<0?-1-x:G.kind==='p'?x:
 /* the next card lies finished under the open one: written and measured before it is needed */
 let SWP=0;
 function swNext(){const e=$('#stage>.back1'),i=G&&G.ids&&G.ids[G.ci+1];if(!e||i==null||e.dataset.i===String(i))return e;e.dataset.i=i;e.inert=true;cardFit(e,i,false);return e}
-function reveal(){if(!G)return;G.rev=!G.rev;const c=$('#topc');if(c){for(const e of $$('.tr,.ext',c))e.classList.toggle('hd9',!G.rev);for(const e of $$('.hint',c))e.classList.toggle('hd9',G.rev)}}
+function reveal(){if(!G)return;G.rev=!G.rev;const c=$('#topc');if(c){for(const e of $$('.tr,.ext,.ckt,.ckh',c))e.classList.toggle('hd9',!G.rev);for(const e of $$('.hint',c))e.classList.toggle('hd9',G.rev)}}
 function swipe(dir){const g=G;if(!g||g.busy||g.over||g.ci>=g.ids.length||!(g.mode==='review'||g.phase==='cards'))return;const c=$('#topc'),i=G.ids[G.ci],end=g.ci+1>=g.ids.length;if(end)G.busy=1;
  if(G.mode==='review')rvSwipe(i,dir>0);
  else if(isPv(i)){const n=PVB[pvI(i)][0];if(dir>0){pvKn()[n]=1;delete S.pvq[n]}else S.pvq[n]=[0,0];touch()}
@@ -10889,7 +10899,7 @@ async function preAll(){const nap=ms=>new Promise(r=>setTimeout(r,ms)),nc=naviga
   /* the listener is large: with it on the phone the first speaking exercise starts at once */await nap(1500);if(PWA&&DICT&&DICT.warm&&!(navigator.deviceMemory<=2))DICT.warm().catch(()=>{})}catch(e){}}
 async function start(data){
  S=loadLocal();if(data&&data.S&&data.S.v===2&&((data.S.stars||0)>=(S.stars||0)&&(data.S.lx||0)>=(S.lx||0)))S=norm(data.S);applySet();
- const pv=pvLoad().catch(()=>{});let d;for(let n=0;!d;n++)try{d=await loadWords()}catch(e){if(n<2){await new Promise(r=>setTimeout(r,1200*(n+1)));continue}
+ const pv=pvLoad().catch(()=>{});ckLoad();let d;for(let n=0;!d;n++)try{d=await loadWords()}catch(e){if(n<2){await new Promise(r=>setTimeout(r,1200*(n+1)));continue}
   const t=$('#bootTxt'),bx=$('#boot');if(bx)bx.classList.add('err');if(t)t.innerHTML='İnternet bağlantısı yok gibi görünüyor.<br><button class="btn pri" id="bootRe" style="margin-top:14px">Yeniden dene</button>';
   await new Promise(r=>{const b=$('#bootRe');if(b)b.onclick=r;addEventListener('online',r,{once:true})});if(bx)bx.classList.remove('err');if(t)t.innerHTML='&nbsp;';n=-1}
  W=d.w;OM=d.om||[];WD={ord:d.ord,ord0:d.ord0,ord73:d.ord73,ol:d.ol,new:d.new};if(d.pv)PVB=d.pv;
