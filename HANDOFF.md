@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v129`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v130`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -40,6 +40,7 @@
 - Yapıldı, yayında (önbellek v122): kart açılınca kaymıyor, İngilizce kelime büyüdü, saat alanı `#ust` ile boyanıyor.
 - Yapıldı, yayında (önbellek v123): ana sayfadaki ders kartı tek ve sabit, yalnız yazılar kayıyor.
 - Yapıldı, yayında (önbellek v125): Harf Karmaşası’nda sorudaki “Dinle” tuşu yok (İngilizcesi cevaptan sonraki hoparlörde kalır), harflere kelimede olmayan 3 harf eklenir (`anaX`, `anaC`).
+- Yapıldı, yayında (önbellek v130): 9662 kelimenin resimleri tarandı; 184 kelimeye 162 yeni çizim bağlandı (`img/kr1` ve `img/kk1` 194–198, `KRT`): anlamına uymayan ya da içinde içki, haç, kumar, domuz, cadı gibi öğe geçen nötr kelimeler düzeltildi, 28 resimsiz kelime resimlendi. Eski sayfalara dokunulmadı. Konusu doğrudan içki, kumar, uyuşturucu, domuz, başka din ya da Cadılar Bayramı/Noel olan kartlar yerinde duruyor; kaldırılmaları kullanıcı kararını bekliyor.
 - Yapıldı, yayında (önbellek v126): resimsiz 2463 kelimenin 1230’una resim geldi (609 yeni çizim, `img/kr1` ve `img/kk1` 178–193, `KRT`; 216 kelime var olan bir resmi paylaşır). 1233 kelime resimsiz: soyut kelimeler, dil bilgisi kelimeleri, sayılar; onların ders kartı artık cümle kartıdır (aşağıda).
 - Yapıldı, yayında (önbellek v127): cümle kartı. Resimsiz 1233 kelimenin ders ve tekrar kartında resim yerine örnek cümle durur (`ckHTML`, `.ck9`); kart açılınca Türkçesi, kelimenin karşılığı renkli, ve kısa ipucu (`.ckh`) görünür. Veri `ipucu.json`: kelime sırası → [ipucu, Türkçe cümledeki karşılık, yeri]. Yüklenmezse eski kart çıkar. Kelimeye resim eklenince resimli karta döner. İpucu listesi kullanıcıya gönderildi.
 - Yapıldı, yayında (önbellek v128): yarışma odası yenilendi. Kod bir kez girilir, oda kalıcıdır (`tt_grup`; lobi silinmişse aynı kodla yeniden kurulur); her oyun arka planda ayrı odadır, odadaki herkes başlatır. Sorular 10 saniye; herkes işaretleyince ya da süre dolunca cevap, sonra animasyonlu sıralama (yükselen, düşen, kombo); soru sırasında puan görünmez. 12 alıştırma şıklı oynanır, 9’u dil bilgisi konusuyla birleşir (`grup-soru.js`, `KONULU`); should / shouldn’t / must / mustn’t için 20 yeni cümle (`MODAL`). `firestore.rules` değişmedi. Yerel Firebase öykünücüsünde 3 kişiyle denendi; gerçek telefonlarda denenmedi. Rakip bul (düello) eskisi gibi.
