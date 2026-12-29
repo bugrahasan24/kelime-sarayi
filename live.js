@@ -463,10 +463,14 @@ export function createLive({ db, KS, getUser, openLogin }) {
   }
   function paintBoard() { const el = document.getElementById('lsb'); if (el) el.innerHTML = R.room.mode === 'duel' ? vs() : board(3); }
 
+  // Oyun, galibiyet ve kazanma oranı: iki yarış sayfasının üstünde.
+  const stat = () => KS.onc ? KS.onc() : '';
+  const joinRow = () => `<button class="card row onk" data-act="livejoin"><span class="ti t-ok">${KS.ic('link')}</span><span class="grow"><b>Oda kodun var mı?</b><small>Kodu ya da bağlantıyı gir, odaya katıl</small></span>${KS.ic('next')}</button>`;
+
   function renderDuel() {
     const { ic, esc } = KS;
     const hd = t => `<div class="row" style="margin:2px 0 12px;flex-wrap:nowrap"><button class="ib sm" data-act="${M ? 'dlcancel' : 'go'}" data-h="oyunlar/cevrimici" aria-label="Geri">${ic('back')}</button><h1 class="h1" style="margin:0">${t}</h1></div>`;
-    if (!me()) return `${hd('Rakip bul')}<div class="card" style="text-align:center">${KS.mas('cheer', '')}<h2 style="font-size:calc(21px*var(--fz,1));font-weight:900;margin-top:6px">Bire bir yarış</h2>
+    if (!me()) return `${hd('Rakip bul')}${stat()}<div class="card onq" style="text-align:center">${KS.mas('cheer', '')}<h2 style="font-size:calc(21px*var(--fz,1));font-weight:900;margin-top:6px">Bire bir yarış</h2>
 <p class="muted" style="margin:6px 0 14px">Seninle aynı seviyedeki biriyle eşleşmek için önce giriş yap.</p>
 <div class="btns"><button class="btn pri wide" data-act="fbopen">${ic('user')}Giriş yap ya da hesap aç</button></div></div>`;
     if (M) {
@@ -487,7 +491,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
     }
     if (R && R.room) return null; // oyun ve sonuç: ortak görünüm
     const cl = DL || KS.curLevel();
-    return `${hd('Rakip bul')}<div class="card" style="text-align:center">${KS.mas('cheer', '')}<h2 style="font-size:calc(21px*var(--fz,1));font-weight:900;margin-top:6px">Bire bir yarış</h2>
+    return `${hd('Rakip bul')}${stat()}<div class="card onq" style="text-align:center">${KS.mas('cheer', '')}<h2 style="font-size:calc(21px*var(--fz,1));font-weight:900;margin-top:6px">Bire bir yarış</h2>
 <p class="muted" style="margin:6px 0 4px">Çevrimiçi biriyle eşleş. Rakibin seninle aynı seviyede olur; ikiniz de aynı ${DN} şıklı soruyu çözersiniz: kelime, cümle ve dil bilgisi karışık. Her soru için ${DQT / 1000} saniyen var.</p>
 <p class="muted" style="font-size:calc(13.5px*var(--fz,1));font-weight:800;margin:12px 0 8px">Seviye</p>
 <div class="chips" style="justify-content:center;margin:0">${KS.L6.map(l => `<button class="chip" data-act="dllvl" data-v="${l}" aria-pressed="${l === cl}">${l}</button>`).join('')}</div>
@@ -498,16 +502,16 @@ export function createLive({ db, KS, getUser, openLogin }) {
   function render() {
     const { ic, esc } = KS;
     if (KS.CUR === 'duel') { const d = renderDuel(); if (d != null) return d; }
-    if (!me()) return `${head('Yarışma odası')}<div class="card" style="text-align:center">${KS.mas('cheer', '')}<h2 style="font-size:calc(21px*var(--fz,1));font-weight:900;margin-top:6px">Arkadaşlarınla yarış</h2>
+    if (!me()) return `${head('Yarışma odası')}${stat()}<div class="card onq" style="text-align:center">${KS.mas('cheer', '')}<h2 style="font-size:calc(21px*var(--fz,1));font-weight:900;margin-top:6px">Arkadaşlarınla yarış</h2>
 <p class="muted" style="margin:6px 0 14px">Yarışmak için önce giriş yap. Hesabın yoksa birkaç saniyede açabilirsin.</p>
-<div class="btns"><button class="btn pri wide" data-act="fbopen">${ic('user')}Giriş yap ya da hesap aç</button></div></div>`;
+<div class="btns"><button class="btn pri wide" data-act="fbopen">${ic('user')}Giriş yap ya da hesap aç</button></div></div>${joinRow()}`;
 
     if (!R) {
       const cl = C.lvl || gLv(), chip = (act, v, on, txt) => `<button class="chip"${act === 'lvtopic' ? ' style="height:auto;min-height:34px;padding:6px 13px;white-space:normal;text-align:left"' : ''} data-act="${act}" data-v="${v}" aria-pressed="${on}">${txt}</button>`;
       const lab = t => `<p class="muted" style="font-size:calc(13.5px*var(--fz,1));font-weight:800;margin:12px 0 8px">${t}</p>`;
       const tps = C.mode === 'gramer' ? KS.GR().filter(t => t.lv === cl) : [];
       const mins = Math.round(C.n * QTS[C.mode] / 2 / 60000) || 1;
-      return `${head('Yarışma odası')}<div class="card" style="text-align:center">${KS.mas('cheer', '')}<h2 style="font-size:calc(21px*var(--fz,1));font-weight:900;margin-top:6px">Arkadaşlarınla yarış</h2>
+      return `${head('Yarışma odası')}${stat()}<div class="card onq" style="text-align:center">${KS.mas('cheer', '')}<h2 style="font-size:calc(21px*var(--fz,1));font-weight:900;margin-top:6px">Arkadaşlarınla yarış</h2>
 <p class="muted" style="margin:6px 0 4px">Oda kur, bağlantıyı paylaş; 10 kişiye kadar aynı anda aynı soruları çözün. Doğru ve hızlı cevaplayan öne geçer.</p>
 ${lab('Oyun türü')}<div class="chips" style="justify-content:center;margin:0">${MODES.map(([k, n]) => chip('lvmode', k, k === C.mode, n)).join('')}</div>
 ${lab('Seviye')}<div class="chips" style="justify-content:center;margin:0">${KS.L6.map(l => chip('lvlvl', l, l === cl, l)).join('')}</div>
@@ -516,7 +520,7 @@ ${tps.length ? '' : '<p class="muted" style="font-size:calc(13px*var(--fz,1));ma
 ${C.topic ? '<p class="muted" style="font-size:calc(13px*var(--fz,1));margin:6px 0 0">Önce seçtiğin konunun soruları gelir, sonra aynı seviyedeki diğer konulardan devam eder.</p>' : ''}` : ''}
 ${lab('Soru sayısı')}<div class="chips" style="justify-content:center;margin:0">${NS.map(n => chip('lvn', n, n === C.n, n + ' soru')).join('')}</div>
 <p class="muted" style="font-size:calc(13px*var(--fz,1));margin:8px 0 14px">Soru başına ${QTS[C.mode] / 1000} saniye · yaklaşık ${mins}–${mins * 2} dakika</p>
-<div class="btns"><button class="btn pri wide" data-act="livenew" ${C.mode === 'gramer' && !tps.length ? 'disabled' : ''}>${ic('trophy')}Oda kur</button><button class="btn wide" data-act="livejoin">${ic('link')}Kodla ya da bağlantıyla katıl</button></div></div>`;
+<div class="btns"><button class="btn pri wide" data-act="livenew" ${C.mode === 'gramer' && !tps.length ? 'disabled' : ''}>${ic('trophy')}Oda kur</button></div></div>${joinRow()}`;
     }
 
     const r = R.room;
