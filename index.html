@@ -2136,6 +2136,7 @@ p.hcl.ok{display:flex;justify-content:center;align-items:center;gap:6px;color:va
 .pseg button{padding-left:4px;padding-right:4px}.pvk{color:var(--ok);flex:none;display:grid}.pvk .i{width:19px;height:19px}
 .pvs{text-align:center;display:grid;justify-items:center;gap:8px}.pvs h2{font-size:calc(27px*var(--fz,1));font-weight:900}.pvs .pvm{font-size:calc(18px*var(--fz,1));font-weight:800;color:var(--co)}.pvs .exb{width:100%;text-align:center}.pvs .exb b{color:var(--co)}.pvs>.muted{font-size:calc(14px*var(--fz,1));margin-top:4px}
 .k-say .roh{font-weight:900;font-size:calc(14px*var(--fz,1));color:var(--mut)}
+.k-say.shw .kw:not(.on){opacity:.62}.k-say.hid:not(.rol) .kw:not(.on){color:transparent;background:var(--line);border-radius:7px;opacity:1;pointer-events:none;transition:color .25s .4s,background .25s .4s}.k-say.hid:not(.rol) .sayt .q-sub{visibility:hidden}
 .rol.hid .kw:not(.on):not(.ms){color:transparent;background:var(--line);border-radius:7px;opacity:1}
 .rol .hints{gap:7px}
 @media (max-width:360px){.rol .hints .chip{font-size:calc(12.5px*var(--fz,1));padding:0 10px}.rol .hints .chip .i{display:none}}
@@ -2860,7 +2861,7 @@ const GAMES=[
  {id:'es',n:'Eş Bul',d:'60 saniyede kaç eş bulursun?',ic:'link',sp:'match',t:'t-co'},
  {id:'yildirim',n:'Yıldırım',d:'Hızlı karar ver: doğru mu, yanlış mı?',ic:'bolt',sp:'blitz',t:'t-am'},
  {id:'anlamsec',n:'Anlamı Seç',d:'İngilizcesi ya da Türkçesi, doğrusunu bul',ic:'target',k:['en2tr','tr2en'],t:'t-sky'},
- {id:'dinle',n:'Dinleme',d:'Kitaplardan parçalar: dinle, diz ya da yaz',ic:'ear',k:['listen'],mix:1,hm:1,need:'audio',t:'t-sky'},
+ {id:'dinle',n:'Dinleme',d:'Kitaplardan parçalar: dinle, kelimeleri sırala',ic:'ear',k:['listen'],mix:1,hm:1,need:'audio',t:'t-sky'},
  {id:'diz',n:'Duyduğunu Diz',d:'Cümleyi dinle, kelimeleri diz',ic:'ear',ph:1,need:'audio',t:'t-ok'},
  {id:'yaz',n:'Yazma',d:'Türkçesini gör, İngilizcesini yaz',ic:'pen',k:['spell'],t:'t-co'},
  {id:'bosluk',n:'Boşluk Doldurma',d:'Cümleyi tamamla',ic:'quote',k:['sent'],t:'t-am'},
@@ -4943,11 +4944,13 @@ const ORDN=/^(I|Tilo|Kiki|Lumi|Rome)\b|^[A-Z]{2}/;
 const ordTile=(c,k)=>{const x=c.replace(/^[“”"'(…]+|[“”")….,!?:;]+$/g,'')||c;if(k||!/^[A-Z]/.test(x)||ORDN.test(x))return x;const l=x.toLowerCase(),i=IDX.get(l)??IDX.get(l.split("'")[0]);return i!=null&&/^[A-Z]/.test(W[i][0])?x:l};
 /* the first word of every sentence, too */
 const ordTls=ws=>ws.map((w,k)=>ordTile(w,k&&!/[.!?]["”’)]*$/.test(ws[k-1])?k:0));
-function mkOrd(en,tr,extra){en=plain(en).trim();const words=en.split(/\s+/),lb=extra&&extra.lis?ordTls(words):words;let t,n=0;do{t=shuffle(lb.map(c=>({c,u:0})))}while(t.map(x=>x.c).join(' ')===lb.join(' ')&&n++<10);return{kind:'ord',ph:tr?`<p class="q-sent tr">${esc(tr)}</p>`:`<p class="q-sent">${twHTML(en)}</p>`,words,tiles:t,built:[],fb:[en,tr],say:en,...(extra||{})}}
-function ordPick(k){const q=G&&G.q;if(!q||q.done||q.kind!=='ord'||q.tiles[k].u)return;q.tiles[k].u=1;q.built.push(k);sfx('tap');if(q.built.length===q.tiles.length)return ordCheck();rerender()}
+function mkOrd(en,tr,extra){en=plain(en).trim();const words=en.split(/\s+/),lb=extra&&extra.lis?[...ordTls(words),...(extra.x||[])]:words;let t,n=0;do{t=shuffle(lb.map(c=>({c,u:0})))}while(t.map(x=>x.c).join(' ')===lb.join(' ')&&n++<10);return{kind:'ord',ph:tr?`<p class="q-sent tr">${esc(tr)}</p>`:`<p class="q-sent">${twHTML(en)}</p>`,words,tiles:t,built:[],fb:[en,tr],say:en,...(extra||{})}}
+/* how many tiles the sentence has */
+const ordN=q=>q.tiles.length-(q.x?q.x.length:0);
+function ordPick(k){const q=G&&G.q;if(!q||q.done||q.kind!=='ord'||q.tiles[k].u)return;q.tiles[k].u=1;q.built.push(k);sfx('tap');if(q.built.length===ordN(q))return ordCheck();rerender()}
 function ordUnpick(k){const q=G&&G.q;if(!q||q.done||q.kind!=='ord')return;const p=q.built.indexOf(k);if(p<0)return;q.built.splice(p,1);q.tiles[k].u=0;rerender()}
 /* a sentence is judged only when it is complete */
-function ordCheck(){const q=G&&G.q;if(!q||q.done||q.kind!=='ord'||q.built.length<q.tiles.length)return;const got=normS(q.built.map(k=>q.tiles[k].c).join(' '));answer(got===normS(q.words.join(' ')))}
+function ordCheck(){const q=G&&G.q;if(!q||q.done||q.kind!=='ord'||q.built.length<ordN(q))return;const got=normS(q.built.map(k=>q.tiles[k].c).join(' '));answer(got===normS(q.words.join(' ')))}
 const noLis=q=>q.kind==='listen'?makeQ('en2tr',q.i):q.lis?{...q,lis:0}:q,noSpk=q=>q.kind==='say'?makeQ('tr2en',q.i):q;
 function noListen(){S.skip.lis=Date.now()+3600e3;touch();save();swapQs(noLis);toast('Bir saat dinleme sorusu gelmeyecek');rerender()}
 function noSpeak(){micOff();S.skip.spk=Date.now()+3600e3;touch();save();swapQs(noSpk);toast('Bir saat konuşma sorusu gelmeyecek');rerender()}
@@ -7397,29 +7400,32 @@ function initSay(){const list=G.pg.slice(0,G.n).map(k=>{if(GSE9[G.qk+'g'])GSE9[G
  G.s={list,k:0,heard:'',res:null,lit:new Set(),ph:'r',rd:-1};G.pm=[];G.n=list.length;list.slice(0,2).forEach(sayPre)}
 const sayPre=i=>{if(i!=null)isDl(i)?[...rolPre(dlI(i)),dlI(i)].forEach(dlPre):isPg(i)?PGS[pgI(i)].ph!=null?spPre('p',PGS[pgI(i)].ph):useRec()&&BML&&spClip('b',pgI(i)):isPh(i)?spPre('p',phI(i)):spPre('w',i)};
 /* ----- the words on the screen ----- */
-function kaHTML(i){const s=G.s,t=sayT(i),ws=sayWs(t),g=isPg(i)?twAt(t):null,on=s.res?null:s.kr||s.lit,h=ws.map((w,k)=>`<span class="kw${!on||on.has(k)?' on':s.res===false?' ms':''}${g&&g[k]?' tw':''}"${g?g[k]:''}>${esc(w)}</span>`).join(' ');
+function kaHTML(i){const s=G.s,t=sayT(i),ws=sayWs(t),g=isPg(i)?twAt(t):null,on=kaOn(s),h=ws.map((w,k)=>`<span class="kw${!on||on.has(k)?' on':s.res===false?' ms':''}${g&&g[k]?' tw':''}"${g?g[k]:''}>${esc(w)}</span>`).join(' ');
  return isPh(i)?`<p class="q-sent kar${g?ws.length<30?' pg kis':' pg':''}">${h}</p>`:`<h2 class="q-word kar" style="font-size:${fitF(t,46)}px">${h}</h2>`}
-function kaPaint(){const s=G&&G.s;if(!s)return;const on=s.res?null:s.kr||s.lit;$$('.kar .kw').forEach((e,k)=>e.classList.toggle('on',!on||on.has(k)))}
+function kaPaint(){const s=G&&G.s;if(!s)return;const on=kaOn(s);$$('.kar .kw').forEach((e,k)=>e.classList.toggle('on',!on||on.has(k)));if(!G.sc){const q=$('.k-say'),b=$('[data-act="saysh"]');if(q){q.classList.toggle('hid',sayHd(s));q.classList.toggle('shw',!!s.sh&&s.ph==='s')}if(b)b.textContent=s.sh?'Gizle':'Göster'}}
+/* Konuşma: once the sentence has been read (hr) it is hidden while the learner says it; words that were heard come out again. "Göster" (sh) keeps it open without a sound, "Dinle" reads it again and hides it again */
+const kaOn=s=>s.res||!DICT&&s.sh&&s.ph==='s'?null:s.kr||s.lit,sayHd=s=>!G.sc&&!!s.hr&&!s.sh&&s.res==null&&s.ph==='s';
+function sayShow(){const s=G&&G.s;if(!s||G.sc||s.res!=null)return;s.sh=s.sh?0:1;sfx('tap');wpClose();kaPaint()}
 /* ----- the app reads ----- */
 let KRD=null,SPC=null;
 function sayRead(){const s=G&&G.s;if(!s||s.res!=null||G.over||QT)return;kaStop();const i=s.list[s.k];
  /* the recording stays open but nobody listens while the app is speaking */
  if(DICT&&DICT.pause&&micKeep()){MIC=null;DICT.pause()}
  const q=isDl(i)?rolPre(dlI(i)):null;if(q&&!q.length)return sayTurn();
- s.ph='r';s.kr=q?null:new Set();KRD={s,k:s.k,q,ts:q?[]:kaTs(i),on:0,t0:Date.now(),iv:setInterval(kaTick,40)};kaPaint();sayStat();q?dlSay(q.shift()):isPg(i)?speakG9(pgI(i)):isPh(i)?speakP(phI(i)):speakW(i)}
+ s.ph='r';s.sh=0;s.kr=q?null:new Set();KRD={s,k:s.k,q,ts:q?[]:kaTs(i),on:0,t0:Date.now(),iv:setInterval(kaTick,40)};kaPaint();sayStat();q?dlSay(q.shift()):isPg(i)?speakG9(pgI(i)):isPh(i)?speakP(phI(i)):speakW(i)}
 function kaStop(){if(KRD){clearInterval(KRD.iv);clearTimeout(KRD.tm);KRD=null}}
 function kaTick(){const a=KRD,s=a&&a.s;if(!a)return;if(!G||G.s!==s||s.k!==a.k||s.res!=null)return kaStop();
  const t=SPC&&SPC.tok===spTok?SPC.t():a.on?(Date.now()-a.on)/1000:-1;let ch=0;a.ts.forEach((x,k)=>{if(t>=x-.04&&!s.kr.has(k)){s.kr.add(k);ch=1}});if(ch)kaPaint();
  /* no sound has come, or its end was missed */
  const pg=G&&isPg(a.s.list[a.k]);if(a.on?Date.now()-a.on>(pg?6e4:15000):Date.now()-a.t0>(pg?14000:9000))kaEnd()}
 /* spkFx tells when the voice starts and ends */
-function kaFx(on){if(!KRD||KRD.tm)return;if(on){if(!KRD.on)KRD.on=Date.now()}else if(KRD.on)kaEnd()}
+function kaFx(on){if(!KRD||KRD.tm)return;if(on){if(!KRD.on){KRD.on=Date.now();KRD.s.hr=1}}else if(KRD.on)kaEnd()}
 function kaEnd(){const a=KRD;if(!a||a.tm)return;clearInterval(a.iv);if(!a.q)a.ts.forEach((x,k)=>a.s.kr.add(k));if(G&&G.s===a.s)kaPaint();a.tm=setTimeout(()=>{if(KRD!==a)return;/* the next line of the scenario */if(a.q&&a.q.length){KRD={...a,on:0,tm:0,t0:Date.now(),iv:setInterval(kaTick,40)};return dlSay(KRD.q.shift())}KRD=null;sayTurn()},a.q&&a.q.length?300:110)}
 /* ----- the learner's turn ----- */
 function sayTurn(){const s=G&&G.s;if(!s||s.res!=null||G.over||QT)return;s.ph='s';s.kr=null;if(isDl(s.list[s.k]))chShow(dlI(s.list[s.k]));
  /* no microphone here: the words show the pace and the learner says them along */
- if(!DICT){const a=kaTs(s.list[s.k]),k=s.k;s.kr=new Set();kaPaint();sayStat();a.forEach((x,q)=>setTimeout(()=>{if(G&&G.s===s&&s.k===k&&s.ph==='s'&&s.kr){s.kr.add(q);kaPaint()}},700+x*1250));return}
- kaPaint();sayStat();if(HF)autoMic()}
+ if(!DICT&&!s.hr){const a=kaTs(s.list[s.k]),k=s.k;s.kr=new Set();kaPaint();sayStat();a.forEach((x,q)=>setTimeout(()=>{if(G&&G.s===s&&s.k===k&&s.ph==='s'&&s.kr){s.kr.add(q);kaPaint()}},700+x*1250));return}
+ kaPaint();sayStat();if(DICT&&HF)autoMic()}
 const sayStTx=i=>{const s=G.s;return s.res!=null?'\u00a0':s.ph==='r'?isDl(i)?'Tilo konuşuyor':'Dinle':DICT?micSt(i):'Şimdi sen sesli söyle'};
 function sayStat(){const e=$('#micst'),s=G&&G.s;if(e&&s)e.textContent=sayStTx(s.list[s.k])}
 /* a new item: it is read once by itself, unless automatic reading is off */
@@ -7443,7 +7449,7 @@ function sayHeard(text,fin,r){const s=G.s,i=s.list[s.k],ws=sayWs(sayT(i));for(co
  if(!fin)return;
  /* a paragraph can be said sentence by sentence: a try that brought new words does not count */
  const nw=isPg(i)&&s.lit.size>(s.lt||0);s.lt=s.lit.size;if(nw&&DICT.ear){s.heard='Güzel, devam et';const h=$('#heard');if(h)h.textContent=s.heard;return micStart(i,20)}
- if((s.tr=(s.tr||0)+1)<SAYT){buzz(15);s.heard=s.lit.size?'Soluk kalan kelimeleri bir daha söyle':'Tam duyamadım, bir daha söyle';const h=$('#heard');if(h){h.textContent=s.heard;h.classList.remove('hagn');void h.offsetWidth;h.classList.add('hagn')}if(DICT.ear)micStart(i,60);return}
+ if((s.tr=(s.tr||0)+1)<SAYT){buzz(15);s.heard=s.lit.size?sayHd(s)?'Boş kalan kelimeleri bir daha söyle':'Soluk kalan kelimeleri bir daha söyle':'Tam duyamadım, bir daha söyle';const h=$('#heard');if(h){h.textContent=s.heard;h.classList.remove('hagn');void h.offsetWidth;h.classList.add('hagn')}if(DICT.ear)micStart(i,60);return}
  MIC.done=true;MIC.on=false;if(!micKeep())DICT.stop().catch(()=>{});evalSay('',false)}
 function sayMatch(text,word){const t=String(text||'').toLowerCase(),target=clean(word);if(clean(t).includes(target))return true;return t.split(/[^a-z']+/).some(tok=>tok&&lev(clean(tok),target)<=(target.length>6?2:1))}
 function evalSay(text,ok){const s=G&&G.s;if(!s||s.res!=null)return;const i=s.list[s.k],p=isPh(i);if(ok==null)ok=sayMatch(text,sayT(i));s.res=ok;meEnd();s.kr=null;s.heard=p?'':text;PT=Date.now();if(MIC){MIC.done=true;MIC.on=false}tally(ok);
@@ -7453,14 +7459,14 @@ function evalSay(text,ok){const s=G&&G.s;if(!s||s.res!=null)return;const i=s.lis
  activity();sayDraw();const k=s.k,nx=()=>{if(G&&G.s===s&&s.k===k&&s.res!=null)sayNext()};
  if(ok)gNext(nx,SAYNX);else{clearTimeout(G.tm);if(!isPg(i))setTimeout(()=>{if(G&&G.s===s&&s.k===k&&hasAudio()&&!QT)isDl(i)?speakD(dlI(i)):p?speakP(phI(i)):speakW(i)},250);if(HF)gNext(nx,p?4200:3000)}}
 function sayNext(){const s=G&&G.s;if(!s)return;clearTimeout(G.tm);G.tf=null;kaStop();stopSpeak();if(!DICT&&s.res==null)G.dn=(G.dn||0)+1;if(HF&&micKeep()){MIC=null;if(DICT.pause)DICT.pause()}else micOff();
- s.k++;s.tr=0;s.lt=0;wpClose();s.heard='';s.res=null;s.lit=new Set();s.kr=null;s.ph='r';if(s.k>=s.list.length)return G.sc?rolLast():endGame();sayPre(s.list[s.k+1]);sayPre(s.list[s.k+2]);sayDraw();if(G.sc)sayGo()}
+ s.k++;s.tr=0;s.lt=0;s.hr=0;s.sh=0;wpClose();s.heard='';s.res=null;s.lit=new Set();s.kr=null;s.ph='r';if(s.k>=s.list.length)return G.sc?rolLast():endGame();sayPre(s.list[s.k+1]);sayPre(s.list[s.k+2]);sayDraw();if(G.sc)sayGo()}
 /* ----- the page -----
    The card fills the screen and has the same size for every word, sentence, paragraph and scenario; microphone and buttons stay in their place at its foot.
    Only the text above them (.sayt) differs: a long one is written smaller, and what still does not fit can be scrolled */
 function sayFit(){const t=$('.sayt');if(!t)return;/* a chat stays at its last line */if(t.closest('.rol'))return void(t.scrollTop=t.scrollHeight);for(const z of[1,.93,.86,.8,.74]){t.style.setProperty('--sf',z);if(t.scrollHeight<=t.clientHeight+1)break}}
 addEventListener('resize',()=>requestAnimationFrame(sayFit));if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>sayFit());
 function sayHTML(){if(G.sc)return rolHTML();const s=G.s,i=s.list[s.k],g=isPg(i)?PGS[pgI(i)]:null,p=g?[g.t]:isPh(i)?PH.p[phI(i)]:null,w=p?null:W[i],on=!!(MIC&&(MIC.on||MIC.wait)&&MIC.i===i),self=!DICT;
- return `${gHead(`${s.k+1}/${s.list.length}`,barF(s.k+(s.res!=null?1:0),s.list.length))}<div class="qz k-say${g?' pg':''}"><div class="qp">${g?`<p class="roh">${esc(g.ph!=null?'Günlük cümle':(bookOf(g.b)||{}).t||'')}</p>`:''}<div class="sayt"><div>${kaHTML(i)}<p class="q-sub">${g?(S.ui.tw||0)<3?'Anlamı için kelimeye dokun':'':p?esc(p[1]):`${w[5]?oknHTML(w[5])+' · ':''}${esc(w[1])}`}</p></div></div>${self?`${lsSay('data-act="sayrd"')}`:micBig(i,on)}<p class="q-sub" id="micst">${sayStTx(i)}</p>${self?'':`<p class="heard" id="heard">${esc(s.heard)}</p><div class="row hints${s.res==null?'':' gho'}">${hasAudio()?`<button class="chip" data-act="sayrd">${ic('sound')}Dinle</button>`:''}<button class="chip" data-act="snext">Geç</button></div>`}</div>${self?`<div class="btns"><button class="btn pri wide" data-act="snext">Devam</button></div>`:''}</div>${s.res!=null?sfb(s.res,i):''}`}
+ return `${gHead(`${s.k+1}/${s.list.length}`,barF(s.k+(s.res!=null?1:0),s.list.length))}<div class="qz k-say${g?' pg':''}${sayHd(s)?' hid':s.sh&&s.ph==='s'?' shw':''}"><div class="qp">${g?`<p class="roh">${esc(g.ph!=null?'Günlük cümle':(bookOf(g.b)||{}).t||'')}</p>`:''}<div class="sayt"><div>${kaHTML(i)}<p class="q-sub">${g?(S.ui.tw||0)<3?'Anlamı için kelimeye dokun':'':p?esc(p[1]):`${w[5]?oknHTML(w[5])+' · ':''}${esc(w[1])}`}</p></div></div>${self?`${lsSay('data-act="sayrd"')}`:micBig(i,on)}<p class="q-sub" id="micst">${sayStTx(i)}</p>${self?'':`<p class="heard" id="heard">${esc(s.heard)}</p>`}<div class="row hints${s.res==null?'':' gho'}">${hasAudio()&&!self?`<button class="chip" data-act="sayrd">${ic('sound')}Dinle</button>`:''}<button class="chip" data-act="saysh">${s.sh?'Gizle':'Göster'}</button></div></div>${self?`<div class="btns"><button class="btn pri wide" data-act="snext">Devam</button></div>`:''}</div>${s.res!=null?sfb(s.res,i):''}`}
 const SAYNX=420;/* a right answer: on to the next one at once */
 const sfb=(ok,i)=>ok?sfb0(ok,i):sfb0(ok,i).replace(/(<button[^>]*data-act="snext")/,(m)=>meBtn(G.s.k)+m);
 const sfb0=(ok,i)=>{if(isPg(i)){const ws=sayWs(sayT(i)),m=ok?[]:sayMs(G.s,i);return fbP(ok,ok?'Doğru!':'Biraz daha',ok?`<small>${G.s.lit.size} / ${ws.length} kelimeyi duydum</small>`:m.length===ws.length?`<small class="me">Seni duyamadım. Cümle cümle de söyleyebilirsin.</small>`:`<p><b>${m.slice(0,8).map(k=>esc(ws[k].replace(/[^A-Za-z'’-]/g,''))).join(', ')}${m.length>8?'…':''}</b></p><small class="me">Bu kelimeleri duyamadım</small>`,'snext','')}
@@ -7471,7 +7477,7 @@ const sfb0=(ok,i)=>{if(isPg(i)){const ws=sayWs(sayT(i)),m=ok?[]:sayMs(G.s,i);ret
    s = words that are not among the words of the app, x = [set phrase, words around it (~ = the phrase), its meaning there or '' = not this phrase].
    Out of it PGS: {l: level, b: book, p: paragraph, u: number of words in the paragraph before it, n: words, t: text, c: sentences, sp: for speaking, ls: for listening},
    an everyday sentence has ph: its number in PH instead of a book. An item of a round is -100000 minus its number in PGS */
-const isPg=i=>i<=-1e5&&i>-2e6,pgI=i=>-1e5-i,PGL={A1:12,A2:14,B1:16,B2:18,C1:20,C2:23},PGW={A1:9,A2:10,B1:12,B2:13,C1:14,C2:16},PGH={A1:[4,9],A2:[5,11],B1:[6,13],B2:[7,15],C1:[7,18],C2:[7,20]};
+const isPg=i=>i<=-1e5&&i>-2e6,pgI=i=>-1e5-i,PGL={A1:12,A2:14,B1:16,B2:18,C1:20,C2:23},PGH={A1:[4,9],A2:[5,11],B1:[6,13],B2:[7,15],C1:[7,18],C2:[7,20]};
 /* how many passages a round has */
 
 let PGS=null,PGP=null;
@@ -7488,7 +7494,7 @@ const pgPool=(l,k)=>PGS.map((x,i)=>i).filter(i=>PGS[i].l===l&&PGS[i][k]);
 /* a round of Konuşma: every third item is an everyday sentence, the others come out of the books; two or three sentences are more frequent than one */
 function pgRnd(l,n,qk){const P=pgPool(l,'sp'),q=(f,x)=>gQue(qk+x,P.filter(k=>f(PGS[k]))),h=q(x=>x.ph!=null,'h'),m=q(x=>x.ph==null&&x.c>1,'g'),e=q(x=>x.ph==null&&x.c<2,'g'),o=[];
  for(let i=0;o.length<Math.min(n,P.length)&&i<99;i++){const a=i%3===1?h:i%3===2&&rnd(2)?e:m,k=(a.length?a:m.length?m:e.length?e:h).shift();if(k!=null)o.push(k)}return o}
-/* starts the exercise on one level: 'soyle' = say it, 'dinle' = put the words in order or write what was heard */
+/* starts the exercise on one level: 'soyle' = say it, 'dinle' = put the words that were heard in order */
 function startPc(id,l){const g=GAMES.find(x=>x.id===id);if(need('g:'+id))return proSheet('oyun');if(!lvUnlocked(l))return lockSheet(l);if(!needOK(g))return void toast('Bu alıştırma için ses gerekiyor');
  const at=CUR,ld=[loadPar()];if(useRec())ld.push(loadPgA());
  Promise.all(ld).then(()=>{if(CUR!==at)return;const say=id==='soyle',lim=exN(),qk=id+'|'+l,a=say?pgRnd(l,lim,qk):gQue(qk+'g',pgPool(l,'ls'));if(!a.length)return;stopSpeak();
@@ -7496,9 +7502,10 @@ function startPc(id,l){const g=GAMES.find(x=>x.id===id);if(need('g:'+id))return 
   if(say){initSay();if(DICT&&DICT.warm)DICT.warm().catch(()=>{})}else nextQ();go('oyun')}).catch(()=>toast('Alıştırma yüklenemedi, interneti kontrol et'))}
 /* on the last page: the passages that did not work out */
 const pgMis=()=>{const l=[...new Set(G.pgm||[])].slice(0,3);return l.length?`<div class="rw">${l.map(k=>`<div class="prw"><div class="tx"><b>${twHTML(PGS[k].t)}</b></div><button class="ib sm" data-act="saypg" data-i="${k}" aria-label="Dinle">${ic('sound')}</button></div>`).join('')}</div>`:''};
-/* the next listening question: tiles and writing take turns, a long passage is never written */
-function lisMk(){const n=G.qn=(G.qn??-1)+1,wr=(n+(G.w0??(G.w0=rnd(2))))%2===1,mx=PGW[G.src],f=G.pg.filter(k=>!G.up.has(k)),k=(wr?f.find(k=>PGS[k].n<=mx):f.find(k=>PGS[k].n>mx)??f[0])??f[0]??G.pg[rnd(G.pg.length)],x=PGS[k];G.up.add(k);GSE9[G.qk+'g'].add(k);
- return wr&&x.n<=mx+3?{kind:'dik',lis:1,pg:k,say:x.t}:mkOrd(x.t,'',{lis:1,pg:k})}
+/* the next listening question: always tiles, two of them are not in the sentence (x). Nothing that sounds like another word is taken for these */
+const LISH=/^(to|too|two|there|their|its|it's|your|you're|for|four|by|buy|bye|no|know|new|knew|here|hear|our|hour|are|one|won|right|write|see|sea|son|sun|i|a|an|the|and|in|on|of|at)$/;
+function lisX(x,l){const own=new Set(normS(x.t).split(' ')),o=[];for(let n=0;o.length<2&&n<400;n++){const y=PGS[rnd(PGS.length)];if(y.l!==l)continue;const ws=ordTls(y.t.trim().split(/\s+/)),w=ws[rnd(ws.length)],k=normS(w);if(/^[a-z]{2,10}$/.test(w)&&!LISH.test(k)&&!own.has(k)&&!own.has(k+'s')&&!own.has(k.replace(/s$/,''))&&!o.includes(w))o.push(w)}return o}
+function lisMk(){const f=G.pg.filter(k=>!G.up.has(k)),k=f[0]??G.pg[rnd(G.pg.length)],x=PGS[k];G.up.add(k);GSE9[G.qk+'g'].add(k);return mkOrd(x.t,'',{lis:1,pg:k,x:lisX(x,G.src)})}
 /* where it stands in the recording of the book: {nm: file, w: start of every word, a, z: from, to} in seconds */
 function pgAt(k){const x=PGS&&PGS[k],M=x&&x.b&&pgBM(x.b),ch=M&&M[0].map[x.b];if(!ch)return null;const c=ch.findIndex(([a,z])=>x.p>=a&&x.p<z);if(c<0)return null;const nm=x.b+'-'+c,d=M[1][nm],b=bookOf(x.b);if(!d||!b)return null;
  let o=0,all=0;for(let p=ch[c][0];p<ch[c][1];p++){const n=pgN(b.p[p]);if(p<x.p)o+=n;all+=n}
@@ -7531,7 +7538,7 @@ function chHere(c,lo,at){const x=CTT[c],a=at[0],z=at[at.length-1],s=lo.slice(Mat
 const twAt=t=>txWs(t).map(x=>x.c>=0?` data-g="${x.g}" data-c="${x.c}"`:x.i>=0?` data-g="${x.g}" data-i="${x.i}"`:'');
 /* a text whose words can be touched; hit = numbers of the words that were written correctly, the others are underlined */
 const twHTML=(t,hit)=>{const a=twAt(t);return`<span class="twt">${sayWs(t).map((w,k)=>{const h=hit&&!hit.has(k)?`<u class="dms">${esc(w)}</u>`:esc(w);return a[k]?`<span class="tw"${a[k]}>${h}</span>`:h}).join(' ')}</span>`};
-function twTap(w){/* the app is still reading: it stops, and it is the learner's turn */if(G&&G.s&&G.s.ph==='r'&&G.s.res==null&&w.closest('.kar')){stopSpeak();sayTurn()}
+function twTap(w){/* the app is still reading: it stops, and it is the learner's turn */if(G&&G.s&&G.s.ph==='r'&&G.s.res==null&&w.closest('.kar')){if(!G.sc)G.s.sh=1;stopSpeak();sayTurn()}
  const u=w.closest('.twt,#rdt>p')||w.parentNode,g=$$(`[data-g="${w.dataset.g}"]`,u),c=w.dataset.c;S.ui.tw=(S.ui.tw||0)+1;saveLocal();if(c==null)return wpOpen(w);
  if(WP&&WP.w&&g.includes(WP.w)){wpClose();return}const x=CTT[c];if(x[3]>=0)w.dataset.i=x[3];wpOpen(w,x[3]>=0?null:x);if(WP&&WP.w===w){WP.g=g;g.forEach(e=>e.classList.add('sel'))}}
 
@@ -10864,7 +10871,7 @@ const ACT={
  ans:b=>answerMC(+b.dataset.j),nextq:()=>nextQ(),spell:()=>checkSpell(),hint:b=>{const q=G&&G.q;if(!q||q.done)return;const s0=$('#spell'),fo=s0&&document.activeElement===s0;q.typed=(s0||{}).value||'';q.hint|=+b.dataset.h;rerender();if(fo){const s=$('#spell');if(s){s.focus();try{s.setSelectionRange(s.value.length,s.value.length)}catch(e){}}}},
  why:()=>whySheet(),pr:b=>prTap(b.dataset.s,+b.dataset.k),yn:()=>startYn(),
  lt:b=>anaPick(+b.dataset.k),unlt:b=>anaUndo(+b.dataset.k),anaclr:()=>anaClear(),
- mL:b=>matchPick('mL',+b.dataset.k),mR:b=>matchPick('mR',+b.dataset.k),bY:()=>blitzAns(true),bN:()=>blitzAns(false),snext:()=>sayNext(),sayrd:b=>{SPB=b;sayRead()},meall:()=>meAll(),sayme:b=>mePlay(+b.dataset.k),olctog:()=>{S.set.olc=S.set.olc===0?1:0;touch();save();sfx('tap');const y=scTop();refreshView();scGo(y)},qslow:()=>qSlow(),
+ mL:b=>matchPick('mL',+b.dataset.k),mR:b=>matchPick('mR',+b.dataset.k),bY:()=>blitzAns(true),bN:()=>blitzAns(false),snext:()=>sayNext(),saysh:()=>sayShow(),sayrd:b=>{SPB=b;sayRead()},meall:()=>meAll(),sayme:b=>mePlay(+b.dataset.k),olctog:()=>{S.set.olc=S.set.olc===0?1:0;touch();save();sfx('tap');const y=scTop();refreshView();scGo(y)},qslow:()=>qSlow(),
  snhome:()=>go('sinavlar/'),snpe:()=>snPe(),snpg:b=>snPg(+b.dataset.j),snpx:b=>{snPeKeep();SNE.x=b.dataset.v;snPeDraw()},snpf:b=>{snPeKeep();SNE.f=b.dataset.v;snPeDraw()},snps:()=>snPs(),snpq:()=>snPq(),crt:b=>crtSheet(b.dataset.l),crts:()=>crtShare(),
  snt:b=>{if(S.ui.snt===b.dataset.v)return;S.ui.snt=b.dataset.v;touch();save();sfx('tap');refreshView()},snf:b=>{S.ui.snf=b.dataset.v;touch();save();sfx('tap');refreshView()},sncard:b=>snCards(+b.dataset.j),snwt:b=>snWT(+b.dataset.j),sncq:()=>snCQ(),sngo:b=>snStart(b.dataset.t),snx:()=>snMockGo(),
  pvgo:()=>pvRun(dLv('kelime')),pvrp:b=>{const k=+b.dataset.k,n=PVB[k][0];if(S.pvq[n])delete S.pvq[n];else S.pvq[n]=[0,0];touch();save();toast(S.pvq[n]?'Tekrar listene eklendi':'Listeden çıkarıldı');pvOpen(k)},v3:()=>{IVC=null;S.ui.ot='kelime';S.ui.v3=1;S.ui.gsel='';D.q='';D.at={};touch();save();refreshView();scGo(0)},v3p:()=>{IVC=null;S.ui.ot='kelime';S.ui.v3=2;S.ui.gsel='';D.q='';D.at={};touch();save();refreshView();scGo(0)},v3b:()=>{S.ui.v3=0;touch();save();refreshView();scGo(0)},v3k:b=>ivCards(b.dataset.l),v3x:()=>ivClose(),v3n:b=>ivStep(+b.dataset.d),pvop:b=>pvOpen(+b.dataset.k),ozam:b=>ozSav(b.dataset.v),ozgo:()=>ozDay(),ozt:b=>{OZT=b.dataset.v;sfx('tap');refreshView()},ozcd:b=>ozCards(+b.dataset.j),ozwt:b=>ozWT(+b.dataset.j),ozcq:()=>ozCQ(),ozlv:b=>{S.ui.ozl=b.dataset.v;OZN=20;sfx('tap');refreshView()},ozmo:()=>{OZN+=40;const y=scTop();refreshView();scGo(y)},
