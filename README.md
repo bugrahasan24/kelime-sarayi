@@ -1,6 +1,6 @@
 # TiloTalk
 
-Tilki Tilo ile A1 Başlangıç'tan C2 Usta'ya İngilizce: 9.662 kelime ve 4.758 günlük cümle ve deyim (Oxford 3000/5000, CEFR-J ve Kelly listelerine göre doğru seviyelerinde), 48 diyalog, A1–C2 tüm dil bilgisi konuları ve 36 sesli kitap.
+Tilki Tilo ile A1 Başlangıç'tan C2 Usta'ya İngilizce: 9.624 kelime ve 4.758 günlük cümle ve deyim (Oxford 3000/5000, CEFR-J ve Kelly listelerine göre doğru seviyelerinde), 48 diyalog, A1–C2 tüm dil bilgisi konuları ve 36 sesli kitap.
 
 - **İlk açılış:** isim yazılır, bir avatar ya da kendi fotoğrafın seçilir, ardından seviye tespit sınavına girilir ya da en baştan başlanır; sınav sonradan Profil’in altında, seviyelerin hemen altındadır.
 - **Seviye tespit sınavı:** her sorunun sol üstünde seviyesi ve konusu yazar. Çıkan seviyenin altındaki bütün dersler sırasız açılır; kendi seviyesinde dersler sırayla ilerler. Sonuç C1 ya da C2 ise A1–B2 tamamen açılır, çıkan seviye için Pro önerilir.

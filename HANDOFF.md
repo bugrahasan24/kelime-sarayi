@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v131`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v132`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -26,7 +26,7 @@
 - Ders kartı (ana sayfa): bütün seviyeler için tek kart. Manzara ve Tilo sabit (`.hbg9`), kaydırınca yalnız yazılar, sekmeler, ders sayıları ve tuşlar kayar (`.hst9 > .pgv`). “Sade” görünümde zemin rengi seviyeden seviyeye parmakla geçer (`hbMix`).
 - Alıştırmalar (eski adı Oyunlar): soru sayısı 10 ya da 20, Sahip ayarlarından. Dinleme ve Konuşma kapaklı kart. “Tekrar edeceklerim” ve “Yanlışlarım” seviye penceresinde, Karışık’ın altında, bir seviye gibi seçilir (`S.pool` = `tk` / `yn`): kart açılmaz, alıştırmalar o listedeki kelime ve cümleleri sorar, bilinen listeden çıkar (`gmRes`). Eş Bul ve Yıldırım kısa listeyi 12’ye tamamlar. Dinleme ve Konuşma kitap parçasıdır, listeye uymaz. `tk` seçiliyken “Günün oyunu”nun yerinde “Tekrar edilecek kartlar” durur (`tkStrip`: bütün kartlar yan yana kayar; “Hatırladım” kartı listeden çıkarır), `yn` seçiliyken “Yanlışlarım” (`ynBan`: kelime, cümle, diyalog ve dil bilgisi yanlışları tek turda).
 - Çevrimiçi: oyun, galibiyet ve kazanma oranı yalnız Rakip bul ve Yarışma odası sayfalarının üstünde; “Oda kodun var mı?” yalnız Yarışma odasında (`live.js`).
-- Fiillerin 3 hâli ve phrasal verb’ler: Öğren > Kelimeler’de yan yana iki sekme (`S.ui.v3` 1 / 2). Toplam kelime sayısına tek tek girer, aynı yazılan iki kez sayılmaz (toplam 9.916; seviye toplamı `lvWn9`). 3 hâl kartı kelime derslerine ek gelir (`i3For`): fiilin kendisinden sonra, derste en çok 2, A1’de 11. dersten itibaren; geçilmiş derslerde kalanlar sonraki derslere eklenir. Kaydı `S.pvq` / `S.sn.v` içinde `3|go` biçiminde.
+- Fiillerin 3 hâli ve phrasal verb’ler: Öğren > Kelimeler’de yan yana iki sekme (`S.ui.v3` 1 / 2). Toplam kelime sayısına tek tek girer, aynı yazılan iki kez sayılmaz (toplam 9.879; seviye toplamı `lvWn9`). 3 hâl kartı kelime derslerine ek gelir (`i3For`): fiilin kendisinden sonra, derste en çok 2, A1’de 11. dersten itibaren; geçilmiş derslerde kalanlar sonraki derslere eklenir. Kaydı `S.pvq` / `S.sn.v` içinde `3|go` biçiminde.
 - Görev sandığı (`qcShow`, `qcPick`): üç görev bitince tek ödül. Koruması olmayana hep seri koruması; yoksa 15 dakika iki kat XP, 20 XP, seri koruması (en çok 2) ya da dolu can. Açılmayan sandık ertesi güne kalır.
 - Kelime kartı: tam ekrana sığar, kaymaz; Öğrendim / Tekrar edeceğim ikinci basışta kalkar; Akılda kalsın Ayarlar > Ders ayarlarından kapanır.
 - Ders kartı: kelime ve Türkçesi ortada, örnek cümle altta boşluklu (`.exz`); Türkçenin yeri baştan ayrılır (`.hd9`), açılınca hiçbir şey kaymaz; İngilizce tanım başta kapalı, Ayarlar > Ders ayarlarından açılır (`S.set.tn`).
@@ -40,7 +40,10 @@
 - Yapıldı, yayında (önbellek v122): kart açılınca kaymıyor, İngilizce kelime büyüdü, saat alanı `#ust` ile boyanıyor.
 - Yapıldı, yayında (önbellek v123): ana sayfadaki ders kartı tek ve sabit, yalnız yazılar kayıyor.
 - Yapıldı, yayında (önbellek v125): Harf Karmaşası’nda sorudaki “Dinle” tuşu yok (İngilizcesi cevaptan sonraki hoparlörde kalır), harflere kelimede olmayan 3 harf eklenir (`anaX`, `anaC`).
-- Yapıldı, yayında (önbellek v131): anlamı uygun, resmi uymayan 29 kelimeye İslam’a uygun resim (`img/kr1` ve `img/kk1` 199; angel, devil, preach, clergy, tomb, cheers, yoga, random vb.). Kaldırılacak kartların listesi kullanıcıya sunuldu, onay bekliyor; onaysız kart silinmez.
+- Yapıldı, yayında (önbellek v132): kullanıcı onayıyla 38 kelime kaldırıldı (wine, beer, casino, pork, monk, Christmas, Halloween, gay vb.; `bet` fiilin 3 hâlinden de çıktı). Kelime sayısı 9.624. Satırları `words6.json` içinde boş durur, çünkü ilerleme sıra numarasıyla saklanır; satır silinmez, yerine kelime konmaz. `ord` eski sırayı tutar, `toV132` biten dersleri yeni sıraya taşır, `wNum` gerçek sayıyı verir.
+- Resim kuralı (kullanıcı): haç ve Davut yıldızı kullanılmaz; yalnız dinî kelimeler dinî çizilir, tarafsız kelimeler İslami öğeyle çizilmez; ay yıldız yalnız Müslümanlıkla ilgili olanlarda. church, priest, pastor, altar, alcohol, homeland yeniden çizildi (sayfa 200); tomb eski tarafsız resmine döndü.
+- Onay bekliyor: `bar` ve `bishop` anlamları, `lover`/`ex` anlamları, içinde Noel, kilise, içki ya da piyango geçen örnek cümleler.
+- Yapıldı, yayında (önbellek v131): anlamı uygun, resmi uymayan 29 kelimeye İslam’a uygun resim (`img/kr1` ve `img/kk1` 199; angel, devil, preach, clergy, tomb, cheers, yoga, random vb.).
 - Yapıldı, yayında (önbellek v130): 9662 kelimenin resimleri tarandı; 184 kelimeye 162 yeni çizim bağlandı (`img/kr1` ve `img/kk1` 194–198, `KRT`): anlamına uymayan ya da içinde içki, haç, kumar, domuz, cadı gibi öğe geçen nötr kelimeler düzeltildi, 28 resimsiz kelime resimlendi. Eski sayfalara dokunulmadı. Konusu doğrudan içki, kumar, uyuşturucu, domuz, başka din ya da Cadılar Bayramı/Noel olan kartlar yerinde duruyor; kaldırılmaları kullanıcı kararını bekliyor.
 - Yapıldı, yayında (önbellek v126): resimsiz 2463 kelimenin 1230’una resim geldi (609 yeni çizim, `img/kr1` ve `img/kk1` 178–193, `KRT`; 216 kelime var olan bir resmi paylaşır). 1233 kelime resimsiz: soyut kelimeler, dil bilgisi kelimeleri, sayılar; onların ders kartı artık cümle kartıdır (aşağıda).
 - Yapıldı, yayında (önbellek v127): cümle kartı. Resimsiz 1233 kelimenin ders ve tekrar kartında resim yerine örnek cümle durur (`ckHTML`, `.ck9`); kart açılınca Türkçesi, kelimenin karşılığı renkli, ve kısa ipucu (`.ckh`) görünür. Veri `ipucu.json`: kelime sırası → [ipucu, Türkçe cümledeki karşılık, yeri]. Yüklenmezse eski kart çıkar. Kelimeye resim eklenince resimli karta döner. İpucu listesi kullanıcıya gönderildi.
