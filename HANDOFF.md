@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v139`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v140`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -34,6 +34,7 @@
 - Geri kaydırma: ana ekrana eklenmiş iPhone uygulamasında geçmişe kayıt eklenmez (`HSO`), yoksa sağa çekince açılış resmi görünür; soldan geri hareketi uygulamanın kendisindedir (`EG`).
 
 ## Durum
+- Yapıldı, denendi (önbellek v140): derste çıkış tuşu öğrenme kartlarında da sorularda da hep sol başta, kalp sorularda sağ başta (`qhead`); ücretsizde kırmızı kalp ve sayı, Pro’da mor sonsuz kalp.
 - Yapıldı, yayında (önbellek v139): hiç kaydı olmayan 42 kelime (`a/n79.mp3`) ve 242 dil bilgisi örneği (`a/q49`–`q53.mp3`) Holden sesiyle kaydedildi; kelime, cümle ve dil bilgisinde kayıtsız yer kalmadı.
 - Yapıldı, yayında (önbellek v136): ücretsiz sürümde Alıştırmalar, Öğren, Kitaplar, Tilo’yu ara ve Lig sekmeleri ilk günden açık (`GTL`de yalnız rozetler 8 kaldı); içerikteki Pro kilitleri duruyor. Günlük görevler birbiriyle çakışmaz (`QNX`, `QLK`): günde tek ders türü (`kel` = kelime dersi, `cl`, `gr`), “XP kazan” ve “Doğru cevap ver” yalnız yedek.
 - Yapıldı, yayında (önbellek v138): ana ekran sabit, hiç kaymaz (`.hm` taşma kapalı); kartın altında bir şey yoktur (“Telefonuna indir” kartı ve sahip ayarındaki ek kartlar kalktı; indirme Ayarlar’da). Aşağıdan yukarı çekince ya da karttaki ince çizgiye dokununca görev paneli açılır (`qPan`, `questPan`, `.qpn9`), üst kenarı Tilo’nun ayağıdır (`--qh`, `hbPut`): solda sandık ve üç taş, sağda dolan üç görev; başlık ve sayı yok. Aşağı çekince ya da dışına dokununca kapanır; seviye satırı açıkken ilk yukarı çekiş onu kapatır. Günlük görevler ücretsizde ilk günden açık.

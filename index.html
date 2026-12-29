@@ -947,7 +947,7 @@ html.ios.imm .ls.swl{height:calc(var(--ah) - 40px - env(safe-area-inset-top) - e
 /* the head of a lesson stands right below the clock, the card gets the room */
 html.imm:not(.rot) main:has(.lhead){--mt:2px;padding-top:calc(var(--mt) + env(safe-area-inset-top))}html.ios.imm:not(.rot) main:has(.lhead){--mt:4px}
 html.imm:not(.rot,.kbd) main:has(.lhead) .ls{min-height:calc(var(--ah) - var(--mt) - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}html.imm:not(.rot,.kbd) main:has(.lhead) .ls.swl{height:calc(var(--ah) - var(--mt) - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
-.lhead .ib[data-act^=quit]{background:none;box-shadow:none;border:0;width:40px;margin:0 -8px 0 -6px;color:var(--mut)}.lhead .ib[data-act^=quit]:last-child{margin:0 -6px 0 -8px}.lhead .ib[data-act^=quit] .i{width:27px;height:27px;stroke-width:2.6}
+.lhead .ib[data-act^=quit]{background:none;box-shadow:none;border:0;width:40px;margin:0 -8px 0 -6px;color:var(--mut)}.lhead .ib[data-act^=quit] .i{width:27px;height:27px;stroke-width:2.6}
 html.ios.rot.imm main{padding-top:10px}
 /* typing: only the part above the keyboard is used */
 html.kbd main{padding-bottom:10px!important}
@@ -2691,7 +2691,7 @@ button.slot{border:0;border-bottom:3px solid var(--co);color:var(--ink);font-fam
 .subtabs,.rbar,.sgs{top:calc(var(--tb) + 7px + env(safe-area-inset-top))}
 .subtabs.ogt{margin:0 -16px;padding:8px 16px 10px}.subtabs.ogt::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:10px;background:var(--bg)}.osr{margin:0 0 10px}.ogs{overflow-x:clip}
 .lhead{z-index:32}html.imm .lhead:has(.lbw){padding-top:10px}.lbw{z-index:2}.kmb{bottom:calc(100% + 5px);z-index:3}.kmb b{text-shadow:0 0 3px var(--bg),0 0 3px var(--bg)}
-.lhp{flex:none;min-width:44px}.lhp.inf{min-width:0}.lhp.inf .hrt{width:32px;height:30px;filter:drop-shadow(0 2px 2.500px rgb(176 60 200/.4))}
+.lhp{flex:none;min-width:44px;justify-content:flex-end}.lhp.inf{min-width:0}.lhp.inf .hrt{width:32px;height:30px;filter:drop-shadow(0 2px 2.500px rgb(176 60 200/.4))}
 .lbar9 s{position:absolute;top:50%;width:5px;height:5px;margin:-2.500px 0 0;border-radius:50%;background:#fff;opacity:0;pointer-events:none}
 .lbar9 s:nth-child(1){left:22%;--sq:0s}.lbar9 s:nth-child(2){left:62%;--sq:-.9s}.lbar9 s:nth-child(3){left:88%;--sq:-1.7s}.lbar9 s:nth-child(4){left:42%;--sq:-.5s}.lbar9 s:nth-child(5){left:76%;--sq:-1.3s}.lbar9 s:nth-child(6){left:10%;--sq:-2s}.lbar9 s:nth-child(7){left:53%;--sq:-1.500s}
 /* 5: it breathes a little; 10: a few sparks; 15: some more; 20 and the end of the lesson: full and lively */
@@ -5126,13 +5126,12 @@ function rvMark(i,ok,ln){let out=false;
  else{if(ok)fsOk(i);else if(ln)markList(i,1);else grade(i,0);const v=wv(i);if(v[5]===1||!ok){v[5]=1;out=rkStep(S.rk,i,ok,ln);if(out)v[5]=3}else if(v[5]===2&&v[0]>=4)v[5]=3;touch(i);dqInc('rev',1);studied(i)}
  S.st.rev++;return out}
 
-/* lesson header. Cards that are learned (cnt): close, bar, how many. Questions (qhead) have no number: the hearts far left, the bar fills the rest, close at the right;
-   with unlimited hearts in Pro: close, bar, and the purple heart with the sign of infinity far right. x: a clock or a sign that has to stay */
+/* lesson header. Cards that are learned (cnt): close, bar, how many. Questions (qhead) have no number: close stays far left, the bar fills the rest, the hearts far right,
+   free and Pro alike; the heart of Pro is purple, with the sign of infinity when there is no limit. x: a clock or a sign that has to stay */
 const quitB=()=>`<button class="ib sm" data-act="quit" aria-label="Dersten çık">${ic('x')}</button>`;
 function lhead(pc,cnt){return `<div class="lhead">${quitB()}${barH(pc)}<span class="cnt">${cnt}</span></div>`}
 function qhead(pc,x){const e=x?`<span class="cnt">${x}</span>`:'';if(!(G&&G.hp)&&!hpInf())return `<div class="lhead">${quitB()}${barH(pc)}${e}</div>`;
- if(hpInf()&&isPro())return `<div class="lhead">${quitB()}${barH(pc)}${e}<span class="lhp inf" role="img" aria-label="Can: sınırsız">${heart(true,1)}</span></div>`;
- return `<div class="lhead"><span class="lhp${hpInf()?' inf':''}" ${hpInf()?'role="img" aria-label="Can: sınırsız"':`data-h="${hpNow()}" aria-label="${hpNow()} can"`}>${heart(isPro(),hpInf()?1:0)}${hpInf()?'':`<b class="hpc">${hpNow()}</b>`}</span>${barH(pc)}${e}${quitB()}</div>`}
+ return `<div class="lhead">${quitB()}${barH(pc)}${e}<span class="lhp${hpInf()?' inf':''}" ${hpInf()?'role="img" aria-label="Can: sınırsız"':`data-h="${hpNow()}" aria-label="${hpNow()} can"`}>${heart(isPro(),hpInf()?1:0)}${hpInf()?'':`<b class="hpc">${hpNow()}</b>`}</span></div>`}
 /* swipe cards */
 /* a lesson that is done again: where this card was put the last time, small at its upper right */
 const crdWas=(k,l)=>!G||G.mode==='review'||!k||G.marks&&G.marks[l]!=null?'':`<span class="was9 ${LS[k].c}">${LS[k].n}</span>`;
