@@ -10918,7 +10918,7 @@ document.addEventListener('keydown',e=>{const k=e.key;
  if(inQ&&G.g&&G.g.sp==='blitz'){if(k==='ArrowLeft'){e.preventDefault();blitzAns(false)}else if(k==='ArrowRight'){e.preventDefault();blitzAns(true)}return}
  if(inQ&&G.q){const n=optKey(k);if(!G.q.done&&(G.q.opts||G.q.kind==='mc')&&n>=0){answerMC(n);return}if(G.q.done&&(k==='Enter'||k===' ')){e.preventDefault();nextQ();return}if(G.q.kind==='ana'&&!G.q.done){if(k==='Backspace'){anaUndo();return}const t=G.q.tiles.findIndex(x=>!x.u&&x.c===k.toLowerCase());if(t>=0)anaPick(t)}}});
 /* ---------- boot ---------- */
-async function loadWords(){const r=await fetch('words6.json?v=36f3599d');if(!r.ok)throw new Error(String(r.status));const tot=r.headers.get('content-encoding')?0:+r.headers.get('content-length')||0;if(!r.body||!r.body.getReader)return r.json();
+async function loadWords(){const r=await fetch('words6.json?v=513aa717');if(!r.ok)throw new Error(String(r.status));const tot=r.headers.get('content-encoding')?0:+r.headers.get('content-length')||0;if(!r.body||!r.body.getReader)return r.json();
  const rd=r.body.getReader(),parts=[];let got=0;for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;const b=$('#bootBar');if(b)b.style.width=(tot?Math.min(100,got/tot*100):Math.min(96,got/32000))+'%'}
  const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}return JSON.parse(new TextDecoder().decode(buf))}
 function initCaps(){
