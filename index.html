@@ -2298,7 +2298,7 @@ p.hcl.ok{display:flex;justify-content:center;align-items:center;gap:6px;color:va
 /* boxes of the exercises that wait for their level */
 .arw9 h2{margin-top:14px}.arh .arcb+.tnw{margin-top:16px}
 /* ---------- pages side by side (06a_kaydir.js) ---------- */
-.pgv{position:relative;margin:0 -16px -34px;padding:0 16px 34px;overflow:hidden;overflow:clip;pointer-events:none}.pgt{position:relative;will-change:transform}/* each page is a picture of its own for the phone: painted once, then only moved */.pgs{will-change:transform;position:absolute;top:0;left:calc(var(--i)*(100% + 22px));width:100%;pointer-events:auto}.pgs.on{position:relative}
+.pgv{position:relative;margin:0 -16px -34px;padding:0 16px 34px;overflow:hidden;overflow:clip;pointer-events:none}.pgt{position:relative;will-change:transform}/* each page is a picture of its own for the phone: painted once, then only moved */.pgs{will-change:transform;position:absolute;top:0;left:calc(var(--i)*(100% + 36px));width:100%;pointer-events:auto}.pgs.on{position:relative}
 .pgs:not(.on) .pop{animation:none!important}.pgs:not(.on) .vgp *,.pgv.mv .vgp *{animation-play-state:paused!important}
 .sgs{position:sticky;top:calc(var(--tb) + env(safe-area-inset-top));z-index:6;margin:0 -16px;padding:4px 16px 10px;background:var(--bg)}.sgs .seg{position:relative;margin:0}.sgs .seg button{position:relative;z-index:1;transition:color .18s}.sgs .seg button[aria-pressed=true]{background:none;box-shadow:none}
 .sgp{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px - (var(--n) - 1)*4px)/var(--n));border-radius:11px;background:var(--card);box-shadow:var(--sh1);will-change:transform}
@@ -6656,7 +6656,8 @@ for(const n of['online','offline'])addEventListener(n,cvdSet);
    The levels are moved by the phone itself (below: the cards of the levels), books and games by the script.
    A place in the row is a number, 1.5 = half way between the second and the third page. Finger up: the row runs out to the page that is nearer, beginning with the
    speed of the finger. It can be caught at any moment and goes on from where it stands. What is slow (saving, the rest of the page) is done when it has come to rest */
-const PGG=22,PGC={
+/* PGG: the gap between two pages (the same number in .pgs). A strip of cards reaches 16px beyond its page and the window shows 16px beside the open one: below 32 the neighbour looks in */
+const PGG=36,PGC={
  lv:{r:'home',n:6,g:2,at:()=>L6.indexOf(curLevel()),h:i=>L6[i]===curLevel()?hero9():heroOf(L6[i]),
   set(i){const l=L6[i];ljBase();S.ui.lg=l;if(lvUnlocked(l))S.ui.lh=l;S.ui.lt=ltKeep(l);HTU=1},
   /* only what differs is put in anew */

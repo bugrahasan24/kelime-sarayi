@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v143`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v144`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -34,7 +34,8 @@
 - Geri kaydırma: ana ekrana eklenmiş iPhone uygulamasında geçmişe kayıt eklenmez (`HSO`), yoksa sağa çekince açılış resmi görünür; soldan geri hareketi uygulamanın kendisindedir (`EG`).
 
 ## Durum
-- Yapıldı, yayında (önbellek v143): haberler (level, lig, seri, yarış) yalnız ana ekranda çıkar (`news`, `nwOk`); başka sayfada sırada bekler, ana ekrandan çıkınca kapanır. Dokunuşa verilen cevap ve hata yazıları (`toast`) olduğu yerde çıkar. Ders dışı görev penceresi ve alev dönüşümü de yalnız ana ekranda. Bekleyen: haber yazısının oval tasarımı (Cam, Gece, İnci), kullanıcı seçecek.
+- Yapıldı, yayında (önbellek v144): haberler (level, lig, seri, yarış) yalnız ana ekranda çıkar (`news`, `nwOk`); başka sayfada sırada bekler, ana ekrandan çıkınca kapanır. Dokunuşa verilen cevap ve hata yazıları (`toast`) olduğu yerde çıkar. Ders dışı görev penceresi ve alev dönüşümü de yalnız ana ekranda. Bekleyen: haber yazısının oval tasarımı (Cam, Gece, İnci), kullanıcı seçecek.
+- Yapıldı, yayında (önbellek v143): Alıştırmalar’da “Tekrar edeceklerim” seçiliyken kart Çevrim içi sekmesinin kenarında görünmüyor; yan yana sayfaların arası 36 px (`PGG`, `.pgs`), 32’nin altına inmez.
 - Yapıldı, yayında (önbellek v142): Dinleme ve Konuşma alıştırmaları yenilendi (yukarıdaki kural). Gerçek telefonda ve gerçek sesle denenmedi.
 - Yapıldı, yayında (önbellek v141): görev sandığının ödülleri değişti (yukarıdaki kural).
 - Yapıldı, yayında (önbellek v140): derste çıkış tuşu öğrenme kartlarında da sorularda da hep sol başta, kalp sorularda sağ başta (`qhead`); ücretsizde kırmızı kalp ve sayı, Pro’da mor sonsuz kalp.
