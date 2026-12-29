@@ -3087,7 +3087,7 @@ const GR=[
 {id:'cond2',lv:'B1',t:'Koşul cümleleri: hayal',en:'Second Conditional',s:'Şu an gerçek olmayan ya da düşük ihtimalli durumlar.',
  b:'<p>Yapı: <b>If + Past Simple, would + fiil</b>. Anlam geçmiş değil, şimdi ya da gelecektir. <b>be</b> fiili tüm öznelerle <b>were</b> olabilir: <i>If I were you…</i> (tavsiye kalıbı).</p>',
  f:['<b>If</b> I had money, I <b>would</b> travel.','<b>If I were you</b>, I would…','would → ’d','<b>could / might</b> da gelebilir'],
- x:[['*If* I *had* a car, I*’d drive* to work.','Arabam olsaydı işe arabayla giderdim.'],['*If I were you*, I *would* apologise.','Yerinde olsam özür dilerdim.'],['What *would* you *do if* you *won* the lottery?','Piyangoyu kazansan ne yapardın?'],['She *would be* happier *if* she *lived* by the sea.','Deniz kenarında yaşasaydı daha mutlu olurdu.']],
+ x:[['*If* I *had* a car, I*’d drive* to work.','Arabam olsaydı işe arabayla giderdim.'],['*If I were you*, I *would* apologise.','Yerinde olsam özür dilerdim.'],['What *would* you *do if* you *had* more time?','Daha çok vaktin olsa ne yapardın?'],['She *would be* happier *if* she *lived* by the sea.','Deniz kenarında yaşasaydı daha mutlu olurdu.']],
  q:[['If I ___ rich, I would buy a house.','am|were|will be',1,'Zengin olsaydım bir ev alırdım.'],['If she had time, she ___ help us.','will|would|can',1,'Vakti olsaydı bize yardım ederdi.'],['If I were you, I ___ take that job.','will|would|am',1,'Yerinde olsam o işi alırdım.'],['What would you do if you ___ a million dollars?','find|found|will find',1,'Bir milyon dolar bulsan ne yapardın?'],['If he ___ harder, he would pass.','studies|studied|will study',1,'Daha çok çalışsa geçerdi.'],['We ___ go out if it weren’t so cold.','will|would|did',1,'Bu kadar soğuk olmasa dışarı çıkardık.']]},
 {id:'passive',lv:'B1',t:'Edilgen yapı',en:'Passive',s:'Eylemi yapan değil, eylemden etkilenen önemli olduğunda.',
  b:'<p>Yapı: <b>be + V3</b>. Zamanı <b>be</b> fiili gösterir: is made (geniş), was built (geçmiş), will be finished (gelecek), has been sold (present perfect). Eylemi yapan önemliyse <b>by</b> ile eklenir.</p>',
@@ -4265,7 +4265,9 @@ function spIdx(){if(!SP.idx)SP.idx=getB('a/anl.json?v=6b24f170',{},9000).catch((
  return S&&vcNow()==='holden'?holIdx().then(()=>SP.idx):SP.idx}
 let HOP=null;const holIdx=()=>HOP=HOP||getB('a/idx.json?v=52165b8c',{},12000).then(([,b])=>SP.ix=txJ(b)).catch(()=>{HOP=null;return null});
 /* one recording: {n: pack, c: where it is in it, d: length in ms, a: 1 = Tilo}; null when there is none */
-function spEnt(k,i){if(k!=='t'&&SP.ix&&vcNow()==='holden'){const e=SP.ix[k]&&SP.ix[k][i];if(e)return{n:spName(k,i,SP.ix),c:cutOf(e),d:e[1],h:1}}
+/* these sentences were written anew after they had been recorded: the phone reads them */
+const SPNO={p:[495,3273,4499,4712],g:[776,963]};
+function spEnt(k,i){if(SPNO[k]&&SPNO[k].includes(+i))return null;if(k!=='t'&&SP.ix&&vcNow()==='holden'){const e=SP.ix[k]&&SP.ix[k][i];if(e)return{n:spName(k,i,SP.ix),c:cutOf(e),d:e[1],h:1}}
  const A=SP.an;if(!A)return null;if(k==='t')i=A.ti.get(i);const l=A.l[k]&&A.l[k][i];return l?{n:(k==='t'?'tn':k)+p2(Math.floor(i/A.s[k])),c:cutL(A.a[k][i],l),d:l*FRM,a:1}:null}
 /* which recording says this text */
 let ANF=null;const anKey=t=>String(t).toLowerCase().replace(/[’]/g,"'").replace(/[^a-z0-9']+/g,' ').trim();
@@ -4279,7 +4281,7 @@ async function spPart(n,c,ms){if(SP.nr)throw 0;const[r,b]=await getB('a/'+n+'.mp
  if(r.status===200&&b.byteLength>c.b1-c.b0){lru(SP.raw,n,b,8);return b.slice(c.b0,c.b1)}
  if(r.status!==206||b.byteLength>c.b1-c.b0||new Uint8Array(b)[0]!==255){SP.nr=1;throw 0}return b}
 /* has it been recorded? Not known before idx.json is here: then say yes */
-const hasRec=(k,i)=>!SP.ix||!!spEnt(k,i);
+const hasRec=(k,i)=>!SP.ix&&!(SPNO[k]&&SPNO[k].includes(+i))||!!spEnt(k,i);
 const orNo=p=>p.then(b=>{if(!b)throw 0;return b});
 async function spCut(n,c){const R=SP.raw.get(n);if(R)return R.slice(c.b0,c.b1);
  const whole=()=>orNo(spRaw(n)).then(b=>b.slice(c.b0,c.b1));
@@ -5675,7 +5677,7 @@ const say3=k=>speak(IV[k].slice(0,3).map(f=>f.split(',')[0]).join(', '));
 
 /* ---------- grammar lessons: swipe pages from gram.json, then a quiz (gaps with choices, gaps to type, multiple choice) ---------- */
 let GM=null,GMP=null;const GQN=20;
-function loadGM(){if(GM)return Promise.resolve(GM);return GMP=GMP||fetch('gram.json?v=3d7beeb4').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{return GM=d.t}).catch(e=>{GMP=null;throw e})}
+function loadGM(){if(GM)return Promise.resolve(GM);return GMP=GMP||fetch('gram.json?v=e0eaccbe').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{return GM=d.t}).catch(e=>{GMP=null;throw e})}
 /* without gram.json (very first start offline) the short built-in text is shown as cards */
 function grCards(t){const d=GM&&GM[t.id];return d?d.c:[['Konu anlatımı',['h',t.b]],['Örnekler',...t.x.map(([e,tr])=>['x',e,tr])]]}
 const grExs=t=>grCards(t).flatMap(c=>c.slice(1)).filter(b=>b[0]==='x');
@@ -7056,7 +7058,7 @@ function wNext(t){if(allOpen()||D.q.trim())return'';const l=homeLv();if(ltNo(t,l
  return `<button class="card wnx9" data-act="wnx" data-t="${t}"><span class="ti t-co">${ic(t==='gramer'?'abc':t==='cumle'?'chat':'cards')}</span><span class="grow"><b>${l} · ${t==='gramer'?'Sıradaki konu':t==='cumle'?'Cümle dersi':'Ders '+(j+1)}</b><small>${t==='gramer'?esc(ltTitle(t,l,j)):t==='cumle'?'Bitirince yeni cümleler açılır':`Bitirince ${LES} yeni kelime açılır`}</small></span>${ic('next')}</button>`}
 /* ----- sentences: PHD holds the idioms (d), set phrases (k) and proverbs (a) by number ----- */
 let PHD=new Map();
-function loadPH(){if(PH)return Promise.resolve(PH);return PHP=PHP||fetch('phrases.json?v=99cd5c9c').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{PH={p:d.p,c:d.c,ord:d.ord,ord0:d.ord0,ord73:d.ord73,ol:d.ol,n0:d.n0||d.p.length};PHD=new Map();for(const t in d.dy||{})d.dy[t].forEach(k=>PHD.set(k,t));PLS={};PHIDX=new Map();d.p.forEach((p,k)=>{PHIDX.set(p[0],k);PHIDX.set(p[0].toLowerCase(),k)});return PH}).catch(e=>{PHP=null;throw e})}
+function loadPH(){if(PH)return Promise.resolve(PH);return PHP=PHP||fetch('phrases.json?v=5d9f4480').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{PH={p:d.p,c:d.c,ord:d.ord,ord0:d.ord0,ord73:d.ord73,ol:d.ol,n0:d.n0||d.p.length};PHD=new Map();for(const t in d.dy||{})d.dy[t].forEach(k=>PHD.set(k,t));PLS={};PHIDX=new Map();d.p.forEach((p,k)=>{PHIDX.set(p[0],k);PHIDX.set(p[0].toLowerCase(),k)});return PH}).catch(e=>{PHP=null;throw e})}
 const pMay=k=>!phLk(k)||PHD.has(k)&&!need('deyim');
 const pLes=l=>{const s=new Set();plSeq(l).forEach((x,j)=>{if(x.t==='p'&&ltDone('cumle',l,j))x.ids.forEach(k=>s.add(k))});return s};
 const pOrd=l=>PH.ord?PH.ord[l]||[]:PH.p.map((p,k)=>k).filter(k=>PH.p[k][3]===l);
@@ -8958,7 +8960,7 @@ function tnKB(){setTimeout(tnKota);const q=TNQ;if(!q)return owNote('Yükleniyor�
  return `<div class="card tnk"><p><b>%${q.yuzde}</b><span>bugün kullanıldı</span></p><i class="tnb"><u style="width:${q.yuzde}%"></u></i><div><span>Verilen cevap<b>${fmt(q.cevap)}</b></span><span>Kalan, yaklaşık<b>${fmt(left)}</b></span></div></div>${owNote('Hak her gece 03.00’te yenilenir ve bütün kullanıcıların toplamıdır. Bitince Tilo aynı sesiyle, hazır cümleleriyle konuşmaya devam eder. Ücret yazılmaz, senin bir şey açık tutman gerekmez.')}`}
 
 /* ---------- books ---------- */
-function loadBooks(){if(BK)return Promise.resolve(BK);return BKP=BKP||fetch('books.json?v=37e9e015').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{BK=d;return BK}).catch(e=>{BKP=null;throw e})}
+function loadBooks(){if(BK)return Promise.resolve(BK);return BKP=BKP||fetch('books.json?v=1ebdc606').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{BK=d;return BK}).catch(e=>{BKP=null;throw e})}
 const bookOf=id=>(BK||[]).find(b=>b.id===id);
 const bookProg=b=>{const r=S.books[b.id];return r?(r.d?100:Math.min(99,r.p||0)):0};
 /* in the free version one book of every level is open: of those only the ones up to a level above the own one are suggested */
@@ -9082,7 +9084,7 @@ function bkTest(id){const b=bookOf(id),r=b&&bkR(id);if(!b)return 0;dqInc('read',
    ab/meta.json: chunks and paragraph starts (s); ab/wt.json: start of every word (1/100 s, as differences) */
 let BAM=null,BAMP=null,BWT={},BA=null,RA=null;
 /* the recordings of the books: [meta, word times] */
-let BML=null;function bamGet(){const j=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});return BML?Promise.resolve(BML):Promise.all([j('ab/meta.json?v=7c232308'),j('ab/wt.json?v=cd1f22fb').catch(()=>({}))]).then(x=>BML=x)}
+let BML=null;function bamGet(){const j=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});return BML?Promise.resolve(BML):Promise.all([j('ab/meta.json?v=802c915b'),j('ab/wt.json?v=0dc547e0').catch(()=>({}))]).then(x=>BML=x)}
 function loadBAM(){if(BAM)return Promise.resolve(BAM);return BAMP=BAMP||bamGet().then(([d,w])=>{BWT=w;RA=null;return BAM=d}).catch(e=>{BAMP=null;throw e})}
 /* for the pieces out of the books */
 const loadPgA=()=>bamGet().catch(()=>null),pgBM=b=>BML&&BML[0].map[b]?BML:null;
@@ -10926,7 +10928,7 @@ document.addEventListener('keydown',e=>{const k=e.key;
  if(inQ&&G.g&&G.g.sp==='blitz'){if(k==='ArrowLeft'){e.preventDefault();blitzAns(false)}else if(k==='ArrowRight'){e.preventDefault();blitzAns(true)}return}
  if(inQ&&G.q){const n=optKey(k);if(!G.q.done&&(G.q.opts||G.q.kind==='mc')&&n>=0){answerMC(n);return}if(G.q.done&&(k==='Enter'||k===' ')){e.preventDefault();nextQ();return}if(G.q.kind==='ana'&&!G.q.done){if(k==='Backspace'){anaUndo();return}const t=G.q.tiles.findIndex(x=>!x.u&&x.c===k.toLowerCase());if(t>=0)anaPick(t)}}});
 /* ---------- boot ---------- */
-async function loadWords(){const r=await fetch('words6.json?v=513aa717');if(!r.ok)throw new Error(String(r.status));const tot=r.headers.get('content-encoding')?0:+r.headers.get('content-length')||0;if(!r.body||!r.body.getReader)return r.json();
+async function loadWords(){const r=await fetch('words6.json?v=d35df347');if(!r.ok)throw new Error(String(r.status));const tot=r.headers.get('content-encoding')?0:+r.headers.get('content-length')||0;if(!r.body||!r.body.getReader)return r.json();
  const rd=r.body.getReader(),parts=[];let got=0;for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;const b=$('#bootBar');if(b)b.style.width=(tot?Math.min(100,got/tot*100):Math.min(96,got/32000))+'%'}
  const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}return JSON.parse(new TextDecoder().decode(buf))}
 function initCaps(){
