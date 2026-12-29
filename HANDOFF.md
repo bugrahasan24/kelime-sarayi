@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v140`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v141`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -27,14 +27,15 @@
 - Alıştırmalar (eski adı Oyunlar): soru sayısı 10 ya da 20, Sahip ayarlarından. Dinleme ve Konuşma kapaklı kart. “Tekrar edeceklerim” ve “Yanlışlarım” seviye penceresinde, Karışık’ın altında, bir seviye gibi seçilir (`S.pool` = `tk` / `yn`): kart açılmaz, alıştırmalar o listedeki kelime ve cümleleri sorar, bilinen yalnız “Yanlışlarım”dan çıkar; “Tekrar edeceklerim” kullanıcı “Öğrendim” diyene kadar azalmaz (`gmRes`). Eş Bul ve Yıldırım kısa listeyi 12’ye tamamlar. Dinleme ve Konuşma kitap parçasıdır, listeye uymaz. `tk` seçiliyken “Günün oyunu”nun yerinde “Tekrar edilecek kartlar” durur (`tkStrip`: bütün kartlar yan yana kayar; “Öğrendim” kartı listeden çıkarır), `yn` seçiliyken “Yanlışlarım” (`ynBan`: kelime, cümle, diyalog ve dil bilgisi yanlışları tek turda).
 - Çevrimiçi: oyun, galibiyet ve kazanma oranı yalnız Rakip bul ve Yarışma odası sayfalarının üstünde; “Oda kodun var mı?” yalnız Yarışma odasında (`live.js`).
 - Fiillerin 3 hâli ve phrasal verb’ler: Öğren > Kelimeler’de yan yana iki sekme (`S.ui.v3` 1 / 2). Toplam kelime sayısına tek tek girer, aynı yazılan iki kez sayılmaz (toplam 9.879; seviye toplamı `lvWn9`). Kelime derslerinde 3 hâl kartı ve sorusu yoktur (kullanıcı kararı); yalnız Öğren sekmesinde çalışılır. Kaydı `S.pvq` / `S.sn.v` içinde `3|go` biçiminde.
-- Görev sandığı (`qcShow`, `qcPick`): üç görev bitince tek ödül. Koruması olmayana hep seri koruması; yoksa 15 dakika iki kat XP, 20 XP, seri koruması (en çok 2) ya da dolu can. Açılmayan sandık ertesi güne kalır.
+- Görev sandığı (`qcShow`, `qcPick`): üç görev bitince tek ödül. Koruması olmayana hep seri koruması; yoksa eşit şansla 15 dakika iki kat XP, seri koruması (en çok 2), lig koruması (en çok 2), ücretsiz hesapta 15 dakika sınırsız can. XP ve can doldurma çıkmaz. Süreli ödüller birikir (`S.bst.kx2`, `S.bst.khp`) ve kullanıcı başlatınca çalışır (`bstUse`): sandıkta, Seri sayfasında, can ve Level penceresinde, “Canın bitti” sayfasında. Açılmayan sandık ertesi güne kalır.
 - Kelime kartı: tam ekrana sığar, kaymaz; Öğrendim / Tekrar edeceğim ikinci basışta kalkar; Akılda kalsın Ayarlar > Ders ayarlarından kapanır.
 - Ders kartı: kelime ve Türkçesi ortada, örnek cümle altta boşluklu (`.exz`); Türkçenin yeri baştan ayrılır (`.hd9`), açılınca hiçbir şey kaymaz; İngilizce tanım başta kapalı, Ayarlar > Ders ayarlarından açılır (`S.set.tn`).
 - Tilo araması: kimseyi tanımaz, ad / not / ilerleme gönderilmez; İngilizce dışındaki dile XP yok, İngilizce konuşulmasını ister; sorular açık uçlu, iki seçenekli soru çok nadir.
 - Geri kaydırma: ana ekrana eklenmiş iPhone uygulamasında geçmişe kayıt eklenmez (`HSO`), yoksa sağa çekince açılış resmi görünür; soldan geri hareketi uygulamanın kendisindedir (`EG`).
 
 ## Durum
-- Yapıldı, denendi (önbellek v140): derste çıkış tuşu öğrenme kartlarında da sorularda da hep sol başta, kalp sorularda sağ başta (`qhead`); ücretsizde kırmızı kalp ve sayı, Pro’da mor sonsuz kalp.
+- Yapıldı, yayında (önbellek v141): görev sandığının ödülleri değişti (yukarıdaki kural).
+- Yapıldı, yayında (önbellek v140): derste çıkış tuşu öğrenme kartlarında da sorularda da hep sol başta, kalp sorularda sağ başta (`qhead`); ücretsizde kırmızı kalp ve sayı, Pro’da mor sonsuz kalp.
 - Yapıldı, yayında (önbellek v139): hiç kaydı olmayan 42 kelime (`a/n79.mp3`) ve 242 dil bilgisi örneği (`a/q49`–`q53.mp3`) Holden sesiyle kaydedildi; kelime, cümle ve dil bilgisinde kayıtsız yer kalmadı.
 - Yapıldı, yayında (önbellek v136): ücretsiz sürümde Alıştırmalar, Öğren, Kitaplar, Tilo’yu ara ve Lig sekmeleri ilk günden açık (`GTL`de yalnız rozetler 8 kaldı); içerikteki Pro kilitleri duruyor. Günlük görevler birbiriyle çakışmaz (`QNX`, `QLK`): günde tek ders türü (`kel` = kelime dersi, `cl`, `gr`), “XP kazan” ve “Doğru cevap ver” yalnız yedek.
 - Yapıldı, yayında (önbellek v138): ana ekran sabit, hiç kaymaz (`.hm` taşma kapalı); kartın altında bir şey yoktur (“Telefonuna indir” kartı ve sahip ayarındaki ek kartlar kalktı; indirme Ayarlar’da). Aşağıdan yukarı çekince ya da karttaki ince çizgiye dokununca görev paneli açılır (`qPan`, `questPan`, `.qpn9`), üst kenarı Tilo’nun ayağıdır (`--qh`, `hbPut`): solda sandık ve üç taş, sağda dolan üç görev; başlık ve sayı yok. Aşağı çekince ya da dışına dokununca kapanır; seviye satırı açıkken ilk yukarı çekiş onu kapatır. Günlük görevler ücretsizde ilk günden açık.
