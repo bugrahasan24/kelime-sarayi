@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v132`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v133`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -24,9 +24,9 @@
 - Tilo’nun baloncuğu (`hiSpot`, `hiAll`): yalnız o anki verilerden hesaplanan bilgi; öğüt, atasözü, dil bilgisi hatırlatması yok. Açık sekme ve seviyeye göre değişir, sekme ya da seviye değişince o yerin sözünü söyler. Günlük İngilizce payı `FRQ` kelime sıklıklarından hesaplanır (kelime listesi `words6.json` sırasıyla; listeye kelime eklenirse sona eklenir).
 - Ana sayfa: yalnız ders kartı ve görevler. Günün cümlesi, Günün konusu, Sıradaki kitap ve Pro ayrıcalıkları Sahip ayarları > Ana sayfada görünsün bölümünden açılır (başta kapalı).
 - Ders kartı (ana sayfa): bütün seviyeler için tek kart. Manzara ve Tilo sabit (`.hbg9`), kaydırınca yalnız yazılar, sekmeler, ders sayıları ve tuşlar kayar (`.hst9 > .pgv`). “Sade” görünümde zemin rengi seviyeden seviyeye parmakla geçer (`hbMix`).
-- Alıştırmalar (eski adı Oyunlar): soru sayısı 10 ya da 20, Sahip ayarlarından. Dinleme ve Konuşma kapaklı kart. “Tekrar edeceklerim” ve “Yanlışlarım” seviye penceresinde, Karışık’ın altında, bir seviye gibi seçilir (`S.pool` = `tk` / `yn`): kart açılmaz, alıştırmalar o listedeki kelime ve cümleleri sorar, bilinen listeden çıkar (`gmRes`). Eş Bul ve Yıldırım kısa listeyi 12’ye tamamlar. Dinleme ve Konuşma kitap parçasıdır, listeye uymaz. `tk` seçiliyken “Günün oyunu”nun yerinde “Tekrar edilecek kartlar” durur (`tkStrip`: bütün kartlar yan yana kayar; “Hatırladım” kartı listeden çıkarır), `yn` seçiliyken “Yanlışlarım” (`ynBan`: kelime, cümle, diyalog ve dil bilgisi yanlışları tek turda).
+- Alıştırmalar (eski adı Oyunlar): soru sayısı 10 ya da 20, Sahip ayarlarından. Dinleme ve Konuşma kapaklı kart. “Tekrar edeceklerim” ve “Yanlışlarım” seviye penceresinde, Karışık’ın altında, bir seviye gibi seçilir (`S.pool` = `tk` / `yn`): kart açılmaz, alıştırmalar o listedeki kelime ve cümleleri sorar, bilinen yalnız “Yanlışlarım”dan çıkar; “Tekrar edeceklerim” kullanıcı “Öğrendim” diyene kadar azalmaz (`gmRes`). Eş Bul ve Yıldırım kısa listeyi 12’ye tamamlar. Dinleme ve Konuşma kitap parçasıdır, listeye uymaz. `tk` seçiliyken “Günün oyunu”nun yerinde “Tekrar edilecek kartlar” durur (`tkStrip`: bütün kartlar yan yana kayar; “Öğrendim” kartı listeden çıkarır), `yn` seçiliyken “Yanlışlarım” (`ynBan`: kelime, cümle, diyalog ve dil bilgisi yanlışları tek turda).
 - Çevrimiçi: oyun, galibiyet ve kazanma oranı yalnız Rakip bul ve Yarışma odası sayfalarının üstünde; “Oda kodun var mı?” yalnız Yarışma odasında (`live.js`).
-- Fiillerin 3 hâli ve phrasal verb’ler: Öğren > Kelimeler’de yan yana iki sekme (`S.ui.v3` 1 / 2). Toplam kelime sayısına tek tek girer, aynı yazılan iki kez sayılmaz (toplam 9.879; seviye toplamı `lvWn9`). 3 hâl kartı kelime derslerine ek gelir (`i3For`): fiilin kendisinden sonra, derste en çok 2, A1’de 11. dersten itibaren; geçilmiş derslerde kalanlar sonraki derslere eklenir. Kaydı `S.pvq` / `S.sn.v` içinde `3|go` biçiminde.
+- Fiillerin 3 hâli ve phrasal verb’ler: Öğren > Kelimeler’de yan yana iki sekme (`S.ui.v3` 1 / 2). Toplam kelime sayısına tek tek girer, aynı yazılan iki kez sayılmaz (toplam 9.879; seviye toplamı `lvWn9`). Kelime derslerinde 3 hâl kartı ve sorusu yoktur (kullanıcı kararı); yalnız Öğren sekmesinde çalışılır. Kaydı `S.pvq` / `S.sn.v` içinde `3|go` biçiminde.
 - Görev sandığı (`qcShow`, `qcPick`): üç görev bitince tek ödül. Koruması olmayana hep seri koruması; yoksa 15 dakika iki kat XP, 20 XP, seri koruması (en çok 2) ya da dolu can. Açılmayan sandık ertesi güne kalır.
 - Kelime kartı: tam ekrana sığar, kaymaz; Öğrendim / Tekrar edeceğim ikinci basışta kalkar; Akılda kalsın Ayarlar > Ders ayarlarından kapanır.
 - Ders kartı: kelime ve Türkçesi ortada, örnek cümle altta boşluklu (`.exz`); Türkçenin yeri baştan ayrılır (`.hd9`), açılınca hiçbir şey kaymaz; İngilizce tanım başta kapalı, Ayarlar > Ders ayarlarından açılır (`S.set.tn`).
@@ -39,7 +39,8 @@
 - Yapıldı, yayında (önbellek v121): ders kartı yerleşimi, İngilizce tanım ayarı, ders kapısı ve alev ekranında saat alanı rengi.
 - Yapıldı, yayında (önbellek v122): kart açılınca kaymıyor, İngilizce kelime büyüdü, saat alanı `#ust` ile boyanıyor.
 - Yapıldı, yayında (önbellek v123): ana sayfadaki ders kartı tek ve sabit, yalnız yazılar kayıyor.
-- Yapıldı, yayında (önbellek v125): Harf Karmaşası’nda sorudaki “Dinle” tuşu yok (İngilizcesi cevaptan sonraki hoparlörde kalır), harflere kelimede olmayan 3 harf eklenir (`anaX`, `anaC`).
+- Yapıldı, yayında (önbellek v125): Harf Karmaşası’nda harflere kelimede olmayan harfler eklenir (`anaX`, `anaC`; v133’te 2 harf, “Dinle” geri geldi).
+- Yapıldı, denendi (önbellek v133; yayın için `main` güncellenir): tekrar listesinden yalnız “Öğrendim” çıkarır (liste kartlarının tuşları “Tekrar edeceğim / Öğrendim”; unutulan kelimeler ve favoriler tekrarında “Hatırladım” kalır, listeden çıkarmaz: `rvMark` `ln`); alıştırmalar tekrar listesini azaltmaz; Harf Karmaşası’nda fazladan 2 harf ve “Dinle” tuşu; 3 hâl kartı kelime derslerinden kalktı.
 - Yapıldı, yayında (önbellek v132): kullanıcı onayıyla 38 kelime kaldırıldı (wine, beer, casino, pork, monk, Christmas, Halloween, gay vb.; `bet` fiilin 3 hâlinden de çıktı). Kelime sayısı 9.624. Satırları `words6.json` içinde boş durur, çünkü ilerleme sıra numarasıyla saklanır; satır silinmez, yerine kelime konmaz. `ord` eski sırayı tutar, `toV132` biten dersleri yeni sıraya taşır, `wNum` gerçek sayıyı verir.
 - Resim kuralı (kullanıcı): haç ve Davut yıldızı kullanılmaz; yalnız dinî kelimeler dinî çizilir, tarafsız kelimeler İslami öğeyle çizilmez; ay yıldız yalnız Müslümanlıkla ilgili olanlarda. church, priest, pastor, altar, alcohol, homeland yeniden çizildi (sayfa 200); tomb eski tarafsız resmine döndü.
 - Onay bekliyor: `bar` ve `bishop` anlamları, `lover`/`ex` anlamları, içinde Noel, kilise, içki ya da piyango geçen örnek cümleler.

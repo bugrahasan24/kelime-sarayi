@@ -3721,11 +3721,10 @@ function grade(i,g){const t=DAY(),v=wv(i),b=v[0];let s=v[6],d=v[7],l=v[8];if(!(s
  S.w[i]=v;touch(i)}
 /* every answer counts once: accuracy in the profile and the daily quest */
 function tally(ok){S.st.ans++;if(ok){S.st.ok++;dqInc('ok',1)}}
-/* an exercise that asks from "Tekrar edeceklerim" (tk) or "Yanlışlarım" (yn): what was known leaves the list, as it does on the cards. k: w|word or p|sentence */
+/* an exercise that asks from "Tekrar edeceklerim" (tk) or "Yanlışlarım" (yn): what was known leaves "Yanlışlarım"; "Tekrar edeceklerim" keeps every word until the learner says "Öğrendim". k: w|word or p|sentence */
 function gmRes(k,ok){if(!G||G.mode!=='game'||!gmLi(G.src))return;const w=k[0]==='w',n=+k.slice(2);
  if(G.src==='yn'){if(!S.yn[k])return;if(ok){delete S.yn[k];S.st.fix++;dqInc('fix',1)}}
- else if(w){const v=S.w[n];if(!v||v[5]!==1)return;if(rkStep(S.rk,n,ok))v[5]=3;touch(n)}
- else{if(!S.phq[n])return;if(rkStep(S.phq,n,ok)&&!S.ph[n]){S.ph[n]=DAY();S.st.ph++}}
+ else if(w?lst(n)!==1:!S.phq[n])return;
  if(w){S.st.rev++;dqInc('rev',1)}touch()}
 function gameResult(i,ok){gmRes('w|'+i,ok);if(ok)studied(i);const v=S.w[i];if(!v||!v[0])return;if(ok)fsOk(i);else{grade(i,0);v[1]=DAY()+1;if(v[5]===3)v[5]=2;touch(i)}}
 /* a right answer counts once a day; before its day it moves the next time only a little */
@@ -4828,9 +4827,9 @@ function distract(i,n,key){const lab=key(i),lv=W[i][2],pos=W[i][3],out=[],labs=n
  for(let t=0;t<400&&out.length<n;t++)add(rnd(W.length));return out}
 /* what the choices of a word question show */
 const qKey=kind=>kind==='en2tr'||kind==='listen'?k=>W[k][1]:kind==='sent'?sentForm:k=>W[k][0];
-/* three letters that are not in the word. No other word with the same meaning can be put together with them */
+/* two letters that are not in the word. No other word with the same meaning can be put together with them */
 function anaX(i,a){const o=W.map((w,j)=>j).filter(j=>j!==i&&W[j][0].length===a.length&&/^[a-z]+$/i.test(W[j][0])&&sameM(j,i)).map(j=>W[j][0].toLowerCase());let x=[];
- for(let t=0;t<20;t++){x=shuffle([...'aeiourstnlcdmphgbykw'].filter(c=>!a.includes(c))).slice(0,3);if(!o.some(w=>{const l=[...a,...x];return[...w].every(c=>{const k=l.indexOf(c);return k>=0&&l.splice(k,1)})}))break}return x}
+ for(let t=0;t<20;t++){x=shuffle([...'aeiourstnlcdmphgbykw'].filter(c=>!a.includes(c))).slice(0,2);if(!o.some(w=>{const l=[...a,...x];return[...w].every(c=>{const k=l.indexOf(c);return k>=0&&l.splice(k,1)})}))break}return x}
 function makeQ(kind,i){if(kind==='spell'||kind==='defsp')return{kind,i,hint:0};if(kind==='ana'){const a=W[i][0].toLowerCase().replace(/[^a-z]/g,'').split('');const s=shuffle([...a,...anaX(i,a)]);return{kind,i,n:a.length,tiles:s.map(c=>({c,u:0})),built:[]}}
  const key=qKey(kind);return{kind,i,key,opts:shuffle([i,...(kind==='res'?resDis(i,3):distract(i,3,key))])}}
 /* the loudspeaker of the listening questions: its waves move while something is read */
@@ -4868,7 +4867,7 @@ function qBody(q){
  if(q.kind==='res')return `<div class="opts op4">${q.opts.map((k,j)=>`<button class="opt ${q.done?(k===q.i?'right':k===q.pick?'wrong':'dim'):''}" data-act="ans" data-j="${j}" ${q.done?'disabled':''} aria-label="${LTR[j]}. resim">${wPic(k,'kq')||`<span class="kr9 kq em9">${W[k][6]||''}</span>`}<span class="k">${LTR[j]}</span></button>`).join('')}</div>`;
  if(q.opts)return `<div class="opts">${q.opts.map((k,j)=>`<button class="opt ${q.done?(k===q.i?'right':k===q.pick?'wrong':'dim'):''}" data-act="ans" data-j="${j}" ${q.done?'disabled':''}><span class="k">${LTR[j]}</span><span>${esc(q.key(k))}</span></button>`).join('')}</div>`;
  if(q.kind==='spell'||q.kind==='defsp')return `<input id="spell" class="spell" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="İngilizcesini yaz" placeholder="yaz…" value="${esc(q.typed||'')}" ${q.done?'disabled':''}><div class="${q.done?'gho':''}"><div class="row hints"><button class="chip" data-act="hint" data-h="1">İlk harfler</button><button class="chip" data-act="hint" data-h="2">${q.kind==='defsp'?'Anlamı':'Okunuş'}</button>${hasAudio()?`<button class="chip" data-act="say" data-i="${q.i}">Dinle</button>`:''}</div><div class="btns"><button class="btn pri wide" data-act="spell">Kontrol et</button></div></div>`;
- if(q.kind==='ana')return `<div class="slots">${q.tiles.slice(0,q.n||99).map((t,k)=>`${q.built[k]==null?'<span class="slot"></span>':q.done?`<span class="slot">${esc(q.tiles[q.built[k]].c)}</span>`:`<button class="slot on" data-act="unlt" data-k="${k}" aria-label="${esc(q.tiles[q.built[k]].c)}, geri al">${esc(q.tiles[q.built[k]].c)}</button>`}`).join('')}</div><div class="${q.done?'gho':''}"><div class="tiles t2" style="--c:${anaC(q.tiles.length,6)};--c5:${anaC(q.tiles.length,5)}">${q.tiles.map((t,k)=>`<button class="lt ${t.u?'used':''}" data-act="lt" data-k="${k}" ${t.u||q.done?'disabled':''} aria-label="${esc(t.c)}">${esc(t.c)}</button>`).join('')}</div><div class="row hints"><button class="chip" data-act="anaclr">Temizle</button></div></div>`;
+ if(q.kind==='ana')return `<div class="slots">${q.tiles.slice(0,q.n||99).map((t,k)=>`${q.built[k]==null?'<span class="slot"></span>':q.done?`<span class="slot">${esc(q.tiles[q.built[k]].c)}</span>`:`<button class="slot on" data-act="unlt" data-k="${k}" aria-label="${esc(q.tiles[q.built[k]].c)}, geri al">${esc(q.tiles[q.built[k]].c)}</button>`}`).join('')}</div><div class="${q.done?'gho':''}"><div class="tiles t2" style="--c:${anaC(q.tiles.length,6)};--c5:${anaC(q.tiles.length,5)}">${q.tiles.map((t,k)=>`<button class="lt ${t.u?'used':''}" data-act="lt" data-k="${k}" ${t.u||q.done?'disabled':''} aria-label="${esc(t.c)}">${esc(t.c)}</button>`).join('')}</div><div class="row hints"><button class="chip" data-act="anaclr">Temizle</button>${hasAudio()?`<button class="chip" data-act="say" data-i="${q.i}">Dinle</button>`:''}</div></div>`;
  return ''}
 /* the question card and the choices fill the screen; the answer panel opens over the bottom, so nothing moves */
 function qView(q){if(!q.t0)q.t0=Date.now();const k=q.kind;
@@ -5064,17 +5063,17 @@ const lesQ=()=>G.kind==='w'?G.all.length:G.kind==='p'||G.kind==='d'?G.pn*LPT:G.q
 function nextPart(){G.wr.push(...G.qs.filter(q=>q.ok===false));G.tot+=G.qs.length;setPart(G.p+1);G.phase=G.kind==='d'?'chat':'cards';
  save();rerender();scGo(0);sfx('lvl');
  tiloSay('cheer',G.kind==='d'?'Yarısı tamam! Sırada ikinci sohbet.':`Yarısı tamam! Sırada ${G.ids.length} yeni ${G.kind==='p'?'cümle':'kelime'}.`,2600);if(G.kind==='d')$('#tsay').classList.add('low')}
-function startLesson(l,j){l=l||curLevel();if(j==null)j=selLesson(l);let ids=lesIt(l,j);if(!ids.length)return;ids=i3Put(ids,l,j);
+function startLesson(l,j){l=l||curLevel();if(j==null)j=selLesson(l);let ids=lesIt(l,j);if(!ids.length)return;
  stopSpeak();G=newG({kind:'w',t:'kelime',l,j,all:ids,pn:partsOf(ids.length),phase:'cards'});setPart(0);spPrefetch('w',ids.filter(i=>i>=0));go('ders')}
 /* ---------- Tekrar: only what the learner put aside with "Tekrar edeceğim" ----------
-   Words, phrasal verbs and sentences, each remembered once leaves its list; until then it stays.
+   Words, phrasal verbs and sentences; each stays until the learner says "Öğrendim" (a card thrown to the right, the button on a card, the mark of the word).
    [times remembered, day it was last asked]: S.rk[word], S.phq[sentence], S.pvq[phrasal verb]. The list of the words itself is mark 1 in S.w */
-const RKN=1,RVN=20,rkGet=x=>Array.isArray(x)?x:[0,0];
-/* one answer → true when the item leaves the list */
-function rkStep(o,k,ok){const t=DAY(),[n,d]=rkGet(o[k]);touch();if(!ok){o[k]=[0,t];return false}if(n&&d===t)return false;if(n+1>=RKN){delete o[k];return true}o[k]=[n+1,t];return false}
+const RVN=20,rkGet=x=>Array.isArray(x)?x:[0,0];
+/* one answer → true when the item leaves the list. out: "Öğrendim" was said; a word only remembered stays */
+function rkStep(o,k,ok,out){touch();if(ok&&out){delete o[k];return true}o[k]=[ok?rkGet(o[k])[0]+1:0,DAY()];return false}
 /* idioms and set phrases; a sentence is closed with the sentences of its level */
 const phDey=k=>{const p=PH&&PH.p[k];return!!p&&(p[2]==='kalip'||p[2]==='deyim')},phLk=k=>need('cumle',((PH&&PH.p[k])||[])[3]||'A1');
-function phGrade(k,ok){const out=rkStep(S.phq,k,ok);if(out&&!S.ph[k]){S.ph[k]=DAY();S.st.ph++}dqInc('ph',1);return out}
+function phGrade(k,ok,ln){const out=rkStep(S.phq,k,ok,ln);if(out&&!S.ph[k]){S.ph[k]=DAY();S.st.ph++}dqInc('ph',1);return out}
 /* the number of a card: 0… a word, -1-k a sentence, PVC-k a phrasal verb */
 /* I3-k: the three forms of an irregular verb on one card. In S.pvq and S.sn.v it goes by '3|go', beside the phrasal verbs */
 const PVC=-1e6,I3=-5e6,isI3=i=>i<=I3,i3K=i=>I3-i,i3Nm=k=>'3|'+IV[k][0],isPv=i=>i<=PVC&&!isI3(i),pvI=i=>PVC-i,phI1=i=>i<0&&!isPv(i)&&!isI3(i)?-1-i:null;
@@ -5100,7 +5099,7 @@ function tkRows(){const w=revW(),p=revP(),y=ynN(),pl=need('cumle'),yl=need('yanl
 function tkSheet(){SH=null;
  sheet(`${shX()}<h2 class="lsh gsh">Tekrar</h2><p class="muted gsp">Yalnızca “Tekrar edeceğim” dediklerin ve yanlışların.</p>
  ${tkRows()}
- <p class="muted tkh">${ic('check')}<span>Bir kelimeyi ya da cümleyi hatırladığında listeden çıkar.</span></p>`)}
+ <p class="muted tkh">${ic('check')}<span>“Öğrendim” diyene kadar kartlar listede kalır.</span></p>`)}
 /* the two lists of one level; src 'LA1' is both of them, words first */
 const rvOf=l=>[revW().filter(i=>rvLv(i)===l),PH?revP().filter(i=>rvLv(i)===l):[]],rvL=s=>/^(A|w|p|L[ABC][12])$/.test(s),rvAll=s=>s==='A'?[...revW(),...revP()]:s==='w'?revW():s==='p'?revP():rvOf(s.slice(1)).flat();
 /* l: a level, '' = all of them, one after the other */function rvMix(l){const[w,p]=l?rvOf(l):[revW(),PH?revP():[]],t=a=>a.filter(i=>rvAt(i)[1]!==DAY()),lw=t(w),lp=t(p),a=lw.length+lp.length?[lw,lp]:[w,p],k=Math.min(a[1].length,Math.max(6,RVN-a[0].length));return[...a[0].slice(0,RVN-k),...a[1].slice(0,k)]}
@@ -5112,12 +5111,13 @@ function startReview(src){if(src==='l1')src='w';if((!src||src==='due'||src==='A'
  closeSheet();stopSpeak();G={mode:'review',src,all,ids,ci:0,rev:false,ok:0,no:0,out:0};spPrefetch('w',ids.filter(i=>i>=0));const ps=ids.map(phI1).filter(k=>k!=null);if(ps.length)spPrefetch('p',ps);go('tekrar')}
 const DUEN=10;
 /* a card of the review was thrown: right or left */
-function rvSwipe(i,ok){const out=rvMark(i,ok);ok?G.ok++:G.no++;if(out)G.out++}
-function rvMark(i,ok){let out=false;
- if(isI3(i)){const n=i3Nm(i3K(i));out=rkStep(S.pvq,n,ok);if(out)pvKn()[n]=1}
- else if(isPv(i))out=rkStep(S.pvq,PVB[pvI(i)][0],ok),out&&(pvKn()[PVB[pvI(i)][0]]=1);
- else if(i<0)out=phGrade(-1-i,ok);
- else{if(ok)fsOk(i);else grade(i,0);const v=wv(i);if(v[5]===1||!ok){v[5]=1;out=rkStep(S.rk,i,ok);if(out)v[5]=3}else if(v[5]===2&&v[0]>=4)v[5]=3;touch(i);dqInc('rev',1);studied(i)}
+function rvSwipe(i,ok){const out=rvMark(i,ok,rvL(G.src));ok?G.ok++:G.no++;if(out)G.out++}
+/* ln: the cards of the list itself, where right means "Öğrendim" */
+function rvMark(i,ok,ln){let out=false;
+ if(isI3(i)){const n=i3Nm(i3K(i));out=rkStep(S.pvq,n,ok,ln);if(out)pvKn()[n]=1}
+ else if(isPv(i))out=rkStep(S.pvq,PVB[pvI(i)][0],ok,ln),out&&(pvKn()[PVB[pvI(i)][0]]=1);
+ else if(i<0)out=phGrade(-1-i,ok,ln);
+ else{if(ok)fsOk(i);else if(ln)markList(i,1);else grade(i,0);const v=wv(i);if(v[5]===1||!ok){v[5]=1;out=rkStep(S.rk,i,ok,ln);if(out)v[5]=3}else if(v[5]===2&&v[0]>=4)v[5]=3;touch(i);dqInc('rev',1);studied(i)}
  S.st.rev++;return out}
 
 /* lesson header. Cards that are learned (cnt): close, bar, how many. Questions (qhead) have no number: the hearts far left, the bar fills the rest, close at the right;
@@ -5130,7 +5130,7 @@ function qhead(pc,x){const e=x?`<span class="cnt">${x}</span>`:'';if(!(G&&G.hp)&
 /* swipe cards */
 /* a lesson that is done again: where this card was put the last time, small at its upper right */
 const crdWas=(k,l)=>!G||G.mode==='review'||!k||G.marks&&G.marks[l]!=null?'':`<span class="was9 ${LS[k].c}">${LS[k].n}</span>`;
-const stampR=mode=>mode==='review'?['HATIRLADIM','HATIRLAMADIM']:['ÖĞRENDİM','TEKRAR EDECEĞİM'];
+const stampR=mode=>mode==='review'&&!rvL(G.src)?['HATIRLADIM','HATIRLAMADIM']:['ÖĞRENDİM','TEKRAR EDECEĞİM'];
 /* the word stands in the middle of the card, the example in the middle of what is left below it. The Turkish has its place from the beginning (.hd9 = not yet seen), so nothing moves when it is shown (reveal) */
 const exZ=h=>h?`<div class="exz">${h}</div>`:'';
 /* a word without a picture: its sentence stands in the place of the picture. ipucu.json: {word: [a line that says when it is used, the part of the Turkish sentence that is this word, where it begins when it is not the first]} */
@@ -5166,14 +5166,6 @@ function i3Q(k,n){const x=IV[k],b=x[0],f=n?x[2]:x[1],ok=new Set([f,...f.split(',
  add(n?x[1]:x[2]);add(b.endsWith('e')?b+'d':b+'ed');add(b);/* others from this level or below, so that every answer is a form that may have been seen */const lv=L6.indexOf(ivLv(k));for(const y of shuffle(IV.filter((y,j)=>y!==x&&L6.indexOf(ivLv(j))<=lv)))add(n?y[2]:y[1]);
  const s=shuffle(o),all=x.slice(0,3).map(sh).join(' – ');
  return{pv:i3Nm(k),say:b,kind:'mc',ph:qWord(b),sub:`${n?3:2}. hâli hangisi?`,o:s.map(sh),a:s.indexOf(f),fb:[all,x[3]],why:`<b>${esc(all)}</b> = ${esc(x[3])}`}}
-/* which lesson of a level brings which verbs: never before the verb itself, two in a lesson at most, in A1 not in the first quarter. What does not fit waits in the last lesson and comes in the lessons after it */
-function i3Plan(l){const q=lesSeq(l);if(q.i3)return q.i3;const n=lesN(l),r=Array.from({length:n},()=>[]),st=l==='A1'?n>>2:0;
- ivSet(l).map(k=>[q.at.get(IDX.get(IV[k][0]))||0,k]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).forEach(([j,k])=>{j=Math.max(j,st);while(j<n-1&&r[j].length>1)j++;r[j].push(k)});return q.i3=r}
-/* a lesson done again brings its own verbs; a new one also those left behind in lessons and levels that were passed without them */
-function i3For(l,j){const a=(i3Plan(l)[j]||[]).slice(0,2);if((S.les8[l]||{})[j])return a;const nw=k=>!S.pvq[i3Nm(k)]&&!pvKn()[i3Nm(k)],o=a.filter(nw);
- for(const m of L6.slice(0,L6.indexOf(l)+1)){if(o.length>1)break;i3Plan(m).forEach((v,n)=>{if(m!==l||n<=j)for(const k of v)if(o.length<2&&nw(k)&&!o.includes(k))o.push(k)})}return o}
-/* behind its verb when that is in the lesson, else at the end of a half */
-function i3Put(ids,l,j){const o=[...ids],a=i3For(l,j);a.forEach((k,n)=>{const p=o.indexOf(IDX.get(IV[k][0]));o.splice(p>=0?p+1:!n&&a.length>1?ids.length>>1:o.length,0,I3-k)});return o}
 function pvCardHTML(k,rev,mode){const x=PVB[k],R=stampR(mode);
  return `<span class="stamp r">${R[0]}</span><span class="stamp l">${R[1]}</span><span class="lvb">${lvdot(x[2])}<span class="dyt">Phrasal verb</span></span>${crdWas(S.pvq[x[0]]?1:pvKn()[x[0]]?3:0,'pv'+k)}
  <div class="w" style="--n:${wdMax(x[0])}">${esc(x[0])}</div>${hasAudio()?`<button class="ib co say" data-act="say" data-t="${esc(x[0])}" aria-label="Dinle">${ic('sound')}</button>`:''}
@@ -5183,7 +5175,7 @@ function phCardHTML(k,rev,mode){const p=PH.p[k],R=stampR(mode);
  <div class="w ph">${esc(p[0])}</div>${hasAudio()?`<button class="ib co say" data-act="sayp" data-i="${k}" aria-label="Dinle">${ic('sound')}</button>`:''}
  <p class="tr${rev?'':' hd9'}">${esc(p[1])}</p><p class="hint${rev?' hd9':''}">Türkçesi için karta dokun</p>`}
 const swBar=()=>{const rv=G.mode==='review',n=G.ids.length,N=rv?n:G.all.length,at=(rv?0:G.c0)+G.ci;return[rv?barF(G.ci,n):barF(at+G.tot,N+lesQ()),`${at+1}/${N}`]};
-function rSwipe(){const rv=G.mode==='review',n=G.ids.length,i=G.ids[G.ci],[pc,nr]=swBar(),L=rv?['Hatırlamadım','Hatırladım']:['Tekrar edeceğim','Öğrendim'];
+function rSwipe(){const rv=G.mode==='review',n=G.ids.length,i=G.ids[G.ci],[pc,nr]=swBar(),L=rv&&!rvL(G.src)?['Hatırlamadım','Hatırladım']:['Tekrar edeceğim','Öğrendim'];
  return `<div class="ls swl">${lhead(pc,nr)}
  <div class="stage" id="stage">${G.ci+2<n?'<div class="sc back2"></div>':''}${G.ci+1<n?'<div class="sc back1"></div>':''}<div class="sc" id="topc" data-i="${i}">${cardHTML(i,G.rev,G.mode)}</div></div>
  <div class="sact"><button class="btn bl" data-act="swl">${ic('repeat')}${L[0]}</button><button class="btn br" data-act="swr">${ic('check')}${L[1]}</button></div></div>`}
@@ -5291,8 +5283,8 @@ function rReview(){if(!G||G.mode!=='review')return home();if(G.over)return rRevR
 function endReview(){const n=G.ids.length;G.gain=pracXp(n);
  G.over=1;checkAch();save();qsThen(()=>{rerender();sfx('end')})}
 function rRevRes(){const L=rvL(G.src),l=L?rvAll(G.src):[],rn=L?rvLeft(l):0,un=G.src==='p'?'cümle':/^[AL]/.test(G.src)?'kart':'kelime';return `<div class="ls res9"><div class="res">${masA(G.ok>=G.no?'cheer':'think','pop')}<h2>Tekrar bitti</h2><p class="muted">${revTxt(G.ids)} gözden geçirildi</p>
- <div class="kp"><div><b style="color:var(--ok)">${G.ok}</b><span>Hatırladım</span></div><div><b style="color:var(--l1)">${G.no}</b><span>Hatırlamadım</span></div><div><b>${G.gain?'+'+G.gain:'0'}</b><span>XP</span></div></div>
- ${L?`<p class="muted rvo">${G.out?`<b>${G.out} ${un}</b> hatırlandı, listeden çıktı. `:''}${rn?'':l.length?'Bugünlük hepsi bu kadar. Kalanlar yarın yeniden gelir.':'Listen bomboş, hepsini öğrendin!'}</p>`:''}
+ <div class="kp"><div><b style="color:var(--ok)">${G.ok}</b><span>${L?'Öğrendim':'Hatırladım'}</span></div><div><b style="color:var(--l1)">${G.no}</b><span>${L?'Tekrar':'Hatırlamadım'}</span></div><div><b>${G.gain?'+'+G.gain:'0'}</b><span>XP</span></div></div>
+ ${L?`<p class="muted rvo">${G.out?`<b>${G.out} ${un}</b> öğrenildi, listeden çıktı. `:''}${rn?'':l.length?'Bugünlük hepsi bu kadar. Kalanlar yarın yeniden gelir.':'Listen bomboş, hepsini öğrendin!'}</p>`:''}
  <div class="btns">${rn?`<button class="btn pri wide" data-act="review" data-src="${G.src}">${ic('repeat')}Devam et (${rn} ${un})</button>`:''}<button class="btn${rn?' soft':' pri'} wide" data-act="bkto">${BKN[backTo()]}</button></div>${prEnd()}</div></div>`}
 function quitSession(){tsOff();if(!G)return go('home');clearTimeout(G.tm);const m=G.mode,from=G.from==='profil'&&G.phase==='res'?'':G.from,kd=G.kind,bk=G.bk;stopSpeak();micOff();G=null;if(from==='ogren'){go('ogren');return}if(from==='onb'){go('home');return}if(from==='profil')return go('profil');if(kd==='b')return go('kitap/'+bk);if(kd==='s')return go('sinavlar');go(m==='lesson'&&kd!=='y'?'home':backTo())}
 
@@ -7193,13 +7185,13 @@ function tkCard(i){const p=phI1(i),v=isPv(i)?PVB[pvI(i)]:null,t=isI3(i)?i3K(i):-
   tr=t>=0?x[3]:x[1],ex=w&&x[8]?[esc(x[8]).replace(/\*([^*]+)\*/,'<b>$1</b>'),x[9]]:v?[esc(x[3]).replace(/\[([^\]]+)\]/,'<b>$1</b>'),x[4]]:null;
  return `<div class="tkk9" data-act="tktr" data-i="${i}"><span class="lvb">${lvdot(rvLv(i))}${t>=0?i3Tg:v||w&&pvOf(x[0])?PVTG:p!=null?phDyT(p):''}</span>${w&&S.set.emo?wPic(i,'kc')||(x[6]?`<div class="emo">${x[6]}</div>`:''):''}
  <b class="en${p!=null?' ph':''}">${esc(x[0])}</b><p class="tr">${esc(tr)}</p>${t>=0?i3Dl(t):''}${ex?`<div class="exb"><p class="ex">${ex[0]}</p>${ex[1]?`<p class="ext">${esc(ex[1])}</p>`:''}</div>`:''}
- <p class="hint">Türkçesi için karta dokun</p><div class="tkb9">${t>=0?hasAudio()?`<button class="ib co say" data-act="say3" data-k="${t}" aria-label="Üç hâlini dinle">${ic('sound')}</button>`:'':p!=null?sayP(p):sayBtn(x[0],'co',w?i:undefined)}<button class="btn sm" data-act="tkok" data-i="${i}">${ic('check')}Hatırladım</button></div></div>`}
+ <p class="hint">Türkçesi için karta dokun</p><div class="tkb9">${t>=0?hasAudio()?`<button class="ib co say" data-act="say3" data-k="${t}" aria-label="Üç hâlini dinle">${ic('sound')}</button>`:'':p!=null?sayP(p):sayBtn(x[0],'co',w?i:undefined)}<button class="btn sm" data-act="tkok" data-i="${i}">${ic('check')}Öğrendim</button></div></div>`}
 const tkAt=e=>{const c=e.firstElementChild;return c?Math.max(0,Math.min(TKA.length-1,Math.round(e.scrollLeft/(c.offsetWidth+10)))):0};
 function tkFill(){const e=$('#tkc');if(!e)return;const k=tkAt(e),n=e.children.length;if(n<TKA.length&&k>n-8)e.insertAdjacentHTML('beforeend',TKA.slice(n,n+20).map(tkCard).join(''));$('#tkn').textContent=`${fmt(k+1)} / ${fmt(TKA.length)}`}
 function tkBind(){const e=$('#tkc');if(!e||e._b)return;e._b=1;let f=0;e.addEventListener('scroll',()=>{if(!f)f=requestAnimationFrame(()=>{f=0;tkFill()})},{passive:true})}
-/* remembered: the card leaves the list */
-function tkOk(b){const i=+b.dataset.i,k=TKA.indexOf(i),c=b.closest('.tkk9');if(k<0)return;rvMark(i,true);TKA.splice(k,1);activity();checkAch();save();sfx('swR');buzz(10);
- if(!TKA.length){toast('Hepsini hatırladın, listen boş');refreshView();return}c.remove();tkFill()}
+/* "Öğrendim": the card leaves the list */
+function tkOk(b){const i=+b.dataset.i,k=TKA.indexOf(i),c=b.closest('.tkk9');if(k<0)return;rvMark(i,true,true);TKA.splice(k,1);activity();checkAch();save();sfx('swR');buzz(10);
+ if(!TKA.length){toast('Hepsini öğrendin, listen boş');refreshView();return}c.remove();tkFill()}
 function gmTek(){const gs=GAMES.filter(g=>!g.hm&&needOK(g)&&!gmHid(g)),d=gDay(gs),rc=gRec(d);
  return `
  ${gmTop9(d,rc)}
@@ -10612,7 +10604,7 @@ function ntPlan(now=Date.now()){const n=S.set.ntf,z=new Date(now),T=DAY(),at=(d,
   else add('pratik',at(0,n.h),turn(NTX.pratik(),0),'home',{e:at(0,NTQ[1])});
   if(st>0&&d===(act1?1:0))add('seri',at(d,s2),turn(NTX.seri(st),d),'home',{e:at(d,NTQ[1]+30)});
   add('kelime',at(d,570),ntWord(d),'home',{f:1});
-  if(!(d%2)){const c=need('tekrar')?0:revW().length+revP().length;if(c>2)add('tekrar',at(d,750),[`Tekrar listende ${fmt(c)} kart var`,'Hatırladıkların listeden çıkar.'],'home',{f:1})}
+  if(!(d%2)){const c=need('tekrar')?0:revW().length+revP().length;if(c>2)add('tekrar',at(d,750),[`Tekrar listende ${fmt(c)} kart var`,'“Öğrendim” diyene kadar listede kalırlar.'],'home',{f:1})}
   if(wd===1||wd===5)add('kitap',at(d,660),ntBook(),'kitaplar',{f:1});
   if((wd===0||wd===4)&&(d||!act1))add('pratik',at(d,930),turn(NTX.pratik(),d),'home',{f:1});
   if(wd===2||wd===6){const a=GAMES.filter(g=>g.id!=='karisik'&&!g.hm&&needOK(g)&&!need('g:'+g.id)),g=a.length?a[((T+d)*5+3)%a.length]:null;add('oyun',at(d,960),g&&[`Günün oyunu: ${g.n}`,'Rekorunu kırabilir misin?'],'oyunlar',{f:1})}
