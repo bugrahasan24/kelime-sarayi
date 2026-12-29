@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v136`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v137`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -34,6 +34,7 @@
 - Geri kaydırma: ana ekrana eklenmiş iPhone uygulamasında geçmişe kayıt eklenmez (`HSO`), yoksa sağa çekince açılış resmi görünür; soldan geri hareketi uygulamanın kendisindedir (`EG`).
 
 ## Durum
+- Yapıldı, yayında (önbellek v137): metni değiştiği için kaydı kalkan 10 cümle (4 deyim, 4 dil bilgisi, 2 diyalog) yeniden Holden sesiyle kaydedildi: `a/q48.mp3`. Holden için Higgsfield `text2speech_v2`, `variant: seed_speech` kullanılır; öbür motorlar aynı adla başka tınıda okur. `idx.json`’da `g` ve `d` kaydının üçüncü sayısı varsa o `q` paketinden çalar. Hiç kaydı olmayanlar (42 kelime, 242 dil bilgisi örneği) ile `{ad}` geçen 2 diyalog cümlesini telefonun sesi okur.
 - Yapıldı, yayında (önbellek v136): ücretsiz sürümde Alıştırmalar, Öğren, Kitaplar, Tilo’yu ara ve Lig sekmeleri ilk günden açık (`GTL`de yalnız görevler 4 ve rozetler 8 kaldı); içerikteki Pro kilitleri duruyor. Günlük görevler birbiriyle çakışmaz (`QNX`, `QLK`): günde tek ders türü (`kel` = kelime dersi, `cl`, `gr`), “XP kazan” ve “Doğru cevap ver” yalnız yedek.
 - Bekliyor (kullanıcı üç tasarımdan birini seçecek): ana ekran tamamen sabit; aşağıdan yukarı çekince görevler Tilo’nun ayaklarına kadar gelen panelde açılır; “Bugünün görevleri” başlığı ve kaç görevin bittiği sayısı yok.
 - Yapıldı: revize paketi, gramer denetimi (`GRAMER-DENETIM.md`), 2. revize paketi (yukarıdaki kurallar), `us` sesi düzeltildi.
@@ -45,7 +46,7 @@
 - Yapıldı, yayında (önbellek v134): tekrar listesinden yalnız “Öğrendim” çıkarır (liste kartlarının tuşları “Tekrar edeceğim / Öğrendim”; unutulan kelimeler ve favoriler tekrarında “Hatırladım” kalır, listeden çıkarmaz: `rvMark` `ln`); alıştırmalar tekrar listesini azaltmaz; Harf Karmaşası’nda fazladan 2 harf ve “Dinle” tuşu; 3 hâl kartı kelime derslerinden kalktı.
 - Yapıldı, yayında (önbellek v132): kullanıcı onayıyla 38 kelime kaldırıldı (wine, beer, casino, pork, monk, Christmas, Halloween, gay vb.; `bet` fiilin 3 hâlinden de çıktı). Kelime sayısı 9.624. Satırları `words6.json` içinde boş durur, çünkü ilerleme sıra numarasıyla saklanır; satır silinmez, yerine kelime konmaz. `ord` eski sırayı tutar, `toV132` biten dersleri yeni sıraya taşır, `wNum` gerçek sayıyı verir.
 - Resim kuralı (kullanıcı): haç ve Davut yıldızı kullanılmaz; yalnız dinî kelimeler dinî çizilir, tarafsız kelimeler İslami öğeyle çizilmez; ay yıldız yalnız Müslümanlıkla ilgili olanlarda. church, priest, pastor, altar, alcohol, homeland yeniden çizildi (sayfa 200); tomb eski tarafsız resmine döndü.
-- Yapıldı, yayında (önbellek v135): deyimlerde 4, dil bilgisinde 3, `testament` ve `exodus` örneklerinde birer cümle değişti. Yeniden yazılan kayıtlı cümleleri telefonun sesi okur (`SPNO`). `b2-6` ve `c1-2` kitaplarından pub, köyün azizi ve şarap geçen yerler çıktı; sesleri de aynı yerden kesildi (`ab/b2-6-1k`, `b2-6-3k`, `c1-2-4k`; `wt.json`, `meta.json`).
+- Yapıldı, yayında (önbellek v135): deyimlerde 4, dil bilgisinde 3, `testament` ve `exodus` örneklerinde birer cümle değişti. `b2-6` ve `c1-2` kitaplarından pub, köyün azizi ve şarap geçen yerler çıktı; sesleri de aynı yerden kesildi (`ab/b2-6-1k`, `b2-6-3k`, `c1-2-4k`; `wt.json`, `meta.json`).
 - Yapıldı, yayında (önbellek v133): kullanıcı onayıyla `bar` = çubuk, `bishop` = fil (satranç), `lover` = seven kişi, `ex` = eski eş; içinde Noel, kilise, içki, piyango ya da sevgili geçen 44 örnek cümle ve bazı hatırlatma cümleleri tarafsız yazıldı; kelime emojilerinden haç, içki ve kumar işaretleri çıktı.
 - Yapıldı, yayında (önbellek v131): anlamı uygun, resmi uymayan 29 kelimeye İslam’a uygun resim (`img/kr1` ve `img/kk1` 199; angel, devil, preach, clergy, tomb, cheers, yoga, random vb.).
 - Yapıldı, yayında (önbellek v130): 9662 kelimenin resimleri tarandı; 184 kelimeye 162 yeni çizim bağlandı (`img/kr1` ve `img/kk1` 194–198, `KRT`): anlamına uymayan ya da içinde içki, haç, kumar, domuz, cadı gibi öğe geçen nötr kelimeler düzeltildi, 28 resimsiz kelime resimlendi. Eski sayfalara dokunulmadı. Konusu doğrudan içki, kumar, uyuşturucu, domuz, başka din ya da Cadılar Bayramı/Noel olan kartlar yerinde duruyor; kaldırılmaları kullanıcı kararını bekliyor.
