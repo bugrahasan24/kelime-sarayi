@@ -34,6 +34,16 @@
 - Geri kaydırma: ana ekrana eklenmiş iPhone uygulamasında geçmişe kayıt eklenmez (`HSO`), yoksa sağa çekince açılış resmi görünür; soldan geri hareketi uygulamanın kendisindedir (`EG`).
 
 ## Durum
+- Denetim (v145 oynanarak, ikinci denetçiyle; hiçbiri düzeltilmedi, kullanıcı kararı bekliyor):
+  1. “Günün oyunu” bildirimi sayfadakinden farklı, bazen gizli oyunu söylüyor (`ntPlan` `gmHid` süzmüyor).
+  2. Haber, “Konumun kapalı” penceresinin üstüne çıkıyor (`nwOk` listesinde `#yer9` yok).
+  3. Deneme fiyatı: can penceresi, “Canın bitti” ve Ayarlar’da aylık (`trPl`), Pro sayfasında yıllık (`prSel`).
+  4. Dersten çıkma penceresi “bütün ilerlemen silinir” diyor; kart işaretleri ve doğru cevap sayacı kalıyor.
+  5. Öğren araması “went” için “açılan dersler arasında yok” diyor, olmayan kelimede de “yenileri açılır” (`ogFind`); “94 kelime” 74 düzensiz fiil biçimini de sayıyor (`ogCount`).
+  6. Boşluk sorularında ek (-ed, -ing, -s) yaklaşık %6, a/an yaklaşık %1,5 soruda cevabı ele veriyor (`distract`).
+  7. İki doğru cevap: `sinav.json` 121 (Hold / Hang on a minute), `beabout` (were due / were about). Kabul edilmeyen doğru cevap: `future` “falling”, `partcl` “having opened”.
+  8. Yazım ve metin: “holden’ın sesi” (`proLine`), 4. adımda “Son bir adım”, “Bitirdiğin her oyun 5 XP” (Dinleme/Konuşma 10, 6. turdan sonra 2).
+  9. Karar: ligde günde 70–90 XP ile düzenli çalışan ilk haftadan sonra yükselemiyor (`lgTarget`, kendi temposu × 1,15).
 - Yapıldı, yayında, metinleri kullanıcı onayladı (önbellek v145): haberler “Taşan Tilo” tasarımında: üstte oval, Tilo habere göre duruyor (`nwShow`, `.nw9`, `NWC`), başlık ve kısa açıklama; dokununca kapanır, o sırada üst çubuğun içi gizlenir.
 - Yapıldı, yayında (önbellek v144): haberler (level, lig, seri, yarış) yalnız ana ekranda çıkar (`news`, `nwOk`); başka sayfada sırada bekler, ana ekrandan çıkınca kapanır. Dokunuşa verilen cevap ve hata yazıları (`toast`) olduğu yerde çıkar. Ders dışı görev penceresi ve alev dönüşümü de yalnız ana ekranda.
 - Yapıldı, yayında (önbellek v143): Alıştırmalar’da “Tekrar edeceklerim” seçiliyken kart Çevrim içi sekmesinin kenarında görünmüyor; yan yana sayfaların arası 36 px (`PGG`, `.pgs`), 32’nin altına inmez.
