@@ -1,21 +1,29 @@
 // TiloTalk yarışma odası (Firestore ile canlı, 10 kişiye kadar) ve bire bir eşleşme (düello).
-// Veri: rooms/{KOD} (oyunu kuran, seviye, sorular, durum) ve rooms/{KOD}/players/{uid} (ad, avatar, puan).
-// Soruları odayı kuran telefon üretir ve odaya yazar; herkes aynı soruları aynı sırayla görür.
+// Veri: rooms/{KOD} (kuran, tür, sorular, durum) ve rooms/{KOD}/players/{uid} (ad, avatar, puan).
+// Grup: arkadaşların kodla bir kez girdiği kalıcı lobi (mode 'grup'). Lobide soru yoktur; topic alanında lobinin tohumu, oyuncunun score alanında
+// en son katıldığı oyunun sırası durur. Her oyun ayrı bir odadır (mode 'g:alıştırma'); kodu tohum ve sıradan hesaplanır, bu yüzden lobidekiler
+// yeni oyunu kod yazmadan bulur ve lobideki herkes oyun başlatabilir. Grup oyununda kimse öbürlerinden önce ilerlemez:
+// soru (10 sn, herkes işaretleyince ya da süre dolunca biter), doğru cevap, sıralama, sonraki soru.
 // Düello: queue/{seviye} o seviyede bekleyen tek kişiyi tutar. "Rakip bul"a basan, bekleyen biri varsa
 // onu kuyruktan atomik olarak alır (transaction) ve bekleyenin seçtiği kodla odayı kurar; yoksa kendisi bekler.
 import {
   doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, onSnapshot, serverTimestamp, runTransaction
 } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+import { createSoru, KONULU } from './grup-soru.js';
 
 const NS = [10, 20, 30]; // seçilebilen soru sayıları
-const QTS = { kelime: 15000, cumle: 20000, gramer: 25000 }; // soru başına süre (ms)
-const MODES = [['kelime', 'Kelime'], ['cumle', 'Cümle'], ['gramer', 'Dil bilgisi']];
 const MAX = 10;        // odadaki en fazla kişi
 const NEXT = 1300;     // cevaptan sonra bekleme (ms)
 const CH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const LTR = ['A', 'B', 'C', 'D'];
 const DN = 10;          // düello soru sayısı
 const DQT = 10000;      // düello soru süresi (ms)
+const GQT = 10000;      // grup oyununda soru süresi (ms)
+const GRACE = 2500;     // süre dolunca öbürlerinin cevabı en çok bu kadar beklenir (ms)
+const SHOW = 2300;      // doğru cevabın göründüğü süre (ms)
+const RANK = 5000;      // sıralama ekranının süresi (ms)
+const ROWH = 62;        // sıralama satırının yüksekliği (px)
+const DAY = 864e5;
 const STALE = 20000;    // bu kadar süredir haber vermeyen bekleyen kişi kuyruktan sayılmaz (ms)
 
 // Cümle ve dil bilgisi verileri ilk ihtiyaçta yüklenir (service worker önbelleğe alır).
@@ -29,7 +37,8 @@ export function createLive({ db, KS, getUser, openLogin }) {
   let R = null;        // aktif oda
   // seçilmediyse Oyunlar başlığındaki seviye
   const gLv = () => KS.L6.includes(KS.S.pool) ? KS.S.pool : KS.curLevel();
-  const C = { mode: 'kelime', lvl: null, topic: '', n: 20 }; // oda kurarken seçilenler
+  const C = { g: 'anlamsec', lvl: null, gr: false, topic: '*', n: 10 }; // grup oyunu kurarken seçilenler; gr: dil bilgisi konusuyla
+  let L = null;        // içinde olduğum grup (lobi)
   let tick = 0, nextT = 0, busy = false;
   const QT = () => (R && R.room && R.room.qt) || 15000;
 
@@ -47,6 +56,9 @@ export function createLive({ db, KS, getUser, openLogin }) {
   const myName = () => KS.ad().slice(0, 24);
   const myAv = () => (KS.S.prof.av == null ? -1 : KS.S.prof.av | 0);
   const link = c => `${location.origin}${location.pathname}?oda=${c}`;
+  const soru = createSoru({ KS, phrases: () => loadPH().then(d => d.p), grammar: loadGM });
+  const grp = (r = R) => !!(r && r.room && String(r.room.mode).startsWith('g:'));
+  const gName = m => { const g = KS.GAMES.find(x => x.id === String(m).slice(2)); return g ? g.n : 'Oyun'; };
   const sorted = () => (R ? R.players.slice().sort((a, b) => b.score - a.score || a.name.localeCompare(b.name)) : []);
   const mine = () => R && R.players.find(p => p.id === me().uid);
   // Yarışı bitirmeden çıkan kişi: kaydında done var ama soruları eksik.
@@ -120,12 +132,6 @@ export function createLive({ db, KS, getUser, openLogin }) {
     return qs;
   }
 
-  async function buildQs(c) {
-    if (c.mode === 'cumle') return even(await phraseQs(c.lvl, c.n));
-    if (c.mode === 'gramer') return even(await grammarQs(c.lvl, c.topic, c.n));
-    return even(await wordQs(c.lvl, c.n));
-  }
-
   const unsub = r => r.un.forEach(u => { try { u(); } catch (e) {} });
   // all: oturum kapandı, sonucu beklenen yarış da bırakılır
   let late = null;
@@ -136,16 +142,18 @@ export function createLive({ db, KS, getUser, openLogin }) {
     if (R && !all && R.xr && !R.settled) { if (late) unsub(late); late = R; }
     else if (R) unsub(R);
     if (all && late) { unsub(late); late = null; }
+    if (all) dropL();
     R = null;
   }
 
   // Katıldığım yarışlar: bir gün sonra (hesap silinirken hemen) kaydım ve kurduğum oda sunucudan silinir.
   const OLD = 'tt_odalar';
   const rooms = () => { try { return JSON.parse(localStorage.getItem(OLD)) || []; } catch (e) { return []; } };
-  const keep = l => { try { localStorage.setItem(OLD, JSON.stringify(l.slice(-60))); } catch (e) {} };
+  const keep = l => { try { localStorage.setItem(OLD, JSON.stringify(l.slice(-200))); } catch (e) {} };
   async function sweep(all) {
     const u = me() && me().uid;
     if (!u) return;
+    if (all) { dropL(); saveG(null); }
     for (const [code, id, t] of rooms()) {
       if (id !== u || (!all && Date.now() - t < 864e5)) continue;
       try {
@@ -156,19 +164,22 @@ export function createLive({ db, KS, getUser, openLogin }) {
     }
   }
 
+  const touch = code => keep([...rooms().filter(x => x[0] !== code), [code, me().uid, Date.now()]]);
   function watch(code) {
     stop();
-    keep([...rooms().filter(x => x[0] !== code), [code, me().uid, Date.now()]]);
+    touch(code);
     R = { code, room: null, players: [], un: [], k: -1, q: null, score: 0, ok: 0, awarded: false };
     const cur = R;
-    const shut = () => { clearInterval(tick); clearTimeout(nextT); cur.room = { state: 'closed' }; askDone(); refresh(); };
+    const shut = () => { clearInterval(tick); clearTimeout(nextT); if (cur.grp) { askDone(); stop(); KS.toast('Oyun kapandı'); return refresh(); } cur.room = { state: 'closed' }; askDone(); refresh(); };
     cur.un.push(onSnapshot(roomRef(code), s => {
       if (R !== cur) return;
       if (!s.exists()) return shut();
       const prev = cur.room && cur.room.state, d = s.data();
       // Yarış başladıktan sonra kuran kişi çıksa da kalanlar bitirir (eski sürümler odayı kapatır).
       if (d.state === 'closed' && cur.k >= 0) { d.state = 'play'; cur.hostGone = true; }
-      cur.room = d;
+      cur.room = d; cur.grp = grp(cur);
+      if (d.state === 'closed' && cur.grp) return shut();
+      gather(cur);
       if (d.state === 'play' && cur.k < 0) begin();
       if (prev !== d.state) { askDone(); refresh(); }
     }, () => { if (R === cur) shut(); }));
@@ -179,6 +190,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
       const m = mine();
       if (m && cur.k < 0 && cur.room && cur.room.state === 'play') begin();
       hostFinish();
+      if (cur.grp && cur.room.state === 'play' && cur.k >= 0 && cur.k < cur.room.qs.length) return gCheck();
       if (cur.room && cur.room.mode === 'duel' && cur.room.state === 'lobby' && cur.room.host === me().uid && cur.players.length >= 2 && !cur.starting) {
         cur.starting = true;
         updateDoc(roomRef(code), { state: 'play', startAt: serverTimestamp() }).catch(() => { cur.starting = false; });
@@ -190,20 +202,22 @@ export function createLive({ db, KS, getUser, openLogin }) {
   // Herkes bitirince odayı kuran oyunu kapatır.
   function hostFinish() {
     const r = R && R.room;
-    if (!r || r.state !== 'play' || r.host !== me().uid || !R.players.length) return;
+    if (!r || r.state !== 'play' || r.host !== me().uid || !R.players.length || grp() && R.k < r.qs.length) return;
     if (R.players.every(p => p.done)) updateDoc(roomRef(R.code), { state: 'done' }).catch(() => {});
   }
 
-  const IMM = ['ders', 'tekrar', 'oyun', 'onb'];
+  const IMM = ['ders', 'tekrar', 'oyun', 'onb', 'arama'];
   function begin() {
     if (!onLive()) { // yarış, oyuncu başka sayfadayken başladı: ders ya da oyun ortasında değilse sayfaya götürülür
       if (!R.told) { R.told = true; KS.toast(IMM.includes(KS.CUR) ? 'Yarış başladı! Oyunlar > Çevrimiçi’den gir' : 'Yarış başladı!'); if (!IMM.includes(KS.CUR)) KS.go(R.room.mode === 'duel' ? 'duel' : 'canli'); }
       return;
     }
     const m = mine();
+    if (!m && grp()) return; // kaydım henüz gelmedi
     R.k = m ? Math.min(m.k || 0, R.room.qs.length) : 0;
     R.score = m ? m.score || 0 : 0; R.ok = m ? m.ok || 0 : 0;
     if (R.k >= R.room.qs.length) return refresh();
+    if (grp()) return gShow();
     showQ();
   }
 
@@ -225,6 +239,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
 
   function answer(j) {
     if (!R || !R.q || R.q.done) return;
+    if (grp()) return gAnswer(j);
     clearInterval(tick);
     const qd = R.room.qs[R.k], q = R.q;
     q.done = true; q.pick = j; q.ok = j === qd.a;
@@ -246,7 +261,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
           R.oppDeadline = Date.now() + wait;
           if (wait) setTimeout(() => { if (R === cur) refresh(); else if (late === cur) settle(cur); }, wait + 100);
         }
-        refresh();
+        refresh(); nextGame();
       } else showQ();
     }, NEXT);
   }
@@ -284,29 +299,376 @@ export function createLive({ db, KS, getUser, openLogin }) {
   const closed = k => KS.need ? KS.need(k) : KS.pro === false;
   const noPro = k => closed(k) && (KS.proAsk(k), true);
 
+  /* ---------- grup: kodla bir kez girilen kalıcı lobi ---------- */
+  const GK = 'tt_grup';
+  const savedG = () => { try { const g = JSON.parse(localStorage.getItem(GK)); return g && me() && g.u === me().uid && /^[A-Z0-9]{6}$/.test(g.c) ? g : null; } catch (e) { return null; } };
+  const saveG = c => { try { c ? localStorage.setItem(GK, JSON.stringify({ c, u: me().uid, t: Date.now() })) : localStorage.removeItem(GK); } catch (e) {} };
+  let swept = Promise.resolve(), entering = null, reErr = false;
+  const newP = () => ({ name: myName(), av: myAv(), score: 0, ok: 0, k: 0, done: false });
+  // Oyunun kodu lobinin tohumundan ve oyunun sırasından çıkar: lobidekiler kod yazmadan aynı odayı bulur.
+  function codeOf(seed, g) {
+    let h = 2166136261;
+    for (const c of `${seed}|${g}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+    return Array.from({ length: 6 }, () => { h = Math.imul(h ^ h >>> 15, 2246822507) + 0x9e3779b9 | 0; h ^= h >>> 13; return CH[(h >>> 0) % CH.length]; }).join('');
+  }
+  const top0 = () => { try { scrollTo(0, 0); const v = document.getElementById('view'); for (let e = v; e; e = e.parentElement) if (e.scrollTop) e.scrollTop = 0; } catch (e) {} };
+
+  function dropRun() { if (L && L.run) { L.run.un.forEach(u => u()); clearTimeout(L.run.to); L.run = null; } }
+  function dropL() {
+    if (!L) return;
+    dropRun(); L.un.forEach(u => { try { u(); } catch (e) {} }); if (L.nx) L.nx(); clearTimeout(L.heal);
+    L = null;
+  }
+
   async function create() {
     if (noPro('canli')) return;
     if (!me()) return openLogin();
     if (busy) return;
     busy = true; KS.toast('Oda kuruluyor…');
-    try { await createRoom(); } finally { busy = false; }
-  }
-  async function createRoom() {
-    const c = { ...C, lvl: C.lvl || gLv() };
-    let code = '', qs;
-    try { qs = await buildQs(c); } catch (e) { qs = []; }
-    if (qs.length < Math.min(c.n, 6)) return KS.toast('Sorular hazırlanamadı. Tekrar dene.');
-    const t = c.mode === 'gramer' && c.topic ? KS.GR().find(x => x.id === c.topic) : null;
-    const topic = c.mode === 'gramer' ? (t ? plainT(t.t) : 'Karışık konular') : '';
     try {
-      for (let t = 0; t < 6; t++) {
-        code = newCode();
-        if (!(await getDoc(roomRef(code))).exists()) break;
+      let code = '';
+      for (let t = 0; t < 6; t++) { code = newCode(); if (!(await getDoc(roomRef(code))).exists()) break; }
+      await enter(code, true);
+    } catch (e) { KS.toast(errMsg(e)); } finally { busy = false; }
+  }
+  async function join(raw) {
+    if (noPro('canli')) return;
+    if (!me()) { sessionStorage.setItem('tt_oda', raw); return openLogin(); }
+    if (busy) return;
+    const m = String(raw || '').toUpperCase().match(/(?:ODA=)?([A-Z0-9]{6})\s*$/) || String(raw || '').toUpperCase().match(/ODA=([A-Z0-9]{6})/);
+    if (!m) return setJErr('Oda kodu 6 harf ve rakamdan oluşur.');
+    busy = true;
+    const b = document.querySelector('[data-act="lvjoin"]'); if (b) b.disabled = true;
+    try {
+      const old = L && L.code !== m[1] ? L.code : '', err = await enter(m[1], false);
+      if (err) return setJErr(err);
+      if (old) quitDoc(old);
+      KS.closeSheet();
+      if (KS.CUR !== 'canli') KS.go('canli'); else refresh();
+    } catch (e) { setJErr(errMsg(e)); } finally { busy = false; if (b) b.disabled = false; }
+  }
+  // Bu telefonun hatırladığı gruba kod sormadan döner. Lobi bu arada silindiyse aynı kodla yeniden kurulur.
+  function restore(again) {
+    const g = savedG();
+    if (!g || L || entering || busy || closed('canli') || reErr && !again) return entering;
+    reErr = false;
+    entering = swept.catch(() => {}).then(() => enter(g.c, true)).then(e => { if (e) { saveG(null); KS.toast(e); } }, () => { reErr = true; }).then(() => { entering = null; refresh(); });
+    if (again) refresh();
+    return entering;
+  }
+
+  // make: lobi yoksa bu kodla kurulur. Sorun olursa kullanıcıya gösterilecek cümleyi döndürür.
+  async function enter(code, make) {
+    const u = me().uid;
+    let s = await getDoc(roomRef(code));
+    if (!s.exists()) {
+      if (!make) return 'Bu kodla açık bir oda yok.';
+      try {
+        await setDoc(roomRef(code), { host: u, hostName: myName(), mode: 'grup', level: gLv(), topic: newCode() + newCode(), n: 30, qt: GQT, qs: Array(30).fill(0), state: 'lobby', createdAt: serverTimestamp() });
+      } catch (e) { if (e.code !== 'permission-denied') throw e; } // aynı anda bir başkası kurdu
+      s = await getDoc(roomRef(code));
+    }
+    if (!s.exists() || s.data().mode !== 'grup') return 'Bu kodla açık bir oda yok.';
+    if (!(await getDoc(plRef(code, u))).exists()) {
+      if ((await getDocs(collection(db, 'rooms', code, 'players'))).size >= MAX) return 'Oda dolu (en fazla 10 kişi).';
+      await setDoc(plRef(code, u), newP());
+    }
+    if (!me() || me().uid !== u) return '';
+    listen(code); refresh();
+    return '';
+  }
+
+  function listen(code) {
+    dropL(); touch(code); saveG(code);
+    const cur = L = { code, seed: '', g: -1, players: [], un: [], nx: null, run: null, heal: 0 };
+    cur.un.push(onSnapshot(roomRef(code), s => {
+      if (L !== cur) return;
+      if (!s.exists()) { // kuran kişinin eski kaydı silindi: içeridekiler lobiyi aynı kodla sürdürür
+        clearTimeout(cur.heal);
+        cur.heal = setTimeout(() => { if (L === cur) enter(code, true).catch(() => { reErr = true; dropL(); refresh(); }); }, 300 + Math.random() * 1200);
+        return;
       }
-      await setDoc(roomRef(code), { host: me().uid, hostName: myName(), mode: c.mode, level: c.lvl, topic, n: qs.length, qt: QTS[c.mode], qs, state: 'lobby', createdAt: serverTimestamp() });
-      await setDoc(plRef(code, me().uid), { name: myName(), av: myAv(), score: 0, ok: 0, k: 0, done: false });
-      watch(code); refresh();
-    } catch (e) { KS.toast(errMsg(e)); }
+      const d = s.data();
+      if (d.topic !== cur.seed) { cur.seed = d.topic; if (cur.g >= 0) nextGame(); }
+      begin1();
+    }, () => { if (L === cur) { dropL(); reErr = true; refresh(); } }));
+    cur.un.push(onSnapshot(collection(db, 'rooms', code, 'players'), { includeMetadataChanges: true }, s => {
+      if (L !== cur) return;
+      cur.players = s.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (!s.metadata.fromCache) cur.ready = true;
+      begin1();
+      if (!R && KS.CUR === 'canli') paintLobby();
+    }, () => {}));
+    // İlk iki kayıt da gelince en son oyundan başlanır: sürüyorsa görülür, bittiyse geçilir.
+    function begin1() { if (cur.g < 0 && cur.seed && cur.ready) { cur.g = Math.max(0, topG() - 1); nextGame(); } }
+  }
+  const topG = () => Math.max(0, ...L.players.map(p => p.score || 0));
+
+  // Lobinin sıradaki oyununu bekler.
+  function nextGame() {
+    if (!L || L.g < 0) return;
+    const cur = L, g = cur.g + 1, code = codeOf(cur.seed, g);
+    if (cur.nx) cur.nx();
+    cur.nx = onSnapshot(roomRef(code), { includeMetadataChanges: true }, s => {
+      if (L !== cur || cur.g !== g - 1 || s.metadata.hasPendingWrites || s.metadata.fromCache) return;
+      if (!s.exists()) { if (topG() >= g) { cur.g = g; nextGame(); } return; }
+      if (playing()) return; // bitince yeniden bakılır
+      gameAt(g, code, s.data());
+    }, () => {});
+  }
+  async function gameAt(g, code, d) {
+    const cur = L, u = me().uid, age = d.createdAt && d.createdAt.toMillis ? Date.now() - d.createdAt.toMillis() : 0;
+    cur.g = g; nextGame();
+    if (d.state === 'done' || d.state === 'closed' || d.state === 'lobby' && age > 60000) return;
+    const busyNow = document.hidden || IMM.includes(KS.CUR) || !!M || !!(R && !grp() && R.room && R.room.state === 'lobby');
+    try {
+      const m = await getDoc(plRef(code, u));
+      if (L !== cur || cur.g !== g) return;
+      if (m.exists() ? m.data().done : d.state !== 'lobby' || busyNow) {
+        if (!m.exists() && busyNow) KS.toast('Grubunda yeni bir oyun başladı');
+        return setRun(code, d);
+      }
+      if (!m.exists()) await setDoc(plRef(code, u), newP());
+    } catch (e) { if (L === cur) setRun(code, d); return; }
+    if (L !== cur || cur.g !== g) return;
+    updateDoc(plRef(cur.code, u), { score: g }).catch(() => {});
+    touch(cur.code); saveG(cur.code); dropRun();
+    KS.closeSheet(); watch(code);
+    const r0 = R;
+    setTimeout(() => { if (R === r0 && (!R.room || R.room.state === 'lobby')) { stop(); KS.toast('Oyun başlatılamadı. Tekrar dene.'); refresh(); } }, 25000);
+    if (KS.CUR !== 'canli') KS.go('canli'); else refresh();
+    top0();
+  }
+  // Benim oynamadığım oyun sürerken lobi bekler.
+  function setRun(code, d) {
+    dropRun();
+    const cur = L, r = cur.run = { d, un: [], to: 0 }, end = () => { if (L === cur && cur.run === r) { dropRun(); refresh(); } };
+    r.to = setTimeout(end, d.qs.length * (GQT + GRACE + SHOW + RANK) + 15000);
+    r.un.push(onSnapshot(roomRef(code), s => { if (!s.exists() || s.data().state === 'done' || s.data().state === 'closed') end(); }, end));
+    r.un.push(onSnapshot(collection(db, 'rooms', code, 'players'), { includeMetadataChanges: true }, s => { if (!s.metadata.fromCache && s.docs.every(p => p.data().done)) setTimeout(end, SHOW + RANK + 700); }, end)); // oynayanlar son sıralamayı bitirsin
+    refresh();
+  }
+
+  async function startGame() {
+    if (!L || L.g < 0 || busy || L.run) return;
+    const cur = L, c = { g: C.g, lv: C.lvl || gLv(), topic: C.gr ? C.topic : '', n: C.n }, b = document.querySelector('[data-act="lvstart"]');
+    busy = true; if (b) b.disabled = true;
+    try {
+      let qs = [];
+      try { qs = await soru.build(c.g, c.lv, c.topic, c.n); } catch (e) {}
+      if (qs.length < 4) return KS.toast('Bu seçimle yeterli soru yok. Başka bir alıştırma ya da konu seç.');
+      if (L !== cur) return;
+      const t = c.topic && c.topic !== '*' ? KS.GR().find(x => x.id === c.topic) : null;
+      await setDoc(roomRef(codeOf(cur.seed, cur.g + 1)), { host: me().uid, hostName: myName(), mode: 'g:' + c.g, level: t ? t.lv : c.lv, topic: t ? plainT(t.t) : c.topic ? 'Karışık konular' : '', n: qs.length, qt: GQT, qs, state: 'lobby', createdAt: serverTimestamp() });
+    } catch (e) { if (e.code !== 'permission-denied') KS.toast(errMsg(e)); } // izin yoksa bir başkası aynı anda başlattı: onun oyununa girilir
+    finally { busy = false; if (b) b.disabled = false; }
+  }
+  // Oyunu başlatan telefon, lobidekiler gelince (en çok 6 saniye) oyunu açar.
+  function gather(cur) {
+    if (!cur.grp || cur.gat || cur.room.host !== me().uid || cur.room.state !== 'lobby') return;
+    const t0 = Date.now();
+    cur.gat = setInterval(() => {
+      if (R !== cur || cur.room.state !== 'lobby') return clearInterval(cur.gat);
+      const all = L && L.players.every(p => cur.players.some(x => x.id === p.id)), ms = Date.now() - t0;
+      if (!mine() || ms < 3000 || !all && ms < 6500 || cur.starting) return;
+      cur.starting = true;
+      updateDoc(roomRef(cur.code), { state: 'play', startAt: serverTimestamp() }).catch(() => { cur.starting = false; });
+    }, 300);
+    cur.un.push(() => clearInterval(cur.gat));
+  }
+
+  async function quitDoc(code) {
+    const u = me().uid;
+    try {
+      const last = (await getDocs(collection(db, 'rooms', code, 'players'))).docs.every(d => d.id === u);
+      await deleteDoc(plRef(code, u));
+      if (last) await deleteDoc(roomRef(code)).catch(() => {});
+    } catch (e) {}
+  }
+  async function leaveGroup() {
+    if (!L) { saveG(null); reErr = false; return refresh(); }
+    const code = L.code;
+    dropL(); saveG(null); stop(); refresh(); top0();
+    await quitDoc(code);
+  }
+
+  /* ---------- grup oyunu: soru, doğru cevap, sıralama ---------- */
+  const inGame = () => R.players.filter(p => !left(p));
+  const allIn = () => { const l = inGame(); return l.length > 0 && l.every(p => (p.k || 0) > R.k); };
+
+  function gShow() {
+    clearInterval(tick); clearTimeout(nextT);
+    if (!R.ord) R.ord = R.players.slice().sort((a, b) => (b.score || 0) - (a.score || 0) || a.name.localeCompare(b.name)).map(p => p.id);
+    if (!R.h) { R.h = {}; R.players.forEach(p => { R.h[p.id] = { ok: p.ok || 0, score: p.score || 0, st: 0 }; }); }
+    R.ph = 'q'; R.rk = null;
+    R.q = { t0: Date.now(), pick: null, done: false };
+    refresh(); top0();
+    const cur = R, q = R.q;
+    setTimeout(() => { if (R === cur && R.q === q && !q.done && !asking()) gSay(false); }, 250);
+    tick = setInterval(() => {
+      if (R !== cur || R.q !== q) return;
+      const ms = Date.now() - q.t0, lf = Math.max(0, GQT - ms), t = document.getElementById('ltm'), b = document.getElementById('lbar');
+      if (t) t.textContent = Math.ceil(lf / 1000);
+      if (b) b.style.width = (lf / GQT * 100) + '%';
+      if (!lf && !q.done) gAnswer(-1);
+      if (q.done && (allIn() || ms > GQT + GRACE)) gReveal();
+    }, 100);
+  }
+  function gSay(touchd) {
+    const q = R && R.room && R.room.qs && R.room.qs[R.k];
+    if (!q || !(touchd || q.l || KS.S.set.auto)) return;
+    try { if (q.w >= 0) KS.speakW(q.w); else if (q.v && (q.l || touchd)) KS.speak(q.v); } catch (e) {}
+  }
+  function gAnswer(j) {
+    const qd = R.room.qs[R.k], q = R.q;
+    q.done = true; q.pick = j; q.ok = j === qd.a;
+    q.gain = q.ok ? 100 + Math.round(50 * Math.max(0, GQT - (Date.now() - q.t0)) / GQT) : 0;
+    R.score += q.gain; if (q.ok) R.ok++;
+    if (j >= 0) try { KS.sfx('tap'); } catch (e) {}
+    const k = R.k + 1;
+    updateDoc(plRef(R.code, me().uid), { score: R.score, ok: R.ok, k, done: k >= R.room.qs.length }).catch(() => {});
+    if (R.ph === 'q') refresh();
+  }
+  // Öbürlerinin kaydı değişti: kaç kişinin işaretlediği yazılır; uyuyup geride kalan telefon öbürlerinin sorusuna atlar.
+  function gCheck() {
+    const e = document.getElementById('lcnt'); if (e) e.textContent = cntT();
+    if (R.ph !== 'q') return;
+    const mx = Math.max(0, ...R.players.filter(p => p.id !== me().uid && !left(p)).map(p => p.k || 0));
+    if (mx > R.k + 1) { R.k = mx - 1; return gShow(); }
+    if (R.q.done && allIn()) gReveal();
+  }
+  const cntT = () => { const l = inGame(); return `${l.filter(p => (p.k || 0) > R.k).length}/${l.length} kişi işaretledi`; };
+
+  function gReveal() {
+    if (R.ph !== 'q') return;
+    clearInterval(tick);
+    R.ph = 'a';
+    try { KS.sfx(R.q.ok ? 'ok' : 'no'); if (!R.q.ok) KS.buzz(30); } catch (e) {}
+    refresh();
+    const cur = R;
+    nextT = setTimeout(() => { if (R === cur) gRank(); }, SHOW);
+  }
+  function gRank() {
+    const at = new Map(R.ord.map((id, k) => [id, k])), ps = R.players.slice(), pos = id => at.has(id) ? at.get(id) : 99;
+    const old = ps.slice().sort((a, b) => pos(a.id) - pos(b.id)), now = old.slice().sort((a, b) => (b.score || 0) - (a.score || 0));
+    const h = id => R.h[id] || (R.h[id] = { ok: 0, score: 0, st: 0 }), rankIn = (f, v) => 1 + ps.filter(x => f(x) > v).length, first = R.k === 0;
+    R.rk = now.map((p, to) => {
+      const o = h(p.id), s0 = o.score, s1 = p.score || 0, r0 = rankIn(x => h(x.id).score, s0), r1 = rankIn(x => x.score || 0, s1);
+      return { p, to, from: old.indexOf(p), s0, s1, r0: first ? r1 : r0, r1, st: (p.ok || 0) > o.ok ? o.st + 1 : 0 };
+    });
+    R.rk.forEach(x => { R.h[x.p.id] = { ok: x.p.ok || 0, score: x.s1, st: x.st }; });
+    R.ord = now.map(p => p.id);
+    R.ph = 'r'; R.rkT = Date.now();
+    refresh(); top0(); moveRk();
+    const cur = R;
+    nextT = setTimeout(() => {
+      if (R !== cur) return;
+      R.k++;
+      if (R.k < R.room.qs.length) return gShow();
+      R.q = null; R.ph = ''; askDone(); award();
+      if (R.players.some(p => !p.done)) { R.oppDeadline = Date.now() + 8000; setTimeout(() => { if (R === cur) refresh(); else if (late === cur) settle(cur); }, 8100); }
+      hostFinish(); refresh(); top0(); nextGame();
+      const m = mine(); if (m && place(m) === 1 && R.players.length > 1) try { KS.confetti(); } catch (e) {}
+    }, RANK);
+  }
+  // Satırlar önce eski yerinde durur, sonra yeni yerine kayar; puan sayarak artar.
+  const HOLD = 900, MOVE = 900;
+  function moveRk() {
+    const cur = R, rk = R.rk, el = document.getElementById('lrk');
+    if (!el) return;
+    setTimeout(() => { if (R === cur && R.rk === rk) { const e = document.getElementById('lrk'); if (e) { e.classList.add('go'); rk.forEach(x => { const w = e.querySelector(`[data-u="${x.p.id}"]`); if (w) { w.style.transform = `translateY(${x.to * ROWH}px)`; w.querySelector('.lrn').textContent = x.r1; } }); } if (rk.some(x => x.p.id === me().uid && x.r1 < x.r0)) try { KS.sfx('ok'); } catch (e) {} } }, HOLD);
+    const step = () => {
+      if (R !== cur || R.rk !== rk) return;
+      const f = Math.min(1, Math.max(0, (Date.now() - R.rkT - HOLD) / MOVE));
+      rk.forEach(x => { const e = document.querySelector(`#lrk [data-u="${x.p.id}"] .lsc`); if (e) e.textContent = Math.round(x.s0 + (x.s1 - x.s0) * f); });
+      if (f < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  /* ---------- grup: görünüm ---------- */
+  function css() {
+    if (document.getElementById('grcss')) return;
+    const e = document.createElement('style'); e.id = 'grcss';
+    e.textContent = `.lrk{position:relative}.lrw{position:absolute;left:0;right:0;top:0;height:${ROWH - 8}px;display:flex;align-items:center;gap:10px;padding:0 14px 0 10px;border-radius:17px;background:var(--card);border:2px solid var(--line);font-weight:800;will-change:transform}
+.lrk.go .lrw{transition:transform ${MOVE}ms cubic-bezier(.35,1.25,.45,1)}.lrw.me{border-color:var(--am)}.lrk.go .lrw.up{z-index:3;box-shadow:0 8px 22px rgba(0,0,0,.2)}.lrk.go .lrw.dn{z-index:1}.lrw.off{opacity:.5}
+.lrn{width:24px;text-align:center;font-weight:900;font-size:calc(18px*var(--fz,1));flex:none}.lrx{flex:1;min-width:0;line-height:1.2}.lrx b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrc{display:inline-block;font-size:calc(12px*var(--fz,1));font-weight:900;color:#fff;background:#c0420f;border-radius:99px;padding:2px 8px;letter-spacing:.3px;margin-top:2px}.lrc.b{background:#a51d63}.lrc.c{background:#5b30c4}
+.lrd{flex:none;font-size:calc(14px*var(--fz,1));font-weight:900;opacity:0;transition:opacity .3s .5s;white-space:nowrap}.lrk.go .lrd{opacity:1}.lrd.u{color:var(--ok)}.lrd.d{color:var(--no)}.lsc{flex:none;min-width:44px;text-align:right;color:var(--am);font-weight:900;font-size:calc(17px*var(--fz,1));font-variant-numeric:tabular-nums}
+.lgg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.lgb{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--card);border:2.5px solid var(--line);font-weight:800;font-size:calc(12.5px*var(--fz,1));line-height:1.15;text-align:center;min-width:0}.lgb .gka{height:62px;width:100%}.lgb .gka svg,.lgb .gka img{max-height:58px}.lgb>b{flex:1;display:grid;place-items:center;padding:6px 4px;min-height:38px;overflow-wrap:anywhere}.lgb[aria-pressed=true]{border-color:var(--am);box-shadow:0 0 0 2px var(--am)}
+.lgc{flex-wrap:wrap;justify-content:center;gap:7px;margin:0!important;padding:0!important;overflow:visible}.lgc .chip{padding:0 12px}
+.lgt{display:flex;flex-wrap:wrap;gap:8px;max-height:236px;overflow-y:auto;padding:2px 0 6px}.lgt .chip{height:auto;min-height:36px;padding:7px 13px;white-space:normal;text-align:left}.lgl{font-size:calc(14px*var(--fz,1));font-weight:900;margin:16px 0 8px;color:var(--mut)}.lpl{display:flex;flex-wrap:wrap;gap:12px 14px;justify-content:center}.lpp{width:64px;text-align:center;font-size:calc(12.5px*var(--fz,1));font-weight:800;line-height:1.2;overflow:hidden;text-overflow:ellipsis}.lpp>span{margin:0 auto 4px}
+.opt.lpk{border-color:var(--am);box-shadow:0 3px 0 var(--am);opacity:1!important}@media (prefers-reduced-motion:reduce){.lrk.go .lrw,.lrd{transition:none}}`;
+    document.head.appendChild(e);
+  }
+  const lobbyP = () => L.players.slice().sort((a, b) => (b.id === me().uid) - (a.id === me().uid) || a.name.localeCompare(b.name));
+  const face = p => `<div class="lpp">${av(p.av, 48)}${KS.esc(p.id === me().uid ? 'Sen' : p.name)}</div>`;
+  const lobbyIn = () => `<div class="lpl">${lobbyP().map(face).join('')}</div>${L.players.length < 2 ? '<p class="muted" style="font-size:calc(13.5px*var(--fz,1));margin:12px 0 0">Arkadaşların katılınca burada görünür. XP için en az iki kişi gerekir.</p>' : ''}`;
+  function paintLobby() { const e = document.getElementById('llb'), n = document.getElementById('llc'); if (e) e.innerHTML = lobbyIn(); else refresh(); if (n) n.textContent = `${L.players.length}/${MAX}`; }
+
+  function rankHTML() {
+    const d = Date.now() - R.rkT, go = d > HOLD, me1 = me().uid;
+    return `<div class="lrk${go ? ' go' : ''}" id="lrk" style="height:${R.rk.length * ROWH}px">${R.rk.map(x => {
+      const mv = x.r0 - x.r1, off = left(x.p);
+      return `<div class="lrw${x.p.id === me1 ? ' me' : ''}${x.to < x.from ? ' up' : x.to > x.from ? ' dn' : ''}${off ? ' off' : ''}" data-u="${KS.esc(x.p.id)}" style="transform:translateY(${(go ? x.to : x.from) * ROWH}px)"><span class="lrn">${go ? x.r1 : x.r0}</span>${av(x.p.av, 38)}<span class="lrx"><b>${KS.esc(x.p.name)}${x.p.id === me1 ? ' (sen)' : ''}</b>${off ? '<small class="muted">Ayrıldı</small>' : x.st > 1 ? `<span class="lrc${x.st > 7 ? ' c' : x.st > 4 ? ' b' : ''}">KOMBO ×${x.st}</span>` : ''}</span>${mv ? `<span class="lrd ${mv > 0 ? 'u' : 'd'}" aria-label="${Math.abs(mv)} sıra ${mv > 0 ? 'yükseldi' : 'düştü'}">${mv > 0 ? '▲' : '▼'}${Math.abs(mv)}</span>` : ''}<span class="lsc">${go ? x.s1 : x.s0}</span></div>`;
+    }).join('')}</div>`;
+  }
+
+  function groupView() {
+    css();
+    const { ic, esc } = KS;
+    if (R && R.room && grp()) return gameView();
+    if (R) return `${head('Yarışma odası')}<div class="card" style="text-align:center"><p class="muted">Oyun yükleniyor…</p></div>`;
+    if (!L) {
+      const g = savedG();
+      if (g && !reErr) { setTimeout(() => { if (!L && KS.CUR === 'canli') restore(); }, 0); return `${head('Yarışma odası')}<div class="card" style="text-align:center"><p class="muted">Odana bağlanılıyor…</p></div>`; }
+      if (g) return `${head('Yarışma odası')}<div class="card" style="text-align:center">${KS.mas('think', '')}<h2 style="font-size:calc(20px*var(--fz,1));font-weight:900">Odana bağlanılamadı</h2><p class="muted" style="margin:6px 0 14px">İnternet bağlantını kontrol et. Kodu yeniden yazman gerekmez.</p><div class="btns"><button class="btn pri wide" data-act="lvre">${ic('repeat')}Yeniden bağlan</button><button class="btn soft wide" data-act="lvout">Odadan çık</button></div></div>`;
+      return `${head('Yarışma odası')}<div class="card" style="text-align:center">${KS.mas('cheer', '')}<h2 style="font-size:calc(21px*var(--fz,1));font-weight:900;margin-top:6px">Arkadaşlarınla yarış</h2>
+<p class="muted" style="margin:6px 0 16px">Bir oda kur, kodu paylaş. Arkadaşların kodu bir kez girer; sonra aynı odada istediğiniz kadar farklı oyun oynarsınız. En çok 10 kişi.</p>
+<div class="btns"><button class="btn pri wide" data-act="livenew">${ic('trophy')}Oda kur</button><button class="btn wide" data-act="livejoin">${ic('link')}Kodla ya da bağlantıyla katıl</button></div></div>`;
+    }
+    const cl = C.lvl || gLv(), chip = (act, v, on, txt) => `<button class="chip" data-act="${act}" data-v="${v}" aria-pressed="${on}">${txt}</button>`, lab = t => `<p class="lgl">${t}</p>`;
+    const gs = KS.GAMES.filter(g => !C.gr || KONULU.includes(g.id)), run = L.run;
+    return `${head('Yarışma odası')}<div class="card" style="text-align:center"><p class="muted" style="margin:0">Oda kodu</p>
+<p style="font-size:calc(34px*var(--fz,1));font-weight:900;letter-spacing:6px;margin:2px 0 10px">${esc(L.code)}</p>
+<div class="btns"><button class="btn wide" data-act="lvshare">${ic('link')}Bağlantıyı paylaş</button></div></div>
+<h3 class="h2">Odadakiler <span id="llc">${L.players.length}/${MAX}</span></h3><div class="card" id="llb" style="text-align:center">${lobbyIn()}</div>
+${run ? `<div class="card" style="text-align:center;margin-top:14px"><b>${esc(gName(run.d.mode))} oynanıyor</b><p class="muted" style="margin:4px 0 0">Bu oyun bitince yenisini başlatabilirsiniz.</p></div>` : `<h3 class="h2">Oyun seç</h3><div class="card">
+<div class="seg" role="group" aria-label="Neyle oynansın?"><button data-act="lvsrc" data-v="k" aria-pressed="${!C.gr}">Kelime ve cümle</button><button data-act="lvsrc" data-v="g" aria-pressed="${C.gr}">Dil bilgisi konusu</button></div>
+${lab('Seviye')}<div class="chips lgc">${KS.L6.map(l => chip('lvlvl', l, l === cl, l)).join('')}</div>
+${C.gr ? `${lab('Konu')}<div class="lgt">${chip('lvtopic', '*', C.topic === '*', 'Karışık konular')}${KS.GR().filter(t => t.lv === cl).map(t => chip('lvtopic', t.id, t.id === C.topic, `${esc(plainT(t.t))}${t.en ? ` · ${esc(plainT(t.en))}` : ''}`)).join('')}</div>` : ''}
+${lab('Alıştırma')}<div class="lgg">${gs.map(g => `<button class="lgb" data-act="lvgame" data-v="${g.id}" aria-pressed="${g.id === C.g}"><span class="gka g-${KS.gTone(g.id)}">${KS.gArt(g.id)}</span><b>${esc(g.n)}</b></button>`).join('')}</div>
+${lab('Soru sayısı')}<div class="chips lgc">${NS.map(n => chip('lvn', n, n === C.n, n + ' soru')).join('')}</div>
+<div class="btns" style="margin-top:18px"><button class="btn pri wide" data-act="lvstart">${ic('bolt')}Oyunu başlat</button></div></div>
+<p class="muted" style="font-size:calc(13.5px*var(--fz,1));text-align:center;margin:10px 0 0">Odadaki herkes oyun başlatabilir. Oyun başlayınca herkes birlikte girer.</p>`}
+<div class="btns" style="margin-top:14px"><button class="btn soft wide" data-act="lvout">Odadan çık</button></div>`;
+  }
+
+  function gameView() {
+    const { ic, esc } = KS, r = R.room, n = r.qs.length, name = gName(r.mode), sub = [r.level, r.topic].filter(Boolean).join(' · ');
+    if (r.state === 'lobby' || R.k < 0) return `${head(esc(name))}<div class="card" style="text-align:center">${KS.mas('cheer', 'pop')}<h2 style="font-size:calc(24px*var(--fz,1));font-weight:900;margin-top:6px">Hazırlan!</h2><p class="muted" style="margin:4px 0 16px">${esc(sub)} · ${n} soru · soru başına ${GQT / 1000} saniye</p><div class="lpl">${R.players.map(face).join('')}</div></div>`;
+    if (R.k < n && R.ph === 'r') {
+      const x = R.rk.find(y => y.p.id === me().uid), last = R.k + 1 === n;
+      return `${head('Sıralama')}<p class="muted" style="text-align:center;font-weight:800;margin:0 0 12px">${last ? 'Son soru bitti' : `Soru ${R.k + 1}/${n} bitti`}${x && x.st > 1 ? ` · ${x.st} doğru üst üste!` : ''}</p>${rankHTML()}`;
+    }
+    if (R.k < n && R.q) {
+      const qd = r.qs[R.k], q = R.q, show = R.ph === 'a', lf = Math.max(0, GQT - (Date.now() - q.t0)), big = qd.p.length < 28;
+      const opts = qd.o.map((x, j) => `<button class="opt ${show ? (j === qd.a ? 'right' : j === q.pick ? 'wrong' : 'dim') : q.done ? (j === q.pick ? 'lpk' : 'dim') : ''}" data-act="lvans" data-j="${j}" ${q.done ? 'disabled' : ''}><span class="k">${LTR[j]}</span><span>${esc(x)}</span></button>`).join('');
+      const say = qd.l ? KS.lsSay('data-act="lvsay"') : '';
+      return `${head(`Soru ${R.k + 1}/${n}`)}
+<div style="height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:-4px 0 10px"><div id="lbar" style="height:100%;width:${show ? 0 : lf / GQT * 100}%;background:var(--am);transition:width .1s linear"></div></div>
+<div class="qz k-mc"><div class="qp">${say}${qd.p ? `<p class="q-sent" style="${big ? 'font-size:calc(28px*var(--fz,1));' : ''}font-weight:900">${esc(qd.p).replace(/___/g, '<span class="blank">&nbsp;</span>')}</p>` : ''}<p class="q-sub">${esc(qd.s)}${show ? '' : ` · <span id="ltm">${Math.ceil(lf / 1000)}</span> sn`}</p></div><div class="opts">${opts}</div></div>
+<div style="text-align:center;margin:12px 0;min-height:48px" aria-live="polite">${show ? `<b style="font-size:calc(18px*var(--fz,1));color:${q.ok ? 'var(--ok)' : 'var(--no)'}">${q.ok ? `Doğru! +${q.gain}` : q.pick < 0 ? 'Süre doldu' : 'Yanlış'}</b>${qd.f ? `<p class="muted" style="margin:3px 0 0;font-weight:800">${esc(qd.f)}</p>` : ''}` : `<span class="muted" style="font-weight:800">${q.done ? 'Cevabın alındı, diğerleri bekleniyor' : ''}<br><span id="lcnt">${cntT()}</span></span>`}</div>`;
+    }
+    // sonuç
+    { const m0 = mine(); if (m0 && R.score < (m0.score || 0)) { R.score = m0.score; R.ok = m0.ok || 0; } }
+    const all = settle(R).fin, s = sorted(), mp = mine(), rank = mp ? place(mp) : s.length, tie = mp && s.some(p => p !== mp && (p.score || 0) === (mp.score || 0));
+    return `${head('Sonuçlar')}<div class="res" style="text-align:center">${KS.mas(rank === 1 && s.length > 1 ? 'trophy' : 'cheer', 'pop')}
+<h2>${s.length > 1 ? (rank === 1 ? (tie ? 'Birinciliği paylaştın!' : 'Birinci oldun!') : `${rank}. oldun`) : 'Oyun bitti'}</h2><p class="muted" style="margin:2px 0 0">${esc(name)} · ${esc(sub)}</p>
+<div class="kp"><div><b>${R.ok}</b><span>doğru</span></div><div><b>${n - R.ok}</b><span>hata</span></div><div><b style="color:var(--am)">${R.score}</b><span>skor</span></div></div></div>
+${all || R.solo ? xpCard() : ''}
+<h3 class="h2">Sıralama</h3><div class="grp">${s.map(p => `<div class="sr2"${mp === p ? ' style="background:var(--line)"' : ''}><b style="width:22px;text-align:center">${place(p)}</b>${av(p.av, 36)}<span class="tx"><b>${esc(p.name)}${mp === p ? ' (sen)' : ''}</b><small>${left(p) ? 'Ayrıldı' : `${p.ok || 0} doğru`}</small></span><b style="color:var(--am)">${p.score || 0}</b></div>`).join('')}</div>
+<div class="btns gbt"><button class="btn pri wide" data-act="lvreset">${ic('repeat')}Yeni oyun seç</button><div class="gb2"><button class="btn gbh" data-act="lvhome">${ic('home')}Ana sayfa</button><button class="btn gbk" data-act="lvback">${ic('dice')}Oyunlar</button></div></div>`;
   }
 
   /* ---------- düello: eşleşme ---------- */
@@ -380,32 +742,6 @@ export function createLive({ db, KS, getUser, openLogin }) {
     }, 12000);
   }
 
-  async function join(raw) {
-    if (noPro('canli')) return;
-    if (!me()) { sessionStorage.setItem('tt_oda', raw); return openLogin(); }
-    if (busy) return;
-    busy = true;
-    const b = document.querySelector('[data-act="lvjoin"]'); if (b) b.disabled = true;
-    try { await joinRoom(raw); } finally { busy = false; if (b) b.disabled = false; }
-  }
-  async function joinRoom(raw) {
-    const m = String(raw || '').toUpperCase().match(/(?:ODA=)?([A-Z0-9]{6})\s*$/) || String(raw || '').toUpperCase().match(/ODA=([A-Z0-9]{6})/);
-    if (!m) return setJErr('Oda kodu 6 harf ve rakamdan oluşur.');
-    const code = m[1];
-    try {
-      const rs = await getDoc(roomRef(code));
-      if (!rs.exists() || rs.data().state === 'closed') return setJErr('Bu kodla açık bir oda yok.');
-      const mineS = await getDoc(plRef(code, me().uid));
-      if (!mineS.exists()) {
-        if (rs.data().state !== 'lobby') return setJErr('Bu odada oyun başladı. Bir sonrakine katıl.');
-        const ps = await getDocs(collection(db, 'rooms', code, 'players'));
-        if (ps.size >= MAX) return setJErr('Oda dolu (en fazla 10 kişi).');
-        await setDoc(plRef(code, me().uid), { name: myName(), av: myAv(), score: 0, ok: 0, k: 0, done: false });
-      }
-      KS.closeSheet(); watch(code);
-      if (!onLive()) KS.go('canli'); else refresh();
-    } catch (e) { setJErr(errMsg(e)); }
-  }
   function setJErr(t) {
     const el = document.getElementById('ljErr');
     if (el) { el.textContent = t; el.hidden = false; } else KS.toast(t);
@@ -416,7 +752,8 @@ export function createLive({ db, KS, getUser, openLogin }) {
     const { code, room } = R, uid = me() && me().uid;
     if (!room || !uid) { stop(); return refresh(); }
     const run = playing();
-    stop(); refresh();
+    const g = run && L && grp();
+    stop(); if (g) setRun(code, room); nextGame(); refresh();
     try {
       if (run) await updateDoc(plRef(code, uid), { done: true }); // öbürleri beklemesin: yarıda bıraktı
       else if (room.state === 'lobby') await (room.host === uid ? updateDoc(roomRef(code), { state: 'closed' }) : deleteDoc(plRef(code, uid)));
@@ -424,6 +761,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
   }
   // Sayfa değişti (fb.js): rakip aranırken ya da düello başlamadan çıkan kişi sıradan da çıkar, başlamış yarışa dönen oynamaya başlar.
   function moved() {
+    if (KS.CUR === 'canli' && !L) restore();
     if (onLive()) { if (R && R.room && R.room.state === 'play' && R.k < 0 && mine()) begin(); return; }
     if (M) { stopSearch(true); KS.toast('Rakip arama durdu'); }
     else if (R && R.room && R.room.mode === 'duel' && R.room.state === 'lobby') leave();
@@ -443,25 +781,24 @@ export function createLive({ db, KS, getUser, openLogin }) {
   const askDone = () => { if (asking() && !playing()) KS.closeSheet(); };
 
   async function share() {
-    const url = link(R.code), text = `TiloTalk yarışma odama katıl! Oda kodu: ${R.code}`;
+    if (!L) return;
+    const url = link(L.code), text = `TiloTalk yarışma odama katıl! Oda kodu: ${L.code}`;
     try { if (navigator.share) { await navigator.share({ title: 'TiloTalk yarışma odası', text, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
     try { await navigator.clipboard.writeText(`${text}\n${url}`); KS.toast('Bağlantı kopyalandı'); }
-    catch (e) { KS.toast('Oda kodu: ' + R.code); }
+    catch (e) { KS.toast('Oda kodu: ' + L.code); }
   }
 
   /* ---------- görünüm ---------- */
   const head = t => `<div class="row" style="margin:2px 0 12px;flex-wrap:nowrap"><button class="ib sm" data-act="${playing() ? 'lvleave' : R && R.room && R.room.mode === 'duel' ? 'lvback' : 'go'}" data-h="oyunlar/cevrimici" aria-label="${playing() ? 'Oyundan çık' : 'Geri'}">${KS.ic(playing() ? 'x' : 'back')}</button><h1 class="h1" style="margin:0">${t}</h1></div>`;
   const av = (a, s = 40) => `<span style="width:${s}px;height:${s}px;border-radius:50%;overflow:hidden;flex:none;display:inline-flex;align-items:center;justify-content:center;background:var(--line)">${KS.avImg(a)}</span>`;
-  const row = (p, i, me1) => `<div class="sr2"${me1 ? ' style="background:var(--line)"' : ''}><b style="width:22px;text-align:center">${i + 1}</b>${av(p.av, 36)}<span class="tx"><b>${KS.esc(p.name)}${me1 ? ' (sen)' : ''}</b>${p.done ? `<small>${left(p) ? 'Ayrıldı' : 'Bitirdi'}</small>` : R.room.state === 'play' ? `<small>${p.k || 0}/${R.room.qs.length}</small>` : ''}</span><b style="color:var(--am)">${p.score || 0}</b></div>`;
   const place = p => 1 + R.players.filter(x => (x.score || 0) > (p.score || 0)).length;
-  const board = (lim) => { const s = sorted(), uid = me().uid; let l = s.map(p => [p, place(p) - 1]); if (lim) { l = l.filter(([p, i]) => i < lim || p.id === uid); } return l.map(([p, i]) => row(p, i, p.id === uid)).join(''); };
   // Düelloda sıralama yerine iki kişilik skor çubuğu.
   function vs() {
     const m = mine() || { name: myName(), av: myAv(), score: R.score, k: R.k }, o = opp(), n = R.room.qs.length;
     const side = (p, right) => `<div style="display:flex;align-items:center;gap:9px;flex:1;min-width:0;${right ? 'flex-direction:row-reverse;text-align:right' : ''}">${av(p ? p.av : -1, 44)}<span style="min-width:0;line-height:1.25"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${KS.esc(p ? p.name : '…')}</b><span style="display:flex;align-items:baseline;gap:6px;${right ? 'flex-direction:row-reverse' : ''}"><b style="font-size:calc(19px*var(--fz,1));color:var(--am)">${p ? p.score || 0 : 0}</b><small class="muted">${p ? (p.done ? (left(p) ? 'Ayrıldı' : 'Bitirdi') : (p.k || 0) + '/' + n) : ''}</small></span></span></div>`;
     return `<div class="sr2" style="gap:6px">${side(m, false)}<b class="muted" style="flex:none">VS</b>${side(o, true)}</div>`;
   }
-  function paintBoard() { const el = document.getElementById('lsb'); if (el) el.innerHTML = R.room.mode === 'duel' ? vs() : board(3); }
+  function paintBoard() { const el = document.getElementById('lsb'); if (el) el.innerHTML = vs(); }
 
   function renderDuel() {
     const { ic, esc } = KS;
@@ -495,6 +832,8 @@ export function createLive({ db, KS, getUser, openLogin }) {
 <div class="btns"><button class="btn pri wide" data-act="dlfind">${ic('bolt')}Rakip bul</button></div></div>`;
   }
 
+  const closedView = () => `${head('Yarışma odası')}<div class="card" style="text-align:center">${KS.mas('think', '')}<h2 style="font-size:calc(20px*var(--fz,1));font-weight:900">Oda kapatıldı</h2><div class="btns"><button class="btn pri wide" data-act="lvreset">Tamam</button></div></div>`;
+
   function render() {
     const { ic, esc } = KS;
     if (KS.CUR === 'duel') { const d = renderDuel(); if (d != null) return d; }
@@ -502,38 +841,9 @@ export function createLive({ db, KS, getUser, openLogin }) {
 <p class="muted" style="margin:6px 0 14px">Yarışmak için önce giriş yap. Hesabın yoksa birkaç saniyede açabilirsin.</p>
 <div class="btns"><button class="btn pri wide" data-act="fbopen">${ic('user')}Giriş yap ya da hesap aç</button></div></div>`;
 
-    if (!R) {
-      const cl = C.lvl || gLv(), chip = (act, v, on, txt) => `<button class="chip"${act === 'lvtopic' ? ' style="height:auto;min-height:34px;padding:6px 13px;white-space:normal;text-align:left"' : ''} data-act="${act}" data-v="${v}" aria-pressed="${on}">${txt}</button>`;
-      const lab = t => `<p class="muted" style="font-size:calc(13.5px*var(--fz,1));font-weight:800;margin:12px 0 8px">${t}</p>`;
-      const tps = C.mode === 'gramer' ? KS.GR().filter(t => t.lv === cl) : [];
-      const mins = Math.round(C.n * QTS[C.mode] / 2 / 60000) || 1;
-      return `${head('Yarışma odası')}<div class="card" style="text-align:center">${KS.mas('cheer', '')}<h2 style="font-size:calc(21px*var(--fz,1));font-weight:900;margin-top:6px">Arkadaşlarınla yarış</h2>
-<p class="muted" style="margin:6px 0 4px">Oda kur, bağlantıyı paylaş; 10 kişiye kadar aynı anda aynı soruları çözün. Doğru ve hızlı cevaplayan öne geçer.</p>
-${lab('Oyun türü')}<div class="chips" style="justify-content:center;margin:0">${MODES.map(([k, n]) => chip('lvmode', k, k === C.mode, n)).join('')}</div>
-${lab('Seviye')}<div class="chips" style="justify-content:center;margin:0">${KS.L6.map(l => chip('lvlvl', l, l === cl, l)).join('')}</div>
-${C.mode === 'gramer' ? `${lab('Dil bilgisi konusu')}<div class="chips" style="justify-content:center;margin:0;padding:2px 0 6px;flex-wrap:wrap;max-height:260px;overflow-y:auto">${chip('lvtopic', '', !C.topic, 'Karışık')}${tps.map(t => chip('lvtopic', t.id, t.id === C.topic, esc(plainT(t.t)))).join('')}</div>
-${tps.length ? '' : '<p class="muted" style="font-size:calc(13px*var(--fz,1));margin:6px 0 0">Bu seviyede dil bilgisi konusu yok; başka bir seviye seç.</p>'}
-${C.topic ? '<p class="muted" style="font-size:calc(13px*var(--fz,1));margin:6px 0 0">Önce seçtiğin konunun soruları gelir, sonra aynı seviyedeki diğer konulardan devam eder.</p>' : ''}` : ''}
-${lab('Soru sayısı')}<div class="chips" style="justify-content:center;margin:0">${NS.map(n => chip('lvn', n, n === C.n, n + ' soru')).join('')}</div>
-<p class="muted" style="font-size:calc(13px*var(--fz,1));margin:8px 0 14px">Soru başına ${QTS[C.mode] / 1000} saniye · yaklaşık ${mins}–${mins * 2} dakika</p>
-<div class="btns"><button class="btn pri wide" data-act="livenew" ${C.mode === 'gramer' && !tps.length ? 'disabled' : ''}>${ic('trophy')}Oda kur</button><button class="btn wide" data-act="livejoin">${ic('link')}Kodla ya da bağlantıyla katıl</button></div></div>`;
-    }
-
-    const r = R.room;
+    if (R && R.room && !grp() || R && !R.room && KS.CUR === 'duel') { if (R.room && R.room.state === 'closed') return closedView(); } else return groupView();
+    const r = R.room, n = r ? (r.qs || []).length : 0;
     if (!r) return `${head('Yarışma odası')}<div class="card" style="text-align:center"><p class="muted">Oda yükleniyor…</p></div>`;
-    if (r.state === 'closed') return `${head('Yarışma odası')}<div class="card" style="text-align:center">${KS.mas('think', '')}<h2 style="font-size:calc(20px*var(--fz,1));font-weight:900">Oda kapatıldı</h2><p class="muted" style="margin:6px 0 14px">Odayı kuran kişi odadan çıktı.</p><div class="btns"><button class="btn pri wide" data-act="lvreset">Tamam</button></div></div>`;
-
-    const host = r.host === me().uid, n = r.qs.length;
-    if (r.state === 'lobby') {
-      return `${head('Yarışma odası')}<div class="card" style="text-align:center">
-<p class="muted" style="margin:0">Oda kodu · ${esc((MODES.find(m => m[0] === r.mode) || MODES[0])[1])} · ${esc(r.level)} · ${n} soru</p>${r.topic ? `<p class="muted" style="margin:2px 0 0;font-size:calc(13.5px*var(--fz,1))">${esc(r.topic)}</p>` : ''}
-<p style="font-size:calc(40px*var(--fz,1));font-weight:900;letter-spacing:6px;margin:4px 0 12px">${esc(R.code)}</p>
-<div class="btns"><button class="btn wide" data-act="lvshare">${ic('link')}Bağlantıyı paylaş</button></div></div>
-<h3 class="h2">Odadakiler (${R.players.length}/${MAX})</h3><div class="grp">${board()}</div>
-<div class="btns" style="margin-top:14px">${host ? `<button class="btn pri wide" data-act="lvstart">${ic('bolt')}Oyunu başlat</button>` : `<p class="muted" style="text-align:center;width:100%">Oyunu ${esc(r.hostName || 'odayı kuran kişi')} başlatacak.</p>`}
-<button class="btn soft wide" data-act="lvleave">${host ? 'Odayı kapat' : 'Odadan çık'}</button></div>
-${host && R.players.length < 2 ? '<p class="muted" style="font-size:calc(13.5px*var(--fz,1));text-align:center;margin-top:8px">Arkadaşların katılınca burada görünür. İstersen tek başına da başlatabilirsin, ama XP için en az iki kişi gerekir.</p>' : ''}`;
-    }
 
     // oyun
     if (R.k >= 0 && R.k < n && R.q) {
@@ -548,12 +858,12 @@ ${host && R.players.length < 2 ? '<p class="muted" style="font-size:calc(13.5px*
 <div style="height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:-4px 0 10px"><div id="lbar" style="height:100%;width:${q.done ? 0 : left / QT() * 100}%;background:var(--am);transition:width .2s linear"></div></div>
 <div class="qz k-mc"><div class="qp"><p class="q-sent" style="${big ? 'font-size:calc(30px*var(--fz,1));' : ''}font-weight:900">${esc(qd.p)}</p><p class="q-sub">${esc(qd.s)} · <span id="ltm">${Math.ceil(left / 1000)}</span> sn</p></div><div class="opts">${opts}</div></div>
 ${q.done ? `<p style="text-align:center;font-weight:900;margin:10px 0;color:${q.ok ? 'var(--ok)' : 'var(--no)'}">${q.ok ? `Doğru! +${q.gain}` : q.pick < 0 ? 'Süre doldu' : 'Yanlış'}</p>` : ''}
-<div class="grp" id="lsb" style="margin-top:12px">${r.mode === 'duel' ? vs() : board(3)}</div>`;
+<div class="grp" id="lsb" style="margin-top:12px">${vs()}</div>`;
     }
 
     // sonuç (biten odaya yeniden girilirse sayılar oyuncunun kaydından gelir)
     { const m0 = mine(); if (m0 && R.score < (m0.score || 0)) { R.score = m0.score; R.ok = m0.ok || 0; } }
-    if (r.mode === 'duel') {
+    {
       const x = settle(R), res = !x.fin ? 'Bitirdin! Rakibin bekleniyor…' : x.gone ? (x.won ? 'Rakibin ayrıldı, kazandın!' : 'Rakibin oyunu bitirmedi') : x.won ? 'Kazandın!' : x.lost ? 'Kaybettin' : 'Berabere';
       return `${head('Sonuç')}<div class="res" style="text-align:center">${KS.mas(x.won ? 'trophy' : x.lost ? 'think' : 'cheer', 'pop')}
 <h2>${res}</h2>
@@ -563,23 +873,13 @@ ${xpCard()}
 <div class="grp" style="margin-top:12px">${vs()}</div>
 <div class="btns gbt"><button class="btn pri wide" data-act="dlfind">${ic('bolt')}Yeni rakip bul</button><div class="gb2"><button class="btn gbh" data-act="lvhome">${ic('home')}Ana sayfa</button><button class="btn gbk" data-act="lvback">${ic('dice')}Oyunlar</button></div></div>`;
     }
-    const s = sorted(), all = settle(R).fin;
-    const mp = s.find(p => p.id === me().uid), rank = mp ? place(mp) : s.length, tie = mp && s.some(p => p !== mp && (p.score || 0) === (mp.score || 0));
-    const pose = all && rank === 1 && s.length > 1 ? 'trophy' : 'cheer';
-    return `${head('Sonuçlar')}<div class="res" style="text-align:center">${KS.mas(pose, 'pop')}
-<h2>${all ? (s.length > 1 ? (rank === 1 ? (tie ? 'Birinciliği paylaştın!' : 'Birinci oldun!') : `${rank}. oldun`) : 'Oyun bitti') : 'Bitirdin! Diğerleri bekleniyor…'}</h2>
-<div class="kp"><div><b>${R.ok}</b><span>doğru</span></div><div><b>${n - R.ok}</b><span>hata</span></div><div><b style="color:var(--am)">${R.score}</b><span>skor</span></div></div>
-</div>
-${xpCard()}
-<h3 class="h2">Sıralama</h3><div class="grp">${board()}</div>
-<div class="btns gbt"><button class="btn pri wide" data-act="lvreset">${ic('repeat')}Yeni oda</button><div class="gb2"><button class="btn gbh" data-act="lvhome">${ic('home')}Ana sayfa</button><button class="btn gbk" data-act="lvback">${ic('dice')}Oyunlar</button></div></div>`;
   }
 
   function joinSheet() {
     const { ic } = KS;
     KS.sheet(`<button class="ib sm sh-x" data-act="closesheet" aria-label="Kapat">${ic('x')}</button>
 <h2 style="font-size:calc(22px*var(--fz,1));font-weight:900;margin:4px 0 6px">Odaya katıl</h2>
-<p class="muted" style="margin:0 0 14px">Arkadaşının gönderdiği 6 haneli kodu ya da bağlantıyı yapıştır.</p>
+<p class="muted" style="margin:0 0 14px">Arkadaşının gönderdiği 6 haneli kodu ya da bağlantıyı yapıştır. Bir kez girmen yeter.</p>
 <form onsubmit="return false" style="display:grid;gap:10px">
 <input id="ljCode" class="search" style="padding-left:16px;background-image:none;text-transform:uppercase;letter-spacing:2px" autocomplete="off" autocapitalize="characters" placeholder="Örn. K7MQ2B" aria-label="Oda kodu">
 <p id="ljErr" role="alert" hidden style="color:var(--no);font-weight:700;font-size:calc(14px*var(--fz,1));margin:0"></p>
@@ -591,19 +891,20 @@ ${xpCard()}
     livenew: () => create(),
     livejoin: () => { if (noPro('canli')) return; if (!me()) return openLogin(); joinSheet(); },
     lvjoin: () => join((document.getElementById('ljCode') || {}).value || ''),
-    lvlvl: b => { C.lvl = b.dataset.v; C.topic = ''; refresh(); },
-    lvmode: b => { C.mode = b.dataset.v; C.topic = ''; refresh(); },
-    lvtopic: b => { C.topic = b.dataset.v; refresh(); },
+    lvlvl: b => { C.lvl = b.dataset.v; C.topic = '*'; refresh(); },
+    lvsrc: b => { C.gr = b.dataset.v === 'g'; if (C.gr && !KONULU.includes(C.g)) C.g = 'bosluk'; refresh(); },
+    lvgame: b => { C.g = b.dataset.v; refresh(); },
+    lvtopic: b => { C.topic = b.dataset.v; const e = document.querySelector('.lgt'), y = e ? e.scrollTop : 0; refresh(); const f = document.querySelector('.lgt'); if (f) f.scrollTop = y; },
     lvn: b => { C.n = +b.dataset.v; refresh(); },
     lvshare: () => share(),
-    lvstart: async () => {
-      if (!R || !R.room || R.room.host !== me().uid) return;
-      try { await updateDoc(roomRef(R.code), { state: 'play', startAt: serverTimestamp() }); } catch (e) { KS.toast(errMsg(e)); }
-    },
+    lvstart: () => startGame(),
+    lvsay: () => gSay(true),
+    lvout: () => leaveGroup(),
+    lvre: () => restore(true),
     lvans: b => answer(+b.dataset.j),
     lvleave: async () => { if (playing()) askLeave(); else await leave(); },
     lvquit: async () => { const to = goTo; KS.closeSheet(); const p = leave(); if (to) KS.go(to); await p; },
-    lvreset: () => { stop(); refresh(); },
+    lvreset: () => { stop(); nextGame(); refresh(); top0(); },
     lvback: () => { stop(); KS.go('oyunlar/cevrimici'); },
     lvhome: () => { stop(); KS.go('home'); },
     dlfind: () => { if (noPro('duel')) return; stop(); search(); },
@@ -618,10 +919,15 @@ ${xpCard()}
     if (closed('canli') || KS.onOn && !KS.onOn()) { sessionStorage.removeItem('tt_oda'); return; } // sayfa zaten Pro bilgisini gösteriyor
     if (!me()) { if (!pending.asked) { pending.asked = 1; KS.toast('Odaya katılmak için önce giriş yap'); openLogin(); } return; }
     sessionStorage.removeItem('tt_oda');
+    if (L && c.toUpperCase().endsWith(L.code)) { if (KS.CUR !== 'canli') KS.go('canli'); return; }
     join(c);
   }
 
-  function onUser(u) { if (!u) stop(true); else sweep(); pending(); }
+  async function onUser(u) {
+    if (!u) stop(true);
+    else { swept = sweep(); if (!sessionStorage.getItem('tt_oda')) { const g = savedG(); if (g && Date.now() - g.t < DAY || g && KS.CUR === 'canli') restore(); } }
+    pending();
+  }
 
   return { render, act, onUser, pending, playing, askLeave, moved, sweep };
 }
