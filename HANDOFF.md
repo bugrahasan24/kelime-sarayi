@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v134`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v135`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -43,7 +43,7 @@
 - Yapıldı, yayında (önbellek v134): tekrar listesinden yalnız “Öğrendim” çıkarır (liste kartlarının tuşları “Tekrar edeceğim / Öğrendim”; unutulan kelimeler ve favoriler tekrarında “Hatırladım” kalır, listeden çıkarmaz: `rvMark` `ln`); alıştırmalar tekrar listesini azaltmaz; Harf Karmaşası’nda fazladan 2 harf ve “Dinle” tuşu; 3 hâl kartı kelime derslerinden kalktı.
 - Yapıldı, yayında (önbellek v132): kullanıcı onayıyla 38 kelime kaldırıldı (wine, beer, casino, pork, monk, Christmas, Halloween, gay vb.; `bet` fiilin 3 hâlinden de çıktı). Kelime sayısı 9.624. Satırları `words6.json` içinde boş durur, çünkü ilerleme sıra numarasıyla saklanır; satır silinmez, yerine kelime konmaz. `ord` eski sırayı tutar, `toV132` biten dersleri yeni sıraya taşır, `wNum` gerçek sayıyı verir.
 - Resim kuralı (kullanıcı): haç ve Davut yıldızı kullanılmaz; yalnız dinî kelimeler dinî çizilir, tarafsız kelimeler İslami öğeyle çizilmez; ay yıldız yalnız Müslümanlıkla ilgili olanlarda. church, priest, pastor, altar, alcohol, homeland yeniden çizildi (sayfa 200); tomb eski tarafsız resmine döndü.
-- Yapıldı, yayında (önbellek v134): deyimlerde 4, dil bilgisinde 3, `testament` ve `exodus` örneklerinde birer cümle değişti. Yeniden yazılan kayıtlı cümleleri telefonun sesi okur (`SPNO`). `b2-6` ve `c1-2` kitaplarından pub, köyün azizi ve şarap geçen yerler çıktı; sesleri de aynı yerden kesildi (`ab/b2-6-1k`, `b2-6-3k`, `c1-2-4k`; `wt.json`, `meta.json`).
+- Yapıldı, yayında (önbellek v135): deyimlerde 4, dil bilgisinde 3, `testament` ve `exodus` örneklerinde birer cümle değişti. Yeniden yazılan kayıtlı cümleleri telefonun sesi okur (`SPNO`). `b2-6` ve `c1-2` kitaplarından pub, köyün azizi ve şarap geçen yerler çıktı; sesleri de aynı yerden kesildi (`ab/b2-6-1k`, `b2-6-3k`, `c1-2-4k`; `wt.json`, `meta.json`).
 - Yapıldı, yayında (önbellek v133): kullanıcı onayıyla `bar` = çubuk, `bishop` = fil (satranç), `lover` = seven kişi, `ex` = eski eş; içinde Noel, kilise, içki, piyango ya da sevgili geçen 44 örnek cümle ve bazı hatırlatma cümleleri tarafsız yazıldı; kelime emojilerinden haç, içki ve kumar işaretleri çıktı.
 - Yapıldı, yayında (önbellek v131): anlamı uygun, resmi uymayan 29 kelimeye İslam’a uygun resim (`img/kr1` ve `img/kk1` 199; angel, devil, preach, clergy, tomb, cheers, yoga, random vb.).
 - Yapıldı, yayında (önbellek v130): 9662 kelimenin resimleri tarandı; 184 kelimeye 162 yeni çizim bağlandı (`img/kr1` ve `img/kk1` 194–198, `KRT`): anlamına uymayan ya da içinde içki, haç, kumar, domuz, cadı gibi öğe geçen nötr kelimeler düzeltildi, 28 resimsiz kelime resimlendi. Eski sayfalara dokunulmadı. Konusu doğrudan içki, kumar, uyuşturucu, domuz, başka din ya da Cadılar Bayramı/Noel olan kartlar yerinde duruyor; kaldırılmaları kullanıcı kararını bekliyor.
