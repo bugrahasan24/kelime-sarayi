@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v133`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v134`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -39,8 +39,8 @@
 - Yapıldı, yayında (önbellek v121): ders kartı yerleşimi, İngilizce tanım ayarı, ders kapısı ve alev ekranında saat alanı rengi.
 - Yapıldı, yayında (önbellek v122): kart açılınca kaymıyor, İngilizce kelime büyüdü, saat alanı `#ust` ile boyanıyor.
 - Yapıldı, yayında (önbellek v123): ana sayfadaki ders kartı tek ve sabit, yalnız yazılar kayıyor.
-- Yapıldı, yayında (önbellek v125): Harf Karmaşası’nda harflere kelimede olmayan harfler eklenir (`anaX`, `anaC`; v133’te 2 harf, “Dinle” geri geldi).
-- Yapıldı, denendi (önbellek v133; yayın için `main` güncellenir): tekrar listesinden yalnız “Öğrendim” çıkarır (liste kartlarının tuşları “Tekrar edeceğim / Öğrendim”; unutulan kelimeler ve favoriler tekrarında “Hatırladım” kalır, listeden çıkarmaz: `rvMark` `ln`); alıştırmalar tekrar listesini azaltmaz; Harf Karmaşası’nda fazladan 2 harf ve “Dinle” tuşu; 3 hâl kartı kelime derslerinden kalktı.
+- Yapıldı, yayında (önbellek v125): Harf Karmaşası’nda harflere kelimede olmayan harfler eklenir (`anaX`, `anaC`; v134’te 2 harf, “Dinle” geri geldi).
+- Yapıldı, yayında (önbellek v134): tekrar listesinden yalnız “Öğrendim” çıkarır (liste kartlarının tuşları “Tekrar edeceğim / Öğrendim”; unutulan kelimeler ve favoriler tekrarında “Hatırladım” kalır, listeden çıkarmaz: `rvMark` `ln`); alıştırmalar tekrar listesini azaltmaz; Harf Karmaşası’nda fazladan 2 harf ve “Dinle” tuşu; 3 hâl kartı kelime derslerinden kalktı.
 - Yapıldı, yayında (önbellek v132): kullanıcı onayıyla 38 kelime kaldırıldı (wine, beer, casino, pork, monk, Christmas, Halloween, gay vb.; `bet` fiilin 3 hâlinden de çıktı). Kelime sayısı 9.624. Satırları `words6.json` içinde boş durur, çünkü ilerleme sıra numarasıyla saklanır; satır silinmez, yerine kelime konmaz. `ord` eski sırayı tutar, `toV132` biten dersleri yeni sıraya taşır, `wNum` gerçek sayıyı verir.
 - Resim kuralı (kullanıcı): haç ve Davut yıldızı kullanılmaz; yalnız dinî kelimeler dinî çizilir, tarafsız kelimeler İslami öğeyle çizilmez; ay yıldız yalnız Müslümanlıkla ilgili olanlarda. church, priest, pastor, altar, alcohol, homeland yeniden çizildi (sayfa 200); tomb eski tarafsız resmine döndü.
 - Yapıldı, yayında (önbellek v133): kullanıcı onayıyla `bar` = çubuk, `bishop` = fil (satranç), `lover` = seven kişi, `ex` = eski eş; içinde Noel, kilise, içki, piyango ya da sevgili geçen 44 örnek cümle ve bazı hatırlatma cümleleri tarafsız yazıldı; kelime emojilerinden haç, içki ve kumar işaretleri çıktı. Deyim listesi, kitaplar ve dil bilgisindeki benzer birkaç cümle ile Tevrat/İncil geçen iki örnek (`testament`, `exodus`) duruyor.
