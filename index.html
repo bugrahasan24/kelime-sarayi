@@ -3723,9 +3723,9 @@ function grade(i,g){const t=DAY(),v=wv(i),b=v[0];let s=v[6],d=v[7],l=v[8];if(!(s
 function tally(ok){S.st.ans++;if(ok){S.st.ok++;dqInc('ok',1)}}
 /* an exercise that asks from "Tekrar edeceklerim" (tk) or "Yanlışlarım" (yn): what was known leaves "Yanlışlarım"; "Tekrar edeceklerim" keeps every word until the learner says "Öğrendim". k: w|word or p|sentence */
 function gmRes(k,ok){if(!G||G.mode!=='game'||!gmLi(G.src))return;const w=k[0]==='w',n=+k.slice(2);
- if(G.src==='yn'){if(!S.yn[k])return;if(ok){delete S.yn[k];S.st.fix++;dqInc('fix',1)}}
+ if(G.src==='yn'){if(!S.yn[k])return;if(ok){delete S.yn[k];S.st.fix++}}
  else if(w?lst(n)!==1:!S.phq[n])return;
- if(w){S.st.rev++;dqInc('rev',1)}touch()}
+ if(w)S.st.rev++;touch()}
 function gameResult(i,ok){gmRes('w|'+i,ok);if(ok)studied(i);const v=S.w[i];if(!v||!v[0])return;if(ok)fsOk(i);else{grade(i,0);v[1]=DAY()+1;if(v[5]===3)v[5]=2;touch(i)}}
 /* a right answer counts once a day; before its day it moves the next time only a little */
 function fsOk(i){const v=wv(i),t=DAY();if(v[1]<=t||v[8]>0&&v[8]<t)grade(i,2);else{v[2]++;touch(i)}}
@@ -3763,20 +3763,23 @@ function visit(){wrMig();hfTick();const t=DAY();if(!S.vis[t]){S.vis[t]=1;if(S.on
 /* ---------- daily quests ---------- */
 /* [id, text, goals, icon, tone, the part it belongs to]. Only what this learner can open is asked for: without Pro nothing that belongs to Pro,
    with Pro every kind of exercise takes its turn, and one of the three is always from the parts that Pro brings */
-const QP=[['les','Ders bitir',[1],'play','t-co'],['star','XP kazan',[30,40,60],'lvl','t-ok'],['ok','Doğru cevap ver',[20,30],'check','t-sky'],['game','Oyun oyna',[1,2],'dice','t-sky'],
+const QP=[['kel','Kelime dersi bitir',[1],'play','t-co'],['star','XP kazan',[30,40,60],'lvl','t-ok'],['ok','Doğru cevap ver',[20,30],'check','t-sky'],['game','Oyun oyna',[1,2],'dice','t-sky'],
  ['rev','Kelime tekrar et',[10,20],'repeat','t-am','tekrar'],['lis','Dinleme çalış',[1],'ear','t-sky','g:dinle'],['spk','Konuşma çalış',[1],'mic','t-lav','g:soyle'],['fix','Yanlışını düzelt',[3,5],'target','t-am','yanlis'],['read','Kitap testini geç',[1],'bookopen','t-co','kitap'],
  ['cl','Cümle dersi bitir',[1],'chat','t-sky','cumle'],['ph','Cümle çalış',[10,20],'chat','t-lav','cumle'],['dey','Deyim bil',[5,10],'quote','t-lav','deyim'],['gr','Dil bilgisi dersi bitir',[1],'abc','t-lav','gramer'],['onl','Çevrimiçi oyna',[1],'trophy','t-am','duel']];
-const qpOpen=q=>q[0]==='game'?!gtOff('oyunlar')&&GAMES.some(g=>!need('g:'+g.id)):q[0]==='read'?!gtOff('kitaplar')&&(!need('kitap')||cfg().bk.length>0):q[0]==='cl'||q[0]==='gr'?!!kLv(q[5]):q[0]==='lis'||q[0]==='spk'?!need(q[5])&&!gtOff(q[5].slice(2)):q[0]==='ph'||q[0]==='dey'?!need(q[5])&&chAny('cumle'):q[0]==='onl'?!gtOff('oyunlar')&&PWA&&onOn()&&!(need('duel')&&need('canli')):!q[5]||!need(q[5]);
+const qpOpen=q=>q[0]==='kel'?!!kLv('kelime'):q[0]==='game'?!gtOff('oyunlar')&&GAMES.some(g=>!need('g:'+g.id)):q[0]==='read'?!gtOff('kitaplar')&&(!need('kitap')||cfg().bk.length>0):q[0]==='cl'||q[0]==='gr'?!!kLv(q[5]):q[0]==='lis'||q[0]==='spk'?!need(q[5])&&!gtOff(q[5].slice(2)):q[0]==='ph'||q[0]==='dey'?!need(q[5])&&chAny('cumle'):q[0]==='onl'?!gtOff('oyunlar')&&PWA&&onOn()&&!(need('duel')&&need('canli')):!q[5]||!need(q[5]);
 /* what can be done today: a book that is left, mistakes on the list, a microphone, somebody who has played online before */
 const MICK='tilotalk-mic',qpCan=q=>({read:readOk,fix:()=>ynN()>=5,lis:canListen,spk:()=>{let m=!!DICT;try{m=m||localStorage.getItem(MICK)==='1'}catch(e){}return m&&S.set.lq.say!==0&&!(S.skip.spk>Date.now())},onl:()=>S.st.live>0}[q[0]]||(()=>true))();
 function dqToday(){const t=DAY();if(!S.dq||S.dq.d!==t){const w=qcN(S.dq);S.dq={d:t,c:{},got:{}};if(w)S.dq.w=w}return S.dq}
 /* the chest of the three quests. got.all: 3 = it waits, 4 = it has been opened (1 and 2 come from the time before the chests). w: how many from earlier days were not opened, wo: how many of those have been opened since. The numbers only go up, so two devices agree */
 const qcN=d=>d?(d.got&&d.got.all===3?1:0)+Math.max(0,(d.w|0)-(d.wo|0)):0,qcOn=d=>qcN(d)>0;
 /* chosen once a day; chosen again only when one of them has been closed (Pro switched off, another setting by the owner) */
+/* no two of the three are filled by the same work: one kind of lesson a day, and never two that count the same exercise. XP and right answers grow with everything, they only stand in when fewer than three are left */
+const QLK=['kel','cl','gr'],QNX={game:['lis','spk','onl','ph','dey'],ph:['cl','game','rev','dey','lis','spk'],dey:['cl','game','rev','ph'],rev:['ph','dey'],lis:['game','ph'],spk:['game','ph'],onl:['game'],cl:['ph','dey']};
 function dqList(){const d=dqToday(),op=QP.filter(qpOpen),key=(isPro()?'p':'f')+op.map(q=>q[0]).join();
- /* what opens in the middle of the day comes tomorrow: a quest that is under way or done is not taken away */if(!Array.isArray(d.l)||d.l.length!==3||d.k!==key&&d.l.some(id=>!op.some(q=>q[0]===id))){let x=(d.d*7919+(isPro()?31:0))%233280;const rest=op.filter(q=>q[0]!=='les'&&qpCan(q)),l=['les'],
-  take=a=>{x=(x*9301+49297)%233280;const q=a[x%a.length];if(q){l.push(q[0]);rest.splice(rest.indexOf(q),1);/* two kinds of the same thing do not come together */for(const[m,n]of[['cl','ph'],['ph','cl']])if(q[0]===m)rest.splice(0,99,...rest.filter(r=>r[0]!==n))}};
-  const pr=isPro()?rest.filter(q=>q[5]&&(q[0]==='onl'?inPro('duel')||inPro('canli'):LVK[q[5]]?proK(q[5]).length>0:inPro(q[5]))):[];take(pr.length?pr:rest);take(rest);d.k=key;d.l=l}
+ /* what opens in the middle of the day comes tomorrow: a quest that is under way or done is not taken away */if(!Array.isArray(d.l)||d.l.length!==3||d.k!==key&&d.l.some(id=>!op.some(q=>q[0]===id))){let x=(d.d*7919+(isPro()?31:0))%233280;let rest=op.filter(q=>q[0]!=='star'&&q[0]!=='ok'&&qpCan(q));const l=[],
+  take=a=>{x=(x*9301+49297)%233280;const q=a[Math.floor(x/233280*a.length)];if(!q)return;l.push(q[0]);const no=[q[0],...(QLK.includes(q[0])?QLK:[]),...(QNX[q[0]]||[])];rest=rest.filter(r=>!no.includes(r[0]))},
+  pro=q=>q[5]&&(q[0]==='onl'?inPro('duel')||inPro('canli'):LVK[q[5]]?proK(q[5]).length>0:inPro(q[5]));
+  take(rest.filter(q=>QLK.includes(q[0])));const pr=isPro()?rest.filter(pro):[];take(pr.length?pr:rest);while(l.length<3&&rest.length)take(rest);for(const k of['ok','star','rev'])if(l.length<3&&!l.includes(k))l.push(k);d.k=key;d.l=l}
  /* every quest has its own colour: a tone that is taken already gives way to a free one */
  const us=[];return d.l.map((id,j)=>{const[,n,goals,icn,t]=QP.find(q=>q[0]===id)||QP[0],tone=us.includes(t)?['t-sky','t-lav','t-am','t-ok'].find(x=>!us.includes(x)):t;us.push(tone);return{id,n,goal:goals[(d.d+j)%goals.length],ic:icn,tone}})}
 function dqVal(q){return dqToday().c[q.id]||0}
@@ -4704,8 +4707,8 @@ function kbDraw(t,on){const N='fill="none"',C='fill="currentColor"',B0='style="f
 let KBT=0,KBR=0;
 function kbGo(to){const e=$('#dock .dkc .n-kitaplar');if(!e)return;const put=()=>{e.innerHTML=kbDraw(KBT,1)};cancelAnimationFrame(KBR);if(RM||document.hidden){KBT=to;return put()}if(KBT===to)return put();let l=0;const st=n=>{const d=l?Math.min(50,n-l):0;l=n;KBT=to?Math.min(1,KBT+d/800):Math.max(0,KBT-d/260);put();if(KBT!==to)KBR=requestAnimationFrame(st)};KBR=requestAnimationFrame(st)}
 const dkIc=(id,i,f)=>DKN[id]!=null?`<svg class="i df9 n-${id}${f?'':' o9'}" viewBox="0 0 24 24" aria-hidden="true">${id==='kitaplar'?kbDraw(f?KBT:0,f):DKN[id]}</svg>`:f&&DKI[i]?`<svg class="i df9" viewBox="0 0 24 24" aria-hidden="true">${DKI[i]}</svg>`:ic(i);
-function dkTab(id,f){const i=nvTx(id)[1];return `<i class="dki">${dkIc(id,i,f)}${gtOff(id)||id==='ara'&&arNo()?`<em class="dkl">${ic('lock')}</em>`:''}</i>`}
-const dkNm=id=>nvTx(id)[0]+(gtOff(id)?`, Level ${GTL[id]} olunca açılır`:id==='ara'&&arNo()?', Pro’da':'');
+function dkTab(id,f){const i=nvTx(id)[1];return `<i class="dki">${dkIc(id,i,f)}${gtOff(id)?`<em class="dkl">${ic('lock')}</em>`:''}</i>`}
+const dkNm=id=>nvTx(id)[0]+(gtOff(id)?`, Level ${GTL[id]} olunca açılır`:'');
 /* A capsule that floats over the page. Behind the chosen page lies a coloured ground (dkz), over the row the same row once more in colour (dkc), of which only the chosen one is seen; the ground slides to the
    page that is chosen, or goes with the finger. The row is only built anew when other entries stand in it, otherwise the window could not slide */
 function renderDock(){const d=$('#dock');if(!d)return;const k=dkKey(),{fr,b,l}=nvNow(),on=CUR==='ayarlar'||CUR==='sahip'?'ayarlar':TBG[CUR]||'',h=document.documentElement.classList,mo=l.includes(on)&&!b.includes(on);DKF=k;
@@ -4714,7 +4717,7 @@ function renderDock(){const d=$('#dock');if(!d)return;const k=dkKey(),{fr,b,l}=n
  if(DKT!==k||!d.firstChild){DKT=k;d.style.setProperty('--dn',b.length);
   d.innerHTML=`<i class="dkz" aria-hidden="true"></i><span class="dkc" aria-hidden="true">${b.map(id=>`<span class="dkt${pc(id)}">${dkTab(id,1)}</span>`).join('')}</span>`+b.map(id=>{const x=`class="dkt${pc(id)}" data-n="${id}"`,t=dkTab(id);
    return id==='more'?`<button ${x} id="dkn" data-act="dkmore" aria-expanded="false" aria-controls="dkm" aria-label="${l.map(y=>nvTx(y)[0]).join(', ')}">${t}</button>`:id==='seviye'?`<button ${x} data-act="plcs" aria-label="${dkNm(id)}">${t}</button>`:`<a href="#${id}" ${x} aria-label="${dkNm(id)}">${t}</a>`}).join('')
-   +(l.length?`<div class="dkm" id="dkm" hidden>${l.map(id=>{const[n,i,t]=nvTx(id),x=`<span class="ti ${t}">${ic(i)}</span><span>${n}</span>${gtOff(id)?`<small class="dkg">${ic('lock')}Level ${GTL[id]}</small>`:id==='ara'&&arNo()?`<small class="dkg">${ic('lock')}Pro</small>`:''}`;return id==='seviye'?`<button data-act="plcs">${x}</button>`:`<a href="#${id}" data-n="${id}">${x}</a>`}).join('')}</div>`:'');d.classList.add('nw')}
+   +(l.length?`<div class="dkm" id="dkm" hidden>${l.map(id=>{const[n,i,t]=nvTx(id),x=`<span class="ti ${t}">${ic(i)}</span><span>${n}</span>${gtOff(id)?`<small class="dkg">${ic('lock')}Level ${GTL[id]}</small>`:''}`;return id==='seviye'?`<button data-act="plcs">${x}</button>`:`<a href="#${id}" data-n="${id}">${x}</a>`}).join('')}</div>`:'');d.classList.add('nw')}
  for(const e of d.querySelectorAll('[data-n]')){const o=e.dataset.n==='more'?mo:e.dataset.n===on;e.classList.toggle('on',o);if(o&&e.dataset.n!=='more')e.setAttribute('aria-current','page');else e.removeAttribute('aria-current')}
  dkSet(-1);kbGo(on==='kitaplar'?1:0);if(d.classList.contains('nw')){d.offsetWidth;d.classList.remove('nw')}}
 /* where the window stands: a number of a button, also between two of them; -1 = the page that is open (none of them: the window is not there) */
@@ -5256,7 +5259,7 @@ function finishLesson(){const{l,j,kind}=G,bad=G.bad,n=G.n0||G.tot+G.qs.length;le
  else if(kind==='p'||kind==='d'){const d=S.pl[l]||(S.pl[l]={});d[j]=Math.max(prev,st);if(kind==='d'){G.ds.forEach(x=>S.dlg[x.d.id]=DAY());useN('dg',1)}}
  else if(kind==='g'){const id=G.topic.id,pv=S.gr[id];S.gr[id]=Math.max(pv||0,G.sc);S.st.gr++}
  const passed=st>0;if(passed){delete S.ui.lj[ljKey(t,l)];delete S.ui.lk[ljKey(t,l)];if(prev)ltReSet(t,l,j);if(t!=='gramer'){const z=S.sl||(S.sl={}),k=ljKey(t,l);(z[k]||(z[k]={}))[j]=Math.floor(Date.now()/6e4)}} // the home page goes on with the next lesson
- if(passed){if(!prev){S.st.les++;olSoon()}dqInc('les',1);if(kind==='g'){dqInc('gr',1);const k=S.ui.dtp;if(k&&k.d===DAY()&&Object.values(k.t||{}).includes(G.topic.id))S.gd[DAY()]=1}else if(kind!=='w')dqInc('cl',1);S.st.lesmax=Math.max(S.st.lesmax,dqToday().c.les||0)}if(!bad){S.st.perfect++}
+ if(passed){if(!prev){S.st.les++;olSoon()}dqInc('les',1);if(kind==='w')dqInc('kel',1);if(kind==='g'){dqInc('gr',1);const k=S.ui.dtp;if(k&&k.d===DAY()&&Object.values(k.t||{}).includes(G.topic.id))S.gd[DAY()]=1}else if(kind!=='w')dqInc('cl',1);S.st.lesmax=Math.max(S.st.lesmax,dqToday().c.les||0)}if(!bad){S.st.perfect++}
  if(G.hc){if(!G.lost){S.st.nhrow++;if(S.st.nhrow>S.st.nhbest)S.st.nhbest=S.st.nhrow}else S.st.nhrow=0}
  touch();if(gain)gain=addXp(gain);LVQ=0;G.res={st,gain,a,b:S.lx,re:prev>0,x2:bstOn('x2')>0,prev,passed,learned:Object.values(G.marks).filter(k=>k===3).length,again:Object.values(G.marks).filter(k=>k===1).length};
  if(S.ui.fld!==DAY()){S.ui.fld=DAY();G.res.fir=streak()}
@@ -6345,7 +6348,7 @@ function ynRef(q){if(q.pg!=null)return[];if(q.kind==='pair')return[...new Set(q.
  if(q.sayp!=null)return[['p|'+q.sayp,way]];
  if(q.sayd!=null){let d=DLOFF.length-1;while(d>0&&DLOFF[d]>q.sayd)d--;return DL&&DL[d]?[[`d|${DL[d].id}|${q.sayd-DLOFF[d]}`,way]]:[]}
  const t=q.gt||G.topic&&G.topic.id;if(!t)return[];const{done,ok,near,pick,typed,yk,...o}=qPack(q);return[[`g|${t}|${normS(q.right||q.fb[0]).slice(0,60)}`,o]]}
-function ynAns(q,ok){if(G.kind==='y'){if(G.rd)return;if(q.yk&&S.yn[q.yk]){if(ok){delete S.yn[q.yk];S.st.fix++;touch();dqInc('fix',1)}else ynPut(q.yk,S.yn[q.yk][1])}if(q.i!=null){S.st.rev++;dqInc('rev',1)}return}
+function ynAns(q,ok){if(G.kind==='y'){if(G.rd)return;if(q.yk&&S.yn[q.yk]){if(ok){delete S.yn[q.yk];S.st.fix++;touch();dqInc('fix',1)}else ynPut(q.yk,S.yn[q.yk][1])}if(q.i!=null)S.st.rev++;return}
  if(!ok&&!G.rd&&G.kind!=='place'&&G.kind!=='b')ynRef(q).forEach(([k,w])=>{if(ynOk(k))ynPut(k,w)})}
 /* the 48 dialogs stand eight by eight in the order of the levels */
 const dlLv=id=>id[0]==='z'?(ZSC.find(x=>x.id===id)||{}).lv||'A1':L6[Math.min(5,Math.floor((parseInt(String(id).slice(1))||0)/8))];
@@ -6547,7 +6550,7 @@ const kLeft=(t,l)=>{if(t!=='cumle')return!ltAll(t,l);const m=S.ui.cld||(S.ui.cld
 function kLv(t){const l=playLv(),i=L6.indexOf(l),o=[l,...L6.slice(0,i).reverse(),...L6.slice(i+1)].filter(x=>lvUnlocked(x)&&!ltNo(t,x));return o.find(x=>kLeft(t,x))||''}
 /* a lesson of the kind that is asked for. The level somebody studies on stays the one the app opens with */
 const qLes=t=>{const f=()=>{const l=kLv(t)||playLv(),a=S.ui.ll,b=S.ui.lh,mv=l!==curLevel()&&lvUnlocked(curLevel());S.ui.lg=l;S.ui.lt=t;touch();ACT.play();if(mv){S.ui.ll=a;S.ui.lh=b;touch()}};if(t==='cumle'&&(!PH||!DL)){const at=CUR;needData().then(()=>{if(CUR===at)f()}).catch(()=>toast('Cümleler yüklenemedi'))}else f()};
-const QGO={les:()=>qLes(ltype()),star:()=>qLes(ltype()),rev:()=>rvLeft(revW())>9?startReview('w'):startReview('due'),ok:()=>{const g=gtOff('oyunlar')?'':quickG();g?gameGo(g):qLes(ltype())},ph:()=>need('g:kalip')||gtOff('oyunlar')?qLes('cumle'):startGame('kalip'),read:()=>go('kitaplar'),game:()=>go('oyunlar/tek'),
+const QGO={kel:()=>qLes('kelime'),star:()=>qLes(ltype()),rev:()=>rvLeft(revW())>9?startReview('w'):startReview('due'),ok:()=>{const g=gtOff('oyunlar')?'':quickG();g?gameGo(g):qLes(ltype())},ph:()=>need('g:kalip')||gtOff('oyunlar')?qLes('cumle'):startGame('kalip'),read:()=>go('kitaplar'),game:()=>go('oyunlar/tek'),
  lis:()=>prac('dinle'),spk:()=>prac('soyle'),fix:()=>startYn(),cl:()=>qLes('cumle'),gr:()=>qLes('gramer'),onl:()=>go('oyunlar/cevrimici'),dey:()=>startGame('kalip',true)};
 function topicCard(){const g=dayTopic();if(!g)return '';const sc=S.gr[g.id],pk=need('gramer',g.lv)||proLv(g.lv),u=lvUnlocked(g.lv)&&!pk&&chOk('gramer',g.lv);
  return `<h3 class="h2">Günün konusu</h3><button class="card tpc" data-act="gtopic" data-id="${g.id}">${mas('teach')}<span class="grow"><span class="tags"><span class="tag lv" style="background:var(--${g.lv})">${g.lv}</span>${u?'':pk?proTag():`<span class="tag">${ic('lock')}kilitli</span>`}</span><b>${esc(g.t)}</b><small class="gen">${esc(g.en)}</small><small>${esc(g.s)}</small><span class="go-l">${sc!=null?'Tekrar çalış':'Konuyu öğren'}${ic('next')}</span></span></button>`}
@@ -9597,10 +9600,11 @@ const inPro=(k,l)=>{if(LVK[k])return l?lvIn(k,l):!freeK(k).length;const c=cfg(),
 /* closed at least in part: enough for an offer */
 const needAny=k=>LVK[k]?!isPro()&&proK(k).length>0:need(k);
 /* ---------- what opens with the level of XP ----------
-   In the free version quests, books, badges, league and games come one after the other, each with its level; with Pro they are open from the first day. An invitation to a room is not held up */
+   In the free version the quests and the badges come one after the other, each with its level; with Pro they are open from the first day */
 /* 5’te, 10’da, 20’de */
 const lvEk=n=>n%10?['','de','de','te','te','te','da','de','de','da'][n%10]:({1:'da',2:'de',3:'da',4:'ta',5:'de',6:'ta',7:'te',8:'de',9:'da'})[n/10%10]||'de';
-const GTL={gorev:4,lig:5,rozetler:8,oyunlar:10,soyle:10,dinle:10,kitaplar:15,ara:20},/* a call belongs to Pro, once a week it is free for everybody (arFw, 08f_ara.js); its level counts only when the owner has made it free */gtOff=k=>!!GTL[k]&&!(k==='ara'&&need('ara'))&&!isPro()&&lvMe().n<GTL[k],ligOff=()=>need('lig')||gtOff('lig');
+/* the tabs themselves are open to everybody from the first day; what is inside may belong to Pro */
+const GTL={gorev:4,rozetler:8},/* a call belongs to Pro, once a week it is free for everybody (arFw, 08f_ara.js); its level counts only when the owner has made it free */gtOff=k=>!!GTL[k]&&!(k==='ara'&&need('ara'))&&!isPro()&&lvMe().n<GTL[k],ligOff=()=>need('lig')||gtOff('lig');
 /* [name, picture, what waits there] */
 const GTX={gorev:['Günlük görevler','tl-cheer',`Her gün üç küçük görev, her biri +${QPT} XP. Ana sayfada seni bekliyor.`],rozetler:['Rozetler','tl-star','Gerçekten emek verince kazanılan ödüller. İlki için şimdiden çalışmaya başla.'],lig:['Lig','tl-trophy','Her hafta 30 kişiye kadar bir grupta yarış, topladığın XP ile yüksel.'],oyunlar:['Alıştırmalar','tl-cheer','Öğrendiğin kelimelerle oyna, zamana karşı yarış.'],soyle:['Konuşma','tl-wave','Gördüğün cümleyi sesli oku, telaffuzunu dinleyelim.'],dinle:['Dinleme','tl-teach','Duyduğun cümleyi diz ve yaz, kulağın alışsın.'],ara:['Tilo’yu ara','tl-heart','Tilo ile İngilizce görüntülü konuş.'],kitaplar:['Kitaplar','tl-read','Seviyene uygun hikâyeler oku, bilmediğin kelimeye dokun.']};
 /* the page of a part that is still waiting for its level */
@@ -9684,7 +9688,7 @@ const PRNO='Satın alma, TiloTalk App Store’a gelince açılacak. Şu an ödem
 /* free and Pro side by side. all: 0 = the rows as the page shows them, 1 = with the hidden ones as {id,r,h}, 2 = the app's own rows without the owner's changes */
 function prTab(all){const c=cfg(),p=c.p,fl=freeLvs(),o=[],r=(id,n,a,b='v')=>o.push({id,r:[n,a,b]}),yn=k=>p[k]?'':'v',lk=k=>{const a=freeK(k);return a.length>5?['v']:[a.length?lvSpan(a):'','A1–C2']},wn=a=>fmt(a.reduce((s,l)=>s+(LVIDX[l]||[]).length,0));
  if(p.ozel)r('ozel','Sana özel çalışma','İlk konu','Hepsi');if(p.ara)r('ara','Tilo’yu ara',FRAR?'Haftada 1':'','Sınırsız'),r('aradz','Konuşmanda düzeltmeler','');r('can','Sınırsız can',yn('can'));r('acik','Bütün dersler hemen açık','');r('seviye','Seviyeler','A1–'+(fl[fl.length-1]||'A1'),'A1–C2');
- r('ggorev','Günlük görevler','Level '+GTL.gorev,'Hemen');r('grozet','Rozetler','Level '+GTL.rozetler,'Hemen');r('glig','Lig','Level '+GTL.lig,'Hemen');r('goyun','Alıştırmalar','Level '+GTL.oyunlar,'Hemen');r('gkitap','Kitaplar','Level '+GTL.kitaplar,'Hemen');
+ r('ggorev','Günlük görevler','Level '+GTL.gorev,'Hemen');r('grozet','Rozetler','Level '+GTL.rozetler,'Hemen');
  r('kelime','Kelimeler',wn(fl),wn(L6));if(!p.kelimeler)r('tumk','Kelime listesinin tamamı','');r('kostum','Efsane kostümler',yn('kostum'));r('ses','Holden’ın sesi',yn('ses'));
  r('cumle','Cümle dersleri',...lk('cumle'));r('deyim','Deyimler ve phrasal verb',yn('deyim'));r('diyalog','Diyalog ve konuşma',...lk('diyalog'));r('gramer','Dil bilgisi dersleri',...lk('gramer'));r('kitap','Sesli kitaplar',p.kitap?c.bk.length?c.bk.length+'':'':BKT+'',BKT+'');if(shown('sinavlar'))r('hazirlik','Sınav hazırlığı',yn('hazirlik'));
  for(const[k,n]of[['lig','Haftalık lig'],['rozetler','Rozetler'],['duel','Rakip bul'],['canli','Yarışma odası'],['sinav','Seviye atlama sınavı'],['tekrar','Tekrar'],['yanlis','Yanlışlarım'],['kelimeler','Kelime listesi'],['gorev','Günlük görevler'],['sandik','Seri sandıkları'],['dolap','Tilo’nun dolabı'],['foto','Kendi fotoğrafın']])if(p[k]&&(k!=='duel'&&k!=='canli'||onOn()))r(k,n,'');if(c.q.length)r('soru','Bütün soru türleri','');
