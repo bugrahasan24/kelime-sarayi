@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v137`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v138`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -34,7 +34,8 @@
 - Geri kaydırma: ana ekrana eklenmiş iPhone uygulamasında geçmişe kayıt eklenmez (`HSO`), yoksa sağa çekince açılış resmi görünür; soldan geri hareketi uygulamanın kendisindedir (`EG`).
 
 ## Durum
-- Yapıldı, yayında (önbellek v137): metni değiştiği için kaydı kalkan 10 cümle (4 deyim, 4 dil bilgisi, 2 diyalog) yeniden Holden sesiyle kaydedildi: `a/q48.mp3`. Holden için Higgsfield `text2speech_v2`, `variant: seed_speech` kullanılır; öbür motorlar aynı adla başka tınıda okur. `idx.json`’da `g` ve `d` kaydının üçüncü sayısı varsa o `q` paketinden çalar. Hiç kaydı olmayanlar (42 kelime, 242 dil bilgisi örneği) ile `{ad}` geçen 2 diyalog cümlesini telefonun sesi okur.
+- Yapıldı, yayında (önbellek v138): hiç kaydı olmayan 42 kelime (`a/n79.mp3`) ve 242 dil bilgisi örneği (`a/q49`–`q53.mp3`) Holden sesiyle kaydedildi; kelime, cümle ve dil bilgisinde kayıtsız yer kalmadı.
+- Yapıldı, yayında (önbellek v137): metni değiştiği için kaydı kalkan 10 cümle (4 deyim, 4 dil bilgisi, 2 diyalog) yeniden Holden sesiyle kaydedildi: `a/q48.mp3`. Holden için Higgsfield `text2speech_v2`, `variant: seed_speech` kullanılır; öbür motorlar aynı adla başka tınıda okur. `idx.json`’da `g` ve `d` kaydının üçüncü sayısı varsa o `q` paketinden çalar. `{ad}` geçen 2 diyalog cümlesini telefonun sesi okur.
 - Yapıldı, yayında (önbellek v136): ücretsiz sürümde Alıştırmalar, Öğren, Kitaplar, Tilo’yu ara ve Lig sekmeleri ilk günden açık (`GTL`de yalnız görevler 4 ve rozetler 8 kaldı); içerikteki Pro kilitleri duruyor. Günlük görevler birbiriyle çakışmaz (`QNX`, `QLK`): günde tek ders türü (`kel` = kelime dersi, `cl`, `gr`), “XP kazan” ve “Doğru cevap ver” yalnız yedek.
 - Bekliyor (kullanıcı üç tasarımdan birini seçecek): ana ekran tamamen sabit; aşağıdan yukarı çekince görevler Tilo’nun ayaklarına kadar gelen panelde açılır; “Bugünün görevleri” başlığı ve kaç görevin bittiği sayısı yok.
 - Yapıldı: revize paketi, gramer denetimi (`GRAMER-DENETIM.md`), 2. revize paketi (yukarıdaki kurallar), `us` sesi düzeltildi.
