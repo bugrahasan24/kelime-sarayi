@@ -32,7 +32,7 @@ Tilki Tilo ile A1 Başlangıç'tan C2 Usta'ya İngilizce: 9.662 kelime ve 4.758 
 - **Diyaloglar ve senaryolar:** karşı taraf hep Tilo'dur. Solda Tilo'nun balonu, sağda senin okuyacağın balon durur. Mikrofon bir kez açılır, alıştırma boyunca açık kalır.
 - **Phrasal verb'ler:** 176 fiil, Türkçe anlamı ve örnek cümlesiyle, kelime derslerinin içinde.
 - **Seviye sertifikası:** bir seviyenin dersleri bitince kaydedilip paylaşılabilen bir belge açılır.
-- **Sesler:** uygulamaya özgü ders açılışı (kapı), doğru, yanlış ve ders sonu sesleri (`a/fx1.mp3`). Her dokunuşta ses çıkmaz.
+- **Sesler:** uygulamaya özgü ders açılışı (kapı), doğru, yanlış ve ders sonu sesleri (`a/fx1.mp3`). Her dokunuşta ses çıkmaz. Sayfalarda sakin bir ana tema çalar (`a/tema1.mp3`), derste susar. Müzik ve ders sesleri Ayarlar > Ses ve mikrofon bölümünden kapanır; kelime ve cümle seslendirmesi kapanmaz.
 - **Neden yanlış?:** yanlış cevapta "Neden?" düğmesi, seçilen cevapla doğru cevabın farkını Türkçe açıklar. Ücretsizdir, internet gerekmez.
 - **Akıllı tekrar:** tekrar aralıkları FSRS-6 yöntemiyle her kelime için ayrı hesaplanır.
 - **Ses:** Pro'da kelimeleri, cümleleri ve kitapları Holden'ın kayıtlı sesi okur; onun okumadığı yerleri ve ücretsiz sürümde her şeyi telefonun kendi İngilizce sesi okur. Tilo herkeste kendi kayıtlı sesiyle konuşur (Supertonic 3 ile üretildi; bkz. `lisans.txt`).

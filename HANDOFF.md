@@ -29,6 +29,7 @@
 - Kelime kartı: tam ekrana sığar, kaymaz; Öğrendim / Tekrar edeceğim ikinci basışta kalkar; Akılda kalsın Ayarlar > Ders ayarlarından kapanır.
 - Ders kartı: kelime ve Türkçesi ortada, örnek cümle altta boşluklu (`.exz`); Türkçenin yeri baştan ayrılır (`.hd9`), açılınca hiçbir şey kaymaz; İngilizce tanım başta kapalı, Ayarlar > Ders ayarlarından açılır (`S.set.tn`).
 - Tilo araması: kimseyi tanımaz, ad / not / ilerleme gönderilmez; İngilizce dışındaki dile XP yok, İngilizce konuşulmasını ister; sorular açık uçlu, iki seçenekli soru çok nadir.
+- Müzik (`muSync`, `a/tema1.mp3`): yalnız sayfalarda (`MUP`) kısık çalar; ders, alıştırma, kitap, arama ve açık mikrofonda susar, kelime okunurken kısılır. Ayarlar > Ses ve mikrofon: “Müzik” (`S.set.muz`) ve “Ders sesleri” (`S.set.sfx`). Kelime ve cümle seslendirme hep açıktır, anahtarı yoktur.
 - Geri kaydırma: ana ekrana eklenmiş iPhone uygulamasında geçmişe kayıt eklenmez (`HSO`), yoksa sağa çekince açılış resmi görünür; soldan geri hareketi uygulamanın kendisindedir (`EG`).
 
 ## Durum
@@ -40,4 +41,5 @@
 - Yapıldı, yayında (önbellek v125): Harf Karmaşası’nda sorudaki “Dinle” tuşu yok (İngilizcesi cevaptan sonraki hoparlörde kalır), harflere kelimede olmayan 3 harf eklenir (`anaX`, `anaC`).
 - Yapıldı, yayında (önbellek v126): resimsiz 2463 kelimenin 1230’una resim geldi (609 yeni çizim, `img/kr1` ve `img/kk1` 178–193, `KRT`; 216 kelime var olan bir resmi paylaşır). 1233 kelime resimsiz: soyut kelimeler, dil bilgisi kelimeleri, sayılar; onlar için cümle kartı önerildi, ipucu metinleri onay bekliyor.
 - Yapıldı, yayında (önbellek v124): görev sandığı; alıştırmalar tekrar ve yanlış listesinden oynanıyor. Hata taraması düzeltmeleri: günün görevleri gün içinde değişmez, `pv.json` önbellekte, iki cihaz birleşmesi, dolu telefon, C1 sınavındaki boş şık. Görünüm: dikte sorusu ekrana sığar, yanlış turu balonu üstte (`.ust9`), kombo yazısı çubuğun üstünde kalır, büyük yazı ve 320 px taşmaları.
-- Denenmedi: gerçek iPhone (saat alanı, sağa çekince açılış resmi); Tilo’nun dil tanıması gerçek sesle (`sunucu.js` `EMIN` eşiği 0,8).
+- Yapıldı, yayında değil: ana tema müziği, “Müzik” ve “Ders sesleri” ayarları; “Otomatik seslendir” anahtarı kalktı.
+- Denenmedi: gerçek iPhone (müzik; saat alanı, sağa çekince açılış resmi); Tilo’nun dil tanıması gerçek sesle (`sunucu.js` `EMIN` eşiği 0,8).
