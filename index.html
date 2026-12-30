@@ -171,6 +171,7 @@ html.imm main{padding-bottom:calc(20px + env(safe-area-inset-bottom));padding-to
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--card3);border-radius:14px;padding:4px;gap:4px}
 .seg button{height:38px;border-radius:11px;font-weight:800;font-size:calc(14.5px*var(--fz,1));color:var(--mut)}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--sh1)}
+.ayk .kp div{background:var(--card3);box-shadow:none;text-align:center}.ayk p{margin:12px 0 0}.ayk h4{margin:16px 0 8px;font-size:calc(14px*var(--fz,1));font-weight:800}.aykw{display:flex;flex-wrap:wrap;gap:8px}.aykw button{min-height:44px;padding:0 14px;border-radius:12px;background:var(--card3);color:var(--ink);font-weight:800;font-size:calc(14.5px*var(--fz,1))}
 .subtabs{position:sticky;top:calc(54px + env(safe-area-inset-top));z-index:20;background:var(--bg);padding:4px 0 10px;margin:0 -2px}
 
 /* ---------- home ---------- */
@@ -3601,7 +3602,7 @@ const DEF=()=>({v:2,fv:10,dv:6,v8:1,v9:1,pt:1,ov:85,pv:76,cx:75,mk:{n:null,w:'',
  les:{},les8:{},rl:{},sl:{},pl:{},dlg:{},ph:{},phq:{},pvq:{},rk:{},gr:{},gd:{},gd0:0,books:{},frz:0,frzd:{},dq:{d:0,c:{},got:{}},gs:{d:0,n:0,r:0},
  hp:{n:5,t:0},unl:{A1:1},place:{done:0,lv:''},onb:0,wr:{on:'',own:[],v:0},chs:{},lgk:0,bst:{hp:0,x2:0},trl:{t:0,p:'',x:0,r:0},skip:{lis:0,spk:0},
  lg:{w:0,t:0,p:0,last:null,s:0,x:1},yn:{},sn:{q:{},m:{}},prof:{name:'',av:-1,img:'',age:0},
- set:{theme:'auto',bnt:0,voice:'holden',auto:1,rate:.9,acc:'en-US',sfx:1,hap:1,tq:6,dl:1,lq:{en2tr:1,tr2en:1,listen:1,sent:1,res:1,ana:1,pair:1,say:1},qn:10,mn:1,tn:0,tts:'',emo:1,pro:0,own:0,lgr:1,lgi:1,ntf:{on:0,h:1140,rz:1,kelime:1,ders:1,tekrar:1,pekis:1,hafta:1,kitap:1,seri:1,can:1,gorev:1,lig:1,deneme:1}},
+ set:{theme:'auto',bnt:0,voice:'holden',auto:1,rate:.9,acc:'en-US',sfx:1,hap:1,tq:6,dl:1,lq:{en2tr:1,tr2en:1,listen:1,sent:1,res:1,ana:1,pair:1,say:1},qn:10,mn:1,tn:0,tts:'',emo:1,pro:0,own:0,lgr:1,lgi:1,ntf:{on:0,h:1140,w:0,rz:1,kelime:1,ders:1,tekrar:1,pekis:1,hafta:1,kitap:1,seri:1,can:1,gorev:1,lig:1,deneme:1}},
  upd:{m:0,pic:0,b0:0,b1:0,b2:0,b3:0,b4:0,b5:0,b6:0,b7:0,b8:0}});
 /* v64: two games of a pair became one. The better record stays, the rounds are added */
 const GOL={ingsec:'anlamsec',bilmece:'tanimsec'};
@@ -9404,7 +9405,21 @@ function myLevel(){for(const l of L6)if(lvSeen(l)<(LVIDX[l]||[]).length*.8)retur
 function topLv(){let t='A1';for(const l of L6)if(lvUnlocked(l)&&(!allOpen()||S.unl[l]||lesCount(l)))t=l;return t}
 function rProfile(){const l=enLv(),active=Object.keys(S.days).filter(d=>S.days[d]>0).length;
  const head=`<div class="ph"><button class="pav" data-act="avpick" aria-label="Profil resmini değiştir">${myAv()}<span class="ed">${ic('pen')}</span></button><div class="grow"><h2>${esc(S.prof.name||'Kelime avcısı')}${isPro()?proTag():''}</h2>${l?`<div class="lvn">${lvImg(l)}<span>${l} · ${LVN[l]}</span></div>`:''}<div class="sm">${active} gün aktif</div></div><button class="ib sm" data-act="go" data-h="ayarlar" aria-label="Ayarlar">${ic('gear')}</button></div>`;
- return head+pOver()+pLevels()+pWeek()+pLearn()+pMore()+adrS()+adrB('ben')}
+ return head+pOver()+pLevels()+pWeek()+pMonth()+pLearn()+pMore()+adrS()+adrB('ben')}
+/* ---------- the month at a glance ----------
+   S.sn.mk = {first day of a month: how many words were known then}, written when the app is first opened in that month; from it comes how many were learned. MNO: 0 this month, -1 the last one, null not chosen */
+let MNO=null;const mnAt=o=>{const z=new Date();return dayOf(new Date(z.getFullYear(),z.getMonth()+o,1))},dayOf=q=>Math.floor((q.getTime()-q.getTimezoneOffset()*6e4)/864e5),mnNm=o=>{const z=new Date();return new Date(z.getFullYear(),z.getMonth()+o,1).toLocaleDateString('tr-TR',{month:'long'})};
+function mnKeep(){if(!S||!S.onb||!W.length)return;const m=mnAt(0),k=S.sn.mk||(S.sn.mk={});if(k[m]!=null)return;const on=Object.keys(S.days).filter(d=>S.days[d]>0).map(Number);/* in the middle of a month nobody knows how it began, except for somebody who began in it */if(on.some(d=>d>=m)&&on.some(d=>d<m))return;k[m]=on.some(d=>d>=m)?0:knownN();for(const x in k)if(+x<m-800)delete k[x];touch();save()}
+/* days a up to and without z: days with practice, finished word lessons, XP */
+const mnSum=(a,z)=>{let g=0,x=0;for(let d=a;d<z;d++){if(S.days[d]>0)g++;x+=xpDay(d)}return{g,x,l:ntLes().filter(q=>q.d>=a&&q.d<z).length}};
+/* words learned in month o; null = not known */
+const mnW=o=>{const k=S.sn.mk||{},a=k[mnAt(o)],z=o?k[mnAt(o+1)]:knownN();return a==null||z==null?null:Math.max(0,z-a)};
+const mnHard=()=>Object.keys(S.w).filter(i=>W[i]&&W[i][0]&&S.w[i][3]>0&&S.w[i][0]<5).map(Number).sort((a,b)=>S.w[b][3]-S.w[a][3]||S.w[a][0]-S.w[b][0]||a-b).slice(0,5);
+function pMonth(){const T=DAY(),A=mnAt(0),B=mnAt(-1),pr=mnSum(B,A),o=MNO??(T-A<3&&pr.g?-1:0),a=o?B:A,z=o?A:T+1,c=o?pr:mnSum(a,z),b0=mnAt(o-1),b=mnSum(b0,o?a:Math.min(a,b0+(z-a))),w=mnW(o),h=mnHard(),up=c.x-b.x,
+  cmp=!b.g?'':!up?`${mnNm(o-1)} ayıyla aynı XP: ${fmt(c.x)}.`:`${o?mnNm(o-1)+' ayına göre':'Geçen ay bu güne göre'} ${fmt(Math.abs(up))} XP ${up>0?'fazla':'az'}.`;
+ return `<div id="ayk9"><h3 class="h2">Aylık gelişimin</h3><div class="card ayk"><div class="seg" role="tablist">${[[-1,'Geçen ay'],[0,'Bu ay']].map(([v,n])=>`<button role="tab" data-act="ayk" data-v="${v}" aria-pressed="${v===o}" aria-selected="${v===o}">${n}</button>`).join('')}</div>
+ ${c.g?`<div class="kp"><div><b>${c.g}</b><span>gün çalıştın</span></div><div><b>${c.l}</b><span>kelime dersi</span></div><div><b style="color:var(--ok)">${w==null?fmt(c.x):'+'+fmt(w)}</b><span>${w==null?'XP':'kelime öğrendin'}</span></div></div>${cmp?`<p class="muted">${cmp}</p>`:''}`:`<p class="muted">${o?'Geçen ay çalışma kaydın yok.':'Bu ayın ilk dersinden sonra burası dolar.'}</p>`}
+ ${h.length?`<h4>Seni en çok zorlayan kelimeler</h4><div class="aykw">${h.map(i=>`<button data-act="ayw" data-i="${i}">${esc(W[i][0])}</button>`).join('')}</div>`:''}</div></div>`}
 /* what has no button in the bar: the purpose, the exams, the placement test, the own voice, Pro */
 function pMore(){const o=ozP(),r=(at,i,t,n,d,tg)=>`<button class="sr2" ${at}>${stI(i,t)}<span class="tx"><b>${n}</b><small>${d}</small></span>${tg||ic('next')}</button>`,gh=h=>`data-act="go" data-h="${h}"`,l=enLv();
  return `<div class="grp pmr">${shown('dolap')?r(gh('dolap'),'shirt','t-ok','Tilo’nun dolabı',need('dolap')?'Tilo’yu sen giydir':`${wrN().join('/')} kıyafet`,need('dolap')&&proTag()):''}${shown('ozel')&&(!need('ozel')||PRB().length)?r(gh('ozel'),'target','t-lav','Sana özel',o?o[1]:'Amacına göre kelime, cümle, konuşma'):''}${r('data-act="plcs"','lens','t-ok','Seviye tespit sınavı',l?`Seviyen ${l} · ${LVN[l]}`:'Yaklaşık 5 dakika')}${shown('sinavlar')?r(gh('sinavlar/'),'pen','t-sky','Sınavlar','LGS, YDT, YDS, YÖKDİL, TOEFL, IELTS',need('hazirlik')&&proTag()):''}${sesCan()?r('data-act="sesgo"','mic','t-co','Kendi sesin','Sesini kaydet, haftalar sonra farkı dinle'):''}${PRB().length?r('data-act="gopro"','crown','t-am',isPro()?'Pro ayrıcalıkların':'TiloTalk Pro',isPro()?'Sende açık olan her şey':proLine(3)):''}</div>`}
@@ -10598,7 +10613,7 @@ const crtRow=l=>{const got=crtDay(l)?`<button class="btn pri wide crb" data-act=
    and sends what is due. It counts only while it shows signs of life (config/nabiz); without it everything goes on as above */
 const NTC='tilotalk-bildirim',NTQ=[510,1320],NTM=2,NTG=90;/* the store; nothing before 8.30 and after 22.00; three words a day and at most NTM others, 90 minutes apart */
 const NTK={kelime:['quote','t-am','Tekrar edeceğin kelimeler','Günde 3 kez, her seferinde başka bir kelime'],ders:['cards','t-co','Ders hatırlatması','Her gün seçtiğin saatte'],tekrar:['repeat','t-ok','Ders sonu tekrarı','Dersi bitirdiğin günün akşamı'],pekis:['target','t-sky','Ders pekiştirme','Dersten 2 gün sonra kısa bir test'],
- kitap:['bookopen','t-lav','Kitap okuma','Yarım kalan ya da yeni bir hikâye'],hafta:['trophy','t-ok','Haftalık özet','Pazartesi günü, geçen haftan'],seri:['flame','t-am','Serini devam ettir','Serin bozulmadan önce'],
+ kitap:['bookopen','t-lav','Kitap okuma','Yarım kalan ya da yeni bir hikâye'],hafta:['trophy','t-ok','Haftalık ve aylık özet','Pazartesi günleri ve ayın ilk günü'],seri:['flame','t-am','Serini devam ettir','Serin bozulmadan önce'],
  can:['heart','t-co','Yeni can doldu','İlk canın gelince ve canların tam dolunca'],gorev:['target','t-ok','Günlük görevler','Günün son görevi kalınca'],
  lig:['trophy','t-am','Lig','Hafta bitmeden sıralaman'],deneme:['crown','t-lav','Ücretsiz deneme','Bitmesine 2 gün kala']};
 const NTS=[['Kelimeler ve dersler',['kelime','ders','tekrar','pekis']],['Gelişimin',['hafta','seri','gorev','lig']],['Diğer',['kitap','can','deneme']]];
@@ -10619,7 +10634,7 @@ function ntBody(){const w=ntWhy(),n=S.set.ntf,on=ntOn(),inf=(h,d,btn='')=>`<div 
   :w==='yok'?inf('Bu tarayıcı bildirim gösteremiyor','Telefonundaki TiloTalk’ı kullan.'):w==='red'?inf('Bildirim izni kapalı',isIOS()?'iPhone’unun Ayarlar > Bildirimler > TiloTalk bölümünden izin ver.':'Telefonunun ayarlarında TiloTalk için bildirimlere izin ver.')
   :`<div class="grp"><button class="sr2" role="switch" aria-checked="${on}" data-act="ntall">${stI('bell','t-am')}<span class="tx"><b>Bildirimler</b><small>${on?'Açık':'Açınca telefonun izin ister'}</small></span><span class="sw"></span></button></div>`;
  const row=k=>{const[i,t,h,d]=NTK[k],lk=ntLk(k);return lk?`<button class="sr2" data-act="prosh" data-k="${lk}">${stI(i,t)}<span class="tx"><b>${h}</b><small>${d}</small></span>${proTag()}</button>`
-  :`<button class="sr2" role="switch" aria-checked="${!!n[k]}" data-act="nt" data-k="${k}">${stI(i,t)}<span class="tx"><b>${h}</b><small>${k==='can'&&hpInf()?'Canların sınırsızken gelmez':d}</small></span><span class="sw"></span></button>${k==='ders'&&n.ders?`<label class="sr2 ntt" for="ntH">${stI('clock','t-sky')}<span class="tx"><b>Saat</b></span><input type="time" id="ntH" min="08:30" max="22:00" value="${ntHm()}"></label>`:''}`};
+  :`<button class="sr2" role="switch" aria-checked="${!!n[k]}" data-act="nt" data-k="${k}">${stI(i,t)}<span class="tx"><b>${h}</b><small>${k==='can'&&hpInf()?'Canların sınırsızken gelmez':d}</small></span><span class="sw"></span></button>${k==='ders'&&n.ders?`<label class="sr2 ntt" for="ntH">${stI('clock','t-sky')}<span class="tx"><b>Saat</b></span><input type="time" id="ntH" min="08:30" max="22:00" value="${ntHm()}"></label>`:''}${k==='kelime'&&n.kelime?ntWt(n.h).map((m,x)=>`<label class="sr2 ntt" for="ntW${x}">${stI('clock','t-sky')}<span class="tx"><b>${x+1}. kelime</b></span><input type="time" id="ntW${x}" min="08:30" max="22:00" value="${ntHm(m)}"></label>`).join('')+(ntWc()?`<button class="sr2 ntt" data-act="ntwr">${stI('repeat','t-ok')}<span class="tx"><b>Önerilen saatlere dön</b></span></button>`:''):''}`};
  return hd+`<div class="ntl${on||w==='claude'?'':' off'}">${NTS.map(([t,l])=>{const v=l.filter(k=>k!=='deneme'||PRB().length>0&&(trFree()||trOnly()));return v.length?stLb(t,v.map(row).join('')):''}).join('')}${need('gorev')?'':stLb('Uygulama simgesi',`<button class="sr2" role="switch" aria-checked="${!!n.rz}" data-act="nt" data-k="rz">${stI('list','t-sky')}<span class="tx"><b>Simgede sayı</b><small>Bitmeyen günlük görevlerin sayısı</small></span><span class="sw"></span></button>`)}</div>
  ${on?`<div class="grp"><button class="sr2" data-act="nttest">${stI('spark','t-lav')}<span class="tx"><b>Örnek bildirim gönder</b></span>${ic('next')}</button></div>`:''}
  <p class="muted own ntn">${n.kelime?`Günde 3 kelime ve en çok ${NTM} hatırlatma`:`Günde en çok ${NTM} hatırlatma`} gelir, 22.00 ile 08.30 arasında gelmez.${w==='claude'||NAT()?'':NPS?' TiloTalk kapalıyken de gelir, ama biraz gecikebilir. Bunun için hatırlatma listen Google’daki sunucumuza kaydedilir; bildirimleri kapatınca silinir.':isIOS()?' iPhone’da şimdilik TiloTalk arka planda açıkken gelir.':NTB?' Telefonun, pilini korumak için bildirimi biraz geç gösterebilir.':APP()||!isAnd()?' Bildirimler TiloTalk arka planda açıkken gelir.':' Uygulama kapalıyken de gelmesi için TiloTalk’ı telefonuna indir.'}</p>`}
@@ -10630,18 +10645,23 @@ async function ntAll(){const n=S.set.ntf;if(ntOn()){n.on=0;ntKept();ntStop();ret
  n.on=1;ntKept();ntReg();ntFb(1);toast('Bildirimler açık')}
 function ntKept(){touch();save();sfx('tap');ntSave();if(CUR==='ayarlar'){const y=scTop();refreshView();scGo(y)}}
 function ntTog(k){const n=S.set.ntf;if(k!=='rz'&&!NTK[k])return;n[k]=n[k]?0:1;ntKept()}
-document.addEventListener('change',e=>{const t=e.target;if(t.id!=='ntH')return;const m=/^(\d\d):(\d\d)/.exec(t.value);if(!m){t.value=ntHm();return}const v=+m[1]*60+ +m[2],h=Math.max(NTQ[0],Math.min(NTQ[1]-1,v));if(h!==v)toast('08.30 ile 22.00 arasında bir saat seç');t.value=ntHm(h);if(h!==S.set.ntf.h){S.set.ntf.h=h;touch();save();ntSave()}});
+document.addEventListener('change',e=>{const t=e.target,w=/^ntW([0-2])$/.exec(t.id||'');if(t.id!=='ntH'&&!w)return;const n=S.set.ntf,wt=ntWt(n.h),old=w?wt[+w[1]]:n.h,m=/^(\d\d):(\d\d)/.exec(t.value);if(!m){t.value=ntHm(old);return}
+ const v=+m[1]*60+ +m[2],h=Math.max(NTQ[0],Math.min(NTQ[1]-1,v)),near=(a,x)=>a.some(y=>Math.abs(y-x)<NTW);if(h===old){t.value=ntHm(old);return}
+ /* two at the same time would push each other away */
+ if(w?near([...wt.filter((_,x)=>x!==+w[1]),...n.ders?[n.h]:[]],h):n.kelime&&ntWc()&&near(wt,h)){t.value=ntHm(old);toast(`Bildirimlerin arasında en az ${NTW} dakika olsun`);return}
+ if(h!==v)toast('08.30 ile 22.00 arasında bir saat seç');if(w){n.w=wt.map((y,x)=>x===+w[1]?h:y).sort((a,b)=>a-b)}else n.h=h;ntKept()});
 
 /* ---------- the plan ----------
-   Everything that is sent says something true about this learner: a word of the own list, the lesson that comes next, the week that is over. No guilt, no sayings.
+   Everything that is sent says something true about this learner: a word of the own list, the lesson that comes next, the week that is over. Tilo's own reminders (the flame, "seni özledi", "seni bekliyor") stay: decision of the owner.
    [title, text] of the daily reminder; they take turns, so the same one does not come two days in a row */
 const ntMil=n=>n<100?Math.floor(n/50+1)*50:n<1000?Math.floor(n/100+1)*100:Math.floor(n/500+1)*500;
 function ntDers(sr){const n=S.prof.name,l=gmTop(),N=lesN(l),c=Array.from({length:N},(_,j)=>j).filter(j=>lesDone(l)[j]).length,no=curLesson(l)+1,k=knownN(),m=ntMil(k),st=streak(),o=[[n?`${n}, dersin hazır`:'Bugünkü dersin hazır',c<N?`Sıradaki: ${l} seviyesi, ${no}. ders.`:`${l} kelimeleri tamam. Cümle ve dil bilgisi dersleriyle devam edebilirsin.`]];
+ o.push(['Tilo seni bekliyor','Bugünkü dersinle devam et.']);
  if(c&&c<N)o.push([`${l} seviyesinde ${c}/${N} ders tamam`,`Sıradaki ${no}. ders hazır.`]);
  if(k>9)o.push([`Şimdiye kadar ${fmt(k)} kelime öğrendin`,`${fmt(m)} kelimeye ${m-k} kaldı.`]);
  if(sr&&st>1&&S.best>st&&S.best-st<8)o.push([`En uzun serine ${S.best-st} gün kaldı`,`Şu an ${st} gün, rekorun ${S.best} gün.`]);return o}
-const ntAway=()=>{const l=gmTop();return[['Kaldığın yer duruyor',`${l} seviyesi, ${curLesson(l)+1}. ders. Öğrendiğin ${fmt(knownN())} kelime de kayıtlı.`],['Yeniden başlamak kolay','Yeni ders yerine birkaç kelimeyi tekrar ederek başlayabilirsin.']]},
- ntSeri=n=>orBest()?[`${orBest().h.n} ile ${orBest().n} günlük ortak serin var`,'Bugün bir ders yaparsan ikinizin serisi de sürer.']:[`${n} günlük serin bu gece bitiyor`,'Tek soru cevaplaman yeter.'];
+const ntAway=()=>[['Tilo seni özledi','İlerlemen duruyor, kısa bir dersle geri dön.'],['Yeniden başlamak kolay','Birkaç kelimelik bir ders seni bekliyor.']],
+ ntSeri=(n,d)=>{if(orBest())return[`${orBest().h.n} ile ${orBest().n} günlük ortak serin var`,'Bir ders yap, ikinizin serisi de sürsün.'];const l=[[`${n} günlük serin bitmek üzere`,'Bir ders yap, alevin sönmesin.'],['Alevin sönmesin',`${n} günlük serini kısa bir dersle koru.`]];return l[(DAY()+d)%2]};
 /* finished word lessons, the last one first: {l, j, d: the day, m: the minute}. ntDid: already repeated (t) or tested (p) after a notification or a tap on Tilo */
 const ntLes=()=>lesLast('kelime',L6).filter(x=>x[0]>0).map(([m,,j,l])=>{const q=new Date(m*6e4);return{l,j,m,d:Math.floor((m*6e4-q.getTimezoneOffset()*6e4)/864e5)}}),ntDid=(k,x)=>((S.ui.pk||{})[k+x.l+'|'+x.j]||0)>=x.d;
 /* three different words for day D (S.ui.nw = {day: [words]}): first the list "Tekrar edeceğim", then what fades, then anything that was learned; what was sent lately waits.
@@ -10657,30 +10677,34 @@ function ntPick(){const T=DAY(),was=S.ui.nw||{},m={},at={},a=listIdx(1),due=dueL
 /* the word in three ways that take turns: with its meaning, as a question, as a gap */
 function ntWord(i,f){const w=W[i],x=String(w[8]||''),p=x.replace(/\*/g,'');if(f===2&&/\*[^*]+\*/.test(x))return['Boşluğa hangi kelime gelir?',`${x.replace(/\*[^*]+\*/g,'____')} (${w[1]})`];
  return f?[`“${w[0]}” ne demekti?`,(p?p+' ':'')+'Cevap için dokun.']:[`${w[0]}: ${w[1]}`,p||'Dokun, telaffuzunu dinle.']}
-/* where the three words lie, so that the hour of the daily reminder stays free */
-const ntWt=h=>h>=1140||h>=690&&h<=750?[600,840,1050]:h<690?[780,960,1140]:h<=960?[540,660,1050]:[540,720,870];
+/* the hours of the three words: chosen in the settings (S.set.ntf.w, three minutes of the day) or worked out, so that the hour of the daily reminder stays free */
+const ntWa=h=>h>=1140||h>=690&&h<=750?[600,840,1050]:h<690?[780,960,1140]:h<=960?[540,660,1050]:[540,720,870];
+const ntWc=()=>{const w=S.set.ntf.w;return Array.isArray(w)&&w.length===3&&w.every(m=>m>=NTQ[0]&&m<NTQ[1])?w:null},ntWt=h=>ntWc()||ntWa(h),NTW=30;/* the least distance to an hour that was chosen */
 function ntBook(nw){const r=Object.keys(S.books).find(id=>{const b=S.books[id];return b&&b.y&&!b.d&&!need('b:'+id)}),b=r&&(BK||[]).find(x=>x.id===r);if(r)return[b?`“${b.t}” yarım kaldı`:'Hikâyen yarım kaldı','Kaldığın sayfadan açılır.'];
  const x=nw&&(BK||[]).find(b=>b.l===gmTop()&&!(S.books[b.id]&&S.books[b.id].d)&&!need('b:'+b.id));return x?[`Seviyene uygun bir hikâye: “${x.t}”`,'Bilmediğin kelimeye dokun, anlamı çıkar.']:null}
 /* the week that is over on Monday D */
 function ntWeek(D){const s=(f,a)=>{let n=0;for(let d=a;d<a+7;d++)n+=f(d);return n},g=s(d=>S.days[d]>0?1:0,D-7),x=s(xpDay,D-7),y=s(xpDay,D-14),l=ntLes().filter(q=>q.d>=D-7&&q.d<D).length;
  return g?[`Geçen hafta ${g} gün çalıştın`,[l?`${l} kelime dersi bitirdin.`:'',x?`${fmt(x)} XP topladın${y?`, önceki hafta ${fmt(y)} idi`:''}.`:''].filter(Boolean).join(' ')||'Yeni hafta başladı.']:null}
+function ntMonth(d){const q=new Date(),a=new Date(q.getFullYear(),q.getMonth(),q.getDate()+d-1),c=mnSum(dayOf(new Date(a.getFullYear(),a.getMonth(),1)),DAY()+d);return c.g?[`${a.toLocaleDateString('tr-TR',{month:'long'})} ayı özetin hazır`,`${c.g} gün çalıştın${c.l?`, ${c.l} kelime dersi bitirdin`:''}. Ayrıntılar profilinde.`]:null}
+/* the first day of a month tells of the month, any other Monday of the week; the test of a lesson then waits a day. d: days from today */
+const ntSum=d=>{const D=DAY()+d,q=new Date();if(!S.set.ntf.hafta)return null;return new Date(q.getFullYear(),q.getMonth(),q.getDate()+d,12).getDate()===1?ntMonth(d):weekStart(D)===D?ntWeek(D):null};
 /* the next seven days: {t when, e until when it makes sense, k kind, b title, m text, u page, p order, f 1 = may also come earlier on that day} */
 function ntPlan(now=Date.now()){const n=S.set.ntf,z=new Date(now),T=DAY(),at=(d,m)=>new Date(z.getFullYear(),z.getMonth(),z.getDate()+d,0,m).getTime(),act1=S.days[T]>0,st=streak(),L=[],WL=[],
-  last=Math.max(...Object.keys(S.days).filter(x=>S.days[x]>0).map(Number),0)||T,add=(k,t,x,u,o={})=>{if(!x||!n[k]||ntLk(k)||ntGt(k)||t<now+6e4)return;const q=new Date(t),d=Math.round((new Date(q.getFullYear(),q.getMonth(),q.getDate())-at(0,0))/864e5);if(t<at(d,NTQ[0])||t>at(d,NTQ[1]))return;(k==='kelime'?WL:L).push({k,t,e:Math.min(o.e||t+5*36e5,at(d,NTQ[1]+30)),b:x[0],m:x[1],u,p:NTP.indexOf(k),f:o.f?1:0,d})},
-  wt=ntWt(n.h),s2=Math.max(1230,Math.min(n.h+NTG,1310)),mid=[720,630,870,1230].find(m=>[...wt,n.h].every(x=>Math.abs(x-m)>=NTG))||720,les=ntLes(),nw=n.kelime?ntPick():{};
+  last=Math.max(...Object.keys(S.days).filter(x=>S.days[x]>0).map(Number),0)||T,add=(k,t,x,u,o={})=>{if(!x||!n[k]||ntLk(k)||ntGt(k)||t<now+6e4)return;const q=new Date(t),d=Math.round((new Date(q.getFullYear(),q.getMonth(),q.getDate())-at(0,0))/864e5);if(t<at(d,NTQ[0])||t>at(d,NTQ[1]))return;(k==='kelime'?WL:L).push({k,t,e:Math.min(o.e||t+5*36e5,at(d,NTQ[1]+30)),b:x[0],m:x[1],u,p:NTP.indexOf(k),f:o.f?1:0,d,...(o.c?{c:o.c}:{})})},
+  wt=ntWt(n.h),wg=ntWc()?NTW:NTG,fr=m=>!n.kelime||wt.every(x=>Math.abs(x-m)>=wg),s0=Math.max(1230,Math.min(n.h+NTG,1310)),s2=[s0,s0+30,s0-30,1310,1200].find(m=>m<NTQ[1]&&fr(m))||s0,mid=[720,630,870,750,660,810,900,960,570,1020,1230].find(m=>fr(m)&&Math.abs(n.h-m)>=NTG)||720,les=ntLes(),nw=n.kelime?ntPick():{};
  for(let d=0;d<8;d++){const away=T+d-last,wd=(new Date(at(d,720)).getDay()+6)%7;
   /* somebody who stays away hears less and less: one word instead of three */
-  (nw[T+d]||[]).forEach((i,s)=>{if(away<4||s===1)add('kelime',at(d,wt[s]),ntWord(i,(s+T+d)%3),'hat/k/'+i,{e:at(d,wt[s]+180)})});
+  (nw[T+d]||[]).forEach((i,s)=>{if(away<4||s===1)add('kelime',at(d,wt[s]),ntWord(i,(s+T+d)%3),'hat/k/'+i,{e:at(d,wt[s]+180),c:`${W[i][0]}: ${W[i][1]}`})});
   if(away>3){if(away===5||away===7)add('ders',at(d,n.h),ntAway()[away>5?1:0],'home',{f:1});continue}
   /* a lesson comes back twice, never at the same time: its cards on the evening of the day, a short test two days later */
-  const pk=les.find(x=>x.d===T+d-2&&!ntDid('p',x)),tk=!d&&les.find(x=>x.d===T&&!ntDid('t',x)),sr=st>0&&d===(act1?1:0);
-  add('pekis',at(d,mid),pk&&[`${pk.l} ${pk.j+1}. ders aklında kaldı mı?`,`2 gün önceki kelimelerinden ${Math.min(10,lesWords(pk.l,pk.j).length)} soruluk kısa bir test.`],pk&&`hat/p/${pk.l}/${pk.j}`,{e:at(d,NTQ[1])});
+  const sum=ntSum(d),pk=sum?null:les.find(x=>x.d===T+d-2&&!ntDid('p',x))||ntSum(d-1)&&les.find(x=>x.d===T+d-3&&!ntDid('p',x)),tk=!d&&les.find(x=>x.d===T&&!ntDid('t',x)),sr=st>0&&d===(act1?1:0);
+  add('pekis',at(d,mid),pk&&[`${pk.l} ${pk.j+1}. ders aklında kaldı mı?`,`${T+d-pk.d} gün önceki kelimelerinden ${Math.min(10,lesWords(pk.l,pk.j).length)} soruluk kısa bir test.`],pk&&`hat/p/${pk.l}/${pk.j}`,{e:at(d,NTQ[1])});
   if(tk){const m=[n.h,s2].find(m=>at(0,m)>=tk.m*6e4+2*36e5),c=lesWords(tk.l,tk.j).filter(i=>lst(i)===1).length;if(m)add('tekrar',at(0,m),['Bugünkü dersi tekrar et',c?`${tk.l} ${tk.j+1}. derste ${c} kelimeye “Tekrar edeceğim” demiştin.`:`${tk.l} ${tk.j+1}. dersin kartlarına bir kez daha bak.`],`hat/t/${tk.l}/${tk.j}`,{e:at(0,NTQ[1])})}
   /* on the day of the test the streak goes with the daily reminder, so that the day does not get too full */
-  const sd=sr&&pk&&n.pekis&&n.ders;
-  if(d||!act1){const o=ntDers(sr);add('ders',at(d,n.h),sd?ntSeri(st):/* three days after the offer was put off, once */S.place.sd&&S.place.sd+3===T+d&&(S.place.d||0)<S.place.sd&&enLv()!=='C2'?['Seviyen yükselmiş olabilir','Seviye tespit sınavına girip görmek ister misin?']:o[(T+d)%o.length],'home',{f:1,e:at(d,NTQ[1])})}
-  if(sr&&!sd)add('seri',at(d,s2),ntSeri(st),'home',{e:at(d,NTQ[1]+30)});
-  if(!wd)add('hafta',at(d,mid),ntWeek(T+d),'profil',{e:at(d,NTQ[1])});
+  const sd=sr&&n.ders&&(pk&&n.pekis||sum&&n.hafta);
+  if(d||!act1){const o=ntDers(sr);add('ders',at(d,n.h),sd?ntSeri(st,d):/* three days after the offer was put off, once */S.place.sd&&S.place.sd+3===T+d&&(S.place.d||0)<S.place.sd&&enLv()!=='C2'?['Seviyen yükselmiş olabilir','Seviye tespit sınavına girip görmek ister misin?']:o[(T+d)%o.length],'home',{f:1,e:at(d,NTQ[1])})}
+  if(sr&&!sd)add('seri',at(d,s2),ntSeri(st,d),'home',{e:at(d,NTQ[1]+30)});
+  if(sum)add('hafta',at(d,mid),sum,'profil',{e:at(d,NTQ[1])});
   if(wd===1||wd===4)add('kitap',at(d,mid),ntBook(wd===4),'kitaplar');
   if(!d&&act1){const c=dqList().filter(q=>dqVal(q)<q.goal),q=c[0];if(c.length===1)add('gorev',at(0,s2),['Günün son görevi kaldı',`${q.n}: ${dqVal(q)}/${q.goal}`],'home')}
   /* the places in the league move on, so only today's and tomorrow's are told */
@@ -10690,7 +10714,7 @@ function ntPlan(now=Date.now()){const n=S.set.ntf,z=new Date(now),T=DAY(),at=(d,
  if(!hpInf()&&hpNow()<HPMAX){const c=S.hp.n,day=t=>{const q=new Date(t),m=q.getHours()*60+q.getMinutes();return m<NTQ[0]?new Date(q.getFullYear(),q.getMonth(),q.getDate(),0,NTQ[0]).getTime():m>=NTQ[1]?new Date(q.getFullYear(),q.getMonth(),q.getDate()+1,0,NTQ[0]).getTime():t},a=day(S.hp.t+HPMS),b=day(S.hp.t+(HPMAX-c)*HPMS);
   if(!c&&a!==b)add('can',a,['Yeni canın geldi','Derse devam edebilirsin.'],'home');add('can',b,['Canların doldu',`${HPMAX} canın da hazır, derse başlayabilirsin.`],'home')}
  /* a day holds NTM of them beside its words, NTG minutes apart; the two about hearts come when they come and may stand closer */
- const out=[];for(let d=0;d<8;d++){const w=WL.filter(x=>x.d===d),v=[];L.filter(x=>x.d===d).sort((a,b)=>a.p-b.p||a.t-b.t).forEach(x=>{if(v.length<NTM&&[...w,...v].every(y=>Math.abs(y.t-x.t)>=NTG*6e4||x.k==='can'||y.k==='can'))v.push(x)});out.push(...w,...v)}
+ const out=[];for(let d=0;d<8;d++){const w=WL.filter(x=>x.d===d),v=[];L.filter(x=>x.d===d).sort((a,b)=>a.p-b.p||a.t-b.t).forEach(x=>{if(v.length<NTM&&(x.k==='can'||w.every(y=>Math.abs(y.t-x.t)>=wg*6e4)&&v.every(y=>Math.abs(y.t-x.t)>=NTG*6e4||y.k==='can')))v.push(x)});out.push(...w,...v)}
  return out.sort((a,b)=>a.t-b.t).map(({d,...x})=>x)}
 /* where a tap leads that belongs to no page (#hat/…): k/word, t/level/lesson = its cards, p/level/lesson = its test. It waits until the cover of the start is gone */
 function ntGo(a){let n=0;const f=()=>{if(!S||!S.onb||n++>60||CUR!=='home')return;if($('#boot')||PGR)return void setTimeout(f,250);const[k,x,y]=a,j=+y;if(k==='k'){if(W[+x])openWord(+x)}else if(L6.includes(x)&&j>=0&&j<lesN(x)&&ltDone('kelime',x,j))k==='t'?startLt(x,j):k==='p'&&startPek(x,j)};setTimeout(f,60)}
@@ -10700,7 +10724,12 @@ let NTL=[],NTT=0,NTZ=0;/* the stored list; the timer; up to when everything has 
 async function ntSave(){if(!S||!W.length)return;NTL=ntOn()?ntPlan():[];if(NAT()){wgPut();return ntPutN()}ntSend();if(ntWhy()&&ntWhy()!=='sor'||!window.caches)return;try{const c=await caches.open(NTC);await c.put('nt.json',new Response(JSON.stringify({on:ntOn()?1:0,q:NTQ,z:NTZ,s:NPS?1:0,l:NTL}),{headers:{'content-type':'application/json'}}))}catch(e){}}
 /* an iPhone puts its own line "from TiloTalk" under the title: with the name on top the message stays in one piece */
 const ntHd=x=>isIOS()&&x.b!=='TiloTalk'?['TiloTalk',x.b+'\n'+x.m]:[x.b,x.m];
-const ntOpt=x=>({body:ntHd(x)[1],icon:'icons/tilo-192.png',badge:'icons/tilo-rozet.png',tag:'tilotalk-'+x.k+(x.k==='kelime'?'-'+x.t:''),lang:'tr',data:{u:x.u}});
+/* the two buttons under a word. sw.js puts the answers into the store (ntc.json: [[word, 1 or 0]…]), so the app need not open; they are counted the next time it is seen.
+   An iPhone shows no buttons for a web app; the App Store build has its own */
+const NTA=[['bil','Hatırladım'],['unut','Hatırlamadım']];let NTD=0;
+const ntAns=(i,ok)=>{if(!W[i]||!W[i][0]||!S.w[i])return false;rvMark(i,!!ok);return true};
+async function ntDrain(){if(NTD||!window.caches||!S||!S.onb||!W.length)return;NTD=1;try{const c=await caches.open(NTC),r=await c.match('ntc.json');if(r){const l=await r.json();await c.delete('ntc.json');let n=0;for(const[i,ok]of Array.isArray(l)?l:[])if(ntAns(+i,ok))n++;if(n){touch();save();if(!running()&&$('#sheet').hidden)refreshView()}}}catch(e){}NTD=0}
+const ntOpt=x=>({body:ntHd(x)[1],icon:'icons/tilo-192.png',badge:'icons/tilo-rozet.png',tag:'tilotalk-'+x.k+(x.k==='kelime'?'-'+x.t:''),lang:'tr',data:{u:x.u,c:x.c},...(x.c?{actions:NTA.map(([action,title])=>({action,title}))}:{})});
 async function ntShow(x){try{const r=await navigator.serviceWorker.ready;await r.showNotification(ntHd(x)[0],ntOpt(x));return true}catch(e){return false}}
 /* in the background: the next one of the list, as long as the page is allowed to run */
 function ntArm(){clearTimeout(NTT);if(NAT()||!document.hidden||!ntOn()||NPS)return;const x=NTL.find(y=>y.t>Math.max(NTZ,Date.now()-6e4));if(!x)return;
@@ -10720,11 +10749,11 @@ function ntBadge(){if(!navigator.setAppBadge||!PWA)return;try{const c=ntOn()&&S.
 async function ntClear(){if(ntWhy())return;try{const r=await navigator.serviceWorker.ready;(await r.getNotifications()).forEach(n=>{if(/^tilotalk-/.test(n.tag)&&n.tag!=='tilotalk-test')n.close()})}catch(e){}}
 async function ntReg(){if(!ntOn())return;try{const r=await navigator.serviceWorker.ready;if(!r.periodicSync||!APP())return;const p=await navigator.permissions.query({name:'periodic-background-sync'});if(p.state!=='granted')return;await r.periodicSync.register('tilotalk',{minInterval:3*36e5});NTB=1}catch(e){}}
 async function ntTest(){if(NAT()){try{await LNB().schedule({notifications:[{id:1,title:'TiloTalk',body:'Bildirimler çalışıyor.',schedule:{at:new Date(Date.now()+3e3)}}]});toast('3 saniye sonra gelecek')}catch(e){toast('Bildirim gösterilemedi')}return}const ok=await ntShow({k:'test',b:'TiloTalk',m:'Bildirimler çalışıyor.',u:'home'});if(!ok)toast('Bildirim gösterilemedi')}
-const ntHid=()=>{if(!S||!W.length||!S.onb)return;if(document.hidden){if(ntOn()){ntSave().then(ntArm);ntArm()}}else{clearTimeout(NTT);ntClear();ntFb();orLoad()}ntBadge()};
+const ntHid=()=>{if(!S||!W.length||!S.onb)return;if(document.hidden){if(ntOn()){ntSave().then(ntArm);ntArm()}}else{clearTimeout(NTT);ntClear();ntDrain();ntFb();orLoad()}ntBadge()};
 document.addEventListener('visibilitychange',ntHid);
 /* a notification was tapped while the app was still there (sw.js) */
-if(PWA&&'serviceWorker'in navigator)navigator.serviceWorker.addEventListener('message',e=>{const u=e.data&&e.data.tilo==='git'&&String(e.data.u||'');if(!u||!S||!S.onb||!ROUTES[u.split('/')[0]]||running()||LVR.includes(CUR))return;closeSheet();go(u)});
-function ntInit(){ntReg();if(!document.hidden)ntClear();ntBadge()}
+if(PWA&&'serviceWorker'in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.tilo==='cevap')return void ntDrain();const u=e.data&&e.data.tilo==='git'&&String(e.data.u||'');if(!u||!S||!S.onb||!ROUTES[u.split('/')[0]]||running()||LVR.includes(CUR))return;closeSheet();go(u)});
+function ntInit(){mnKeep();ntDrain();ntReg();if(!document.hidden)ntClear();ntBadge()}
 
 /* ---------- the App Store build (appstore/ in the repository) ----------
    The same page inside an app of its own. There, and only there, a bridge called TiloPro is at hand (appstore/ios/TiloProPlugin.swift):
@@ -10753,9 +10782,9 @@ async function ntAskN(){const l=LNB();if(!l)return;try{const p=(await l.requestP
 let NTN='';
 async function ntPutN(){const l=LNB();if(!l)return;const j=JSON.stringify(NTL);if(j===NTN)return;NTN=j;
  try{const o=(await l.getPending()).notifications;if(o.length)await l.cancel({notifications:o.map(x=>({id:x.id}))});
-  if(NTL.length)await l.schedule({notifications:NTL.slice(0,60).map((x,k)=>({id:1000+k,title:x.b,body:x.m,schedule:{at:new Date(x.t),allowWhileIdle:true},extra:{u:x.u}}))})}catch(e){NTN=''}}
+  if(NTL.length)await l.schedule({notifications:NTL.slice(0,60).map((x,k)=>({id:1000+k,title:x.b,body:x.m,schedule:{at:new Date(x.t),allowWhileIdle:true},...(x.c?{actionTypeId:'kelime'}:{}),extra:{u:x.u,c:x.c}}))})}catch(e){NTN=''}}
 function wgPut(){const b=SBR();if(b&&S)try{Promise.resolve(b.widget({n:streak(),done:S.days[DAY()]>0?1:0,best:Math.max(S.best,streak()),day:DAY()})).catch(()=>{})}catch(e){}}
-if(NAT())try{LNB().addListener('localNotificationActionPerformed',e=>{const u=String(((e.notification||{}).extra||{}).u||'home').replace(/[^\w/-]/g,'');if(S&&S.onb&&ROUTES[u.split('/')[0]]&&!running()){closeSheet();go(u)}})}catch(e){}
+if(NAT())try{LNB().registerActionTypes({types:[{id:'kelime',actions:NTA.map(([id,title])=>({id,title,foreground:true}))}]}).catch(()=>{});LNB().addListener('localNotificationActionPerformed',e=>{const x=/^hat\/k\/(\d+)$/.exec(String(((e.notification||{}).extra||{}).u||''));if(x&&/^(bil|unut)$/.test(e.actionId)){let n=0;const f=()=>{if(!S||!S.onb||!W.length)return void(n++<60&&setTimeout(f,250));if(ntAns(+x[1],e.actionId==='bil')){touch();save()}if(e.actionId==='unut'&&!running())go('hat/k/'+x[1]);else toast('Kaydedildi')};return f()}const u=String(((e.notification||{}).extra||{}).u||'home').replace(/[^\w/-]/g,'');if(S&&S.onb&&ROUTES[u.split('/')[0]]&&!running()){closeSheet();go(u)}})}catch(e){}
 
 /* ---------- the English level of the learner ----------
    It is what the placement test said. Once every word, sentence and grammar lesson of that level is finished it is the next one. Without a test: ''.
@@ -10931,7 +10960,7 @@ const ACT={
  
  bl:b=>{sfx('tap');if(pgTo('bk',L6.indexOf(b.dataset.v)))return;S.ui.bl=b.dataset.v;touch();save();refreshView()},rdplay:()=>rdPlay(),book:b=>openBook(b.dataset.b),bookdone:b=>{const id=b.dataset.b;if(CUR!=='kitap'||!bookDone(id))return;touch();save();startBk(id)},bkq:b=>startBk(b.dataset.b),bklk:()=>bkLkAdd(),wpadd:b=>{const i=+b.dataset.i;markList(i,1);save();toast('“Tekrar edeceğim” listesine eklendi');const x=b.querySelector('use');if(x)x.setAttribute('href','#i-check')},
  pt:b=>{S.ui.pt=b.dataset.v;touch();save();his('profil');refreshView()},
- aydef:()=>{if(S.set.own)ayReset()},ntall:()=>ntAll(),nt:b=>ntTog(b.dataset.k),nttest:()=>ntTest(),tog:b=>{const k=b.dataset.k;S.set[k]=S.set[k]?0:1;touch();save();b.setAttribute('aria-checked',String(!!S.set[k]));if(k==='sfx'&&S.set.sfx)sfx('tap');if(k==='lgr'){if(S.set.lgr)lgNet();else lgQuit()}if(k==='lgi'){S.ui.lgi=1;save();lgNet()}},
+ aydef:()=>{if(S.set.own)ayReset()},ntall:()=>ntAll(),nt:b=>ntTog(b.dataset.k),nttest:()=>ntTest(),ntwr:()=>{S.set.ntf.w=0;ntKept()},ayk:b=>{MNO=+b.dataset.v;const e=$('#ayk9');if(e)e.outerHTML=pMonth()},ayw:b=>openWord(+b.dataset.i),tog:b=>{const k=b.dataset.k;S.set[k]=S.set[k]?0:1;touch();save();b.setAttribute('aria-checked',String(!!S.set[k]));if(k==='sfx'&&S.set.sfx)sfx('tap');if(k==='lgr'){if(S.set.lgr)lgNet();else lgQuit()}if(k==='lgi'){S.ui.lgi=1;save();lgNet()}},
  lq:b=>{const k=b.dataset.k,on=Object.values(S.set.lq).filter(Boolean).length;if(S.set.lq[k]&&on<=1){toast('En az bir soru türü açık kalmalı');return}S.set.lq[k]=S.set.lq[k]?0:1;touch();save();b.setAttribute('aria-checked',String(!!S.set.lq[k]))},
  setv:b=>{const k=b.dataset.k;let v=b.dataset.v;if(/^\d+$/.test(v))v=+v;S.set[k]=v;touch();save();if(k==='theme')applySet();if(k==='voice'){stopSpeak();loadPT();setTimeout(()=>speak('hello'),80)}refreshView()},
  lgp:b=>lgPerson(b.dataset.u),lgme:()=>{const e=$('#lgme');if(e)e.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})},avpick:()=>avPick(),avset:b=>{S.prof.av=+b.dataset.v;if(S.prof.img){S.prof.img='';touchPic()}touch();save();closeSheet();top();refreshView()},
