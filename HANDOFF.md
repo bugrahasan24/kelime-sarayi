@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v155`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v156`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -42,6 +42,8 @@
 - Hedef paneli (`rSnL`, `HDC`): seçili sınav `S.ui.snx`, hedef `S.ui.gl`. Tahmin (`hdPt`) yalnız sınavdaki soruların yarısından fazlasını karşılayan türlerde yeterli cevap varsa gösterilir; yoksa “?”. Resmî puan değildir.
 
 ## Durum
+- Yapıldı (önbellek v156; `main`deki `sw.js` `V` aynıysa yayındadır): üstteki ok küçüldü, çizginin ortasında, altı ders kartına değer. Menüde yalnız öbür iki bölüm alt alta durur (Dersler, Sınav yolu, Sana özel; `mnTiles`, `MNP`, görseller `img/mn-*.webp`). Bugünün tekrarı ve Günlük konuşma menüden kalktı.
+- SIRADA, kullanıcı tasarım seçecek (A Kampüs, B Zirve, C Gece kütüphanesi): üç bölümün her biri ayrı uygulama gibi, kendi ana sayfası ve alt menüsüyle; bölüm yalnız üstteki okla değişir, alttaki ana sayfa bölümün kendi ana sayfasıdır. Sınav yolu alt menüsü: Ana sayfa, Alıştırmalar, Öğren, Sınav koçu (yeni, Tilo ile konuşma gibi), Denemelerim (seçili sınava göre), Sınavlarım (LGS, YDT, YDS, YÖKDİL seçimi, alan, sınav tarihi, hedef). Ana sayfa tam ekran kart: yalnız yol. Ders yuvarlakları yaklaşık 88 px, aralık geniş, her 3 derste kıvrılır, yanlarda Tilo dışında da süsler. Higgsfield görselleri (Üretimler): arka plan A 842f9278, B 0e6f1473, C ba4a1bbf; yuvarlaklar A 10bfc86a, B ad25410c, C d2178de6; süsler 13f114a7. Sana özel alt menüsü kullanıcıya sorulacak.
 - Yapıldı (önbellek v155; `main`deki `sw.js` `V` aynıysa yayındadır): kelime dersi yeni soru düzeni, cümle dersleri 20 yerine 5 cümle (kullanıcı isteği). Dil bilgisi eşiği 5’ten 20 cümle dersine çıktı (aynı 100 cümle). Kelime derslerinden dinleme, konuşma, harf dizme, resim ve üç hâl soruları kalktı; etkisi kalmayan “Test soru türleri” ayarı kaldırıldı. Cümle dersi hâlâ 20 XP, ders sayısı dört katı; lig ölçümü eski miktarla yapılmıştı. Tarayıcıda 320–430 px, gündüz ve gece, ilerleme taşıma ve sınav yolu denendi; gerçek telefonda denenmedi.
 - Claude sayfası 30 Aralık’ta v155’e güncellendi. Sayfa depodan dönüştürülerek yüklenir: `?v=`, PWA başlığı ve kuyruğu çıkar, mikrofon yerine `claude.use`; ses 3 (kelime) / 2 (`q`) / 4 (`tn`) dosya birleşik, `a/idx.json` ve `a/anl.json` buna göre; kitap sesi bölüm başına tek `ab/h-*.mp3`; `img/kk1` 10’lu, `img/kr1` 5’li `img/kp/`; `words6.json` içine `pv`. Tarayıcıda açılış, veri yüklemesi, bir kelime ve bir cümle dersinin soruları denendi.
 - Yapıldı (önbellek v154; `main`deki `sw.js` `V` aynıysa yayındadır): kullanıcının seçtiği iki tasarım. Perde menüsü ve Hedef paneli; ders kartındaki “Sınav yolu” düğmesi kaldırıldı, ilk günler turu oku gösterir. Tarayıcıda 320–390 px, gündüz ve gece denendi; gerçek telefonda denenmedi.
