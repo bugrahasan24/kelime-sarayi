@@ -1,12 +1,12 @@
 // TiloTalk: works offline after the first visit.
 // The page and its scripts are cached at install; sounds and pictures the first time they are used.
-const V = 'tilotalk-v150';
+const V = 'tilotalk-v152';
 const MEDIA = 'tilotalk-media-v2';
 const DATA = 'tilotalk-data';
 const NOTE = 'tilotalk-bildirim'; // what the page has planned to remind of
 // Words, sentences, books: the address carries the fingerprint of the content. A stored file opens at once and is never asked for again;
 // changed content has a new address. Both lists are filled in by the build. MORE is stored only when a book is read aloud.
-const FILES = ['words6.json?v=d35df347', 'ipucu.json?v=31d85ce6', 'pv.json?v=03ddbb1a', 'phrases.json?v=5d9f4480', 'dialogs.json?v=25385a11', 'gram.json?v=7171d6a8', 'books.json?v=1ebdc606', 'sinav.json?v=4ba77c66', 'parca.json?v=01fb88e8', 'a/anl.json?v=6b24f170'];
+const FILES = ['words6.json?v=d35df347', 'ipucu.json?v=31d85ce6', 'pv.json?v=03ddbb1a', 'phrases.json?v=5d9f4480', 'dialogs.json?v=25385a11', 'gram.json?v=10a9567f', 'books.json?v=1ebdc606', 'sinav.json?v=4ba77c66', 'parca.json?v=01fb88e8', 'deneme.json?v=058370f8', 'a/anl.json?v=6b24f170'];
 const MORE = ['a/tilov.json?v=0a8017c7', 'a/idx.json?v=ab1d4397', 'a/pt.json?v=8617b318', 'ab/meta.json?v=802c915b', 'ab/wt.json?v=0dc547e0'];
 const CORE = ['index.html', 'fb.js', 'live.js', 'grup-soru.js', 'lig.js', 'manifest.webmanifest',
   'icons/tilo-192.png', 'icons/tilo-512.png', 'icons/tilo-180.png',
@@ -74,7 +74,7 @@ self.addEventListener('activate', e => {
 /* ---------- notifications ----------
    The page leaves a list (nt.json, 10h_bildirim.js): on; q = from and to which minute of the day; z = up to when everything has been shown;
    l = [{t when, e until when it makes sense, k kind, b title, m text, u page, p order, f 1 = may come a few hours earlier}].
-   The phone wakes an installed app only now and then, so what would come within the next hours is shown right away. One at a time, never over an open app. */
+   The phone wakes an installed app only now and then, so what would come within the next hours is shown right away. At most one reminder and one word at a time, never over an open app. */
 // an iPhone writes its own line "from TiloTalk" under the title: with the name on top the message below stays in one piece
 const APPLE = /iP(hone|ad|od)|Macintosh/.test(navigator.userAgent);
 const note = x => { const b = String(x.b || 'Bugünkü dersin hazır'), m = String(x.m || 'Kısa bir ders seni bekliyor.'); return self.registration.showNotification(APPLE ? 'TiloTalk' : b, { body: APPLE ? b + '\n' + m : m, icon: 'icons/tilo-192.png', badge: 'icons/tilo-rozet.png', tag: 'tilotalk-' + (x.k || 'ders') + (x.k === 'kelime' ? '-' + x.t : ''), lang: 'tr', data: { u: x.u, c: x.c }, ...(x.c ? { actions: [{ action: 'bil', title: 'Hatırladım' }, { action: 'unut', title: 'Hatırlamadım' }] } : {}) }); };
@@ -85,12 +85,14 @@ const noteDue = async now => {
   if (!d || !d.on || d.s || !Array.isArray(d.l)) return;
   const w = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }), h = new Date(now), m = h.getHours() * 60 + h.getMinutes();
   if (w.some(x => x.visibilityState === 'visible') || m < d.q[0] || m >= d.q[1]) return;
-  const l = d.l.filter(x => x.t > (d.z || 0) && x.e > now && x.t <= now + (x.f ? 5 * 36e5 : 0)).sort((a, b) => a.p - b.p);
-  if (!l.length) return;
-  d.z = Math.max(now, ...l.map(x => x.t));
+  const l = d.l.filter(x => x.t > (d.z || 0) && x.e > now), due = l.filter(x => x.t <= now), p = (a, b) => a.p - b.p;
+  // the word has a place of its own: neither a reminder that is due nor one that comes early (f) takes it away
+  const word = due.filter(x => x.k === 'kelime').pop(), other = due.filter(x => x.k !== 'kelime').sort(p)[0] || l.filter(x => x.f && x.t > now && x.t <= now + 5 * 36e5).sort(p)[0];
+  if (!word && !other) return;
+  // what comes early leaves the list, everything else up to now is done
+  d.z = now; d.l = d.l.filter(x => x !== other);
   await caches.open(NOTE).then(c => c.put('nt.json', new Response(JSON.stringify(d), { headers: { 'content-type': 'application/json' } })));
-  const x = l[0];
-  await note(x);
+  for (const x of [other, word]) if (x) await note(x);
 };
 self.addEventListener('periodicsync', e => { if (e.tag === 'tilotalk') e.waitUntil(noteDue(Date.now())); });
 // from the sender (gonderici/gonder.mjs) while the app is closed. An iPhone wants something shown for every message; elsewhere an open app is left alone

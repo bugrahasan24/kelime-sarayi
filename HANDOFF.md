@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v150`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v152`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -34,16 +34,13 @@
 - Ders kartı: kelime ve Türkçesi ortada, örnek cümle altta boşluklu (`.exz`); Türkçenin yeri baştan ayrılır (`.hd9`), açılınca hiçbir şey kaymaz; İngilizce tanım başta kapalı, Ayarlar > Ders ayarlarından açılır (`S.set.tn`).
 - Tilo araması: kimseyi tanımaz, ad / not / ilerleme gönderilmez; İngilizce dışındaki dile XP yok, İngilizce konuşulmasını ister; sorular açık uçlu, iki seçenekli soru çok nadir.
 - Geri kaydırma: ana ekrana eklenmiş iPhone uygulamasında geçmişe kayıt eklenmez (`HSO`), yoksa sağa çekince açılış resmi görünür; soldan geri hareketi uygulamanın kendisindedir (`EG`).
+- Kelime dersi: 5 kelime (`LES`), her kelime üç farklı alıştırma, en az biri cümle içinde (`startTest`). Cümle dersi 40, dil bilgisi 5 cümlelik parçalarla sayılır (`CHN`). Eski ilerleme `toV149` ile taşınır.
+- Sınav yolu (`#yol/yds`, `#yol/yokdil`; `rYol`, `hzU`): seviyelerden ayrı, aşağıdan yukarı zikzak. Bölüm = kelime, soru türü, cümle, konuşma, pekiştirme, bölüm testi (%70); üç bölümde bir kısa deneme; zirvede 80 soru, 180 dakika deneme (`deneme.json`, yarıda kalırsa `tilotalk-den`). İlk 5 adım ücretsiz (`HZF`), sonrası Pro. Yolda can gitmez. Adım adları (`S.sn.hr`) değiştirilmez.
+- İlk günler (`nuOn`, `NUT`, `S.ui.nu`): yalnız yeni kurulumda. İlk ders zorunlu, sonra oklu sekme turu; 5 ders bitene kadar (`NUL`) can, alev ve görevler gizli ve can gitmez; sonra üçü tanıtılır.
 
 ## Durum
-- Denetim (v149 yenilikleri, v150’de denendi; hiçbiri düzeltilmedi, kullanıcı kararı bekliyor):
-  1. Pro hesapta ders ve kitap bildirimi hep C2 söylüyor (`ntDers`, `ntBook`: `gmTop` açık en üst seviyeyi verir; `curLevel` olmalı).
-  2. Pekiştirme testinden çıkarken “Yanlışların daha bitmedi…” yazıyor (`QTX.y`; `G.pk` için ayrı söz yok).
-  3. Ders hatırlatması kapalıyken kelime aynı saate konup hatırlatma yeniden açılırsa ders bildirimi sessizce düşüyor (`ntTog` saat çakışmasına bakmıyor).
-  4. Android’in ara sıra uyandırmasında (`noteDue`) erken gelebilen ders bildirimi, zamanı gelmiş kelimeyi yutuyor.
-  5. Anlamı yazılı kelime bildiriminde de “Hatırladım” var ve doğru cevap sayılıyor (`ntWord` f=0).
-  6. Pekiştirmedeki yanlışlar Yanlışlarım’a girmiyor (`ynAns`, kind y).
-  7. “Seni en çok zorlayan kelimeler” aya göre değişmiyor, kaydı olmayan ayda da çıkıyor (`mnHard`).
+- Yapıldı (önbellek v152; `main`deki `sw.js` `V` aynıysa yayındadır): v149 denetiminin yedi düzeltmesi. Ders ve kitap bildirimi çalışılan seviyeyi söyler (`ntLv`); pekiştirmeden çıkarken kendi sözü var (`QTX.pk`); ders ya da kelime bildirimi açılınca saatler çakışıyorsa kelimeler önerilen saatlere döner (`ntTog`); Android uyandırmasında kelime hatırlatmayla birlikte gelir (`noteDue`); anlamı yazılı kelimede düğme yok; pekiştirme yanlışları Yanlışlarım’a girer (`ynAns`); zorlayan kelimeler o ay son çalışılanlardan seçilir (`mnHard`). Tarayıcıda ve taklit telefonla denendi.
+- Yapıldı (önbellek v151; `main`deki `sw.js` `V` aynıysa yayındadır): sınav yolu, 80 soruluk denemeler (YDS 2; YÖKDİL alan başına 1, 43 soru üç alanda ortak), ilk günler rehberi, 5 kelimelik dersler, üç yeni dil bilgisi konusu, mağaza paketi eksikleri. Tarayıcıda baştan sona denendi (320–430 px); gerçek telefon, gerçek mikrofon ve hesapla denenmedi. Yeni ekran metinleri ve deneme soruları kullanıcı onayı ya da uzman okuması görmedi.
 - Yapıldı, yayında (önbellek v150): lig kolaylaştı (kullanıcı kararı), 4 Ocak 2027 haftasından başlayarak (`LGY`; süren haftanın tablosu değişmez). Rakiplerin hedefi ligin tabanı (300 + lig × 56, × 1,1) ya da kişinin kendi temposunun 0,8’i (`lgTarget`). Ölçüm: günde 70 XP ilk üç ligde yükselir, 4. ligden sonra ligde kalır; 90 XP ilk beş ligde yükselir; 30 XP ile yükselinmez.
 - Yapıldı (önbellek v149; `main`deki `sw.js` `V` aynıysa yayındadır): bildirimler, Tilo’nun sözleri, kelime saatleri, bildirim düğmeleri ve aylık gelişim (yukarıdaki kurallar). Tarayıcıda denendi; gerçek telefona gelen bildirim ve düğmeleri denenmedi.
 - Yapıldı, yayında (önbellek v148): denetim düzeltmeleri. “Günün oyunu” bildirimi yalnız açık oyunu söyler; haber “Konumun kapalı” penceresini bekler; deneme satırları her yerde yıllık planı gösterir (`TRP` sırası); dersten çıkma penceresi “Şimdi çıkarsan ders yarım kalır, XP kazanamazsın.” / “Dersten çık”; Öğren aramasında fiilin 3 hâli de çıkar, uygulamada hiç olmayan kelimeye yalnız “bulunamadı” denir (`ogAny`); fiil biçimleri kelime sayısına yalnız her şey açıkken (Pro) girer; boşluk sorularında şıklar aynı eki taşır ve a/an’a uyar (`sentDis`); iki doğru cevaplı ve doğru cevabı kabul etmeyen dört soru düzeltildi; kayıttaki onay sayfasının başlığı “Devam etmeden önce”.
