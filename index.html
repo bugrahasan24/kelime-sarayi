@@ -3940,7 +3940,7 @@ function checkAch(){if(!S||!W.length)return;crtChk(!!G);/* badges that no longer
 /* ---------- league ----------
    A group with at least LGR real people (phone app, signed in) is as large as the number of those who joined, without anybody virtual. Below that, and without
    an account, there are 30 players: the learner, the real people that are there and virtual rivals on the empty places.
-   The virtual ones play hard. Their weekly target is the league's minimum or, above it, a seventh more than the learner's own
+   The weekly target of the virtual ones is the league's minimum or, above it, four fifths of the learner's own
    pace of the two weeks before (up to a ceiling of the league, so that somebody who works more than the league asks for climbs
    on). The last promotion place needs the target, first place 75% more in the lowest league and 45% more in the highest, where
    the target itself is high; the field behind is close together, and on Sunday
@@ -3949,9 +3949,10 @@ function checkAch(){if(!S||!W.length)return;crtChk(!!G);/* badges that no longer
 function srand(seed){let x=seed%2147483647;if(x<=0)x+=2147483646;return()=>(x=x*16807%2147483647)/2147483647}
 const lgMul=(k,P,t)=>k<P?1+(.75-.018*t)*Math.pow((P-1-k)/Math.max(1,P-1),1.1):1-.42*Math.pow((k+1-P)/(LGN-1-P),.95);
 /* since the week of 28 December 2026 lessons, games and quests bring about half as much again */
-const LGX=20815,lgMin=(t,w)=>Math.round((300+t*56)*(w>=LGX?1.5:1));
+/* since the week of 4 January 2027 it is easier: somebody who learns regularly climbs until the league asks for more than they do */
+const LGX=20815,LGY=20822,lgMin=(t,w)=>Math.round((300+t*56)*(w>=LGY?1.1:w>=LGX?1.5:1));
 function lgPace(w){let s=0,f=0;for(let d=w-14;d<w;d++){const n=xpDay(d);if(n&&!f)f=d;s+=n}return f?s/Math.max(1,(w-f)/7):0}
-const lgTarget=(w,t)=>Math.max(lgMin(t,w),Math.min(lgPace(w)*1.15,lgMin(t,w)*1.4+70));
+const lgTarget=(w,t)=>Math.max(lgMin(t,w),Math.min(lgPace(w)*(w>=LGY?.8:1.15),lgMin(t,w)*1.4+70));
 /* the first week begins on the day the app was opened first */
 function lgOff(w){if(S.gd0>w&&S.gd0<w+7){for(const o of[S.sd,S.xd])for(const d in o)if(+d<w&&o[d]>0)return 0;return S.gd0-w}return 0}
 const lgSeed=()=>1+Math.floor(Math.random()*2e9);

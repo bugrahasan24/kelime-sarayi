@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v148`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v149`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -34,8 +34,8 @@
 - Geri kaydırma: ana ekrana eklenmiş iPhone uygulamasında geçmişe kayıt eklenmez (`HSO`), yoksa sağa çekince açılış resmi görünür; soldan geri hareketi uygulamanın kendisindedir (`EG`).
 
 ## Durum
+- Yapıldı, yayında (önbellek v149): lig kolaylaştı (kullanıcı kararı), 4 Ocak 2027 haftasından başlayarak (`LGY`; süren haftanın tablosu değişmez). Rakiplerin hedefi ligin tabanı (300 + lig × 56, × 1,1) ya da kişinin kendi temposunun 0,8’i (`lgTarget`). Ölçüm: günde 70 XP ilk üç ligde yükselir, 4. ligden sonra ligde kalır; 90 XP ilk beş ligde yükselir; 30 XP ile yükselinmez.
 - Yapıldı, yayında (önbellek v148): denetim düzeltmeleri. “Günün oyunu” bildirimi yalnız açık oyunu söyler; haber “Konumun kapalı” penceresini bekler; deneme satırları her yerde yıllık planı gösterir (`TRP` sırası); dersten çıkma penceresi “Şimdi çıkarsan ders yarım kalır, XP kazanamazsın.” / “Dersten çık”; Öğren aramasında fiilin 3 hâli de çıkar, uygulamada hiç olmayan kelimeye yalnız “bulunamadı” denir (`ogAny`); fiil biçimleri kelime sayısına yalnız her şey açıkken (Pro) girer; boşluk sorularında şıklar aynı eki taşır ve a/an’a uyar (`sentDis`); iki doğru cevaplı ve doğru cevabı kabul etmeyen dört soru düzeltildi; kayıttaki onay sayfasının başlığı “Devam etmeden önce”.
-- Kullanıcı kararı bekliyor: ligde günde 70–90 XP ile düzenli çalışan ilk haftadan sonra yükselemiyor (`lgTarget`, kendi temposu × 1,15).
 - Yapıldı, yayında (önbellek v147): Alıştırmalar tek ekrana sığan yeni sayfa (yukarıdaki kural). Beş ekran boyunda tarayıcıda denendi, gerçek telefonda denenmedi.
 - Yapıldı, yayında (önbellek v146): yarışma odasının oyunu tam ekran, sıralama lig tablosu, geniş kişi kartları (yukarıdaki kural). Sahte sunucuyla 2, 5 ve 10 kişiyle denendi; gerçek telefonlar arasında denenmedi.
 - Yapıldı, yayında, metinleri kullanıcı onayladı (önbellek v145): haberler “Taşan Tilo” tasarımında: üstte oval, Tilo habere göre duruyor (`nwShow`, `.nw9`, `NWC`), başlık ve kısa açıklama; dokununca kapanır, o sırada üst çubuğun içi gizlenir.
