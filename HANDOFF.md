@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v153`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v154`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -38,10 +38,12 @@
 - Sınav yolu (`#yol/lgs`, `ydt`, `yds`, `yokdil`; `HZE`, `rYol`, `hzU`): seviyelerden ayrı, aşağıdan yukarı zikzak. Bölüm = kelime, soru türü, cümle, konuşma, pekiştirme, bölüm testi (%70); üç bölümde bir kısa deneme; zirvede sınavın kendi uzunluğunda denemeler (`HZM`: LGS 10 soru 15 dakika, YDT 80/120, YDS ve YÖKDİL 80/180; `deneme.json`, yarıda kalırsa `tilotalk-den`). İlk 5 adım ücretsiz (`HZF`), sonrası Pro. Yolda can gitmez. Adım adları (`S.sn.hr`) değiştirilmez; 0,5 = seviye ölçümüyle atlandı. Yol boşken 10 soruluk ölçüm (`hzV`): 9–10 doğru yolun yarısını, 7–8 üçte birini, 5–6 ilk bölümü atlar; ücretsiz kullanıcıya atladığı yerden 5 adım açıktır. Üst satır sınav tarihine göre günlük adım sayısını söyler (`hzPl`, `S.ui.hzt`); zayıf konu kartı yoldaki adıma götürür (`hzWk`).
 - Sınavlar (`SNX`, `SNG`): 11 sınav, dört küme. e-YDS, Hazırlık ve PTE kelime ya da cümlelerini başka sınavdan alır (`w`, `s`). `sinav.json` soruları yalnız sona eklenir (`S.sn.q` sıraya bağlıdır).
 - İlk günler (`nuOn`, `NUT`, `S.ui.nu`): yalnız yeni kurulumda. İlk ders zorunlu, sonra oklu sekme turu; 5 ders bitene kadar (`NUL`) can, alev ve görevler gizli ve can gitmez; sonra üçü tanıtılır.
+- Perde (`#mnb`, `mnTiles`, `mnTog`): logonun altındaki ok, ana sayfada ve sınav yolunda (`MNP`). Dört kapı: Dersler, Sınav yolu, Bugünün tekrarı, Günlük konuşma. Dışına dokunma, geri ve Esc kapatır.
+- Hedef paneli (`rSnL`, `HDC`): seçili sınav `S.ui.snx`, hedef `S.ui.gl`. Tahmin (`hdPt`) yalnız sınavdaki soruların yarısından fazlasını karşılayan türlerde yeterli cevap varsa gösterilir; yoksa “?”. Resmî puan değildir.
 
 ## Durum
+- Yapıldı (önbellek v154; `main`deki `sw.js` `V` aynıysa yayındadır): kullanıcının seçtiği iki tasarım. Perde menüsü ve Hedef paneli; ders kartındaki “Sınav yolu” düğmesi kaldırıldı, ilk günler turu oku gösterir. Tarayıcıda 320–390 px, gündüz ve gece denendi; gerçek telefonda denenmedi.
 - Yapıldı (önbellek v153; `main`deki `sw.js` `V` aynıysa yayındadır): LGS ve YDT yolu, YÖKDİL alanlarına ikinci deneme, YDT denemesi ve “durum” soruları, üç LGS denemesi; Hazırlık atlama, e-YDS, PTE, Cambridge, TOEIC; seviye ölçümü, tarihe göre günlük adım, zayıf konudan yola geçiş. Düzeltildi: v151’den beri Sınavlar > Dersler > “Soruları çöz” açılmıyordu (`snStart`). 1.176 soru ekranı tarayıcıda gezildi. YDT soru dağılımı resmî kitapçıktan doğrulanmadı; 931 soruyu öğretmen okumadı; gerçek telefonda denenmedi.
-- Bekliyor (kullanıcı seçecek): https://claude.ai/artifact/GQo1Y8hxqdPbWFmaMdPNb4 sayfasındaki üçer öneriden logonun altındaki ok menüsü (Perde, Kart destesi, Tilo kadranı) ve sınav ekranı (Harita, Bilet, Hedef paneli). Seçilince ders kartındaki `.yolb` düğmesi kaldırılır, `NUT` turu ok menüsünü gösterir.
 - Yapıldı (önbellek v152; `main`deki `sw.js` `V` aynıysa yayındadır): v149 denetiminin yedi düzeltmesi. Ders ve kitap bildirimi çalışılan seviyeyi söyler (`ntLv`); pekiştirmeden çıkarken kendi sözü var (`QTX.pk`); ders ya da kelime bildirimi açılınca saatler çakışıyorsa kelimeler önerilen saatlere döner (`ntTog`); Android uyandırmasında kelime hatırlatmayla birlikte gelir (`noteDue`); anlamı yazılı kelimede düğme yok; pekiştirme yanlışları Yanlışlarım’a girer (`ynAns`); zorlayan kelimeler o ay son çalışılanlardan seçilir (`mnHard`). Tarayıcıda ve taklit telefonla denendi.
 - Yapıldı (önbellek v151; `main`deki `sw.js` `V` aynıysa yayındadır): sınav yolu, 80 soruluk denemeler (YDS 2; YÖKDİL alan başına 1, 43 soru üç alanda ortak), ilk günler rehberi, 5 kelimelik dersler, üç yeni dil bilgisi konusu, mağaza paketi eksikleri. Tarayıcıda baştan sona denendi (320–430 px); gerçek telefon, gerçek mikrofon ve hesapla denenmedi. Yeni ekran metinleri ve deneme soruları kullanıcı onayı ya da uzman okuması görmedi.
 - Yapıldı, yayında (önbellek v150): lig kolaylaştı (kullanıcı kararı), 4 Ocak 2027 haftasından başlayarak (`LGY`; süren haftanın tablosu değişmez). Rakiplerin hedefi ligin tabanı (300 + lig × 56, × 1,1) ya da kişinin kendi temposunun 0,8’i (`lgTarget`). Ölçüm: günde 70 XP ilk üç ligde yükselir, 4. ligden sonra ligde kalır; 90 XP ilk beş ligde yükselir; 30 XP ile yükselinmez.
