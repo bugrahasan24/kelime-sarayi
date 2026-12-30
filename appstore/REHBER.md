@@ -61,4 +61,4 @@ Fiyatlar uygulamadakiyle aynı girilir (Sahip ayarları > Fiyatlar). Mağaza sü
 - Hesap isteğe bağlıdır; misafir olarak her şey denenebilir. Hesap silme: Ayarlar > Hesap.
 - Ligdeki sanal rakipler uygulamada böyle adlandırılır.
 - Mağaza sürümünde Pro kodu ve indirim kodu girişi yoktur, "Geri yükle" vardır. Google ile giriş gösterilmez (gösterilirse Apple ile giriş de zorunlu olur).
-- **Uygulama gizliliği formu:** ad, e-posta, kullanıcı kimliği, oyun içeriği, ürün etkileşimi. Hepsi kullanıcıyla ilişkili, yalnızca uygulamanın çalışması için; izleme yok. Mikrofon sesi toplanmaz, telefonda işlenir.
+- **Uygulama gizliliği formu:** ad, e-posta, kullanıcı kimliği, oyun içeriği, ürün etkileşimi. Hepsi kullanıcıyla ilişkili, yalnızca uygulamanın çalışması için; izleme yok. **Ses verisi:** alıştırmalardaki ses telefonda çözülür, gönderilmez. “Tilo’yu ara” bölümünde ise kullanıcı açık rıza verirse konuştuğu ses, son cümleler ve seviyesi cevap hazırlansın diye Cloudflare’a gider, orada saklanmaz. Bu yüzden formda “Ses verisi” işaretlenir (amaç: uygulamanın çalışması; kullanıcıyla ilişkili değil; izleme yok). Bu bölüm 18 yaşından küçüklere kapalıdır.

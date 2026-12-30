@@ -3,7 +3,8 @@
 import { DurableObject } from 'cloudflare:workers';
 import YER from './yerler.js';
 
-const SITE = ['https://bugrahasan24.github.io'];
+// yayındaki adres ile mağaza uygulamalarının (iPhone, Android) iç adresleri
+const SITE = ['https://bugrahasan24.github.io', 'capacitor://localhost', 'https://localhost'];
 const SES = '@cf/openai/whisper-large-v3-turbo';
 const AKIL = '@cf/google/gemma-4-26b-a4b-it';
 // bir telefon günde en çok KISI, bir ağ en çok AG cevap alır; bütün uygulama Cloudflare'in ücretsiz günlük hakkının (10.000 nöron) altında kalır
