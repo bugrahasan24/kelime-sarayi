@@ -51,7 +51,7 @@ async function push(d, x, k, now) {
   const r = await fetch(PUSH_TO ? PUSH_TO + u.pathname : d.e, {
     method: 'POST', redirect: 'error', signal: AbortSignal.timeout(15000),
     headers: { authorization: vapid(u.origin, k, now), 'content-encoding': 'aes128gcm', 'content-type': 'application/octet-stream', ttl: String(Math.max(60, Math.min(14400, Math.round((x.e - now) / 1e3)))), urgency: 'normal', topic: 'tilo-' + String(x.k).replace(/\W/g, '').slice(0, 20) },
-    body: encrypt(JSON.stringify({ k: x.k, b: x.b, m: x.m, u: x.u, t: x.t }), d.p, d.a)
+    body: encrypt(JSON.stringify({ k: x.k, b: x.b, m: x.m, u: x.u, t: x.t, c: x.c }), d.p, d.a)
   });
   return r.status;
 }
