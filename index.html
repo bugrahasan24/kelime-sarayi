@@ -1098,7 +1098,7 @@ html.kbd .qp{min-height:80px;padding:10px 14px}
 .tapw .ow.mis{border-style:dashed;border-color:var(--mut)}
 .tapw .ow.dim{opacity:.55}
 .hn{font-style:normal;font-size:.78em;font-weight:800;color:var(--co);background:var(--col);border-radius:8px;padding:2px 8px;vertical-align:2px}
-.qz.k-fill .btns{margin-top:14px}
+.qz.k-fill .btns,.qz.k-yaz .btns{margin-top:14px}
 .b2{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
 .b2 .btn{min-width:0;padding-left:8px;padding-right:8px}
 @media (max-height:680px){.qz.k-ord .obl,.qz.k-ord .otiles{gap:6px}.qz.k-ord .obuilt{padding:8px}.qz.k-ord .qp{padding-top:8px;padding-bottom:8px}.qz.k-ord .otiles{padding:0}}
@@ -2926,14 +2926,13 @@ const lgUp=(t,n=LGN)=>t>=17?0:Math.max(1,Math.floor(n*LGU[Math.floor(t/3)]/LGN))
 const ROM=['III','II','I'],tierName=t=>LEAG[Math.floor(t/3)][0]+' '+ROM[t%3],tierTo=t=>tierName(t)+['’e','’ye','’e'][t%3];
 const KEY='kelime-sarayi-v2';
 /* a lesson has 20 words (or sentences) and about 20 questions, in halves: ten cards and their questions, then the next ten */
-/* LES words in a word lesson; LES0: the length until v148, still that of the sentence lessons and of all older countings */
+/* LES words in a word lesson and sentences in a sentence lesson; LES0: the length of a word lesson until v148 and of a sentence lesson until v154, for older countings */
 const LES=5,LES0=20,LPT=10;
 /* virtual rivals: common first names; the surname initial is drawn each week */
 const RVF='Elif Zeynep Defne Asya Ecrin Merve Büşra Esra Kübra Selin Ceren İrem Buse Gizem Melis Pelin Damla Ezgi Tuğçe Şeyma Beyza Rabia Sude Nehir Duru Ela Azra Eylül Yağmur Derya Burcu Özge Sinem Aslı Ebru Gamze Hande Pınar Seda Tuba Yasemin Zehra Dilara Aleyna İlayda Nisa Hilal Cansu Begüm Bahar'.split(' ');
 const RVM='Yusuf Eymen Mert Emir Kerem Berk Can Efe Arda Kaan Burak Emre Furkan Onur Serkan Volkan Tolga Umut Barış Deniz Ozan Eren Batuhan Oğuz Tuna Alper Cem Çağrı Doruk Enes Halil Hakan İbrahim Kadir Levent Murat Mustafa Ömer Sinan Yiğit Selim Taha Ufuk Tarık Gökhan Koray Bora Cihan Polat Rüzgar'.split(' ');
 const RVO=['Nermin Şükran Ayten Sevim Gülten Nurten Hatice Emine Fatma Nevin'.split(' '),'Hasan İsmail Kemal Orhan Necati Rıza Mehmet Ahmet Nihat Cevdet'.split(' ')];
 const AVF=[0,4,6,8,9,13],AVM=[1,3,5,10,11,12,14];
-const QK={en2tr:'İngilizce → Türkçe',tr2en:'Türkçe → İngilizce',listen:'Dinleme',sent:'Boşluk doldurma',res:'Hangi resim?',ana:'Harf dizme',pair:'Eşleştirme'};
 const GAMES=[
  {id:'es',n:'Eş Bul',d:'60 saniyede kaç eş bulursun?',ic:'link',sp:'match',t:'t-co'},
  {id:'yildirim',n:'Yıldırım',d:'Hızlı karar ver: doğru mu, yanlış mı?',ic:'bolt',sp:'blitz',t:'t-am'},
@@ -3853,7 +3852,7 @@ const QP=[['kel','Kelime dersi bitir',[2,3],'play','t-co'],['star','XP kazan',[3
  ['cl','Cümle dersi bitir',[1],'chat','t-sky','cumle'],['ph','Cümle çalış',[10,20],'chat','t-lav','cumle'],['dey','Deyim bil',[5,10],'quote','t-lav','deyim'],['gr','Dil bilgisi dersi bitir',[1],'abc','t-lav','gramer'],['onl','Çevrimiçi oyna',[1],'trophy','t-am','duel']];
 const qpOpen=q=>q[0]==='kel'?!!kLv('kelime'):q[0]==='game'?!gtOff('oyunlar')&&GAMES.some(g=>!need('g:'+g.id)):q[0]==='read'?!gtOff('kitaplar')&&(!need('kitap')||cfg().bk.length>0):q[0]==='cl'||q[0]==='gr'?!!kLv(q[5]):q[0]==='lis'||q[0]==='spk'?!need(q[5])&&!gtOff(q[5].slice(2)):q[0]==='ph'||q[0]==='dey'?!need(q[5])&&chAny('cumle'):q[0]==='onl'?!gtOff('oyunlar')&&PWA&&onOn()&&!(need('duel')&&need('canli')):!q[5]||!need(q[5]);
 /* what can be done today: a book that is left, mistakes on the list, a microphone, somebody who has played online before */
-const MICK='tilotalk-mic',qpCan=q=>({read:readOk,fix:()=>ynN()>=5,lis:canListen,spk:()=>{let m=!!DICT;try{m=m||localStorage.getItem(MICK)==='1'}catch(e){}return m&&S.set.lq.say!==0&&!(S.skip.spk>Date.now())},onl:()=>S.st.live>0}[q[0]]||(()=>true))();
+const MICK='tilotalk-mic',qpCan=q=>({read:readOk,fix:()=>ynN()>=5,lis:canListen,spk:()=>{let m=!!DICT;try{m=m||localStorage.getItem(MICK)==='1'}catch(e){}return m&&!(S.skip.spk>Date.now())},onl:()=>S.st.live>0}[q[0]]||(()=>true))();
 function dqToday(){const t=DAY();if(!S.dq||S.dq.d!==t){const w=qcN(S.dq);S.dq={d:t,c:{},got:{}};if(w)S.dq.w=w}return S.dq}
 /* the chest of the three quests. got.all: 3 = it waits, 4 = it has been opened (1 and 2 come from the time before the chests). w: how many from earlier days were not opened, wo: how many of those have been opened since. The numbers only go up, so two devices agree */
 const qcN=d=>d?(d.got&&d.got.all===3?1:0)+Math.max(0,(d.w|0)-(d.wo|0)):0,qcOn=d=>qcN(d)>0;
@@ -4231,8 +4230,10 @@ function jnMain(a,b){const o={...a};for(const k of['xp','stars','lx','xd','best'
  /* the numbers of the lessons depend on the order of the words (sentences) and on the version: joined when that is the same, else the side with more of them */
  for(const[v,ls,ord]of[['ov','les8',['fw','rl']],['pv','pl',['fp','fd','ph','phq']]]){const same=a[v]===b[v]&&JSON.stringify(a[ord[0]]||{})===JSON.stringify(b[ord[0]]||{});
   if(same){o[ls]=jn(a[ls]||{},b[ls]||{});for(const k of ord)o[k]=k==='phq'?{...b[k],...a[k]}:jn(a[k]||{},b[k]||{})}
-  else{const w=jnN(b[ls])>jnN(a[ls])?b:a;for(const k of[v,ls,...ord])o[k]=w[k]}}
+  else{/* a sentence lesson from before v155 was four times as long; a little less than that, so that the side that is already cut anew wins when both hold the same */const z=x=>jnN(x[ls])*(v==='pv'&&!(x.pv>=155)?3.5:1),w=z(b)>z(a)?b:a;for(const k of[v,ls,...ord])o[k]=w[k]}}
  {const p=(a.rl||{}),q=(b.rl||{});o.rl={...o.rl,g:jn(p.g||{},q.g||{})};for(const k in o.rl)if(k[0]==='c')o.rl[k]=jn(p[k]||{},q[k]||{})}
+ /* counted by lesson numbers: with two ways of cutting the sentence lessons only those of the side that was taken hold */
+ if((a.pv||0)!==(b.pv||0)){const w=(a.pv||0)===o.pv?a:b;for(const f of['rl','sl'])if(o[f]){o[f]={...o[f]};for(const k in o[f])if(k[0]==='c')delete o[f][k];for(const k in w[f]||{})if(k[0]==='c')o[f][k]={...w[f][k]}}}
  for(const k in o.phq||{})if((o.ph||{})[k]&&!(a.phq||{})[k])delete o.phq[k];
  return o}
 /* the account's record d meets the one here, both changed. mine = what is set here (name, settings) counts */
@@ -4919,7 +4920,7 @@ const LTR='ABCDEF';
 const fitF=(t,mx0,w=290,z=fzV(),mx=mx0*z)=>Math.max(22*Math.min(1,z),Math.min(mx,Math.floor(w/(Math.max(...String(t).split(/\s+/).map(x=>x.length),1)*.62)),Math.floor(mx*(String(t).length>34?.72:String(t).length>20?.86:1))));
 const qWord=(t,c='',mx=42)=>`<h2 class="q-word ${c}" style="font-size:${fitF(t,mx)}px">${esc(t)}</h2>`;
 const oknHTML=s=>esc(s).replace(/\*([^*]+)\*/g,'<b>$1</b>');
-const OKK={en2tr:()=>true,tr2en:()=>true,listen:()=>hasAudio(),sent:i=>!!(W[i][8]&&W[i][8].includes('*')),spell:i=>/^[a-z][a-z' -]{1,15}$/i.test(W[i][0]),lisw:()=>true,lissp:i=>OPT_W(i),ana:i=>/^[a-z]{3,10}$/i.test(W[i][0]),def:i=>!!W[i][15],defsp:i=>!!W[i][15]&&/^[a-z][a-z' -]{1,15}$/i.test(W[i][0]),pair:()=>true,res:i=>!!S.set.emo&&krQ(i)&&(navigator.onLine!==false||!PWA||!!(KRL.get(krU(i))||{}).ok)};
+const OKK={en2tr:()=>true,tr2en:()=>true,listen:()=>hasAudio(),sent:i=>!!(W[i][8]&&W[i][8].includes('*')),yaz:i=>OKK.sent(i),spell:i=>/^[a-z][a-z' -]{1,15}$/i.test(W[i][0]),lisw:()=>true,lissp:i=>OPT_W(i),ana:i=>/^[a-z]{3,10}$/i.test(W[i][0]),def:i=>!!W[i][15],defsp:i=>!!W[i][15]&&/^[a-z][a-z' -]{1,15}$/i.test(W[i][0]),pair:()=>true,res:i=>!!S.set.emo&&krQ(i)&&(navigator.onLine!==false||!PWA||!!(KRL.get(krU(i))||{}).ok)};
 /* the form used in the example; the capital of a first word would give the answer away */
 const sentForm=i=>{const m=String(W[i][8]||'').match(/\*([^*]+)\*/),w=W[i][0];if(!m)return w;const f=m[1];return /^[A-Z][a-z]/.test(f)&&w[0]!==f[0]||/^[A-Z]$/.test(f)&&f!=='I'?f[0].toLowerCase()+f.slice(1):f};
 /* the meanings of a word one by one; two words that share a meaning are never choices of the same question */
@@ -4944,18 +4945,21 @@ const qKey=kind=>kind==='en2tr'||kind==='listen'?k=>W[k][1]:kind==='sent'?sentFo
 /* two letters that are not in the word. No other word with the same meaning can be put together with them */
 function anaX(i,a){const o=W.map((w,j)=>j).filter(j=>j!==i&&W[j][0].length===a.length&&/^[a-z]+$/i.test(W[j][0])&&sameM(j,i)).map(j=>W[j][0].toLowerCase());let x=[];
  for(let t=0;t<20;t++){x=shuffle([...'aeiourstnlcdmphgbykw'].filter(c=>!a.includes(c))).slice(0,2);if(!o.some(w=>{const l=[...a,...x];return[...w].every(c=>{const k=l.indexOf(c);return k>=0&&l.splice(k,1)})}))break}return x}
-function makeQ(kind,i){if(kind==='spell'||kind==='defsp')return{kind,i,hint:0};if(kind==='ana'){const a=W[i][0].toLowerCase().replace(/[^a-z]/g,'').split('');const s=shuffle([...a,...anaX(i,a)]);return{kind,i,n:a.length,tiles:s.map(c=>({c,u:0})),built:[]}}
+function makeQ(kind,i){if(kind==='spell'||kind==='defsp'||kind==='yaz')return{kind,i,hint:0};if(kind==='ana'){const a=W[i][0].toLowerCase().replace(/[^a-z]/g,'').split('');const s=shuffle([...a,...anaX(i,a)]);return{kind,i,n:a.length,tiles:s.map(c=>({c,u:0})),built:[]}}
  const key=qKey(kind);return{kind,i,key,opts:shuffle([i,...(kind==='res'?resDis(i,3):distract(i,3,key))])}}
 /* the loudspeaker of the listening questions: its waves move while something is read */
 const lsSay=(a='data-act="qsay"')=>`<button class="big-say lsb" ${a} aria-label="Yeniden dinle"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="k" d="M3 10v4a1.600 1.600 0 0 0 1.600 1.600h2.200a1.600 1.600 0 0 1 1 .350l3.300 2.700A1.200 1.200 0 0 0 13 17.700V6.300a1.200 1.200 0 0 0-1.900-.950l-3.300 2.700a1.600 1.600 0 0 1-1 .350H4.600A1.600 1.600 0 0 0 3 10Z"/><path class="w1" d="M15.800 9.300a4 4 0 0 1 0 5.400"/><path class="w2" d="M18.400 6.900a7.400 7.400 0 0 1 0 10.200"/></svg></button>`;
 /* the same once more, slowly */
 const SLWB=`<button class="chip" data-act="qslow">${ic('sound')}Yavaş dinle</button>`;
 const NOLIS=`<button class="chip skip" data-act="nolis">${ic('ear')}Şu an dinleyemiyorum</button>`,NOSPK=`<button class="chip skip" data-act="nospk">${ic('mic')}Şu an konuşamıyorum</button>`;
+/* the Turkish of a sentence with a gap stays hidden until it is asked for; when the question is answered it stands there anyway */
+const trBox=(q,t)=>t?`<div class="trs9${q.trs||q.done?' on':''}"><button class="chip" data-act="trsh">Türkçesini göster</button><p class="q-sub">${esc(t)}</p></div>`:'';
+const gapIn=q=>`<input id="spell" class="spell" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="Boşluğa geleni yaz" placeholder="boşluğa geleni yaz…" value="${esc(q.typed||'')}" ${q.done?'disabled':''}><div class="${q.done?'gho':''}"><div class="btns"><button class="btn pri wide" data-act="spell">Kontrol et</button></div></div>`;
 function qPrompt(q){
  if(q.dl||lisWr(q)||q.kind==='lisw')return lisPrompt(q);
  if(q.kind==='mc'){if(q.lis)return `${q.tag?`<p class="qtag">${q.tag}</p>`:''}${lsSay()}<div class="stak" style="margin-top:4px"><div class="${q.done?'gho':''}"><p class="q-sub">Dinle ve anlamını seç</p><div class="row hints">${SLWB}${NOLIS}</div></div><div class="${q.done?'':'gho'}">${q.alt}</div></div>`;
-  return `${q.tag?`<p class="qtag">${q.tag}</p>`:''}${q.ph}${q.say&&hasAudio()&&q.sayBtn!==0?`<div style="margin-top:8px"><button class="ib sm co" data-act="qsay" aria-label="Dinle">${ic('sound')}</button></div>`:''}${q.sub?`<p class="q-sub">${q.sub}</p>`:''}${G&&G.kind==='place'?`<div class="row hints${q.done?' gho':''}"><button class="chip skip" data-act="idk">Bilmiyorum</button></div>`:''}`}
- if(q.kind==='fill')return `<p class="q-sent">${esc(q.s).replace('___','<span class="blank">&nbsp;</span>').replace(/\(([^)]*)\)/g,'<em class="hn">$1</em>')}</p><p class="q-sub">${esc(q.tr)}</p>${q.ht?`<p class="q-sub q-ht">${q.ht}</p>`:''}`;
+  return `${q.tag?`<p class="qtag">${q.tag}</p>`:''}${q.ph}${q.say&&hasAudio()&&q.sayBtn!==0?`<div style="margin-top:8px"><button class="ib sm co" data-act="qsay" aria-label="Dinle">${ic('sound')}</button></div>`:''}${trBox(q,q.trt)}${q.sub?`<p class="q-sub">${q.sub}</p>`:''}${G&&G.kind==='place'?`<div class="row hints${q.done?' gho':''}"><button class="chip skip" data-act="idk">Bilmiyorum</button></div>`:''}`}
+ if(q.kind==='fill')return `<p class="q-sent">${esc(q.s).replace('___','<span class="blank">&nbsp;</span>').replace(/\(([^)]*)\)/g,'<em class="hn">$1</em>')}</p>${q.trt?trBox(q,q.trt)+'<p class="q-sub">Boşluğa gelen kelimeyi yaz</p>':`<p class="q-sub">${esc(q.tr)}</p>`}${q.ht?`<p class="q-sub q-ht">${q.ht}</p>`:''}`;
  if(q.kind==='ord'&&q.lis)return `${q.tag?`<p class="qtag">${q.tag}</p>`:''}${lsSay()}<div class="stak" style="margin-top:8px"><div class="${q.done?'gho':''}"><p class="q-sub">Dinle ve duyduğunu diz</p><div class="row hints">${SLWB}${G&&G.mode==='lesson'?NOLIS:''}</div></div><div class="${q.done?'':'gho'}">${q.ph}</div></div>`;
  if(q.kind==='ord')return `${q.tag?`<p class="qtag">${q.tag}</p>`:''}${q.ph}<p class="q-sub">Kelimeleri doğru sıraya diz</p>`;
  if(q.kind==='pair')return mas('think')+'<p class="q-pr">Eşleşen çiftleri bul</p>';
@@ -4965,7 +4969,8 @@ function qPrompt(q){
  if(q.kind==='en2tr')return `${qWord(w[0])}${w[5]?`<p class="q-sub">${oknHTML(w[5])}</p>`:''}<p class="q-sub">Türkçe anlamı hangisi?</p>`;
  if(q.kind==='tr2en')return `${qWord(w[1],'tr',38)}<p class="q-sub">İngilizcesi hangisi?</p>`;
  if(q.kind==='listen')return `${lsSay(`data-act="say" data-i="${q.i}"`)}<p class="q-sub">Dinle ve anlamını seç</p><div class="row hints${q.done?' gho':''}">${SLWB}${G.mode==='lesson'?NOLIS:''}</div>`;
- if(q.kind==='sent')return `<p class="q-sent">${esc(w[8]).replace(/\*([^*]+)\*/,'<span class="blank">&nbsp;</span>')}</p>${w[9]?G.mode==='game'?`<div class="trs9${q.trs?' on':''}"><button class="chip" data-act="trsh">Türkçesi</button><p class="q-sub">${esc(w[9])}</p></div>`:`<p class="q-sub">${esc(w[9])}</p>`:''}<p class="q-sub">Boşluğa hangisi gelir?</p>`;
+ if(q.kind==='sent')return `<p class="q-sent">${esc(w[8]).replace(/\*([^*]+)\*/,'<span class="blank">&nbsp;</span>')}</p>${w[9]?G.mode==='game'?`<div class="trs9${q.trs?' on':''}"><button class="chip" data-act="trsh">Türkçesi</button><p class="q-sub">${esc(w[9])}</p></div>`:trBox(q,w[9]):''}<p class="q-sub">Boşluğa hangisi gelir?</p>`;
+ if(q.kind==='yaz')return `<p class="q-sent">${esc(w[8]).replace(/\*([^*]+)\*/,'<span class="blank">&nbsp;</span>')}</p>${trBox(q,w[9])}<p class="q-sub">Boşluğa gelen kelimeyi yaz</p>`;
  if(q.kind==='spell')return `${qWord(w[1],'tr',38)}<p class="q-sub">İngilizcesini yaz${q.hint&1?` · ilk harfler: <b>${esc(w[0].slice(0,Math.ceil(w[0].length/3)))}</b>`:''}${q.hint&2?` · okunuşu: ${oknHTML(w[5])}`:''}</p>`;
  if(q.kind==='ana')return `${qWord(w[1],'tr',38)}<p class="q-sub">Harfleri doğru sıraya diz</p>`;
  if(q.kind==='def')return `<p class="q-def">${esc(w[15])}</p><p class="q-sub">Bu İngilizce tanım hangi kelimenin?</p>`;
@@ -4973,7 +4978,7 @@ function qPrompt(q){
 function qBody(q){
  if(q.kind==='mc')return `<div class="opts">${q.o.map((x,j)=>`<button class="opt ${q.done?(j===q.a?'right':j===q.pick?'wrong':'dim'):''}" data-act="ans" data-j="${j}" ${q.done?'disabled':''}><span class="k">${LTR[j]}</span><span>${esc(x)}</span></button>`).join('')}</div>`;
  if(q.kind==='ord')return `<div class="obuilt stak${q.done?(q.ok?' obok':' obno'):''}"><div class="obl gho" aria-hidden="true">${q.tiles.map(t=>`<span class="ow">${esc(t.c)}</span>`).join('')}</div><div class="obl">${q.built.map(k=>`<button class="ow" data-act="ounpick" data-k="${k}" ${q.done?'disabled':''}>${esc(q.tiles[k].c)}</button>`).join('')||'<span class="oph">Kelimelere sırayla dokun</span>'}</div></div><div class="${q.done?'gho':''}"><div class="tiles otiles">${q.tiles.map((t,k)=>`<button class="ow ${t.u?'used':''}" data-act="opick" data-k="${k}" ${t.u||q.done?'disabled':''}>${esc(t.c)}</button>`).join('')}</div></div>`;
- if(q.kind==='fill')return `<input id="spell" class="spell" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="Boşluğa geleni yaz" placeholder="boşluğa geleni yaz…" value="${esc(q.typed||'')}" ${q.done?'disabled':''}><div class="${q.done?'gho':''}"><div class="btns"><button class="btn pri wide" data-act="spell">Kontrol et</button></div></div>`;
+ if(q.kind==='fill'||q.kind==='yaz')return gapIn(q);
  if(q.kind==='say')return '';
  if(lisWr(q))return lisInp(q);
  if(q.kind==='pair')return prBody(q);
@@ -5003,12 +5008,13 @@ function fbIn(q){const ti=q.okt||(q.okt=OKT[rnd(OKT.length)]);
   if(q.ok||q.kind==='ord')return fbP(q.ok,q.ok?ti:'Yanlış',fbL(f0,f1,q.ok?'':'Doğrusu: '),'nextq',sb);
   const o=q.o[q.a];return fbP(false,'Yanlış',fbL(o,[f0,f1].filter(x=>x&&x!==o).join(' · '),`Doğru cevap: <b>${LTR[q.a]}</b> · `,q.pick!=null?fbMe(q.pick,q.o[q.pick]):''),'nextq',sb)}
  const w=W[q.i],sb=sayBtn(w[0],'',q.i);
+ if(q.kind==='yaz'&&(!q.ok||q.near)){const f=sentForm(q.i);return fbP(q.ok,q.near?TYN:'Yanlış',fbL(f,f===w[0]?w[1]:w[0]+' = '+w[1],'Doğrusu: ','Yazdığın: '+q.typed,q.near?tyShow(f,q.typed):''),'nextq',sb)}
  if(q.ok)return fbP(true,q.near?TYN:ti,q.near?fbL(w[0],w[1],'Doğrusu: ',q.typed?'Yazdığın: '+q.typed:'',tyShow(w[0],q.typed||'')):fbL(w[0]+' = '+w[1]),'nextq',sb);
  if(q.opts){const a=q.opts.indexOf(q.i),o=q.key(q.i);return fbP(false,'Yanlış',fbL(o,o===w[0]?w[1]:o===w[1]?w[0]:w[0]+' = '+w[1],`Doğru cevap: <b>${LTR[a]}</b> · `,q.pick!=null?fbMe(q.opts.indexOf(q.pick),q.key(q.pick)):''),'nextq',sb)}
  const me=q.kind==='ana'?(q.built||[]).filter(k=>k!=null).map(k=>q.tiles[k].c).join(''):q.kind==='say'?'':q.typed;
  return fbP(false,'Yanlış',fbL(w[0],w[1],'Doğrusu: ',me?'Yazdığın: '+me:''),'nextq',sb)}
-function afterQ(){const q=G&&G.q;if(!q||q.done)return;if(!q.sp){q.sp=1;qPre(G.mode==='lesson'?G.qs&&G.qs[G.qi+1]:G.nq);const on=()=>G&&G.q===q&&!q.done;if(q.lis){const f=()=>{if(on())ptlOn()?setTimeout(f,80):qSpeak(q)};setTimeout(f,150)}else if(q.kind==='listen')setTimeout(()=>{if(on())speakW(q.i)},150);else if((q.kind==='en2tr'||q.kind==='res')&&S.set.auto)speakW(q.i)}if(q.kind==='spell'||q.kind==='defsp'||q.kind==='fill'||lisWr(q)){const s=$('#spell');if(s&&!matchMedia('(pointer:coarse)').matches)s.focus()}}
-const WK=['en2tr','tr2en','listen','lisw','lissp','sent','spell','ana','def','defsp','say','res'];
+function afterQ(){const q=G&&G.q;if(!q||q.done)return;if(!q.sp){q.sp=1;qPre(G.mode==='lesson'?G.qs&&G.qs[G.qi+1]:G.nq);const on=()=>G&&G.q===q&&!q.done;if(q.lis){const f=()=>{if(on())ptlOn()?setTimeout(f,80):qSpeak(q)};setTimeout(f,150)}else if(q.kind==='listen')setTimeout(()=>{if(on())speakW(q.i)},150);else if((q.kind==='en2tr'||q.kind==='res')&&S.set.auto)speakW(q.i)}if(q.kind==='spell'||q.kind==='defsp'||q.kind==='fill'||q.kind==='yaz'||lisWr(q)){const s=$('#spell');if(s&&!matchMedia('(pointer:coarse)').matches)s.focus()}}
+const WK=['en2tr','tr2en','listen','lisw','lissp','sent','yaz','spell','ana','def','defsp','say','res'];
 function answer(ok,near){const q=G&&G.q;if(!q||q.done||q.mk)return;q.done=true;q.ok=ok;q.near=!!near;if(!G.rd)G.k++;
  const wq=q.i!=null&&WK.includes(q.kind),pm=q.kind==='pair'?[...new Set(q.miss)]:[];
  if(ok){if(!G.rd)G.ok++;G.combo++;if(G.combo>S.st.cmb)S.st.cmb=G.combo;sfx('ok');buzz(8);if(q.kind==='listen'||q.lis)S.st.lis++;if(q.kind==='say')S.st.spk++;comboFx(true,G.combo)}
@@ -5021,11 +5027,12 @@ function answer(ok,near){const q=G&&G.q;if(!q||q.done||q.mk)return;q.done=true;q
 function answerMC(j){const q=G&&G.q;if(!q||q.done)return;if(q.mk)return q.o&&j<q.o.length?snPk(j):undefined;if(q.kind==='mc'){if(j>=q.o.length)return;q.pick=j;answer(j===q.a);return}if(!q.opts)return;q.pick=q.opts[j];answer(q.pick===q.i)}
 const clean=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[^a-z]/g,'');
 function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
-function checkSpell(){const q=G&&G.q;if(q&&q.kind==='fill')return checkFill();if(q&&!q.done&&lisWr(q))return checkLis();if(!q||q.done||(q.kind!=='spell'&&q.kind!=='defsp'))return;const v=($('#spell')||{}).value||'';q.typed=v;const a=clean(v),b=clean(W[q.i][0]);if(!a)return;if(a===b)return answer(true);
+function checkSpell(){const q=G&&G.q;if(q&&q.kind==='fill')return checkFill();if(q&&!q.done&&lisWr(q))return checkLis();if(!q||q.done||(q.kind!=='spell'&&q.kind!=='defsp'&&q.kind!=='yaz'))return;const v=($('#spell')||{}).value||'';q.typed=v;const f=q.kind==='yaz'?sentForm(q.i):W[q.i][0],a=clean(v),b=clean(f);if(!a)return;if(a===b)return answer(true);
+ /* the word itself in place of its form in the sentence: known, the panel shows the form */if(q.kind==='yaz'&&a===clean(W[q.i][0]))return answer(true,true);
  /* another real word: with the same meaning it is no mistake, only not the one that is asked for */
  const o=IDX.get(v.trim().toLowerCase().replace(/\s+/g,' '));if(o!=null&&o!==q.i){if(!sameM(o,q.i))return answer(false);q.typed='';buzz(15);/* as many first letters as it takes to tell the two apart */let n=0;while(n<b.length&&a[n]===b[n])n++;
-  const w=W[q.i][0];let k=1;while(k<w.length&&clean(w.slice(0,k)).length<=n)k++;const s0=w.slice(0,k);toast(n>=b.length?`“${W[o][0]}” de olur ama burada daha kısa bir kelime isteniyor`:`“${W[o][0]}” de olur ama burada “${n?s0:s0.toUpperCase()}” ile başlayan kelime isteniyor`);const s=$('#spell');if(s){s.value='';s.focus()}return}
- const r=tyCmp(W[q.i][0],v);answer(r>0,r>1)}
+  const w=f;let k=1;while(k<w.length&&clean(w.slice(0,k)).length<=n)k++;const s0=w.slice(0,k);toast(n>=b.length?`“${W[o][0]}” de olur ama burada daha kısa bir kelime isteniyor`:`“${W[o][0]}” de olur ama burada “${n?s0:s0.toUpperCase()}” ile başlayan kelime isteniyor`);const s=$('#spell');if(s){s.value='';s.focus()}return}
+ const r=tyCmp(f,v);answer(r>0,r>1)}
 /* letters in a row: the rows are about equally long and hold at most m */
 const anaC=(n,m)=>Math.ceil(n/Math.ceil(n/m));
 function anaPick(k){const q=G&&G.q;if(!q||q.done||q.tiles[k].u)return;q.tiles[k].u=1;const f=q.built.indexOf(null);if(f>=0)q.built[f]=k;else q.built.push(k);sfx('tap');if(q.built.length===(q.n||q.tiles.length)&&!q.built.includes(null)){const s=q.built.map(x=>q.tiles[x].c).join('');answer(s===W[q.i][0].toLowerCase().replace(/[^a-z]/g,''))}else rerender()}
@@ -5067,7 +5074,7 @@ function swapQs(f){if(!G)return;if(G.q&&!G.q.done){const n=f(G.q);if(n!==G.q){G.
    The tiles keep their places, solved pairs only fade. One slip is allowed, after the second one the question counts as wrong */
 const PRN=5,PRSL=1;
 /* five words that can stand side by side: no two with a common meaning, nothing that would not fit on a tile */
-function prPick(ids,m=PRN){const o=[];for(const i of shuffle(ids.slice())){if(W[i][0].length>15||W[i][1].length>28||o.some(j=>sameM(i,j)||W[i][0].toLowerCase()===W[j][0].toLowerCase()))continue;o.push(i);if(o.length===PRN)return o}return o.length>=m?o:null}
+function prPick(ids,m=PRN,lg){const o=[];for(const i of shuffle(ids.slice())){if(!lg&&(W[i][0].length>15||W[i][1].length>28)||o.some(j=>sameM(i,j)||W[i][0].toLowerCase()===W[j][0].toLowerCase()))continue;o.push(i);if(o.length===PRN)return o}return o.length>=m?o:null}
 function mkPair(ids,x){const L=shuffle(ids.slice()),R=[];mixOff(L).forEach((r,k)=>R[r]=L[k]);return{kind:'pair',ids:ids.slice(),L,R,dn:[],miss:[],sel:null,...(x||{})}}
 function prTile(q,s,k,cls){const i=q[s][k],on=q.dn.includes(i),t=W[i][s==='L'?0:1],c=cls!=null?cls:on?'pdn':q.sel&&q.sel[0]===s&&q.sel[1]===k?'sel':'';
  return `<button class="tile ${c}${t.length>(s==='L'?12:17)||/\S{11}/.test(t)?' lg':''}" style="--tw:${tWd(t)}" data-act="pr" data-s="${s}" data-k="${k}" ${on||q.done?'disabled':''}>${esc(t)}</button>`}
@@ -5174,8 +5181,8 @@ function setPart(p){G.p=p;G.b0=[G.ok,G.bad,G.tot];G.ci=0;G.rev=false;G.spk=0;G.q
  const n=G.all.length,at=k=>Math.floor(k*n/G.pn);G.c0=at(p);G.ids=G.all.slice(G.c0,at(p+1))}
 const partsOf=n=>Math.max(1,Math.round(n/LPT));
 /* all questions of the lesson */
-/* a word lesson asks every word three times: the pairs (all at once), one exercise more and its sentence */
-const lesWq=n=>n*2+1,lesQ=()=>G.kind==='w'?G.qs.length||lesWq(G.all.length):G.kind==='p'||G.kind==='d'?G.pn*LPT:G.qs.length;
+/* a word lesson: the pairs (all at once), then every word four times */
+const lesWq=n=>n*4+1,lesQ=()=>G.kind==='w'?G.qs.length||lesWq(G.all.length):G.kind==='p'||G.kind==='d'?G.pn*LPT:G.qs.length;
 /* halfway: the next ten */
 function nextPart(){G.wr.push(...G.qs.filter(q=>q.ok===false));G.tot+=G.qs.length;setPart(G.p+1);G.phase=G.kind==='d'?'chat':'cards';
  save();rerender();scGo(0);sfx('lvl');
@@ -5276,12 +5283,6 @@ function i3CardHTML(k,rev,mode){const x=IV[k],R=stampR(mode),w=IDX.get(x[0]),n=i
  return `<span class="stamp r">${R[0]}</span><span class="stamp l">${R[1]}</span><span class="lvb">${lvdot(ivLv(k))}${i3Tg}</span>${crdWas(S.pvq[n]?1:pvKn()[n]?3:0,n)}
  ${w!=null&&S.set.emo?wPic(w,'kc'):''}<div class="w" style="--n:${wdMax(x[0])}">${esc(x[0])}</div>${hasAudio()?`<button class="ib co say" data-act="say3" data-k="${k}" aria-label="Üç hâlini dinle">${ic('sound')}</button>`:''}
  <p class="tr${rev?'':' hd9'}">${esc(x[3])}</p>${i3Dl(k)}<p class="hint${rev?' hd9':''}">Türkçesi için karta dokun</p>`}
-/* the second or the third form is asked */
-function i3Q(k,n){const x=IV[k],b=x[0],f=n?x[2]:x[1],ok=new Set([f,...f.split(', ')]),sh=s=>s.replace(', ',' / '),o=[f],
-  add=s=>{if(o.length<4&&!ok.has(s)&&!o.includes(s))o.push(s)};
- add(n?x[1]:x[2]);add(b.endsWith('e')?b+'d':b+'ed');add(b);/* others from this level or below, so that every answer is a form that may have been seen */const lv=L6.indexOf(ivLv(k));for(const y of shuffle(IV.filter((y,j)=>y!==x&&L6.indexOf(ivLv(j))<=lv)))add(n?y[2]:y[1]);
- const s=shuffle(o),all=x.slice(0,3).map(sh).join(' – ');
- return{pv:i3Nm(k),say:b,kind:'mc',ph:qWord(b),sub:`${n?3:2}. hâli hangisi?`,o:s.map(sh),a:s.indexOf(f),fb:[all,x[3]],why:`<b>${esc(all)}</b> = ${esc(x[3])}`}}
 function pvCardHTML(k,rev,mode){const x=PVB[k],R=stampR(mode);
  return `<span class="stamp r">${R[0]}</span><span class="stamp l">${R[1]}</span><span class="lvb">${lvdot(x[2])}<span class="dyt">Phrasal verb</span></span>${crdWas(S.pvq[x[0]]?1:pvKn()[x[0]]?3:0,'pv'+k)}
  <div class="w" style="--n:${wdMax(x[0])}">${esc(x[0])}</div>${hasAudio()?`<button class="ib co say" data-act="say" data-t="${esc(x[0])}" aria-label="Dinle">${ic('sound')}</button>`:''}
@@ -5335,23 +5336,15 @@ function bindSwipe(){const c=$('#topc');if(!c||c.dataset.b)return;c.dataset.b=1;
  c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
  c.addEventListener('touchmove',e=>{if(mv)e.preventDefault()},{passive:false});
  c.addEventListener('click',e=>{if(Date.now()-last<450){e.stopPropagation();e.preventDefault()}},true)}
-/* word test: easy → hard */
-const QRANK={pair:-1,res:0,en2tr:0,listen:1,tr2en:2,ana:3,sent:4,say:5};
-/* the sentence a word is used in: the gap in it, or its words put in order (short ones, in turn). The second also stands in where a gap would give the answer away or was switched off */
-const wsOrd=i=>{const n=wc(plain(W[i][8]||''));return n>=3&&n<=8},wsQ=(i,ord)=>{const g=OKK.sent(i)&&S.set.lq.sent;return(ord&&wsOrd(i)||!g)&&W[i][8]&&W[i][9]?{...mkOrd(W[i][8],W[i][9]),wi:i}:OKK.sent(i)?makeQ('sent',i):makeQ('tr2en',i)};
-/* every word of the lesson three times, each time another way: in the pairs (or one exercise more where it does not fit there), in one of the chosen exercises and in a sentence.
-   A phrasal verb: what it means, which one it is, its sentence */
-function startTest(quiet){const cs=G.ids;G.ids=cs.filter(i=>i>=0);const pvs=cs.filter(isPv).map(pvI);const lq=k=>S.set.lq[k]&&!need('q:'+k);let ks=Object.keys(QK).filter(k=>k!=='pair'&&k!=='sent'&&lq(k));if(!canListen())ks=ks.filter(k=>k!=='listen');if(!ks.length)ks=['en2tr'];
- const order=[...G.ids.filter(i=>G.marks[i]===1),...shuffle(G.ids.filter(i=>G.marks[i]!==1))],pr=lq('pair')?prPick(order,4):null,us=new Map(order.map(i=>[i,[]]));
- /* the kinds take turns, so that every test has some of each; none twice for the same word */
- const bag=[],kd=i=>{const u=us.get(i),fit=k=>!u.includes(k)&&OKK[k](i);for(let t=0;t<2;t++){if(!bag.length)bag.push(...shuffle(ks.slice()));const x=bag.findIndex(fit);if(x>=0){const k=bag.splice(x,1)[0];u.push(k);return k}bag.length=0}const k=['tr2en','en2tr'].find(fit)||'tr2en';u.push(k);return k};
- const A=shuffle(order).map(i=>makeQ(kd(i),i)),B=order.filter(i=>!pr||!pr.includes(i)).map(i=>makeQ(kd(i),i)),o0=(G.j||0)%2,C=shuffle(order).map((i,x)=>wsQ(i,x%2===o0));
- if(canSpeak()&&A.length>2){const k=A.findIndex(q=>q.kind!=='listen'&&/^[a-z' -]+$/i.test(W[q.i][0]));if(k>=0){A[k]={kind:'say',i:A[k].i};if(DICT.warm)DICT.warm().catch(()=>{})}}
- const rk=(a,b)=>(QRANK[a.kind]??3)-(QRANK[b.kind]??3);
- B.sort(rk);A.sort(rk);pvs.forEach((k,x)=>{(pr?A:B).unshift(pvQ(k,1));A.push(pvQ(k,2));C.splice(rnd(C.length+1),0,pvQ(k,wc(pvEx(PVB[k]))<=9?3:0))});cs.filter(isI3).forEach((i,x)=>A.push(i3Q(i3K(i),(G.j+x)%2)));
- const qs=[...(pr?[mkPair(pr)]:[]),...B,...A,...C],id=q=>q.i??q.wi??q.pv;
- /* the same word never twice in a row */for(let k=1;k<qs.length;k++)if(id(qs[k])!=null&&id(qs[k])===id(qs[k-1])){const x=qs.findIndex((q,y)=>y>k&&id(q)!==id(qs[k]));if(x>0)[qs[k],qs[x]]=[qs[x],qs[k]];else if(k>2)[qs[k-1],qs[k-2]]=[qs[k-2],qs[k-1]]}
- G.ids=cs;G.qs=qs;G.phase='test';G.qi=0;G.q=G.qs[0];G.pool=G.ids.filter(i=>i>=0);G.qs.forEach((q,k)=>{if(q.kind==='listen')setTimeout(()=>qPre(q),k*120);if(q.kind==='res')krPre(q.opts)});resPre();save();if(!quiet)rerender()}
+/* the four ways every word of a lesson is asked: what it means, which one it is, its sentence with choices, its sentence to type in */
+const WQS=['en2tr','tr2en','sent','yaz'];
+const qWid=q=>q.hw??q.i??q.pv??null;
+/* wholly mixed, but the same word never twice in a row */
+function wsMix(a){for(let t=0;t<400;t++){a=shuffle(a);if(a.every((q,k)=>!k||qWid(q)!==qWid(a[k-1])))break}return a}
+/* one question with pairs, then every word in all four ways */
+function startTest(quiet){const cs=G.ids,ws=cs.filter(i=>i>=0),pr=prPick(ws,3,1);
+ const qs=[...(pr?[mkPair(pr)]:[]),...wsMix([...ws.flatMap(i=>WQS.map(k=>makeQ(OKK[k](i)?k:'tr2en',i))),...cs.filter(isPv).map(pvI).flatMap(k=>[1,2,4,5].map(n=>pvQ(k,n)))])];
+ G.qs=qs;G.phase='test';G.qi=0;G.q=G.qs[0];G.pool=ws;resPre();save();if(!quiet)rerender()}
 const resPose=st=>st===3?(G.j%2?'dance':'trophy'):st===2?'cheer':'heart';
 function resPre(){if(G.p+1<G.pn)return;setTimeout(()=>{if(G)animPre('cheer',resPose(3))},900)}
 function lesAns(q,ok){if(!ok){const v=wv(q.i);if(v[5]===3){v[5]=2;v[0]=2;v[1]=DAY()+1;fsNew(v);touch(q.i)}}}
@@ -5360,7 +5353,7 @@ function lesNext(){micOff();if(G.kind==='place')return placeNext();if(G.hp&&!G.r
  if(G.kind==='lvx')return lvxFinish();if(!G.rd&&G.p+1<G.pn)return nextPart();if(!G.rd&&G.md!=='d'&&redo())return;if(G.kind==='s')return snDone();if(G.kind==='y')return ynDone();if(G.kind==='b')return bkDone();finishLesson()}
 /* questions answered wrong come once more at the end: no heart is lost there and the result stays as it was */
 function again(q,tag='Bir daha dene'){if(q.kind==='pair')return mkPair(q.ids,{tag});if(WK.includes(q.kind)&&q.i!=null){const k=q.kind==='say'&&!canSpeak()?'tr2en':q.kind==='listen'&&!canListen()?'en2tr':q.kind;return{...(k==='say'?{kind:k,i:q.i}:makeQ(k,q.i)),tag}}
- const o={...q,tag,spr:0,done:false,ok:undefined,near:false,pick:null,okt:null,t0:0,sp:0};
+ const o={...q,tag,spr:0,trs:0,done:false,ok:undefined,near:false,pick:null,okt:null,t0:0,sp:0};
  if(q.kind==='mc'){const r=shuffle(q.o.map((x,j)=>j));o.o=r.map(j=>q.o[j]);o.a=r.indexOf(q.a)}
  else if(q.kind==='ord'){o.tiles=shuffle(q.tiles.map(t=>({c:t.c,u:0})));o.built=[]}else if(q.kind==='fill')o.typed='';
  if(q.lis&&!canListen())o.lis=0;return o}
@@ -5475,7 +5468,7 @@ const LTY=[['kelime','Kelime','cards'],['cumle','Cümle','chat'],['gramer','Dil 
 /* ---------- one kind opens the next (free version) ----------
    On every level the words come first. After CHN.cumle word lessons its sentence lessons come out, after CHN.gramer of these its grammar; until then nothing on the page speaks of them.
    What somebody has begun before stays open. With Pro everything is there from the start. chOk = has come out; ltNo = cannot be opened: not out yet, or in Pro */
-const CHN={cumle:40,gramer:5};
+const CHN={cumle:40,/* counted in lessons of twenty until the sentences are loaded and plMig has cut them anew */get gramer(){return S.pv>=155||!Object.values(S.pl||{}).some(d=>Object.keys(d).length)?20:5}};
 const chCnt=(t,l)=>Object.keys((t==='kelime'?S.les8:S.pl)[l]||{}).length,chNeed=(t,l)=>t==='cumle'||need('cumle',l)?['kelime',Math.min(CHN.cumle,lesN(l)||CHN.cumle)]:['cumle',CHN.gramer];
 const chOk=(t,l)=>{if(t==='kelime'||isPro())return true;if(grTopics(l).some(x=>grStars(S.gr[x.id])>0)||t==='cumle'&&chCnt('cumle',l)>0)return true;const[k,n]=chNeed(t,l);return chCnt(k,l)>=n};
 const ltNo=(t,l=curLevel())=>proT(t,l)||!chOk(t,l),chAny=t=>isPro()||L6.some(l=>lvUnlocked(l)&&chOk(t,l));
@@ -5518,7 +5511,7 @@ function tabHome(){const u=S.ui;HTU=0;u.lg=homeLv();u.lt=ltKeep(u.lg);ljBase()}
 /* a finished lesson stays open, also when a new topic came in before it */
 const ltOpen=(t,l,j)=>!ltNo(t,l)&&lvUnlocked(l)&&(lsFree(l)||j<=ltCur(t,l)||!!ltDone(t,l,j));
 function ltTitle(t,l,j){if(t==='kelime')return 'Ders '+(j+1);if(t==='cumle'){const x=plSeq(l)[j];return x&&x.t==='d'?'Diyalog: '+x.ds.map(y=>y.d.t).join('\u00a0· '):'Cümle dersi '+(plSeq(l).slice(0,j+1).filter(y=>y.t==='p').length||1)}const x=grTopics(l)[j];return x?x.t:'Dil bilgisi'}
-function ltSub(t,l,j){if(t==='kelime'){return `${LES} kelime · ${lesWq(LES)} alıştırma · ~${lesTime(LES+lesWq(LES),11)} dk`}if(t==='cumle'){const x=plSeq(l)[j];if(!x)return 'Yükleniyor…';return x.t==='d'?`${x.ds.length>1?'2 kısa sohbet':'1 kısa sohbet'} · ~${lesTime(x.ds.reduce((a,y)=>a+y.d.l.length,0)+x.ds.length*LPT,10)} dk`:`${x.ids.length} cümle · ~${lesTime(x.ids.length,15)} dk`}const x=grTopics(l)[j];return x?`~${GRM}\u00a0dk · ${x.en}`:''}
+function ltSub(t,l,j){if(t==='kelime'){return `${LES} kelime · ${lesWq(LES)} alıştırma · ~${lesTime(LES+lesWq(LES),11)} dk`}if(t==='cumle'){const x=plSeq(l)[j];if(!x)return 'Yükleniyor…';return x.t==='d'?`${x.ds.length>1?'2 kısa sohbet':'1 kısa sohbet'} · ~${lesTime(x.ds.reduce((a,y)=>a+y.d.l.length,0)+x.ds.length*LPT,10)} dk`:`${x.ids.length} cümle · ${partsOf(x.ids.length)*LPT} alıştırma · ~${lesTime(x.ids.length+partsOf(x.ids.length)*LPT,11)} dk`}const x=grTopics(l)[j];return x?`~${GRM}\u00a0dk · ${x.en}`:''}
 /* minutes of a grammar lesson: its pages about five, the twenty questions about five */
 const GRM=10;
 function ltStart(t,l,j){if(!lvUnlocked(l)){lockSheet(l);return}if(proT(t,l)){proSheet(t==='kelime'?l:t);return}if(!chOk(t,l)){toast(chTx(t,l));return}if(!ltOpen(t,l,j)){toast('Önce '+ltTitle(t,l,ltCur(t,l))+' bitmeli');return}
@@ -5526,33 +5519,35 @@ function ltStart(t,l,j){if(!lvUnlocked(l)){lockSheet(l);return}if(proT(t,l)){pro
  /* when this level gets finished the home page moves on; one that was finished before stays */
  S.ui.ll=l;S.ui.lh=lvLeft(l)?'':l;S.ui.lk[ljKey(t,l)]=j;touch();
  portal(()=>t==='kelime'?startLesson(l,j):t==='cumle'?startPl(l,j):startGr(l,j),ptlAt(),l)}
-/* sentence lesson sequence: 20 phrases per lesson, two short dialogs after every few */
+/* sentence lesson sequence: 5 phrases per lesson, two short dialogs after every few */
 let DL=null,DLP=null,DLOFF=[],PLS={};
 function loadDL(){if(DL)return Promise.resolve(DL);return DLP=DLP||fetch('dialogs.json?v=25385a11').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{DL=d.concat(ZSC);DL.forEach(x=>dlNam(x.l));let o=0;DLOFF=DL.map(x=>{const s=o;o+=x.l.length;return s});PLS={};return DL}).catch(e=>{DLP=null;throw e})}
-function plSeq(l){if(!PH||!DL)return[];if(!(S.pv>=PLV())&&PH.ol)plMig();if(PLS[l])return PLS[l];return PLS[l]=plMix(l,plCut(plOrd(l),LES0),2)}
+function plSeq(l){if(!PH||!DL)return[];if(!(S.pv>=PLV())&&PH.ol)plMig();if(PLS[l])return PLS[l];return PLS[l]=plMix(l,plCut(plOrd(l),LES),2)}
 function plOrd(l,o=PH.ord){const s=new Set((S.fp[l]||[]).filter(k=>PH.p[k]&&PH.p[k][3]===l)),ps=[...s];(o&&o[l]||PH.p.map((p,k)=>k)).forEach(k=>{if(PH.p[k][3]===l&&!s.has(k))ps.push(k)});return ps}
 function plCut(ps,z){const les=[],n=nLes(ps.length,z);for(let b=0;b<n;b++)les.push({t:'p',ids:ps.slice(b*z,b===n-1?1e9:(b+1)*z)});return les}
 /* m dialogs make one lesson; finished ones come first */
 function plMix(l,les,m){const a=DL.map((d,k)=>({d,k})).filter(x=>x.d.lv===l&&!x.d.z),ds=[],out=[];if(m>1)a.sort((x,y)=>(S.fd[y.d.id]?1:0)-(S.fd[x.d.id]?1:0));for(let i=0;i<a.length;i+=m)ds.push({t:'d',ds:a.slice(i,i+m)});
  const every=Math.max(1,Math.ceil(les.length/(ds.length||1)));let di=0;les.forEach((x,i)=>{out.push(x);if((i+1)%every===0&&di<ds.length)out.push(ds[di++])});while(di<ds.length)out.push(ds[di++]);
  return out}
-const PLV=()=>PH.ord73?76:PH.ord0?73:32;
-/* v73: the sentences follow the words of the word lessons, PH.ord0 is the order before that, PH.ord73 the one before the new sentences of v76 */
+const PLV=()=>155;
+/* v73: the sentences follow the words of the word lessons, PH.ord0 is the order before that, PH.ord73 the one before the new sentences of v76. v155: five sentences in a lesson */
 /* once: finished sentence lessons follow their phrases to the levels they are in since v23, into the longer lessons of v30 and past the new sentences of v32 (from PH.n0 on); finished dialogs stay finished */
-function plMig(){const g={},dd={},v23=S.pv===23,v73=S.pv===73,v32=S.pv===32||v73,v30=S.pv===30||v32,old=l=>plOrd(l,(v73?PH.ord73:PH.ord0)||PH.ord).filter(k=>v32||k<PH.n0);
- L6.forEach((l,q)=>{const d=S.pl[l]||{};if(!Object.keys(d).length)return;let ps=[],les=[];if(v30)les=plCut(old(l),LES0);else if(v23)les=plCut(old(l),10);else{for(let k=0;k<PH.ol.length;k++)if(+PH.ol[k]===q)ps.push(k);
+function plMig(){const g={},dd={},v23=S.pv===23,v76=S.pv===76,v73=S.pv===73,v32=S.pv===32||v73||v76,v30=S.pv===30||v32,old=l=>plOrd(l,(v76?PH.ord:v73?PH.ord73:PH.ord0)||PH.ord).filter(k=>v32||k<PH.n0);
+ /* when a sentence was learned and whether it was gone over once more goes along */const rx=new Map(),zx=new Map(),kx=x=>x.t==='d'?x.ds.map(y=>y.d.id):x.ids;
+ L6.forEach((l,q)=>{const d=S.pl[l]||{},rl=(S.rl||{})['c'+l]||{},sl=(S.sl||{})['c'+l]||{};if(!Object.keys(d).length)return;let ps=[],les=[];if(v30)les=plCut(old(l),LES0);else if(v23)les=plCut(old(l),10);else{for(let k=0;k<PH.ol.length;k++)if(+PH.ol[k]===q)ps.push(k);
   for(let b=0;b<ps.length;b+=10)les.push({t:'p',ids:ps.slice(b,b+10)})}
-  plMix(l,les,v30?2:1).forEach((x,j)=>{if(!d[j])return;if(x.t==='d')x.ds.forEach(y=>{dd[y.d.id]=d[j]});else x.ids.forEach(k=>{const L=PH.p[k][3];(g[L]||(g[L]=[])).push([k,d[j]])})})});
+  plMix(l,les,v30?2:1).forEach((x,j)=>{if(!d[j])return;kx(x).forEach(k=>{if(rl[j])rx.set(k,1);if(sl[j])zx.set(k,sl[j])});if(x.t==='d')x.ds.forEach(y=>{dd[y.d.id]=d[j]});else x.ids.forEach(k=>{const L=PH.p[k][3];(g[L]||(g[L]=[])).push([k,d[j]])})})});
  S.pv=PLV();S.fp={};S.pl={};S.fd=dd;PLS={};for(const L in g)S.fp[L]=g[L].map(x=>x[0]);
- for(const l of L6){delete S.ui.lj['c'+l];delete S.ui.lk['c'+l];const o={},all=PH.p.filter(p=>p[3]===l).length,m=g[l]?doneMap(g[l].map(x=>x[1]),all):{};let n=0;
-  plSeq(l).forEach((x,j)=>{const st=x.t==='d'?(x.ds.every(y=>dd[y.d.id])?Math.min(...x.ds.map(y=>dd[y.d.id])):0):m[n++];if(st)o[j]=st});if(Object.keys(o).length)S.pl[l]=o}
+ for(const l of L6){delete S.ui.lj['c'+l];delete S.ui.lk['c'+l];const o={},all=PH.p.filter(p=>p[3]===l).length,m=g[l]?doneMap(g[l].map(x=>x[1]),all,LES):{},r={},z={};let n=0;
+  plSeq(l).forEach((x,j)=>{const st=x.t==='d'?(x.ds.every(y=>dd[y.d.id])?Math.min(...x.ds.map(y=>dd[y.d.id])):0):m[n++];if(!st)return;o[j]=st;const a=kx(x),t=Math.max(...a.map(k=>zx.get(k)||0));if(a.every(k=>rx.has(k)))r[j]=1;if(t)z[j]=t});if(Object.keys(o).length)S.pl[l]=o;
+  if(S.rl)S.rl['c'+l]=r;if(S.sl)S.sl['c'+l]=z}
  touch();save()}
 function needData(){const ps=[];if(!PH)ps.push(loadPH());if(!DL)ps.push(loadDL());return Promise.all(ps)}
 /* Tilo reactions */
 const tsOff=()=>{const e=$('#tsay');if(e){e.remove();document.documentElement.classList.remove('tson')}};
 function tiloSay(pose,txt,ms){const old=$('#tsay');if(old)old.remove();const e=document.createElement('div');e.id='tsay';e.className='tsay';e.innerHTML=`<img ${anOk(pose)?anA(pose):`src="img/tl-${pose}.webp"`} alt=""><span>${esc(txt)}</span>`;document.body.append(e);const h=document.documentElement.classList;h.add('tson');requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('on')));clearTimeout(tiloSay.t);tiloSay.t=setTimeout(()=>{e.classList.remove('on');h.remove('tson');setTimeout(()=>e.remove(),320)},ms||1800)}
 /* "şu an dinleyemiyorum / konuşamıyorum" */
-const canListen=()=>hasAudio()&&!need('q:listen')&&!(S.skip.lis>Date.now()),canSpeak=()=>!!DICT&&S.set.lq.say!==0&&!need('q:say')&&!(S.skip.spk>Date.now());
+const canListen=()=>hasAudio()&&!need('q:listen')&&!(S.skip.lis>Date.now()),canSpeak=()=>!!DICT&&!need('q:say')&&!(S.skip.spk>Date.now());
 /* wardrobe */
 /* [id, name, picture, level of XP, '', pro]. Plain Tilo is always there; everything else opens with the XP level, from simple to splendid.
    All pictures are cut from one shared frame, so Tilo has the same size in all of them. The last nine come with Pro */
@@ -6458,7 +6453,7 @@ async function pmGo(){const e=$('#pm9'),b=e&&$('.btn',e);if(!b||b.disabled)retur
 /* ---------- "Yanlışlarım": what was answered wrong in a lesson, a level exam or a game comes back until it is right ----------
    S.yn: where the question comes from → [day, how it was asked]. The oldest one is asked first; right at the first try takes it off the list.
    w|word, p|sentence, d|dialog|line are built again from the content, questions of a grammar topic (g|…) are kept whole */
-const YNM=60,YNG=20,YNK={lisw:'listen',lissp:'spell',def:'en2tr',defsp:'spell'},YNR={pair:-1,mc:0,res:0,en2tr:0,listen:1,tr2en:1,sent:2,ana:3,ord:3,spell:4,fill:4};
+const YNM=60,YNG=20,YNK={lisw:'listen',lissp:'spell',def:'en2tr',defsp:'spell'},YNR={pair:-1,mc:0,res:0,en2tr:0,listen:1,tr2en:1,sent:2,ana:3,ord:3,spell:4,yaz:4,fill:4};
 function ynPut(k,w){delete S.yn[k];S.yn[k]=[DAY(),w];const cut=(a,n)=>a.slice(0,Math.max(0,a.length-n)).forEach(x=>delete S.yn[x]);if(k[0]==='g')cut(Object.keys(S.yn).filter(x=>x[0]==='g'),YNG);cut(Object.keys(S.yn),YNM);touch()}
 function ynRef(q){if(q.pg!=null)return[];if(q.kind==='pair')return[...new Set(q.miss)].map(i=>['w|'+i,'en2tr']);
  /* a word that was only pronounced badly is no mistake to learn from */
@@ -6488,7 +6483,7 @@ function startYn(){if(need('yanlis'))return void proSheet('yanlis');const lv=k=>
 /* Ders pekiştirme (G.pk): a short test on the words of one finished lesson, those marked "Tekrar edeceğim" first. Ders sonu tekrarı: its cards once more */
 const ntPut9=(k,l,j)=>{const m=S.ui.pk||(S.ui.pk={}),t=DAY();for(const x in m)if(t-m[x]>30)delete m[x];m[k+l+'|'+j]=t;touch();save()};
 const lesFirst=(l,j)=>shuffle(lesWords(l,j).filter(i=>W[i])).sort((a,b)=>(lst(b)===1)-(lst(a)===1));
-function startPek(l,j){const ids=lesFirst(l,j).slice(0,10);if(!ids.length)return go('home');const ks=['en2tr','tr2en','listen','sent'].filter(k=>OKK[k]&&!need('q:'+k)&&(k!=='listen'||canListen())),qs=ids.map((i,x)=>{const a=ks.filter(k=>OKK[k](i));return makeQ(a.length?a[x%a.length]:'en2tr',i)}).sort((a,b)=>(QRANK[a.kind]??3)-(QRANK[b.kind]??3));
+function startPek(l,j){const ids=lesFirst(l,j).slice(0,10);if(!ids.length)return go('home');const qs=ids.map((i,x)=>makeQ(OKK[WQS[x%4]](i)?WQS[x%4]:'en2tr',i));
  stopSpeak();stopTimers();ntPut9('p',l,j);G=newG({kind:'y',pk:1,t:'',l,j,hp:false,phase:'test',qs,q:qs[0],ids:[]});resPre();closeSheet();go('ders')}
 function startLt(l,j){if(need('tekrar'))return proSheet('tekrar');const ids=lesFirst(l,j);if(!ids.length)return go('home');stopSpeak();ntPut9('t',l,j);G={mode:'review',src:'ders',all:ids.length,ids,ci:0,rev:false,ok:0,no:0,out:0};spPrefetch('w',ids);go('tekrar')}
 function rPkRes(){const n=G.n0||G.qs.length;return `<div class="ls res9"><div class="res">${masA(!G.ok?'think':G.bad?'cheer':'trophy','pop')}<h2>${!G.ok?'Biraz daha pratik':G.bad?'Güzel gidiyorsun!':'Hepsi aklında!'}</h2><p class="muted">${G.l} · Ders ${G.j+1} · Pekiştirme</p>
@@ -6536,7 +6531,7 @@ function whWord(q){const i=q.i,w=W[i],k=q.pick,E=`<b>${esc(w[0])}</b>`,T=esc(w[1
  else if(q.kind==='say'){const s=whSnd(i);o+=whB('',whW(i,'ok',0));if(s.length)o+=whB('Dikkat et',s.map(whP).join(''));else o+=whB('',whP(String(W[i][5]||'').includes('*')?'Kalın yazılan heceyi biraz daha güçlü söyle.':'Önce dinle, sonra aynı hızda söyle.'))}
  else{const me=q.kind==='ana'?(q.built||[]).filter(x=>x!=null).map(x=>q.tiles[x].c).join(''):String(q.typed||'').trim(),j=IDX.get(me.toLowerCase().replace(/\s+/g,' '));if(!me)return'';
   if(j!=null&&j!==i)o+=whB('',whP(`Yazdığın <b>${esc(W[j][0])}</b> de bir kelime, ama “${esc(W[j][1])}” demek.`));
-  else{const d=whD(w[0],me);o+=d.same*2>=w[0].length?whB('',whP(d.n?'Altı çizili harfler eksik ya da yerinde değil:':'Fazladan harf var. Doğrusu:')+`<p class="whl">${d.h}</p>`):whB('',whP(`Doğru kelime ${E}, okunuşu “${oknHTML(w[5]||'')}”.`))}
+  else{const f=q.kind==='yaz'?sentForm(i):w[0],d=whD(f,me);o+=d.same*2>=f.length?whB('',whP(d.n?'Altı çizili harfler eksik ya da yerinde değil:':'Fazladan harf var. Doğrusu:')+`<p class="whl">${d.h}</p>`):whB('',whP(`Doğru kelime ${E}, okunuşu “${oknHTML(w[5]||'')}”.`))}
   o+=whB('',whW(i,'ok'))}
  if(w[7]&&S.set.mn!==0&&q.kind!=='say')o+=whB('Akılda kalsın',whP(mnHTML(w[7])));return o}
 /* ----- grammar -----
@@ -7247,8 +7242,9 @@ function pvQ(k,n){const x=PVB[k],b={pv:x[0],say:x[0],why:`<b>${esc(x[0])}</b> = 
  if(n===3&&wc(pvEx(x))<=9)return{...mkOrd(pvEx(x),x[4]),pv:x[0]};
  if(n===1){const r=pvOpt(k,1);return{...b,kind:'mc',ph:qWord(x[0]),sub:'Türkçe anlamı hangisi?',...r,fb:[x[0],x[1]],why:`${esc(pvEx(x))} <br>${esc(x[4])}`}}
  if(n===2){const r=pvOpt(k,0);return{...b,kind:'mc',ph:`<p class="q-sent tr">${esc(x[1])}</p>`,sub:'İngilizcesi hangisi?',...r,fb:[x[0],x[1]],why:`${esc(pvEx(x))} <br>${esc(x[4])}`}}
+ if(n===5)return{...b,kind:'fill',say:pvEx(x),s:x[3].replace(/\[[^\]]+\]/,'___'),ans:[pvGap(x)],tr:x[4],trt:x[4],right:pvEx(x)};
  const g=pvGap(x),no=x[6].split(' '),pl=(g.includes(' ')?PVT2:PVT).filter(p=>p!==g&&!(g.includes(' ')?x[6]===p:no.includes(p))),own=PVB.filter(y=>y!==x&&y[0].split(' ')[0]===x[0].split(' ')[0]&&!pvSame(x,y)).map(pvGap).filter(p=>pl.includes(p)),o=shuffle([g,...[...new Set([...shuffle(own),...shuffle(pl)])].slice(0,3)]);
- return{...b,kind:'mc',say:pvEx(x),ph:`<p class="q-sent">${esc(x[3]).replace(/\[[^\]]+\]/,'<span class="blank">&nbsp;</span>')}</p>`,sub:esc(x[4]),o,a:o.indexOf(g),fb:[pvEx(x),x[4]]}}
+ return{...b,kind:'mc',say:pvEx(x),ph:`<p class="q-sent">${esc(x[3]).replace(/\[[^\]]+\]/,'<span class="blank">&nbsp;</span>')}</p>`,...(n===4?{trt:x[4],sub:'Boşluğa hangisi gelir?'}:{sub:esc(x[4])}),o,a:o.indexOf(g),fb:[pvEx(x),x[4]]}}
 /* ten verbs, the ones not known yet first; at first what it means, then the particle */
 function pvRun(l){if(need('deyim'))return proSheet('deyim');pvLoad().then(()=>{const kn=pvKn(),lv=gmLvs(),a=l==='all'?pvSet('all').filter(k=>lv.includes(PVB[k][2])):pvSet(l),q=[...shuffle(a.filter(k=>!kn[PVB[k][0]])).sort((p,r)=>L6.indexOf(PVB[p][2])-L6.indexOf(PVB[r][2])),...shuffle(a.filter(k=>kn[PVB[k][0]]))].slice(0,10);
  const w=[1,0,2,3];snRun(PVX,{md:'v',ty:l},q.map((k,n)=>pvQ(k,w[n%4])))}).catch(()=>toast('Phrasal verb’ler yüklenemedi'))}
@@ -9644,7 +9640,7 @@ const STF={
  hesap:['Hesap ayarları','link','t-sky',()=>FB&&FB.user?esc(FB.user.email||'Giriş yapıldı'):syncText(),()=>stHes()],
  bildirim:['Bildirim ayarları','bell','t-am',()=>ntLine(),()=>ntBody()],
  pro:['TiloTalk Pro','crown','t-lav',()=>stProL(),()=>stPro()],
- ders:['Ders ayarları','cards','t-ok',()=>'Kartlar ve soru türleri',()=>stDers()],
+ ders:['Ders ayarları','cards','t-ok',()=>'Kelime kartları',()=>stDers()],
  gorunum:['Görünüm','brush','t-co',()=>({day:'Gündüz',night:'Gece',auto:'Otomatik'})[S.set.theme]||'Gündüz ve gece',()=>stGor()],
  ses:['Ses ve mikrofon','sound','t-sky',()=>`${{tel:'Telefonun sesi',holden:'Holden',claude:'Claude sesi'}[vcNow()]} · ${(+S.set.rate).toFixed(2).replace('.',',')}×`,()=>stSes()],
  yedek:['Yedek ve sıfırlama','repeat','t-am',()=>'Yedekle, geri yükle, sıfırla',()=>stVeri()],
@@ -9662,8 +9658,7 @@ const stProL=()=>trOnly()?`Ücretsiz deneme, ${trLeft()} kaldı`:isPro()?gfOn()&
 /* everybody sees the page, only the owner's device has the switch */
 function stPro(){const p=isPro(),tr=trOnly();return `<div class="grp">${S.set.own?`<button class="sr2" role="switch" aria-checked="${p}" data-act="protog">${stI('crown','t-am')}<span class="tx"><b>Pro sürüm</b><small>${p?'Açık: her şey kullanılabilir':'Kapalı: ücretsiz sürümü görüyorsun'}. Bu anahtar yalnızca sende var.</small></span><span class="sw"></span></button>`:''}${tr?`<div class="sr2">${stI('clock','t-ok')}<span class="tx"><b>Ücretsiz denemen sürüyor</b><small>${trLeft()} kaldı · ${dTx(trEnd())} günü biter</small></span></div>`:''}<button class="sr2" data-act="gopro">${stI('spark','t-lav')}<span class="tx"><b>${tr?'Planlar':p?'Pro’nun içindekiler':'Pro’ya geç'}</b><small>${tr?'Deneme bitince neyle devam edeceğini seç':p?gfOn()&&!S.set.own&&!S.set.pro?gfTx(gfOn()):'Neler açık, bir bak':proLine()}</small></span>${ic('next')}</button>${!p&&trFree()?`<button class="sr2" data-act="trial">${stI('gift','t-ok')}<span class="tx"><b>${TRD} gün ücretsiz dene</b><small>${trLine(trPl())}</small></span>${ic('next')}</button>`:''}${NAT()?`<button class="sr2" data-act="strest">${stI('repeat','t-am')}<span class="tx"><b>Satın alımı geri yükle</b><small>Aynı Apple hesabıyla aldıysan</small></span>${ic('next')}</button>${STP&&STP.on?`<button class="sr2" data-act="stman">${stI('gear','t-sky')}<span class="tx"><b>Planını yönet</b><small>Değiştir ya da iptal et</small></span>${ic('next')}</button>`:''}`:S.set.own||p&&!tr&&!(gfOn()||{}).e?'':`<button class="sr2" data-act="kod">${stI('copy','t-am')}<span class="tx"><b>Kodum var</b><small>${p&&!tr?'Yeni kodunu yaz, süren uzasın':'Pro ya da indirim kodunu yaz'}</small></span>${ic('next')}</button>`}</div>${S.set.own?`<div class="grp"><button class="sr2" data-act="own" data-k="ver">${stI('gift','t-lav')}<span class="tx"><b>Birine Pro ver</b><small>Kod oluştur, istediğin kişiye gönder</small></span>${ic('next')}</button>${stRow('sahip','gear','t-co','Sahip ayarları','Ayrıcalıklar, fiyatlar, kişiler')}</div>`:''}`}
 function stDers(){
- return `<div class="grp">${swR('mn','Akılda kalsın','Kelime kartlarındaki hatırlatma cümlesi','spark','t-lav')}${swR('tn','İngilizce tanım','Ders kartlarında kelimenin İngilizce açıklaması','book','t-sky')}</div>
- <div class="gl">Test soru türleri</div><div class="grp">${[...Object.entries(QK).map(([k,n])=>[k,n,'','q']),['say','Konuşma soruları','Derste kelimeyi sesli söyleme','mic']].map(([k,n,d,i])=>{const lk=need('q:'+k);return `<button class="sr2" ${lk?`data-act="prosh" data-k="soru"`:`role="switch" aria-checked="${k==='say'?S.set.lq.say!==0:!!S.set.lq[k]}" data-act="lq" data-k="${k}"`}><span class="ti t-lav">${ic(i)}</span><span class="tx"><b>${n}</b>${d?`<small>${d}</small>`:''}</span>${lk?proTag():'<span class="sw"></span>'}</button>`}).join('')}</div>`;}
+ return `<div class="grp">${swR('mn','Akılda kalsın','Kelime kartlarındaki hatırlatma cümlesi','spark','t-lav')}${swR('tn','İngilizce tanım','Ders kartlarında kelimenin İngilizce açıklaması','book','t-sky')}</div>`;}
 function stGor(){
  return `<div class="grp"><div class="thm" style="grid-template-columns:repeat(3,1fr)">${[['day','Gündüz','#faf6f1','#fff','#ff6f61'],['night','Gece','#16131a','#221e27','#ff7a6c'],['auto','Otomatik','linear-gradient(90deg,#faf6f1 50%,#16131a 50%)','#ccc','#ff6f61']].map(([k,n,bg,c,a])=>`<button data-act="setv" data-k="theme" data-v="${k}" aria-pressed="${S.set.theme===k}"><span class="pv" style="background:${bg}"><i style="background:${c}"></i><i style="background:${a}"></i></span>${n}</button>`).join('')}</div></div>
  ${vkRow()}<div class="grp mt9">${ntRow()}${S.set.own?`<button class="sr2" data-act="own" data-k="fzac"><span class="ti t-co">${ic('abc')}</span><span class="tx"><b>Yazı boyutu</b><small>Bütün telefonlar için sen ayarlarsın</small></span>${ic('next')}</button>`:''}</div>
@@ -11000,7 +10995,7 @@ const hzOp=x=>{const c=hzCur();return!!hzD()[x.k]||!c||x.x<=c.x||x.ty==='t'&&x.u
  /* somebody who began further up has the first HZF steps there free */
  hzPro=x=>{if(x.x<HZF||!need('hazirlik'))return false;const d=hzD();return!(d.u0w0===.5&&d[x.k]!==.5&&hzNd(d)<HZF)};
 const hzT=(x,e=hzX())=>x.ty==='w'?`Yeni kelimeler ${x.i+1}`:x.ty==='d'?SN.t[x.q][0]:x.ty==='b'?`Büyük deneme${HZB[snK(e)].length>1?' '+(x.i+1):''}`:HZN[x.ty][1];
-const hzS=x=>{const U=hzU().us[x.u];return x.ty==='w'?`${x.w.length} kelime, her biri 3 alıştırma`:x.ty==='d'?x.r?`${x.r+1}. tur · ${snQs(hzX(),x.q).length>x.r*10?'yeni sorular':'pekiştirme'}`:SN.t[x.q][1]:x.ty==='c'?'Sınav dilinde cümleler, 6–10 soru':x.ty==='s'?'Bölümün cümlelerini sesli söyle':x.ty==='r'?'Bu bölümün kelimeleri ve geçmiş soru türleri':x.ty==='t'?`${U.t} · 20 soru, geçmek için %70`:x.ty==='k'?`${snMn(hzX())} soru · ${hzX().m[1]} dakika`:`${hzM()[0]} soru · ${hzM()[1]} dakika · ${hzX().id==='lgs'?4:5} şık`};
+const hzS=x=>{const U=hzU().us[x.u];return x.ty==='w'?`${x.w.length} kelime, her biri 4 alıştırma`:x.ty==='d'?x.r?`${x.r+1}. tur · ${snQs(hzX(),x.q).length>x.r*10?'yeni sorular':'pekiştirme'}`:SN.t[x.q][1]:x.ty==='c'?'Sınav dilinde cümleler, 6–10 soru':x.ty==='s'?'Bölümün cümlelerini sesli söyle':x.ty==='r'?'Bu bölümün kelimeleri ve geçmiş soru türleri':x.ty==='t'?`${U.t} · 20 soru, geçmek için %70`:x.ty==='k'?`${snMn(hzX())} soru · ${hzX().m[1]} dakika`:`${hzM()[0]} soru · ${hzM()[1]} dakika · ${hzX().id==='lgs'?4:5} şık`};
 /* ----- the page ----- */
 const hzOff=x=>[0,1,2,1,0,-1,-2,-1][x%8]*13,HZH=98,HZC6=['A1','A2','B1','B2','C1','C2'],HZT=['read','teach','wave','think','run','listen','star','heart'];
 const hzHd=()=>{const x=hzX(),yk=x.id==='yokdil';return `<div class="hzh"><div class="row pgh"><button class="ib sm" data-act="back" aria-label="Geri dön">${ic('back')}</button><h1 class="h1">${x.n} yolu</h1>${SN&&DN?`<button class="hzq" data-act="hzat">${ic('map')}${hzU().all.filter(y=>hzD()[y.k]).length}/${hzU().all.length}</button>`:''}</div>
@@ -11030,24 +11025,24 @@ function hzGo(id){const x=hzN(id),e=hzX();if(!x||!hzOp(x)||hzPro(x))return;if(!$
  if(x.ty==='s')return hzSay(x,U);if(x.ty==='k'){snMockGo();if(G)G.hz=x.k;return}if(x.ty==='b')return hzBig(x);
  if(x.ty==='w'){stopSpeak();const ids=x.w.map(snI).filter(i=>i!=null);G=snBase({ex:e.id,fk:snK(e),...o,ws:x.w,ids,j:x.i,phase:'hzk'});spPrefetch('w',ids);resPre();return go('ders')}
  const qs=x.ty==='d'?snPick(snQs(e,x.q),10).map(k=>snQ(k)):x.ty==='c'?hzSen(x):x.ty==='r'?hzMix(U,8,2,4):hzMix(U,14,1,6);if(qs.length)snRun(e,o,qs)}
-/* ----- words of a set as questions: v = 0 what it means, 1 which one it is, 2 its sentence ----- */
+/* ----- words of a set as questions: v = 0 what it means, 1 which one it is, 2 its sentence with choices, 3 its sentence to type in ----- */
 const hzGl=s=>s.toLowerCase().split(/[,;]/).map(z=>z.replace(/\(.*?\)/g,'').trim()).filter(Boolean);
 /* other words whose meaning has nothing in common */
 function hzDis(w,l,n){const m=hzGl(hzMn(w)),o=[];for(const v of shuffle(l.filter(v=>hzW(v)!==hzW(w)))){const g=hzGl(hzMn(v));if(g.some(z=>m.includes(z))||o.some(y=>hzGl(hzMn(y)).some(z=>g.includes(z))))continue;o.push(v);if(o.length===n)break}return o}
-function hzQ(w,v,l){const i=snI(w),en=hzW(w),tr=hzMn(w),fb=[en,tr];if(i!=null){if(v===2)return wsQ(i,rnd(2));const k=(v?['tr2en','listen']:['en2tr']).filter(k=>OKK[k](i)&&(k!=='listen'||canListen()));return makeQ(k.length?k[rnd(k.length)]:'en2tr',i)}
+function hzQ(w,v,l){const i=snI(w),en=hzW(w),tr=hzMn(w),fb=[en,tr];if(i!=null)return makeQ(OKK[WQS[v]](i)?WQS[v]:'tr2en',i);
  const d=hzDis(w,l,3),r=shuffle([w,...d]),a=r.indexOf(w),b={kind:'mc',a,fb,say:en,hw:en,why:`<b>${esc(en)}</b> = ${esc(tr)}`};
  if(!v)return{...b,ph:qWord(en),sub:'Türkçe anlamı hangisi?',o:r.map(hzMn)};if(v===1)return{...b,ph:`<p class="q-sent">${esc(tr)}</p>`,sub:'İngilizcesi hangisi?',o:r.map(hzW)};
- const[s,t]=hzEx(w),m=/^(.*?)\*([^*]+)\*(.*)$/.exec(s);if(!m)return hzQ(w,1,l);return{...b,ph:`<p class="q-sent">${esc(m[1])}<span class="blank">&nbsp;</span>${esc(m[3])}</p>`,sub:esc(t),o:r.map(y=>y===w?m[2]:hzW(y)),fb:[s.replace(/\*/g,''),t],say:s.replace(/\*/g,'')}}
-const hzId=q=>q.hw??q.i??q.wi??null;
+ const[s,t]=hzEx(w),m=/^(.*?)\*([^*]+)\*(.*)$/.exec(s);if(!m)return hzQ(w,1,l);if(v===3)return{kind:'fill',hw:en,s:m[1]+'___'+m[3],ans:[m[2]],tr:t,trt:t,right:s.replace(/\*/g,''),say:s.replace(/\*/g,''),fb:[s.replace(/\*/g,''),t],why:b.why};return{...b,ph:`<p class="q-sent">${esc(m[1])}<span class="blank">&nbsp;</span>${esc(m[3])}</p>`,trt:t,sub:'Boşluğa hangisi gelir?',o:r.map(y=>y===w?m[2]:hzW(y)),fb:[s.replace(/\*/g,''),t],say:s.replace(/\*/g,'')}}
+const hzId=qWid;
 /* the same word never twice in a row */
 function hzSep(q){for(let k=1;k<q.length;k++)if(hzId(q[k])!=null&&hzId(q[k])===hzId(q[k-1])){const x=q.findIndex((y,z)=>z>k&&hzId(y)!==hzId(q[k]));if(x>0)[q[k],q[x]]=[q[x],q[k]];else if(k>2)[q[k-1],q[k-2]]=[q[k-2],q[k-1]]}return q}
-/* first the five words with their sentences, then every one of them three times */
+/* first the five words with their sentences, then every one of them four times */
 function hzLearn(){return `<div class="ls hzk9">${lhead(5,G.ws.length)}<h2>Yeni kelimeler</h2><p class="muted">Oku, dinle, sonra alıştırmalara geç.</p>${hzWs(G.ws)}<div class="hzg"><button class="btn pri wide" data-act="hztest">${ic('play')}Alıştırmalara geç</button></div></div>`}
 function hzTest(){const g=G;if(!g||g.phase!=='hzk')return;stopSpeak();const l=hzU().us[hzN(g.hz).u].ws,own=g.ws.filter(w=>snI(w)==null);if(g.ids.length)startTest(1);else{g.phase='test';g.qs=[]}
- if(own.length){const q=g.qs,p=q.findIndex(y=>y.kind!=='pair'),h=p<0?q.length:p,f=v=>shuffle(own).map(w=>hzQ(w,v,l)),m=q.slice(h),z=m.filter(y=>y.kind==='sent'||y.wi!=null),y=m.filter(v=>!z.includes(v));g.qs=hzSep([...q.slice(0,h),...f(0),...y,...f(1),...shuffle([...z,...f(2)])])}
+ if(own.length){const h=g.qs.length&&g.qs[0].kind==='pair'?1:0;g.qs=[...g.qs.slice(0,h),...wsMix([...g.qs.slice(h),...own.flatMap(w=>[0,1,2,3].map(v=>hzQ(w,v,l)))])]}
  g.qi=0;g.q=g.qs[0];save();rerender();scGo(0)}
 /* n words of the part, those that sit least first, v ways each, and x questions of the kinds met so far */
-function hzMix(U,n,v,x){const e=hzX(),l=[...U.ws].sort((a,b)=>{const f=w=>{const i=snI(w);return i!=null?lst(i)===3?1:0:.5};return f(a)-f(b)||Math.random()-.5}).slice(0,n),q=[];for(let k=0;k<v;k++)q.push(...shuffle(l).map((w,j)=>hzQ(w,v>1?k?2:j%2:j%3,U.ws)));
+function hzMix(U,n,v,x){const e=hzX(),l=[...U.ws].sort((a,b)=>{const f=w=>{const i=snI(w);return i!=null?lst(i)===3?1:0:.5};return f(a)-f(b)||Math.random()-.5}).slice(0,n),q=[];for(let k=0;k<v;k++)q.push(...shuffle(l).map((w,j)=>hzQ(w,v>1?k?2+j%2:j%2:j%4,U.ws)));
  const ty=[...new Set(hzU().all.filter(y=>y.ty==='d'&&y.u<=U.u).map(y=>y.q))].filter(t=>!['cloze','parag','lmetin'].includes(t)),p=shuffle(ty).slice(0,x),ks=[];for(let r=0;ks.length<x&&r<9&&p.length;r++)for(const t of p){const a=snPick(snQs(e,t),r+1)[r];if(ks.length<x&&a!=null&&!ks.includes(a))ks.push(a)}
  return[...hzSep(q),...ks.map(k=>snQ(k))]}
 function hzSen(x){const f=hzK(),g=f==='lgs'?SN.c.lgs:[...(SN.c[f]||[]),...SN.c.osym],l=g[x.u%g.length][1],all=g.flatMap(y=>y[1]);
@@ -11234,7 +11229,6 @@ const ACT={
  bl:b=>{sfx('tap');if(pgTo('bk',L6.indexOf(b.dataset.v)))return;S.ui.bl=b.dataset.v;touch();save();refreshView()},rdplay:()=>rdPlay(),book:b=>openBook(b.dataset.b),bookdone:b=>{const id=b.dataset.b;if(CUR!=='kitap'||!bookDone(id))return;touch();save();startBk(id)},bkq:b=>startBk(b.dataset.b),bklk:()=>bkLkAdd(),wpadd:b=>{const i=+b.dataset.i;markList(i,1);save();toast('“Tekrar edeceğim” listesine eklendi');const x=b.querySelector('use');if(x)x.setAttribute('href','#i-check')},
  pt:b=>{S.ui.pt=b.dataset.v;touch();save();his('profil');refreshView()},
  aydef:()=>{if(S.set.own)ayReset()},ntall:()=>ntAll(),nt:b=>ntTog(b.dataset.k),nttest:()=>ntTest(),ntwr:()=>{S.set.ntf.w=0;ntKept()},ayk:b=>{MNO=+b.dataset.v;const e=$('#ayk9');if(e)e.outerHTML=pMonth()},ayw:b=>openWord(+b.dataset.i),tog:b=>{const k=b.dataset.k;S.set[k]=S.set[k]?0:1;touch();save();b.setAttribute('aria-checked',String(!!S.set[k]));if(k==='sfx'&&S.set.sfx)sfx('tap');if(k==='lgr'){if(S.set.lgr)lgNet();else lgQuit()}if(k==='lgi'){S.ui.lgi=1;save();lgNet()}},
- lq:b=>{const k=b.dataset.k,on=Object.values(S.set.lq).filter(Boolean).length;if(S.set.lq[k]&&on<=1){toast('En az bir soru türü açık kalmalı');return}S.set.lq[k]=S.set.lq[k]?0:1;touch();save();b.setAttribute('aria-checked',String(!!S.set.lq[k]))},
  setv:b=>{const k=b.dataset.k;let v=b.dataset.v;if(/^\d+$/.test(v))v=+v;S.set[k]=v;touch();save();if(k==='theme')applySet();if(k==='voice'){stopSpeak();loadPT();setTimeout(()=>speak('hello'),80)}refreshView()},
  lgp:b=>lgPerson(b.dataset.u),lgme:()=>{const e=$('#lgme');if(e)e.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})},avpick:()=>avPick(),avset:b=>{S.prof.av=+b.dataset.v;if(S.prof.img){S.prof.img='';touchPic()}touch();save();closeSheet();top();refreshView()},
  export:()=>exportData(),import:()=>{SH=null;sheet(`${shX()}<h2 style="font-size:calc(22px*var(--fz,1));font-weight:900">Yedekten yükle</h2><p class="muted">${hasPrg()?'Yedek metnini yapıştır. Mevcut ilerlemenin yerine geçer.':'Kopyaladığın yedek metnini yapıştır, kaldığın yerden devam et.'}</p>${PWA&&navigator.clipboard&&navigator.clipboard.readText?`<div class="btns"><button class="btn pri wide" data-act="imppaste">Yapıştır ve yükle</button></div>`:''}<textarea id="impT" aria-label="Yedek metni" placeholder="Yedek metni"></textarea><div class="btns"><button class="btn ${PWA?'soft':'pri'} wide" data-act="doimport">Yükle</button></div>`)},

@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v154`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v155`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -34,7 +34,7 @@
 - Ders kartı: kelime ve Türkçesi ortada, örnek cümle altta boşluklu (`.exz`); Türkçenin yeri baştan ayrılır (`.hd9`), açılınca hiçbir şey kaymaz; İngilizce tanım başta kapalı, Ayarlar > Ders ayarlarından açılır (`S.set.tn`).
 - Tilo araması: kimseyi tanımaz, ad / not / ilerleme gönderilmez; İngilizce dışındaki dile XP yok, İngilizce konuşulmasını ister; sorular açık uçlu, iki seçenekli soru çok nadir.
 - Geri kaydırma: ana ekrana eklenmiş iPhone uygulamasında geçmişe kayıt eklenmez (`HSO`), yoksa sağa çekince açılış resmi görünür; soldan geri hareketi uygulamanın kendisindedir (`EG`).
-- Kelime dersi: 5 kelime (`LES`), her kelime üç farklı alıştırma, en az biri cümle içinde (`startTest`). Cümle dersi 40, dil bilgisi 5 cümlelik parçalarla sayılır (`CHN`). Eski ilerleme `toV149` ile taşınır.
+- Kelime dersi: 5 kelime (`LES`), test 21 soru (`startTest`): bir eşleştirme, sonra her kelime karışık sırayla dört kez (`WQS`: İng→Tür, Tür→İng, şıklı boşluk, yazmalı boşluk `yaz`); aynı kelime art arda gelmez. Cümlenin Türkçesi “Türkçesini göster” ile açılır (`trBox`). Phrasal verb, pekiştirme ve sınav yolu kelimeleri de aynı dört yolla sorulur; Alıştırmalar ayrıdır. Cümle dersi 5 cümle. Cümle dersleri 40 kelime dersiyle, dil bilgisi 20 cümle dersiyle açılır (`CHN`). Eski ilerleme `toV149` ve `plMig` (`S.pv` 155) ile taşınır.
 - Sınav yolu (`#yol/lgs`, `ydt`, `yds`, `yokdil`; `HZE`, `rYol`, `hzU`): seviyelerden ayrı, aşağıdan yukarı zikzak. Bölüm = kelime, soru türü, cümle, konuşma, pekiştirme, bölüm testi (%70); üç bölümde bir kısa deneme; zirvede sınavın kendi uzunluğunda denemeler (`HZM`: LGS 10 soru 15 dakika, YDT 80/120, YDS ve YÖKDİL 80/180; `deneme.json`, yarıda kalırsa `tilotalk-den`). İlk 5 adım ücretsiz (`HZF`), sonrası Pro. Yolda can gitmez. Adım adları (`S.sn.hr`) değiştirilmez; 0,5 = seviye ölçümüyle atlandı. Yol boşken 10 soruluk ölçüm (`hzV`): 9–10 doğru yolun yarısını, 7–8 üçte birini, 5–6 ilk bölümü atlar; ücretsiz kullanıcıya atladığı yerden 5 adım açıktır. Üst satır sınav tarihine göre günlük adım sayısını söyler (`hzPl`, `S.ui.hzt`); zayıf konu kartı yoldaki adıma götürür (`hzWk`).
 - Sınavlar (`SNX`, `SNG`): 11 sınav, dört küme. e-YDS, Hazırlık ve PTE kelime ya da cümlelerini başka sınavdan alır (`w`, `s`). `sinav.json` soruları yalnız sona eklenir (`S.sn.q` sıraya bağlıdır).
 - İlk günler (`nuOn`, `NUT`, `S.ui.nu`): yalnız yeni kurulumda. İlk ders zorunlu, sonra oklu sekme turu; 5 ders bitene kadar (`NUL`) can, alev ve görevler gizli ve can gitmez; sonra üçü tanıtılır.
@@ -42,6 +42,7 @@
 - Hedef paneli (`rSnL`, `HDC`): seçili sınav `S.ui.snx`, hedef `S.ui.gl`. Tahmin (`hdPt`) yalnız sınavdaki soruların yarısından fazlasını karşılayan türlerde yeterli cevap varsa gösterilir; yoksa “?”. Resmî puan değildir.
 
 ## Durum
+- Yapıldı (önbellek v155; `main`deki `sw.js` `V` aynıysa yayındadır): kelime dersi yeni soru düzeni, cümle dersleri 20 yerine 5 cümle (kullanıcı isteği). Dil bilgisi eşiği 5’ten 20 cümle dersine çıktı (aynı 100 cümle). Kelime derslerinden dinleme, konuşma, harf dizme, resim ve üç hâl soruları kalktı; etkisi kalmayan “Test soru türleri” ayarı kaldırıldı. Cümle dersi hâlâ 20 XP, ders sayısı dört katı; lig ölçümü eski miktarla yapılmıştı. Tarayıcıda 320–430 px, gündüz ve gece, ilerleme taşıma ve sınav yolu denendi; gerçek telefonda denenmedi. Claude sayfası v154’te.
 - Claude sayfası 30 Aralık’ta v154’e güncellendi. Sayfa depodan dönüştürülerek yüklenir: `?v=`, PWA başlığı ve kuyruğu çıkar, mikrofon yerine `claude.use`; ses 3 (kelime) / 2 (`q`) / 4 (`tn`) dosya birleşik, `a/idx.json` ve `a/anl.json` buna göre; kitap sesi bölüm başına tek `ab/h-*.mp3`; `img/kk1` 10’lu, `img/kr1` 5’li `img/kp/`; `words6.json` içine `pv`. Tarayıcıda yalnız açılış ve veri yüklemesi denendi.
 - Yapıldı (önbellek v154; `main`deki `sw.js` `V` aynıysa yayındadır): kullanıcının seçtiği iki tasarım. Perde menüsü ve Hedef paneli; ders kartındaki “Sınav yolu” düğmesi kaldırıldı, ilk günler turu oku gösterir. Tarayıcıda 320–390 px, gündüz ve gece denendi; gerçek telefonda denenmedi.
 - Yapıldı (önbellek v153; `main`deki `sw.js` `V` aynıysa yayındadır): LGS ve YDT yolu, YÖKDİL alanlarına ikinci deneme, YDT denemesi ve “durum” soruları, üç LGS denemesi; Hazırlık atlama, e-YDS, PTE, Cambridge, TOEIC; seviye ölçümü, tarihe göre günlük adım, zayıf konudan yola geçiş. Düzeltildi: v151’den beri Sınavlar > Dersler > “Soruları çöz” açılmıyordu (`snStart`). 1.176 soru ekranı tarayıcıda gezildi. YDT soru dağılımı resmî kitapçıktan doğrulanmadı; 931 soruyu öğretmen okumadı; gerçek telefonda denenmedi.
