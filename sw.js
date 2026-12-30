@@ -1,6 +1,6 @@
 // TiloTalk: works offline after the first visit.
 // The page and its scripts are cached at install; sounds and pictures the first time they are used.
-const V = 'tilotalk-v148';
+const V = 'tilotalk-v151';
 const MEDIA = 'tilotalk-media-v2';
 const DATA = 'tilotalk-data';
 const NOTE = 'tilotalk-bildirim'; // what the page has planned to remind of
@@ -77,7 +77,7 @@ self.addEventListener('activate', e => {
    The phone wakes an installed app only now and then, so what would come within the next hours is shown right away. One at a time, never over an open app. */
 // an iPhone writes its own line "from TiloTalk" under the title: with the name on top the message below stays in one piece
 const APPLE = /iP(hone|ad|od)|Macintosh/.test(navigator.userAgent);
-const note = x => { const b = String(x.b || 'Bugünkü dersin hazır'), m = String(x.m || 'Kısa bir ders seni bekliyor.'); return self.registration.showNotification(APPLE ? 'TiloTalk' : b, { body: APPLE ? b + '\n' + m : m, icon: 'icons/tilo-192.png', badge: 'icons/tilo-rozet.png', tag: 'tilotalk-' + (x.k || 'ders'), lang: 'tr', data: { u: x.u } }); };
+const note = x => { const b = String(x.b || 'Bugünkü dersin hazır'), m = String(x.m || 'Kısa bir ders seni bekliyor.'); return self.registration.showNotification(APPLE ? 'TiloTalk' : b, { body: APPLE ? b + '\n' + m : m, icon: 'icons/tilo-192.png', badge: 'icons/tilo-rozet.png', tag: 'tilotalk-' + (x.k || 'ders') + (x.k === 'kelime' ? '-' + x.t : ''), lang: 'tr', data: { u: x.u, c: x.c }, ...(x.c ? { actions: [{ action: 'bil', title: 'Hatırladım' }, { action: 'unut', title: 'Hatırlamadım' }] } : {}) }); };
 const noteRead = () => caches.open(NOTE).then(c => c.match('nt.json')).then(r => (r ? r.json() : null)).catch(() => null);
 const noteDue = async now => {
   const d = await noteRead();
@@ -101,8 +101,20 @@ self.addEventListener('push', e => e.waitUntil((async () => {
   if (!APPLE && w.some(c => c.visibilityState === 'visible')) return;
   await note(x);
 })()));
+// a button under a word: the answer waits in the store (ntc.json) until the page counts it (ntDrain); who has forgotten the word sees its meaning. One after the other, so none gets lost
+let ANS = Promise.resolve();
+const answer = (i, ok) => ANS = ANS.then(async () => {
+  const c = await caches.open(NOTE), r = await c.match('ntc.json'), l = r ? await r.json() : [];
+  await c.put('ntc.json', new Response(JSON.stringify([...l, [i, ok]].slice(-60)), { headers: { 'content-type': 'application/json' } }));
+  for (const w of await self.clients.matchAll({ type: 'window', includeUncontrolled: true })) w.postMessage({ tilo: 'cevap' });
+}).catch(() => {});
 self.addEventListener('notificationclick', e => {
   e.notification.close();
+  const d = e.notification.data || {}, k = /^hat\/k\/(\d+)$/.exec(String(d.u || ''));
+  if (k && (e.action === 'bil' || e.action === 'unut')) {
+    e.waitUntil(Promise.all([answer(+k[1], e.action === 'bil' ? 1 : 0), e.action === 'unut' && d.c ? note({ k: 'cevap', b: d.c, m: 'Bu kelimeyi yeniden soracağım.', u: d.u }) : 0]));
+    return;
+  }
   const u = String((e.notification.data || {}).u || 'home').replace(/[^\w/-]/g, '');
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(ws => {
     const w = ws.find(x => x.url.startsWith(self.registration.scope));
