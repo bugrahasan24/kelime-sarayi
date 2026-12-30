@@ -269,7 +269,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
   function award() {
     if (R.awarded) return; R.awarded = true;
     R.xr = null; R.solo = R.players.length < 2;
-    if (!R.solo) try { R.xr = KS.onl.fin(R.score); } catch (e) {}
+    if (!R.solo) try { R.xr = KS.onl.fin(R.score, R.room && R.room.mode === 'duel'); } catch (e) {}
   }
   // Yarış nasıl bitti? fin: sonuç kesin, gone: düelloda rakip bitirmeden çıktı, won, tie, n ve t: sonucun XP'si ve adı
   function outcome(r) {
@@ -288,7 +288,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
     const o = outcome(r);
     if (!o.fin || !r.xr || r.settled) return o;
     r.settled = true; let g = 0;
-    try { if (o.won) KS.stat('win'); g = KS.onl.bonus(r.xr, o.n, o.t); } catch (e) {}
+    try { if (o.won) { KS.stat(r.room && r.room.mode === 'duel' ? 'dw' : 'rw'); KS.stat('win'); } g = KS.onl.bonus(r.xr, o.n, o.t); } catch (e) {}
     if (late === r) { unsub(r); late = null; KS.news('Yarış bitti', o.n ? o.t + (g ? ` · +${g} XP` : '') : 'Bu kez geçemedin', o.won ? 'trophy' : 'wave', 'yaris'); }
     return o;
   }
@@ -873,13 +873,13 @@ ${all || R.solo ? xpCard() : ''}
   function paintBoard() { const el = document.getElementById('lsb'); if (el) el.innerHTML = vs(); }
 
   // Oyun, galibiyet ve kazanma oranı: iki yarış sayfasının üstünde.
-  const stat = () => KS.onc ? KS.onc() : '';
+  const stat = k => KS.onc ? KS.onc(k) : '';
   const joinRow = () => `<button class="card row onk" data-act="livejoin"><span class="ti t-ok">${KS.ic('link')}</span><span class="grow"><b>Oda kodun var mı?</b><small>Kodu ya da bağlantıyı gir, odaya katıl</small></span>${KS.ic('next')}</button>`;
 
   function renderDuel() {
     const { ic, esc } = KS;
     const hd = t => `<div class="row" style="margin:2px 0 12px;flex-wrap:nowrap"><button class="ib sm" data-act="${M ? 'dlcancel' : 'go'}" data-h="oyunlar/cevrimici" aria-label="Geri">${ic('back')}</button><h1 class="h1" style="margin:0">${t}</h1></div>`;
-    if (!me()) return `${hd('Rakip bul')}${stat()}<div class="card onq" style="text-align:center">${KS.mas('cheer', '')}<h2 style="font-size:calc(21px*var(--fz,1));font-weight:900;margin-top:6px">Bire bir yarış</h2>
+    if (!me()) return `${hd('Rakip bul')}${stat('d')}<div class="card onq" style="text-align:center">${KS.mas('cheer', '')}<h2 style="font-size:calc(21px*var(--fz,1));font-weight:900;margin-top:6px">Bire bir yarış</h2>
 <p class="muted" style="margin:6px 0 14px">Seninle aynı seviyedeki biriyle eşleşmek için önce giriş yap.</p>
 <div class="btns"><button class="btn pri wide" data-act="fbopen">${ic('user')}Giriş yap ya da hesap aç</button></div></div>`;
     if (M) {
@@ -900,7 +900,7 @@ ${all || R.solo ? xpCard() : ''}
     }
     if (R && R.room) return null; // oyun ve sonuç: ortak görünüm
     const cl = DL || KS.curLevel();
-    return `${hd('Rakip bul')}${stat()}<div class="card onq" style="text-align:center">${KS.mas('cheer', '')}<h2 style="font-size:calc(21px*var(--fz,1));font-weight:900;margin-top:6px">Bire bir yarış</h2>
+    return `${hd('Rakip bul')}${stat('d')}<div class="card onq" style="text-align:center">${KS.mas('cheer', '')}<h2 style="font-size:calc(21px*var(--fz,1));font-weight:900;margin-top:6px">Bire bir yarış</h2>
 <p class="muted" style="margin:6px 0 4px">Çevrimiçi biriyle eşleş. Rakibin seninle aynı seviyede olur; ikiniz de aynı ${DN} şıklı soruyu çözersiniz: kelime, cümle ve dil bilgisi karışık. Her soru için ${DQT / 1000} saniyen var.</p>
 <p class="muted" style="font-size:calc(13.5px*var(--fz,1));font-weight:800;margin:12px 0 8px">Seviye</p>
 <div class="chips" style="justify-content:center;margin:0">${KS.L6.map(l => `<button class="chip" data-act="dllvl" data-v="${l}" aria-pressed="${l === cl}">${l}</button>`).join('')}</div>

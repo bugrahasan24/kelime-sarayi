@@ -938,7 +938,7 @@ html.imm main{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:c
 .wr .tx:first-child{padding-left:4px}
 /* messages never cover Tilo on result screens */
 .tsay{width:max-content}
-.nw9{position:fixed;z-index:81;top:calc(24px + env(safe-area-inset-top));left:50%;width:min(352px,calc(100*var(--vw) - 28px));min-height:64px;box-sizing:border-box;padding:10px 24px 10px 94px;display:flex;align-items:center;border-radius:32px;color:var(--ink);background:linear-gradient(100deg,rgb(var(--c)/.34),rgb(var(--c)/0) 62%),var(--card);box-shadow:0 16px 36px -12px rgb(20 18 50/.42),inset 0 0 0 1.5px rgb(255 255 255/.5);transform:translate(-50%,-150px);opacity:0;transition:transform .5s cubic-bezier(.2,1.15,.35,1),opacity .25s;cursor:pointer}
+.nw9{position:fixed;z-index:81;top:calc(24px + env(safe-area-inset-top));left:50%;width:min(352px,calc(100*var(--vw) - 28px));min-height:64px;box-sizing:border-box;padding:10px 24px 10px 94px;display:flex;align-items:center;border-radius:32px;color:var(--ink);background:linear-gradient(100deg,rgb(var(--c)/.34),rgb(var(--c)/0) 62%),var(--card);box-shadow:0 16px 36px -12px rgb(20 18 50/.42),inset 0 0 0 1.5px rgb(255 255 255/.5);transform:translate(-50%,-150px);opacity:0;transition:transform .5s cubic-bezier(.2,1.15,.35,1),opacity .25s;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
 .nw9.on{transform:translate(-50%,0);opacity:1}.nw9 img{position:absolute;left:6px;top:-19px;width:80px;height:80px;object-fit:contain;filter:drop-shadow(0 4px 5px rgb(60 30 20/.25))}
 .nw9 b{display:block;font-size:calc(16px*var(--fz,1));font-weight:900;line-height:1.2;letter-spacing:-.1px}.nw9 small{display:block;margin-top:2px;font-size:calc(13.5px*var(--fz,1));font-weight:700;line-height:1.3;color:var(--mut)}
 .top>*{transition:opacity .25s}html.nwon .top>*{opacity:0}html[data-theme=night] .nw9{box-shadow:0 16px 36px -12px rgb(0 0 0/.7),inset 0 0 0 1.5px rgb(255 255 255/.1)}@media(prefers-reduced-motion:reduce){.nw9{transition:none}}
@@ -1989,6 +1989,9 @@ html.prf .top{display:none}html.prf main{padding-top:0}
 .brd9 svg{position:absolute;left:5px;top:22.500px;display:block;width:var(--d);height:calc(var(--d)*.192);overflow:visible}.brd9 .a1,.brd9 .a2{paint-order:stroke;stroke:var(--bg);stroke-width:110px;stroke-linejoin:round}.brd9 .a1{fill:#f27a68}.brd9 .a2{fill:var(--ink)}
 .tp.fl{right:calc(var(--e) + 58px);width:70px;gap:4px}
 .tp.fl .fw{width:24px;display:grid;justify-items:center}
+.sdp9{position:absolute;right:var(--e);top:0;height:46px;display:flex;align-items:center;gap:9px;color:var(--ink);line-height:1}.sdp9:active{transform:scale(.96)}.sdp9 span{display:block;text-align:center}.sdp9 span b{display:block;font-size:calc(26px*var(--fz,1));font-weight:900;letter-spacing:-.6px;font-variant-numeric:tabular-nums;color:#5a3fc0}.sdp9 span:last-child b{color:#cf4030}.sdp9 small{display:block;margin-top:2px;font-size:calc(12.5px*var(--fz,1));font-weight:900}.sdp9>i{width:2px;height:32px;border-radius:2px;background:var(--line2)}.sdp9 em{display:flex;align-items:center;gap:5px;font-style:normal;font-weight:900;font-size:calc(14px*var(--fz,1));color:#5a3fc0}.sdp9 em .i{width:17px;height:17px}:root[data-theme=night] .sdp9 :is(span b,em){color:#b9a6ff}:root[data-theme=night] .sdp9 span:last-child b{color:#ff8d7d}
+.sdr9{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 9px;padding:12px 15px;border-radius:17px;background:var(--card);box-shadow:inset 0 0 0 2px var(--line);text-align:left}.sdr9 b{display:block;font-weight:900;font-size:calc(16px*var(--fz,1))}.sdr9 small{display:block;color:var(--mut);font-weight:700;font-size:calc(13.5px*var(--fz,1));margin-top:2px}.sdr9 .i{width:22px;height:22px;color:var(--co);opacity:0}.sdr9[aria-pressed=true]{box-shadow:inset 0 0 0 2.500px var(--co)}.sdr9[aria-pressed=true] .i{opacity:1}
+.sdi9{display:flex;gap:9px;margin:7px 0 10px}.sdi9 input{flex:1 1 0;min-width:0;height:48px;padding:0 12px;border-radius:15px;background:var(--card);box-shadow:inset 0 0 0 2px var(--line);font:inherit;font-weight:800;color:var(--ink);border:0;-webkit-appearance:none}.sdi9 input+input{flex-grow:.6}
 .tp.hp{right:var(--e);width:40px;gap:4px;justify-content:flex-end}.tp.hp b{min-width:9px;text-align:right}
 .tp.hp.inf{right:calc(var(--e) - 4px)}.tp.hp.inf .hrt{width:37px;height:34px}
 @media(max-width:380px){.top-in{--l:64px;--d:74px;--e:11px}.tp.lv{left:calc(var(--e) + var(--a) + 8px)}.tp.fl{right:calc(var(--e) + 52px);width:66px}}
@@ -2598,12 +2601,11 @@ button.slot{border:0;border-bottom:3px solid var(--co);color:var(--ink);font-fam
 .ivk dl{margin:0;width:100%;display:grid;gap:8px}.ivk dl div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-radius:16px;background:var(--card2)}.ivk dt{font-size:calc(14px*var(--fz,1));font-weight:800;color:var(--mut);flex:none}.ivk dd{margin:0;font-size:calc(20px*var(--fz,1));font-weight:900;text-align:right;overflow-wrap:anywhere}.ivk dd i{font-style:normal;color:var(--dim)}
 .ivq{display:flex;gap:10px}.ivq .btn{flex:1}
 .i3d{margin:0;width:100%;max-width:360px;display:grid;gap:7px}.i3d div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 15px;border-radius:14px;background:var(--card2)}.i3d dt{font-size:calc(13.5px*var(--cfz,1)*var(--fz,1));font-weight:800;color:var(--mut);flex:none}.i3d dd{margin:0;font-size:calc(19px*var(--cfz,1)*var(--fz,1));font-weight:900;text-align:right;overflow-wrap:anywhere}.i3d dd i{font-style:normal;color:var(--dim)}.sc .i3d{margin-top:14px}
-/* Alıştırmalar: one screen without scrolling. The card on top takes the height that is left (--axh, axFit), below it the races and two rows of exercises that slide sideways */
-.ax9{display:flex;flex-direction:column;gap:10px;height:var(--axh,auto);min-height:430px}.ax9 .gmh{margin:0 2px;gap:10px}.ax9 .gmh .h1{font-size:calc(25px*var(--fz,1))}.ax9 .gml{width:44px;height:44px}.ax9 .gml .crest{width:38px;height:38px}.ax9 .gmx{width:37px;height:37px}
-.axt9{display:flex;align-items:center;gap:8px}.axt9 .btn{white-space:nowrap;flex:none}.axs9{flex:1;min-width:0;display:flex;gap:3px;padding:3px;border-radius:15px;background:var(--line)}.axs9 button{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:2px 6px;border-radius:12px;font-size:calc(14px*var(--fz,1));font-weight:900;color:var(--mut);white-space:nowrap}.axs9 [aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:var(--sh1)}.axs9 em{font-style:normal;font-size:calc(11.5px*var(--fz,1));line-height:1;padding:4px 6px;border-radius:9px;background:var(--co);color:#fff}
-.axp9{flex:1 1 0;min-height:0;display:flex;flex-direction:column}.axp9>.gday{flex:1;min-height:0;margin:0}.axp9>.gday .vgp{flex:1 1 0;height:auto;min-height:0}.axp9>.gday .vgp :is(img,svg){height:100%;width:auto;max-height:190px;object-fit:contain}
+/* Alıştırmalar: the cards on top have a fixed height, the exercises lie two by two below them, the page goes down */
+.ax9{display:flex;flex-direction:column;gap:12px}.ax9 .gmh{margin:0 2px;gap:10px;min-height:44px}.ax9 .gmh .h1{font-size:calc(25px*var(--fz,1))}.ax9 .gmh .btn{flex:none;white-space:nowrap}
+.axp9{height:clamp(238px,calc(var(--ah,100vh)*.36),310px);display:flex;flex-direction:column}.axp9>.gday{flex:1;min-height:0;margin:0}.axp9>.gday .vgp{flex:1 1 0;height:auto;min-height:0}.axp9>.gday .vgp :is(img,svg){height:100%;width:auto;max-height:190px;object-fit:contain}
 .axe9{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px 22px;border-radius:26px;background:var(--card);box-shadow:var(--sh1);text-align:center;width:100%}.axe9 b{font-size:calc(20px*var(--fz,1));font-weight:900}.axe9 p{margin:0;font-weight:700;color:var(--mut);line-height:1.35}.axe9 .mas,.axe9 svg:not(.i),.axe9 img{max-height:90px;width:auto}
-.tkc9{flex:1;min-height:0;display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -16px;padding:2px 16px 6px;scroll-padding:0 16px;touch-action:pan-x pan-y}.tkc9::-webkit-scrollbar,.axg9::-webkit-scrollbar{display:none}
+.tkc9{flex:1;min-height:0;display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -16px;padding:2px 16px 6px;scroll-padding:0 16px;touch-action:pan-x pan-y}.tkc9::-webkit-scrollbar{display:none}
 .tkk9{position:relative;flex:0 0 calc(100% - 26px);box-sizing:border-box;scroll-snap-align:start;min-height:0;padding:12px 16px;border-radius:26px;background:var(--card);box-shadow:var(--sh1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;cursor:pointer;overflow:hidden}.tkk9>*{flex:none}
 .tkk9 .dyt{font-size:calc(12px*var(--fz,1));font-weight:800;color:var(--mut);background:var(--card2);padding:4px 10px;border-radius:10px}.tkk9 .lvb{position:absolute;top:12px;left:12px;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px}.tkk9 p{margin:0}.tkk9 .emo{font-size:calc(42px*var(--fz,1));line-height:1;white-space:nowrap}.tkk9.np9{padding-top:44px}
 .tkk9 .kr9.kc{flex:1 1 0;height:auto;width:auto;min-height:0;max-height:min(150px,22vh);margin:0 auto 2px;font-size:44px}
@@ -2611,17 +2613,17 @@ button.slot{border:0;border-bottom:3px solid var(--co);color:var(--ink);font-fam
 .tkk9 .ex{font-size:calc(15px*var(--cfz,1)*var(--fz,1));font-weight:700;line-height:1.3;color:var(--mut)}.tkk9 .ex b{color:var(--ink)}.tkk9 .ext{font-size:calc(13.5px*var(--cfz,1)*var(--fz,1));font-weight:800;color:var(--co);line-height:1.3}.tkk9:not(.on) :is(.tr,.ext),.tkk9.on .ex:not(:only-child){visibility:hidden}.tkk9 .exb{display:grid;align-items:start}.tkk9 .exb>*{grid-area:1/1}.tkk9.np9 .kr9{display:none}
 .tkk9 .hint{font-size:calc(13px*var(--fz,1));font-weight:800;color:var(--dim)}.tkk9.on .hint{visibility:hidden}.tkb9{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:5px}
 .tkk9 .i3d{gap:4px;max-width:270px}.tkk9 .i3d div{padding:3px 12px}.tkk9 .i3d dd{font-size:calc(16px*var(--cfz,1)*var(--fz,1))}
-.axo9{display:grid;grid-template-columns:1fr 1fr;gap:10px}.axo9 button{position:relative;display:flex;align-items:center;gap:10px;min-width:0;min-height:56px;padding:6px 12px;border-radius:18px;text-align:left;color:#fff;box-shadow:var(--sh1);background:linear-gradient(170deg,#94405f,#852c4a);transition:transform .1s}.axo9 button+button{background:linear-gradient(170deg,#2f6f60,#1d5a4b)}.axo9 button:active,.axg9 button:active{transform:scale(.97)}.axo9 .i{width:23px;height:23px;flex:none}.axo9 span{min-width:0;line-height:1.2}.axo9 b{display:block;font-size:calc(15px*var(--fz,1));font-weight:900}.axo9 small{font-size:calc(12px*var(--fz,1));font-weight:700;color:rgb(255 255 255/.9)}.axo9 .prt{display:inline-block;margin-top:2px}
-.axg9{display:grid;grid-auto-flow:column;grid-template-rows:1fr 1fr;grid-auto-columns:max(104px,calc((100% - 48px)/3.25));gap:8px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -16px;padding:2px 16px 4px;scroll-padding:0 16px;scroll-snap-type:x proximity;touch-action:pan-x pan-y}
-.axg9 button{scroll-snap-align:start;position:relative;display:flex;flex-direction:column;align-items:center;height:84px;border-radius:18px;overflow:hidden;color:#fff;box-shadow:var(--sh1);transition:transform .1s}.axg9 .vgp{flex:1 1 0;min-height:0;height:auto;padding:6px 6px 0;box-sizing:border-box}.axg9 .kpk{overflow:visible}.axg9 b{flex:none;position:relative;z-index:1;padding:1px 2px 7px;font-size:calc(12px*min(var(--fz,1),1.15));font-weight:900;letter-spacing:-.1px;white-space:nowrap;text-shadow:0 1px 3px rgb(0 0 0/.55)}
-.axg9 .kb-dinle{background:#33586f}.axg9 .kb-soyle{background:#5d4468}.axg9 .vgp:has(.gki){position:absolute;inset:0 0 14px;height:auto;width:auto;padding:0;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}.axg9 :is(.kb-dinle,.kb-soyle) b{margin-top:auto}.axg9 .gki{animation:axi 3s ease-in-out infinite}@keyframes axi{0%,100%{transform:scale(1.02) rotate(0)}30%{transform:scale(1.09) rotate(-2deg)}65%{transform:scale(1.05) rotate(2deg)}}
-.axg9 .kb-anlamsec::after{content:'';position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgb(16 32 33/.75) 60%);pointer-events:none}.axg9 .lk .vgp{opacity:.5}.axg9 .prt{position:absolute;right:5px;top:5px;z-index:1}
+.axg9{display:grid;grid-template-columns:1fr 1fr;gap:12px}.axg9 button{position:relative;isolation:isolate;display:flex;flex-direction:column;min-width:0;overflow:hidden;border-radius:22px;color:#fff;text-align:left;box-shadow:var(--sh1);transition:transform .1s}.axg9 button:active{transform:scale(.97)}
+.axg9 span:not(.vgp):not(.prt){position:relative;z-index:1;display:block;padding:4px 12px 11px;margin-top:auto;text-shadow:0 1px 3px rgb(0 0 0/.5)}.axg9 b{display:block;font-size:calc(16px*var(--fz,1));font-weight:900;line-height:1.2;letter-spacing:-.1px}.axg9 small{display:block;margin-top:2px;font-size:calc(12.5px*var(--fz,1));font-weight:700;line-height:1.25;color:rgb(255 255 255/.94)}
+.axg9 button{min-height:134px}.axg9 .vgp{flex:none;height:72px;padding:9px 8px 0;box-sizing:border-box}.axg9 .kpk{overflow:visible}
+.kb-duel{background:radial-gradient(circle at 50% 38%,rgb(255 255 255/.13),transparent 62%),linear-gradient(168deg,#9a4a66,#6e2c45)}.kb-canli{background:radial-gradient(circle at 50% 38%,rgb(255 255 255/.13),transparent 62%),linear-gradient(168deg,#3c7a69,#1f5546)}
+.axg9 .kb-dinle{background:#33586f}.axg9 .kb-soyle{background:#5d4468}.axg9 .vgp:has(.gki){position:absolute;inset:0 0 26px;height:auto;width:auto;padding:0;-webkit-mask:linear-gradient(#000 58%,transparent);mask:linear-gradient(#000 58%,transparent)}.axg9 .gki{animation:axi 3s ease-in-out infinite}@keyframes axi{0%,100%{transform:scale(1.02) rotate(0)}30%{transform:scale(1.09) rotate(-2deg)}65%{transform:scale(1.05) rotate(2deg)}}
+.axg9 .kb-anlamsec::after{content:'';position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgb(16 32 33/.86) 55%);pointer-events:none}.axg9 .lk .vgp{opacity:.5}.axg9 .prt{position:absolute;right:8px;top:8px;z-index:1}
 html.axl main{padding-bottom:calc(var(--dks) + 12px)}
-@media(max-height:700px){.ax9{gap:7px;min-height:400px}.ax9 .gmh .h1{font-size:calc(22px*var(--fz,1))}.ax9 .gml{width:38px;height:38px}.ax9 .gml .crest{width:33px;height:33px}.ax9 .gmx{width:32px;height:32px}.axs9 button{min-height:32px;font-size:calc(13px*var(--fz,1))}.axo9 button{min-height:46px;padding:4px 11px}.axg9 button{height:68px}.axg9 b{padding-bottom:4px;font-size:11.5px}.tkk9{padding:9px 14px}.tkk9 b.en{font-size:calc(32px*var(--cfz,1)*var(--fz,1))}.tkk9 .kr9.kc{max-height:90px}.tkb9{margin-top:3px}}
-@media(max-height:600px){.ax9{min-height:360px}.axg9{grid-template-rows:1fr}.axo9 button{min-height:42px}.tkk9.np9{padding-top:36px}}
-@media(max-width:350px){.axt9 .btn{font-size:0;gap:0;padding:0 14px}.axo9 button{gap:7px;padding:4px 9px}.axo9 b{font-size:calc(13.5px*var(--fz,1));white-space:nowrap}.axo9 small{font-size:11px}.axs9 button{font-size:13px}}
+@media(max-height:700px){.axp9{height:238px}.tkk9{padding:9px 14px}.tkk9 b.en{font-size:calc(32px*var(--cfz,1)*var(--fz,1))}.tkk9 .kr9.kc{max-height:90px}.tkb9{margin-top:3px}}
+@media(max-width:350px){.axg9{gap:9px}.axg9 b{font-size:calc(14.5px*var(--fz,1))}.axg9 small{font-size:calc(11.5px*var(--fz,1))}.axg9 span:not(.vgp):not(.prt){padding:4px 9px 9px}}
 @media(prefers-reduced-motion:reduce){.axg9 .gki{animation:none}}
-.onc+.onq{margin-top:12px}
+.onc+.onq{margin-top:12px}.gqs{flex:none;width:112px;margin:0}
 .gday.ynb9 .vgp img,.gday.ynb9 .vgp svg{height:150px;width:auto}
 /* the talk after a call: a tap shows the Turkish of a line; green = said well */
 .arhn{margin:2px 2px 8px;font-size:calc(14px*var(--fz,1));font-weight:700;color:var(--mut);text-align:left}.ar9 button.bub{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}.ar9 .bub .en{display:block}.ar9 .bub .trl:not([hidden]){display:block;margin-top:6px;padding-top:6px;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);font-weight:700}
@@ -2646,7 +2648,7 @@ html.axl main{padding-bottom:calc(var(--dks) + 12px)}
 .gbt .btn{min-height:54px;opacity:1}.gb2{display:flex;gap:10px}.gb2 .btn{flex:1;min-width:0;padding:0 8px;color:#fff;border-color:transparent}
 .gb2 .gbh{background:#3b8577;box-shadow:0 3px 0 #296357}.gb2 .gbk{background:#5f69b0;box-shadow:0 3px 0 #454e8c}
 /* the Turkish of a gap sentence: hidden until it is asked for, in a place that is kept free */
-.trs9{display:grid;justify-items:center;align-items:center;margin-top:10px}.trs9>*{grid-area:1/1}.trs9 .q-sub{margin:0;visibility:hidden}.trs9.on .q-sub{visibility:visible}.trs9.on .chip{visibility:hidden}
+.trs9{display:grid;justify-items:center;align-items:center;margin-top:10px}.trs9>*{grid-area:1/1}.trs9 p{margin:0;visibility:hidden}.trs9.on p{visibility:visible}.sc .trs9{margin-top:8px}.sc .trs9 .chip{min-height:36px;font-size:calc(13.5px*var(--fz,1))}.trs9.on .chip{visibility:hidden}
 
 /* ================= v108: the flame takes its next colour (05c_flame.js) =================
    0 – .55 s the old flame, – 1.35 it flares up and climbs, – 2.15 it spins, 2.15 the burst, – 2.9 the new flame lands */
@@ -2727,17 +2729,17 @@ html.axl main{padding-bottom:calc(var(--dks) + 12px)}
 .hzh{position:sticky;top:calc(var(--tb) + env(safe-area-inset-top));z-index:6;margin:0 -16px;padding:9px 16px 10px;background:var(--bg)}
 .hzh .pgh{margin-bottom:8px}.hzq{flex:none;display:flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:13px;background:var(--card);box-shadow:var(--sh1);font-weight:900;font-size:calc(14.5px*var(--fz,1));color:var(--ink)}.hzq .i{width:17px;height:17px;color:var(--co)}
 .hzf{display:flex;gap:8px;margin-top:8px}.hzf button{flex:1;height:36px;border-radius:12px;background:var(--card);box-shadow:var(--sh1);font-weight:800;font-size:calc(14px*var(--fz,1));color:var(--mut)}.hzf button[aria-pressed=true]{background:var(--co);color:#fff}
-/* the exam path fills one card, like the lesson card; it scrolls inside. One long garden (img/hz-kampus.webp) repeats upwards, the way stays in its middle */
+/* the exam path fills one card, like the lesson card; it scrolls inside. One long garden (img/hz-patika.webp) with the stone way painted in it repeats upwards; twelve places (HYX) lie on it, one is --sl high. It is always day here, whatever the theme */
 .hy main{padding-top:0;padding-bottom:0}.hy,.hy body{overflow:hidden;overscroll-behavior:none}.hy #scr{overflow:hidden!important}
 .hyc{position:relative;height:calc(100dvh - var(--tb) - env(safe-area-inset-top) - var(--dks) - 27px);margin:10px -6px 0;border-radius:30px;overflow:hidden;background:#a9c065;isolation:isolate}.hy.cvd .hyc{height:calc(100dvh - var(--tb) - env(safe-area-inset-top) - var(--dks) - 47px)}
-.hyw{position:absolute;inset:0;overflow:hidden auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}.hyw::-webkit-scrollbar{display:none}
-.hyp{position:relative;display:flex;flex-direction:column-reverse;min-height:100%;padding:0 0 26px;background:url(img/hz-kampus.webp) center bottom/100% auto repeat-y}
-.hyc::after{content:"";position:absolute;inset:0;z-index:-1}:root[data-theme=night] .hyp{background-color:#6b79a8;background-blend-mode:multiply}
+.hyw{position:absolute;inset:0;overflow:hidden auto;overscroll-behavior:none;scrollbar-width:none;container-type:inline-size}.hyw::-webkit-scrollbar{display:none}
+.hyp{--sl:calc(100cqw*2716/760/12);position:relative;overflow:clip;display:flex;flex-direction:column-reverse;min-height:100%;background:#b8c66f url(img/hz-patika.webp) center bottom/100% auto repeat-y}.hy0{flex:none;height:var(--sl);display:grid;place-items:center}
+.hyc::after{content:"";position:absolute;inset:0;z-index:-1}
 .hyh{position:absolute;z-index:6;top:12px;left:12px;right:12px;display:flex;align-items:center;gap:11px;min-height:54px;padding:7px 15px 7px 8px;border-radius:19px;background:rgb(255 252 244/.95);color:#46331f;text-align:left;box-shadow:0 3px 0 rgb(92 66 34/.28),0 10px 22px -10px rgb(40 50 10/.6)}.hyh>i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:color-mix(in srgb,var(--uc) 86%,#1b1030);color:#fff;font-style:normal;font-weight:900;font-size:calc(18px*var(--fz,1))}.hyh>span{flex:1;min-width:0}.hyh b,.hyh small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hyh b{font-size:calc(16.5px*var(--fz,1));font-weight:900;line-height:1.2}.hyh small{font-size:calc(13.5px*var(--fz,1));font-weight:800;color:#7b6547}.hyh>em{flex:none;font-style:normal;font-weight:900;font-size:calc(14.5px*var(--fz,1));color:#7b6547}
 :root[data-theme=night] .hyh{background:rgb(38 35 52/.95);color:#fff}:root[data-theme=night] :is(.hyh small,.hyh>em){color:#c5bfd6}
-.hzu{position:relative;width:100%}.hyl{position:relative;width:240px;margin:0 auto}.hyl>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.hyl path{fill:none;stroke-linecap:round}.hyl .p1{stroke:#8f7a4c;stroke-width:27}.hyl .p2{stroke:#efe2c3;stroke-width:21}.hyl .p3{stroke:#f6ad22;stroke-width:12}:root[data-theme=night] .hyl .p1{stroke:#2c2b3e}:root[data-theme=night] .hyl .p2{stroke:#8d88a6}
-.hys{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:max-content;max-width:min(214px,calc(56*var(--vw)));padding:7px 15px 8px;border-radius:14px;background:linear-gradient(180deg,#b97f45,#9c6532);border:2.500px solid #5f3a19;color:#fff;text-align:center;box-shadow:0 4px 0 #5f3a19,0 9px 12px -4px rgb(40 40 10/.5)}.hys small{display:block;font-weight:900;font-size:calc(12.5px*var(--fz,1));color:#ffe7bd}.hys b{display:block;font-weight:900;font-size:calc(15.5px*var(--fz,1));line-height:1.2}
-.hzn{position:absolute;width:96px;height:69px;margin:0 0 -34px -48px;background:center/100% 100% no-repeat;transition:transform .1s}.hzn>.g{position:absolute;left:50%;top:-14px;width:58px;height:58px;margin-left:-29px;background:center/contain no-repeat;pointer-events:none}.hzn:active{transform:translateY(3px) scale(.98)}
+.hzu{position:relative;width:100%}.hyl{position:relative}.hyl>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.hyl path{fill:none;stroke-linecap:round}.hyl .p3{stroke:#ffb521;stroke-width:46;opacity:.62;mix-blend-mode:multiply}
+.hys{position:absolute;left:50%;bottom:calc(var(--sl)/2);transform:translate(-50%,50%);width:max-content;max-width:min(214px,calc(56*var(--vw)));padding:7px 15px 8px;border-radius:14px;background:linear-gradient(180deg,#b97f45,#9c6532);border:2.500px solid #5f3a19;color:#fff;text-align:center;box-shadow:0 4px 0 #5f3a19,0 9px 12px -4px rgb(40 40 10/.5)}.hys small{display:block;font-weight:900;font-size:calc(12.5px*var(--fz,1));color:#ffe7bd}.hys b{display:block;font-weight:900;font-size:calc(15.5px*var(--fz,1));line-height:1.2}
+.hzn{position:absolute;width:96px;height:69px;margin:0 0 -34px -48px;z-index:1;background:center/100% 100% no-repeat;transition:transform .1s}.hzn>.g{position:absolute;left:50%;top:-14px;width:58px;height:58px;margin-left:-29px;background:center/contain no-repeat;pointer-events:none}.hzn:active{transform:translateY(3px) scale(.98)}
 .hzn.dn{background-image:url(img/hz-t-yesil.webp)}.hzn.cur{background-image:url(img/hz-t-mercan.webp);z-index:3}.hzn.op{background-image:url(img/hz-t-mavi.webp)}.hzn.lk,.hzn.wt{background-image:url(img/hz-t-gri.webp)}.hzn.b:not(.lk):not(.cur){background-image:url(img/hz-t-altin.webp)}
 .hzn.w>.g{background-image:url(img/hz-w.webp)}.hzn.d>.g{background-image:url(img/hz-d.webp)}.hzn.c>.g{background-image:url(img/hz-c.webp)}.hzn.s>.g{background-image:url(img/hz-s.webp)}.hzn.r>.g{background-image:url(img/hz-r.webp)}.hzn.t>.g{background-image:url(img/hz-t.webp)}.hzn.k>.g{background-image:url(img/hz-k.webp)}.hzn.b>.g{background-image:url(img/hz-b.webp)}
 .hzn:is(.lk,.wt).w>.g{background-image:url(img/hz-w-g.webp)}.hzn:is(.lk,.wt).d>.g{background-image:url(img/hz-d-g.webp)}.hzn:is(.lk,.wt).c>.g{background-image:url(img/hz-c-g.webp)}.hzn:is(.lk,.wt).s>.g{background-image:url(img/hz-s-g.webp)}.hzn:is(.lk,.wt).r>.g{background-image:url(img/hz-r-g.webp)}.hzn:is(.lk,.wt).t>.g{background-image:url(img/hz-t-g.webp)}.hzn:is(.lk,.wt).k>.g{background-image:url(img/hz-k-g.webp)}.hzn:is(.lk,.wt).b>.g{background-image:url(img/hz-b-g.webp)}
@@ -2754,8 +2756,8 @@ html.axl main{padding-bottom:calc(var(--dks) + 12px)}
 .hybh{display:flex;align-items:center;gap:12px;text-align:left}.hybh img{width:56px;height:56px;flex:none}.hybh b{display:block;font-size:calc(19px*var(--fz,1));font-weight:900;line-height:1.2}.hybh small{display:block;margin-top:2px;font-weight:700;font-size:calc(14.5px*var(--fz,1));line-height:1.35;color:#7b6547}
 .hyb .hzv{justify-content:flex-start;gap:7px;margin:12px 0 0}.hyb .hzv span{padding:6px 12px;background:#f3e6cc;color:#4c3820;font-size:calc(15px*var(--fz,1))}.hyb .hzy{margin:12px 0 0;gap:6px}.hyb .hzy li{font-size:calc(14.5px*var(--fz,1))}.hyb .hzj{margin:11px 0 0;font-size:calc(15px*var(--fz,1))}.hyb .btn{margin-top:13px}.hyb .btn+.btn,.hyb .muted+.btn{margin-top:8px}.hyb .muted{margin:7px 0 0;text-align:center;font-size:calc(13.5px*var(--fz,1));color:#7b6547}.hyr{display:flex;align-items:center;gap:8px;width:100%;margin-top:11px;padding:9px 12px;border-radius:13px;background:#f3e6cc;color:#4c3820;font-weight:800;font-size:calc(14.5px*var(--fz,1));text-align:left}.hyr .i{width:18px;height:18px;flex:none}.hyr span{flex:1}
 :root[data-theme=night] .hyb{background:#2b2738;border-color:#0f0d18;color:#fff;box-shadow:0 6px 0 #0f0d18}:root[data-theme=night] .hyb::before{border-top-color:#0f0d18}:root[data-theme=night] .hyb::after{border-top-color:#2b2738}:root[data-theme=night] .hyb :is(small,.muted){color:#c5bfd6}:root[data-theme=night] .hyb :is(.hzv span,.hyr){background:#3d374e;color:#fff}
-.hyp .hzvb{width:min(300px,calc(100% - 40px));margin:14px auto 0;padding:12px 14px;border-radius:20px}
-.hyz{display:flex;flex-direction:column;align-items:center;padding:250px 0 12px;color:#46331f;text-align:center}.hyz img{width:116px;height:116px}.hyz b{font-size:calc(23px*var(--fz,1));font-weight:900}.hyz small{font-weight:800;font-size:calc(15px*var(--fz,1))}:root[data-theme=night] .hyz{color:#fff}
+.hyp .hzvb{width:min(300px,calc(100% - 40px));margin:0;padding:12px 14px;border-radius:20px}
+.hyz{flex:none;height:calc(var(--sl)*2.4);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 0 12px;color:#46331f;text-align:center}.hyz img{width:116px;height:116px}.hyz b{font-size:calc(23px*var(--fz,1));font-weight:900}.hyz small{font-weight:800;font-size:calc(15px*var(--fz,1))}
 /* the pages of the exam part */
 .yth{display:flex;align-items:center;gap:12px;margin:8px 2px 12px}.yth .h1{flex:1;min-width:0;margin:0}.yth .hzq .i{width:15px;height:15px}
 .yxg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.yxg button{position:relative;overflow:hidden;min-height:118px;padding:13px 14px;border-radius:22px;color:#fff;text-align:left;background:color-mix(in srgb,var(--c) 86%,#201030);display:flex;flex-direction:column;justify-content:flex-end}.yxg img{position:absolute;right:4px;top:6px;width:62px;height:62px}.yxg b{font-size:calc(17px*var(--fz,1));font-weight:900;line-height:1.2}.yxg small{font-weight:700;font-size:calc(13.5px*var(--fz,1));line-height:1.3;color:rgb(255 255 255/.92)}
@@ -2793,8 +2795,8 @@ html.axl main{padding-bottom:calc(var(--dks) + 12px)}
 .hdq{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}.hdq button{flex:1;min-width:56px;justify-content:center}
 .mnb{position:absolute;left:50%;top:calc(100% - 11.75px);z-index:2;width:42px;height:22px;margin-left:-21px;border-radius:11px;background:var(--card);color:var(--ink);box-shadow:0 0 0 1.500px var(--line2);display:grid;place-items:center}.mnb[hidden]{display:none}.mnb::before{content:"";position:absolute;inset:-9px -14px -13px}.mnb .i{width:15px;height:15px;stroke-width:2.8;transition:transform .32s cubic-bezier(.3,1.4,.5,1)}.mno .mnb .i{transform:rotate(180deg)}.mnb:active{transform:translateY(2px)}
 .mnw{position:absolute;left:0;right:0;top:100%;overflow:hidden;padding-bottom:40px;pointer-events:none;visibility:hidden;transition:visibility 0s .36s}.mno .mnw{visibility:visible;transition:none}
-.mnc{max-width:560px;margin:0 auto;display:grid;gap:12px;padding:26px 14px 18px;border-radius:0 0 34px 34px;background:var(--bg);box-shadow:0 14px 30px rgb(40 20 30/.3);transform:translate3d(0,-110%,0);transition:transform .36s cubic-bezier(.25,.95,.35,1);pointer-events:auto}.mno .mnc{transform:none}
-.mnt{position:relative;overflow:hidden;height:clamp(132px,calc(var(--mvh,100vh)*.21),176px);border-radius:24px;background:#4a3f4c;color:#fff;text-align:left}.mnt>i{position:absolute;inset:0;background:center/cover no-repeat}.mnt::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgb(20 10 25/.82))}.mnt>img{position:absolute;right:8px;bottom:0;height:90%;width:auto;z-index:1}.mnt>span:last-child{position:absolute;left:14px;right:10px;bottom:11px;z-index:1}.mnt b{display:block;font-weight:900;font-size:calc(18.5px*var(--fz,1));line-height:1.15}.mnt small{display:block;font-weight:800;font-size:calc(13.5px*var(--fz,1));line-height:1.3;margin-top:2px}.mnt.on{box-shadow:0 0 0 4px var(--co)}.mnt:active{transform:scale(.98)}.mnt .prt{position:absolute;left:12px;top:12px;z-index:1}
+.mnc{max-width:560px;margin:0 auto;display:grid;gap:12px;padding:26px 14px 18px;border-radius:0 0 34px 34px;background:var(--bg);transform:translate3d(0,-110%,0);transition:transform .36s cubic-bezier(.25,.95,.35,1);pointer-events:auto}.mno .mnc{transform:none}
+.mnt{position:relative;isolation:isolate;overflow:hidden;height:clamp(132px,calc(var(--mvh,100vh)*.21),176px);border-radius:24px;background:#4a3f4c;color:#fff;text-align:left}.mnt>i{position:absolute;inset:0;border-radius:inherit;background:center/cover no-repeat}.mnt::after{content:"";position:absolute;inset:35% 0 0;border-radius:0 0 24px 24px;background:linear-gradient(transparent,rgb(20 10 25/.82))}.mnt>img{position:absolute;right:8px;bottom:0;height:90%;width:auto;z-index:1}.mnt>span:last-child{position:absolute;left:14px;right:10px;bottom:11px;z-index:1}.mnt b{display:block;font-weight:900;font-size:calc(18.5px*var(--fz,1));line-height:1.15}.mnt small{display:block;font-weight:800;font-size:calc(13.5px*var(--fz,1));line-height:1.3;margin-top:2px}.mnt.on{box-shadow:0 0 0 4px var(--co)}.mnt:active{transform:scale(.98)}.mnt .prt{position:absolute;left:12px;top:12px;z-index:1}
 .mnd{position:fixed;inset:0;z-index:45;background:rgb(25 14 28/.5);opacity:0;pointer-events:none;transition:opacity .3s;touch-action:none}.mnd.on{opacity:1;pointer-events:auto}.top.mno{z-index:46}.lvo .mnb{visibility:hidden}
 .hzh .pgh{padding-top:14px}@media(max-width:374px){.mnt b{font-size:calc(17px*var(--fz,1))}}@media(max-width:350px){.mnt small{font-size:calc(12.5px*var(--fz,1))}}
 /* the first days */
@@ -2954,7 +2956,7 @@ const ROM=['III','II','I'],tierName=t=>LEAG[Math.floor(t/3)][0]+' '+ROM[t%3],tie
 const KEY='kelime-sarayi-v2';
 /* a lesson has 20 words (or sentences) and about 20 questions, in halves: ten cards and their questions, then the next ten */
 /* LES words in a word lesson and sentences in a sentence lesson; LES0: the length of a word lesson until v148 and of a sentence lesson until v154, for older countings */
-const LES=5,LES0=20,LPT=10;
+const LES=5,LES0=20,LPT=10,PLT=15;
 /* virtual rivals: common first names; the surname initial is drawn each week */
 const RVF='Elif Zeynep Defne Asya Ecrin Merve Büşra Esra Kübra Selin Ceren İrem Buse Gizem Melis Pelin Damla Ezgi Tuğçe Şeyma Beyza Rabia Sude Nehir Duru Ela Azra Eylül Yağmur Derya Burcu Özge Sinem Aslı Ebru Gamze Hande Pınar Seda Tuba Yasemin Zehra Dilara Aleyna İlayda Nisa Hilal Cansu Begüm Bahar'.split(' ');
 const RVM='Yusuf Eymen Mert Emir Kerem Berk Can Efe Arda Kaan Burak Emre Furkan Onur Serkan Volkan Tolga Umut Barış Deniz Ozan Eren Batuhan Oğuz Tuna Alper Cem Çağrı Doruk Enes Halil Hakan İbrahim Kadir Levent Murat Mustafa Ömer Sinan Yiğit Selim Taha Ufuk Tarık Gökhan Koray Bora Cihan Polat Rüzgar'.split(' ');
@@ -4646,11 +4648,20 @@ function toast(m){ptlLet();if(TQ.includes(m))return;if(TQ.length>=4)TQ.shift();T
    m headline, u the line below (or a function that makes it when it is shown), p how Tilo stands: Tilo looks out of the top of an oval at the top of the screen; a tap closes it. f runs when it is shown */
 const NWQ=[],NWC={trophy:'255 196 84',star:'255 206 92',fire:'255 140 84',run:'146 126 246',sad:'140 170 214',cheer:'112 206 178',wave:'255 150 132',teach:'120 184 240'};let NWT=0,NWK=0,NWE=0;
 function news(m,u,p,k,f){if(nuOn())return;const j=NWQ.findIndex(x=>x[3]===k);if(j>=0)NWQ.splice(j,1);if(NWQ.length>3)NWQ.shift();NWQ.push([m,u,p,k,f]);clearTimeout(NWT);NWT=setTimeout(nwTick,60)}
-const nwOk=()=>CUR==='home'&&!document.hidden&&!tBusy&&!NWE&&!QPO&&$('#sheet').hidden&&!$('#boot,#yer9,#pm9,#bdg,#qsg,#flx,#tsay')&&!ptlOn();
+/* something lies over the home page: neither the bubble of Tilo nor news may show, and what shows goes at once */
+const hmFr=()=>CUR!=='home'||document.hidden||!!QPO||!!LVO||!!WP||mnOn()||dkOpen()||!$('#sheet').hidden||!!$('#boot,#yer9,#pm9,#bdg,#qsg,#flx,#tur,#yas')||ptlOn();
+const nwOk=()=>!hmFr()&&!tBusy&&!NWE&&!$('#tsay');
 function nwTick(){clearTimeout(NWT);if(!NWQ.length){NWK=0;return}if(!nwOk())NWK=0;else if(++NWK>2){NWK=0;nwShow(NWQ.shift())}NWT=setTimeout(nwTick,350)}
 async function nwShow(x){NWE=1;const i=new Image();i.alt='';i.draggable=false;i.src=`img/tilo-${x[2]}.webp`;await Promise.race([i.decode().catch(()=>{}),wait(1500)]);NWE=0;if(!nwOk()){if(!NWQ.some(y=>y[3]===x[3]))NWQ.unshift(x);clearTimeout(NWT);NWT=setTimeout(nwTick,350);return}
  const u=typeof x[1]==='function'?x[1]():x[1],e=NWE=document.createElement('div');e.className='nw9';e.setAttribute('role','status');e.style.setProperty('--c',NWC[x[2]]||NWC.wave);e.innerHTML=`<span><b>${esc(x[0])}</b>${u?`<small>${esc(u)}</small>`:''}</span>`;e.prepend(i);
- e.addEventListener('click',()=>nwOff());document.body.append(e);document.documentElement.classList.add('nwon');requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('on')));if(x[4])x[4]();e._t=setTimeout(nwOff,u&&u.length>60?7500:3400)}
+ e.addEventListener('click',()=>{if(!e._sw)nwOff()});document.body.append(e);document.documentElement.classList.add('nwon');requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('on')));if(x[4])x[4]();e._t=setTimeout(nwOff,u&&u.length>60?7500:3400);swUp(e,()=>nwOff());
+ const t0=Date.now(),wt=()=>{if(NWE!==e)return;if(hmFr()){nwOff(1);if(Date.now()-t0<900&&!NWQ.some(y=>y[3]===x[3])){NWQ.unshift([x[0],x[1],x[2],x[3]]);clearTimeout(NWT);NWT=setTimeout(nwTick,350)}return}requestAnimationFrame(wt)};requestAnimationFrame(wt)}
+/* a strip at the top goes up with the finger and is gone */
+function swUp(e,off){let y0=null,d=0,t0=0,mv=0;const st=v=>{e.style.transition=v==null?'':'none';e.style.transform=v==null?'':`translate(-50%,${v}px)`};
+ e.addEventListener('pointerdown',a=>{if(a.button>0)return;y0=vxy(a.clientX,a.clientY)[1];d=mv=0;t0=a.timeStamp;clearTimeout(e._t);try{e.setPointerCapture(a.pointerId)}catch(_){}});
+ e.addEventListener('pointermove',a=>{if(y0==null)return;d=vxy(a.clientX,a.clientY)[1]-y0;if(Math.abs(d)>5)mv=1;if(mv)st(d<0?d:Math.min(10,d*.2))});
+ const up=a=>{if(y0==null)return;y0=null;const go=d<-26||d<-8&&-d/Math.max(1,a.timeStamp-t0)>.3;if(go){e.style.transition='transform .22s ease-in,opacity .22s';e.style.transform='translate(-50%,-170px)';e.style.opacity=0;off()}else{if(mv){st(0);e.offsetWidth;st(null)}e._t=setTimeout(off,2600)}};
+ e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up);e.addEventListener('click',a=>{if(mv){a.stopImmediatePropagation();a.preventDefault()}},true)}
 function nwOff(now){const e=NWE;if(!e||e===1)return;clearTimeout(e._t);NWE=0;document.documentElement.classList.remove('nwon');e.classList.remove('on');if(now===1||RM)e.remove();else setTimeout(()=>e.remove(),380)}
 function tNext(){const m=TQ.shift();if(m===undefined){tBusy=0;return}tBusy=1;const t=document.createElement('div');t.className='toast';t.textContent=m;$('#toasts').append(t);setTimeout(()=>{t.remove();tNext()},2100)}
 function confetti(){if(RM)return;const c=$('#fx');if(!c)return;const x=c.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1),Wd=vpW(),Hd=vpH();c.width=Wd*dpr;c.height=Hd*dpr;c.hidden=false;
@@ -4713,18 +4724,18 @@ let ICP=null;function icPro(){const on=ICP=isPro();if(!PWA)return;const n=on?'pr
 function top(){if(!S)return;const mb=$('#mnb');if(mb){if(!mb.innerHTML)mb.innerHTML=ic('down');mb.hidden=CUR!==MD||CUR==='ozel'&&!!OZR}document.documentElement.classList.toggle('nu9',nuOn()&&S.ui.nu.s<8);const el=$('#topIn');if(!el)return;HPV=hpKey();
  if(!$('.brd9',el)){el.innerHTML=`<span></span>${lvPill()}${brand()}<span></span><span></span>`;TPK={}}
  const put=(k,e,key,f)=>{if(TPK[k]===key)return;TPK[k]=key;e.outerHTML=f()},n=streak();
- put('av',el.children[0],[S.prof.img||S.prof.av,isPro(),TBG[CUR]==='profil'].join('|'),avBtn);put('fl',el.children[3],n+'|'+chReady(),flPill);put('hp',el.children[4],HPV,hpPill);lvTop(el.children[1]);
+ put('av',el.children[0],[S.prof.img||S.prof.av,isPro(),TBG[CUR]==='profil'].join('|'),avBtn);if(MD==='yol'){sdLoad();put('fl',el.children[3],'yol',()=>'<span hidden></span>');put('hp',el.children[4],'yol'+sdKey(),sdPill)}else{put('fl',el.children[3],n+'|'+chReady(),flPill);put('hp',el.children[4],HPV,hpPill)}lvTop(el.children[1]);
  if(ICP!==isPro())icPro();
  if(DKF!==dkKey())renderDock()}
 /* ---------- the curtain below the name ----------
    Three parts of the app: the lessons, the exam path, the personal page. The arrow (#mnb) stands on the first page of each and opens the other two */
 const mnOn=()=>$('.top').classList.contains('mno');
-function mnTiles(){const l=curLevel(),n=hzNd(hzD()),p=ozP(),T=(k,b,s,t,g,pr)=>k===MD?'':`<button class="mnt" data-act="go" data-h="${k}"><i style="background-image:url(img/${g}.webp)"></i><img src="img/tl-${t}.webp" alt="" draggable="false">${pr?proTag():''}<span><b>${b}</b><small>${s}</small></span></button>`;
- return T('home','Dersler',`${l} · ${LVN[l]}`,'w-plain','mn-ders')+T('yol','Sınav yolu',`${hzX().n}${n?` · ${n} adım bitti`:hzX().fl?'':' yolu'}`,'run','mn-yol')+T('ozel','Sana özel',p?esc(p[1]):'Amacına göre çalış','heart','mn-ozel',need('ozel'))}
+function mnTiles(){const l=curLevel(),n=hzNd(hzD()),p=ozP(),T=(k,b,s,t,g,pr)=>k===MD?'':`<button class="mnt" data-act="go" data-h="${k}"><i style="background-image:url(img/${g}.webp)"></i>${t?`<img src="img/tl-${t}.webp" alt="" draggable="false">`:''}${pr?proTag():''}<span><b>${b}</b><small>${s}</small></span></button>`;
+ return T('home','Dersler',`${l} · ${LVN[l]}`,'w-plain','mn-ders')+T('yol','Sınav yolu',`${hzX().n}${n?` · ${n} adım bitti`:hzX().fl?'':' yolu'}`,'','mn-yol2')+T('ozel','Sana özel',p?esc(p[1]):'Amacına göre çalış','','mn-ozel2',need('ozel'))}
 function mnTog(v){const h=$('.top'),w=$('#mnw');v=v??!mnOn();if(v===mnOn())return;if(v){lvRow(0);$('#mnc').innerHTML=mnTiles();void w.offsetWidth}
  h.classList.toggle('mno',v);$('#mnd').classList.toggle('on',v);w.inert=!v;const b=$('#mnb');b.setAttribute('aria-expanded',String(v));b.setAttribute('aria-label',v?'Bölümleri kapat':'Bölümleri aç')}
 /* ---------- bottom sheet ---------- */
-function sheet(html,cls){ptlLet();const b=$('#shBody');b.innerHTML=html;$('.sh').className='sh'+(cls?' '+cls:'');shPull(0);const was=$('#sheet').hidden;$('#sheet').hidden=false;document.body.style.overflow='hidden';if(was)setTimeout(()=>{const x=$('.sh-x');if(x)x.focus({preventScroll:true})},30)}
+function sheet(html,cls){ptlLet();const ts=$('#tsay');if(ts){ts.remove();document.documentElement.classList.remove('tson')}const b=$('#shBody');b.innerHTML=html;$('.sh').className='sh'+(cls?' '+cls:'');shPull(0);const was=$('#sheet').hidden;$('#sheet').hidden=false;document.body.style.overflow='hidden';if(was)setTimeout(()=>{const x=$('.sh-x');if(x)x.focus({preventScroll:true})},30)}
 /* pulled down by the notch or, while its text stands at the top, anywhere: the sheet follows the finger and closes past a quarter of
    its height or with a flick. Windows in the middle of the screen and the question before leaving a lesson have no notch: they stay */
 let SHD=null;
@@ -5230,7 +5241,7 @@ function setPart(p){G.p=p;G.b0=[G.ok,G.bad,G.tot];G.ci=0;G.rev=false;G.spk=0;G.q
 const partsOf=n=>Math.max(1,Math.round(n/LPT));
 /* all questions of the lesson */
 /* a word lesson: the pairs (all at once), then every word four times */
-const lesWq=n=>n*4+1,lesQ=()=>G.kind==='w'?G.qs.length||lesWq(G.all.length):G.kind==='p'||G.kind==='d'?G.pn*LPT:G.qs.length;
+const lesWq=n=>n*4+1,lesQ=()=>G.kind==='w'?G.qs.length||lesWq(G.all.length):G.kind==='p'?G.pn*PLT:G.kind==='d'?G.pn*LPT:G.qs.length;
 /* halfway: the next ten */
 function nextPart(){G.wr.push(...G.qs.filter(q=>q.ok===false));G.tot+=G.qs.length;setPart(G.p+1);G.phase=G.kind==='d'?'chat':'cards';
  save();rerender();scGo(0);sfx('lvl');
@@ -5303,18 +5314,19 @@ function qhead(pc,x){const e=x?`<span class="cnt">${x}</span>`:'';if(!(G&&G.hp)&
 const crdWas=(k,l)=>!G||G.mode==='review'||!k||G.marks&&G.marks[l]!=null?'':`<span class="was9 ${LS[k].c}">${LS[k].n}</span>`;
 const stampR=mode=>mode==='review'&&!rvL(G.src)?['HATIRLADIM','HATIRLAMADIM']:['ÖĞRENDİM','TEKRAR EDECEĞİM'];
 /* the word stands in the middle of the card, the example in the middle of what is left below it. The Turkish has its place from the beginning (.hd9 = not yet seen), so nothing moves when it is shown (reveal) */
+const trB=h=>`<div class="trs9">${h}<button class="chip" data-act="trsh">Türkçesini göster</button></div>`;
 const exZ=h=>h?`<div class="exz">${h}</div>`:'';
 /* a word without a picture: its sentence stands in the place of the picture. ipucu.json: {word: [a line that says when it is used, the part of the Turkish sentence that is this word, where it begins when it is not the first]} */
 let CKD=null;const ckLoad=()=>fetch('ipucu.json?v=31d85ce6').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{CKD=d}).catch(()=>{});
 const ckOf=i=>CKD&&krC(i)<0&&W[i][8]&&W[i][9]?CKD[i]:null;
 function ckHTML(i,x,hd){const e=W[i][8],t=W[i][9],k=x[2]??t.indexOf(x[1]),n=x[1].length,ok=n&&k>=0&&t.substr(k,n)===x[1];
- return `<div class="ck9" style="--n:${wdMax(e.replace(/\*/g,''))}"><p class="cke">${esc(e).replace(/\*([^*]+)\*/,'<b>$1</b>')}</p><p class="ckt${hd}">${ok?`${esc(t.slice(0,k))}<b>${esc(x[1])}</b>${esc(t.slice(k+n))}`:esc(t)}</p></div>`}
+ return `<div class="ck9" style="--n:${wdMax(e.replace(/\*/g,''))}"><p class="cke">${esc(e).replace(/\*([^*]+)\*/,'<b>$1</b>')}</p>${trB(`<p class="ckt">${ok?`${esc(t.slice(0,k))}<b>${esc(x[1])}</b>${esc(t.slice(k+n))}`:esc(t)}</p>`)}</div>`}
 function cardHTML(i,rev,mode){if(isI3(i))return i3CardHTML(i3K(i),rev,mode);if(isPv(i))return pvCardHTML(pvI(i),rev,mode);if(i<0)return phCardHTML(-1-i,rev,mode);if(G&&G.kind==='p')return phCardHTML(i,rev);const w=W[i],def=w[15],R=stampR(mode),ck=ckOf(i),hd=rev?'':' hd9';
  return `<span class="stamp r">${R[0]}</span><span class="stamp l">${R[1]}</span><span class="lvb">${lvdot(w[2])}${pvOf(w[0])?'<span class="dyt">Phrasal verb</span>':''}</span>${crdWas(lst(i),i)}
  ${ck?ckHTML(i,ck,hd):S.set.emo?wPic(i,'kc')||(w[6]?`<div class="emo">${w[6]}</div>`:''):''}<div class="w" style="--n:${wdMax(w[0])}">${esc(w[0])}</div>${w[5]?`<div class="ok">${oknHTML(w[5])}</div>`:''}
  ${hasAudio()?`<button class="ib co say" data-act="say" data-i="${i}" aria-label="Dinle">${ic('sound')}</button>`:''}
  <p class="tr${hd}">${esc(w[1])}</p>${ck?`<p class="ckh${hd}">${esc(ck[0])}</p>`:''}
- ${exZ((w[8]&&!ck?`<div class="exb"><p class="ex">${esc(w[8]).replace(/\*([^*]+)\*/,'<b>$1</b>')}</p>${w[9]?`<p class="ext${rev?'':' hd9'}">${esc(w[9])}</p>`:''}</div>`:'')+(def&&S.set.tn===1?`<div class="def"><small>Tanım</small><p>${esc(def)}</p></div>`:''))}
+ ${exZ((w[8]&&!ck?`<div class="exb"><p class="ex">${esc(w[8]).replace(/\*([^*]+)\*/,'<b>$1</b>')}</p>${w[9]?trB(`<p class="ext">${esc(w[9])}</p>`):''}</div>`:'')+(def&&S.set.tn===1?`<div class="def"><small>Tanım</small><p>${esc(def)}</p></div>`:''))}
  <p class="hint${rev?' hd9':''}">Türkçesi için karta dokun</p>`}
 /* the longest part of a word: a long one is set smaller so that it stays in one piece */
 const wdMax=s=>Math.max(...String(s).split(/[\s-]+/).map(x=>x.length));
@@ -5334,7 +5346,7 @@ function i3CardHTML(k,rev,mode){const x=IV[k],R=stampR(mode),w=IDX.get(x[0]),n=i
 function pvCardHTML(k,rev,mode){const x=PVB[k],R=stampR(mode);
  return `<span class="stamp r">${R[0]}</span><span class="stamp l">${R[1]}</span><span class="lvb">${lvdot(x[2])}<span class="dyt">Phrasal verb</span></span>${crdWas(S.pvq[x[0]]?1:pvKn()[x[0]]?3:0,'pv'+k)}
  <div class="w" style="--n:${wdMax(x[0])}">${esc(x[0])}</div>${hasAudio()?`<button class="ib co say" data-act="say" data-t="${esc(x[0])}" aria-label="Dinle">${ic('sound')}</button>`:''}
- <p class="tr${rev?'':' hd9'}">${esc(x[1])}</p>${exZ(`<div class="exb"><p class="ex">${esc(x[3]).replace(/\[([^\]]+)\]/,'<b>$1</b>')}</p><p class="ext${rev?'':' hd9'}">${esc(x[4])}</p></div>`)}<p class="hint${rev?' hd9':''}">Türkçesi için karta dokun</p>`}
+ <p class="tr${rev?'':' hd9'}">${esc(x[1])}</p>${exZ(`<div class="exb"><p class="ex">${esc(x[3]).replace(/\[([^\]]+)\]/,'<b>$1</b>')}</p>${trB(`<p class="ext">${esc(x[4])}</p>`)}</div>`)}<p class="hint${rev?' hd9':''}">Türkçesi için karta dokun</p>`}
 function phCardHTML(k,rev,mode){const p=PH.p[k],R=stampR(mode);
  return `<span class="stamp r">${R[0]}</span><span class="stamp l">${R[1]}</span><span class="lvb">${lvdot(p[3])}${phDyT(k)}</span>${crdWas(S.phq[k]?1:S.ph[k]?3:0,k)}
  <div class="w ph">${esc(p[0])}</div>${hasAudio()?`<button class="ib co say" data-act="sayp" data-i="${k}" aria-label="Dinle">${ic('sound')}</button>`:''}
@@ -5359,7 +5371,7 @@ function swTop(){const i=G.ids[G.ci],pk=x=>isPv(x)||isI3(x)?null:x<0?-1-x:G.kind
 /* the next card lies finished under the open one: written and measured before it is needed */
 let SWP=0;
 function swNext(){const e=$('#stage>.back1'),i=G&&G.ids&&G.ids[G.ci+1];if(!e||i==null||e.dataset.i===String(i))return e;e.dataset.i=i;e.inert=true;cardFit(e,i,false);return e}
-function reveal(){if(!G)return;G.rev=!G.rev;const c=$('#topc');if(c){for(const e of $$('.tr,.ext,.ckt,.ckh',c))e.classList.toggle('hd9',!G.rev);for(const e of $$('.hint',c))e.classList.toggle('hd9',G.rev)}}
+function reveal(){if(!G)return;G.rev=!G.rev;const c=$('#topc');if(c){for(const e of $$('.tr,.ckh',c))e.classList.toggle('hd9',!G.rev);for(const e of $$('.hint',c))e.classList.toggle('hd9',G.rev)}}
 function swipe(dir){const g=G;if(!g||g.busy||g.over||g.ci>=g.ids.length||!(g.mode==='review'||g.phase==='cards'))return;const c=$('#topc'),i=G.ids[G.ci],end=g.ci+1>=g.ids.length;if(end)G.busy=1;
  if(G.mode==='review')rvSwipe(i,dir>0);
  else if(isPv(i)||isI3(i)){const n=isI3(i)?i3Nm(i3K(i)):PVB[pvI(i)][0];if(dir>0){pvKn()[n]=1;delete S.pvq[n]}else S.pvq[n]=[0,0];touch()}
@@ -5384,15 +5396,16 @@ function bindSwipe(){const c=$('#topc');if(!c||c.dataset.b)return;c.dataset.b=1;
  c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
  c.addEventListener('touchmove',e=>{if(mv)e.preventDefault()},{passive:false});
  c.addEventListener('click',e=>{if(Date.now()-last<450){e.stopPropagation();e.preventDefault()}},true)}
-/* the four ways every word of a lesson is asked: what it means, which one it is, its sentence with choices, its sentence to type in */
+/* the four ways every word of a lesson is asked, in this order */
 const WQS=['en2tr','tr2en','sent','yaz'];
 const qWid=q=>q.hw??q.i??q.pv??null;
-/* wholly mixed, but the same word never twice in a row */
-function wsMix(a){for(let t=0;t<400;t++){a=shuffle(a);if(a.every((q,k)=>!k||qWid(q)!==qWid(a[k-1])))break}return a}
-/* one question with pairs, then every word in all four ways */
-function startTest(quiet){const cs=G.ids,ws=cs.filter(i=>i>=0),pr=prPick(ws,3,1);
- const qs=[...(pr?[mkPair(pr)]:[]),...wsMix([...ws.flatMap(i=>WQS.map(k=>makeQ(OKK[k](i)?k:'tr2en',i))),...cs.filter(isPv).map(pvI).flatMap(k=>[1,2,4,5].map(n=>pvQ(k,n)))])];
- G.qs=qs;G.phase='test';G.qi=0;G.q=G.qs[0];G.pool=ws;resPre();save();if(!quiet)rerender()}
+/* mixed, but the same word never twice in a row (p: the question before them) */
+function wsMix(a,p){for(let t=0;t<400;t++){a=shuffle(a);if(a.every((q,k)=>qWid(q)==null||qWid(q)!==qWid(k?a[k-1]:p||{})))break}return a}
+/* one way after the other, every word once in each and the words mixed within it: what it means, which one it is, the gap with choices, the gap to type in. Then the question with pairs.
+   ws: words, pv: phrasal verbs, own: words of the exam path that the list has not (hzQ, l: where their choices come from) */
+function wqAll(ws,pv,own,l){const o=[];for(const v of[0,1,2,3])o.push(...wsMix([...ws.map(i=>makeQ(OKK[WQS[v]](i)?WQS[v]:'tr2en',i)),...pv.map(k=>pvQ(k,[1,2,4,5][v])),...(own||[]).map(w=>hzQ(w,v,l))],o[o.length-1]));return o}
+function startTest(quiet,own,l){const cs=G.ids,ws=cs.filter(i=>i>=0),pr=ws.length?prPick(ws,3,1):null;
+ G.qs=[...wqAll(ws,cs.filter(isPv).map(pvI),own,l),...(pr?[mkPair(pr)]:[])];G.phase='test';G.qi=0;G.q=G.qs[0];G.pool=ws;resPre();save();if(!quiet)rerender()}
 const resPose=st=>st===3?(G.j%2?'dance':'trophy'):st===2?'cheer':'heart';
 function resPre(){if(G.p+1<G.pn)return;setTimeout(()=>{if(G)animPre('cheer',resPose(3))},900)}
 function lesAns(q,ok){if(!ok){const v=wv(q.i);if(v[5]===3){v[5]=2;v[0]=2;v[1]=DAY()+1;fsNew(v);touch(q.i)}}}
@@ -5559,7 +5572,7 @@ function tabHome(){const u=S.ui;HTU=0;u.lg=homeLv();u.lt=ltKeep(u.lg);ljBase()}
 /* a finished lesson stays open, also when a new topic came in before it */
 const ltOpen=(t,l,j)=>!ltNo(t,l)&&lvUnlocked(l)&&(lsFree(l)||j<=ltCur(t,l)||!!ltDone(t,l,j));
 function ltTitle(t,l,j){if(t==='kelime')return 'Ders '+(j+1);if(t==='cumle'){const x=plSeq(l)[j];return x&&x.t==='d'?'Diyalog: '+x.ds.map(y=>y.d.t).join('\u00a0· '):'Cümle dersi '+(plSeq(l).slice(0,j+1).filter(y=>y.t==='p').length||1)}const x=grTopics(l)[j];return x?x.t:'Dil bilgisi'}
-function ltSub(t,l,j){if(t==='kelime'){return `${LES} kelime · ${lesWq(LES)} alıştırma · ~${lesTime(LES+lesWq(LES),11)} dk`}if(t==='cumle'){const x=plSeq(l)[j];if(!x)return 'Yükleniyor…';return x.t==='d'?`${x.ds.length>1?'2 kısa sohbet':'1 kısa sohbet'} · ~${lesTime(x.ds.reduce((a,y)=>a+y.d.l.length,0)+x.ds.length*LPT,10)} dk`:`${x.ids.length} cümle · ${partsOf(x.ids.length)*LPT} alıştırma · ~${lesTime(x.ids.length+partsOf(x.ids.length)*LPT,11)} dk`}const x=grTopics(l)[j];return x?`~${GRM}\u00a0dk · ${x.en}`:''}
+function ltSub(t,l,j){if(t==='kelime'){return `${LES} kelime · ${lesWq(LES)} alıştırma · ~${lesTime(LES+lesWq(LES),11)} dk`}if(t==='cumle'){const x=plSeq(l)[j];if(!x)return 'Yükleniyor…';return x.t==='d'?`${x.ds.length>1?'2 kısa sohbet':'1 kısa sohbet'} · ~${lesTime(x.ds.reduce((a,y)=>a+y.d.l.length,0)+x.ds.length*LPT,10)} dk`:`${x.ids.length} cümle · ${partsOf(x.ids.length)*PLT} alıştırma · ~${lesTime(x.ids.length+partsOf(x.ids.length)*PLT,11)} dk`}const x=grTopics(l)[j];return x?`~${GRM}\u00a0dk · ${x.en}`:''}
 /* minutes of a grammar lesson: its pages about five, the twenty questions about five */
 const GRM=10;
 function ltStart(t,l,j){if(!lvUnlocked(l)){lockSheet(l);return}if(proT(t,l)){proSheet(t==='kelime'?l:t);return}if(!chOk(t,l)){toast(chTx(t,l));return}if(!ltOpen(t,l,j)){toast('Önce '+ltTitle(t,l,ltCur(t,l))+' bitmeli');return}
@@ -5593,7 +5606,7 @@ function plMig(){const g={},dd={},v23=S.pv===23,v76=S.pv===76,v73=S.pv===73,v32=
 function needData(){const ps=[];if(!PH)ps.push(loadPH());if(!DL)ps.push(loadDL());return Promise.all(ps)}
 /* Tilo reactions */
 const tsOff=()=>{const e=$('#tsay');if(e){e.remove();document.documentElement.classList.remove('tson')}};
-function tiloSay(pose,txt,ms){const old=$('#tsay');if(old)old.remove();const e=document.createElement('div');e.id='tsay';e.className='tsay';e.innerHTML=`<img ${anOk(pose)?anA(pose):`src="img/tl-${pose}.webp"`} alt=""><span>${esc(txt)}</span>`;document.body.append(e);const h=document.documentElement.classList;h.add('tson');requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('on')));clearTimeout(tiloSay.t);tiloSay.t=setTimeout(()=>{e.classList.remove('on');h.remove('tson');setTimeout(()=>e.remove(),320)},ms||1800)}
+function tiloSay(pose,txt,ms){if(!$('#sheet').hidden||mnOn())return;const old=$('#tsay');if(old)old.remove();const e=document.createElement('div');e.id='tsay';e.className='tsay';e.innerHTML=`<img ${anOk(pose)?anA(pose):`src="img/tl-${pose}.webp"`} alt=""><span>${esc(txt)}</span>`;document.body.append(e);const h=document.documentElement.classList;h.add('tson');requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('on')));clearTimeout(tiloSay.t);tiloSay.t=setTimeout(()=>{e.classList.remove('on');h.remove('tson');setTimeout(()=>e.remove(),320)},ms||1800)}
 /* "şu an dinleyemiyorum / konuşamıyorum" */
 const canListen=()=>hasAudio()&&!need('q:listen')&&!(S.skip.lis>Date.now()),canSpeak=()=>!!DICT&&!need('q:say')&&!(S.skip.spk>Date.now());
 /* wardrobe */
@@ -5831,7 +5844,7 @@ const iv3=k=>{const x=IV[k],h=`<span>${x[0]}</span><span>${x[1].replace(', ',' /
 const say3=k=>speak(IV[k].slice(0,3).map(f=>f.split(',')[0]).join(', '));
 
 /* ---------- grammar lessons: swipe pages from gram.json, then a quiz (gaps with choices, gaps to type, multiple choice) ---------- */
-let GM=null,GMP=null;const GQN=20;
+let GM=null,GMP=null;/* how many questions the test of a topic has: Ayarlar > Dersler */const gqN=()=>S.set.gq===10?10:20;
 function loadGM(){if(GM)return Promise.resolve(GM);return GMP=GMP||fetch('gram.json?v=10a9567f').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{return GM=d.t}).catch(e=>{GMP=null;throw e})}
 /* without gram.json (very first start offline) the short built-in text is shown as cards */
 function grCards(t){const d=GM&&GM[t.id];return d?d.c:[['Konu anlatımı',['h',t.b]],['Örnekler',...t.x.map(([e,tr])=>['x',e,tr])]]}
@@ -5855,7 +5868,7 @@ function gBlk(b){const k=b[0];
  if(k==='i')return `<div class="gi">${ic('spark')}<p>${b[1]}</p></div>`;
  if(k==='f')return `<div class="ftab">${b[1].map(r=>`<span>${r}</span>`).join('')}</div>`;
  if(k==='cv'){const t=G.topic,cs=grCards(t).map(c=>c[0]);return `<div class="gcv${G.cvT?' tight'+(G.cvT>1?' nom':''):''}">${mas('teach')}<h2>${esc(t.t)}</h2><small class="gen">${esc(t.en)}</small><p class="gcs">${esc(t.s)}</p><ul class="gcl">${cs.map(c=>`<li>${ic('check')}<span>${esc(c)}</span></li>`).join('')}</ul></div>`}
- if(k==='end')return `<div class="gend${G.enT?' tight':''}">${mas('cheer')}<p><b>Sıra sende!</b> ${GQN} soru: boşluk doldur, yaz ve doğru şıkkı seç.</p></div>`;
+ if(k==='end')return `<div class="gend${G.enT?' tight':''}">${mas('cheer')}<p><b>Sıra sende!</b> ${gqN()} soru: konunun boşluklarını doldur.</p></div>`;
  return ''}
 /* a hyphen that starts an ending (-ing, -ed) stays on the same line as the ending */
 const gHy=h=>h.replace(/(^|[\s(>+])-(?=[a-zçğıöşü])/g,'$1-\u2060');
@@ -5921,18 +5934,19 @@ function grQuiz(t){const D=GM&&GM[t.id],used=new Set(),ky=s=>normS(plain(s)).rep
  const num=(a,o)=>a.map((x,k)=>[x,o+k]),nq=(q,y)=>q&&{...q,y},tw=D?shuffle(num(D.w,8)).map(([w,y])=>nq(once(fillB(w[0].replace(/ ?\([^)]*\)/g,''),w[1][0]),()=>mkFill(w)),y)):[],te=D?shuffle(num(D.e,10)).map(([e,y])=>{const[a,...m]=[].concat(e[1]);return nq(ty(e[0].replace(/\*[^*]+\*/,'___'),a,e[2],m),y)}):[];
  /* only examples of a card that explains something: "Neden?" shows that card */const wy=new Set(grCards(t).filter(c=>c.slice(1).some(b=>/^[ptlohif]$/.test(b[0]))).flatMap(c=>c.slice(1)).filter(b=>b[0]==='x').map(b=>b[1])),tx=()=>fr(b=>{const p=b[1].split('*');if(!wy.has(b[1])||p.length<3||p.length%2===0||/[.?!] /.test(plain(b[1]))||b[1].length>75)return null;
   for(const k of shuffle([...Array(p.length>>1).keys()].map(x=>x*2+1))){const l=p.slice(0,k).join(''),r=p.slice(k+1).join('');if(/[A-Za-z']$/.test(l)||/^[A-Za-z']/.test(r))continue;const q=ty(l+'___'+r,p[k],b[2]);if(q)return{...q,sayg:b[3],ex:b[1]}}return null});
- const oth=(b,j)=>shuffle(grExs(t).filter(x=>x[2]!==b[2]&&ky(x[1])!==ky(b[1])&&!ODD.test(x[1])&&!x[2].includes('→')).map(x=>plain(x[j]))).filter((x,k,a)=>a.indexOf(x)===k).slice(0,3);
- const tr=()=>fr(b=>{const ot=oth(b,2);return ot.length<3?null:once(b[1],()=>grMc(b[2],[b[2],...ot],{ex:b[1],sayBtn:1,sayg:b[3],tag:'Çeviri',ph:`<p class="q-sent">${esc(plain(b[1]))}</p>`,sub:'Türkçesi hangisi?',fb:[plain(b[1]),b[2]],say:grSay(b[1])}))});
- const rt=()=>fr(b=>{const ot=oth(b,1);return ot.length<3?null:once(b[1],()=>grMc(plain(b[1]),[plain(b[1]),...ot],{ex:b[1],sayg:b[3],tag:'Çeviri',ph:`<p class="q-sent tr">${esc(b[2])}</p>`,sub:'İngilizcesi hangisi?',fb:[plain(b[1]),b[2]],say:grSay(b[1])}))});
- /* one right sentence among the usual mistakes of the topic */
- const ms=shuffle(grCards(t).flatMap(c=>c.slice(1)).filter(b=>b[0]==='m')),no=ms.filter(b=>!b[4]&&!ODD.test(b[1])).map(b=>plain(b[1])),ri=ms.find(b=>!ODD.test(b[2])&&/^[A-Z]/.test(b[2]));
- const mm=ri&&no.length>1?once(ri[2],()=>grMc(plain(ri[2]),[plain(ri[2]),...no.slice(0,3)],{mst:1,tag:'Doğru cümleyi seç',ph:'',sub:'Hangi cümle doğru kurulmuş?',fb:[plain(ri[2]),ri[3].replace(/<[^>]+>/g,'')],say:grSay(ri[2])})):null;
- const m1=D&&once(D.t[0][1][0],()=>grMc(D.t[0][1][0],D.t[0][1],{y:12,tag:'Çeviri',ph:`<p class="q-sent tr">${esc(D.t[0][0])}</p>`,sub:'İngilizcesi hangisi?',fb:[D.t[0][1][0],D.t[0][0]],say:grSay(D.t[0][1][0])}));
- const m2=D&&once(D.m[0][0][0],()=>grMc(D.m[0][0][0],D.m[0][0],{y:13,tag:'Doğru cümleyi seç',ph:`<p class="q-sent tr">“${esc(D.m[0][1])}”</p>`,sub:'Hangi cümle doğru kurulmuş?',fb:[D.m[0][0][0],D.m[0][1]],say:grSay(D.m[0][0][0])}));
- let o=[tr(),m1,tx(),m2,te[0],mm,tw[0],tr(),te[1],tw[1]].filter(Boolean);
- for(let k=0;k<20&&gaps.length+o.length<GQN;k++){const q=k%3===1?rt()||tr()||tx():k%3?tr()||tx():tx()||rt()||tr();if(!q)break;o.splice(2+k*2,0,q)}
- const g=Math.min(gaps.length,Math.max(4,GQN-o.length)),a=[...Array(g)].map((_,k)=>{const q=grQ(t,gaps[g<2?0:Math.round(k*(gaps.length-1)/(g-1))]);return[k/g,T1(q.gap?'Boşluk doldur':'Doğrusunu seç',q)]});
- o.forEach((q,k)=>a.push([(k+.5)/o.length,q]));return a.sort((x,y)=>x[0]-y[0]).map(x=>x[1])}
+ /* a gap with choices made from an example: only where the forms are few and all of them known (GCL) */
+ const cl=GCL[t.id],cx=()=>cl&&fr(b=>{const p=b[1].split('*');if(p.length<3||p.length%2===0||/[.?!] /.test(plain(b[1])))return null;
+  for(const k of shuffle([...Array(p.length>>1).keys()].map(x=>x*2+1))){const l=p.slice(0,k).join(''),r=p.slice(k+1).join('').replace(/^ /,'');if(/[A-Za-z']$/.test(l)||/^[A-Za-z']/.test(p.slice(k+1).join('')))continue;const a=p[k],set=cl.find(x=>x.includes(a.toLowerCase()));if(!set)continue;const up=/^[A-Z]/.test(a),o=[a.toLowerCase(),...shuffle(set.filter(x=>x!==a.toLowerCase()&&!(/^yourse/.test(x)&&/^yourse/.test(a))))].slice(0,4).map(x=>up?x[0].toUpperCase()+x.slice(1):x),sn=l+'___ '+r;
+   const q=once(b[1],()=>grMc(o[0],o,{ex:b[1],gx:1,gap:1,sayg:b[3],tag:'Boşluk doldur',ph:`<p class="q-sent">${esc(sn).replace(/ (?=[.,?!])/g,'').replace('___','<span class="blank">&nbsp;</span>')}</p>`,sub:'Boşluğa hangisi gelir?',fb:[plain(b[1]),b[2]],say:grSay(b[1])}));if(q)return q}return null});
+ /* only what the topic is about, always as a gap: with choices, to type in, and when a small topic has no more, a gap with choices once more to type in (la), or as it was (al) */
+ const N=gqN(),g1=gaps.map(k=>{const q=grQ(t,k);return T1(q.gap?'Boşluk doldur':'Doğrusunu seç',q)}),o=[],ok=q=>!!q&&!(cl&&q.kind==='fill'&&!cl.some(x=>x.includes(String(q.ans[0]).toLowerCase())));
+ const fw=[tw[0],te[0],tw[1],te[1],...tw.slice(2),...te.slice(2)].filter(ok),G1=N===10?6:g1.length,ch=N===10?shuffle(g1).slice(0,6):g1;
+ for(const q of fw)if(o.length<N-Math.min(G1,ch.length))o.push(q);
+ for(let k=0,m=0;ch.length+o.length<N&&k<60&&m<2;k++){const q=k%2?tx():cx();if(ok(q)&&!(cl&&q.kind==='fill'&&/n['’]t\b|\bnot\b/.test(q.ans[0]))){o.push(q);m=0}else m++}
+ const la=shuffle(gaps.slice()).map(k=>{const[s,op,a,tr]=t.q[k],w=op.split('|')[a];return s.split('___').length===2&&/^[A-Za-z][A-Za-z' ]*$/.test(w)&&wc(w)<4?{...mkFill([s,[w],tr||'']),y:k,ht:`${wc(w)>1?wc(w)+' kelime · ':''}ilk harfi <b>${esc(w[0])}</b>`}:null}).filter(Boolean).slice(0,Math.max(0,N-ch.length-o.length));
+ const a=ch.map((q,k)=>[k/ch.length,q]);o.forEach((q,k)=>a.push([(k+.5)/o.length,q]));const al=shuffle(gaps.filter(k=>!la.some(q=>q.y===k))).slice(0,Math.max(0,N-ch.length-o.length-la.length)).map(k=>{const q=grQ(t,k);return T1(q.gap?'Boşluk doldur':'Doğrusunu seç',q)});
+ return[...a.sort((x,y)=>x[0]-y[0]).map(x=>x[1]),...la,...al]}
+const GCL={be:[['am','is','are'],["'m","'s","'re"],["'m not","isn't","aren't"],['am not','is not','are not']],waswere:[['was','were'],["wasn't","weren't"]],there:[['there is','there are'],['is','are'],["there isn't","there aren't"],["isn't","aren't"],['is there','are there']],havegot:[['have got','has got'],['have','has'],["haven't got","hasn't got"],["haven't","hasn't"]],prep:[['in','on','at']],forsince:[['for','since']],reflex:[['myself','yourself','himself','herself','itself','ourselves','yourselves','themselves']]};
 function grTest(){const qs=grQuiz(G.topic);G.qs=qs;G.phase='test';resPre();G.qi=0;G.q=qs[0];G.k=0;G.ok=0;G.bad=0;G.combo=0;G.lost=0;save()}
 
 /* ---------- sentence lessons, dialog lessons, grammar lessons ---------- */
@@ -5948,12 +5962,10 @@ function qT2P(k,tag){const o=phOpts(k,true),p=PH.p[k];return{kind:'mc',sayp:k,sa
 const wc=s=>plain(s).trim().split(/\s+/).length;
 /* the words of a sentence in the right order: from the Turkish, or by ear (lis) */
 const phOrd=(k,lis,x)=>mkOrd(PH.p[k][0],PH.p[k][1],{sayp:k,...(lis?{lis:1}:{}),...x});
-function startPlTest(quiet){const ids=G.ids.slice(),n=ids.length,sh=shuffle(ids.slice()),pick=k=>sh[k%n],rc=sh.filter(k=>hasRec('p',k)),lis=canListen()&&rc.length>0,ear=k=>lis?rc[k%rc.length]:pick(k);
- const ord=need('q:ord')?[]:ids.filter(k=>wc(PH.p[k][0])>=3&&wc(PH.p[k][0])<=9).sort((a,b)=>wc(PH.p[a][0])-wc(PH.p[b][0]));
- const qs=[qP2T(pick(0)),qP2T(pick(1)),qP2T(pick(2)),qT2P(pick(3)),qT2P(pick(4)),qP2T(ear(5),lis),qT2P(pick(6)),qP2T(ear(7),lis)];
- const mid=k=>ord[Math.min(ord.length-1,Math.max(0,Math.floor(ord.length/2)+k))],e1=lis&&[0,-1,1,-2,2].map(mid).find(k=>k!=null&&hasRec('p',k)),o1=e1||e1===0?e1:ord.length?mid(0):pick(8),r2=ord.filter(k=>k!==o1),o2=r2.length?r2[r2.length-1]:pick(9);
- qs.push(ord.length?phOrd(o1,e1===o1):qT2P(o1),r2.length?phOrd(o2):qT2P(o2));
- G.qs=qs;G.phase='test';G.qi=0;G.q=qs[0];qs.forEach((q,k)=>{if(q.lis)setTimeout(()=>qPre(q),k*120)});resPre();save();if(!quiet)rerender()}
+/* five times the English for the Turkish, five times the Turkish for the English, five sentences to put together */
+function startPlTest(quiet){const ids=shuffle(G.ids.slice()),n=ids.length,pick=k=>ids[k%n],w=k=>wc(PH.p[k][0]),od=need('q:ord')?[]:[...ids.filter(k=>w(k)>=3&&w(k)<=9),...ids.filter(k=>w(k)===2||w(k)>9&&w(k)<13)].slice(0,5).sort((a,b)=>w(a)-w(b)),f=[0,1,2,3,4];
+ G.qs=[...f.map(k=>qT2P(pick(k))),...f.map(k=>qP2T(pick(5+k))),...f.map(k=>od[k]!=null?phOrd(od[k]):qT2P(pick(9-k)))];
+ G.phase='test';G.qi=0;G.q=G.qs[0];resPre();save();if(!quiet)rerender()}
 /* the test after a dialog; the chat itself stands in 08d_senaryo.js */
 function dlOpts(d,i){const right=d.l[i][1],o=[right],pool=[];DL.forEach(x=>{if(x.lv===d.lv)x.l.forEach(y=>{if(y[1]!==right)pool.push(y[1])})});d.l.forEach((y,k)=>{if(k!==i&&k!==i-1&&y[1]!==right)pool.unshift(y[1])});
  for(const c of shuffle(pool.slice(2)).concat(pool.slice(0,2))){if(o.length>=4)break;if(!o.includes(c))o.push(c)}const s=shuffle(o);return{o:s,a:s.indexOf(right)}}
@@ -5962,10 +5974,9 @@ function dlTr(dk,i,lis){const d=DL[dk],off=DLOFF[dk],ln=d.l[i],o=[ln[2]];const p
 function dlEn(dk,i){const d=DL[dk],off=DLOFF[dk],ln=d.l[i],r=dlOpts(d,i);return{kind:'mc',sayBtn:0,sayd:off+i,say:ln[1],ph:`<p class="q-sent tr">${esc(ln[2])}</p>`,sub:'İngilizcesi hangisi?',o:r.o,a:r.a,fb:[ln[1],ln[2]]}}
 const dlOrd=(dk,i,lis)=>mkOrd(DL[dk].l[i][1],DL[dk].l[i][2],{sayd:DLOFF[dk]+i,...(lis?{lis:1}:{})});
 function startDlTest(){clearTimeout(G.tm);kaStop();stopSpeak();micOff();G.s=G.sc=null;const d=G.dl,n=d.l.length,dk=G.dk,qs=[],trq=(i,l)=>dlTr(dk,i,l),tre=i=>dlEn(dk,i);
- /* ten questions, easy to hard: what a line means, how it is said in English, the words in order */
- const tr=shuffle([...Array(n).keys()]),lis=canListen(),od=need('q:ord')?[]:shuffle(d.l.map((x,k)=>k).filter(k=>wc(d.l[k][1])>=3&&wc(d.l[k][1])<=9)).slice(0,3).sort((a,b)=>wc(d.l[a][1])-wc(d.l[b][1]));
- const T=k=>tr[k%n],O=k=>od[k]!=null?dlOrd(dk,od[k],k===1&&lis):k%2?tre(T(6+k)):trq(T(4+k),lis);
- qs.push(trq(T(0),false),trq(T(1),false),tre(T(4)),trq(T(2),lis),O(0),tre(T(5)),trq(T(3),lis),O(1),tre(T(6)),O(2));
+ /* ten questions in the order of the sentence lessons: English for the Turkish, Turkish for the English, the words in order */
+ const tr=shuffle([...Array(n).keys()]),T=k=>tr[k%n],dw=k=>wc(d.l[k][1]),od=need('q:ord')?[]:[...tr.filter(k=>dw(k)>=3&&dw(k)<=9),...tr.filter(k=>dw(k)===2||dw(k)>9&&dw(k)<13)].slice(0,3).sort((a,b)=>wc(d.l[a][1])-wc(d.l[b][1]));
+ for(const k of[0,1,2,3])qs.push(tre(T(k)));for(const k of[4,5,6])qs.push(trq(T(k),false));for(const k of[0,1,2])qs.push(od[k]!=null?dlOrd(dk,od[k]):tre(T(7+k)));
  G.qs=qs;G.phase='test';G.qi=0;G.q=qs[0];resPre();save();rerender()}
 /* fill every blank: "had caught / would be" goes into two blanks, "—" means no word */
 function fillB(s,a){const n=(s.match(/___/g)||[]).length,ps=n>1?a.split(' / '):[a];let k=0;const o=s.replace(/___ ?/g,m=>{const x=(ps[k]!=null?ps[k]:ps[0]).trim();k++;return x==='—'?'':x+(m.endsWith(' ')?' ':'')}).replace(/(\w) (?=’(?:ve|ll|m|s|re|d)\b)/g,'$1');return o.charAt(0).toUpperCase()+o.slice(1)}
@@ -6531,7 +6542,7 @@ function startYn(){if(need('yanlis'))return void proSheet('yanlis');const lv=k=>
 /* Ders pekiştirme (G.pk): a short test on the words of one finished lesson, those marked "Tekrar edeceğim" first. Ders sonu tekrarı: its cards once more */
 const ntPut9=(k,l,j)=>{const m=S.ui.pk||(S.ui.pk={}),t=DAY();for(const x in m)if(t-m[x]>30)delete m[x];m[k+l+'|'+j]=t;touch();save()};
 const lesFirst=(l,j)=>shuffle(lesWords(l,j).filter(i=>W[i])).sort((a,b)=>(lst(b)===1)-(lst(a)===1));
-function startPek(l,j){const ids=lesFirst(l,j).slice(0,10);if(!ids.length)return go('home');const qs=ids.map((i,x)=>makeQ(OKK[WQS[x%4]](i)?WQS[x%4]:'en2tr',i));
+function startPek(l,j){const ids=lesFirst(l,j).slice(0,10);if(!ids.length)return go('home');const qs=ids.map((i,x)=>{const k=WQS[x*4/ids.length|0];return makeQ(OKK[k](i)?k:'en2tr',i)});
  stopSpeak();stopTimers();ntPut9('p',l,j);G=newG({kind:'y',pk:1,t:'',l,j,hp:false,phase:'test',qs,q:qs[0],ids:[]});resPre();closeSheet();go('ders')}
 function startLt(l,j){if(need('tekrar'))return proSheet('tekrar');const ids=lesFirst(l,j);if(!ids.length)return go('home');stopSpeak();ntPut9('t',l,j);G={mode:'review',src:'ders',all:ids.length,ids,ci:0,rev:false,ok:0,no:0,out:0};spPrefetch('w',ids);go('tekrar')}
 function rPkRes(){const n=G.n0||G.qs.length;return `<div class="ls res9"><div class="res">${masA(!G.ok?'think':G.bad?'cheer':'trophy','pop')}<h2>${!G.ok?'Biraz daha pratik':G.bad?'Güzel gidiyorsun!':'Hepsi aklında!'}</h2><p class="muted">${G.l} · Ders ${G.j+1} · Pekiştirme</p>
@@ -6591,8 +6602,8 @@ function whGram(q){const t=GR.find(x=>x.id===(q.gt||G.topic&&G.topic.id));if(!t)
  const top=whB('',`<p class="whs">${esc(full)}</p>${tr&&tr!==full&&!q.mst?`<p class="m">${esc(tr)}</p>`:''}`,'ok'),y=q.y!=null&&D&&D.y&&D.y[q.y];
  if(y)return top+whB('',whP(whMk(y)));
  if(q.mst){const m=grCards(t).flatMap(c=>c.slice(1)).find(b=>b[0]==='m'&&whKy(b[1])===whKy(pick));return m?whB('Seçtiğin',`<p class="whs">${esc(plain(m[1]))}</p>`,'no')+whB('Doğrusu',`<p class="whs">${esc(plain(m[2]))}</p>`,'ok')+whB('',whP(m[3])):''}
- if(q.ex&&!fill){const e=grExs(t).find(b=>plain(b[1])===pick||b[2]===pick);return e?whB('Seçtiğin',`<p class="whs">${esc(plain(e[1]))}</p><p class="m">${esc(e[2])}</p>`,'no')+whB('Doğrusu',`<p class="whs">${esc(q.fb[0])}</p><p class="m">${esc(q.fb[1])}</p>`,'ok'):''}
- if(q.ex){let o=top;const d=whD(right,pick);if(pick&&d.same>=right.length-2&&right.length>3&&d.n<3)o+=whB('Yazımı',`<p class="whl">${d.h}</p>`);
+ if(q.ex&&!fill&&!q.gx){const e=grExs(t).find(b=>plain(b[1])===pick||b[2]===pick);return e?whB('Seçtiğin',`<p class="whs">${esc(plain(e[1]))}</p><p class="m">${esc(e[2])}</p>`,'no')+whB('Doğrusu',`<p class="whs">${esc(q.fb[0])}</p><p class="m">${esc(q.fb[1])}</p>`,'ok'):''}
+ if(q.ex){let o=top;const d=whD(right,pick);if(fill&&pick&&d.same>=right.length-2&&right.length>3&&d.n<3)o+=whB('Yazımı',`<p class="whl">${d.h}</p>`);
   const c=grCards(t).find(c=>c.slice(1).some(b=>b[0]==='x'&&b[1]===q.ex));if(c){/* the blocks are drawn by the lesson page, which reads the topic of the lesson */const bs=c.slice(1).filter(b=>/^[ptlohif]$/.test(b[0])).slice(0,2);if(bs.length){G.topic=t;try{o+=whB(esc(c[0]),gHy(bs.map(gBlk).join('')),'whg')}finally{G.topic=G0}}}return o}
  return''}
 /* ----- sentences ----- */
@@ -7007,7 +7018,7 @@ let THT=0,THN=0,HIC=null,HIL=0,HCX='';const HIE=6e4,HCS=new Set();
 const hiOff=()=>{const e=$('#thi');clearTimeout(THT);if(e){e.classList.remove('on');setTimeout(()=>e.remove(),220);e.removeAttribute('id')}};
 /* what a tap on the bubble leads to: a place on the home page, brought into view, and the button there beats like a heart */
 function hiTo(sel,btn){const f=()=>{const e=$(sel);if(!e||CUR!=='home')return;e.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});if(btn)setTimeout(()=>hiBeat($(btn,e)||$(btn)),RM?0:420)};if(CUR!=='home'){go('home');setTimeout(f,350)}else f()}
-const hiEx=id=>{go('oyunlar/tek');setTimeout(()=>{const e=CUR==='oyunlar'&&$(`.axg9 [data-g=${id}]`);if(e){e.scrollIntoView({block:'nearest',inline:'center',behavior:RM?'auto':'smooth'});hiBeat(e)}},500)};
+const hiEx=id=>{go('oyunlar/tek');setTimeout(()=>{const e=CUR==='oyunlar'&&$(`.axg9 [data-g=${id}]`);if(e){e.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});hiBeat(e)}},500)};
 function hiBeat(e){if(!e)return;$$('.kalp9').forEach(x=>x.classList.remove('kalp9'));e.offsetWidth;e.classList.add('kalp9');clearTimeout(e._k);e._k=setTimeout(()=>e.classList.remove('kalp9'),6800)}
 const HID={les:()=>{const t=ltype(),l=curLevel(),j=lsNx(t,l);if(j>=0&&ltSel(t,l)!==j)lsPick(j,1);scGo(0);setTimeout(()=>hiBeat($('.pgs.on .play')),80)},gorev:()=>ACT.toq(),tekrar:()=>startReview('A'),soyle:()=>hiEx('soyle'),dinle:()=>hiEx('dinle'),
  cumle:()=>hiTo('#phd','.sb,.say,button'),konu:()=>hiTo('.tpc'),ogren:()=>go('ogren'),ara:()=>go('ara'),kitaplar:()=>go('kitaplar'),dolap:()=>go('dolap'),lig:()=>go('lig'),yanlis:()=>startYn(),oyun:()=>{go('oyunlar/tek');setTimeout(()=>{if(CUR==='oyunlar')hiBeat($('.axg9 button'))},500)}};
@@ -7094,10 +7105,10 @@ function tiloHi(ms){clearTimeout(THN);let n=0;const go=()=>{if(!S||!S.onb||CUR!=
 /* nothing comes up while a finger is on the glass or the cards are still on their way */
 let HTD=0;for(const n of['touchstart','touchend','touchcancel'])addEventListener(n,e=>{HTD=e.touches.length},{passive:true,capture:true});
 const hiMv=()=>{const v=$('.pgv[data-p=lv]');if(!v||!v.clientWidth)return false;const q=v.scrollLeft/v.clientWidth;return Math.abs(q-Math.round(q))>.01};
-function hiShow(t,x){if(HTD||hiMv())return;hiOff();if(!x){x=hiTx();S.ui.tnt=0;saveLocal();HIL=Date.now()}HIC=x;HCX=hiCx();HCS.add(HCX);const c=HIC,e=document.createElement(c.d?'button':'div');e.id='thi';e.className='thi9'+(c.d?' go':'');if(c.d)e.dataset.act='thi';else e.setAttribute('role','status');
+function hiShow(t,x){if(HTD||hiMv()||hmFr())return;hiOff();if(!x){x=hiTx();S.ui.tnt=0;saveLocal();HIL=Date.now()}HIC=x;HCX=hiCx();HCS.add(HCX);const c=HIC,e=document.createElement(c.d?'button':'div');e.id='thi';e.className='thi9'+(c.d?' go':'');if(c.d)e.dataset.act='thi';else e.setAttribute('role','status');
  e.innerHTML=`${c.a?`<b>${esc(c.a)}</b>`:''}<span>${esc(c.t)}</span>${c.d?ic('next'):''}<i aria-hidden="true"></i>`;document.body.append(e);hiPut(e,t);
  /* it belongs to this Tilo: as soon as his card moves aside, or he is drawn anew, it goes */
- const c0=t.closest('.pgs,.hbg9')||t,x0=crect(c0).left,wt=()=>{if(!e.isConnected)return;if(!t.isConnected||CUR!=='home'||hiMv()||Math.abs(crect(c0).left-x0)>4){if(e.id==='thi')hiOff();return e.remove()}if(!$('#sheet').hidden&&e.id==='thi')hiOff();requestAnimationFrame(wt)};requestAnimationFrame(wt);
+ const c0=t.closest('.pgs,.hbg9')||t,x0=crect(c0).left,wt=()=>{if(!e.isConnected)return;if(!t.isConnected||hiMv()||Math.abs(crect(c0).left-x0)>4){if(e.id==='thi')hiOff();return e.remove()}if(hmFr()){if(e.id==='thi')hiOff();return e.remove()}requestAnimationFrame(wt)};requestAnimationFrame(wt);
  requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('on')));THT=setTimeout(hiOff,Math.max(6500,3500+c.t.length*75))}
 const hiFox=()=>{const t=$('.hbg9 .htilo');if(!t)return null;const r=crect(t);return r.top>60&&r.top+r.height*.6<vpH()?t:null};
 /* is the point that was touched on Tilo himself? His drawing is looked at (small, once per picture): where it is transparent, he is not. Without a finger (keyboard) yes */
@@ -7143,16 +7154,16 @@ function afterLearn(){const q=$('#dq');if(!q)return;q.addEventListener('focus',(
 const ogRe=()=>{const b=$('#ogb');if(b&&CUR==='ogren')b.innerHTML=ogBody();const z=$('#osz');if(z&&CUR==='ogren')z.outerHTML=ogBtn()};
 /* a stroke to the side goes to the tab beside it; the page follows the finger */
 {const v=$('#view');let q=null;const nb=d=>{const o=otSh().map(x=>x[0]);return o[o.indexOf(otCur())+d]};
- v.addEventListener('touchstart',e=>{q=null;if(CUR!=='ogren'||e.touches.length>1||!$('.ogt')||$('.ogt').hidden)return;const t=e.touches[0],[x,y]=vxy(t.clientX,t.clientY);if(x<18||x>vpW()-18||e.target.closest('.ogt,input'))return;
-  for(let n=e.target;n&&n!==v;n=n.parentElement)if(n.scrollWidth>n.clientWidth+4&&/auto|scroll/.test(getComputedStyle(n).overflowX))return;q={x,y,d:0,on:0,v:0,l:x,t:e.timeStamp}},{passive:true});
- v.addEventListener('touchmove',e=>{if(!q)return;const b=$('#ogb'),[x,y]=vxy(e.touches[0].clientX,e.touches[0].clientY),dx=x-q.x,dy=y-q.y;if(!b){q=null;return}
+ document.addEventListener('touchstart',e=>{q=null;if(CUR!=='ogren'||e.touches.length>1||!$('.ogt')||$('.ogt').hidden)return;const t=e.touches[0],[x,y]=vxy(t.clientX,t.clientY);if(x<18||x>vpW()-18||!$('#sheet').hidden||mnOn()||e.target.closest('.ogt,input,.top,#dock,#dkm,#sheet'))return;
+  for(let n=e.target;n&&n!==v&&n!==document.body&&n!==document.documentElement;n=n.parentElement)if(n.scrollWidth>n.clientWidth+4&&/auto|scroll/.test(getComputedStyle(n).overflowX))return;q={x,y,d:0,on:0,v:0,l:x,t:e.timeStamp}},{passive:true});
+ document.addEventListener('touchmove',e=>{if(!q)return;const b=$('#ogb'),[x,y]=vxy(e.touches[0].clientX,e.touches[0].clientY),dx=x-q.x,dy=y-q.y;if(!b){q=null;return}
   if(!q.on){if(Math.abs(dy)>=Math.abs(dx)){if(Math.hypot(dx,dy)>8)q=null;return}if(Math.abs(dx)<9)return;q.on=1;q.x+=Math.sign(dx)*9;v.classList.add('ogs');b.style.transition='none'}
   if(e.cancelable)e.preventDefault();const dt=e.timeStamp-q.t;if(dt>0){q.v=.6*(x-q.l)/dt+.4*q.v;q.l=x;q.t=e.timeStamp}q.d=x-q.x;b.style.transform=`translate3d(${(nb(q.d<0?1:-1)?q.d:q.d*.2).toFixed(1)}px,0,0)`},{passive:false});
  const up=(no,e)=>{const p=q;q=null;if(!p||!p.on)return;const b=$('#ogb');if(!b)return;PGK=Date.now();const d=p.d<0?1:-1,k=nb(d),z=e.timeStamp-p.t<80?-p.v*d:0,off=()=>v.classList.remove('ogs');
   if(no||!k||!(Math.abs(p.d)>vpW()*.28||z>.35&&Math.abs(p.d)>14)||otLk(k)){b.style.transition='transform .22s ease';b.style.transform='';setTimeout(off,240);if(!no&&k&&otLk(k)&&Math.abs(p.d)>60)proSheet(otK(k));return}
   const go=()=>{ACT.ot({dataset:{v:k}});const n=$('#ogb');if(!n||RM)return off();n.style.transform=`translate3d(${d*70}%,0,0)`;n.offsetWidth;n.style.transition='transform .22s cubic-bezier(.2,.8,.3,1)';n.style.transform='';setTimeout(()=>{n.style.transition='';off()},240)};
   if(RM)return go();b.style.transition='transform .13s ease-in';b.style.transform=`translate3d(${-d*100}%,0,0)`;setTimeout(()=>{if(CUR==='ogren')go();else off()},130)};
- v.addEventListener('touchend',e=>up(0,e),{passive:true});v.addEventListener('touchcancel',e=>up(1,e),{passive:true})}
+ document.addEventListener('touchend',e=>up(0,e),{passive:true});document.addEventListener('touchcancel',e=>up(1,e),{passive:true})}
 /* every tab stays where it was left (also behind an opened topic); the whole page begins at its start again after another page (tabReset) */
 const ogKeep=()=>{D.at[otCur()]={y:scTop(),n:D.n}},ogBack=()=>{const a=D.at[otCur()]||{y:0,n:60};D.n=a.n;refreshView();scGo(a.y)};
 /* ----- the filters ----- */
@@ -7270,7 +7281,7 @@ function rGram(){const id=S.ui.gsel,t=GR.find(x=>x.id===id);
  return `<div class="row" style="margin:2px 0 12px;flex-wrap:nowrap"><button class="ib sm" data-act="gback" aria-label="Konulara dön">${ic('back')}</button><h2 class="grow" style="font-size:calc(21px*var(--fz,1));font-weight:900;line-height:1.2">${esc(t.t)}<small class="gen">${esc(t.en)}</small></h2>${lvdot(t.lv)}</div>
  <div class="grh">${mas('teach')}<p class="muted" style="font-size:calc(14.5px*var(--fz,1));margin:0">Önce konu, sonra test. Kaydırarak ilerle, İngilizcelere dokununca dinlersin.</p></div>
  <div class="card gbox"><p style="font-weight:800">${esc(t.s)}</p><div class="gidx">${grCards(t).map((c,k)=>`<button data-act="gquiz" data-l="${t.lv}" data-j="${j}" data-c="${k+1}"><span class="n">${k+1}</span><span class="grow">${esc(c[0])}</span>${ic('next')}</button>`).join('')}</div></div>
- <div class="btns" style="margin-top:14px"><button class="btn pri wide" data-act="gquiz" data-l="${t.lv}" data-j="${j}">${ic('play')}Derse başla · ${grExs(t).length} örnek</button><button class="btn wide" data-act="gquiz" data-q="1" data-l="${t.lv}" data-j="${j}">${ic('target')}Yalnızca test · ${GQN} soru</button>${GM&&GM[t.id]&&GM[t.id].f&&!need('kelimeler')?`<button class="btn soft wide" data-act="v3">${ic('repeat')}Fiillerin 3 hâli</button>`:''}</div>${sc!=null?`<p class="muted" style="text-align:center;font-size:calc(13.5px*var(--fz,1));margin-top:10px">En iyi sonucun %${sc}</p>`:''}`}
+ <div class="btns" style="margin-top:14px"><button class="btn pri wide" data-act="gquiz" data-l="${t.lv}" data-j="${j}">${ic('play')}Derse başla · ${grExs(t).length} örnek</button><button class="btn wide" data-act="gquiz" data-q="1" data-l="${t.lv}" data-j="${j}">${ic('target')}Yalnızca test · ${gqN()} soru</button>${GM&&GM[t.id]&&GM[t.id].f&&!need('kelimeler')?`<button class="btn soft wide" data-act="v3">${ic('repeat')}Fiillerin 3 hâli</button>`:''}</div>${sc!=null?`<p class="muted" style="text-align:center;font-size:calc(13.5px*var(--fz,1));margin-top:10px">En iyi sonucun %${sc}</p>`:''}`}
 
 /* ---------- phrasal verbs: among the words of the lessons (seqMake) and of Öğren > Kelimeler; they come with the words (words6.json) ----------
    pv.json (built by build/v65/kur_pv.py): [verb, meaning, level, example with the particle in [ ], translation, 1 = the object may stand between, particles that would be right as well] */
@@ -7348,22 +7359,22 @@ const gTone=id=>(GSEC.find(x=>x[2].includes(id))||GSEC[0])[1];
 /* the cover (08a_kapak.js); mv: the moving one on the banner */
 /* listening and speaking have a painted cover */
 const gPrev=(id,mv)=>id==='dinle'||id==='soyle'?`<span class="vgp" aria-hidden="true"><img class="gki" src="img/al-${id}.webp" alt="" loading="lazy" draggable="false"></span>`:`<span class="vgp" aria-hidden="true">${gArt(id,mv)}</span>`;
-/* ---------- the page: all of it on one screen ----------
-   On top the cards of "Tekrar edeceklerim" or the round of "Yanlışlarım" (axl; AXL = what was chosen), below them the two races, then the exercises in two rows that slide sideways */
-let AXL='';const AXG=['dinle','soyle','es','yildirim','anlamsec','tanimsec','yaz','karma','bosluk','diz','kalip','karisik'];
-const axN=()=>need('tekrar')?0:revW().length+revP().length,axNow=()=>AXL||(!axN()&&ynN()?'yn':'tk');
-function rGames(){if(gtOff('oyunlar'))return gtPage('oyunlar');const s=axNow(),n=axN(),y=ynN(),tb=(k,t,c)=>`<button role="tab" data-act="axl" data-v="${k}" aria-selected="${s===k}">${t}${c?`<em${k==='tk'?' id="tkn"':''}>${fmt(c)}</em>`:''}</button>`,
-  gs=AXG.map(id=>GAMES.find(g=>g.id===id)).filter(g=>needOK(g)&&(g.hm||!gmHid(g))),o=gs.filter(g=>!need('g:'+g.id)),l=[...o,...gs.filter(g=>!o.includes(g))];
- setTimeout(axFit);
- return `<div class="ax9"><div class="gmh"><h1 class="h1">Alıştırmalar</h1>${gmBadge()}</div>
- <div class="axt9"><div class="axs9" role="tablist">${tb('tk','Tekrar',n)}${tb('yn','Yanlışlarım',y)}</div>${s==='tk'&&n?`<button class="btn pri sm" data-act="review" data-src="A" aria-label="Tekrar et">${ic('repeat')}Tekrar et</button>`:''}</div>
- <div class="axp9">${s==='tk'?need('tekrar')?axPro('tekrar'):n?tkStrip():axNo('Tekrar listen boş','Kelime kartlarında “Tekrar edeceğim” dediklerin burada birikir'):need('yanlis')?axPro('yanlis'):y?ynBan():axNo('Listende yanlış kalmadı','Yanlış yaptığın sorular burada birikir')}</div>
- ${onOn()?`<div class="axo9">${DUO.map(([h,i,t,d])=>`<button data-act="duo" data-h="${h}">${ic(i)}<span><b>${t}</b>${need(h)?proTag():`<small>${d}</small>`}</span></button>`).join('')}</div>`:''}
- <div class="axg9">${l.map(g=>{const k=need('g:'+g.id);return `<button class="kb-${g.id}${k?' lk':''}" data-act="game" data-g="${g.id}"${k?` aria-label="${esc(g.n)} (Pro)"`:''}>${gPrev(g.id,1)}<b>${g.n}</b>${k?proTag():''}</button>`}).join('')}</div></div>`}
+/* ---------- the page ----------
+   On top the cards of "Tekrar edeceklerim" (without any the round of "Yanlışlarım"), then the exercises two by two, at the end the two races. The page goes down */
+const AXG={dinle:'Dinle, kelimeleri sırala',soyle:'Dinle, sesli söyle',es:'60 saniyede eşleri bul',yildirim:'Doğru mu, yanlış mı?',anlamsec:'Doğru anlamı seç',tanimsec:'İngilizce tanımdan kelimeyi bul',yaz:'Türkçesini gör, İngilizcesini yaz',karma:'Harfleri sıraya diz',bosluk:'Cümledeki eksik kelimeyi bul',diz:'Duyduğun cümleyi kur',kalip:'Günlük cümlelerin anlamını bul',karisik:'Farklı sorular bir arada'};
+const axN=()=>need('tekrar')?0:revW().length+revP().length,axY=()=>need('yanlis')?0:ynN();
+function rGames(){if(gtOff('oyunlar'))return gtPage('oyunlar');const n=axN(),y=axY(),
+  gs=Object.keys(AXG).map(id=>GAMES.find(g=>g.id===id)).filter(g=>needOK(g)&&(g.hm||!gmHid(g))),o=gs.filter(g=>!need('g:'+g.id)),l=[...o,...gs.filter(g=>!o.includes(g))];
+ setTimeout(tkFit);
+ return `<div class="ax9"><div class="gmh"><h1 class="h1">Alıştırmalar</h1>${n||y?`<button class="btn pri sm" data-act="axre">${ic('repeat')}Tekrar et</button>`:''}</div>
+ <div class="axp9">${need('tekrar')?axPro('tekrar'):n?tkStrip():y?ynBan():axNo('Tekrar listen boş','Kelime kartlarında “Tekrar edeceğim” dediklerin burada birikir')}</div>
+ <div class="axg9">${l.map(g=>{const k=need('g:'+g.id);return `<button class="kb-${g.id}${k?' lk':''}" data-act="game" data-g="${g.id}"${k?` aria-label="${esc(g.n)} (Pro)"`:''}>${gPrev(g.id,1)}<span><b>${g.n}</b><small>${AXG[g.id]}</small></span>${k?proTag():''}</button>`}).join('')}</div>
+ ${onOn()?`<div class="axg9">${DUO.map(([h,i,t,d])=>{const k=need(h);return `<button class="kb-${h}${k?' lk':''}" data-act="duo" data-h="${h}"${k?` aria-label="${t} (Pro)"`:''}>${gPrev(h,1)}<span><b>${t}</b><small>${d}</small></span>${k?proTag():''}</button>`}).join('')}</div>`:''}</div>`}
+/* "Tekrar et": the cards, or the questions answered wrong; with both the learner says which */
+function axRe(){const n=axN(),y=axY(),a=(k,i,c,t,d)=>`<button class="gsx" data-act="${k}"><span class="ti ${c}">${ic(i)}</span><span class="grow"><b>${t}</b><small>${d}</small></span>${ic('next')}</button>`;
+ if(n&&y){sfx('tap');SH=null;return sheet(`${shX()}<h2 class="lsh gsh">Ne tekrar edelim?</h2>${a('review" data-src="A','cards','t-co','Tekrar edeceklerim',`${fmt(n)} kart`)}${a('yn','x','t-lav','Yanlışlarım',`${fmt(y)} soru`)}`)}
+ y&&!n?startYn():ACT.review({dataset:{src:'A'}})}
 const axNo=(t,d)=>`<div class="axe9">${mas('cheer')}<b>${t}</b><p>${d}</p></div>`,axPro=k=>`<button class="axe9" data-act="prosh" data-k="${k}">${proTag()}<b>${PRS[k][0]}</b><p>${PRS[k][1]()}</p></button>`;
-function axPick(v){if(axNow()===v)return;AXL=v;sfx('tap');const x=$('.axg9'),l=x?x.scrollLeft:0;refreshView();const e=$('.axg9');if(e)e.scrollLeft=l}
-/* the height between the top bar and the dock; a card whose words need more than it has gets smaller letters */
-function axFit(){const q=$('.ax9'),m=$('main'),t=$('.top');if(!q||!m)return;q.style.setProperty('--axh',`calc(var(--ah) - ${t?t.offsetHeight:0}px - ${parseFloat(getComputedStyle(m).paddingTop)||0}px - var(--dks) - 12px)`);tkFit()}
 function tkFit(){for(const c of $$('.tkk9:not([data-f])')){c.dataset.f=1;const w=$('.en.w1',c),k=$('.kr9',c),st=z=>c.style.setProperty('--cfz',z.toFixed(3));let z=1;
  /* a long word stays on one line */
  if(w){const r=(c.clientWidth-32)/w.scrollWidth;if(r<1)w.style.fontSize=(parseFloat(getComputedStyle(w).fontSize)*r*.98).toFixed(1)+'px'}
@@ -7377,7 +7388,7 @@ function ynBan(){const k=ynKeys(),n=t=>k.filter(x=>t.includes(x[0])).length;
 /* "Tekrar edeceklerim": every card of the list lies here side by side. TKA: their numbers; the cards are written as the finger comes near them */
 let TKA=[],TKR=0;const TKF='Kartlar yüklenemedi. İnterneti kontrol edip yeniden dene.';
 function tkStrip(){const pn=!PVB&&!PVE&&Object.keys(S.pvq).some(k=>k[0]!=='3'),ph=!PH&&!need('cumle')&&Object.keys(S.phq).length;
- if((pn||ph)&&!TKR){TKR=1;Promise.all([pn&&pvLoad(),ph&&loadPH()].map(x=>Promise.resolve(x).catch(()=>{}))).then(()=>{if(CUR==='oyunlar'&&axNow()==='tk'&&(pn&&PVB||ph&&PH))refreshView();else if($('#tke'))$('#tke').textContent=TKF;TKR=0})}
+ if((pn||ph)&&!TKR){TKR=1;Promise.all([pn&&pvLoad(),ph&&loadPH()].map(x=>Promise.resolve(x).catch(()=>{}))).then(()=>{if(CUR==='oyunlar'&&(pn&&PVB||ph&&PH))refreshView();else if($('#tke'))$('#tke').textContent=TKF;TKR=0})}
  TKA=[...revW(),...(PH?revP():[])];if(!TKA.length)return `<div class="axe9" id="tke">${pn||ph?'Yükleniyor…':TKF}</div>`;setTimeout(tkBind);
  return `<div class="tkc9" id="tkc">${TKA.slice(0,20).map(tkCard).join('')}</div>`}
 function tkCard(i){const p=phI1(i),v=isPv(i)?PVB[pvI(i)]:null,t=isI3(i)?i3K(i):-1,x=t>=0?IV[t]:p!=null?PH.p[p]:v||W[i],w=i>=0,
@@ -7387,7 +7398,7 @@ function tkCard(i){const p=phI1(i),v=isPv(i)?PVB[pvI(i)]:null,t=isI3(i)?i3K(i):-
  <b class="en${p!=null?' ph':/\s/.test(x[0])?'':' w1'}">${esc(x[0])}</b><div class="trz9"><p class="tr">${esc(tr)}</p><p class="hint">Türkçesi için karta dokun</p></div>${t>=0?i3Dl(t):''}${ex?`<div class="exb"><p class="ex">${ex[0]}</p>${ex[1]?`<p class="ext">${esc(ex[1])}</p>`:''}</div>`:''}
  <div class="tkb9">${t>=0?hasAudio()?`<button class="ib co say" data-act="say3" data-k="${t}" aria-label="Üç hâlini dinle">${ic('sound')}</button>`:'':p!=null?sayP(p):sayBtn(x[0],'co',w?i:undefined)}<button class="btn sm" data-act="tkok" data-i="${i}">${ic('check')}Öğrendim</button></div></div>`}
 const tkAt=e=>{const c=e.firstElementChild;return c?Math.max(0,Math.min(TKA.length-1,Math.round(e.scrollLeft/(c.offsetWidth+10)))):0};
-function tkFill(){const e=$('#tkc');if(!e)return;const k=tkAt(e),n=e.children.length;if(n<TKA.length&&k>n-8)e.insertAdjacentHTML('beforeend',TKA.slice(n,n+20).map(tkCard).join(''));const c=$('#tkn');if(c)c.textContent=fmt(TKA.length);tkFit()}
+function tkFill(){const e=$('#tkc');if(!e)return;const k=tkAt(e),n=e.children.length;if(n<TKA.length&&k>n-8)e.insertAdjacentHTML('beforeend',TKA.slice(n,n+20).map(tkCard).join(''));tkFit()}
 function tkBind(){const e=$('#tkc');if(!e||e._b)return;e._b=1;let f=0;e.addEventListener('scroll',()=>{if(!f)f=requestAnimationFrame(()=>{f=0;tkFill()})},{passive:true})}
 /* "Öğrendim": the card leaves the list */
 function tkOk(b){const i=+b.dataset.i,k=TKA.indexOf(i),c=b.closest('.tkk9');if(k<0)return;rvMark(i,true,true);TKA.splice(k,1);activity();checkAch();save();sfx('swR');buzz(10);
@@ -7509,6 +7520,9 @@ const dOf=l=>l.map((s,k)=>k?s[0]+s.slice(1).join(' '):'M'+s.join(' ')).join('');
 const pen=`<path d="M0 0L-6-13.500H6Z" fill="#e6cfa9"/><path d="M0 0L-2.700-6H2.700Z" fill="${INK}"/><rect x="-6" y="-48" width="12" height="34.600" fill="${GO}"/><rect x="2" y="-48" width="4" height="34.600" fill="${GE}"/><rect x="-6" y="-48" width="3.400" height="34.600" fill="#e8c988"/><rect x="-6" y="-53.500" width="12" height="6" fill="#b9bfc6"/><path d="M-6-53.500V-58Q-6-62 0-62T6-58V-53.500Z" fill="#b5685c"/>`;
 const tile=(w,h,t,s,f=C,e=CE,c=INK)=>box(-w/2,-h/2,w,h,7,f,e,4.500)+T(0,s*.35,s,t,c);
 const KQ=[['R',28,60,-8],['V',58,40,8],['E',88,64,-4],['I',118,38,-9],['R',148,60,8]];
+/* a player: head and shoulders; and the plate he stands on, with n of 5 points */
+const hd=(x,y,k,f,e)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-17 22Q-17 5 0 5T17 22Z" fill="${e}"/><circle cy="-5" r="11.500" fill="${f}"/></g>`;
+const pl=(c,x,f,e,h,n)=>g(c,box(x,16,58,74,12,f,e,6)+hd(x+29,45,1.05,h,'rgb(255 255 255/.55)')+[0,1,2,3,4].map(k=>`<circle cx="${x+11+k*9}" cy="79" r="3" fill="#fff" opacity="${k<n?1:.3}"/>`).join(''));
 const card=(a,k,f,e,s,top)=>`<g class="kz-q${k}" transform="rotate(${a} 88 170)"><rect x="66.500" y="26" width="43" height="59" rx="8" fill="${e}"/><rect x="66.500" y="22.500" width="43" height="59" rx="8" fill="${f}"/><rect x="69.700" y="25.700" width="36.600" height="52.600" rx="5.500" fill="none" stroke="${top?INK:'#fff'}" stroke-opacity="${top?.16:.3}" stroke-width="1.200"/>${s}</g>`;
 const A={
 es:[()=>sh(88,87,70)+g('',['E','F'].map(l=>[[PA,'l',C,CE,31,'river',INK],[PB,'r',GO,GE,110.5,'nehir','#3d2c0c']].map(([p,c,f,e,x,t,i])=>g('kz-'+c,l==='E'?`<path d="${p}" fill="${e}" transform="translate(0 5)"/>`:`<path d="${p}" fill="${f}"/>${T(x-(c==='l'?0:-1),30,17.500,t,i)}`)).join('')).join(''),'translate(17.5 31)')],
@@ -7537,7 +7551,13 @@ karisik:[()=>sh(88,97,56,4,.22)
  +card(27,4,'#6b8a70','#42593f',`<path d="M88 43l5 5 10-11.500" fill="none" stroke="${C}" stroke-width="4.200" stroke-linecap="round" stroke-linejoin="round"/>`)
  +card(-13.5,1,'#5f8099','#3a546a',`<g transform="translate(73 49) rotate(32) scale(.3)"><path d="M0 0L-8-15H8Z" fill="${C}"/><path d="M-8-18H8V-46H-8ZM-8-50H8V-54Q8-60 0-60T-8-54Z" fill="${C}"/></g>`)
  +card(13.5,3,GO,GE,`<text x="98.5" y="58" font-size="34" text-anchor="middle" fill="#3d2c0c">”</text>`)
- +card(0,2,C,CE,T(88,59,21,'Aa')+T(75,36.500,8,'A','#a8624f')+T(101,75,8,'a','#a8624f'),1),'translate(7 4.6) scale(.92)')]};
+ +card(0,2,C,CE,T(88,59,21,'Aa')+T(75,36.500,8,'A','#a8624f')+T(101,75,8,'a','#a8624f'),1),'translate(7 4.6) scale(.92)')],
+/* the two races: two players and the "VS" between them; the podium with the cup */
+duel:[()=>sh(88,100,60)+pl('kz-a',14,'#5f8099','#3a546a',C,4)+pl('kz-b',104,GO,GE,'#fff3d6',2)
+ +g('kz-z',`<circle cx="88" cy="58" r="19" fill="#5e2338"/><circle cx="88" cy="54" r="19" fill="${C}"/><circle cx="88" cy="54" r="17.500" fill="none" stroke="#5e2338" stroke-opacity=".18" stroke-width="1.500"/>`+T(88,60.500,17.500,'VS','#7a2f49'))],
+canli:[()=>sh(88,106,66)+box(18,72,46,28,6,'#5f8099','#3a546a',5)+box(112,80,46,20,6,'#b5614e','#7f3e30',5)+box(62,56,52,44,7,C,CE,5)+T(41,93,19,'2',C)+T(135,96,16.500,'3',C)+T(88,87,24,'1','#2f4a36')
+ +g('kz-u2',hd(41,50,.8,C,CE))+g('kz-u2',hd(135,58,.8,C,CE))
+ +g('kz-u',`<path d="M74 17H64Q62 33 77 35M102 17H112Q114 33 99 35" fill="none" stroke="${GE}" stroke-width="4.500" stroke-linecap="round"/><path d="M73 10H103V22Q103 39 88 39T73 22Z" fill="${GE}" transform="translate(0 3)"/><path d="M73 10H103V22Q103 39 88 39T73 22Z" fill="${GO}"/><path d="M78 14V22Q78 29 82 32" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/><path d="M85 38H91V46H85Z" fill="${GE}"/><rect x="77" y="45" width="22" height="8" rx="3" fill="#8f6a2c"/>`)]};
 const art=(id,mv)=>`<svg class="kpk${mv?' kmv':''}" viewBox="0 0 176 112" aria-hidden="true">${A[id][0](mv,id+(mv?'1':'0'))}</svg>`;
 return (id,mv=0)=>A[id]?art(id,mv):''})();
 
@@ -7818,14 +7838,14 @@ const ONW=5,OND=2,ONB=1;/* won · drawn · each person left behind in a room */
 const onOn=()=>shown('cevrimici');
 const onHere=()=>!!(FB&&FB.render);
 /* id, picture, name, what it is */
-const DUO=[['duel','bolt','Rakip bul','Bire bir'],['canli','trophy','Yarışma odası','10 kişiye kadar']];
-/* how often somebody has played, won, and the share of it */
-function onCard(){const l=S.st.live||0,w=Math.min(l,S.st.win||0),x=(v,t)=>`<span><b>${v}</b>${t}</span>`;
+const DUO=[['duel','bolt','Rakip bul','Bir kişiyle bire bir yarış'],['canli','trophy','Yarışma odası','Arkadaşlarınla yarış']];
+/* how often somebody has played, won, and the share of it: d = Rakip bul (st.dl, st.dw), else Yarışma odası (st.rl, st.rw). Counted since v158; st.live and st.win go on with all of them, for the badges */
+function onCard(k){const d=k==='d',l=S.st[d?'dl':'rl']||0,w=Math.min(l,S.st[d?'dw':'rw']||0),x=(v,t)=>`<span><b>${v}</b>${t}</span>`;
  return `<div class="onc g-o" role="img" aria-label="${fmt(l)} oyun, ${fmt(w)} galibiyet${l?`, kazanma oranı yüzde ${Math.round(w/l*100)}`:''}"><div class="ons">${x(fmt(l),'oyun')}${x(fmt(w),'galibiyet')}${x(l?'%'+Math.round(w/l*100):'–','kazanma oranı')}</div></div>`}
 /* ---------- the end of a race (called by live.js) ----------
    r: p = XP for the race, w = for the result, wt = its name, low = the full rounds of the day are used up */
 const ONL={W:ONW,D:OND,B:ONB,
- fin(score){const low=rdLow(),r={p:0,w:0,wt:'',low};S.st.live=(S.st.live||0)+1;if(+score>0)r.p=pracXp(5,GMXP);dqInc('game',1);dqInc('onl',1);activity();touch();save();checkAch();return r},
+ fin(score,d){const low=rdLow(),r={p:0,w:0,wt:'',low},k=d?'dl':'rl';S.st.live=(S.st.live||0)+1;S.st[k]=(S.st[k]||0)+1;if(+score>0)r.p=pracXp(5,GMXP);dqInc('game',1);dqInc('onl',1);activity();touch();save();checkAch();return r},
  /* what was really given comes back */
  bonus(r,n,t){if(!r||r.wt||!(n>0))return 0;r.wt=t;if(r.low)return 0;r.w=addXp(n);save();return r.w},
  html(r){if(!r)return `<p class="muted" style="font-size:calc(13.5px*var(--fz,1));text-align:center">Tek başına oynadın. XP en az iki kişiyle yarışınca kazanılır.</p>`;const l=lvMe();
@@ -7853,16 +7873,8 @@ const phPool=(src,dy)=>dy?PH.p.map((p,k)=>k).filter(k=>PHD.has(k)&&(src==='mix'?
 const GSE9={};
 function gQue(k,a){const s=GSE9[k]||(GSE9[k]=new Set()),n=a.filter(i=>!s.has(i));if(!n.length){s.clear();return shuffle([...a])}return[...shuffle(n),...shuffle(a.filter(i=>s.has(i)))]}
 const gUse=i=>{G.used.add(i);if(GSE9[G.qk])GSE9[G.qk].add(i);return i},gUseP=k=>{G.up.add(k);if(GSE9[G.qk+'p'])GSE9[G.qk+'p'].add(k);return k};
-/* ---------- one level for all games ----------
-   The round badge beside "Oyunlar" shows it; a tap opens the choice. S.pool = a level or 'mix' (all that are open). A level that has been closed since counts as 'mix' */
-const gmSrc=()=>S.pool!=='mix'&&gmLvs().includes(S.pool)?S.pool:'mix';
-const gmMix=c=>`<span class="gmx ${c||''}">${ic('shuffle')}</span>`;
-const gmBadge=()=>{const s=gmSrc();return `<button class="gml" data-act="gmlv" aria-label="Alıştırmaların seviyesi: ${s==='mix'?'karışık':s+' '+LVN[s]}, değiştir">${s==='mix'?gmMix():lvImg(s)}</button>`};
-function gmLvSheet(){const cur=gmSrc(),ls=gmLvs(),on=s=>s===cur?' class="on" aria-current="true"':'';sfx('tap');
- SH=null;sheet(`${shX()}<h2 class="lsh gsh">Alıştırmaların seviyesi</h2><p class="muted gsp">Seçtiğin seviye bütün alıştırmalarda geçerli olur.</p>
- <div class="gsg n6">${L6.map(l=>ls.includes(l)?`<button data-act="gsrc" data-s="${l}"${on(l)}>${lvImg(l)}<b>${LVN[l]}</b></button>`:`<button class="lk" data-act="gmlk" data-l="${l}" aria-label="${l} ${LVN[l]}, ${proLv(l)?'Pro ile açılır':'kilitli'}">${lvImg(l)}<b>${LVN[l]}</b>${ic('lock')}</button>`).join('')}</div>
- <button data-act="gsrc" data-s="mix" class="gsx${cur==='mix'?' on':''}"${cur==='mix'?' aria-current="true"':''}>${gmMix('s')}<span class="grow"><b>Karışık</b><small>${ls.length>1?`${ls[0]}–${ls[ls.length-1]} arası bütün kelimeler`:'Açtığın bütün kelimeler'}</small></span></button>`)}
-function gmPick(s){if(s!=='mix'&&!gmLvs().includes(s))return;S.pool=s;touch();save();closeSheet();if(CUR==='oyunlar')refreshView()}
+/* ---------- the words of the games come from all levels that are open ---------- */
+const gmSrc=()=>'mix';
 /* into a game through the door of its level; what is closed only opens its window */
 function gameGo(id,dy){const g=GAMES.find(x=>x.id===id);if(!g)return;if(g.hm){const s=gmSrc();return prac(id,s==='mix'?'':s)}if(dy||need('g:'+id)||gSen(g)&&!gmLvO(id).length||!needOK(g))return startGame(id,dy);const s=gmSrc();if(s!=='mix'&&!gmLvO(id).includes(s))return startGame(id);prDoor(()=>startGame(id),s)}
 
@@ -9558,7 +9570,7 @@ function snPeDraw(){const x=snX(SNE.x);SH=null;sheet(`${shX()}<h2 class="lsh">Ha
  <div class="btns"><button class="btn pri wide" data-act="snps">Planı hazırla</button>${snPl()?'<button class="btn soft wide" data-act="snpq">Planı kaldır</button>':''}</div>`)}
 const snPeKeep=()=>{const v=($('#snpd')||{}).value||'',m=v.match(/^(\d{4})-(\d\d)-(\d\d)$/);if(SNE)SNE.d=m?Math.round(Date.UTC(+m[1],m[2]-1,+m[3])/864e5):0};
 function snPs(){snPeKeep();const n=SNE.d-DAY();if(!SNE.d){toast('Sınav gününü seç');return}if(n<1||n>730){toast('Sınav günü yarından sonraki iki yıl içinde olmalı');return}
- S.ui.gl=SNE.g;S.ui.snx=SNE.x;S.sn.pl={[Date.now()]:[SNE.x,SNE.d,...(snX(SNE.x).fl?[SNE.f]:[])]};touch();save();closeSheet();loadSN().then(()=>{snDay();save();if(MD==='yol'&&HZE.includes(SNE.x)){S.ui.hz=SNE.x;if(snX(SNE.x).fl)S.ui.snf=SNE.f;save()}CUR==='yol'||CUR==='snv'||CUR==='koc'||CUR==='sinavlar'&&!SNR[0]?refreshView():go(MD==='yol'?'snv':'sinavlar/');toast('Planın hazır')}).catch(()=>go(MD==='yol'?'snv':'sinavlar/'))}
+ S.ui.gl=SNE.g;S.ui.snx=SNE.x;S.sn.pl={[Date.now()]:[SNE.x,SNE.d,...(snX(SNE.x).fl?[SNE.f]:[])]};if(HZE.includes(SNE.x)){const e=dIso(SNE.d),a=sdNx(SNE.x).find(t=>t.startsWith(e)),o={...(S.ui.sdt||{})};if(a&&a===sdNx(SNE.x)[0])delete o[SNE.x];else o[SNE.x]=a||e+'T'+((SDT[SNE.x]||[])[0]||'T10:15').slice(11);S.ui.sdt=o}touch();save();closeSheet();top();loadSN().then(()=>{snDay();save();if(MD==='yol'&&HZE.includes(SNE.x)){S.ui.hz=SNE.x;if(snX(SNE.x).fl)S.ui.snf=SNE.f;save()}CUR==='yol'||CUR==='snv'||CUR==='koc'||CUR==='sinavlar'&&!SNR[0]?refreshView():go(MD==='yol'?'snv':'sinavlar/');toast('Planın hazır')}).catch(()=>go(MD==='yol'?'snv':'sinavlar/'))}
 function snPq(){S.sn.pl={[Date.now()]:[]};S.ui.spl=null;touch();save();closeSheet();refreshView()}
 
 /* ---------- profile: what is learnt, this week, league quest, levels, wardrobe, badges ---------- */
@@ -9712,7 +9724,8 @@ const stProL=()=>trOnly()?`Ücretsiz deneme, ${trLeft()} kaldı`:isPro()?gfOn()&
 /* everybody sees the page, only the owner's device has the switch */
 function stPro(){const p=isPro(),tr=trOnly();return `<div class="grp">${S.set.own?`<button class="sr2" role="switch" aria-checked="${p}" data-act="protog">${stI('crown','t-am')}<span class="tx"><b>Pro sürüm</b><small>${p?'Açık: her şey kullanılabilir':'Kapalı: ücretsiz sürümü görüyorsun'}. Bu anahtar yalnızca sende var.</small></span><span class="sw"></span></button>`:''}${tr?`<div class="sr2">${stI('clock','t-ok')}<span class="tx"><b>Ücretsiz denemen sürüyor</b><small>${trLeft()} kaldı · ${dTx(trEnd())} günü biter</small></span></div>`:''}<button class="sr2" data-act="gopro">${stI('spark','t-lav')}<span class="tx"><b>${tr?'Planlar':p?'Pro’nun içindekiler':'Pro’ya geç'}</b><small>${tr?'Deneme bitince neyle devam edeceğini seç':p?gfOn()&&!S.set.own&&!S.set.pro?gfTx(gfOn()):'Neler açık, bir bak':proLine()}</small></span>${ic('next')}</button>${!p&&trFree()?`<button class="sr2" data-act="trial">${stI('gift','t-ok')}<span class="tx"><b>${TRD} gün ücretsiz dene</b><small>${trLine(trPl())}</small></span>${ic('next')}</button>`:''}${NAT()?`<button class="sr2" data-act="strest">${stI('repeat','t-am')}<span class="tx"><b>Satın alımı geri yükle</b><small>Aynı Apple hesabıyla aldıysan</small></span>${ic('next')}</button>${STP&&STP.on?`<button class="sr2" data-act="stman">${stI('gear','t-sky')}<span class="tx"><b>Planını yönet</b><small>Değiştir ya da iptal et</small></span>${ic('next')}</button>`:''}`:S.set.own||p&&!tr&&!(gfOn()||{}).e?'':`<button class="sr2" data-act="kod">${stI('copy','t-am')}<span class="tx"><b>Kodum var</b><small>${p&&!tr?'Yeni kodunu yaz, süren uzasın':'Pro ya da indirim kodunu yaz'}</small></span>${ic('next')}</button>`}</div>${S.set.own?`<div class="grp"><button class="sr2" data-act="own" data-k="ver">${stI('gift','t-lav')}<span class="tx"><b>Birine Pro ver</b><small>Kod oluştur, istediğin kişiye gönder</small></span>${ic('next')}</button>${stRow('sahip','gear','t-co','Sahip ayarları','Ayrıcalıklar, fiyatlar, kişiler')}</div>`:''}`}
 function stDers(){
- return `<div class="grp">${swR('mn','Akılda kalsın','Kelime kartlarındaki hatırlatma cümlesi','spark','t-lav')}${swR('tn','İngilizce tanım','Ders kartlarında kelimenin İngilizce açıklaması','book','t-sky')}</div>`;}
+ return `<div class="grp">${swR('mn','Akılda kalsın','Kelime kartlarındaki hatırlatma cümlesi','spark','t-lav')}${swR('tn','İngilizce tanım','Ders kartlarında kelimenin İngilizce açıklaması','book','t-sky')}</div>
+ <div class="grp"><div class="sr2">${stI('target','t-ok')}<span class="tx"><b>Dil bilgisi testi</b><small>Bir konunun sonunda kaç soru sorulsun</small></span><div class="seg gqs" role="group" aria-label="Dil bilgisi testindeki soru sayısı">${[10,20].map(n=>`<button data-act="setv" data-k="gq" data-v="${n}" aria-pressed="${gqN()===n}">${n}</button>`).join('')}</div></div></div>`;}
 function stGor(){
  return `<div class="grp"><div class="thm" style="grid-template-columns:repeat(3,1fr)">${[['day','Gündüz','#faf6f1','#fff','#ff6f61'],['night','Gece','#16131a','#221e27','#ff7a6c'],['auto','Otomatik','linear-gradient(90deg,#faf6f1 50%,#16131a 50%)','#ccc','#ff6f61']].map(([k,n,bg,c,a])=>`<button data-act="setv" data-k="theme" data-v="${k}" aria-pressed="${S.set.theme===k}"><span class="pv" style="background:${bg}"><i style="background:${c}"></i><i style="background:${a}"></i></span>${n}</button>`).join('')}</div></div>
  ${vkRow()}<div class="grp mt9">${ntRow()}${S.set.own?`<button class="sr2" data-act="own" data-k="fzac"><span class="ti t-co">${ic('abc')}</span><span class="tx"><b>Yazı boyutu</b><small>Bütün telefonlar için sen ayarlarsın</small></span>${ic('next')}</button>`:''}</div>
@@ -11025,8 +11038,8 @@ function imSet(){document.documentElement.classList.toggle('imm',IMM.includes(CU
 /* ---------- the exam path: LGS, YDT, YDS and YÖKDİL ----------
    A way of its own beside the levels (#yol/yds and so on, HZE). It climbs from below: every word set of sinav.json is a part with lessons of five words, a lesson for every kind of question,
    sentences, speaking, a review and a test; after every third part a short mock, at the summit the mocks with as many questions as the exam (deneme.json, HZM: [questions, minutes]).
-   HZU: [list of sinav.json, set] in their order. S.sn.hr {lgs|ydt|yds|fen|sag|sos: {step: stars, .5 = skipped by the level check}}: the names of the steps must not change. The first HZF steps are free, hearts are never lost here */
-const HZE=['lgs','ydt','yds','yokdil'],HZF=5,HZG=[9,6,11,8],HZU={lgs:[0,1,2,3,4,5,6,7,8,9].map(j=>['lgs',j]),ydt:[0,1,2,3,4,5].map(j=>['ydt',j]),yds:[0,4,6,9,1,10,5,7,11,2,8,3].map(j=>['yds',j]),...Object.fromEntries(['fen','sag','sos'].map(f=>[f,[[f,0],['yds',HZG[0]],[f,1],['yds',HZG[1]],[f,2],['yds',HZG[2]],['yds',HZG[3]]]]))},
+   HZU: [list of sinav.json, set] in their order. S.sn.hr {lgs|ydt|yds|fen|sag|sos: {step: stars, .5 = skipped by the level check}}: the names of the steps must not change. The whole path belongs to Pro (HZF: free steps, none), hearts are never lost here */
+const HZE=['lgs','ydt','yds','yokdil'],HZF=0,HZG=[9,6,11,8],HZU={lgs:[0,1,2,3,4,5,6,7,8,9].map(j=>['lgs',j]),ydt:[0,1,2,3,4,5].map(j=>['ydt',j]),yds:[0,4,6,9,1,10,5,7,11,2,8,3].map(j=>['yds',j]),...Object.fromEntries(['fen','sag','sos'].map(f=>[f,[[f,0],['yds',HZG[0]],[f,1],['yds',HZG[1]],[f,2],['yds',HZG[2]],['yds',HZG[3]]]]))},
  HZB={lgs:[['lgs1'],['lgs2'],['lgs3']],ydt:[['ydt1']],yds:[['yds1'],['yds2']],...Object.fromEntries(['fen','sag','sos'].map(f=>[f,[['kom',f],['kom2',f+'2']]]))},HZL='tilotalk-den',HZM={lgs:[10,15],ydt:[80,120]},hzM=(x=hzX())=>HZM[x.id]||[80,180];
 let DN=null,DNP=null,HZC={},HZS=0;
 function loadDN(){if(DN)return Promise.resolve(DN);return DNP=DNP||Promise.all([loadSN(),fetch('deneme.json?v=8930649e').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})]).then(([,d])=>{Object.assign(SN.p,d.p);return DN=d}).catch(e=>{DNP=null;throw e})}
@@ -11052,17 +11065,20 @@ const hzT=(x,e=hzX())=>x.ty==='w'?`Yeni kelimeler ${x.i+1}`:x.ty==='d'?SN.t[x.q]
 const hzS=x=>{const U=hzU().us[x.u];return x.ty==='w'?`${x.w.length} kelime, her biri 4 alıştırma`:x.ty==='d'?x.r?`${x.r+1}. tur · ${snQs(hzX(),x.q).length>x.r*10?'yeni sorular':'pekiştirme'}`:SN.t[x.q][1]:x.ty==='c'?'Sınav dilinde cümleler, 6–10 soru':x.ty==='s'?'Bölümün cümlelerini sesli söyle':x.ty==='r'?'Bu bölümün kelimeleri ve geçmiş soru türleri':x.ty==='t'?`${U.t} · 20 soru, geçmek için %70`:x.ty==='k'?`${snMn(hzX())} soru · ${hzX().m[1]} dakika`:`${hzM()[0]} soru · ${hzM()[1]} dakika · ${hzX().id==='lgs'?4:5} şık`};
 /* ----- the page ----- */
 const HZC6=['A1','A2','B1','B2','C1','C2'];
-/* G9 = from one step to the next, S9 = room for the sign of a part; the way swings gently, a bend every three steps */
-const HYG=126,HYS=112,hyX=i=>Math.round(Math.sin(i*Math.PI/3)*37),hyFn=(x=hzX())=>x.n+(x.fl?' '+x.fl.find(f=>f[0]===snF(x))[1]:'');
+/* HYX: where the painted way crosses the middle of each of its twelve places, in units of 760 by HYP; it turns to the other side every three steps and keeps clear of the drawings. The picture is made with the same numbers */
+const HYX=[380,502,520,380,262,262,380,490,520,380,270,290],HYP=2716/12,hyX=i=>HYX[(i%12+12)%12],hyM=i=>(hyX(i+1)-hyX(i-1))/2,hyQ=(g,y)=>`M${hyX(g)} ${y.toFixed(1)}C${(hyX(g)+hyM(g)/3).toFixed(1)} ${(y-HYP/3).toFixed(1)} ${(hyX(g+1)-hyM(g+1)/3).toFixed(1)} ${(y-HYP*2/3).toFixed(1)} ${hyX(g+1)} ${(y-HYP).toFixed(1)}`,
+ hyFn=(x=hzX())=>x.n+(x.fl?' '+x.fl.find(f=>f[0]===snF(x))[1]:'');
 let HYT=0,HYR=0,HYE=null;/* HYE ends the walk at once */
 const hyLd=(p,e)=>{if(DN)return'';loadDN().then(()=>{if(CUR===p)refreshView()}).catch(()=>{const n=$('#snw');if(n)n.textContent='Sınav yolu yüklenemedi. İnterneti kontrol edip yeniden dene.'});return e||'<p class="empty" id="snw">Yükleniyor…</p>'};
 function rYol(){if(!DN)return hyLd('yol','<div class="hyc"><p class="empty" id="snw">Yükleniyor…</p></div>');
  const{us,all}=hzU(),d=hzD(),c=hzCur(),cx=c?c.x:all.length;
- return `<div class="hyc"><div class="hyw"><div class="hyp">${Object.keys(d).length?'':`<button class="card hzvb" data-act="hzv"><span class="ti t-am">${ic('target')}</span><span class="grow"><b>Biraz biliyor musun?</b><small>10 soruyu çöz, yola uygun yerden başla</small></span>${ic('next')}</button>`}${us.map(U=>{const n=U.ns.length,H=n*HYG+HYS,z=U.u===us.length-1,
-  pt=[[120,H],...U.ns.map((x,i)=>[120+hyX(i),H-HYS-i*HYG-HYG/2]),...(z?[]:[[120,-2]])],sg=pt.slice(1).map(([a,b],i)=>{const[p,q]=pt[i],m=(q+b)/2,x=i<n?U.ns[i].x:U.ns[n-1].x+.5;return[`M${p} ${q}C${p} ${m} ${a} ${m} ${a} ${b}`,x]});
-  return `<section class="hzu${z?' zr':''}" data-u="${U.u}" aria-label="${esc(U.t)}"><div class="hyl" style="height:${H}px"><svg viewBox="0 0 240 ${H}" aria-hidden="true">${['p1','p2'].map(k=>`<path class="${k}" d="${sg.map(y=>y[0]).join('')}"/>`).join('')}${sg.map(([l,x])=>x<=cx?`<path class="p3" data-x="${x}" d="${l}"/>`:'').join('')}</svg>
+ let g=1;
+ return `<div class="hyc"><div class="hyw"><div class="hyp"><div class="hy0">${Object.keys(d).length?'':`<button class="card hzvb" data-act="hzv"><span class="ti t-am">${ic('target')}</span><span class="grow"><b>Biraz biliyor musun?</b><small>10 soruyu çöz, yola uygun yerden başla</small></span>${need('hazirlik')?proTag():ic('next')}</button>`}</div>${us.map(U=>{const n=U.ns.length+1,H=n*HYP,z=U.u===us.length-1,g0=g,Y=j=>H-(j+.5)*HYP;g+=n;
+  /* the part of the way that is done: j = place in this part, 0 is the sign */
+  const sg=[...(U.u?[[-1,U.ns[0].x-.5]]:[]),...U.ns.map((x,j)=>[j,x.x])];
+  return `<section class="hzu${z?' zr':''}" data-u="${U.u}" aria-label="${esc(U.t)}"><div class="hyl" style="height:calc(var(--sl)*${n})"><svg viewBox="0 0 760 ${H.toFixed(1)}" preserveAspectRatio="none" aria-hidden="true">${sg.map(([j,x])=>x<=cx?`<path class="p3" data-x="${x}" d="${hyQ(g0+j,Y(j))}"/>`:'').join('')}</svg>
   <div class="hys"><small>${z?'Zirve':U.u+1+'. bölüm'}</small><b>${esc(z?'Büyük denemeler':U.t)}</b></div>${U.ns.map((x,i)=>{const s=d[x.k],o=hzOp(x),cu=c===x;
-   return `<button class="hzn ${x.ty}${s?' dn':cu?' cur':o?' op':' lk'}" style="left:${120+hyX(i)}px;bottom:${HYS+i*HYG+HYG/2}px" data-act="hzn" data-k="${x.k}" aria-label="${esc(hzT(x))}${s?', bitti':cu?', sıradaki adım':o?'':', kilitli'}"><i class="g"></i>${cu?`<span class="hzb">${hzPro(x)?'PRO':'BAŞLA'}</span>`:''}${s?`<em${s<1?' class="at"':''}>${s<1?'atlandı':[1,2,3].map(y=>`<i class="${y<=s?'on':''}">${ic('star')}</i>`).join('')}</em>`:''}</button>`}).join('')}</div></section>`}).join('')}
+   return `<button class="hzn ${x.ty}${s?' dn':cu?' cur':o?' op':' lk'}" style="left:${(hyX(g0+1+i)/7.6).toFixed(2)}%;bottom:calc(var(--sl)*${i+1.5})" data-act="hzn" data-k="${x.k}" aria-label="${esc(hzT(x))}${s?', bitti':cu?', sıradaki adım':o?'':', kilitli'}"><i class="g"></i>${cu?`<span class="hzb">${hzPro(x)?'PRO':'BAŞLA'}</span>`:''}${s?`<em${s<1?' class="at"':''}>${s<1?'atlandı':[1,2,3].map(y=>`<i class="${y<=s?'on':''}">${ic('star')}</i>`).join('')}</em>`:''}</button>`}).join('')}</div></section>`}).join('')}
  <div class="hyz"><img src="img/hz-b.webp" alt="" draggable="false"><b>Zirve</b><small>Sınava hazırsın</small></div></div></div><button class="hyh" data-act="hzat"></button></div>`}
 /* the plate on top: the part that is seen, and how much of it is done */
 function hyHd(){const w=$('.hyw'),b=$('.hyh');if(!w||!b)return;const m=w.getBoundingClientRect(),y=w.scrollTop+w.clientHeight*.5,us=$$('.hzu');let e=us.find(u=>u.offsetTop<=y&&u.offsetTop+u.offsetHeight>y)||(y<us[us.length-1].offsetTop?us[us.length-1]:us[0]);const u=+e.dataset.u;if(b.dataset.u===String(u))return;b.dataset.u=u;
@@ -11072,14 +11088,16 @@ const hyY=e=>{let y=0;for(;e&&!e.classList.contains('hyp');e=e.offsetParent)y+=e
 /* the page opens where one stands */
 function hzAt(sm,e=$('.hzn.cur')||$('.hzu.zr .hzn')){const w=$('.hyw');if(!w||!e)return;w.scrollTo({top:Math.max(0,hyY(e)-w.clientHeight*.55),behavior:sm&&!RM?'smooth':'auto'})}
 /* after every drawing: the place is kept, or, when one comes back from a step, the way runs on to the next one. S.ui.hyp {path: how far it was seen} */
-function hyIn(){const w=$('.hyw');if(!w)return;w.addEventListener('scroll',()=>{HYT=w.scrollTop;if(!HYR)HYR=requestAnimationFrame(()=>{HYR=0;hyHd()})},{passive:true});
+function hyIn(){const w=$('.hyw');if(!w)return;
+ /* at the first and the last place the garden does not give way: nothing behind it can be pulled into sight */let ty=0;w.addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});w.addEventListener('touchmove',e=>{const y=e.touches[0].clientY,d=y-ty;ty=y;if(e.cancelable&&(d>0&&w.scrollTop<=0||d<0&&w.scrollTop+w.clientHeight>=w.scrollHeight-1))e.preventDefault()},{passive:false});
+ w.addEventListener('scroll',()=>{HYT=w.scrollTop;if(!HYR)HYR=requestAnimationFrame(()=>{HYR=0;hyHd()})},{passive:true});
  HYE=null;if(!HZS){w.scrollTop=HYT;return hyHd()}HZS=0;const c=hzCur(),k=hzK(),all=hzU().all,j=c?c.x:all.length,o=(S.ui.hyp||{})[k],mv=o!=null&&j>o&&!RM&&!document.hidden;S.ui.hyp={...S.ui.hyp,[k]:j};saveLocal();
  if(!mv){hzAt();return hyHd()}
  const a=Math.max(o,j-3),e=$(`.hzn[data-k="${all[a].k}"]`),n=$('.hzn.cur'),sg=$$('.hyl .p3').filter(p=>+p.dataset.x>a).sort((p,q)=>p.dataset.x-q.dataset.x);
  for(const p of sg)p.style.strokeDasharray='0 9999';if(n)n.classList.add('wt');hzAt(0,e);hyHd();const h=setTimeout(()=>hyRun(sg,n),420);HYE=()=>{HYE=null;clearTimeout(h);for(const p of sg)p.style.strokeDasharray='';if(n)n.classList.remove('wt');hzAt()}}
 function hyRun(sg,n){HYE=null;if(CUR!=='yol'||!sg.length||!sg[0].isConnected)return;const m=document.createElement('i'),w=$('.hyw');m.className='hym';sfx('tap');let k=0,t0=0,l=0,y0=w.scrollTop;const y1=n?Math.max(0,hyY(n)-w.clientHeight*.55):y0,T=sg.length*640,s0=performance.now();
  HYE=()=>{HYE=null;k=sg.length;m.remove();for(const p of sg)p.style.strokeDasharray='';if(n)n.classList.remove('wt');w.scrollTop=y1};
- const st=t=>{const p=sg[k];if(!p||!p.isConnected){m.remove();return}if(!t0){t0=t;l=p.getTotalLength();p.closest('.hyl').append(m)}const x=Math.min(1,(t-t0)/640),q=p.getPointAtLength(l*x);p.style.strokeDasharray=`${l*x} 9999`;m.style.left=q.x+'px';m.style.top=q.y+'px';
+ const st=t=>{const p=sg[k];if(!p||!p.isConnected){m.remove();return}if(!t0){t0=t;l=p.getTotalLength();p.closest('.hyl').append(m)}const x=Math.min(1,(t-t0)/640),q=p.getPointAtLength(l*x);p.style.strokeDasharray=`${l*x} 9999`;m.style.left=q.x/7.6+'%';m.style.top=q.y/p.ownerSVGElement.viewBox.baseVal.height*100+'%';
   const z=Math.min(1,Math.max(0,(t-s0)/T)),h=z*z*(3-2*z);w.scrollTop=y0+(y1-y0)*h;
   if(x<1)return requestAnimationFrame(st);p.style.strokeDasharray='';k++;t0=0;if(k<sg.length)return requestAnimationFrame(st);HYE=null;m.remove();if(n){n.classList.remove('wt');n.classList.add('ar');sfx('ok');buzz(12)}};requestAnimationFrame(st)}
 /* ----- a step is touched ----- */
@@ -11094,7 +11112,7 @@ function hzSh(id){const x=hzN(id),e=$(`.hzn[data-k="${id}"]`);if(!x||!e)return;i
  b.innerHTML=`<div class="hybh"><img src="img/hz-${x.ty}.webp" alt="" draggable="false"><span><b>${esc(hzT(x))}</b><small>${esc(hzS(x))}</small></span></div>
  ${x.ty==='w'?`<p class="hzv">${x.w.map(w=>`<span>${esc(hzW(w))}</span>`).join('')}</p>`:x.ty==='d'?`<button class="hyr" data-act="hztp" data-k="${x.k}">${ic('bookopen')}<span>Önce konuyu oku</span>${ic('next')}</button>`:x.ty==='b'?`<ul class="hzy">${['Soru sayıları gerçek sınavdaki gibi',snPen(hzX()),'Yarıda bırakırsan kaldığın yerden sürer'].map(t=>`<li>${ic('check')}<span>${t}</span></li>`).join('')}</ul>`:jp?'<p class="hzj">Bu bölümü biliyorsan testi geç, adımları atla.</p>':''}
  ${on?`<button class="btn pri wide" data-act="hzres">${ic('play')}Kaldığın yerden sürdür</button><p class="muted">${sv.a.filter(y=>y[2]!=null).length}/${hzM()[0]} cevaplandı · ${Math.ceil(sv.l/6e4)} dakika kaldı</p>`:''}<button class="btn ${on?'soft':'pri'} wide" data-act="hzgo" data-k="${x.k}">${ic(s>=1?'repeat':'play')}${on?'Baştan başla':s>=1?'Yeniden çöz':'Başla'}</button>`;
- e.classList.add('hyo');p.append(b);const y=hyY(e)-15,W0=p.clientWidth,L=(W0-b.offsetWidth)/2,X=e.offsetLeft+e.offsetWidth/2+(W0-240)/2;b.style.top=y-b.offsetHeight-22+'px';b.style.setProperty('--tx',Math.round(X-L-3)+'px');
+ e.classList.add('hyo');p.append(b);const y=hyY(e)-15,W0=p.clientWidth,L=(W0-b.offsetWidth)/2,X=e.offsetLeft+e.offsetWidth/2;b.style.top=y-b.offsetHeight-22+'px';b.style.setProperty('--tx',Math.round(X-L-3)+'px');
  /* stone and bubble are both in sight */const t=y-b.offsetHeight-22-78,u=y+e.offsetHeight+34-w.clientHeight;if(w.scrollTop>t||w.scrollTop<u)w.scrollTo({top:Math.max(0,Math.min(t,Math.max(u,w.scrollTop))),behavior:RM?'auto':'smooth'})}
 document.addEventListener('click',e=>{if(CUR==='yol'&&e.target.closest('.hyw')&&!e.target.closest('.hyb,.hzn'))hbOff()});
 /* how a kind of question is solved */
@@ -11116,8 +11134,7 @@ const hzId=qWid;
 function hzSep(q){for(let k=1;k<q.length;k++)if(hzId(q[k])!=null&&hzId(q[k])===hzId(q[k-1])){const x=q.findIndex((y,z)=>z>k&&hzId(y)!==hzId(q[k]));if(x>0)[q[k],q[x]]=[q[x],q[k]];else if(k>2)[q[k-1],q[k-2]]=[q[k-2],q[k-1]]}return q}
 /* first the five words with their sentences, then every one of them four times */
 function hzLearn(){return `<div class="ls hzk9">${lhead(5,G.ws.length)}<h2>Yeni kelimeler</h2><p class="muted">Oku, dinle, sonra alıştırmalara geç.</p>${hzWs(G.ws)}<div class="hzg"><button class="btn pri wide" data-act="hztest">${ic('play')}Alıştırmalara geç</button></div></div>`}
-function hzTest(){const g=G;if(!g||g.phase!=='hzk')return;stopSpeak();const l=hzU().us[hzN(g.hz).u].ws,own=g.ws.filter(w=>snI(w)==null);if(g.ids.length)startTest(1);else{g.phase='test';g.qs=[]}
- if(own.length){const h=g.qs.length&&g.qs[0].kind==='pair'?1:0;g.qs=[...g.qs.slice(0,h),...wsMix([...g.qs.slice(h),...own.flatMap(w=>[0,1,2,3].map(v=>hzQ(w,v,l)))])]}
+function hzTest(){const g=G;if(!g||g.phase!=='hzk')return;stopSpeak();const l=hzU().us[hzN(g.hz).u].ws,own=g.ws.filter(w=>snI(w)==null);startTest(1,own,l);
  g.qi=0;g.q=g.qs[0];save();rerender();scGo(0)}
 /* n words of the part, those that sit least first, v ways each, and x questions of the kinds met so far */
 function hzMix(U,n,v,x){const e=hzX(),l=[...U.ws].sort((a,b)=>{const f=w=>{const i=snI(w);return i!=null?lst(i)===3?1:0:.5};return f(a)-f(b)||Math.random()-.5}).slice(0,n),q=[];for(let k=0;k<v;k++)q.push(...shuffle(l).map((w,j)=>hzQ(w,v>1?k?2+j%2:j%2:j%4,U.ws)));
@@ -11141,17 +11158,35 @@ function hzDone(sc){const g=G;if(!g||!g.hz)return;const x=hzN(g.hz,g.fk||hzK()),
  if(x.ty==='w'&&f)for(const i of new Set(g.ids)){const bad=g.miss.includes(i);if(lst(i)!==3||bad)markList(i,bad?1:3);studied(i)}
  d[x.k]=Math.max(d[x.k]||0,sc>=.9?3:sc>=.7?2:1);if(x.ty==='t')for(const y of hzU(g.fk||hzK()).us[x.u].ns)if(y.x<x.x&&!(d[y.k]>=1))d[y.k]=1;HZS=1;touch()}
 const hzBt=()=>`<button class="btn pri wide" data-act="${G.hzp===false?'hzre':'hznx'}">${ic(G.hzp===false?'repeat':'play')}${G.hzp===false?'Yeniden dene':'Yola devam et'}</button><button class="btn soft wide" data-act="${G.hzp===false?'hznx':'hzre'}">${G.hzp===false?'Yola dön':'Yeniden çöz'}</button>`;
+/* ----- the clock of the exam in the top bar, in place of flame and hearts -----
+   takvim.json: day and hour (Turkish time) of every coming exam, as announced by ÖSYM and MEB; the next one is taken by itself. S.ui.sdt {exam: 'YYYY-MM-DDTHH:MM'}: set by hand, until it has passed */
+let SDT={lgs:['2027-06-13T09:30'],ydt:['2027-06-20T15:45'],yds:['2027-03-28T10:15','2027-11-21T10:15'],yokdil:['2027-02-28T10:15','2027-07-25T10:15']},SDP=0;
+const sdMs=t=>/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(t||'')?Date.parse(t+':00+03:00'):NaN,sdNx=id=>(SDT[id]||[]).filter(t=>sdMs(t)>Date.now()).sort(),
+ sdOf=(id=hzX().id)=>{const o=(S.ui.sdt||{})[id];return sdMs(o)>Date.now()?{t:o,m:1}:sdNx(id)[0]?{t:sdNx(id)[0],m:0}:null},
+ sdLf=t=>{const h=Math.max(0,Math.floor((sdMs(t)-Date.now())/36e5));return h?[Math.floor(h/24),h%24]:[0,0,Math.max(1,Math.ceil((sdMs(t)-Date.now())/6e4))]},
+ sdTx=t=>new Date(sdMs(t)).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',weekday:'long',timeZone:'Europe/Istanbul'})+' '+t.slice(11).replace(':','.'),
+ /* days until the exam that is chosen, counted by the calendar */sdDy=(id=hzX().id)=>{const o=sdOf(id);return o?Math.round(Date.parse(o.t.slice(0,10)+'T00:00:00Z')/864e5)-DAY():null};
+function sdLoad(){if(SDP)return;SDP=1;fetch('takvim.json',{cache:'no-cache'}).then(r=>r.ok?r.json():0).then(d=>{if(!d)return;for(const k of HZE)if(Array.isArray(d[k]))SDT[k]=d[k].filter(t=>sdMs(t)>0);if(MD==='yol')top()}).catch(()=>{SDP=0})}
+const sdKey=()=>{const o=sdOf();return hzX().id+(o?sdLf(o.t).join('.'):'')};
+function sdPill(){const x=hzX(),o=sdOf(),l=o&&sdLf(o.t),b=(n,t)=>`<span><b>${n}</b><small>${t}</small></span>`;
+ return `<button class="sdp9" data-act="sdt" aria-label="${x.n} sınavına ${o?l[2]?l[2]+' dakika':`${l[0]} gün ${l[1]} saat`:'tarih gir'}">${!o?`<em>${ic('target')}Tarihi gir</em>`:l[2]?b(l[2],'dakika'):b(l[0],'gün')+'<i></i>'+b(l[1],'saat')}</button>`}
+function sdSh(){const x=hzX(),o=sdOf(),l=sdNx(x.id),v=o?o.t:'';sfx('tap');SH=null;sheet(`${shX()}<h2 class="lsh">${x.n} ne zaman?</h2>
+ ${l.map((t,i)=>`<button class="sdr9" data-act="sdau" data-t="${i?t:''}" aria-pressed="${!!o&&o.t===t}"><span class="grow"><b>${sdTx(t)}</b><small>${i?'Sonraki sınav':'Açıklanan ilk sınav'}</small></span>${ic('check')}</button>`).join('')}
+ <div class="snpi"><span>Kendin gir</span></div><div class="sdi9"><input type="date" id="sdd" aria-label="Sınav günü" min="${dIso(DAY())}" max="${dIso(DAY()+1100)}" value="${v.slice(0,10)}"><input type="time" id="sdh" aria-label="Sınav saati" value="${v.slice(11)||'10:15'}"></div>
+ <p class="muted snm">Günler ÖSYM ve MEB takvimindendir. Saat, sınavın geçen yılki başlama saatidir; giriş belgendeki farklıysa kendin gir.</p><div class="btns"><button class="btn pri wide" data-act="sdok">Kaydet</button></div>`)}
+function sdSet(t){const o={...(S.ui.sdt||{})};if(t)o[hzX().id]=t;else delete o[hzX().id];S.ui.sdt=o;touch();save();closeSheet();top();refreshView()}
+function sdOk(){const d=($('#sdd')||{}).value,h=($('#sdh')||{}).value||'10:15',t=d+'T'+h.slice(0,5);if(!(sdMs(t)>0)){toast('Sınav gününü seç');return}if(sdMs(t)<=Date.now()){toast('Bu saat geçmiş, ileri bir tarih seç');return}sdSet(t===sdNx(hzX().id)[0]?'':t)}
 /* ----- how many steps a day are needed until the exam. S.ui.hzt {d: day, k: path, n: steps done today} ----- */
 function hzTd(k,add){const t=S.ui.hzt,o=t&&t.d===DAY()&&t.k===k?t:{d:DAY(),k,n:0};if(add){o.n++;S.ui.hzt=o}return o.n}
 /* D days left: l steps left, t done today, n needed a day, q still today */
 function hzTm(x,k,D){if(!(D>0))return null;const l=hzU(k).all.filter(y=>!hzD(k)[y.k]).length,t=hzTd(k),n=Math.ceil((l+t)/D);return{l,t,n,q:Math.min(n,8)-t}}
-function hzPl(){const p=snPl(),x=hzX(),D=snDl(),k=hzK(),b=(i,h,s)=>`<button class="hztm" data-act="snpe">${ic(i)}<span><b>${h}</b> · ${s}</span></button>`;
- if(!p||p[0]!==x.id||p[2]&&p[2]!==k||D<0)return b('target','Sınavın ne zaman?','Tarihi gir');
+function hzPl(){const x=hzX(),D=sdDy(),k=hzK(),b=(i,h,s)=>`<button class="hztm" data-act="sdt">${ic(i)}<span><b>${h}</b> · ${s}</span></button>`;
+ if(D==null)return b('target','Sınavın ne zaman?','Tarihi gir');
  if(!D)return b('star',`${x.n} bugün`,'Başarılar!');const{l,t,n,q}=hzTm(x,k,D);
  return b(l&&q>0?'target':'check',`${D} gün`,!l?'Yolun hepsi bitti':q<1?n>8?'Bugün çok iyi çalıştın':'Bugünkü adımların tamam':n>8?`Süre az: bugün ${q} adım, bildiğin bölümde doğrudan test`:`Bugün ${q} adım${t?' daha':''} yaparsan yetişirsin`)}
 /* ----- the level check: seven words out of the first half of the path, from its first to its last part, and three questions of the exam ----- */
 const hzVn=(k=hzK())=>Math.floor(HZU[k].length/2);
-function hzV(){if(Object.keys(hzD()).length)return;const e=hzX(),us=hzU().us.slice(0,hzVn()+1),q=[];sfx('tap');SNR=[e.id,''];
+function hzV(){if(Object.keys(hzD()).length)return;if(need('hazirlik'))return proSheet('hazirlik');const e=hzX(),us=hzU().us.slice(0,hzVn()+1),q=[];sfx('tap');SNR=[e.id,''];
  for(let j=0;j<7;j++){const U=us[Math.floor(j*us.length/7)],w=shuffle(U.ws.filter(w=>!q.some(y=>y.hw9===hzW(w))))[0],z=hzQ(w,j%2?1:0,U.ws);if(z.kind!=='mc'){const m=hzDis(w,U.ws,3),r=shuffle([w,...m]);q.push({kind:'mc',ph:qWord(hzW(w)),sub:'Türkçe anlamı hangisi?',o:r.map(hzMn),a:r.indexOf(w),fb:[hzW(w),hzMn(w)],say:hzW(w),hw9:hzW(w)})}else q.push({...z,hw9:hzW(w)})}
  const ks=e.t.filter(t=>!['cloze','parag','lmetin','ceviri'].includes(t)).slice(0,3),x=ks.map(t=>snPick(snQs(e,t),1)[0]);if(x.length<3)x.push(snPick(snQs(e,ks[0]).filter(k=>!x.includes(k)),1)[0]);snRun(e,{md:'h',ty:'v',hv:1},[...q,...x.map(k=>snQ(k))])}
 /* 9–10 right: half of the path is skipped, 7–8 a third, 5–6 the first part */
@@ -11185,7 +11220,7 @@ function rDnm(){const h=yHd('Denemelerim');if(!DN)return h+hyLd('dnm');const x=h
 function rSnv(){const h='<div class="yth"><h1 class="h1">Sınavlarım</h1></div>';if(!DN)return h+hyLd('snv');const x=hzX(),k=hzK();
  return h+`<div class="yse" role="group" aria-label="Sınavın">${HZE.map(v=>{const y=snX(v),f=snK(y),a=hzU(f).all,n=a.filter(z=>hzD(f)[z.k]).length,on=y===x;return `<button data-act="snvx" data-v="${v}" aria-pressed="${on}" style="--c:${HDC[v][0]}"><b>${y.n}</b><small>${HDC[v][2]}</small>${snBar(n,a.length)}${on?`<em>${ic('check')}</em>`:''}</button>`}).join('')}</div>
  ${x.fl?`<div class="seg ysg" role="tablist" aria-label="Alan">${x.fl.map(([v,n])=>`<button role="tab" data-act="hzfl" data-v="${v}" aria-pressed="${v===k}" aria-selected="${v===k}">${n}</button>`).join('')}</div>`:''}
- <div class="ysp">${hdPn(x,`<span class="hdn">${hyFn(x)}</span>`)}</div>${snPl()&&snPl()[0]===x.id&&snDl()>=0?hzPl():''}
+ <div class="ysp">${hdPn(x,`<span class="hdn">${hyFn(x)}</span>`)}</div>${hzPl()}
  <div class="snf" style="margin-top:14px">${x.f.map(f=>`<span>${f}</span>`).join('')}</div>
  <div class="hdr">${hdRw('data-act="go" data-h="sinavlar/"','Öbür sınavlar','TOEFL, IELTS, PTE, Cambridge, TOEIC, e-YDS, Hazırlık','Aç')}</div>
  <p class="muted snn">TiloTalk’un MEB, ÖSYM ve YÖK ile bağlantısı yoktur. Sorular özgündür, gerçek sınavlardan alınmamıştır.</p>`}
@@ -11214,7 +11249,7 @@ function kcPick(i,j){const m=KC&&KC.l[i];if(!m||!m.q||m.p!=null)return;m.p=j;con
  KC.l.push({h:`<p><b>${q.ok?'Doğru!':'Olmadı. Doğrusu: '+LTR[q.a]}</b></p>${q.why?`<p>${q.why}</p>`:''}<button class="btn soft wide" data-act="kcc" data-q="Bir soru daha">Bir soru daha</button>`});kcDraw()}
 const kcTy=t=>{const L=[['kel',/kelime soru|kelime bilgisi/],['dil',/dil bilgisi|dilbilgisi|gramer|zaman soru/],['cloze',/cloze|boşluk/],['tamam',/cümle tamamla|tamamlama/],['ceviri',/çeviri/],['parag',/paragraf soru|paragraf nasıl|okuma/],['diya',/diyalog/],['yakin',/yakın anlam|anlamca yakın/],['ptam',/paragraf tamam/],['bozan',/bozan|anlam bütünlüğü/],['durum',/durum/],['lkel',/kelime/],['ldiya',/diyalog/],['lmetin',/metin|okuma|paragraf/]],x=hzX(),l=L.filter(([k,r])=>x.t.includes(k)&&r.test(t));return l.length?l[l.length-1][0]:''};
 function kcTa(t){const b=SN.t[t][2],o=b.find(y=>y[0]==='o'),i=b.find(y=>y[0]==='i');return`<p><b>${SN.t[t][0]}</b></p>${o?`<ul>${o[1].map(y=>`<li>${y}</li>`).join('')}</ul>`:''}${i?`<p>${i[1]}</p>`:''}${need('hazirlik')?'':`<button class="btn pri wide" data-act="kcw" data-t="${t}">Bu türden 10 soru çöz</button>`}`}
-function kcPlan(){const x=hzX(),k=hzK(),a=hzU().all,d=hzD(),c=hzCur(),p=snPl(),D=p&&p[0]===x.id&&(!p[2]||p[2]===k)?snDl():null,z=hzTm(x,k,D);if(!c)return`<p>Yolun hepsini bitirdin! Şimdi en iyisi deneme çözmek.</p>${kcGo('dnm','Denemelere git')}`;
+function kcPlan(){const x=hzX(),k=hzK(),a=hzU().all,d=hzD(),c=hzCur(),D=sdDy(),z=hzTm(x,k,D);if(!c)return`<p>Yolun hepsini bitirdin! Şimdi en iyisi deneme çözmek.</p>${kcGo('dnm','Denemelere git')}`;
  const n=z?Math.min(3,Math.max(1,z.q)):2,l=a.slice(c.x,c.x+n),dn=z&&z.q<1,w=snWeak(x);
  return`<p>${dn?`Bugünkü ${z.t} adımın tamam, eline sağlık! Devam etmek istersen sırada bunlar var:`:z?`Sınavına ${D} gün var. Bugün ${z.q} adım yeter:`:'Bugün için şunları öneririm:'}</p><ul>${l.map(y=>`<li>${esc(hzT(y))} · ${esc(hzU().us[y.u].t)}</li>`).join('')}${w&&!dn?`<li>5 dakika ${SN.t[w][0].toLocaleLowerCase('tr-TR')}, en zayıf konun</li>`:''}</ul>${z?'':'<p>Sınav tarihini girersen günlük adımını tam hesaplarım.</p>'}${kcGo('yol','Yola git')}`}
 /* what a word means, from Turkish or from English */
@@ -11227,7 +11262,7 @@ function kcRe(raw){const t=kcNo(raw),x=hzX(),ty=kcTy(t),n=(t.match(/\d+/g)||[]).
  if(has(/soru(su)? (sor|çöz|ver|daha)|bir soru|soralım|test et|sor bana/))return kcQu(ty);
  if(has(/zayıf|eksik|hangi konu|kötü/)){const wk=x.t.map(y=>[y,snPc(y)]).filter(y=>y[1]!=null).sort((a,b)=>a[1]-b[1]);if(!wk.length)return`<p>Henüz seni tanıyacak kadar cevabın yok. Bir kısa deneme çözersen hangi soru türünde zorlandığını söylerim.</p>${kcGo('dnm','Denemelere git')}`;
   const[y,p]=wk[0];return p>=90?`<p>Harika gidiyorsun, bütün türlerde %90’ın üstündesin. Denemelerle hız kazan.</p>${kcGo('dnm','Denemelere git')}`:`<p>En çok <b>${SN.t[y][0].toLocaleLowerCase('tr-TR')}</b> türünde zorlanıyorsun: son cevaplarının %${p} kadarı doğru.</p>${kcTa(y)}`}
- if(has(/kaç gün|ne zaman|tarih|kaç hafta/)){const p=snPl(),D=p&&p[0]===x.id?snDl():null;return D==null||D<0?`<p>Sınav tarihini bilmiyorum. Girersen günde kaç adım yapman gerektiğini hesaplarım.</p><button class="btn pri wide" data-act="snpe">Sınav tarihini gir</button>`:!D?'<p>Sınavın bugün! Bildiğin sorulardan başla, takıldığını geç. Başarılar!</p>':`<p>Sınavına <b>${D} gün</b> var.</p>${kcPlan()}`}
+ if(has(/kaç gün|ne zaman|tarih|kaç hafta/)){const D=sdDy();return D==null||D<0?`<p>Sınav tarihini bilmiyorum. Girersen günde kaç adım yapman gerektiğini hesaplarım.</p><button class="btn pri wide" data-act="snpe">Sınav tarihini gir</button>`:!D?'<p>Sınavın bugün! Bildiğin sorulardan başla, takıldığını geç. Başarılar!</p>':`<p>Sınavına <b>${D} gün</b> var.</p>${kcPlan()}`}
  if(has(/kaç soru|süre|kaç dakika|kaç şık|sınav nasıl/))return`<p>${x.n}: ${x.f.join(', ')}.</p><p>${snPen(x)}.</p>`;
  if(ty&&has(/taktik|nasıl|anlat|öğret|ipucu|yardım|konu/))return kcTa(ty);
  if(has(/taktik|ipucu|strateji|nasıl çalış/))return kcTa(snWeak(x)||shuffle([...x.t])[0]);
@@ -11347,7 +11382,7 @@ let HID9=0;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();else if(S&&W.length){tick(1);syncBack();hfSoon();/* the app comes back after a while: that is an opening, too */if(HID9&&Date.now()-HID9>6e5)tiloHi(700);yerTaze()}HID9=document.hidden?Date.now():0});
 /* a new day, a refilled heart: the top bar and the calendar follow without a reload */
 let DNOW=0;
-function tick(f){if(!S||!W.length||document.hidden)return;vkSet();const t=DAY(),nd=DNOW&&DNOW!==t,im=IMM.includes(CUR);if(f||nd&&!im)visit();if(nd&&im)return;DNOW=t;if(nd){SRM=null;if($('#sheet').hidden)refreshView()}const pc=hpKey().includes('p')!==HPV.includes('p');if(f||nd||hpKey()!==HPV)top();/* a gift has run out or begun */if(pc&&!nd&&!im&&$('#sheet').hidden)refreshView()}
+function tick(f){if(!S||!W.length||document.hidden)return;vkSet();const t=DAY(),nd=DNOW&&DNOW!==t,im=IMM.includes(CUR);if(f||nd&&!im)visit();if(nd&&im)return;DNOW=t;if(nd){SRM=null;if($('#sheet').hidden)refreshView()}const pc=hpKey().includes('p')!==HPV.includes('p');if(f||nd||hpKey()!==HPV||MD==='yol')top();/* a gift has run out or begun */if(pc&&!nd&&!im&&$('#sheet').hidden)refreshView()}
 /* the head behind the name blinks twice every 45 seconds, nothing else */function brMv(){const b=$('.brd9');if(document.hidden||!b)return;b.classList.remove('kirp9');void b.offsetWidth;b.classList.add('kirp9');setTimeout(()=>b.classList.remove('kirp9'),1000)}
 setInterval(tick,20000);if(!RM)setInterval(()=>brMv(),45e3);
 /* ---------- actions ---------- */
@@ -11361,19 +11396,19 @@ const ACT={
  lesnext:()=>{const{t,l,j}=G,n=ltStep(t,l,j,1);S.ui.lj[ljKey(t,l)]=n;ltStart(t,l,n)},lesagain:()=>{if(G.kind==='lvx')return startLvx(G.xl);if(G.kind==='place')return startPlace(G.from);const{t,l,j,from}=G;if(G.kind==='g'&&from==='ogren')return startGr(l,j,'ogren');ltStart(t,l,j)},
  mn:()=>{sfx('tap');mnTog()},brd:()=>{mnTog(false);closeSheet();if(CUR==='home')SCR()?SCR().scrollTo({top:0,behavior:RM?'auto':'smooth'}):scrollTo({top:0,behavior:RM?'auto':'smooth'});else if(CUR==='yol')hzAt(1);else go(MD)},lvinfo:()=>lvInfo(),bstuse:b=>{const k=b.dataset.k,l=!!b.closest('#sheet');bstUse(k);if(l&&k==='x2')lvInfo();else if(CUR==='seri')refreshView()},lvplay:()=>{closeSheet();qLes(ltype())},hpinfo:()=>hpSheet(),hpgo:()=>hpGo(),trial:b=>trSheet(b.dataset.v),trgo:()=>trGo(),trpl:b=>{PRP=b.dataset.v;SHN=null;closeSheet();go('pro')},
  qgo:b=>{const f=QGO[b.dataset.q];if(f)f()},bknt:()=>bkNight(),vtry:()=>{stopSpeak();speak('hello')},
- smplay:()=>smPlay(),simg:()=>simgSh(),gtles:()=>{go('home');qLes(ltype())},gtgo:b=>{closeSheet();b.dataset.h==='gorev'?ACT.toq():b.dataset.h==='soyle'||b.dataset.h==='dinle'?go('oyunlar/tek'):go(b.dataset.h)},chgo:b=>chGo(b.dataset.t,b.dataset.l),tilo:()=>hiTap(),thi:()=>hiGo(),gopro:()=>{SHN=null;closeSheet();go('pro')},dkmore:()=>{sfx('tap');dkMore(dkOpen()?0:1)},prosh:b=>proSheet(b.dataset.k),prpl:b=>plPick(b.dataset.v),prbuy:()=>proBuy(),strest:()=>stBack(),plcs:()=>plcSheet(),stman:()=>{if(SBR())SBR().yonet().catch(()=>{})},ver:()=>verTap(),ownok:()=>ownOk(),protog:()=>{if(S.set.own)setPro(!isPro())},duo:b=>need(b.dataset.h)?proSheet(b.dataset.h):go(b.dataset.h),axl:b=>axPick(b.dataset.v),onre:()=>location.reload(),pgo:b=>pgGo(b.dataset.k),prlv:b=>plvSheet(b.dataset.l),inst:()=>instGo(),kod:()=>ownSheet(),kodhere:()=>kodHere(),kodhere2:()=>kodHere2(),dscx:()=>{dscSet(null);sfx('tap');refreshView()},kissil:()=>kisDel(),kures2:()=>kusRes(VRC[0]),indsil2:()=>indDel2(),indnb:()=>indNb(),indx:()=>indX(),indkop:()=>{const c=kodMine();copyTx(APPU+(c?'#kod/'+c:''),'Bağlantı kopyalandı')},kodkop:()=>{const c=kodMine();if(c)copyTx(isGf(c)?kodTx(c):c,'Kod kopyalandı')},imppaste:()=>impPaste(),
+ smplay:()=>smPlay(),simg:()=>simgSh(),gtles:()=>{go('home');qLes(ltype())},gtgo:b=>{closeSheet();b.dataset.h==='gorev'?ACT.toq():b.dataset.h==='soyle'||b.dataset.h==='dinle'?go('oyunlar/tek'):go(b.dataset.h)},chgo:b=>chGo(b.dataset.t,b.dataset.l),tilo:()=>hiTap(),thi:()=>hiGo(),gopro:()=>{SHN=null;closeSheet();go('pro')},dkmore:()=>{sfx('tap');dkMore(dkOpen()?0:1)},prosh:b=>proSheet(b.dataset.k),prpl:b=>plPick(b.dataset.v),prbuy:()=>proBuy(),strest:()=>stBack(),plcs:()=>plcSheet(),stman:()=>{if(SBR())SBR().yonet().catch(()=>{})},ver:()=>verTap(),ownok:()=>ownOk(),protog:()=>{if(S.set.own)setPro(!isPro())},duo:b=>need(b.dataset.h)?proSheet(b.dataset.h):go(b.dataset.h),axre:()=>axRe(),onre:()=>location.reload(),pgo:b=>pgGo(b.dataset.k),prlv:b=>plvSheet(b.dataset.l),inst:()=>instGo(),kod:()=>ownSheet(),kodhere:()=>kodHere(),kodhere2:()=>kodHere2(),dscx:()=>{dscSet(null);sfx('tap');refreshView()},kissil:()=>kisDel(),kures2:()=>kusRes(VRC[0]),indsil2:()=>indDel2(),indnb:()=>indNb(),indx:()=>indX(),indkop:()=>{const c=kodMine();copyTx(APPU+(c?'#kod/'+c:''),'Bağlantı kopyalandı')},kodkop:()=>{const c=kodMine();if(c)copyTx(isGf(c)?kodTx(c):c,'Kod kopyalandı')},imppaste:()=>impPaste(),
  place:()=>{closeSheet();startPlace(/^(onb|profil)$/.test(CUR)?CUR:'')},lvxq:b=>lvxAsk(b.dataset.l),lvx:b=>{closeSheet();startLvx(b.dataset.l)},
  idk:()=>{if(G&&G.kind==='place')answer(false)},nolis:()=>noListen(),nospk:()=>noSpeak(),qsay:b=>{SPB=b;qSpeak(G&&G.q)},opick:b=>ordPick(+b.dataset.k),ounpick:b=>ordUnpick(+b.dataset.k),
  sayk:b=>{SPB=b;const i=+b.dataset.i;i>=0?speakW(i):speak(b.dataset.t)},say3:b=>{SPB=b;say3(+b.dataset.k)},sayd:b=>{SPB=b;speakD(+b.dataset.i)},dltest:()=>startDlTest(),grtest:()=>{if(G&&G.hp&&hpNow()<=0){hpSheet();return}grTest();rerender();scGo(0)},grback:()=>{G=null;go('ogren')},grnext:()=>grGo(1),grprev:()=>grGo(-1),grretry:()=>{const{l,j,from}=G;if(from!=='ogren'&&hpNow()<=0){hpSheet();return}startGr(l,j,from,{test:1})},sayg:b=>{SPB=b;speakG(+b.dataset.n,b.dataset.t)},
  gtopic:b=>{const g=GR.find(x=>x.id===b.dataset.id);if(g){if(need('gramer',g.lv))return proSheet('gramer');if(!lvUnlocked(g.lv))return lockSheet(g.lv);if(!chOk('gramer',g.lv)){sfx('tap');return toast(chTx('gramer',g.lv))}}S.ui.ot='gramer';S.ui.gsel=b.dataset.id;GQ=null;touch();save();go('ogren')},achx:b=>achSheet(b.dataset.id),wear:b=>wear(b.dataset.v),back:()=>goUp(),
  obav:b=>{const v=+b.dataset.v;OB.av=OB.av===v?-1:v;OB.img='';sfx('tap');rerender()},obnext:()=>obNext(),obback:()=>obBack(),obvar:()=>{OB.hv=1;OB.go='';obStep(izOk()?4:3)},obsec:b=>{OB.go=b.dataset.v;obNext()},obgir:b=>obGo(b.dataset.v),izn:b=>izTog(b),yasal:b=>yasal(b.dataset.k),yaskapa:()=>yasClose(),sybir:()=>syPick(1),syyeni:()=>syPick(2),
  quit:()=>askQuit(),quitno:()=>closeSheet(),quityes:()=>quitLose(),bkto:()=>{stopSpeak();G=null;go(backTo())},quitg:()=>askQuit(),swl:()=>swipe(-1),swr:()=>swipe(1),
- review:b=>{const s=b.dataset.src;if(!s)return startReview();closeSheet();prDoor(()=>startReview(s),s.slice(1))},prac:b=>prac(b.dataset.g),rvgo:b=>{const l=b.dataset.l;G=null;prDoor(()=>startReview('L'+l),l)},tktr:b=>b.classList.toggle('on'),tkok:b=>tkOk(b),gsrc:b=>gmPick(b.dataset.s),gmlv:()=>gmLvSheet(),gmlk:b=>{const l=b.dataset.l;proLv(l)?proSheet(l):lockSheet(l)},ghome:()=>{stopTimers();stopSpeak();G=null;go('home')},trsh:b=>{const q=G&&G.q;if(!q)return;q.trs=1;const e=b.closest('.trs9');if(e)e.classList.add('on')},game:b=>gameGo(b.dataset.g,!!b.dataset.dy),replay:()=>{const g=G;if(!g)return;stopTimers();/* the result stays when nothing can be started */g.g.hm?prDoor(()=>startPc(g.rid,g.src),g.src):startGame(g.rid,g.dy,g.src)},missadd:()=>missAdd(),
+ review:b=>{const s=b.dataset.src;if(!s)return startReview();closeSheet();prDoor(()=>startReview(s),s.slice(1))},prac:b=>prac(b.dataset.g),rvgo:b=>{const l=b.dataset.l;G=null;prDoor(()=>startReview('L'+l),l)},tktr:b=>b.classList.toggle('on'),tkok:b=>tkOk(b),gmlk:b=>{const l=b.dataset.l;proLv(l)?proSheet(l):lockSheet(l)},ghome:()=>{stopTimers();stopSpeak();G=null;go('home')},trsh:b=>{const q=G&&G.q;if(q)q.trs=1;const e=b.closest('.trs9');if(e)e.classList.add('on')},game:b=>gameGo(b.dataset.g,!!b.dataset.dy),replay:()=>{const g=G;if(!g)return;stopTimers();/* the result stays when nothing can be started */g.g.hm?prDoor(()=>startPc(g.rid,g.src),g.src):startGame(g.rid,g.dy,g.src)},missadd:()=>missAdd(),
  ans:b=>answerMC(+b.dataset.j),nextq:()=>nextQ(),spell:()=>checkSpell(),hint:b=>{const q=G&&G.q;if(!q||q.done)return;const s0=$('#spell'),fo=s0&&document.activeElement===s0;q.typed=(s0||{}).value||'';q.hint|=+b.dataset.h;rerender();if(fo){const s=$('#spell');if(s){s.focus();try{s.setSelectionRange(s.value.length,s.value.length)}catch(e){}}}},
  why:()=>whySheet(),pr:b=>prTap(b.dataset.s,+b.dataset.k),yn:()=>startYn(),
  lt:b=>anaPick(+b.dataset.k),unlt:b=>anaUndo(+b.dataset.k),anaclr:()=>anaClear(),
  mL:b=>matchPick('mL',+b.dataset.k),mR:b=>matchPick('mR',+b.dataset.k),bY:()=>blitzAns(true),bN:()=>blitzAns(false),snext:()=>sayNext(),saysh:()=>sayShow(),sayrd:b=>{SPB=b;sayRead()},meall:()=>meAll(),sayme:b=>mePlay(+b.dataset.k),olctog:()=>{S.set.olc=S.set.olc===0?1:0;touch();save();sfx('tap');const y=scTop();refreshView();scGo(y)},qslow:()=>qSlow(),
- snhome:()=>go('sinavlar/'),hdo:()=>{sfx('tap');HDO=!HDO;refreshView()},hdx:b=>{sfx('tap');HDO=0;S.ui.snx=b.dataset.v;if(HZE.includes(b.dataset.v))S.ui.hz=b.dataset.v;touch();save();refreshView();scGo(0)},hdm:()=>{if(need('hazirlik'))return proSheet('hazirlik');SNR=[hdX().id,''];snMockGo()},hdg:b=>{snPeKeep();SNE.g[SNE.x]=+b.dataset.v;snPeDraw()},hzv:()=>hzV(),hzwk:b=>{const k=b.dataset.k;S.ui.hz=b.dataset.v;save();stopTimers();G=null;loadDN().then(()=>{go('yol/'+b.dataset.v);setTimeout(()=>{if(CUR==='yol')hzSh(k)},500)}).catch(()=>toast('Sınav yolu yüklenemedi. İnterneti kontrol et.'))},hzn:b=>hzSh(b.dataset.k),hzgo:b=>hzGo(b.dataset.k),hztp:b=>hzTp(b.dataset.k),dnb:b=>dnGo(b.dataset.k),dnn:b=>{const x=hzN(b.dataset.k);if(x)hzBig(x)},dnk:()=>{if(need('hazirlik'))return proSheet('hazirlik');SNR=[hzX().id,''];snMockGo()},yx:b=>yxGo(b.dataset.k,b.dataset.t),yot:b=>{if(YOT===b.dataset.v)return;YOT=b.dataset.v;sfx('tap');refreshView();scGo(0)},snvx:b=>{const v=b.dataset.v;if(v===hzX().id)return;sfx('tap');S.ui.hz=S.ui.snx=v;KC=null;touch();save();refreshView()},kcs:()=>kcSend(),kcc:b=>kcAsk(b.dataset.q),kca:b=>kcPick(+b.dataset.i,+b.dataset.j),kcw:b=>{SNR=[hzX().id,''];snStart(b.dataset.t)},hzre:()=>{const k=G&&G.hz;if(k)hzGo(k)},hznx:()=>{stopTimers();G=null;go('yol')},hztest:()=>hzTest(),hzat:()=>hzAt(1),hzres:()=>{const a=hzSv(),x=a&&hzN(a.k);if(x)hzBig(x,a)},hzfl:b=>{sfx('tap');S.ui.snf=b.dataset.v;KC=null;touch();save();HZS=1;refreshView()},snpe:()=>snPe(),snpg:b=>snPg(+b.dataset.j),snpx:b=>{snPeKeep();SNE.x=b.dataset.v;snPeDraw()},snpf:b=>{snPeKeep();SNE.f=b.dataset.v;snPeDraw()},snps:()=>snPs(),snpq:()=>snPq(),crt:b=>crtSheet(b.dataset.l),crts:()=>crtShare(),
+ sdt:()=>sdSh(),sdau:b=>sdSet(b.dataset.t),sdok:()=>sdOk(),snhome:()=>go('sinavlar/'),hdo:()=>{sfx('tap');HDO=!HDO;refreshView()},hdx:b=>{sfx('tap');HDO=0;S.ui.snx=b.dataset.v;if(HZE.includes(b.dataset.v))S.ui.hz=b.dataset.v;touch();save();refreshView();scGo(0)},hdm:()=>{if(need('hazirlik'))return proSheet('hazirlik');SNR=[hdX().id,''];snMockGo()},hdg:b=>{snPeKeep();SNE.g[SNE.x]=+b.dataset.v;snPeDraw()},hzv:()=>hzV(),hzwk:b=>{const k=b.dataset.k;S.ui.hz=b.dataset.v;save();stopTimers();G=null;loadDN().then(()=>{go('yol/'+b.dataset.v);setTimeout(()=>{if(CUR==='yol')hzSh(k)},500)}).catch(()=>toast('Sınav yolu yüklenemedi. İnterneti kontrol et.'))},hzn:b=>hzSh(b.dataset.k),hzgo:b=>hzGo(b.dataset.k),hztp:b=>hzTp(b.dataset.k),dnb:b=>dnGo(b.dataset.k),dnn:b=>{const x=hzN(b.dataset.k);if(x)hzBig(x)},dnk:()=>{if(need('hazirlik'))return proSheet('hazirlik');SNR=[hzX().id,''];snMockGo()},yx:b=>yxGo(b.dataset.k,b.dataset.t),yot:b=>{if(YOT===b.dataset.v)return;YOT=b.dataset.v;sfx('tap');refreshView();scGo(0)},snvx:b=>{const v=b.dataset.v;if(v===hzX().id)return;sfx('tap');S.ui.hz=S.ui.snx=v;KC=null;touch();save();refreshView()},kcs:()=>kcSend(),kcc:b=>kcAsk(b.dataset.q),kca:b=>kcPick(+b.dataset.i,+b.dataset.j),kcw:b=>{SNR=[hzX().id,''];snStart(b.dataset.t)},hzre:()=>{const k=G&&G.hz;if(k)hzGo(k)},hznx:()=>{stopTimers();G=null;go('yol')},hztest:()=>hzTest(),hzat:()=>hzAt(1),hzres:()=>{const a=hzSv(),x=a&&hzN(a.k);if(x)hzBig(x,a)},hzfl:b=>{sfx('tap');S.ui.snf=b.dataset.v;KC=null;touch();save();HZS=1;refreshView()},snpe:()=>snPe(),snpg:b=>snPg(+b.dataset.j),snpx:b=>{snPeKeep();SNE.x=b.dataset.v;snPeDraw()},snpf:b=>{snPeKeep();SNE.f=b.dataset.v;snPeDraw()},snps:()=>snPs(),snpq:()=>snPq(),crt:b=>crtSheet(b.dataset.l),crts:()=>crtShare(),
  snt:b=>{if(S.ui.snt===b.dataset.v)return;S.ui.snt=b.dataset.v;touch();save();sfx('tap');refreshView()},snf:b=>{S.ui.snf=b.dataset.v;touch();save();sfx('tap');refreshView()},sncard:b=>snCards(+b.dataset.j),snwt:b=>snWT(+b.dataset.j),sncq:()=>snCQ(),sngo:b=>snStart(b.dataset.t),snx:()=>snMockGo(),
  pvgo:()=>pvRun(dLv('kelime')),pvrp:b=>{const k=+b.dataset.k,n=PVB[k][0];if(S.pvq[n])delete S.pvq[n];else S.pvq[n]=[0,0];touch();save();toast(S.pvq[n]?'Tekrar listene eklendi':'Listeden çıkarıldı');pvOpen(k)},v3:()=>{IVC=null;S.ui.ot='kelime';S.ui.v3=1;S.ui.gsel='';D.q='';D.at={};touch();save();refreshView();scGo(0)},v3p:()=>{IVC=null;S.ui.ot='kelime';S.ui.v3=2;S.ui.gsel='';D.q='';D.at={};touch();save();refreshView();scGo(0)},v3b:()=>{S.ui.v3=0;touch();save();refreshView();scGo(0)},v3k:b=>ivCards(b.dataset.l),v3x:()=>ivClose(),v3n:b=>ivStep(+b.dataset.d),pvop:b=>pvOpen(+b.dataset.k),ozam:b=>ozSav(b.dataset.v),ozgo:()=>ozDay(),ozcd:b=>ozCards(+b.dataset.j),ozwt:b=>ozWT(+b.dataset.j),ozcq:()=>ozCQ(),ozlv:b=>{S.ui.ozl=b.dataset.v;OZN=20;sfx('tap');refreshView()},ozmo:()=>{OZN+=40;const y=scTop();refreshView();scGo(y)},
  oygo:b=>{const k=+b.dataset.k;need('cumle',OYZ[k][0])?proSheet('cumle'):go('ozel/y'+k)},oychk:()=>oyDo(),obam:b=>{OB.am=b.dataset.v;sfx('tap');$$('.oza button').forEach(e=>e.setAttribute('aria-pressed',e===b));const n=$('#obam');if(n)n.disabled=false},
@@ -11465,7 +11500,7 @@ function initCaps(){
  use('dictation').then(d=>{if(!d)return;DICT=d;d.onSus=x=>tnPause(x);try{localStorage.setItem(MICK,'1')}catch(e){}try{d.onPartial(({text})=>micHeard(text,false));d.onFinal(x=>micHeard(x.text,true,x));d.onState(({state,reason})=>micState(state,reason));if(d.onWords)d.onWords((i,w)=>{if(MIC&&MIC.i===i)micHeard('',false,{w})});if(d.onLevel){d.onLevel(micLv);d.onLoad(p=>{if(MIC&&MIC.wait){MIC.ld=p;micUI()}})}}catch(e){}refreshCaps()});
  use('sample').then(s=>{if(s)SAMPLE=s});
  (SY0||initSync()).then(ownAuto)}
-window.KS={plSeq:l=>plSeq(l),get pro(){return isPro()},proAsk:k=>proSheet(k),need:k=>need(k),cfgTake:x=>pcTake(x),kodCheck:()=>kodCheck(),lig:LGK,onl:ONL,onOn:()=>onOn(),onc:()=>onCard(),GR:()=>GR,get S(){return S},set S(v){S=ensure(norm(v));if(W.length)upg()},get W(){return W},get G(){return G},set G(v){G=v},L6,LVN,LVIDX:()=>LVIDX,LORD:()=>LORD,esc,ic,fmt,shuffle,rnd,toast,news,sfx,buzz,confetti,save,touchAll,addXp,checkAch,speak,speakW,sayBtn,plain,distract,mas,avImg,GAMES,EXD,IDX,sentForm,gArt:id=>gPrev(id),lsSay:a=>lsSay(a),gTone:id=>gTone(id),RM,
+window.KS={plSeq:l=>plSeq(l),get pro(){return isPro()},proAsk:k=>proSheet(k),need:k=>need(k),cfgTake:x=>pcTake(x),kodCheck:()=>kodCheck(),lig:LGK,onl:ONL,onOn:()=>onOn(),onc:k=>onCard(k),GR:()=>GR,get S(){return S},set S(v){S=ensure(norm(v));if(W.length)upg()},get W(){return W},get G(){return G},set G(v){G=v},L6,LVN,LVIDX:()=>LVIDX,LORD:()=>LORD,esc,ic,fmt,shuffle,rnd,toast,news,sfx,buzz,confetti,save,touchAll,addXp,checkAch,speak,speakW,sayBtn,plain,distract,mas,avImg,GAMES,EXD,IDX,sentForm,gArt:id=>gPrev(id),lsSay:a=>lsSay(a),gTone:id=>gTone(id),RM,
  set FB(v){FB=v;olSoon(6000)},get FB(){return FB},refresh:()=>{ensure(S);applySet();imSet();renderDock();top();/* what is being typed on the first pages stays */if(CUR!=='onb'||OB.step>1)refreshView()},hesap:(d,id,nm)=>syUser(d,id,nm),hesapSon:()=>syEnd(),hesapSil:x=>syForget(x),get nat(){return NAT()},ortak:()=>orUser(),bildirim:()=>ntFb(),rizaRow:()=>rizaRow(),rizaOk:()=>rizaOk(),get izin(){return izOk()},ad:()=>lgNm(S.prof.name),route,go,sheet,closeSheet,quitAsk:(t,a,b,yes)=>qtSheet(t,a,b,'closesheet',yes),curLevel,get CUR(){return CUR},stat:k=>{S.st[k]=(S.st[k]||0)+1;touch();save();checkAch()}};
 rotFix();addEventListener('resize',rotFix);if(RMQ.addEventListener)RMQ.addEventListener('change',rotFix);addEventListener('pointerup',lockP,{once:true});
 /* iPhone home-screen app: the system blurs a strip under the status bar, so headers start a little lower */
