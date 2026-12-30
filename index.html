@@ -2753,6 +2753,8 @@ html.axl main{padding-bottom:calc(var(--dks) + 12px)}
 .hzb::after{content:"";position:absolute;left:-5px;top:50%;width:13px;height:13px;margin-top:-6.5px;background:#fff;transform:rotate(45deg);border-radius:2px}
 @keyframes hzb{50%{transform:translate(5px,-50%)}}
 .hzi{position:absolute;width:88px;height:88px;object-fit:contain;pointer-events:none}
+.hzvb{display:flex;align-items:center;gap:12px;text-align:left;width:100%}.hzvb b{display:block;font-weight:900;font-size:calc(16.5px*var(--fz,1))}.hzvb small{display:block;color:var(--mut);font-weight:700;font-size:calc(13.5px*var(--fz,1));line-height:1.35}.hzvb>.i{width:19px;height:19px;color:var(--dim);flex:none}.hzvb .ti{width:44px;height:44px;border-radius:14px;flex:none;display:grid;place-items:center}.hzvb{margin:10px 0 4px}.hztm{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;margin-top:8px;padding:5px 12px;border-radius:12px;background:var(--card);box-shadow:var(--sh1);text-align:left;font-weight:700;font-size:calc(13.5px*var(--fz,1));line-height:1.25;color:var(--mut)}.hztm b{color:var(--ink);font-weight:900}.hztm .i{width:18px;height:18px;flex:none;color:var(--co)}.hzn em.at{font-style:normal;font-weight:900;font-size:calc(11.5px*var(--fz,1));color:var(--mut);white-space:nowrap}
+@media(max-width:374px){.hzd button img{width:58px;height:58px;top:3px}.hzd button{min-height:126px}.hzd small{letter-spacing:-.3px}}
 .hzz{display:flex;flex-direction:column;align-items:center;padding:0 0 18px;color:var(--ink)}.hzz .mas{width:132px;height:132px;object-fit:contain}.hzz b{font-size:calc(22px*var(--fz,1));font-weight:900}.hzz small{font-weight:700;font-size:calc(14.5px*var(--fz,1))}
 .hzs{text-align:center;padding-top:6px}.hzo{display:grid;place-items:center;width:72px;height:72px;margin:0 auto 12px;border-radius:50%;color:#fff;background:color-mix(in srgb,var(--uc) 88%,#1b1030);box-shadow:0 5px 0 color-mix(in srgb,var(--uc) 58%,#1b1030)}.hzo .i{width:32px;height:32px}
 .hzs h2{font-size:calc(23px*var(--fz,1));font-weight:900}.hzs>.muted{margin:4px 0 14px}.hzs .snc{text-align:left;box-shadow:none;background:var(--card2,var(--card3));margin-bottom:12px}
@@ -5350,7 +5352,7 @@ function again(q,tag='Bir daha dene'){if(q.kind==='pair')return mkPair(q.ids,{ta
  if(q.kind==='mc'){const r=shuffle(q.o.map((x,j)=>j));o.o=r.map(j=>q.o[j]);o.a=r.indexOf(q.a)}
  else if(q.kind==='ord'){o.tiles=shuffle(q.tiles.map(t=>({c:t.c,u:0})));o.built=[]}else if(q.kind==='fill')o.typed='';
  if(q.lis&&!canListen())o.lis=0;return o}
-function redo(){const w=G.wr.concat(G.qs.filter(q=>q.ok===false));if(!w.length)return false;G.rd=1;G.n0=G.tot+G.qs.length;G.combo=0;G.qs=w.map(q=>again(q));G.qi=0;G.q=G.qs[0];save();rerender();tiloSay('teach',w.length>1?`Yanlış yaptığın ${w.length} soruya bir daha bakalım`:'Yanlış yaptığın soruya bir daha bakalım',2200);$('#tsay').classList.add('ust9');return true}
+function redo(){if(G.hv)return false;const w=G.wr.concat(G.qs.filter(q=>q.ok===false));if(!w.length)return false;G.rd=1;G.n0=G.tot+G.qs.length;G.combo=0;G.qs=w.map(q=>again(q));G.qi=0;G.q=G.qs[0];save();rerender();tiloSay('teach',w.length>1?`Yanlış yaptığın ${w.length} soruya bir daha bakalım`:'Yanlış yaptığın soruya bir daha bakalım',2200);$('#tsay').classList.add('ust9');return true}
 function finishLesson(){const{l,j,kind}=G,bad=G.bad,n=G.n0||G.tot+G.qs.length;let st;
  if(kind==='g'){const sc=Math.round(G.ok/n*100);st=grStars(sc);G.sc=sc}else st=bad<=(n>15?1:0)?3:bad<=n*.25?2:1;
  const t=G.t,prev=ltDone(t,l,j)||0,a=S.lx;let gain=st>0||prev>0?lesXp(kind,n,kind==='g'?n-G.ok:bad,prev>0):0;LVQ=1;
@@ -9298,32 +9300,39 @@ function rBkRes(){const b=bookOf(G.bk),n=G.n0||G.qs.length,nx=G.pass&&bkNext(b);
    sinav.json (built by build/v9/sinav/kur.py): w words per exam [title, [word | [english, turkish]]], c sentences [title, [[en, tr]]],
    t lessons {id: [title, line, blocks]}, p passages {id: [title, text]}, q questions {t lesson, e part, p passage, g gap, k kind, s stem, o [right, wrong…], y why}.
    Every text and question is our own; the numbers about the exams are public */
-const snQAll=()=>SN?SN.q.length:228;
+const snQAll=()=>SN?SN.q.length:353;
 let SN=null,SNP=null,SNR=['',''];
-const SNOS=['kel','dil','cloze','tamam','ceviri','parag','diya','yakin','ptam','bozan'],SNM={kel:2,dil:2,cloze:5,tamam:2,ceviri:1,parag:4,diya:1,yakin:1,ptam:1,bozan:1};
+const SNOS=['kel','dil','cloze','tamam','ceviri','parag','diya','yakin','ptam','bozan'],SNOY=['kel','dil','cloze','tamam','ceviri','parag','diya','yakin','ptam','durum','bozan'],SNM={kel:2,dil:2,cloze:5,tamam:2,ceviri:1,parag:4,diya:1,yakin:1,ptam:1,bozan:1};
 /* id, name, line, tone, facts, parts of the questions, sentences, lessons, mock: [kind → questions, minutes, wrong answers that cost one right] */
+/* w, s: whose words and sentences an exam borrows, g: the group on the page, a: the short name for the tile */
+const SNG=[['okul','Okul'],['uni','Üniversiteye giriş'],['kar','Kariyer ve akademi'],['dun','Dünyada geçerli']];
 const SNX=[
- {id:'lgs',n:'LGS',d:'8. sınıf İngilizce',c:'t-co',f:['10 İngilizce sorusu','4 şık','10 ünite'],e:['lgs'],t:['lkel','ldiya','lmetin'],m:[{lkel:3,ldiya:3,lmetin:4},15,3]},
- {id:'ydt',n:'YDT',d:'YKS yabancı dil testi',c:'t-am',f:['80 soru','120 dakika','5 şık'],e:['osym'],t:SNOS,m:[SNM,30,4]},
- {id:'yds',n:'YDS',d:'Yabancı dil sınavı',c:'t-lav',f:['80 soru','180 dakika','5 şık'],e:['osym'],t:SNOS,m:[SNM,45,0]},
- {id:'yokdil',n:'YÖKDİL',d:'Fen, sağlık ve sosyal bilimler',c:'t-ok',f:['80 soru','180 dakika','5 şık'],e:['osym'],t:SNOS,m:[{...SNM,kel:3,parag:3},45,0],fl:[['fen','Fen'],['sag','Sağlık'],['sos','Sosyal']]},
- {id:'toefl',n:'TOEFL',d:'iBT, 2026’daki yeni biçim',c:'t-sky',f:['1–6 arası puan','4 bölüm','yaklaşık 90 dakika'],e:['toefl'],t:['tcomp','tread','tacad','tlis','tbuild','tmail','tdisc','tspk'],m:[{tcomp:4,tread:2,tacad:4,tlis:4},16,0]},
- {id:'ielts',n:'IELTS',d:'Academic',c:'t-am',f:['0–9 arası puan','4 bölüm','yaklaşık 2 saat 45 dakika'],e:['ielts'],t:['itf','ihead','ikel','igraf','iess','ikon'],m:[{itf:5,ihead:2,ikel:3,igraf:2,iess:2},18,0]}];
+ {id:'lgs',g:'okul',n:'LGS',d:'8. sınıf İngilizce',c:'t-co',f:['10 İngilizce sorusu','4 şık','10 ünite'],e:['lgs'],t:['lkel','ldiya','lmetin'],m:[{lkel:3,ldiya:3,lmetin:4},15,3]},
+ {id:'ydt',g:'uni',n:'YDT',d:'YKS yabancı dil testi',c:'t-am',f:['80 soru','120 dakika','5 şık'],e:['osym'],t:SNOY,m:[{...SNM,durum:1},30,4]},
+ {id:'prep',g:'uni',a:'HZR',w:'ydt',n:'Hazırlık atlama',d:'Üniversitelerin yeterlik sınavı',c:'t-co',f:['Bölümler ve geçme notu üniversiteye göre değişir'],e:['osym','toefl','ielts'],t:['dil','kel','cloze','tamam','yakin','parag','tlis','iess','ikon'],m:[{dil:5,kel:4,cloze:5,parag:4,tlis:3},30,0]},
+ {id:'yds',g:'kar',n:'YDS',d:'Yabancı dil sınavı',c:'t-lav',f:['80 soru','180 dakika','5 şık'],e:['osym'],t:SNOS,m:[SNM,45,0]},
+ {id:'eyds',g:'kar',w:'yds',n:'e-YDS',d:'YDS’nin bilgisayarda yapılanı',c:'t-sky',f:['80 soru','180 dakika','bilgisayarda'],e:['osym'],t:SNOS,m:[SNM,45,0]},
+ {id:'yokdil',g:'kar',n:'YÖKDİL',d:'Fen, sağlık ve sosyal bilimler',c:'t-ok',f:['80 soru','180 dakika','5 şık'],e:['osym'],t:SNOS,m:[{...SNM,kel:3,parag:3},45,0],fl:[['fen','Fen'],['sag','Sağlık'],['sos','Sosyal']]},
+ {id:'toefl',g:'dun',n:'TOEFL',d:'iBT, 2026’daki yeni biçim',c:'t-sky',f:['1–6 arası puan','4 bölüm','yaklaşık 90 dakika'],e:['toefl'],t:['tcomp','tread','tacad','tlis','tbuild','tmail','tdisc','tspk'],m:[{tcomp:4,tread:2,tacad:4,tlis:4},16,0]},
+ {id:'ielts',g:'dun',n:'IELTS',d:'Academic',c:'t-am',f:['0–9 arası puan','4 bölüm','yaklaşık 2 saat 45 dakika'],e:['ielts'],t:['itf','ihead','ikel','igraf','iess','ikon'],m:[{itf:5,ihead:2,ikel:3,igraf:2,iess:2},18,0]},
+ {id:'pte',g:'dun',w:'ielts',s:'ielts',n:'PTE',d:'Pearson Academic',c:'t-ok',f:['10–90 arası puan','3 bölüm','yaklaşık 2 saat'],e:['pte','ielts'],t:['pfib','pord','psum','pdin','igraf','iess'],m:[{pfib:4,pord:2,psum:2,pdin:3,igraf:2},16,0]},
+ {id:'cam',g:'dun',a:'CAM',n:'Cambridge',d:'B2 First, C1 Advanced, C2 Proficiency',c:'t-co',f:['Her düzeyin kendi sınavı','Okuma, yazma, dinleme, konuşma'],e:['cam'],t:['cmc','copen','cwf','ckwt'],m:[{cmc:4,copen:4,cwf:4,ckwt:3},16,0]},
+ {id:'toeic',g:'dun',n:'TOEIC',d:'İş İngilizcesi, dinleme ve okuma',c:'t-lav',f:['10–990 arası puan','200 soru','2 saat'],e:['toeic'],t:['opart2','opart5','opart7'],m:[{opart2:4,opart5:6,opart7:3},12,0]}];
 const snX=id=>SNX.find(x=>x.id===id),SNT=[['w','Kelimeler'],['c','Cümleler'],['d','Dersler'],['x','Deneme']];
 const snF=x=>x.fl?x.fl.some(f=>f[0]===S.ui.snf)?S.ui.snf:x.fl[0][0]:'',snK=x=>x.id==='yokdil'?snF(x):x.id;
 const snWs=x=>SN.w[snK(x)]||[],snCs=x=>SN.c[snK(x)]||SN.c.osym,snE=x=>x.fl?['osym',snF(x)]:x.e;
 /* the numbers of the questions of one lesson, for this exam */
 const snQs=(x,t)=>{const e=snE(x);return SN.q.map((q,k)=>k).filter(k=>SN.q[k].t===t&&(e[0]!=='osym'||e.includes(SN.q[k].e)))};
 const snOk=a=>a.filter(k=>S.sn.q[k]).length;
-function loadSN(){if(SN)return Promise.resolve(SN);return SNP=SNP||fetch('sinav.json?v=4ba77c66').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>SN=d).catch(e=>{SNP=null;throw e})}
+function loadSN(){if(SN)return Promise.resolve(SN);return SNP=SNP||fetch('sinav.json?v=6defbf35').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{for(const x of SNX){if(x.w)d.w[x.id]=d.w[x.w];if(x.s)d.c[x.id]=d.c[x.s]}return SN=d}).catch(e=>{SNP=null;throw e})}
 /* a word of a set: its number in the word list, or its own pair */
 const snI=w=>typeof w==='string'?IDX.get(w.toLowerCase())??IDX.get(w):null,snIds=l=>l.map(snI).filter(i=>i!=null);
 const snWait=()=>{loadSN().then(()=>{if(CUR==='sinavlar')refreshView()}).catch(()=>{const e=$('#snw');if(e)e.textContent='Sınavlar yüklenemedi. İnterneti kontrol edip yeniden dene.'});return '<p class="empty" id="snw">Yükleniyor…</p>'};
 const snBar=(a,b)=>`<div class="bar snb9"><i style="width:${b?a/b*100:0}%"></i></div>`;
-const SNO=`<p class="muted snn">TiloTalk’un MEB, ÖSYM, YÖK, ETS ve IELTS ile bağlantısı yoktur. Soruların hepsi özgündür, gerçek sınavlardan alınmamıştır.</p>`;
+const SNO=`<p class="muted snn">TiloTalk’un MEB, ÖSYM, YÖK, ETS, IELTS, Pearson ve Cambridge ile bağlantısı yoktur. Soruların hepsi özgündür, gerçek sınavlardan alınmamıştır.</p>`;
 /* the page itself: all exams */
 function rSnL(){if(!SN)return snWait();
- return `${hzCds()}${snPlCard()}<div class="gtl snl">${SNX.map(x=>{const a=x.t.flatMap(t=>snQs(x,t)),ok=snOk(a);return `<button class="gtr" data-act="go" data-h="sinavlar/${x.id}"><span class="ti ${x.c} snt">${x.n}</span><span class="grow"><b>${x.n}</b><small>${x.d}</small>${ok?snBar(ok,a.length):''}</span>${ic('next')}</button>`}).join('')}</div>${SNO}`}
+ return `${hzCds()}${snPlCard()}${SNG.map(([g,gn])=>`<h3 class="h2">${gn}</h3><div class="gtl snl">${SNX.filter(x=>x.g===g).map(x=>{const a=x.t.flatMap(t=>snQs(x,t)),ok=snOk(a);return `<button class="gtr" data-act="go" data-h="sinavlar/${x.id}"><span class="ti ${x.c} snt">${x.a||x.n}</span><span class="grow"><b>${x.n}</b><small>${x.d}</small>${ok?snBar(ok,a.length):''}</span>${ic('next')}</button>`}).join('')}</div>`).join('')}${SNO}`}
 const snHd=(t,s='')=>`<div class="row pgh"><button class="ib sm" data-act="back" aria-label="Geri dön">${ic('back')}</button><h1 class="h1">${t}</h1><small>${s}</small></div>`;
 function rSn(){if(need('hazirlik'))return snHd('Sınavlar')+hzCds()+proPanel('hazirlik');
  const x=snX(SNR[0]);if(!SN)return snHd(x?x.n:'Sınavlar')+snWait();if(!x)return snHd('Sınavlar')+rSnL();
@@ -9364,7 +9373,7 @@ function snPick(a,n){const g=new Map();for(const k of a){const p=SN.q[k].p||'_'+
  const l=shuffle([...g.values()]).sort((x,y)=>snOk(x)/x.length-snOk(y)/y.length),o=[];for(const s of l){if(o.length>=n)break;if(o.length&&o.length+s.length>n+2)continue;o.push(...s)}return o}
 const snBase=o=>newG({kind:'s',t:'',l:'',j:0,hp:false,phase:'test',ids:[],...o});
 function snRun(x,o,qs){stopSpeak();G=snBase({ex:x.id,fk:snK(x),qs,old:qs.every(q=>q.qx!=null&&S.sn.q[q.qx]),...o});G.q=G.qs[0];resPre();go('ders')}
-function snStart(t){const x=snX(SNR[0]);if(!x||need('hazirlik'))return;const a=snQs(x,t);G=null;snRun(x,{md:'d',ty:t},snPick(a,10).map(snQ))}
+function snStart(t){const x=snX(SNR[0]);if(!x||need('hazirlik'))return;const a=snQs(x,t);G=null;snRun(x,{md:'d',ty:t},snPick(a,10).map(k=>snQ(k)))}
 function snWT(j){const x=snX(SNR[0]),l=snWs(x)[j][1],a=[...l].sort((p,q)=>{const i=snI(p),k=snI(q);return(i!=null&&lst(i)===3?1:0)-(k!=null&&lst(k)===3?1:0)||Math.random()-.5}).slice(0,20),own=l.filter(w=>snI(w)==null),ks=['en2tr','tr2en','sent',...(canListen()?['listen']:[])];let n=0;
  snRun(x,{md:'w',ty:j},shuffle(a).map(w=>{const i=snI(w);if(i!=null){let k=ks[n++%ks.length];if(!OKK[k](i))k='en2tr';return makeQ(k,i)}
   /* a word that is not in the word list: the other meanings come from the set */
@@ -9392,7 +9401,7 @@ function snPas(q){if(!q.ps)return'';const[t,x]=SN.p[q.ps];let h=snTx(x).replace(
 function snStem(q){if(q.kind==='fill'){const[a,b]=q.s.split('___');return `<p class="q-sent">${esc(a)}<span class="snh">${esc(q.hd)}${'<i></i>'.repeat(q.rest.length)}</span>${esc(b)}</p><p class="q-sub">${esc(q.tr)}</p>`}
  if(q.lis&&!q.done)return `<div class="snls">${lsSay()}<p class="q-sub">Dinle ve en uygun cevabı seç</p>${q.mk?'':`<div class="row hints">${NOLIS}</div>`}</div>`;
  if(q.gap)return `<p class="q-sub snq">${q.gap}. boşluğa hangisi gelir?</p>`;
- const h={yakin:'Anlamca en yakın cümle hangisi?',ceviri:'Doğru çevirisi hangisi?',bozan:'Anlam bütünlüğünü hangi cümle bozuyor?',diya:'Boşluğa hangisi gelir?',ptam:'Boşluğa hangi cümle gelir?',itf:'Metne göre bu bilgi…',ldiya:'Boşluğa hangisi gelir?'}[q.t];
+ const h={yakin:'Anlamca en yakın cümle hangisi?',ceviri:'Doğru çevirisi hangisi?',bozan:'Anlam bütünlüğünü hangi cümle bozuyor?',diya:'Boşluğa hangisi gelir?',ptam:'Boşluğa hangi cümle gelir?',itf:'Metne göre bu bilgi…',ldiya:'Boşluğa hangisi gelir?',durum:'Bu durumda ne dersin?',cwf:'Kökten hangi kelime türetilir?',ckwt:'İki cümle aynı anlama gelsin'}[q.t];
  return `<div class="snst${q.st.length>150||/~/.test(q.st)?' lg':''}">${/~/.test(q.st)?q.st.split('~').map(l=>{const k=l.indexOf(':');return `<p class="snd"><b>${esc(l.slice(0,k))}</b><span>${snTx(l.slice(k+1).trim())}</span></p>`}).join(''):`<p>${snTx(q.st)}</p>`}</div>${h?`<p class="q-sub snq">${h}</p>`:''}`}
 function snAns(q){if(q.kind==='fill')return `<input id="spell" class="spell" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="Kelimeyi yaz" placeholder="kelimeyi tamamla…" value="${esc(q.typed||'')}" ${q.done?'disabled':''}>${q.mk?'':`<div class="${q.done?'gho':''}"><button class="btn pri wide" data-act="spell">Kontrol et</button></div>`}`;
  return `<div class="opts">${q.o.map((x,j)=>`<button class="opt ${q.done?(j===q.a?'right':j===q.pick?'wrong':'dim'):q.mk&&j===q.pick?'sel':''}" data-act="${q.mk?'snpk':'ans'}" data-j="${j}" ${q.mk?`aria-pressed="${j===q.pick}"`:''} ${q.done?'disabled':''}><span class="k">${LTR[j]}</span><span>${esc(x)}</span></button>`).join('')}</div>`}
@@ -9418,15 +9427,15 @@ const snFit=q=>{const v=String(q.typed||'').trim().toLowerCase();return v===q.ri
 const pvMark=q=>{if(q.ok){if(!S.pvq[q.pv])pvKn()[q.pv]=1}else if(!S.pvq[q.pv])S.pvq[q.pv]=[0,0];touch()},snMark=q=>{if(q.pv)return pvMark(q);if(q.qx==null)return;snStat(q.t,q.ok);if(q.ok&&typeof q.qx==='number')S.sn.q[q.qx]=1;touch()};
 function snGain(gain){const g=G,a=S.lx,n=g.ok+g.bad;LVQ=1;if(n&&g.ok/n>=.6)dqInc('les',1);touch();if(gain)gain=addXp(gain);LVQ=0;g.res={gain,a,b:S.lx,x2:bstOn('x2')>0};g.phase='res';checkAch();save();qsThen(()=>{rerender();scGo(0);sfx('end');if(n&&g.ok/n>=.8)setTimeout(confetti,250)})}
 /* the end of a round of practice. Only what was not known before brings the full XP */
-function snDone(){if(G.ex==='oz'&&G.md==='g'){S.ui.ozd=DAY();touch()}const n=G.n0||G.qs.length;if(G.hz)hzDone(G.ok/n);else snPm(G.md,G.ty,G.ex,G.ok/n);snGain(lesXp('s',n,n-G.ok,!!G.old))}
+function snDone(){if(G.hv)hzVd();if(G.ex==='oz'&&G.md==='g'){S.ui.ozd=DAY();touch()}const n=G.n0||G.qs.length;if(G.hz)hzDone(G.ok/n);else snPm(G.md,G.ty,G.ex,G.ok/n);snGain(lesXp('s',n,n-G.ok,!!G.old))}
 /* ---------- results ---------- */
 const snRow=q=>{const m=q.kind==='fill'?q.typed||'':q.pick!=null?LTR[q.pick]+' · '+q.o[q.pick]:'';
  return `<details class="snr ${q.ok?'ok':snHas(q)?'no':'bo'}"><summary><span class="k">${ic(q.ok?'check':snHas(q)?'x':'q')}</span><span>${snTx(q.gap?`${SN.p[q.ps][0]}, ${q.gap}. boşluk`:q.kind==='fill'?q.s:q.st)}</span>${ic('down')}</summary><div>${snPas(q)}${q.ok||!m?'':`<p class="me">Senin cevabın: ${esc(m)}</p>`}<p><b>Doğru cevap: ${esc(q.kind==='fill'?q.right:(q.o.length>1?LTR[q.a]+' · ':'')+q.o[q.a])}</b></p><p>${q.why||esc(q.tr||'')}</p></div></details>`};
-function rSnRes(){const oz=G.ex==='oz',x=oz?OZX:G.ex==='pv'?PVX:G.ex==='v3'?IVX:snX(G.ex),n=G.n0||G.qs.length,r=G.res,mk=G.md==='x',p=x.m[2],e=n-G.ok-G.bad,sc=n?G.ok/n:0,bk=oz?ozBk(G):x===PVX?'ogren/pv':x===IVX?'ogren/fiil':'sinavlar/'+x.id+(G.md==='w'?'/w'+G.ty:G.md==='d'?'/d-'+G.ty:''),
+function rSnRes(){if(G.hv)return hzVr();const oz=G.ex==='oz',x=oz?OZX:G.ex==='pv'?PVX:G.ex==='v3'?IVX:snX(G.ex),n=G.n0||G.qs.length,r=G.res,mk=G.md==='x',p=x.m[2],e=n-G.ok-G.bad,sc=n?G.ok/n:0,bk=oz?ozBk(G):x===PVX?'ogren/pv':x===IVX?'ogren/fiil':'sinavlar/'+x.id+(G.md==='w'?'/w'+G.ty:G.md==='d'?'/d-'+G.ty:''),
  tb=mk?Object.keys(x.m[0]).map(t=>{const l=G.qs.filter(q=>q.t===t);return l.length?`<div><span>${SN.t[t][0]}</span><b>${l.filter(q=>q.ok).length}/${l.length}</b></div>`:''}).join(''):'',
  sx=G.qs.filter(q=>q.sx),bad=mk?sx:sx.filter(q=>!q.ok);
- return `<div class="ls res9"><div class="res">${masA(sc>=.8?resPose(3):sc>=.5?'cheer':'think','pop')}<h2>${mk?'Deneme bitti':G.hzp===false?'Az kaldı!':sc===1?'Hepsi doğru!':sc>=.6?'Çok iyi!':'Biraz daha pratik'}</h2><p class="muted">${x===IVX?'Düzensiz fiiller':x===PVX?G.ty==='all'?'Tüm seviyeler':G.ty+' · '+LVN[G.ty]:oz?ozP()[1]:x.n}${x.fl?' '+x.fl.find(f=>f[0]===G.fk)[1]:''} · ${oz?ozSb(G):G.bg?'80 soruluk deneme':mk?'Kısa deneme':G.hz?esc(hzU().us[hzN(G.hz).u].t)+' · '+esc(hzT(hzN(G.hz))):G.md==='d'?SN.t[G.ty][0]:G.md==='w'?esc(SN.w[G.fk][G.ty][0].replace(/^\d+\. Ünite: /,'')):G.md==='v'?'Phrasal verb':G.md==='3'?'Üç hâli':'Cümleler'}</p>
- ${xpCard(r)}<div class="kp"><div><b style="color:var(--ok)">${G.ok}</b><span>Doğru</span></div><div><b style="color:var(--no)">${G.bad}</b><span>Yanlış</span></div><div><b>${G.bg?netTx(G.ok*1.25):mk?p?netTx(snNet(G.ok,G.bad,p)):e:'%'+Math.round(sc*100)}</b><span>${G.bg?'Puan':mk?p?'Net':'Boş':'Başarı'}</span></div></div>${G.hzp===false?`<p class="muted">${mk?'Bu adımın bitmesi için soruların en az yarısını cevapla.':'Testi geçmek için en az %70 gerekiyor.'}</p>`:''}${G.bg&&e?`<p class="muted">${e} soru boş kaldı.</p>`:''}
+ return `<div class="ls res9"><div class="res">${masA(sc>=.8?resPose(3):sc>=.5?'cheer':'think','pop')}<h2>${mk?'Deneme bitti':G.hzp===false?'Az kaldı!':sc===1?'Hepsi doğru!':sc>=.6?'Çok iyi!':'Biraz daha pratik'}</h2><p class="muted">${x===IVX?'Düzensiz fiiller':x===PVX?G.ty==='all'?'Tüm seviyeler':G.ty+' · '+LVN[G.ty]:oz?ozP()[1]:x.n}${x.fl?' '+x.fl.find(f=>f[0]===G.fk)[1]:''} · ${oz?ozSb(G):G.bg?n+' soruluk deneme':mk?'Kısa deneme':G.hz?esc(hzU().us[hzN(G.hz).u].t)+' · '+esc(hzT(hzN(G.hz))):G.md==='d'?SN.t[G.ty][0]:G.md==='w'?esc(SN.w[G.fk][G.ty][0].replace(/^\d+\. Ünite: /,'')):G.md==='v'?'Phrasal verb':G.md==='3'?'Üç hâli':'Cümleler'}</p>
+ ${xpCard(r)}<div class="kp"><div><b style="color:var(--ok)">${G.ok}</b><span>Doğru</span></div><div><b style="color:var(--no)">${G.bad}</b><span>Yanlış</span></div><div><b>${G.bg&&!p?netTx(G.ok*1.25):mk?p?netTx(snNet(G.ok,G.bad,p)):e:'%'+Math.round(sc*100)}</b><span>${G.bg&&!p?'Puan':mk?p?'Net':'Boş':'Başarı'}</span></div></div>${G.hzp===false?`<p class="muted">${mk?'Bu adımın bitmesi için soruların en az yarısını cevapla.':'Testi geçmek için en az %70 gerekiyor.'}</p>`:''}${G.bg&&e&&!p?`<p class="muted">${e} soru boş kaldı.</p>`:''}
  ${mk&&p?`<p class="muted" style="font-size:calc(14px*var(--fz,1))">${snPen(x)}${e?` · ${e} boş`:''}</p>`:''}${tb?`<div class="card snty">${tb}</div>`:''}${mk?snWkCard(x):''}
  <div class="btns">${G.hz?hzBt()+'</div>':(mk?`<button class="btn pri wide" data-act="snx">${ic('repeat')}Yeni deneme</button>`:`<button class="btn pri wide" data-act="snagain">${ic('repeat')}Bir tur daha</button>`)+`<button class="btn soft wide" data-act="go" data-h="${mk?'sinavlar/'+x.id:bk}">${mk?x.n+' sayfasına dön':'Geri dön'}</button></div>`}
  ${bad.length?`<h3 class="h2 mish">${mk?'Cevaplar ve açıklamalar':'Bir daha bak'}</h3><div class="snrs">${bad.map(snRow).join('')}</div>`:''}${sx.length?'':misList()}</div></div>`}
@@ -9443,7 +9452,7 @@ const snDl=()=>{const p=snPl();return p?p[1]-DAY():null},dTx9=d=>new Date(d*864e
 function snStat(t,ok){const o=S.sn.s||(S.sn.s={}),x=o[t]||(o[t]={o:0,n:0});if(x.n>=24){x.o=Math.round(x.o/2);x.n=12}x.n++;if(ok)x.o++}
 const snPc=t=>{const x=(S.sn.s||{})[t];return x&&x.n>=4?Math.round(Math.min(1,x.o/x.n)*100):null};
 const snWeak=x=>x.t.map(t=>[t,snPc(t)]).filter(y=>y[1]!=null&&y[1]<75).sort((a,b)=>a[1]-b[1]).map(y=>y[0])[0]||'';
-function snWkCard(x){const t=snWeak(x);return t?`<div class="card snwk"><span class="ti t-am">${ic('target')}</span><span class="grow"><small>Zayıf konun</small><b>${SN.t[t][0]}</b><small>Son cevaplarının %${snPc(t)} kadarı doğru</small></span><button class="btn pri sm" data-act="sngo" data-t="${t}">Çalış</button></div>`:''}
+function snWkCard(x){const t=snWeak(x),y=t&&hzWk(x,t);return t?`<div class="card snwk"><span class="ti t-am">${ic('target')}</span><span class="grow"><small>Zayıf konun</small><b>${SN.t[t][0]}</b><small>Son cevaplarının %${snPc(t)} kadarı doğru${y?` · Yolda ${y.u+1}. bölüm`:''}</small></span><button class="btn pri sm" ${y?`data-act="hzwk" data-k="${y.k}" data-v="${x.id}"`:`data-act="sngo" data-t="${t}"`}>Çalış</button></div>`:''}
 /* what is to be done today. Two weeks before the exam the short mocks come closer together */
 function snDay(){const p=snPl(),D=snDl();if(!p||D<1||!SN)return null;const k=p.join('|'),u=S.ui.spl;if(u&&u.d===DAY()&&u.k===k)return u.t;
  const x=snX(p[0]);if(p[2])S.ui.snf=p[2];const c=(S.sn.wd||{})[snK(x)]||{},ws=snWs(x),fr=ws.map((w,j)=>j).filter(j=>!c[j]),nw=Math.min(3,Math.max(1,Math.ceil(fr.length/Math.max(1,D-7)))),
@@ -9466,14 +9475,14 @@ function snPm(md,ty,ex,sc){if(md==='w'&&sc>=.6){const o=S.sn.wd||(S.sn.wd={}),e=
  if(u.t.every(y=>y[2]))news('Bugünün sınav planı tamam!','Bugünkü çalışmaların bitti','teach','plan')}
 /* exam and day */
 let SNE=null;
-function snPe(){if(need('hazirlik'))return proSheet('hazirlik');const p=snPl();SNE={x:p?p[0]:(snX(SNR[0])||SNX[0]).id,f:p&&p[2]||S.ui.snf||'fen',d:p&&p[1]>DAY()?p[1]:0};snPeDraw()}
+function snPe(){if(need('hazirlik'))return proSheet('hazirlik');const p=snPl();SNE={x:CUR==='yol'?hzX().id:p?p[0]:(snX(SNR[0])||SNX[0]).id,f:p&&p[2]||S.ui.snf||'fen',d:p&&p[1]>DAY()?p[1]:0};snPeDraw()}
 function snPeDraw(){const x=snX(SNE.x);SH=null;sheet(`${shX()}<h2 class="lsh">Hangi sınava, ne zaman?</h2><div class="snpx">${SNX.map(y=>`<button class="chip" data-act="snpx" data-v="${y.id}" aria-pressed="${y.id===x.id}">${y.n}</button>`).join('')}</div>
  ${x.fl?`<div class="seg snfl" role="group" aria-label="Alan">${x.fl.map(([v,n])=>`<button data-act="snpf" data-v="${v}" aria-pressed="${v===SNE.f}">${n}</button>`).join('')}</div>`:''}
  <label class="snpi"><span>Sınav günü</span><input type="date" id="snpd" min="${dIso(DAY()+1)}" max="${dIso(DAY()+730)}" value="${SNE.d?dIso(SNE.d):''}"></label>
  <div class="btns"><button class="btn pri wide" data-act="snps">Planı hazırla</button>${snPl()?'<button class="btn soft wide" data-act="snpq">Planı kaldır</button>':''}</div>`)}
 const snPeKeep=()=>{const v=($('#snpd')||{}).value||'',m=v.match(/^(\d{4})-(\d\d)-(\d\d)$/);if(SNE)SNE.d=m?Math.round(Date.UTC(+m[1],m[2]-1,+m[3])/864e5):0};
 function snPs(){snPeKeep();const n=SNE.d-DAY();if(!SNE.d){toast('Sınav gününü seç');return}if(n<1||n>730){toast('Sınav günü yarından sonraki iki yıl içinde olmalı');return}
- S.sn.pl={[Date.now()]:[SNE.x,SNE.d,...(snX(SNE.x).fl?[SNE.f]:[])]};touch();save();closeSheet();loadSN().then(()=>{snDay();save();CUR==='sinavlar'&&!SNR[0]?refreshView():go('sinavlar/');toast('Planın hazır')}).catch(()=>go('sinavlar/'))}
+ S.sn.pl={[Date.now()]:[SNE.x,SNE.d,...(snX(SNE.x).fl?[SNE.f]:[])]};touch();save();closeSheet();loadSN().then(()=>{snDay();save();CUR==='yol'||CUR==='sinavlar'&&!SNR[0]?refreshView():go('sinavlar/');toast('Planın hazır')}).catch(()=>go('sinavlar/'))}
 function snPq(){S.sn.pl={[Date.now()]:[]};S.ui.spl=null;touch();save();closeSheet();refreshView()}
 
 /* ---------- profile: what is learnt, this week, league quest, levels, wardrobe, badges ---------- */
@@ -9914,7 +9923,7 @@ const PRS={gecit:['Beklemeden başla',()=>'Görevler, kitaplar, rozetler, lig ve
  deyim:['Deyimler Pro’da',()=>'Günlük konuşmada en çok duyacağın deyimler, kalıplar ve phrasal verb’ler.','speak'],
  diyalog:['Bu konuşmalar Pro’da',()=>`Sesli sohbetleri dinle, sonra bir rolü alıp sen konuş.${frTx('cumle','konuşmalar')}`,'speak'],
  gramer:['Bu dil bilgisi dersleri Pro’da',()=>`${nGR()} konunun hepsi kart kart anlatım, örnek ve alıştırmalarla.${frTx('gramer','dil bilgisi dersleri')}`,'teach'],
- hazirlik:['Sınavlar Pro’da',()=>'LGS’den TOEFL’a altı sınav için kelime, cümle, ders ve açıklamalı sorular.','teach'],
+ hazirlik:['Sınavlar Pro’da',()=>'LGS’den TOEFL’a on bir sınav için kelime, cümle, ders ve açıklamalı sorular.','teach'],
  kitap:['Bu kitap Pro’da',()=>{const n=cfg().bk.length;return `${BKT} kitabın hepsi Pro ile açılır.${n?` Her seviyeden seçtiğimiz ${n} kitap ücretsiz.`:''}`},'read'],
  kitaplar:['Kitaplar Pro’da',()=>PRS.kitap[1](),'read'],
  birlikte:['Çevrimiçi oyunlar Pro’da',()=>'Seviyendeki biriyle bire bir yarış ya da oda kur, arkadaşlarınla 10 kişiye kadar aynı anda oyna.','run'],
@@ -10938,45 +10947,47 @@ function olDo(a,x){if(a==='olgun'){OLD=+x;sfx('tap');owDraw('olgun:'+x);return t
 const IMM=['ders','tekrar','oyun','onb','arama'],LVR=['canli','duel'];
 /* no bars around a lesson, nor around the game of a room (live.js) */
 function imSet(){document.documentElement.classList.toggle('imm',IMM.includes(CUR)||LVR.includes(CUR)&&!need(CUR)&&!!(window.KSFB&&KSFB.full&&KSFB.full()))}
-/* ---------- the exam path: YDS and YÖKDİL ----------
-   A way of its own beside the levels (#yol/yds, #yol/yokdil). It climbs from below: every word set of sinav.json is a part with lessons of five words, a lesson for every kind of question,
-   sentences, speaking, a review and a test; after every third part a short mock, at the summit the mocks of 80 questions (deneme.json).
-   HZU: [list of sinav.json, set] in their order. S.sn.hr {yds|fen|sag|sos: {step: stars}}: the names of the steps must not change. The first HZF steps are free, hearts are never lost here */
-const HZF=5,HZG=[9,6,11,8],HZU={yds:[0,4,6,9,1,10,5,7,11,2,8,3].map(j=>['yds',j]),...Object.fromEntries(['fen','sag','sos'].map(f=>[f,[[f,0],['yds',HZG[0]],[f,1],['yds',HZG[1]],[f,2],['yds',HZG[2]],['yds',HZG[3]]]]))},
- HZB={yds:[['yds1'],['yds2']],fen:[['kom','fen']],sag:[['kom','sag']],sos:[['kom','sos']]},HZL='tilotalk-den',HZM=180;
+/* ---------- the exam path: LGS, YDT, YDS and YÖKDİL ----------
+   A way of its own beside the levels (#yol/yds and so on, HZE). It climbs from below: every word set of sinav.json is a part with lessons of five words, a lesson for every kind of question,
+   sentences, speaking, a review and a test; after every third part a short mock, at the summit the mocks with as many questions as the exam (deneme.json, HZM: [questions, minutes]).
+   HZU: [list of sinav.json, set] in their order. S.sn.hr {lgs|ydt|yds|fen|sag|sos: {step: stars, .5 = skipped by the level check}}: the names of the steps must not change. The first HZF steps are free, hearts are never lost here */
+const HZE=['lgs','ydt','yds','yokdil'],HZF=5,HZG=[9,6,11,8],HZU={lgs:[0,1,2,3,4,5,6,7,8,9].map(j=>['lgs',j]),ydt:[0,1,2,3,4,5].map(j=>['ydt',j]),yds:[0,4,6,9,1,10,5,7,11,2,8,3].map(j=>['yds',j]),...Object.fromEntries(['fen','sag','sos'].map(f=>[f,[[f,0],['yds',HZG[0]],[f,1],['yds',HZG[1]],[f,2],['yds',HZG[2]],['yds',HZG[3]]]]))},
+ HZB={lgs:[['lgs1'],['lgs2'],['lgs3']],ydt:[['ydt1']],yds:[['yds1'],['yds2']],...Object.fromEntries(['fen','sag','sos'].map(f=>[f,[['kom',f],['kom2',f+'2']]]))},HZL='tilotalk-den',HZM={lgs:[10,15],ydt:[80,120]},hzM=(x=hzX())=>HZM[x.id]||[80,180];
 let DN=null,DNP=null,HZC={},HZS=0;
-function loadDN(){if(DN)return Promise.resolve(DN);return DNP=DNP||Promise.all([loadSN(),fetch('deneme.json?v=058370f8').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})]).then(([,d])=>{Object.assign(SN.p,d.p);return DN=d}).catch(e=>{DNP=null;throw e})}
-const hzX=()=>snX(S.ui.hz==='yokdil'?'yokdil':'yds'),hzK=()=>snK(hzX()),hzD=(k=hzK())=>{const o=S.sn.hr||(S.sn.hr={});return o[k]||(o[k]={})},
- hzAll=()=>Object.values(S.sn.hr||{}).reduce((a,o)=>a+Object.keys(o).length,0);
-const HZN={w:['cards','Yeni kelimeler'],d:['bookopen','Soru türü'],c:['chat','Cümle çalışması'],s:['mic','Konuşma'],r:['repeat','Pekiştirme'],t:['trophy','Bölüm testi'],k:['clock','Kısa deneme'],b:['crown','80 soruluk deneme']};
+function loadDN(){if(DN)return Promise.resolve(DN);return DNP=DNP||Promise.all([loadSN(),fetch('deneme.json?v=8930649e').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})]).then(([,d])=>{Object.assign(SN.p,d.p);return DN=d}).catch(e=>{DNP=null;throw e})}
+const hzX=()=>snX(HZE.includes(S.ui.hz)?S.ui.hz:'yds'),hzK=()=>snK(hzX()),hzD=(k=hzK())=>{const o=S.sn.hr||(S.sn.hr={});return o[k]||(o[k]={})},
+ hzNd=o=>Object.values(o).filter(s=>s>=1).length,hzAll=()=>Object.values(S.sn.hr||{}).reduce((a,o)=>a+hzNd(o),0);
+const HZN={w:['cards','Yeni kelimeler'],d:['bookopen','Soru türü'],c:['chat','Cümle çalışması'],s:['mic','Konuşma'],r:['repeat','Pekiştirme'],t:['trophy','Bölüm testi'],k:['clock','Kısa deneme'],b:['crown','Büyük deneme']};
 const hzW=w=>typeof w==='string'?w:w[0];
 /* the parts and their steps, once per exam and field */
-function hzU(k=hzK()){if(HZC[k])return HZC[k];const us=[],seen=new Set(),all=[];let dn=0;
+function hzU(k=hzK()){if(HZC[k])return HZC[k];const us=[],seen=new Set(),all=[],T=(snX(k)||snX('yokdil')).t;let dn=0;
  HZU[k].forEach(([f,j],u)=>{const[t,l]=SN.w[f][j],ws=l.filter(w=>{const a=hzW(w).toLowerCase();if(seen.has(a)||typeof w==='string'&&snI(w)==null)return false;seen.add(a);return true}),
   /* five words each; one or two that are left over join the last lessons */
   n=Math.max(1,Math.floor(ws.length/5)+(ws.length%5>2?1:0)),ex=Math.max(0,ws.length-n*5),ch=[];let a=0;for(let i=0;i<n;i++){const c=5+(i>=n-ex?1:0);ch.push(ws.slice(a,a+c));a+=c}
-  const U={u,t:t.replace(/^\d+\. Ünite: /,''),ws,ns:[]},add=(ty,o={})=>{const x={k:'u'+u+ty+(o.i??''),ty,u,x:all.length,...o};U.ns.push(x);all.push(x)},ins=['d','c','d','s'],put=y=>y==='d'?add('d',{i:dn,q:SNOS[dn%10],r:Math.floor(dn++/10)}):add(y);
+  const U={u,t:t.replace(/^\d+\. Ünite: /,''),ws,ns:[]},add=(ty,o={})=>{const x={k:'u'+u+ty+(o.i??''),ty,u,x:all.length,...o};U.ns.push(x);all.push(x)},ins=k==='lgs'?['d','c','s']:['d','c','d','s'],put=y=>y==='d'?add('d',{i:dn,q:T[dn%T.length],r:Math.floor(dn++/T.length)}):add(y);
   ch.forEach((w,i)=>{add('w',{i,w});if(i%2)put(ins.shift()||'d')});ins.forEach(put);add('r');add('t');if(u%3===2)add('k');us.push(U)});
  const z=us.length;us.push({u:z,t:'Zirve: büyük denemeler',ws:[],ns:HZB[k].map((b,i)=>{const x={k:'b'+i,ty:'b',u:z,x:all.length,i,b};all.push(x);return x})});
  return HZC[k]={us,all}}
 const hzN=(id,k)=>hzU(k).all.find(x=>x.k===id),hzCur=()=>{const d=hzD(),a=hzU().all;return a.find(x=>!d[x.k])||null};
 /* open: what is done, the next step, and the test of the part one is in (it may be passed at once) */
-const hzOp=x=>{const c=hzCur();return!!hzD()[x.k]||!c||x.x<=c.x||x.ty==='t'&&x.u===c.u},hzPro=x=>x.x>=HZF&&need('hazirlik');
+const hzOp=x=>{const c=hzCur();return!!hzD()[x.k]||!c||x.x<=c.x||x.ty==='t'&&x.u===c.u},
+ /* somebody who began further up has the first HZF steps there free */
+ hzPro=x=>{if(x.x<HZF||!need('hazirlik'))return false;const d=hzD();return!(d.u0w0===.5&&d[x.k]!==.5&&hzNd(d)<HZF)};
 const hzT=x=>x.ty==='w'?`Yeni kelimeler ${x.i+1}`:x.ty==='d'?SN.t[x.q][0]:x.ty==='b'?`Büyük deneme${HZB[hzK()].length>1?' '+(x.i+1):''}`:HZN[x.ty][1];
-const hzS=x=>{const U=hzU().us[x.u];return x.ty==='w'?`${x.w.length} kelime, her biri 3 alıştırma`:x.ty==='d'?x.r?`${x.r+1}. tur · yeni sorular`:SN.t[x.q][1]:x.ty==='c'?'Sınav dilinde cümleler, 6–10 soru':x.ty==='s'?'Bölümün cümlelerini sesli söyle':x.ty==='r'?'Bu bölümün kelimeleri ve geçmiş soru türleri':x.ty==='t'?`${U.t} · 20 soru, geçmek için %70`:x.ty==='k'?`${snMn(hzX())} soru · ${hzX().m[1]} dakika`:`80 soru · ${HZM} dakika · 5 şık`};
+const hzS=x=>{const U=hzU().us[x.u];return x.ty==='w'?`${x.w.length} kelime, her biri 3 alıştırma`:x.ty==='d'?x.r?`${x.r+1}. tur · ${snQs(hzX(),x.q).length>x.r*10?'yeni sorular':'pekiştirme'}`:SN.t[x.q][1]:x.ty==='c'?'Sınav dilinde cümleler, 6–10 soru':x.ty==='s'?'Bölümün cümlelerini sesli söyle':x.ty==='r'?'Bu bölümün kelimeleri ve geçmiş soru türleri':x.ty==='t'?`${U.t} · 20 soru, geçmek için %70`:x.ty==='k'?`${snMn(hzX())} soru · ${hzX().m[1]} dakika`:`${hzM()[0]} soru · ${hzM()[1]} dakika · ${hzX().id==='lgs'?4:5} şık`};
 /* ----- the page ----- */
 const hzOff=x=>[0,1,2,1,0,-1,-2,-1][x%8]*13,HZH=98,HZC6=['A1','A2','B1','B2','C1','C2'],HZT=['read','teach','wave','think','run','listen','star','heart'];
 const hzHd=()=>{const x=hzX(),yk=x.id==='yokdil';return `<div class="hzh"><div class="row pgh"><button class="ib sm" data-act="back" aria-label="Geri dön">${ic('back')}</button><h1 class="h1">${x.n} yolu</h1>${SN&&DN?`<button class="hzq" data-act="hzat">${ic('map')}${hzU().all.filter(y=>hzD()[y.k]).length}/${hzU().all.length}</button>`:''}</div>
- <div class="seg" role="tablist" aria-label="Sınav">${['yds','yokdil'].map(v=>`<button role="tab" data-act="hzx" data-v="${v}" aria-pressed="${v===x.id}" aria-selected="${v===x.id}">${snX(v).n}</button>`).join('')}</div>
- ${yk?`<div class="hzf" role="tablist" aria-label="Alan">${x.fl.map(([v,n])=>`<button role="tab" data-act="hzfl" data-v="${v}" aria-pressed="${v===snF(x)}">${n}</button>`).join('')}</div>`:''}</div>`};
+ <div class="seg" role="tablist" aria-label="Sınav">${HZE.map(v=>`<button role="tab" data-act="hzx" data-v="${v}" aria-pressed="${v===x.id}" aria-selected="${v===x.id}">${snX(v).n}</button>`).join('')}</div>
+ ${yk?`<div class="hzf" role="tablist" aria-label="Alan">${x.fl.map(([v,n])=>`<button role="tab" data-act="hzfl" data-v="${v}" aria-pressed="${v===snF(x)}">${n}</button>`).join('')}</div>`:''}${SN&&DN?hzPl():''}</div>`};
 function rYol(){if(!DN){loadDN().then(()=>{if(CUR==='yol')refreshView()}).catch(()=>{const e=$('#snw');if(e)e.textContent='Sınav yolu yüklenemedi. İnterneti kontrol edip yeniden dene.'});return hzHd()+'<p class="empty" id="snw">Yükleniyor…</p>'}
  const{us}=hzU(),d=hzD(),c=hzCur();
- return hzHd()+`<div class="hzp">${us.map(U=>{const n=U.ns.length,H=n*HZH,dn=U.ns.filter(x=>d[x.k]).length,z=U.u===us.length-1,
+ return hzHd()+`<div class="hzp">${Object.keys(d).length?'':`<button class="card hzvb" data-act="hzv"><span class="ti t-am">${ic('target')}</span><span class="grow"><b>Biraz biliyor musun?</b><small>10 soruyu çöz, yola uygun yerden başla</small></span>${ic('next')}</button>`}${us.map(U=>{const n=U.ns.length,H=n*HZH,dn=U.ns.filter(x=>d[x.k]).length,z=U.u===us.length-1,
   pt=U.ns.map((x,i)=>[50+hzOff(x.x),H-(i*HZH+HZH/2)]),ln=pt.map(([a,b],i)=>{if(!i)return`M50 ${H}Q${a} ${H} ${a} ${b}`;const[p,q]=pt[i-1],m=(q+b)/2;return`C${p} ${m} ${a} ${m} ${a} ${b}`}).join('');
   return `<section class="hzu${z?' zr':''}" style="--uc:var(--${HZC6[U.u%6]})" aria-label="${esc(U.t)}">
-  <div class="hzc"><span class="ti">${z?ic('crown'):U.u+1}</span><span class="grow"><b>${esc(U.t)}</b><small>${z?'Gerçek sınav gibi: 80 soru, 180 dakika':`${U.ws.length} kelime · ${dn}/${n} adım`}</small></span>${dn===n?`<span class="hzk">${ic('check')}</span>`:''}</div>
+  <div class="hzc"><span class="ti">${z?ic('crown'):U.u+1}</span><span class="grow"><b>${esc(U.t)}</b><small>${z?`Gerçek sınav gibi: ${hzM()[0]} soru, ${hzM()[1]} dakika`:`${U.ws.length} kelime · ${dn}/${n} adım`}</small></span>${dn===n?`<span class="hzk">${ic('check')}</span>`:''}</div>
   <div class="hzl" style="height:${H}px"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${ln}"/></svg>${U.ns.map((x,i)=>{const s=d[x.k],o=hzOp(x),cu=c&&c.x===x.x,of=hzOff(x.x);
-   return `<button class="hzn ${x.ty}${s?' dn':cu?' cur':o?' op':' lk'}" style="left:${50+of}%;bottom:${i*HZH+HZH/2}px" data-act="hzn" data-k="${x.k}" aria-label="${esc(hzT(x))}${s?', bitti':cu?', sıradaki adım':o?'':', kilitli'}">${cu?`<span class="hzb${of>0?' l':''}">${hzPro(x)?'PRO':'BAŞLA'}</span>`:''}${ic(o||x.ty==='b'?HZN[x.ty][0]:'lock')}${s?`<em>${[1,2,3].map(y=>`<i class="${y<=s?'on':''}">${ic('star')}</i>`).join('')}</em>`:''}</button>${Math.abs(of)===26&&!z?`<img class="hzi" loading="lazy" src="img/tl-${HZT[(x.x>>2)%HZT.length]}.webp" alt="" draggable="false" style="bottom:${i*HZH+HZH/2-44}px;${of>0?'left:9%':'right:9%'}">`:''}`}).join('')}</div></section>`}).join('')}
+   return `<button class="hzn ${x.ty}${s?' dn':cu?' cur':o?' op':' lk'}" style="left:${50+of}%;bottom:${i*HZH+HZH/2}px" data-act="hzn" data-k="${x.k}" aria-label="${esc(hzT(x))}${s?', bitti':cu?', sıradaki adım':o?'':', kilitli'}">${cu?`<span class="hzb${of>0?' l':''}">${hzPro(x)?'PRO':'BAŞLA'}</span>`:''}${ic(o||x.ty==='b'?HZN[x.ty][0]:'lock')}${s?`<em${s<1?' class="at"':''}>${s<1?'atlandı':[1,2,3].map(y=>`<i class="${y<=s?'on':''}">${ic('star')}</i>`).join('')}</em>`:''}</button>${Math.abs(of)===26&&!z?`<img class="hzi" loading="lazy" src="img/tl-${HZT[(x.x>>2)%HZT.length]}.webp" alt="" draggable="false" style="bottom:${i*HZH+HZH/2-44}px;${of>0?'left:9%':'right:9%'}">`:''}`}).join('')}</div></section>`}).join('')}
  <div class="hzz">${mas('trophy')}<b>Zirve</b><small>Sınava hazırsın</small></div></div><p class="muted snn">TiloTalk’un ÖSYM ve YÖK ile bağlantısı yoktur. Sorular özgündür, gerçek sınavlardan alınmamıştır.</p>`}
 /* the page opens where one stands */
 function hzAt(sm){const e=$('.hzn.cur')||$('.hzu.zr .hzn');if(!e)return;const r=crect(e);scGo(scTop()+r.top-vpH()*.56,sm)}
@@ -10987,8 +10998,8 @@ const hzWs=l=>`<div class="hzw">${l.map(w=>{const[a,b]=hzEx(w),i=snI(w);return `
 function hzSh(id){const x=hzN(id);if(!x)return;if(!hzOp(x)){buzz(30);const c=hzCur();toast(`Önce “${hzT(c)}” bitmeli`);return}if(hzPro(x))return proSheet('hazirlik');
  sfx('tap');SH=null;const sv=x.ty==='b'?hzSv():null,on=sv&&sv.k===x.k,s=hzD()[x.k],c=hzCur(),jp=x.ty==='t'&&c&&x.x>c.x;
  sheet(`${shX()}<div class="hzs" style="--uc:var(--${HZC6[x.u%6]})"><span class="hzo">${ic(HZN[x.ty][0])}</span><h2>${esc(hzT(x))}</h2><p class="muted">${esc(hzS(x))}</p>
- ${x.ty==='w'?`<p class="hzv">${x.w.map(w=>`<span>${esc(hzW(w))}</span>`).join('')}</p>`:x.ty==='d'?`<div class="card gbox snc">${SN.t[x.q][2].map(snB).join('')}</div>`:x.ty==='b'?`<ul class="hzy">${['Soru türleri ve sayıları gerçek sınavdaki gibi','Yanlış cevap, doğruları götürmez','Yarıda bırakırsan kaldığın yerden sürer','Açıklamalar deneme bitince'].map(t=>`<li>${ic('check')}<span>${t}</span></li>`).join('')}</ul>`:jp?'<p class="hzj">Bu bölümü biliyorsan testi geç, adımları atla.</p>':''}
- <div class="hzg">${on?`<button class="btn pri wide" data-act="hzres">${ic('play')}Kaldığın yerden sürdür</button><p class="muted">${sv.a.filter(y=>y[2]!=null).length}/80 cevaplandı · ${Math.ceil(sv.l/6e4)} dakika kaldı</p>`:''}<button class="btn ${on?'soft':'pri'} wide" data-act="hzgo" data-k="${x.k}">${ic(s?'repeat':'play')}${on?'Baştan başla':s?'Yeniden çöz':'Başla'}</button></div></div>`,'hzx')}
+ ${x.ty==='w'?`<p class="hzv">${x.w.map(w=>`<span>${esc(hzW(w))}</span>`).join('')}</p>`:x.ty==='d'?`<div class="card gbox snc">${SN.t[x.q][2].map(snB).join('')}</div>`:x.ty==='b'?`<ul class="hzy">${['Soru türleri ve sayıları gerçek sınavdaki gibi',snPen(hzX()),'Yarıda bırakırsan kaldığın yerden sürer','Açıklamalar deneme bitince'].map(t=>`<li>${ic('check')}<span>${t}</span></li>`).join('')}</ul>`:jp?'<p class="hzj">Bu bölümü biliyorsan testi geç, adımları atla.</p>':''}
+ <div class="hzg">${on?`<button class="btn pri wide" data-act="hzres">${ic('play')}Kaldığın yerden sürdür</button><p class="muted">${sv.a.filter(y=>y[2]!=null).length}/${hzM()[0]} cevaplandı · ${Math.ceil(sv.l/6e4)} dakika kaldı</p>`:''}<button class="btn ${on?'soft':'pri'} wide" data-act="hzgo" data-k="${x.k}">${ic(s>=1?'repeat':'play')}${on?'Baştan başla':s>=1?'Yeniden çöz':'Başla'}</button></div></div>`,'hzx')}
 function hzGo(id){const x=hzN(id),e=hzX();if(!x||!hzOp(x)||hzPro(x))return;if(!$('#sheet').hidden)closeSheet();const U=hzU().us[x.u],o={hz:x.k,md:'h',ty:x.k};SNR=[e.id,''];
  if(x.ty==='s')return hzSay(x,U);if(x.ty==='k'){snMockGo();if(G)G.hz=x.k;return}if(x.ty==='b')return hzBig(x);
  if(x.ty==='w'){stopSpeak();const ids=x.w.map(snI).filter(i=>i!=null);G=snBase({ex:e.id,fk:snK(e),...o,ws:x.w,ids,j:x.i,phase:'hzk'});spPrefetch('w',ids);resPre();return go('ders')}
@@ -11011,28 +11022,45 @@ function hzTest(){const g=G;if(!g||g.phase!=='hzk')return;stopSpeak();const l=hz
  g.qi=0;g.q=g.qs[0];save();rerender();scGo(0)}
 /* n words of the part, those that sit least first, v ways each, and x questions of the kinds met so far */
 function hzMix(U,n,v,x){const e=hzX(),l=[...U.ws].sort((a,b)=>{const f=w=>{const i=snI(w);return i!=null?lst(i)===3?1:0:.5};return f(a)-f(b)||Math.random()-.5}).slice(0,n),q=[];for(let k=0;k<v;k++)q.push(...shuffle(l).map((w,j)=>hzQ(w,v>1?k?2:j%2:j%3,U.ws)));
- const ty=[...new Set(hzU().all.filter(y=>y.ty==='d'&&y.u<=U.u).map(y=>y.q))].filter(t=>!['cloze','parag'].includes(t)),p=shuffle(ty).slice(0,x),ks=[];for(let r=0;ks.length<x&&r<9&&p.length;r++)for(const t of p){const a=snPick(snQs(e,t),r+1)[r];if(ks.length<x&&a!=null&&!ks.includes(a))ks.push(a)}
+ const ty=[...new Set(hzU().all.filter(y=>y.ty==='d'&&y.u<=U.u).map(y=>y.q))].filter(t=>!['cloze','parag','lmetin'].includes(t)),p=shuffle(ty).slice(0,x),ks=[];for(let r=0;ks.length<x&&r<9&&p.length;r++)for(const t of p){const a=snPick(snQs(e,t),r+1)[r];if(ks.length<x&&a!=null&&!ks.includes(a))ks.push(a)}
  return[...hzSep(q),...ks.map(k=>snQ(k))]}
-function hzSen(x){const f=hzK(),g=[...(f==='yds'?[]:SN.c[f]||[]),...SN.c.osym],l=g[x.u%g.length][1],all=g.flatMap(y=>y[1]);
- return shuffle([...l]).slice(0,10).map((s,k)=>{if(s[0].split(/\s+/).length<=11&&k%2)return mkOrd(s[0],s[1]);const w=shuffle(all.filter(y=>y!==s)).sort((p,q)=>Math.abs(p[1].length-s[1].length)-Math.abs(q[1].length-s[1].length)).slice(0,3).map(y=>y[1]),r=shuffle([s[1],...w]);return{kind:'mc',ph:`<p class="q-sent">${esc(s[0])}</p>`,sub:'Türkçesi hangisi?',o:r,a:r.indexOf(s[1]),fb:[s[0],s[1]],say:s[0]}})}
+function hzSen(x){const f=hzK(),g=f==='lgs'?SN.c.lgs:[...(SN.c[f]||[]),...SN.c.osym],l=g[x.u%g.length][1],all=g.flatMap(y=>y[1]);
+ return shuffle([...l,...(l.length<6?g[(x.u||g.length)-1][1]:[])]).slice(0,10).map((s,k)=>{if(s[0].split(/\s+/).length<=11&&k%2)return mkOrd(s[0],s[1]);const w=shuffle(all.filter(y=>y!==s)).sort((p,q)=>Math.abs(p[1].length-s[1].length)-Math.abs(q[1].length-s[1].length)).slice(0,3).map(y=>y[1]),r=shuffle([s[1],...w]);return{kind:'mc',ph:`<p class="q-sent">${esc(s[0])}</p>`,sub:'Türkçesi hangisi?',o:r,a:r.indexOf(s[1]),fb:[s[0],s[1]],say:s[0]}})}
 /* speaking: the sentences of the words of this part, said like the passages of Konuşma (08a_paragraf.js) */
 function hzSay(x,U){const at=CUR;loadPar().then(()=>{if(CUR!==at)return;const c=U.ws.map(w=>plain(hzEx(w)[0]).replace(/’/g,"'").trim()).filter(t=>/^[A-Za-z' ,.!?;-]+$/.test(t)&&wc(t)>3&&wc(t)<15),pg=shuffle(c).slice(0,8).map(t=>{let k=PGS.findIndex(y=>y.l==='yol'&&y.t===t);if(k<0)k=PGS.push({l:'yol',b:'',p:0,u:0,n:pgN(t),t,c:1,sp:1,ls:0})-1;return k});
   if(!pg.length)return;const g=GAMES.find(y=>y.id==='soyle');stopSpeak();G={mode:'game',rid:'soyle',g,hz:x.k,dy:0,src:'yol',qk:'soyle|yol',pool:[],pp:[],pg,dp:null,n:pg.length,fin:0,k:0,ok:0,bad:0,combo:0,miss:[],used:new Set(),up:new Set(),q:null,over:false,pm:[]};
   initSay();if(DICT&&DICT.warm)DICT.warm().catch(()=>{});go('oyun')}).catch(()=>toast('Konuşma yüklenemedi, interneti kontrol et'))}
-/* ----- 80 questions in 180 minutes. What was answered stays on this phone until the mock is finished ----- */
-const hzRaw=x=>{const a=x.b.flatMap(b=>DN.d[b].map((q,j)=>[b+':'+j,q]));return SNOS.flatMap(t=>a.filter(y=>y[1].t===t))};
-function hzBig(x,sv){const e=hzX(),raw=hzRaw(x),qs=raw.map(([k,q],j)=>{const s=sv&&sv.a[j],z={...snQ(k,q),mk:1};if(s&&s[0]===k&&z.pm&&s[1]){z.pm=s[1];z.o=s[1].map(y=>q.o[y]);z.a=s[1].indexOf(0);z.pick=s[2]}return z}),m={end:Date.now()+(sv?sv.l:HZM*60e3+500)};
+/* ----- the big mock. What was answered stays on this phone until the mock is finished ----- */
+const hzRaw=x=>{const a=x.b.flatMap(b=>DN.d[b].map((q,j)=>[b+':'+j,q]));return hzX().t.flatMap(t=>a.filter(y=>y[1].t===t))};
+function hzBig(x,sv){const e=hzX(),raw=hzRaw(x),qs=raw.map(([k,q],j)=>{const s=sv&&sv.a[j],z={...snQ(k,q),mk:1};if(s&&s[0]===k&&z.pm&&s[1]){z.pm=s[1];z.o=s[1].map(y=>q.o[y]);z.a=s[1].indexOf(0);z.pick=s[2]}return z}),m={end:Date.now()+(sv?sv.l:hzM(e)[1]*60e3+500)};
  if(!$('#sheet').hidden)closeSheet();SNR=[e.id,''];snRun(e,{md:'x',ty:'x',m,bg:1,hz:x.k,t0:Date.now()},qs);if(sv&&sv.i){G.qi=sv.i;G.q=G.qs[sv.i];rerender()}snTick(m);hzPut()}
 function hzPut(){const g=G;if(!g||!g.bg||g.phase!=='test')return;try{localStorage.setItem(HZL,JSON.stringify({k:g.hz,f:g.fk,i:g.qi,l:Math.max(1e3,g.m.end-(g.m.hid||Date.now())),a:g.qs.map(q=>[q.qx,q.pm,q.pick??null])}))}catch(e){}}
 addEventListener('pagehide',hzPut);setInterval(()=>{if(G&&G.bg)hzPut()},15000);
 /* ----- a step is done. sc: share of right answers ----- */
 function hzDone(sc){const g=G;if(!g||!g.hz)return;const x=hzN(g.hz,g.fk||hzK()),d=hzD(g.fk||hzK());if(!x)return;const tot=g.qs?g.qs.length:0;
- g.hzp=x.ty==='t'?sc>=.7:x.ty==='k'||x.ty==='b'?g.ok+g.bad>=tot/2:true;if(x.ty==='b')try{localStorage.removeItem(HZL)}catch(e){}if(!g.hzp)return;const f=!d[x.k];
+ g.hzp=x.ty==='t'?sc>=.7:x.ty==='k'||x.ty==='b'?g.ok+g.bad>=tot/2:true;if(x.ty==='b')try{localStorage.removeItem(HZL)}catch(e){}if(!g.hzp)return;const f=!d[x.k]||d[x.k]<1;if(f)hzTd(g.fk||hzK(),1);
  if(x.ty==='w'&&f)for(const i of new Set(g.ids)){const bad=g.miss.includes(i);if(lst(i)!==3||bad)markList(i,bad?1:3);studied(i)}
- d[x.k]=Math.max(d[x.k]||0,sc>=.9?3:sc>=.7?2:1);if(x.ty==='t')for(const y of hzU(g.fk||hzK()).us[x.u].ns)if(y.x<x.x&&!d[y.k])d[y.k]=1;HZS=1;touch()}
+ d[x.k]=Math.max(d[x.k]||0,sc>=.9?3:sc>=.7?2:1);if(x.ty==='t')for(const y of hzU(g.fk||hzK()).us[x.u].ns)if(y.x<x.x&&!(d[y.k]>=1))d[y.k]=1;HZS=1;touch()}
 const hzBt=()=>`<button class="btn pri wide" data-act="${G.hzp===false?'hzre':'hznx'}">${ic(G.hzp===false?'repeat':'play')}${G.hzp===false?'Yeniden dene':'Yola devam et'}</button><button class="btn soft wide" data-act="${G.hzp===false?'hznx':'hzre'}">${G.hzp===false?'Yola dön':'Yeniden çöz'}</button>`;
-/* the two big cards on the page of the exams */
-const hzCds=()=>`<div class="hzd">${['yds','yokdil'].map(v=>{const x=snX(v);return `<button data-act="go" data-h="yol/${v}" class="${v}"><img src="img/tl-${v==='yds'?'run':'teach'}.webp" alt="" draggable="false"><b>${x.n} yolu</b><small>Adım adım 80 soruya</small></button>`}).join('')}</div>`;
+/* ----- how many steps a day are needed until the exam. S.ui.hzt {d: day, k: path, n: steps done today} ----- */
+function hzTd(k,add){const t=S.ui.hzt,o=t&&t.d===DAY()&&t.k===k?t:{d:DAY(),k,n:0};if(add){o.n++;S.ui.hzt=o}return o.n}
+function hzPl(){const p=snPl(),x=hzX(),D=snDl(),k=hzK(),b=(i,h,s)=>`<button class="hztm" data-act="snpe">${ic(i)}<span><b>${h}</b> · ${s}</span></button>`;
+ if(!p||p[0]!==x.id||p[2]&&p[2]!==k||D<0)return b('target','Sınavın ne zaman?','Tarihi gir');
+ if(!D)return b('star',`${x.n} bugün`,'Başarılar!');
+ const d=hzD(),l=hzU().all.filter(y=>!d[y.k]).length,t=hzTd(k),n=Math.ceil((l+t)/D),q=n-t;
+ return b(l&&q>0?'target':'check',`${D} gün`,!l?'Yolun hepsi bitti':q<1?'Bugünkü adımların tamam':n>8?t>7?'Bugün çok iyi çalıştın':`Süre az: bugün ${8-t} adım, bildiğin bölümde doğrudan test`:`Bugün ${q} adım${t?' daha':''} yaparsan yetişirsin`)}
+/* ----- the level check: seven words out of the first half of the path, from its first to its last part, and three questions of the exam ----- */
+const hzVn=(k=hzK())=>Math.floor(HZU[k].length/2);
+function hzV(){if(Object.keys(hzD()).length)return;const e=hzX(),us=hzU().us.slice(0,hzVn()+1),q=[];sfx('tap');SNR=[e.id,''];
+ for(let j=0;j<7;j++){const U=us[Math.floor(j*us.length/7)],w=shuffle(U.ws.filter(w=>!q.some(y=>y.hw9===hzW(w))))[0],z=hzQ(w,j%2?1:0,U.ws);if(z.kind!=='mc'){const m=hzDis(w,U.ws,3),r=shuffle([w,...m]);q.push({kind:'mc',ph:qWord(hzW(w)),sub:'Türkçe anlamı hangisi?',o:r.map(hzMn),a:r.indexOf(w),fb:[hzW(w),hzMn(w)],say:hzW(w),hw9:hzW(w)})}else q.push({...z,hw9:hzW(w)})}
+ const ks=e.t.filter(t=>!['cloze','parag','lmetin','ceviri'].includes(t)).slice(0,3),x=ks.map(t=>snPick(snQs(e,t),1)[0]);if(x.length<3)x.push(snPick(snQs(e,ks[0]).filter(k=>!x.includes(k)),1)[0]);snRun(e,{md:'h',ty:'v',hv:1},[...q,...x.map(k=>snQ(k))])}
+/* 9–10 right: half of the path is skipped, 7–8 a third, 5–6 the first part */
+function hzVd(){const g=G,k=g.fk,n=g.ok>=9?hzVn(k):g.ok>=7?Math.max(1,Math.round(HZU[k].length/3)):g.ok>=5?1:0,d=hzD(k);g.vu=n;for(const y of hzU(k).all)if(y.u<n&&!d[y.k])d[y.k]=.5;HZS=1;touch()}
+function hzVr(){const U=hzU(G.fk).us[G.vu],n=G.vu;return `<div class="ls res9"><div class="res">${masA(n?'cheer':'teach','pop')}<h2>${n?`${n+1}. bölümden başlıyorsun`:'Baştan başlayalım'}</h2><p class="muted">${G.ok}/10 doğru · ${n?`İlk ${n>1?n+' bölümü':'bölümü'} atladın. İstersen dönüp onları da çalışabilirsin.`:'İlk bölüm sana sağlam bir temel verecek.'}</p>${xpCard(G.res)}<div class="card gbox"><b>${esc(U.t)}</b><p class="muted">${U.ws.length} kelime, ${U.ns.length} adım</p></div><div class="btns"><button class="btn pri wide" data-act="hznx">${ic('play')}Yola başla</button></div></div></div>`}
+/* where a kind of question is practised on the path: the next step of it that is open, or the last one done */
+function hzWk(x,t){if(!HZE.includes(x.id)||!SN)return null;const k=snK(x),d=hzD(k),a=hzU(k).all,c=a.find(y=>!d[y.k]),l=a.filter(y=>y.ty==='d'&&y.q===t&&(d[y.k]||!c||y.x<=c.x));return l.find(y=>!d[y.k])||l.pop()||null}
+/* the big cards on the page of the exams */
+const hzCds=()=>`<div class="hzd">${HZE.map(v=>{const x=snX(v);return `<button data-act="go" data-h="yol/${v}" class="${v}"><img src="img/tl-${{lgs:'read',ydt:'star',yds:'run',yokdil:'teach'}[v]}.webp" alt="" draggable="false"><b>${x.n} yolu</b><small>Adım adım ${hzM(x)[0]} soruya</small></button>`}).join('')}</div>`;
 
 /* ---------- the first days: a guide with arrows ----------
    S.ui.nu {s: 1 the first lesson, 2 the pages have been shown, 9 done; b: lessons before; n: times the first arrow stood}. Only somebody who has just begun has it. Until NUL lessons are done
@@ -11109,7 +11137,7 @@ function route(){if(!(history.state&&history.state.t))his(hNow()||'home');const 
  if(r==='oyunlar'&&parts[1])his('oyunlar');
  if(r==='kitap'&&parts[1])BKR={id:parts[1]};
  /* the exams keep their place, so that a lesson comes back to it; 'sinavlar/' = all of them */if(r==='sinavlar'){if(snX(parts[1]))SNR=[parts[1],parts[2]||''];else{if(raw==='sinavlar/')SNR=['',''];his(snX(SNR[0])?'sinavlar/'+SNR.filter(Boolean).join('/'):'sinavlar')}}
- if(r==='yol'){if(['yds','yokdil'].includes(parts[1])&&S.ui.hz!==parts[1]){S.ui.hz=parts[1];save()}his('yol/'+hzX().id);HZS=1}if(TUR&&!TUR.nv)turOff();
+ if(r==='yol'){if(HZE.includes(parts[1])&&S.ui.hz!==parts[1]){S.ui.hz=parts[1];save()}his('yol/'+hzX().id);HZS=1}if(TUR&&!TUR.nv)turOff();
  /* the same for the personal page */if(r==='ozel'){OZR=parts[1]||(IMM.includes(CUR)?OZR:'');OYV=null;if(!parts[1]&&OZR)his('ozel/'+OZR)}
  HSL=hNow();
  const sub=(r==='ayarlar'&&STF[parts[1]]||r==='sahip'&&S.set.own&&OWF[parts[1]]||r==='rozetler'&&!need('rozetler')&&!gtOff('rozetler')&&acF().some(x=>x[0]===parts[1]))?parts[1]:'';if(!sub&&parts[1]&&(r==='ayarlar'||r==='sahip'||r==='rozetler'))his(r);
@@ -11163,7 +11191,7 @@ const ACT={
  why:()=>whySheet(),pr:b=>prTap(b.dataset.s,+b.dataset.k),yn:()=>startYn(),
  lt:b=>anaPick(+b.dataset.k),unlt:b=>anaUndo(+b.dataset.k),anaclr:()=>anaClear(),
  mL:b=>matchPick('mL',+b.dataset.k),mR:b=>matchPick('mR',+b.dataset.k),bY:()=>blitzAns(true),bN:()=>blitzAns(false),snext:()=>sayNext(),saysh:()=>sayShow(),sayrd:b=>{SPB=b;sayRead()},meall:()=>meAll(),sayme:b=>mePlay(+b.dataset.k),olctog:()=>{S.set.olc=S.set.olc===0?1:0;touch();save();sfx('tap');const y=scTop();refreshView();scGo(y)},qslow:()=>qSlow(),
- snhome:()=>go('sinavlar/'),hzn:b=>hzSh(b.dataset.k),hzgo:b=>hzGo(b.dataset.k),hzre:()=>{const k=G&&G.hz;if(k)hzGo(k)},hznx:()=>{stopTimers();G=null;go('yol')},hztest:()=>hzTest(),hzat:()=>hzAt(1),hzres:()=>{const a=hzSv(),x=a&&hzN(a.k);if(x)hzBig(x,a)},hzx:b=>{sfx('tap');go('yol/'+b.dataset.v);refreshView()},hzfl:b=>{sfx('tap');S.ui.snf=b.dataset.v;save();HZS=1;refreshView()},snpe:()=>snPe(),snpg:b=>snPg(+b.dataset.j),snpx:b=>{snPeKeep();SNE.x=b.dataset.v;snPeDraw()},snpf:b=>{snPeKeep();SNE.f=b.dataset.v;snPeDraw()},snps:()=>snPs(),snpq:()=>snPq(),crt:b=>crtSheet(b.dataset.l),crts:()=>crtShare(),
+ snhome:()=>go('sinavlar/'),hzv:()=>hzV(),hzwk:b=>{const k=b.dataset.k;S.ui.hz=b.dataset.v;save();stopTimers();G=null;loadDN().then(()=>{go('yol/'+b.dataset.v);setTimeout(()=>{if(CUR==='yol')hzSh(k)},350)}).catch(()=>toast('Sınav yolu yüklenemedi. İnterneti kontrol et.'))},hzn:b=>hzSh(b.dataset.k),hzgo:b=>hzGo(b.dataset.k),hzre:()=>{const k=G&&G.hz;if(k)hzGo(k)},hznx:()=>{stopTimers();G=null;go('yol')},hztest:()=>hzTest(),hzat:()=>hzAt(1),hzres:()=>{const a=hzSv(),x=a&&hzN(a.k);if(x)hzBig(x,a)},hzx:b=>{sfx('tap');go('yol/'+b.dataset.v);refreshView()},hzfl:b=>{sfx('tap');S.ui.snf=b.dataset.v;save();HZS=1;refreshView()},snpe:()=>snPe(),snpg:b=>snPg(+b.dataset.j),snpx:b=>{snPeKeep();SNE.x=b.dataset.v;snPeDraw()},snpf:b=>{snPeKeep();SNE.f=b.dataset.v;snPeDraw()},snps:()=>snPs(),snpq:()=>snPq(),crt:b=>crtSheet(b.dataset.l),crts:()=>crtShare(),
  snt:b=>{if(S.ui.snt===b.dataset.v)return;S.ui.snt=b.dataset.v;touch();save();sfx('tap');refreshView()},snf:b=>{S.ui.snf=b.dataset.v;touch();save();sfx('tap');refreshView()},sncard:b=>snCards(+b.dataset.j),snwt:b=>snWT(+b.dataset.j),sncq:()=>snCQ(),sngo:b=>snStart(b.dataset.t),snx:()=>snMockGo(),
  pvgo:()=>pvRun(dLv('kelime')),pvrp:b=>{const k=+b.dataset.k,n=PVB[k][0];if(S.pvq[n])delete S.pvq[n];else S.pvq[n]=[0,0];touch();save();toast(S.pvq[n]?'Tekrar listene eklendi':'Listeden çıkarıldı');pvOpen(k)},v3:()=>{IVC=null;S.ui.ot='kelime';S.ui.v3=1;S.ui.gsel='';D.q='';D.at={};touch();save();refreshView();scGo(0)},v3p:()=>{IVC=null;S.ui.ot='kelime';S.ui.v3=2;S.ui.gsel='';D.q='';D.at={};touch();save();refreshView();scGo(0)},v3b:()=>{S.ui.v3=0;touch();save();refreshView();scGo(0)},v3k:b=>ivCards(b.dataset.l),v3x:()=>ivClose(),v3n:b=>ivStep(+b.dataset.d),pvop:b=>pvOpen(+b.dataset.k),ozam:b=>ozSav(b.dataset.v),ozgo:()=>ozDay(),ozt:b=>{OZT=b.dataset.v;sfx('tap');refreshView()},ozcd:b=>ozCards(+b.dataset.j),ozwt:b=>ozWT(+b.dataset.j),ozcq:()=>ozCQ(),ozlv:b=>{S.ui.ozl=b.dataset.v;OZN=20;sfx('tap');refreshView()},ozmo:()=>{OZN+=40;const y=scTop();refreshView();scGo(y)},
  oygo:b=>{const k=+b.dataset.k;need('cumle',OYZ[k][0])?proSheet('cumle'):go('ozel/y'+k)},oychk:()=>oyDo(),obam:b=>{OB.am=b.dataset.v;sfx('tap');$$('.oza button').forEach(e=>e.setAttribute('aria-pressed',e===b));const n=$('#obam');if(n)n.disabled=false},
