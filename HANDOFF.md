@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`, Android kabuğu `playstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v180`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v181`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -52,7 +52,7 @@
 - Tilo’nun konuşma balonu ve yukarıdan gelen haber yalnız ana ekranda, hiçbir pencere açık değilken çıkar; haber yukarı kaydırınca kapanır.
 - Mağaza sürümü: `NAT()` iki mağazada da doğru, `AND9()` yalnız Android'de. Mağazada planın gerçekten çekilen toplamı büyük, aylık karşılığı küçük yazar (Apple kuralı); web'de eski düzen kalır. Google Play'de tek abonelik (`tilotalk.pro`), temel planlar `ay`, `uc`, `alti`, `yil`; yalnız tam 7 günlük ücretsiz teklif deneme sayılır.
 - Şikâyet (mağazalar ister): ligde kişiye dokununca “Adını gizle” (`S.ui.gz`, yalnız o telefonda) ve “Adını şikâyet et”; konuşma özetinde “Tilo’nun bir cümlesini şikâyet et”. Firestore `sikayet`; Sahip ayarları > Şikâyetler. Hesap silme sayfası `#belge/hesapsil`.
-- Büyük denemeler (`deneme.json`: `p` metinler, `d` setler): 5 LGS (10), 5 YDT, 5 YDS (80), YÖKDİL 5 ortak set (`kom`, 43) + alan başına 5 (37). İlk şık doğrudur. Adları ve soru sırası değiştirilmez (`tilotalk-den` sıraya bağlı).
+- Büyük denemeler (`deneme.json`: `p` metinler, `d` setler): 5 YDT, 5 YDS (80), YÖKDİL 5 ortak set (`kom`, 43) + alan başına 5 (37). İlk şık doğrudur. Adları ve soru sırası değiştirilmez (`tilotalk-den` sıraya bağlı).
 - Görevli konuşma (`ARM`, `ARMO`, `ARMX`, `ms*`; kullanıcı kararı): Tilo aramasında her amaç için A1, A2 ve B1’den birer konu, 3–4 görevle; ayrıca “Kendi konunu yaz” ve “Serbest sohbet”. Görevleri uygulama sayar, internetsiz Tilo’da da çalışır. İnternetli Tilo’ya sahne ve sıradaki soru ilk iki satır olarak gider (`arGec`, satır başına en çok 400 harf); sunucu değişmez, ad ve ilerleme gitmez. Biten konu `S.sn.gv` içinde.
 - Konuşurken yardım (`arStr`, `ARST`): “Ne diyebilirim?” düğmesi iki cümle başlangıcı gösterir, cümleyi kullanıcı tamamlar.
 - Hatanı söyleyerek düzelt (`dz*`, Pro): her aramadan en çok 3 düzeltme telefonda durur (`tilotalk-dzl`), ertesi gün, sonra 3 ve 7 gün sonra yeniden sorulur; üç kez doğru söylenince çıkar. Konuşma silinince onlar da silinir.
@@ -60,6 +60,7 @@
 - Tilo ses paketleri `a/tnNN.mp3`: yeni kayıtlar yeni pakete eklenir (tn25’ten sonrası), `a/anl.json` boş kayıtla 60’ın katına tamamlanır; eski paketler telefonlarda saklı olduğundan değiştirilmez.
 
 ## Durum
+- v181 · YDT, YDS ve YÖKDİL dışındaki sınavlar (LGS, TOEFL, IELTS, TOEIC, Cambridge, PTE) verilerden, metinlerden ve mağaza yazılarından da kaldırıldı. `sinav.json` içinde kaldırılan soruların yeri `{}` olarak durur; `S.sn.q` sırası bozulmasın diye silinmez. Eski sınavı seçili kalan kullanıcı YDS yoluna düşer ve Sınavlarım’dan değiştirir.
 - v180 · YÖKDİL ortak bölümünde 40 soru (20 cümle tamamlama, 20 çeviri) ÖSYM kelime düzeyine getirildi. Değişen sorular yarım denemelerde yeniden sorulur (`DN180`). Öğretmen kontrolü bekliyor.
 - v179 · YDT, YDS ve YÖKDİL'de kesintisiz süreli prova ve duraklatılabilir çalışma ayrıldı. Eski sonuçlar geçmişte kalır, yeni prova ortalamasına girmez. Yol denemesi için %80 yanıt ve %50 doğru gerekir. Ücretsiz 10 soruluk tanı, soru süresi, yanlış konuları 2. ve 7. gün yeniden sınama eklendi. Kısa denemeler dört bölümde 80 ayrı soru kullanır. 115 tam deneme kaydı güncellendi, ders havuzuna 97 soru eklendi. Güncellenen sorular EX179 ile işaretli. Ölçümler sinav-analiz/denetim-v179.csv dosyasında. Tarayıcı testi için python tests/sinav.py çalıştırılır. Gerçek adaylarla güçlük eşitlemesi ve mağaza ödemesi doğrulanmadı.
 - v178 · YDT denemelerinde 65 soru (30 çeviri, 20 cümle tamamlama, 15 yakın anlam) ÖSYM kelime düzeyine yakın yeniden yazıldı, 5 boşluk doldurma metni genişletildi. Düzeltme: v167–v176 arasında değişen sorular yarım kalan denemelerde eski seçimle açılıyordu; artık yeniden sorulur (`DN177`, `DN178`, `exChanged`). Kayıtlı denemedeki soru değişirse `hzPut` içindeki `rev` artırılır ve değişen sorular yeni bir listeye yazılır.
