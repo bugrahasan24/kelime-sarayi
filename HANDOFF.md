@@ -60,6 +60,7 @@
 - Tilo ses paketleri `a/tnNN.mp3`: yeni kayıtlar yeni pakete eklenir (tn25’ten sonrası), `a/anl.json` boş kayıtla 60’ın katına tamamlanır; eski paketler telefonlarda saklı olduğundan değiştirilmez.
 
 ## Durum
+- v175 · Çıkmış sınavlarda geçip uygulamada olmayan 76 kelime ve 28 cümle kalıbı eklendi (kullanıcı onayladı): `sinav.json` kelime setleri (YDT 6–10, YDS 13–17, YÖKDİL alanları 4–6), 28 cümle, 20 kelime sorusu; örnek cümleler `deneme.json` `ex`. Yolda (`HZU`) yeni bölümler zirveden hemen önce, eski adım adları ve içerikleri aynı. YDT yolunda soru türleri artık en az iki tur.
 - v174 · Koçta izinle Tilo’ya sor, sesli aramadaki Cloudflare Gemma modelini ve ortak kotayı kullanır.
 - v173 · YÖKDİL Fen, Sağlık ve Sosyal setlerinde 60 okuma metni ÖSYM uzunluğuna ve cümle yapısına yakın yeniden yazıldı; soru ve seçenekler aynı, 6 açıklamanın alıntısı güncellendi (`deneme.json`). Sırada YÖKDİL alan boşluk doldurma metinleri ve kelime düzeyi.
 - v172 · YÖKDİL Fen, Sağlık ve Sosyal setlerinde 90 “anlatımı bozan” sorusu ÖSYM uzunluğuna yakın yeniden yazıldı (`deneme.json`).
