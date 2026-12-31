@@ -16,6 +16,7 @@ rules_version = '2';
 // config/push: göndericinin açık anahtarı (sahip yazar). config/nabiz: göndericinin son çalıştığı an.
 // gonderici/{uid}: gizli anahtarı bilen gönderici hesabı (gonderici/gonder.mjs). Kimse bu kayıtları okuyamaz.
 // olcum/{gün}: kaç kişi açtı, çalıştı, geri geldi. Herkes yalnızca birer birer artırabilir, yalnızca sahip okur.
+// sikayet/{numara}: uygunsuz bir ad ya da Tilo'nun bir sözü. Herkes yazabilir, kim olduğu yazılmaz; yalnızca sahip okur ve siler.
 // owners/{uid}: sahip kodunu bilen hesaplar. Kanıtın yalnızca özeti burada durur; kimse bu kayıtları okuyamaz.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -291,6 +292,16 @@ service cloud.firestore {
       allow create: if near() && counts({}, request.resource.data);
       allow update: if near() && counts(resource.data, request.resource.data);
       allow delete: if false;
+    }
+
+    match /sikayet/{id} {
+      allow create: if request.resource.data.keys().hasAll(['k', 'x', 't']) && request.resource.data.keys().hasOnly(['k', 'x', 't'])
+        && request.resource.data.k in ['lig', 'tilo']
+        && request.resource.data.x is string && request.resource.data.x.size() > 0 && request.resource.data.x.size() <= 600
+        && request.resource.data.t == request.time;
+      allow get, delete: if owner();
+      allow list: if owner() && request.query.limit <= 200;
+      allow update: if false;
     }
 
     match /{document=**} {

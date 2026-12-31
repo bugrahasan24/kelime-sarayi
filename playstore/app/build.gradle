@@ -1,0 +1,51 @@
+apply plugin: 'com.android.application'
+
+// İmza yalnızca GitHub'daki gizli değerler varsa atılır (REHBER.md); yoksa paket imzasız çıkar.
+def anahtar = System.getenv('PLAY_ANAHTAR_DOSYA')
+
+android {
+    namespace = 'com.tilotalk.app'
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId = 'com.tilotalk.app'
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode Integer.parseInt(System.getenv('SURUM_NO') ?: '1')
+        versionName '1.0.0'
+        resourceConfigurations += ['tr']
+    }
+    androidResources {
+        ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+    }
+    assetPacks = [':icerik']
+    signingConfigs {
+        if (anahtar) {
+            yayin {
+                storeFile = file(anahtar)
+                storePassword = System.getenv('PLAY_ANAHTAR_SIFRE')
+                keyAlias = 'tilotalk'
+                keyPassword = System.getenv('PLAY_ANAHTAR_SIFRE')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled = false
+            if (anahtar) signingConfig = signingConfigs.yayin
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
+}
+
+dependencies {
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.core:core:$androidxCoreVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation "com.android.billingclient:billing:$billingVersion"
+    implementation project(':capacitor-android')
+    implementation project(':capacitor-local-notifications')
+    implementation project(':capacitor-status-bar')
+}

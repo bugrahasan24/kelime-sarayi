@@ -8,14 +8,13 @@ Uygulama aynı sayfadır; bu klasör onu gerçek bir iPhone uygulamasına çevir
 2. **App Store Connect > Uygulamalar > +** Ad: `TiloTalk`, dil: Türkçe, paket kimliği: `com.tilotalk.app`. Kimlik doluysa başka bir ad seçilir ve bu klasörde `com.tilotalk.app` geçen her yer değiştirilir.
 3. **Certificates, Identifiers & Profiles > Identifiers:** `com.tilotalk.app` ve `com.tilotalk.app.widget` için App Groups açılır, `group.com.tilotalk.app` eklenir. İlk kimlikte In-App Purchase da açık olmalıdır.
 4. **Sözleşmeler, vergi ve banka bilgileri** App Store Connect > İşletme bölümünde doldurulur. Bitmeden abonelikler görünmez.
-5. **Abonelikler:** tek grup, adı `TiloTalk Pro`. Dört ürün:
+5. **Abonelikler:** tek grup, adı `TiloTalk Pro`. Üç ürün (fiyatlar kullanıcı kararı; 3 aylık `tilotalk.pro.uc` şimdilik açılmaz):
 
-| Ürün kimliği | Süre | Tanıtım teklifi |
-| --- | --- | --- |
-| `tilotalk.pro.ay` | 1 ay | 1 hafta ücretsiz |
-| `tilotalk.pro.uc` | 3 ay | 1 hafta ücretsiz |
-| `tilotalk.pro.alti` | 6 ay | 1 hafta ücretsiz |
-| `tilotalk.pro.yil` | 1 yıl | 1 hafta ücretsiz |
+| Ürün kimliği | Süre | Fiyat | Tanıtım teklifi |
+| --- | --- | --- | --- |
+| `tilotalk.pro.ay` | 1 ay | 199,99 TL | 1 hafta ücretsiz |
+| `tilotalk.pro.alti` | 6 ay | 799,99 TL | 1 hafta ücretsiz |
+| `tilotalk.pro.yil` | 1 yıl | 999,99 TL | 1 hafta ücretsiz |
 
 Fiyatlar uygulamadakiyle aynı girilir (Sahip ayarları > Fiyatlar). Mağaza sürümü fiyatı App Store'dan okur, elle değiştirmek gerekmez.
 
