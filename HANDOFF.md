@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v156`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v161`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -48,6 +48,7 @@
 - Büyük denemeler (`deneme.json`: `p` metinler, `d` setler): 5 LGS (10), 5 YDT, 5 YDS (80), YÖKDİL 5 ortak set (`kom`, 43) + alan başına 5 (37). İlk şık doğrudur. Adları ve soru sırası değiştirilmez (`tilotalk-den` sıraya bağlı).
 
 ## Durum
+- v161: 30 tam deneme (35 veri seti) tarandı. 209 soru ve 45 boşluk doldurma metninin girişi düzenlendi. Sıra ve cevap dizini korundu. 2026 YDT, YDS/2 ve YÖKDİL/2 İngilizce açık kitapçıklarında wordfreq Zipf 0–4 arası sözcük oranı karşılaştırıldı (YDS ve YÖKDİL %10 örnek, yaklaşık ölçüm). Kelime yoğunluğu ve özellikle YDT metin uzunluğu hâlâ düşük. ÖSYM ile eş zorluk doğrulanmadı. LGS için MEB karşılaştırması, uzman incelemesi ve aday verisiyle madde analizi bekliyor. Soru bileşeni Chromium 320 gündüz ve 430 gece 1.620 soruda şık, anahtar ve yatay taşma kontrolünden geçti. Tam uygulama ve gerçek cihaz denenmedi.
 - Yapıldı (önbellek v160; `main`deki `sw.js` `V` aynıysa yayındadır): 1.620 deneme sorusu okundu, hatalı ve ikinci cevabı savunulabilen sorular düzeltildi; 26 “anlatımı bozan” sorusunda aykırı cümlenin yeri değişti (cevaplar II–V arasında dengelendi). Bütün denemeler şıklar karıştırılıp yeniden çözüldü. 35 setin bütün soru ekranları tarayıcıda 320 px gündüz ve 430 px gece gezildi; gerçek telefonda denenmedi. Ölçüm: YDT, YDS ve YÖKDİL setleri resmî kitapçıklardan kolaydır (en çok YDT); LGS resmî kitapçıkla karşılaştırılmadı. Kalan: doğru şıkkın çoğu zaman en uzun şık olması, birbirine benzeyen bazı sorular. Soruları öğretmen okumadı.
 - Yapıldı (önbellek v159; `main`deki `sw.js` `V` aynıysa yayındadır): denemelerde geçip uygulamada olmayan 35 kelime (kullanıcı onayı) “Deneme kelimeleri” adıyla YDS yoluna (25) ve YÖKDİL yollarına (fen 25, sağlık 20, sosyal 20) son bölüm olarak eklendi; örnek cümleler `deneme.json` `ex`. Listede olmayan kelimeli derslerde eşleştirme sorusu ve kart çalışması yoktur. Dört yolda 320–430 px, gündüz ve gece denendi; gerçek telefonda denenmedi.
 - Yapıldı (önbellek v158; `main`deki `sw.js` `V` aynıysa yayındadır): yukarıdaki yeni kurallar; toplam 35 deneme, 1.620 soru. Sorular özgündür, ÖSYM ve MEB sorularının türü, sayısı ve zorluğu örnek alındı. Eski setler tek tek okundu, bozuk şıklar ve birbirine benzeyen sorular değiştirildi. Tarayıcıda 320–430 px, gündüz ve gece: her denemenin her soru ekranı, bitiş ekranı, yol, sayaç, dersler, 114 dil bilgisi testi, haber ve balon denendi. Gerçek telefonda denenmedi; soruları öğretmen okumadı. Sınav tarihleri 2027 içindir, saatler geçmiş uygulamaya göredir; yeni takvim açıklanınca `takvim.json` güncellenir. Claude sayfası hâlâ v157.
