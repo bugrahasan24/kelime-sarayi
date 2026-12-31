@@ -1,19 +1,19 @@
 // TiloTalk: works offline after the first visit.
 // The page and its scripts are cached at install; sounds and pictures the first time they are used.
-const V = 'tilotalk-v171';
+const V = 'tilotalk-v176';
 const MEDIA = 'tilotalk-media-v2';
 const DATA = 'tilotalk-data';
 const NOTE = 'tilotalk-bildirim'; // what the page has planned to remind of
 // Words, sentences, books: the address carries the fingerprint of the content. A stored file opens at once and is never asked for again;
 // changed content has a new address. Both lists are filled in by the build. MORE is stored only when a book is read aloud.
-const FILES = ['words6.json?v=d35df347', 'ipucu.json?v=31d85ce6', 'pv.json?v=03ddbb1a', 'phrases.json?v=5d9f4480', 'dialogs.json?v=25385a11', 'gram.json?v=10a9567f', 'books.json?v=1ebdc606', 'sinav.json?v=ac5079d3', 'parca.json?v=01fb88e8', 'deneme.json?v=db2f02fd', 'a/anl.json?v=358e8005'];
+const FILES = ['words6.json?v=d35df347', 'ipucu.json?v=31d85ce6', 'pv.json?v=03ddbb1a', 'phrases.json?v=5d9f4480', 'dialogs.json?v=25385a11', 'gram.json?v=10a9567f', 'books.json?v=1ebdc606', 'sinav.json?v=9eb845e2', 'parca.json?v=01fb88e8', 'deneme.json?v=3d375090', 'a/anl.json?v=358e8005'];
 const MORE = ['a/tilov.json?v=0a8017c7', 'a/idx.json?v=ab1d4397', 'a/pt.json?v=8617b318', 'ab/meta.json?v=802c915b', 'ab/wt.json?v=0dc547e0'];
 const CORE = ['index.html', 'fb.js', 'live.js', 'grup-soru.js', 'lig.js', 'manifest.webmanifest',
   'icons/tilo-192.png', 'icons/tilo-512.png', 'icons/tilo-180.png',
   'img/tl-wave.webp', 'img/tl-w-plain.webp', 'img/tl-cheer.webp', 'img/tl-think.webp', 'img/tl-read.webp', 'img/tl-star.webp', 'img/tl-sleep.webp', 'a/fx1.mp3'];
 // Moving Tilo clips for the result screens and the league emblems: fetched ahead so they start without a wait. A failure here is harmless.
 const WARM = ['wave', 'cheer', 'trophy', 'dance', 'think', 'sad', 'heart', 'fire'].map(p => `img/tilof-${p}.webp`)
-  .concat(['tilo-q', 'tilo-v', 'ara-kafe', 'ara-okul', 'ara-sehir', 'ara-ev', 'ara-is', 'ara-park', 'ort-1', 'ort-2', 'ort-3', 'al-dinle', 'al-soyle', 'mn-ders', 'mn-yol2', 'mn-ozel2', 'hz-patika',
+  .concat(['tilo-q', 'tilo-v', 'ara-kafe', 'ara-okul', 'ara-sehir', 'ara-ev', 'ara-is', 'ara-park', 'ort-1', 'ort-2', 'ort-3', 'al-dinle', 'al-soyle', 'mn-ders3', 'mn-yol3', 'mn-ozel3', 'hz-patika',
     ...['yesil', 'mercan', 'mavi', 'gri', 'altin'].map(f => 'hz-t-' + f), ...[...'wdcsrtkb'].flatMap(f => ['hz-' + f, 'hz-' + f + '-g'])].map(f => 'img/' + f + '.webp'))
   .concat(['cheer', 'trophy', 'dance'].map(p => `img/tilom-${p}.webp`))
   // the league emblem is in the top bar of every page
