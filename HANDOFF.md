@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v162`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v164`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -49,6 +49,7 @@
 - Büyük denemeler (`deneme.json`: `p` metinler, `d` setler): 5 LGS (10), 5 YDT, 5 YDS (80), YÖKDİL 5 ortak set (`kom`, 43) + alan başına 5 (37). İlk şık doğrudur. Adları ve soru sırası değiştirilmez (`tilotalk-den` sıraya bağlı).
 
 ## Durum
+- v164 · v163 ders kartları korunarak 5 YDS denemesinde kalan 20 okuma parçası genişletildi, 20 çıkarım, 20 yakın anlam ve 15 Türkçeden İngilizceye çeviri sorusu yenilendi. Öğren bölümünde 2 YDS örneği daha var. 2021–2026 için 12 YDS dosyasında 240 görünür soru, 2025/2 arşiv örneğiyle 248. Yalnız 2021 tam. Rapor sinav-analiz/. Ortalama seyrek sözcük %9,0, tam örnek %10,9. Aday verisiyle eşdeğerlik ve MEB karşılaştırması bekliyor. Canlı Worker v162 kodunu almış ama openai=false. Anahtar ve günlük limit Cloudflare’da doğrulanmalı. Uzman incelemesi ve gerçek ses testi bekliyor.
 - Yapıldı (önbellek v163; `main`deki `sw.js` `V` aynıysa yayındadır): ders kartının üstü ve ders kutucuğu yenilendi (kullanıcı üç tasarımdan C’yi seçti; kural yukarıda “Ders kartının üstü”). Tarayıcıda 320–430 px, gündüz ve gece, altı seviye, üç ders türü, büyük yazı, kilitli ders ve Pro seviye denendi; gerçek telefonda denenmedi.
 - v162 · Sınav yolunda seviye yerine turkuaz yüzde, alıştırma önerisi, yanlış ve boşlar, çözüm atölyesi, süreli kitapçık ekranı, işaretleme ve sonuçtan soru sorma. Dersler ve Sana özel kapakları yenilendi. İlk geçerli sonuçlar S.sn.forms, yeniden çözme dahil son sonuçlar practiceMarks. En az %80 yanıt ve iki farklı tam form, tahmin son üç farklı formun ilk geçerli ortalaması. TiloTalk içi başarı belgesi için yol %100 ve üç farklı formda ayrı ayrı en az %80 puan/net öneri ölçütleri kullanıldı. Kurum onayı yok.
 - YDT 2021–2026, YDS ve YÖKDİL 2021–2025. ÖSYM 43 dosya, yinelenen 2024 YDT hariç 42 ölçüm. YDS ve YÖKDİL kısmi. 45 akademik parça genişletildi, 45 çıkarım, 15 YDT dil bilgisi ve 5 LGS sorusu yenilendi. YDT ve YÖKDİL yeni kitapçık bölüm sırası 2025 yönergelerine uyar. Veri sırası korunur. Eski oturumda güncellenen sorunun yanıtı yeniden istenir. Rapor ve kaynaklar sinav-analiz/ altında. MEB arşivi, uzman kontrolü, pilot ve akademik yoğunluk farkı açık. ÖSYM eşdeğerliği ve tek kaynak yeterliliği doğrulanmadı.
