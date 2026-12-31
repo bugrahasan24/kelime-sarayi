@@ -32,7 +32,7 @@ Not: Çok eski “Android System WebView” sürümünde (Android 11 benzetilmi�
 ## Mağaza kaydı
 
 - **Ad (30):** TiloTalk: İngilizce Öğren
-- **Kısa açıklama (80):** Kısa dersler, Tilo ile konuşma ve LGS, YDT, YDS, YÖKDİL çalışması.
+- **Kısa açıklama (80):** Kısa dersler, Tilo ile konuşma ve YDT, YDS, YÖKDİL çalışması.
 - **Kategori:** Eğitim
 - **Gizlilik politikası:** https://bugrahasan24.github.io/kelime-sarayi/#belge/gizlilik
 - **Hesap silme adresi:** https://bugrahasan24.github.io/kelime-sarayi/#belge/hesapsil
@@ -45,7 +45,7 @@ Not: Çok eski “Android System WebView” sürümünde (Android 11 benzetilmi�
 > • Kısa dersler: kelime, cümle, dil bilgisi, dinleme ve konuşma
 > • Unutmaya başladığın kelimeyi zamanında karşına çıkaran tekrar
 > • Tilo ile İngilizce konuşma ve cümlelerinin daha doğal hâli
-> • LGS, YDT, YDS ve YÖKDİL için çalışma yolu ve özgün denemeler
+> • YDT, YDS ve YÖKDİL için çalışma yolu ve özgün denemeler
 > • Alıştırmalar, haftalık lig, rozetler ve arkadaşınla ortak seri
 >
 > TiloTalk Pro: bütün seviyeler, sınırsız can, doğal ses, cümle ve dil bilgisi dersleri, sesli kitaplar ve sınav yolu.

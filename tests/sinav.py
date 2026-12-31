@@ -13,7 +13,7 @@ bank=json.loads(Path('deneme.json').read_text())
 short=json.loads(Path('sinav.json').read_text())
 full=[q for k,l in bank['d'].items() if not k.startswith('lgs') for q in l]
 assert len(full)==1570
-for q in full+[q for q in short['q'] if q['e'] in ('osym','ydt','fen','sag','sos')]:
+for q in full+[q for q in short['q'] if q.get('e') in ('osym','ydt','fen','sag','sos')]:
     assert len(set(v.strip().casefold() for v in q['o']))==len(q['o'])==5 and q['y'].strip(),q
     if q.get('p'):
         p=(bank['p']|short['p'])[q['p']][1]
