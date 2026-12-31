@@ -68,12 +68,12 @@ async function judge(x,i){const X=await encode(x),b=await beam(X),w=WD[i],n=Math
  const JC=new Map(),l=await score(X,wt(i),JC)-b.s;if(l>=-(6+.6*n))return{ok:true,l,x:b.x,h:w};
  let bi=-1,bs=-1e9;for(const k of new Set([...near(b.x.replace(/ /g,''),6),...near(w,5)])){if(WD[k]===w)continue;const s=await score(X,wt(k),JC)-b.s;if(s>bs){bs=s;bi=k}}
  if(l>=-(13+.6*n)&&l>=bs)return{ok:true,l,x:b.x,h:w};
- return{ok:false,l,x:b.x,h:bs>-7&&bi>=0?WD[bi]:''}}
+ return{ok:false,nr:l>=-(10+.6*n),l,x:b.x,h:bs>-7&&bi>=0?WD[bi]:''}}
 
 /* ---------- sentences: every word is followed while it is being said ----------
    For each place between two tokens the best way to get there is kept; a word may be left out at a price. A word counts when its sounds
    fit nearly as well as whatever the model would rather have heard at the same moment (g, 0 = exactly this) */
-const SKP=12,GA=7,GB=2.5;
+const SKP=14,GA=10,GB=3.3;
 function plan(text){const y=[],ws=[];for(const w of text.split(/\s+/)){const s=y.length;for(const p of norm(w))y.push(...uni(p));ws.push([s,y.length])}return{y,ws}}
 function track(text,lit){const{y,ws}=plan(text),U=y.length,bd=new Uint8Array(U+1),wd=new Int16Array(U+1).fill(-1);bd[U]=1;ws.forEach(([s,e],k)=>{bd[s]=1;if(e>s)wd[e]=k});
  const h={y,ws,U,bd,wd,has:new Set(lit||[]),a:new Float64Array(U+1).fill(-1e9),g:new Float64Array(U+1),nd:Array(U+1).fill(null)};h.a[0]=0;skips(h);return h}
@@ -88,6 +88,8 @@ async function hear(h,E,T){const{y,U,bd,wd}=h,c=[0,0,...y],R=(U+1)*T,EE=new Floa
 /* the words on the best way so far: [word, fit] */
 function said(h){let b=0;for(let u=1;u<=h.U;u++)if(h.a[u]>h.a[b])b=u;const o=[];for(let n=h.nd[b];n;n=n.p)o.unshift([n.k,n.g]);return o}
 const good=(h,k,g)=>g>=-(GA+GB*(h.ws[k][1]-h.ws[k][0]));
+/* nearly this word: does not light up, but counts when the learner has stopped */
+const close=h=>said(h).filter(([k,g])=>g>=-(18+5*(h.ws[k][1]-h.ws[k][0]))).map(x=>x[0]);
 /* one try: sound comes in piece by piece */
 function flow(text,lit){return{h:track(text,lit),raw:new Float32Array(96000),n:0,y:new Float32Array(64000),m:1600,nf:0,F:new Float32Array(80*400),p:0,pk:0,en:{st:fresh()},end:0,fl:0,ok:new Set()}}
 const more=(a,n)=>{if(a.length>=n)return a;const b=new Float32Array(Math.max(n,a.length*2));b.set(a);return b};
@@ -103,7 +105,7 @@ async function eat(q){const E=await step(q.F.slice(q.p*80,(q.p+45)*80),q.en);q.p
 let LK=Promise.resolve();const alone=f=>LK=LK.then(f,f);
 let FL=null;
 function pump(q){if(q.run)return;q.run=1;alone(async()=>{for(;q===FL;){chew(q,SR);if(q.p+45<=q.nf){if(await eat(q)&&q===FL)post({t:'wl',i:cur,w:[...q.ok]});continue}if(q.end&&!q.fl)continue;break}
-  q.run=0;if(q!==FL)return;if(q.fl){FL=null;busy=false;const i=cur;on=false;lateI=i;lateT=Date.now();post({t:'res',i,w:[...q.ok]})}else if(q.end)pump(q)}).catch(e=>{q.run=0;if(q===FL){FL=null;busy=false;post({t:'none',m:String(e)})}})}
+  q.run=0;if(q!==FL)return;if(q.fl){FL=null;busy=false;const i=cur;on=false;lateI=i;lateT=Date.now();post({t:'res',i,w:[...q.ok],n:close(q.h)})}else if(q.end)pump(q)}).catch(e=>{q.run=0;if(q===FL){FL=null;busy=false;post({t:'none',m:String(e)})}})}
 
 /* ---------- microphone side: finds where speech starts and ends ---------- */
 let SR=48000,cur=-1,sen=null,/* free talk: so many hundredths of a second of silence end it; fin = the learner says it is finished */fre=0,fin=0,on=false,mute=false,busy=false,skip=0,buf=[],blen=0,sp=null,nf=-55,rest=new Float32Array(0),lvT=0,lvM=0,dead=0;
@@ -121,13 +123,18 @@ function frame(f){let e=0,m=0;for(const v of f)m+=v;m/=f.length;for(const v of f
  if(fre&&all.length<2800)all.push(f);
  buf.push(f);blen++;
  if(!sp){nf=db<nf?nf*.8+db*.2:Math.min(nf+.06,nf*.97+db*.03);if(blen>45){buf.shift();blen--}
-  const h=(frame.h=(frame.h||[]).slice(-7));h.push(db>(fre?Math.max(nf+7,-57):sen?Math.max(nf+7,-55):Math.max(nf+9,-54)));if(h.length>=8&&h.filter(Boolean).length>=6){sp={n:8,q:0,pk:db,v:6,lo:[db]};if(sen){FL=flow(sen.x,sen.lit);buf.forEach(b=>pour(FL,b));buf=[]}}return}
- sp.n++;sp.lo.push(db);sp.pk=Math.max(sp.pk,db);const loud=db>Math.max(nf+6,sp.pk-28);if(loud){sp.q=0;sp.v++}else sp.q++;
- if(sen){const q=FL;pour(q,f);if(sp.q>=(sen.lg?120:62)||sp.n>=(sen.lg?3000:1200)){frame.h=[];if(sp.v<10){reset();return}sp=null;busy=true;q.end=1;post({t:'busy'})}if(q.end||sp.n%8===0)pump(q);return}
+  const h=(frame.h=(frame.h||[]).slice(-7));h.push(db>(fre?Math.max(nf+7,-57):sen?Math.max(nf+5.5,-62):Math.max(nf+7,-60)));if(h.length>=8&&h.filter(Boolean).length>=6){sp={n:8,q:0,pk:db,v:6,lo:[db]};if(!fre)post({t:'sp',x:1});if(sen){FL=flow(sen.x,sen.lit);buf.forEach(b=>pour(FL,b));buf=[]}}return}
+ sp.n++;sp.lo.push(db);sp.pk=Math.max(sp.pk,db);
+ /* a noisy room: the quietest tenth of the last seconds is the noise, and only what stands out of it is the voice. Otherwise the end of a sentence is never noticed */
+ if(!fre&&sp.n>=40&&sp.n%10===0){const a=sp.lo.slice(-250).sort((x,y)=>x-y);sp.fl=a[Math.floor(a.length/10)]}
+ const loud=db>Math.max(nf+6,sp.pk-(fre?28:24),sp.fl==null?-99:sp.fl+6);
+ /* nothing ever stood out: that was the room, not a voice */
+ const hum=sp.fl!=null&&sp.pk-sp.fl<9;if(sp.fl!=null&&sp.q>=30)nf=Math.max(nf,Math.min(sp.fl,-25));if(loud){sp.q=0;sp.v++}else sp.q++;
+ if(sen){const q=FL;pour(q,f);if(sp.q>=(sen.lg?120:62)||sp.n>=(sen.lg?3000:1200)){frame.h=[];if(sp.v<10||hum){reset();post({t:'sp',x:0});return}sp=null;busy=true;q.end=1;post({t:'busy'})}if(q.end||sp.n%8===0)pump(q);return}
  if(fre){/* a pause: {x: 1}; he goes on: {x: 0} */if(sp.q===50&&sp.v>=25){sp.z=1;post({t:'sus',x:1})}else if(sp.z&&loud){sp.z=0;post({t:'sus',x:0})}if(sp.q<fre&&sp.n<2800&&!(fin&&sp.v>=10))return;const s=sp;fin=0;frame.h=[];if(s.v<14){buf=buf.slice(-20);blen=buf.length;sp=null;return}
   return write(buf)}
  if(sp.q>=(WL[cur]&&/ /.test(WL[cur])?42:32)||sp.n>=420){const s=sp;frame.h=[];if(s.n>=420){const a=s.lo.sort((x,y)=>x-y);nf=Math.max(nf,a[a.length>>2])}
-  if(s.v<10){buf=buf.slice(-20);blen=buf.length;sp=null;return}
+  if(s.v<10||hum){buf=buf.slice(-20);blen=buf.length;sp=null;post({t:'sp',x:0});return}
   const L=f.length,x=new Float32Array(buf.length*L);buf.forEach((b,k)=>x.set(b,k*L));busy=true;const w=cur;reset();post({t:'busy'});
   alone(()=>judge(prep(x,SR),w)).then(r=>{busy=false;if(!on||cur!==w)return;if(r.none){post({t:'none'});return replay()}late=[];on=false;post({t:'res',i:w,...r})}).catch(e=>{busy=false;post({t:'none',m:String(e)})})}}
 /* free talk: this piece is written down */
@@ -152,4 +159,4 @@ self.onmessage=e=>{const m=e.data;
  else if(m.t==='fin'){fin=1;if(on&&fre&&!busy&&(!sp||sp.v<14))soft()}
  else if(m.t==='stop'){on=false;cur=-1;late=[];all=[];lateI=-1;reset()}
  else if(m.t==='mute'){mute=m.on;late=[];lateI=-1;reset(m.on?0:180)}
- else if(m.t==='test')init().then(async()=>{const t=performance.now(),r=m.s?await(async()=>{const q=flow(m.s,m.lit);pour(q,m.x);q.end=1;chew(q,m.sr);while(q.p+45<=q.nf)await eat(q);return{w:[...q.ok],g:said(q.h).map(([k,g])=>[k,g,q.h.ws[k][1]-q.h.ws[k][0]])}})():await judge(prep(m.x,m.sr),m.i);post({t:'test',k:m.k,ms:performance.now()-t,...r})}).catch(e=>post({t:'test',k:m.k,err:String(e)}))};
+ else if(m.t==='test')init().then(async()=>{const t=performance.now(),r=m.s?await(async()=>{const q=flow(m.s,m.lit);pour(q,m.x);q.end=1;chew(q,m.sr);while(q.p+45<=q.nf)await eat(q);return{w:[...q.ok],n:close(q.h),g:said(q.h).map(([k,g])=>[k,g,q.h.ws[k][1]-q.h.ws[k][0]])}})():await judge(prep(m.x,m.sr),m.i);post({t:'test',k:m.k,ms:performance.now()-t,...r})}).catch(e=>post({t:'test',k:m.k,err:String(e)}))};
