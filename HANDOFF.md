@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v167`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v168`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -53,7 +53,8 @@
 - Büyük denemeler (`deneme.json`: `p` metinler, `d` setler): 5 LGS (10), 5 YDT, 5 YDS (80), YÖKDİL 5 ortak set (`kom`, 43) + alan başına 5 (37). İlk şık doğrudur. Adları ve soru sırası değiştirilmez (`tilotalk-den` sıraya bağlı).
 
 ## Durum
-- Yapıldı (önbellek v167; `main`deki `sw.js` `V` aynıysa yayındadır): Sınav yolunda sekme adı Pratik; Tilo’nun ayakları ders baloncuklarının üstünde; kelime dersi “yaklaşık 3 dakika”; Konuşma’da gizleme kalktı ve bekleme kısaldı; dinleyici (`k1/ear8.js`) kısık sesi ve gürültülü odada konuşmanın bittiğini yakalar. Yapay mikrofonla (kayıtlı ses, kısık ve gürültülü) denendi; gerçek telefon mikrofonuyla denenmedi.
+- Yapıldı (önbellek v168; `main`deki `sw.js` `V` aynıysa yayındadır): Sınav yolunda sekme adı Pratik; Tilo’nun ayakları ders baloncuklarının üstünde; kelime dersi “yaklaşık 3 dakika”; Konuşma’da gizleme kalktı ve bekleme kısaldı; dinleyici (`k1/ear8.js`) kısık sesi ve gürültülü odada konuşmanın bittiğini yakalar. Yapay mikrofonla (kayıtlı ses, kısık ve gürültülü) denendi; gerçek telefon mikrofonuyla denenmedi.
+- v167 · Çıkmış sınavlarla bölüm bölüm karşılaştırma (YDT 2021–2026 tam; YDS 2019/2, 2020/1, 2021/1, 2021/2 tam; YÖKDİL 2019–2021 tam; sonrası yalnız ÖSYM'nin %10 örnekleri). `deneme.json`: YDT'de cümle tamamlama, çeviri, yakın anlam, paragraf tamamlama, anlatım bütünlüğü, diyalog ve durum; YDS'de cümle tamamlama, diyalog, paragraf tamamlama ve anlatım bütünlüğü; YÖKDİL ortakta cümle tamamlama, çeviri ve paragraf tamamlama yeniden yazıldı (490 soru). Okumada 75 soru ana fikir, amaç, çıkarım ve sözcük anlamı biçimine çevrildi. `sinav.json` sonuna 91 yol sorusu eklendi. Zirvedeki “Sınava hazırsın” yazısı “Büyük denemeler” oldu (kullanıcı: uygulamada vaat yok). Geride kalan: YÖKDİL alan bölümleri (okuma, bozan, cloze), YDT kelime zorluğu, YDT yolunda tür başına tek ders. Ayrıntı `sinav-analiz/analiz-notu.md`. Gerçek telefon, uzman ve aday denemesi yapılmadı.
 - Yapıldı (önbellek v166; `main`deki `sw.js` `V` aynıysa yayındadır): sıradaki dersin uçta kalması, ders sayısının yukarı taşınması, ders adları, aynı anda tek pencere, lig geçme haberlerinin kalkması (yukarıdaki kurallar). Tarayıcıda 320–430 px, gündüz ve gece denendi; gerçek telefonda denenmedi. Alt sekmelerin altına kısa adlar eklendi (yukarıdaki kural).
 - Yapıldı (önbellek v165; `main`deki `sw.js` `V` aynıysa yayındadır): ders kutucuğu, ortalanan ders sayıları, eşit boyda ders türü kutucukları, her seviyede sıralı ders (yukarıdaki iki kural). Seviye tespit ve seviye geçiş sonucundaki iki cümle buna göre düzeltildi. Tarayıcıda 320–430 px, gündüz ve gece, altı seviye, üç ders türü, Pro ve ücretsiz, büyük yazı denendi; gerçek telefonda denenmedi.
 - v164 · v163 ders kartları korunarak 5 YDS denemesinde kalan 20 okuma parçası genişletildi, 20 çıkarım, 20 yakın anlam ve 15 Türkçeden İngilizceye çeviri sorusu yenilendi. Öğren bölümünde 2 YDS örneği daha var. 2021–2026 için 12 YDS dosyasında 240 görünür soru, 2025/2 arşiv örneğiyle 248. Yalnız 2021 tam. Rapor sinav-analiz/. Ortalama seyrek sözcük %9,0, tam örnek %10,9. Aday verisiyle eşdeğerlik ve MEB karşılaştırması bekliyor. Canlı Worker v162 kodunu almış ama openai=false. Anahtar ve günlük limit Cloudflare’da doğrulanmalı. Uzman incelemesi ve gerçek ses testi bekliyor.
