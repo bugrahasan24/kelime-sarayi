@@ -43,6 +43,17 @@ if (ws) {
   bak('mağaza sorusu yanıt veriyor (bu telefonda Play yok)', /^(cevap \{|ret )/.test(d), d);
   bak('paylaşma var', await js(`navigator.canShare({files:[new File(['x'],'a.png',{type:'image/png'})]})`) === true);
   console.log('::notice::ekran ' + await js(`JSON.stringify([innerWidth,innerHeight,getComputedStyle(document.documentElement).getPropertyValue('--safe-area-inset-top'),(()=>{const e=document.createElement('i');e.style.cssText='position:fixed;height:env(safe-area-inset-top)';document.body.append(e);const h=e.getBoundingClientRect().height;e.remove();return h})()])`));
+  // ekranlar kayda küçük resim olarak da yazılır (paketi indirmeden bakılabilsin)
+  const foto = async ad => { const r = await yolla('Page.captureScreenshot', { format: 'jpeg', quality: 45, clip: { x: 0, y: 0, width: await js('innerWidth'), height: await js('innerHeight'), scale: 1 / (await js('devicePixelRatio')) } }); if (r.result?.data) console.log(`FOTO ${ad} ${r.result.data}`); };
+  await foto('acilis');
+  await js(`(()=>{const S=KS.S;S.onb=1;S.prof.name='Deneme';S.ui.nu=0;S.izn={v:99,t:1};localStorage.setItem('tilo-izin1','1');KS.save();KS.go('home')})()`);
+  await bekle(4000);
+  await js(`document.querySelector('#pm9')?.remove()`);
+  await foto('ana');
+  await js(`KS.go('pro')`);
+  await bekle(3000);
+  await foto('pro');
+  resim('ekran-2.png');
   bak('sayfada hata yok', !hatalar.length, hatalar.slice(0, 3).join(' | ').replace(/\n/g, ' '));
   adb('shell', 'input', 'keyevent', '4');
   await bekle(2000);
