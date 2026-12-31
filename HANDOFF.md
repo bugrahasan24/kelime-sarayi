@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`, Android kabuğu `playstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v170`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v176`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -60,6 +60,7 @@
 - Tilo ses paketleri `a/tnNN.mp3`: yeni kayıtlar yeni pakete eklenir (tn25’ten sonrası), `a/anl.json` boş kayıtla 60’ın katına tamamlanır; eski paketler telefonlarda saklı olduğundan değiştirilmez.
 
 ## Durum
+- Yapıldı (önbellek v176; `main`deki `sw.js` `V` aynıysa yayındadır): Pratik sekmesinde tekrar kartının altında “Oyun seviyesi” (`gmBar`, `S.ui.gsv`): Karışık ya da tek seviye. Bütün oyunlar (Dinleme, Konuşma ve görevden açılan oyun da) bunu kullanır, çevrim içi yarışlar kullanmaz. Yarışların üstünde “Çevrim içi” başlığı var. 320 ve 390 gündüz, 430 gece denendi. Pratik ve ders kartı için çizilen yeni tasarımlar beğenilmedi, görünüm aynı kalır.
 - v175 · Çıkmış sınavlarda geçip uygulamada olmayan 76 kelime ve 28 cümle kalıbı eklendi (kullanıcı onayladı): `sinav.json` kelime setleri (YDT 6–10, YDS 13–17, YÖKDİL alanları 4–6), 28 cümle, 20 kelime sorusu; örnek cümleler `deneme.json` `ex`. Yolda (`HZU`) yeni bölümler zirveden hemen önce, eski adım adları ve içerikleri aynı. YDT yolunda soru türleri artık en az iki tur.
 - v174 · Koçta izinle Tilo’ya sor, sesli aramadaki Cloudflare Gemma modelini ve ortak kotayı kullanır.
 - v173 · YÖKDİL Fen, Sağlık ve Sosyal setlerinde 60 okuma metni ÖSYM uzunluğuna ve cümle yapısına yakın yeniden yazıldı; soru ve seçenekler aynı, 6 açıklamanın alıntısı güncellendi (`deneme.json`). Sırada YÖKDİL alan boşluk doldurma metinleri ve kelime düzeyi.
