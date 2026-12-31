@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`, Android kabuğu `playstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v183`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v184`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -12,10 +12,9 @@
 - Tilo tepki sözleri: “Oh, okay.”, “Right, got it.”, “Mm, I hear you.”, “Okay, I understand.”, “Ah, good to know.”, “Oh, really?”, “Got it, thanks.”, “Okay, I’m with you.”, “Ah, now I get it.”, “Right, I follow you.”
 - Tilo düşünme sözleri: “Hmm, let me think.”, “Well, let me think.”, “Hmm, one second.”, “Okay, let me see.”, “Well, how do I say this?”, “Hmm, good one.”
 - “I see” tepki sözü olarak kaldırıldı; hazır (çevrimdışı) diyaloglardaki “I see” cümleleri kalır.
-- İzin sayfası: Başlık “Sana daha iyi yardımcı olalım”, metin “Sana daha iyi hizmet verebilmemiz için şu izinlere ihtiyacımız var.”, mikrofon “Söylediklerini duyup telaffuzunu düzeltebilmemiz için”, bildirimler “Dersini, serini ve tekrarlarını sana zamanında hatırlatabilmemiz için”, konum “Ders kartındaki manzarayı bulunduğun yerdeki güne göre ayarlayabilmemiz için”, alt yazı “İstediğin zaman telefonunun ayarlarından değiştirebilirsin.”, tuş “Devam”.
-- Konum penceresi: “Konumun kapalı” / “Açarsan ders kartındaki manzara bulunduğun yerdeki vakte göre değişir. Açmazsan saate göre değişir. Konumun yalnızca telefonunda kalır.” / “Konumu aç” / “Şimdi değil”.
+- İzin sayfası: Başlık “Sana daha iyi yardımcı olalım”, metin “Sana daha iyi hizmet verebilmemiz için şu izinlere ihtiyacımız var.”, mikrofon “Söylediklerini duyup telaffuzunu düzeltebilmemiz için”, bildirimler “Dersini, serini ve tekrarlarını sana zamanında hatırlatabilmemiz için”, alt yazı “İstediğin zaman telefonunun ayarlarından değiştirebilirsin.”, tuş “Devam”.
 - Onay bağlantısı: “Nerede ve nasıl işlendiğini oku (Açık Rıza Metni)”
-- Konum ve vakit: Konuma ulaşılıyorsa sorulmaz; konumla ezan vakti, konumsuz 08–13 sabah, 13–16 öğle, 16–18 ikindi, 18–20 akşam, 20–08 gece.
+- Konum ve vakit: Konum izni hiç istenmez, konum penceresi yoktur (kullanıcı kararı). Telefonda izin zaten açıksa konum sessizce alınır ve manzara ezan vaktine göre değişir. Konum yoksa ya da kapalıysa manzara hep öğledir (`ort-<yer>2`), üstüne başka vakit binmez.
 - Saat alanı: ayrı boyanan katman yok; her ekran kendi zeminiyle tepeye uzanır (`black-translucent`). Krem ekranlarda beyaz saat yazısı kabul edildi. App Store sürümünde yazı rengi `sbSet` ile değişir.
 - Logo: Tilo harflerin arkasından bakar, ağzı görünmez; TiloTalk yazısı seviye çubuğu ve alevden biraz yukarıda.
 - Logo hareketleri: Yalnız 45 saniyede bir iki kez göz kırpar; göz kısma ve kaş kaldırma yok.
@@ -60,6 +59,7 @@
 - Tilo ses paketleri `a/tnNN.mp3`: yeni kayıtlar yeni pakete eklenir (tn25’ten sonrası), `a/anl.json` boş kayıtla 60’ın katına tamamlanır; eski paketler telefonlarda saklı olduğundan değiştirilmez.
 
 ## Durum
+- v184 · Konum izni sorulmuyor: izin sayfasından konum satırı ve “Konumun kapalı” penceresi kalktı (`yerTaze`, `vkBl`). Aydınlatma metni buna göre güncellendi. Tarayıcıda izin sorulur, kapalı, açık ve bilinmiyor durumlarıyla, 320–430 px, gündüz ve gece denendi; gerçek telefonda denenmedi.
 - v183 · Tilo ile konuş sayfası eski hâline döndü (kullanıcı kararı): yuvarlak Tilo resmi, çevresinde yayılan halkalar, “Tilo’yu ara” (`arPg`, `.arh0`). Bütün konular altındaki “Konular” sekmesine basınca açılan pencerede (`arKon`, `.arkn`). 600 px’ten kısa ekranda açıklama cümlesi gizlenir. 320–430 px, gündüz ve gece denendi; gerçek telefonda denenmedi.
 - v182 · Satın alma öncesi: Tilo ile konuşma için “Sınırsız / Dilediğin kadar” yerine “Her gün” yazar (kullanıcı kararı; internetli Tilo’nun ortak günlük sınırı var). Web’de başlatılan ücretsiz hafta mağaza sürümünde Pro açmaz (`trOn`), orada mağazanın kendi haftası geçerlidir. Mağaza sürümünde uygulamaya dönünce abonelik yeniden sorulur (`stAsk`). Taklit mağaza köprüsüyle tarayıcıda 320 ve 430 px denendi; gerçek telefonda ve gerçek satın almayla denenmedi.
 - v181 · YDT, YDS ve YÖKDİL dışındaki sınavlar (LGS, TOEFL, IELTS, TOEIC, Cambridge, PTE) verilerden, metinlerden ve mağaza yazılarından da kaldırıldı. `sinav.json` içinde kaldırılan soruların yeri `{}` olarak durur; `S.sn.q` sırası bozulmasın diye silinmez. Eski sınavı seçili kalan kullanıcı YDS yoluna düşer ve Sınavlarım’dan değiştirir.
