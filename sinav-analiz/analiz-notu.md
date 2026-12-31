@@ -33,3 +33,15 @@ yds-bolumler.csv iki tam kitapçığı ve her denemeyi bölüm bölüm gösterir
 - Okumada ÖSYM örnekleri ortalama 2.243 sözcük ve %9,8, TiloTalk 2.104 sözcük ve %9,6. Eklenen sorularda metnin desteklediği sonuçlar ile kanıtı aşan genellemeler ayrılıyor.
 - Beş formdaki 20 yakın anlam ve 15 Türkçeden İngilizceye çeviri sorusu yenilendi. Olasılık, yüklem zamanı, neden ve sonuç, kapsam ve koşul anlamları çözümde ayrı ayrı ele alınıyor. Yakın anlamda ortalama seyrek sözcük payı %12,5, referans %13,3.
 - Paragraf tamamlama, anlatım bütünlüğü ve diyaloglarda okuma yükü hâlâ düşük. Bu bölümlerde yalnızca konu dışı kelimeyi bulmakla elenebilen seçenekler yerine gönderim, zaman sırası ve bakış açısı takibi gerektiren örnekler önceliklidir.
+
+## v167 bölüm karşılaştırması
+
+Ölçüm v164 ölçümünden bağımsızdır; yönergeler ve Türkçe satırlar ayıklandı. Yalnız 80 sorusu açık kitapçıklar ortalamaya girdi. Sayılar yaklaşıktır.
+
+- İngilizce sözcük, uygulama / ÖSYM: YDT 6.098 / 8.083 (önce 4.737), YDS 6.063 / 7.881 (önce 5.509), YÖKDİL 4.607–4.630 / 5.993–6.193 (önce 3.966–3.990).
+- Seyrek sözcük payı (Zipf < 4), uygulama / ÖSYM: YDT %6,6 / %9,7, YDS %9,3 / %9,5, YÖKDİL fen %7,1 / %11,2, sağlık %6,3 / %11,9, sosyal %6,2 / %10,0.
+- Cümle başına sözcük, uygulama / ÖSYM: YDT 13,5 / 17,3, YDS 14,0 / 17,1, YÖKDİL 12,0–12,2 / 16,1–16,8.
+- Okuma kökleri: ÖSYM'de ana fikir, başlık ve amaç %11–23, çıkarım %14–20, sözcük anlamı %4–5. Uygulamada bunlar neredeyse yoktu; şimdi ana fikir ve amaç %8–10, sözcük anlamı %5–6, çıkarım %3–7.
+- YDT yıllara göre ağırlaşıyor: 2021 yaklaşık 7.262 sözcük, 2025 yaklaşık 8.765, 2026 yaklaşık 8.567.
+- Çıkmış sınavlardaki sözcüklerin yaklaşık %92'si uygulamanın kelime listelerinde var. En az üç kitapçıkta geçip listede olmayan yaklaşık 300 biçim kaldı; bir bölümü kural dışı fiil çekimi ve yazım farkıdır.
+- Elde olmayan tam kitapçıklar: YDS 2020/2 ve 2022–2026, YÖKDİL 2022–2026.
