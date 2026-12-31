@@ -60,8 +60,8 @@ Not: Çok eski “Android System WebView” sürümünde (Android 11 benzetilmi�
 - **Reklam:** yok.
 - **Uygulamaya erişim:** misafir olarak açılır. Pro bölümleri için inceleyiciye not: 7 günlük deneme ile açılır.
 - **Hedef kitle:** Çocuk yaş grupları (13 altı) seçilirse Aileler politikası devreye girer. Karar sahibindir; öneri 13 yaş ve üstü.
-- **Veri güvenliği:** ad (isteğe bağlı), e-posta, kullanıcı kimliği, uygulama etkileşimi: toplanır, hesaba bağlı, uygulamanın çalışması için, iletimde şifreli, silinebilir. Ses: "Tilo'yu ara"da ayrıca izin verilirse Cloudflare'a gider, saklanmaz (geçici işleme). Konum: yalnız telefonda işlenir, toplanmaz. Fotoğraf: hesap açılırsa profil resmi. Reklam ve izleme yok, satış yok.
-- **Yapay zekâ içeriği:** Tilo ile konuşma cevap üretir. Uygunsuz cümle uygulamadan çıkmadan şikâyet edilir (konuşma özeti > "Tilo'nun bir cümlesini şikâyet et").
+- **Veri güvenliği:** ad (isteğe bağlı), e-posta, kullanıcı kimliği, uygulama etkileşimi: toplanır, hesaba bağlı, uygulamanın çalışması için, iletimde şifreli, silinebilir. Ses: "Tilo'yu ara"da ayrıca izin verilirse Cloudflare'a gider, saklanmaz (geçici işleme). Uygulama içi mesaj: "Tilo'ya sor"da ve sınav koçunda yazılan soru, izin verilirse Cloudflare'a gider, saklanmaz (geçici işleme). Konum: yalnız telefonda işlenir, toplanmaz. Fotoğraf: hesap açılırsa profil resmi. Reklam ve izleme yok, satış yok.
+- **Yapay zekâ içeriği:** Tilo ile konuşma cevap üretir. Uygunsuz cümle uygulamadan çıkmadan şikâyet edilir (konuşma özeti > "Tilo'nun bir cümlesini şikâyet et"; "Tilo'ya sor" cevabının altında "Şikâyet et").
 - **Kullanıcı içeriği:** başkaları ligde yalnız ilk ad, soyadının baş harfi ve hazır karakter görür; mesajlaşma yoktur. Ad şikâyet edilebilir ve gizlenebilir. Şikâyetler: Sahip ayarları > Şikâyetler.
 - **İçerik derecelendirme:** anketle doldurulur; kullanıcılar çevrimiçi etkileşir (yarış, lig), konum paylaşılmaz.
 

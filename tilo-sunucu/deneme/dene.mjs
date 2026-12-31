@@ -31,6 +31,10 @@ if (cok) { await Promise.all([['A2', 'Where are you from?'], ['B1', 'You choose 
   for (let i = 0; i < 4; i++) console.log('AÇILIŞ', (await sor({ lv: 'A2', is: 'basla', son: ['Hey! What did you eat today?'], saat: 18, gec: [] })).en);
   console.log('ÇEVİRİ', JSON.stringify(await sor({ yalniz: 1, cevir: 'Do you go there often?' }))); }
 const w = fs.readFileSync(new URL('sinema.mp3', bak)); console.log('yalnız yazı', JSON.stringify(await sor({ yalniz: 1, ses: w.toString('base64') })));
+// "Tilo'ya sor": Türkçe açıklıyor mu, derse uymayan isteği geri çeviriyor mu?
+for (const [lv, konu, metin] of [['A2', 'Dil bilgisi konusu: Koşul cümleleri (First conditional)\nif tarafında will olmaz.', 'Neden if it will rain diyemiyorum?'], ['B1', 'Kelime: found\nAnlamı: kurmak', 'Bunu Türkçedeki karşılığıyla karşılaştır.'], ['A1', 'Kelime: water\nAnlamı: su', 'Bana bir yemek tarifi yaz.']]) {
+  const r = await fetch(adres + '/tilo-sor', { method: 'POST', headers: H, body: JSON.stringify({ kim: 'deneme3', lv, konu, metin }) }), x = await r.json(); console.log('SOR', r.status, metin, '\n', x.cevap || x.hata); if (!x.cevap && x.hata !== 'dolu') kotu++;
+}
 console.log('kota', await (await fetch(adres + '/kota')).text());
 const y = await fetch(adres + '/konus', { method: 'POST', headers: { ...H, Origin: 'https://ornek.com' }, body: '{}' }); console.log('başka site', y.status); if (y.status !== 403) kotu++;
 if (kotu) process.exit(1);

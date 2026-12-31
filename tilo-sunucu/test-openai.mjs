@@ -14,6 +14,13 @@ env.AI={run:async(model,{messages})=>{
  return {response:'Tilo'}
 }}
 assert.equal((await (await req('tilo-koc',{metin:'why',sinav:'YDS',gec:[[true,'past']]})).json()).cevap,'Tilo')
+let gor;env.AI={run:async(model,x)=>{gor=x;return{response:'Çünkü öyle.',usage:{prompt_tokens:900,completion_tokens:200}}}}
+assert.equal((await (await req('tilo-sor',{metin:'neden?',lv:'B1',konu:'Kelime: found',gec:[[1,'önce']]})).json()).cevap,'Çünkü öyle.')
+assert.match(gor.messages[0].content,/seviyesi B1[\s\S]*Kelime: found/);assert.equal(gor.messages[1].content,'önce');assert.equal(gor.messages.at(-1).content,'neden?')
+assert.equal((await req('tilo-sor',{metin:''})).status,400)
+assert.equal((await req('tilo-sor',{metin:'a'},'https://other.example')).status,403)
+{const h=m.get('h');m.set('h',5400);assert.equal((await req('tilo-sor',{metin:'a'})).status,429);assert.equal((await req('tilo-koc',{metin:'a'})).status,200);m.set('h',h)}
+env.AI={run:async()=>{throw Error('neuron limit')}};assert.equal((await req('tilo-sor',{metin:'a'})).status,429)
 assert.equal(called,0)
 env.OPENAI_API_KEY='test';env.OPENAI_DAILY_LIMIT='2'
 assert.equal((await req('koc',{metin:'hi'},'https://other.example')).status,403)
