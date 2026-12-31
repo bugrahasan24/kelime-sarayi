@@ -10189,7 +10189,8 @@ const VER='109';
 const PQT=c=>`<svg class="pqt" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4L16 5.5" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const pqNm=id=>({ay:'1 ay',uc:'3 ay',alti:'6 ay',yil:'1 yıl'})[id];
 /* the price of a month stands large, what is paid at once below it */
-const pqPr=id=>{const m=planOf(id)[3];return `${prWas(id)}<b>${tl(prNow(id)/m)}${m>1?'<i>/ay</i>':''}</b><small>${m>1?'toplam '+tl(prNow(id)):'her ay'}</small>`};
+/* the App Store wants the sum that is really taken to be the largest number; what it makes a month stands small below it */
+const pqPr=id=>{const m=planOf(id)[3];if(NAT())return `<b>${tl(prNow(id))}</b><small>${m>1?prMo(id):'her ay'}</small>`;return `${prWas(id)}<b>${tl(prNow(id)/m)}${m>1?'<i>/ay</i>':''}</b><small>${m>1?'toplam '+tl(prNow(id)):'her ay'}</small>`};
 const pqBt=(id,c,x)=>`<button role="radio" class="${c}" data-act="prpl" data-v="${id}" aria-checked="${id===PRP}">${x}${pqPr(id)}</button>`;
 /* three: the year in the middle and larger, the month on the left, six months on the right. all: every plan, on the page of Pro */
 function pqP3(all){let v=plans().map(p=>p[0]);if(!all&&v.length>3)v=v.filter(x=>x!=='uc');const b=v.includes('yil')?'yil':plBest()||v[v.length-1],o=v.filter(x=>x!==b),l=v.length===3?[o[0],b,o[1]]:v;if(!v.includes(PRP))PRP=b;

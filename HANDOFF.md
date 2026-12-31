@@ -1,8 +1,8 @@
 # HANDOFF — TiloTalk
 
 ## Kimlik
-- Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v166`)
+- Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`, Android kabuğu `playstore/`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v167`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -50,9 +50,12 @@
 - Alt sekmelerde çizimin altında kısa ad yazar (`NVT`, `.dkx`): Dersler, Pratik, Öğren, Kitaplık, Canlı, Lig (kullanıcı seçti). Sınav yolu: Yol, Alıştırma, Konular, Koç, Deneme, Sınavlar; Sana özel: Özel, Kelime, Cümle, Konuş, Yaz, Amacım (şimdilik). Sayfaların içindeki başlıklar değişmedi.
 - Ana ekranda aynı anda tek şey açıktır (`oneIn`, `oneOff`, `oneTap`): ders türü, ders kutucuğu, seviye sırası, günlük görevler ya da üstteki üç bölüm. Biri açıkken dışarı dokunmak yalnız onu kapatır, başka düğme ve kaydırma çalışmaz, haber ve balon gelmez; açık haber ve balon kapanır. Ligde “seni geçti” ve “Geçtiğin: …” haberleri yoktur (kullanıcı kararı).
 - Tilo’nun konuşma balonu ve yukarıdan gelen haber yalnız ana ekranda, hiçbir pencere açık değilken çıkar; haber yukarı kaydırınca kapanır.
+- Mağaza sürümü: `NAT()` iki mağazada da doğru, `AND9()` yalnız Android'de. Mağazada planın gerçekten çekilen toplamı büyük, aylık karşılığı küçük yazar (Apple kuralı); web'de eski düzen kalır. Google Play'de tek abonelik (`tilotalk.pro`), temel planlar `ay`, `uc`, `alti`, `yil`; yalnız tam 7 günlük ücretsiz teklif deneme sayılır.
+- Şikâyet (mağazalar ister): ligde kişiye dokununca “Adını gizle” (`S.ui.gz`, yalnız o telefonda) ve “Adını şikâyet et”; konuşma özetinde “Tilo’nun bir cümlesini şikâyet et”. Firestore `sikayet`; Sahip ayarları > Şikâyetler. Hesap silme sayfası `#belge/hesapsil`.
 - Büyük denemeler (`deneme.json`: `p` metinler, `d` setler): 5 LGS (10), 5 YDT, 5 YDS (80), YÖKDİL 5 ortak set (`kom`, 43) + alan başına 5 (37). İlk şık doğrudur. Adları ve soru sırası değiştirilmez (`tilotalk-den` sıraya bağlı).
 
 ## Durum
+- Yapıldı (önbellek v167; `main`deki `sw.js` `V` aynıysa yayındadır): Google Play sürümü (`playstore/`, adımlar `playstore/REHBER.md`), şikâyet ve ad gizleme, hesap silme sayfası, mağaza metinleri; gizlilik metni değiştiği için onay yeniden istenir (`IZV` 8). Yeni metinler kullanıcı onayı görmedi. Tarayıcıda 320 gündüz ve 430 gece denendi; Android paketi GitHub'da derlenip benzetilmiş telefonda açılır; gerçek telefonda, gerçek satın almayla denenmedi. Bekleyen: `firestore.rules` yeniden yayımlanmalı (Sahip ayarları), yoksa şikâyet gönderilmez.
 - Yapıldı (önbellek v166; `main`deki `sw.js` `V` aynıysa yayındadır): sıradaki dersin uçta kalması, ders sayısının yukarı taşınması, ders adları, aynı anda tek pencere, lig geçme haberlerinin kalkması (yukarıdaki kurallar). Tarayıcıda 320–430 px, gündüz ve gece denendi; gerçek telefonda denenmedi. Alt sekmelerin altına kısa adlar eklendi (yukarıdaki kural).
 - Yapıldı (önbellek v165; `main`deki `sw.js` `V` aynıysa yayındadır): ders kutucuğu, ortalanan ders sayıları, eşit boyda ders türü kutucukları, her seviyede sıralı ders (yukarıdaki iki kural). Seviye tespit ve seviye geçiş sonucundaki iki cümle buna göre düzeltildi. Tarayıcıda 320–430 px, gündüz ve gece, altı seviye, üç ders türü, Pro ve ücretsiz, büyük yazı denendi; gerçek telefonda denenmedi.
 - v164 · v163 ders kartları korunarak 5 YDS denemesinde kalan 20 okuma parçası genişletildi, 20 çıkarım, 20 yakın anlam ve 15 Türkçeden İngilizceye çeviri sorusu yenilendi. Öğren bölümünde 2 YDS örneği daha var. 2021–2026 için 12 YDS dosyasında 240 görünür soru, 2025/2 arşiv örneğiyle 248. Yalnız 2021 tam. Rapor sinav-analiz/. Ortalama seyrek sözcük %9,0, tam örnek %10,9. Aday verisiyle eşdeğerlik ve MEB karşılaştırması bekliyor. Canlı Worker v162 kodunu almış ama openai=false. Anahtar ve günlük limit Cloudflare’da doğrulanmalı. Uzman incelemesi ve gerçek ses testi bekliyor.
