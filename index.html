@@ -100,17 +100,20 @@ input,textarea{font:inherit;color:var(--ink)}
 .dkt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;height:52px;color:var(--mut);-webkit-touch-callout:none}
 .dki{display:grid;place-items:center;width:44px;height:36px;transition:transform .2s ease}.dki .i{width:29px;height:29px}
 .dkt:active .dki{transform:scale(.9)}
+/* the word below the drawing. Large letters grow it only as far as six of them stand side by side */
+.dkt{gap:1px}.dkt .dki{height:29px}.dkt .dki .i{width:25px;height:25px}.dkx{display:block;font-size:min(calc(11.5px*var(--fz,1)),12.5px);font-weight:800;line-height:14px;letter-spacing:-.15px;white-space:nowrap}.dkc .dkx{font-weight:800}
+@media(max-width:379px){.dkx{font-size:min(calc(10.5px*var(--fz,1)),11px);letter-spacing:-.25px}}@media(max-width:340px){.dkx{font-size:min(calc(10px*var(--fz,1)),10px);letter-spacing:-.35px}}
 /* a coloured ground (dkz) slides below the drawings; the drawings stay where they are and only change from grey to colour. Nothing but place and opacity is moved: the phone does that without painting anew */
 .dkz{position:absolute;z-index:0;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/var(--dn,5));border-radius:26px;background:var(--dkw);will-change:transform;transition:transform .34s cubic-bezier(.25,1,.35,1),opacity .2s;pointer-events:none;font-style:normal}
 .dkc{position:absolute;z-index:2;inset:5px;display:grid;grid-template-columns:repeat(var(--dn,5),minmax(0,1fr));pointer-events:none}
-.dkc .dkt{opacity:0}.dkc .dkt,.dock>.dkt .dki{transition:opacity .2s ease,transform .2s ease}
+.dkc .dkt{opacity:0}.dkc .dkt,.dock>.dkt :is(.dki,.dkx){transition:opacity .2s ease,transform .2s ease}
 .dkc .dkt{color:var(--co)}:root[data-theme=night] .dkc .dkt{color:#ff9a8d}.df9{fill:none;stroke:currentColor;stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}.df9 .f{fill:currentColor}.df9 .w{fill:none;stroke:var(--dkw)}.df9 .wd{fill:var(--dkw);stroke:none}.dki .df9{stroke-width:1.850}.df9 .wv{stroke-width:1.600}/* the dumbbell: filled, and beside the chosen page the same outline drawn hollow */.df9 .dh{fill:currentColor;stroke:none;display:none}.o9 .dh{display:inline}.o9 .dl{display:none}.df9 .k{stroke-width:1.500}.df9 .h{fill:none;stroke:var(--dkw);stroke-width:5}.o9 .h{stroke:var(--dkc);fill:var(--dkc)}.df9 .pg{opacity:0;fill:currentColor;stroke:var(--dkw);stroke-width:1.200}.o9 .f{fill:none}.o9 .w{stroke:currentColor}.o9 .wd{fill:currentColor}
 /* under the finger: the ground is moved with it, without any transition of its own */
-.dock.dg :is(.dkz,.dkc .dkt,.dkt .dki){transition:none}
-.dock.nw :is(.dkz,.dkc .dkt,.dkt .dki){transition:none}.dock.no .dkz{opacity:0}.dock.open::before{opacity:0}
+.dock.dg :is(.dkz,.dkc .dkt,.dkt .dki,.dkt .dkx){transition:none}
+.dock.nw :is(.dkz,.dkc .dkt,.dkt .dki,.dkt .dkx){transition:none}.dock.no .dkz{opacity:0}.dock.open::before{opacity:0}
 /* Pro */
-.dkp{color:#7a4be0;font-weight:900;gap:1px}:root[data-theme=night] .dkp{color:#b99bff}.dkp .dki{width:35px;height:35px;border-radius:50%;color:#fff;background:linear-gradient(160deg,#b08cff,#7c4df0 50%,#c04fc4);box-shadow:inset 0 1.500px 0 rgb(255 255 255/.4),inset 0 -2px 4px rgb(60 20 150/.3),0 4px 9px -3px rgb(90 40 190/.6)}
-.dkp .dki .i{width:20px;height:20px;stroke-width:2.200}.dkc .dkp{color:#7a4be0!important}:root[data-theme=night] .dkc .dkp{color:#c9b2ff!important}.dock.vp{--dkw:color-mix(in srgb,#8a5cf5 17%,var(--dkc))}
+.dkp{color:#7a4be0;font-weight:900;gap:1px}:root[data-theme=night] .dkp{color:#b99bff}.dkt.dkp .dki{width:29px;height:29px;border-radius:50%;color:#fff;background:linear-gradient(160deg,#b08cff,#7c4df0 50%,#c04fc4);box-shadow:inset 0 1.500px 0 rgb(255 255 255/.4),inset 0 -2px 4px rgb(60 20 150/.3),0 4px 9px -3px rgb(90 40 190/.6)}
+.dkt.dkp .dki .i{width:17px;height:17px;stroke-width:2.200}.dkc .dkp{color:#7a4be0!important}:root[data-theme=night] .dkc .dkp{color:#c9b2ff!important}.dock.vp{--dkw:color-mix(in srgb,#8a5cf5 17%,var(--dkc))}
 @media(prefers-reduced-motion:reduce){.dkz{transition:none!important}}
 /* the answer to a tap */
 .df9 :is(path,g,circle,rect){transform-origin:12px 12px}.dki .df9{overflow:visible}
@@ -4930,14 +4933,17 @@ let KBT=0,KBR=0;
 function kbGo(to){const e=$('#dock .dkc .n-kitaplar');if(!e)return;const put=()=>{e.innerHTML=kbDraw(KBT,1)};cancelAnimationFrame(KBR);if(RM||document.hidden){KBT=to;return put()}if(KBT===to)return put();let l=0;const st=n=>{const d=l?Math.min(50,n-l):0;l=n;KBT=to?Math.min(1,KBT+d/800):Math.max(0,KBT-d/260);put();if(KBT!==to)KBR=requestAnimationFrame(st)};KBR=requestAnimationFrame(st)}
 const dkIc=(id,i,f)=>DKN[id=NVA[id]||id]!=null?`<svg class="i df9 n-${id.replace('/','-')}${f?'':' o9'}" viewBox="0 0 24 24" aria-hidden="true">${id==='kitaplar'?kbDraw(f?KBT:0,f):DKN[id]}</svg>`:f&&DKI[i]?`<svg class="i df9" viewBox="0 0 24 24" aria-hidden="true">${DKI[i]}</svg>`:ic(i);
 function dkTab(id,f){const i=nvTx(id)[1];return `<i class="dki">${dkIc(id,i,f)}${gtOff(id)?`<em class="dkl">${ic('lock')}</em>`:''}</i>`}
-const dkNm=id=>nvTx(id)[0]+(gtOff(id)?`, Level ${GTL[id]} olunca açılır`:'');
+/* the word below the drawing: one short word that says what the page is for */
+const NVT={home:'Dersler',oyunlar:'Pratik',ogren:'Öğren',kitaplar:'Kitaplık',ara:'Canlı',lig:'Lig',more:'Diğer',ozel:'Özel',dolap:'Dolap',seviye:'Seviye',yol:'Yol',yalis:'Alıştırma',yogren:'Konular',koc:'Koç',dnm:'Deneme',snv:'Sınavlar','ozel/w':'Kelime','ozel/c':'Cümle','ozel/s':'Konuş','ozel/y':'Yaz','ozel/amac':'Amacım'};
+const dkSh=id=>id==='pro'?'Pro':NVT[id]||nvTx(id)[0],dkLb=id=>`<small class="dkx">${dkSh(id)}</small>`;
+const dkNm=id=>dkSh(id)+(gtOff(id)?`, Level ${GTL[id]} olunca açılır`:'');
 /* A capsule that floats over the page. Behind the chosen page lies a coloured ground (dkz), over the row the same row once more in colour (dkc), of which only the chosen one is seen; the ground slides to the
    page that is chosen, or goes with the finger. The row is only built anew when other entries stand in it, otherwise the window could not slide */
 function renderDock(){const d=$('#dock');if(!d)return;const k=dkKey(),{fr,b,l}=nvNow(),on=dkNow(),h=document.documentElement.classList,mo=l.includes(on)&&!b.includes(on);DKF=k;
  h.toggle('hm',CUR==='home');h.toggle('hy',CUR==='yol'||CUR==='koc');if(CUR!=='koc')h.remove('kcy');h.toggle('axl',CUR==='oyunlar');h.toggle('prf',fr&&CUR==='pro');h.toggle('full',CUR==='seri'||CUR==='indir');dkMore(0);
  const pc=id=>id==='pro'&&fr?' dkp':'';
  if(DKT!==k||!d.firstChild){DKT=k;d.style.setProperty('--dn',b.length);
-  d.innerHTML=`<i class="dkz" aria-hidden="true"></i><span class="dkc" aria-hidden="true">${b.map(id=>`<span class="dkt${pc(id)}">${dkTab(id,1)}</span>`).join('')}</span>`+b.map(id=>{const x=`class="dkt${pc(id)}" data-n="${id}"`,t=dkTab(id);
+  d.innerHTML=`<i class="dkz" aria-hidden="true"></i><span class="dkc" aria-hidden="true">${b.map(id=>`<span class="dkt${pc(id)}">${dkTab(id,1)}${dkLb(id)}</span>`).join('')}</span>`+b.map(id=>{const x=`class="dkt${pc(id)}" data-n="${id}"`,t=dkTab(id)+dkLb(id);
    return id==='more'?`<button ${x} id="dkn" data-act="dkmore" aria-expanded="false" aria-controls="dkm" aria-label="${l.map(y=>nvTx(y)[0]).join(', ')}">${t}</button>`:id==='seviye'?`<button ${x} data-act="plcs" aria-label="${dkNm(id)}">${t}</button>`:`<a href="#${id}" ${x} aria-label="${dkNm(id)}">${t}</a>`}).join('')
    +(l.length?`<div class="dkm" id="dkm" hidden>${l.map(id=>{const[n,i,t]=nvTx(id),x=`<span class="ti ${t}">${ic(i)}</span><span>${n}</span>${gtOff(id)?`<small class="dkg">${ic('lock')}Level ${GTL[id]}</small>`:''}`;return id==='seviye'?`<button data-act="plcs">${x}</button>`:`<a href="#${id}" data-n="${id}">${x}</a>`}).join('')}</div>`:'');d.classList.add('nw')}
  for(const e of d.querySelectorAll('[data-n]')){const o=e.dataset.n==='more'?mo:e.dataset.n===on;e.classList.toggle('on',o);if(o&&e.dataset.n!=='more')e.setAttribute('aria-current','page');else e.removeAttribute('aria-current')}
@@ -4945,7 +4951,7 @@ function renderDock(){const d=$('#dock');if(!d)return;const k=dkKey(),{fr,b,l}=n
 /* where the window stands: a number of a button, also between two of them; -1 = the page that is open (none of them: the window is not there) */
 const dkTs=()=>[...$('#dock').children].filter(x=>x.classList.contains('dkt'));
 /* moved directly, without a variable that would make the whole bar be worked out again for every step of the finger */
-function dkPos(d,n,k){const z=d.firstChild,c=z&&z.nextSibling;if(!c)return;if(k>=0)z.style.transform=`translate3d(${(k*100).toFixed(2)}%,0,0)`;const a=dkTs();[...c.children].forEach((e,i)=>{const o=k<0?0:Math.max(0,1-Math.abs(k-i));e.style.opacity=o;const g=a[i]&&a[i].firstChild;if(g)g.style.opacity=1-o})}
+function dkPos(d,n,k){const z=d.firstChild,c=z&&z.nextSibling;if(!c)return;if(k>=0)z.style.transform=`translate3d(${(k*100).toFixed(2)}%,0,0)`;const a=dkTs();[...c.children].forEach((e,i)=>{const o=k<0?0:Math.max(0,1-Math.abs(k-i));e.style.opacity=o;if(a[i])for(const g of a[i].children)g.style.opacity=1-o})}
 function dkSet(k){const d=$('#dock'),a=dkTs(),o=a.findIndex(x=>x.classList.contains('on'));if(k<0)k=o;d.classList.toggle('no',k<0);dkPos(d,a.length,k);if(k<0)return;const t=a[Math.round(k)];d.classList.toggle('vp',!!t&&t.classList.contains('dkp'))}
 /* the finger goes along the bar: the window follows it, the page stays; the page under the finger opens when it leaves. Away from the bar nothing is opened */
 let DKD=null;
