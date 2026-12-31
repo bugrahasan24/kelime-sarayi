@@ -60,6 +60,7 @@
 - Tilo ses paketleri `a/tnNN.mp3`: yeni kayıtlar yeni pakete eklenir (tn25’ten sonrası), `a/anl.json` boş kayıtla 60’ın katına tamamlanır; eski paketler telefonlarda saklı olduğundan değiştirilmez.
 
 ## Durum
+- v174 · Koçta izinle Tilo’ya sor, sesli aramadaki Cloudflare Gemma modelini ve ortak kotayı kullanır.
 - v173 · YÖKDİL Fen, Sağlık ve Sosyal setlerinde 60 okuma metni ÖSYM uzunluğuna ve cümle yapısına yakın yeniden yazıldı; soru ve seçenekler aynı, 6 açıklamanın alıntısı güncellendi (`deneme.json`). Sırada YÖKDİL alan boşluk doldurma metinleri ve kelime düzeyi.
 - v172 · YÖKDİL Fen, Sağlık ve Sosyal setlerinde 90 “anlatımı bozan” sorusu ÖSYM uzunluğuna yakın yeniden yazıldı (`deneme.json`).
 - Yapıldı (önbellek v171; `main`deki `sw.js` `V` aynıysa yayındadır): boşluk sorularında Türkçe hep açık; bölüm menüsünde üç görsel (`img/mn-ders3`, `mn-yol3`, `mn-ozel3.webp`: tek Tilo çiziminden üretildi, kürk rengi eşitlendi, üçünde ayrı ifade); görev paneli ders sayılarını örter, Tilo ona göre durur. Tarayıcıda 320–430 px ve tablet, gündüz ve gece denendi; gerçek telefonda denenmedi. Eski `mn-ders`, `mn-kitap`, `mn-yol2`, `mn-ozel2`, `mn-kose` artık kullanılmıyor. Claude sayfası hâlâ v157.
