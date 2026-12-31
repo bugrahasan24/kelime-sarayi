@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`, Android kabuğu `playstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v170`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v171`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -60,6 +60,7 @@
 - Tilo ses paketleri `a/tnNN.mp3`: yeni kayıtlar yeni pakete eklenir (tn25’ten sonrası), `a/anl.json` boş kayıtla 60’ın katına tamamlanır; eski paketler telefonlarda saklı olduğundan değiştirilmez.
 
 ## Durum
+- Yapıldı (önbellek v171; `main`deki `sw.js` `V` aynıysa yayındadır): Pratik sekmesinde tekrar kartının altında “Oyun seviyesi” (`gmBar`, `S.ui.gsv`): Karışık ya da tek seviye. Bütün oyunlar (Dinleme, Konuşma ve görevden açılan oyun da) bunu kullanır, çevrim içi yarışlar kullanmaz. Yarışların üstünde “Çevrim içi” başlığı var. 320 ve 390 gündüz, 430 gece denendi. Pratik ve ders kartı için çizilen yeni tasarımlar beğenilmedi, görünüm aynı kalır.
 - Yapıldı (önbellek v170; `main`deki `sw.js` `V` aynıysa yayındadır): Sınav yolunda sekme adı Pratik; Tilo’nun ayakları ders baloncuklarının üstünde; kelime dersi “yaklaşık 3 dakika”; Konuşma’da gizleme kalktı ve bekleme kısaldı; dinleyici (`k1/ear8.js`) kısık sesi ve gürültülü odada konuşmanın bittiğini yakalar. Yapay mikrofonla (kayıtlı ses, kısık ve gürültülü) denendi; gerçek telefon mikrofonuyla denenmedi.
 - Yapıldı (önbellek v169; `main`deki `sw.js` `V` aynıysa yayındadır): Google Play sürümü (`playstore/`, adımlar `playstore/REHBER.md`), şikâyet ve ad gizleme, hesap silme sayfası, mağaza metinleri; gizlilik metni değiştiği için onay yeniden istenir (`IZV` 8). Yeni metinler kullanıcı onayı görmedi. Tarayıcıda 320 gündüz ve 430 gece denendi; Android paketi GitHub'da derlenip benzetilmiş telefonda açılır; gerçek telefonda, gerçek satın almayla denenmedi. Bekleyen: `firestore.rules` yeniden yayımlanmalı (Sahip ayarları), yoksa şikâyet gönderilmez.
 - Yapıldı (önbellek v168; `main`deki `sw.js` `V` aynıysa yayındadır): konuşma bölümünün beş maddesi (yukarıdaki dört kural ve internetsiz Tilo’nun yanlış düzeltmeleri: “since five years”, eksik “a / an”, “my boss want”, iş görüşmesi isteği). 30 konu, 20 senaryo ve bunların Tilo sesiyle kayıtları eklendi. Gizlilik metinlerinde artık seçilen ya da yazılan konu da geçer. Tarayıcıda 320–430 px, gündüz ve gece, Pro ve ücretsiz denendi; gerçek mikrofon, gerçek telefon ve internetli Tilo ile görevli konuşma denenmedi.

@@ -2634,6 +2634,7 @@ html.axl main{padding-bottom:calc(var(--dks) + 12px)}
 @media(max-height:700px){.axp9{height:238px}.tkk9{padding:9px 14px}.tkk9 b.en{font-size:calc(32px*var(--cfz,1)*var(--fz,1))}.tkk9 .kr9.kc{max-height:90px}.tkb9{margin-top:3px}}
 @media(max-width:350px){.axg9{gap:9px}.axg9 b{font-size:calc(14.5px*var(--fz,1))}.axg9 small{font-size:calc(11.5px*var(--fz,1))}.axg9 span:not(.vgp):not(.prt){padding:4px 9px 9px}}
 @media(prefers-reduced-motion:reduce){.axg9 .gki{animation:none}}
+.gsv9 h2,.axo9{margin:4px 2px 8px;font-size:calc(19px*var(--fz,1));font-weight:900;line-height:1.25}.axo9{margin:10px 2px 0}.gsv9 .seg{grid-auto-columns:minmax(0,1fr);grid-template-columns:minmax(0,1.9fr);gap:2px}.gsv9 .seg button{position:relative;height:44px;padding:0;white-space:nowrap}.gsv9 .seg .i{position:absolute;left:50%;bottom:3px;width:10px;height:10px;margin-left:-5px}@media(max-width:350px){.gsv9 .seg button{font-size:calc(13.5px*var(--fz,1))}}
 .onc+.onq{margin-top:12px}.gqs{flex:none;width:112px;margin:0}
 .gday.ynb9 .vgp img,.gday.ynb9 .vgp svg{height:150px;width:auto}
 /* the talk after a call: a tap shows the Turkish of a line; green = said well */
@@ -4306,7 +4307,7 @@ function baseSet(k,u){BASE[k]=u;/* nothing newer than what lies on this phone */
 /* the picture has its own record, so that ordinary progress never carries it along */
 function bucketData(st,k){if(k==='pic')return{upd:st.upd.pic||0,img:st.prof.img||''};if(k==='m'){const{w,upd,...m}=st,{img,...pr}=st.prof;m.prof=pr;return{upd:st.upd.m,m:JSON.stringify(m)}}const b=+k.slice(1),out=[];for(const[i,v]of Object.entries(st.w))if(bkt(i)===b)out.push(i+':'+v.join(','));return{upd:st.upd[k],s:out.join(';')}}
 /* which tab is open and whether the offer was shown belong to this device and not to the account */
-const UIK=['lg','lt','lh','lts','lj','ot','pk','dk','pcat','plv','dst','dlv','glv','gsel','bl','pop','pn','snt','snf','md'];
+const UIK=['lg','lt','lh','lts','lj','ot','pk','dk','pcat','plv','dst','dlv','glv','gsv','gsel','bl','pop','pn','snt','snf','md'];
 function uiKeep(st,u){st.ui={...(st.ui||{})};for(const k of UIK)if(u&&u[k]!==undefined)st.ui[k]=u[k]}
 const recWords=d=>{const o={};for(const p of String(d.s||'').split(';')){if(!p)continue;const[i,v]=p.split(':');o[i]=v.split(',').map(Number)}return o};
 function applyBucket(st,k,d){if(k==='pic'){st.prof.img=picOk(d.img);st.upd.pic=d.upd||0;return}if(k==='m'){try{const m=JSON.parse(d.m||'{}');/* a record from before v51 only knows the level that was open last */if(m.ui&&!m.ui.ll)m.ui.ll=m.ui.lg||'';const set={...st.set,...(m.set||{})},img=st.prof.img,u0=st===S?S.ui:null;/* the owner mark goes with the switches it set */if(!(m.set||{}).oa)delete set.oa;if(m.ox==null)delete st.ox;/* the free week begins only once */m.trl=trMin(st.trl,m.trl);Object.assign(st,m);if(u0)uiKeep(st,u0);st.set=set;st.prof={...st.prof,img};if(!m.pt){st.pt=0;toPt(st)}toLx(st,m.fv);if(!m.ov){st.ov=0;st.fw={}}if(!m.pv){st.pv=0;st.fp={}}}catch(e){}st.upd.m=d.upd||0;return}
@@ -7478,8 +7479,9 @@ function rGames(){if(gtOff('oyunlar'))return gtPage('oyunlar');const n=axN(),y=a
  setTimeout(tkFit);
  return `<div class="ax9"><div class="gmh"><h1 class="h1">Alıştırmalar</h1>${n||y?`<button class="btn pri sm" data-act="axre">${ic('repeat')}Tekrar et</button>`:''}</div>
  <div class="axp9">${need('tekrar')?axPro('tekrar'):n?tkStrip():y?ynBan():axNo('Tekrar listen boş','Kelime kartlarında “Tekrar edeceğim” dediklerin burada birikir')}</div>
+ ${gmBar()}
  <div class="axg9">${l.map(g=>{const k=need('g:'+g.id);return `<button class="kb-${g.id}${k?' lk':''}" data-act="game" data-g="${g.id}"${k?` aria-label="${esc(g.n)} (Pro)"`:''}>${gPrev(g.id,1)}<span><b>${g.n}</b><small>${AXG[g.id]}</small></span>${k?proTag():''}</button>`}).join('')}</div>
- ${onOn()?`<div class="axg9">${DUO.map(([h,i,t,d])=>{const k=need(h);return `<button class="kb-${h}${k?' lk':''}" data-act="duo" data-h="${h}"${k?` aria-label="${t} (Pro)"`:''}>${gPrev(h,1)}<span><b>${t}</b><small>${d}</small></span>${k?proTag():''}</button>`}).join('')}</div>`:''}</div>`}
+ ${onOn()?`<h2 class="axo9">Çevrim içi</h2><div class="axg9">${DUO.map(([h,i,t,d])=>{const k=need(h);return `<button class="kb-${h}${k?' lk':''}" data-act="duo" data-h="${h}"${k?` aria-label="${t} (Pro)"`:''}>${gPrev(h,1)}<span><b>${t}</b><small>${d}</small></span>${k?proTag():''}</button>`}).join('')}</div>`:''}</div>`}
 /* "Tekrar et": the cards, or the questions answered wrong; with both the learner says which */
 function axRe(){const n=axN(),y=axY(),a=(k,i,c,t,d)=>`<button class="gsx" data-act="${k}"><span class="ti ${c}">${ic(i)}</span><span class="grow"><b>${t}</b><small>${d}</small></span>${ic('next')}</button>`;
  if(n&&y){sfx('tap');SH=null;return sheet(`${shX()}<h2 class="lsh gsh">Ne tekrar edelim?</h2>${a('review" data-src="A','cards','t-co','Tekrar edeceklerim',`${fmt(n)} kart`)}${a('yn','x','t-lav','Yanlışlarım',`${fmt(y)} soru`)}`)}
@@ -7997,10 +7999,13 @@ const phPool=(src,dy)=>dy?PH.p.map((p,k)=>k).filter(k=>PHD.has(k)&&(src==='mix'?
 const GSE9={};
 function gQue(k,a){const s=GSE9[k]||(GSE9[k]=new Set()),n=a.filter(i=>!s.has(i));if(!n.length){s.clear();return shuffle([...a])}return[...shuffle(n),...shuffle(a.filter(i=>s.has(i)))]}
 const gUse=i=>{G.used.add(i);if(GSE9[G.qk])GSE9[G.qk].add(i);return i},gUseP=k=>{G.up.add(k);if(GSE9[G.qk+'p'])GSE9[G.qk+'p'].add(k);return k};
-/* ---------- the words of the games come from all levels that are open ---------- */
-const gmSrc=()=>'mix';
+/* ---------- the words of the games: from all levels that are open, or from the one chosen under the cards of the review (S.ui.gsv) ---------- */
+const gmSrc=()=>gmLvs().includes(S.ui.gsv)?S.ui.gsv:'mix';
+const gmBar=()=>{const v=gmSrc();return `<div class="gsv9"><h2>Oyun seviyesi</h2><div class="seg" role="group" aria-label="Oyun seviyesi">${['mix',...L6].map(l=>{const o=l==='mix'||lvUnlocked(l);return `<button data-act="${o?'gmsv':'gmlk'}" data-l="${l}" aria-pressed="${l===v}" aria-label="${l==='mix'?'Karışık':l+' '+LVN[l]}${o?'':proLv(l)?' (Pro)':' (kilitli)'}">${l==='mix'?'Karışık':l}${o?'':ic('lock')}</button>`}).join('')}</div></div>`};
+/* the page is not drawn anew: the cards above stay where they are */
+function gmSet(l){S.ui.gsv=l==='mix'?'':l;touch();save();sfx('tap');for(const b of $$('.gsv9 .seg button'))b.setAttribute('aria-pressed',b.dataset.l===l)}
 /* into a game through the door of its level; what is closed only opens its window */
-function gameGo(id,dy){const g=GAMES.find(x=>x.id===id);if(!g)return;if(g.hm){const s=gmSrc();return prac(id,s==='mix'?'':s)}if(dy||need('g:'+id)||gSen(g)&&!gmLvO(id).length||!needOK(g))return startGame(id,dy);const s=gmSrc();if(s!=='mix'&&!gmLvO(id).includes(s))return startGame(id);prDoor(()=>startGame(id),s)}
+function gameGo(id,dy){const g=GAMES.find(x=>x.id===id);if(!g)return;if(g.hm){const s=gmSrc();return prac(id,s==='mix'?'':s)}if(dy||need('g:'+id)||gSen(g)&&!gmLvO(id).length||!needOK(g))return startGame(id,dy);const s=gmSrc();if(s!=='mix'&&!gmLvO(id).includes(s))return need('cumle',s)?proSheet('cumle'):toast(chTx('cumle',s));prDoor(()=>startGame(id),s)}
 
 /* ---------- Diyaloglar: a chat with Tilo ----------
    Tilo speaks on the left, the learner reads the answer in the bubble on the right, Tilo goes on. The same page serves the scenarios (a round of its own) and the dialogs
@@ -11944,7 +11949,7 @@ const ACT={
  gtopic:b=>{const g=GR.find(x=>x.id===b.dataset.id);if(g){if(need('gramer',g.lv))return proSheet('gramer');if(!lvUnlocked(g.lv))return lockSheet(g.lv);if(!chOk('gramer',g.lv)){sfx('tap');return toast(chTx('gramer',g.lv))}}S.ui.ot='gramer';S.ui.gsel=b.dataset.id;GQ=null;touch();save();go('ogren')},achx:b=>achSheet(b.dataset.id),wear:b=>wear(b.dataset.v),back:()=>goUp(),
  obav:b=>{const v=+b.dataset.v;OB.av=OB.av===v?-1:v;OB.img='';sfx('tap');rerender()},obnext:()=>obNext(),obback:()=>obBack(),obvar:()=>{OB.hv=1;OB.go='';obStep(izOk()?4:3)},obsec:b=>{OB.go=b.dataset.v;obNext()},obgir:b=>obGo(b.dataset.v),izn:b=>izTog(b),yasal:b=>yasal(b.dataset.k),yaskapa:()=>yasClose(),sybir:()=>syPick(1),syyeni:()=>syPick(2),
  quit:()=>askQuit(),quitno:()=>closeSheet(),quityes:()=>quitLose(),bkto:()=>{stopSpeak();G=null;go(backTo())},quitg:()=>askQuit(),swl:()=>swipe(-1),swr:()=>swipe(1),
- review:b=>{const s=b.dataset.src;if(!s)return startReview();closeSheet();prDoor(()=>startReview(s),s.slice(1))},prac:b=>prac(b.dataset.g),rvgo:b=>{const l=b.dataset.l;G=null;prDoor(()=>startReview('L'+l),l)},tktr:b=>b.classList.toggle('on'),tkok:b=>tkOk(b),gmlk:b=>{const l=b.dataset.l;proLv(l)?proSheet(l):lockSheet(l)},ghome:()=>{stopTimers();stopSpeak();G=null;go('home')},trsh:b=>{const q=G&&G.q;if(q)q.trs=1;const e=b.closest('.trs9');if(e)e.classList.add('on')},game:b=>gameGo(b.dataset.g,!!b.dataset.dy),replay:()=>{const g=G;if(!g)return;stopTimers();/* the result stays when nothing can be started */g.g.hm?prDoor(()=>startPc(g.rid,g.src),g.src):startGame(g.rid,g.dy,g.src)},missadd:()=>missAdd(),
+ review:b=>{const s=b.dataset.src;if(!s)return startReview();closeSheet();prDoor(()=>startReview(s),s.slice(1))},prac:b=>prac(b.dataset.g),rvgo:b=>{const l=b.dataset.l;G=null;prDoor(()=>startReview('L'+l),l)},tktr:b=>b.classList.toggle('on'),tkok:b=>tkOk(b),gmsv:b=>gmSet(b.dataset.l),gmlk:b=>{const l=b.dataset.l;proLv(l)?proSheet(l):lockSheet(l)},ghome:()=>{stopTimers();stopSpeak();G=null;go('home')},trsh:b=>{const q=G&&G.q;if(q)q.trs=1;const e=b.closest('.trs9');if(e)e.classList.add('on')},game:b=>gameGo(b.dataset.g,!!b.dataset.dy),replay:()=>{const g=G;if(!g)return;stopTimers();/* the result stays when nothing can be started */g.g.hm?prDoor(()=>startPc(g.rid,g.src),g.src):startGame(g.rid,g.dy,g.src)},missadd:()=>missAdd(),
  ans:b=>answerMC(+b.dataset.j),nextq:()=>nextQ(),spell:()=>checkSpell(),hint:b=>{const q=G&&G.q;if(!q||q.done)return;const s0=$('#spell'),fo=s0&&document.activeElement===s0;q.typed=(s0||{}).value||'';q.hint|=+b.dataset.h;rerender();if(fo){const s=$('#spell');if(s){s.focus();try{s.setSelectionRange(s.value.length,s.value.length)}catch(e){}}}},
  why:()=>whySheet(),pr:b=>prTap(b.dataset.s,+b.dataset.k),yn:()=>startYn(),
  lt:b=>anaPick(+b.dataset.k),unlt:b=>anaUndo(+b.dataset.k),anaclr:()=>anaClear(),
