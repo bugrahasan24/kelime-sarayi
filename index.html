@@ -676,7 +676,7 @@ html.imm main{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:c
 .gol9{display:none}:root[data-vk] .gol9{display:block}
 /* on the pictures each level keeps its hue, a little fresher */
 :root[data-vk] .hero9[data-l=A1]{--hc:#2f9a67;--ht:#237a50}:root[data-vk] .hero9[data-l=A2]{--hc:#3a8fd6;--ht:#2468a5}:root[data-vk] .hero9[data-l=B1]{--hc:#eeb02e;--ht:#8a5a00}:root[data-vk] .hero9[data-l=B2]{--hc:#e5673f;--ht:#b5431f}:root[data-vk] .hero9[data-l=C1]{--hc:#7d66dc;--ht:#5b44b8}:root[data-vk] .hero9[data-l=C2]{--hc:#d64f93;--ht:#ab2f6c}
-:root[data-vk] .hero9 .ltsw button[aria-pressed=true],:root[data-vk] .hero9 .play:not(.pb9),:root[data-vk] .vs9 .c.c,:root[data-vk] .vs9 .d.d,:root[data-vk] .hero9 .lvsh text{color:var(--ht)!important;fill:var(--ht)!important}:root[data-vk] .hero9[data-l=B1] .vs9 .t::after{border-color:#7a4a00}:root[data-vk] .hero9[data-l=B1] :is(.vs9 .t:not(.c),.vs9 .n,.play .pi){color:#402b00!important}
+:root[data-vk] .hero9 .play:not(.pb9),:root[data-vk] .vs9 .c.c,:root[data-vk] .vs9 .d.d,:root[data-vk] .hero9 .lvsh text{color:var(--ht)!important;fill:var(--ht)!important}:root[data-vk] .hero9[data-l=B1] .vs9 .t::after{border-color:#7a4a00}:root[data-vk] .hero9[data-l=B1] :is(.vs9 .t:not(.c),.vs9 .n,.play .pi){color:#402b00!important}
 .yer9{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px;background:rgb(20 14 24/.5)}
 .yer9>div{width:min(100%,340px);padding:24px 20px 14px;border-radius:26px;background:var(--card);text-align:center;box-shadow:0 24px 50px -18px rgb(0 0 0/.55)}.yer9 h2{margin:0 0 6px;font-size:calc(22px*var(--fz,1))}.yer9 p{margin:0 0 16px}.yer9 .ink{width:100%;padding:13px;margin-top:4px;font-weight:800;color:var(--mut)}
 :root[data-vk] .hero9 :is(.htx,.hh,.hcr,.meta){text-shadow:0 1px 5px rgb(8 14 34/.55)}:root[data-vk] .hero9 .crest{text-shadow:none}
@@ -684,10 +684,10 @@ html.imm main{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:c
 .hero9 .hcr .crest{width:56px;height:56px;filter:drop-shadow(0 3px 6px rgb(0 0 0/.25))}
 .hero9 .hlv{display:block;font-size:calc(19px*var(--fz,1));font-weight:900;line-height:1.15}
 .hero9 .hh small{display:block;font-size:calc(13px*var(--fz,1));font-weight:800;opacity:.9}
-.hero9 .ltsw{display:flex;gap:6px;margin:14px 0 8px;flex-wrap:wrap}
-.hero9 .ltsw button{height:36px;padding:0 12px;border-radius:999px;background:rgb(255 255 255/.2);color:#fff;font-weight:900;font-size:calc(14px*var(--fz,1));display:inline-flex;align-items:center;gap:6px}
-.hero9 .ltsw button .i{width:17px;height:17px}
-.hero9 .ltsw button[aria-pressed=true]{background:#fff;color:var(--hc);box-shadow:0 3px 0 rgb(0 0 0/.12)}
+
+
+
+
 .hero9 .htx{min-height:130px;padding-right:120px}
 /* the shared frame of the clothes leaves room for hats above and wings at the sides: 147px shows Tilo as big as 128px did before */
 .hero9 .htilo{position:absolute;right:-29px;top:-22px;width:183px;height:196px;object-fit:contain;pointer-events:none}.hero9 .htilo{animation:tbob 3.4s ease-in-out infinite;will-change:transform}
@@ -848,7 +848,7 @@ html.imm main{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:c
 .rdpl.on{background:var(--ink);color:var(--bg)}
 .rd .txt p{transition:background .3s,box-shadow .3s;border-radius:12px}
 .rd .txt p.rdon{background:color-mix(in srgb,var(--co) 13%,transparent);box-shadow:0 0 0 7px color-mix(in srgb,var(--co) 13%,transparent)}
-@media (max-width:360px){.hero9 .htx{min-height:118px;padding-right:100px}.hero9 .htilo{width:155px;height:166px;top:-18px;right:-27px}.hero9 .htb{width:100px;height:142px}.hero9 .ltsw button{padding:0 10px;font-size:calc(13px*var(--fz,1))}}
+@media (max-width:360px){.hero9 .htx{min-height:118px;padding-right:100px}.hero9 .htilo{width:155px;height:166px;top:-18px;right:-27px}.hero9 .htb{width:100px;height:142px}}
 @media (prefers-reduced-motion:reduce){.hero9 .htilo{animation:none}}
 #shBody .mas.big{width:132px;height:132px;margin:0 auto 4px;display:block;position:static}
 .msgs>*{scroll-margin-bottom:100px}
@@ -1383,7 +1383,7 @@ html.imm:not(.rot) #scr{overflow-x:clip}
 /* a message waits below Tilo's bubble */
 html.imm.tson .toasts{top:calc(160px + env(safe-area-inset-top))}
 html.onres.tson .toasts{top:calc(92px + env(safe-area-inset-top))}
-@media (max-width:340px){.hero9 .ltsw{gap:4px;flex-wrap:nowrap}.hero9 .ltsw button{padding:0 8px;font-size:calc(12.5px*var(--fz,1));gap:4px}.hero9 .ltsw button .i{width:14px;height:14px}}@media (max-width:360px){.dkt span{font-size:calc(10.5px*var(--fz,1));letter-spacing:-.2px}}
+@media (max-width:340px){}@media (max-width:360px){.dkt span{font-size:calc(10.5px*var(--fz,1));letter-spacing:-.2px}}
 /* narrow phones: long words and settings rows stay inside the page */
 .rows,.rw{grid-template-columns:minmax(0,1fr)}.wr{min-width:0;max-width:100%}
 @media (max-width:350px){.sr2:has(.opts2),.sr2:has(.rng){flex-wrap:wrap}.sr2 .opts2{margin-left:auto}.sr2:has(.opts2) .tx,.sr2:has(.rng) .tx{flex:1 1 60%}.sr2 .rng{flex:1 1 100%;width:100%}}
@@ -1431,7 +1431,7 @@ html.onres.tson .toasts{top:calc(92px + env(safe-area-inset-top))}
 .hlf .ti{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none}
 .hlf small{display:block;font-size:calc(12.5px*var(--fz,1));font-weight:700;color:var(--mut);line-height:1.3}.hlf b{display:block;font-size:calc(16px*var(--fz,1));font-weight:900;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hlf .hgo{display:inline-flex;align-items:center;gap:6px;flex:none;height:38px;padding:0 13px;border-radius:13px;background:var(--co);color:#fff;font-weight:900;font-size:calc(14px*var(--fz,1))}.hlf .hgo .i{width:15px;height:15px}
-.hero9 .ltsw button.lk .i{width:14px;height:14px}
+
 .prbn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:22px;padding:12px 14px 12px 8px;border-radius:22px;color:#fff;background:linear-gradient(115deg,#6d5bea,#8b6cf0 55%,#c06fd0);box-shadow:0 14px 28px -18px rgb(80 60 190/.9)}
 .prbn img{width:66px;height:66px;object-fit:contain;flex:none;margin:-4px 0}.prbn b{display:block;font-size:calc(18px*var(--fz,1));font-weight:900;line-height:1.2}.prbn small{display:block;font-size:calc(13px*var(--fz,1));font-weight:700;line-height:1.35;opacity:.94;margin-top:2px}
 .prgo{display:inline-flex;align-items:center;gap:3px;flex:none;height:36px;padding:0 9px 0 13px;border-radius:12px;background:#fff;color:#5b48d8;font-weight:900;font-size:calc(14px*var(--fz,1))}.prgo .i{width:15px;height:15px;stroke-width:2.6}
@@ -1819,9 +1819,9 @@ html.ios .yah{padding-top:calc(24px + env(safe-area-inset-top))}
 .pr9{align-self:flex-start;flex:none;padding:5px 10px 4px;border-radius:9px;background:linear-gradient(100deg,#e24fb0,#8b3df0);color:#fff;font-size:calc(12.500px*var(--fz,1));font-weight:900;letter-spacing:.8px;line-height:1;box-shadow:inset 0 1px 0 rgb(255 255 255/.45),0 2px 6px rgb(60 20 120/.32)}
 .hero9[data-l=C2] .pr9{background:linear-gradient(100deg,#fff,#ecd6ff);color:#6a1fd0}
 /* v47: the buttons of the lesson card are raised, the same with and without Pro */
-.hero9 .ltsw{margin-bottom:11px}.hero9 .ltsw button{height:38px;border-radius:14px;background:rgb(255 255 255/.24);box-shadow:inset 0 1px 0 rgb(255 255 255/.28),0 3px 0 rgb(0 0 0/.2);transition:transform .08s,box-shadow .08s}
-.hero9 .ltsw button[aria-pressed=true]{background:#fff;color:var(--hc);box-shadow:0 3px 0 rgb(0 0 0/.24)}
-.hero9 .ltsw button:active{transform:translateY(2px);box-shadow:0 1px 0 rgb(0 0 0/.2)}
+
+
+
 .hero9 .play{height:58px;box-shadow:0 5px 0 rgb(0 0 0/.24),0 12px 16px -10px rgb(0 0 0/.4)}
 .hero9 .play:active{transform:translateY(3px);box-shadow:0 2px 0 rgb(0 0 0/.24)}
 /* the levels that belong to Pro: a thin violet frame and the word on its corner */
@@ -1877,7 +1877,7 @@ html.ios .yah{padding-top:calc(24px + env(safe-area-inset-top))}
 .prmo9{padding:10px 2px 3px;text-align:center;font-weight:900;font-size:calc(15px*var(--fz,1));color:var(--lav)}
 .pp9l li.mo9{grid-column:1/-1;justify-self:center;font-weight:900;color:var(--lav)}
 /* a level that is still closed: its three tabs stay readable, but nothing happens on a tap */
-.hero9 .ltsw button:disabled{opacity:1;color:rgb(255 255 255/.92);background:rgb(0 0 0/.2);box-shadow:none;transform:none}
+
 @media(max-height:640px){.pp9h .pra{height:calc(var(--ah)*.135)}.pp9k{top:10px;left:10px}}
 /* a Pro level: the raised purple button */
 .hero9 .play.pb9{color:#fff;background:linear-gradient(180deg,#ab8cff,#7c4df0 52%,#6a3be2);box-shadow:inset 0 2px 0 rgb(255 255 255/.42),inset 0 -3px 5px rgb(60 20 150/.35),0 5px 0 #4622a8,0 14px 18px -10px rgb(20 0 70/.6);text-shadow:0 1px 1px rgb(50 15 130/.45)}
@@ -1891,8 +1891,8 @@ html.ios .yah{padding-top:calc(24px + env(safe-area-inset-top))}
 @keyframes hb9{0%,9%,100%{transform:none}2%{transform:scale(1.08)}4%{transform:scale(1.01)}6%{transform:scale(1.045)}}
 @media(prefers-reduced-motion:reduce){.tp.hp .hrt{animation:none}}
 /* a kind of lesson that is finished on this level */
-.hero9 .ltsw button.dn{background:rgb(255 255 255/.16);color:rgb(255 255 255/.94);box-shadow:none}.hero9 .ltsw button.dn .i{stroke-width:3}
-.hero9 .ltsw button.dn[aria-pressed=true]{background:rgb(255 255 255/.86);color:var(--hc);box-shadow:none}
+
+
 /* word card: where it stands in the list, the one before and after */
 .wcs{will-change:transform;touch-action:pan-y}
 .sh.wcf{height:calc(var(--ah) - env(safe-area-inset-top) - 8px);max-height:none;overflow:hidden;display:flex;flex-direction:column;padding-bottom:calc(14px + env(safe-area-inset-bottom))}.wcf .sh-x{position:absolute;right:18px;top:calc(env(safe-area-inset-top) + 24px);z-index:2;margin:0}.wcf .wc .hd{min-height:36px;padding-right:48px}.wcf #shBody{flex:1;min-height:0;display:flex;flex-direction:column}.wcf .wcs{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding:0 3px;margin:0 -3px}.wcf .wcs>*{flex:none}.wcf .wcs>.lbar{margin-top:auto;padding:12px 0 6px}.wcf .wc .sec{padding:calc(14px*var(--cfz,1))}.wcf .wc .xt{margin-bottom:calc(10px*var(--cfz,1));padding-right:46px}.wcf .xe .ib{margin-bottom:-24px}.wcf .sec>.xt:last-child{margin-bottom:0;min-height:18px}
@@ -2346,8 +2346,8 @@ button.lbr{width:100%;border:0;font:inherit;font-weight:800;color:inherit;text-a
 .ozg{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin-top:14px;border-radius:17px;background:#fff;color:var(--z2);font-size:calc(16.5px*var(--fz,1));font-weight:900;box-shadow:0 3px 0 rgb(0 0 0/.18)}.ozg.pb9{color:#fff;background:linear-gradient(180deg,#ab8cff,#7c4df0 52%,#6a3be2);box-shadow:inset 0 2px 0 rgb(255 255 255/.42),0 0 0 2px rgb(255 255 255/.35),0 4px 0 2px #4622a8}.ozg .i{width:20px;height:20px}
 .ozw{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ozw>div{padding:13px 12px;border-radius:18px;background:var(--card);box-shadow:var(--sh1)}.ozw .ti{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;margin-bottom:8px}.ozw b{display:block;font-size:calc(15.5px*var(--fz,1));font-weight:900}.ozw small{display:block;font-size:calc(12.5px*var(--fz,1));font-weight:700;line-height:1.3;color:var(--mut);margin-top:2px}
 /* short screens (small phones, a browser with its bars): "Derse başla" is in sight without scrolling */
-@media(max-height:660px){.lvrow{margin-top:0}.pgv[data-p=lv]{margin-top:9px}.hero9{padding-top:11px;padding-bottom:13px}.hero9 .hcr .crest{width:46px;height:46px}.hero9 .ltsw{margin:10px 0 7px}.hero9 .htx{min-height:112px}.hero9 .htilo{width:158px;height:169px;top:-16px;right:-26px}.hero9 .htb{width:106px;height:146px}.hero9 button.meta{margin-top:0}}
-@media(max-height:600px){.hero9 .hcr .crest{width:38px;height:38px}.hero9 .hlv{font-size:calc(17px*var(--fz,1))}.hero9 .hh small{font-size:calc(12px*var(--fz,1))}.hero9 .ltsw{margin:8px 0 5px}.hero9 .ltsw button{height:34px}.hero9 .htx{min-height:86px}.hero9 .htilo{width:138px;height:147px;top:-14px;right:-23px}.hero9 .htb{width:92px;height:126px}.hero9 h2{font-size:calc(20px*var(--fz,1))}.hero9 .sub{font-size:calc(13px*var(--fz,1));margin-top:1px}.hero9 .lbl{margin-top:2px}.hero9 button.meta{min-height:24px}.hero9 .play{height:50px}.hero9 .nav{height:50px}}
+@media(max-height:660px){.lvrow{margin-top:0}.pgv[data-p=lv]{margin-top:9px}.hero9{padding-top:11px;padding-bottom:13px}.hero9 .hcr .crest{width:46px;height:46px}.hero9 .htx{min-height:112px}.hero9 .htilo{width:158px;height:169px;top:-16px;right:-26px}.hero9 .htb{width:106px;height:146px}.hero9 button.meta{margin-top:0}}
+@media(max-height:600px){.hero9 .hcr .crest{width:38px;height:38px}.hero9 .hlv{font-size:calc(17px*var(--fz,1))}.hero9 .hh small{font-size:calc(12px*var(--fz,1))}.hero9 .htx{min-height:86px}.hero9 .htilo{width:138px;height:147px;top:-14px;right:-23px}.hero9 .htb{width:92px;height:126px}.hero9 h2{font-size:calc(20px*var(--fz,1))}.hero9 .sub{font-size:calc(13px*var(--fz,1));margin-top:1px}.hero9 .lbl{margin-top:2px}.hero9 button.meta{min-height:24px}.hero9 .play{height:50px}.hero9 .nav{height:50px}}
 @media(max-height:580px){.vs9{height:46px;margin:4px 0 10px}.vs9 button{width:34px;height:34px}.vs9 .c{width:43px;height:43px;font-size:calc(19px*var(--fz,1))}}
 
 .lvn9{font-size:calc(13px*var(--fz,1));margin:9px 4px 0;text-align:center}
@@ -2555,7 +2555,7 @@ html:has(.arV),html:has(.arV) body{overflow:hidden;overscroll-behavior:none}.arV
 .hm.cvd main{padding-top:20px}.cvd main{padding-top:26px}.hm.cvd .pgs>.hero9{--fh:calc(100dvh - var(--tb) - env(safe-area-inset-top) - var(--dks) - 47px)}
 
 /* ---------- v103 ---------- */
-.hero9 .ltsw button.no{background:rgb(255 255 255/.12);color:rgb(255 255 255/.62)}.hero9 .ltsw button.no .i{opacity:.7}
+
 .pgs>.hero9 .gol9{position:absolute;z-index:0;bottom:-32px;right:-28px;height:min(94%,216px,calc(54*var(--vw)));aspect-ratio:1;background:radial-gradient(closest-side,rgb(20 12 20/.5),rgb(20 12 20/.26) 58%,transparent) 47% 101%/50% 11% no-repeat;pointer-events:none}.pgs>.hero9 .gol9:has(+[src*="-dragon"]){right:-14px}
 @media(max-height:600px){.pgs>.hero9 .gol9{bottom:-24px}}
 .ort9{grid-template-columns:repeat(4,1fr)!important}.ort9 button{font-size:calc(12px*var(--fz,1));line-height:1.2;align-content:start}.ort9 .pv{overflow:hidden;padding:0!important;aspect-ratio:5/6;height:auto!important;width:100%}.ort9 .pv img{width:100%;height:100%;object-fit:cover;display:block}
@@ -2632,7 +2632,7 @@ html.axl main{padding-bottom:calc(var(--dks) + 12px)}
 /* ================= v107 ================= */
 .top-in .brd9 .bt9{top:2px;width:30px;height:19.500px;margin-left:-15px}.top-in .brd9 .bt9 img{width:30px}.top-in .brd9 .bt9 .lid{width:30px}.top-in .brd9>svg{top:19.500px}
 .top-in>.tp.fl{right:calc(var(--e) + 53px)}@media(max-width:380px){.top-in>.tp.fl{right:calc(var(--e) + 49px)}}@media(max-width:350px){.top-in>.tp.fl{right:calc(var(--e) + 43px)}}
-.hero9 [data-act=lesj],.hero9 [data-act=lspick],.hero9 [data-act=ltsw]{touch-action:manipulation}
+.hero9 [data-act=lesj],.hero9 [data-act=lspick],.hero9 [data-act=ltsw],.hero9 [data-act=ltm]{touch-action:manipulation}
 /* the door of a lesson */
 .ptl.oq{pointer-events:none}
 .ptl.op{animation:pthl .36s cubic-bezier(.3,.2,.6,.8) forwards}.ptl.op .pt1 img{animation-duration:.3s}
@@ -2687,6 +2687,30 @@ html.axl main{padding-bottom:calc(var(--dks) + 12px)}
 .pmc{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#3b8577;color:#fff;opacity:0;transform:scale(.4);transition:opacity .2s,transform .25s cubic-bezier(.3,1.5,.5,1)}.pmc .i{width:15px;height:15px}.sr2.ok .pmc{opacity:1;transform:none}.pmn{text-align:center;font-size:calc(13.5px*var(--fz,1));margin:12px 0 0}.pmb{width:100%;max-width:470px;margin:14px auto 0}
 @media(max-height:640px){.pm9 .onh .mas{width:92px;height:92px}.pm9 .onh h1{font-size:calc(22px*var(--fz,1))}.pm9 .onh{margin-bottom:10px}}
 /* every full screen carries its own ground up to the upper edge, in one layer */.flx{--ust:var(--g0);box-shadow:0 0 0 160px var(--ust)}.flx.nw{--ust:var(--g1);background:var(--g1)}.flx::before{background:radial-gradient(circle calc(var(--ah)*.28) at 50% 36%,var(--l0),transparent),var(--g0);opacity:1}
+/* ---------- the head of the lesson card: the name of the level beside its badge, opposite it the kind of lesson (.lt9: the open one, a tap lets the other two down below it).
+   A tap on a number of a lesson turns the row of numbers into a box that tells what is in it (.bx9) ---------- */
+.hero9 .hh{z-index:6;gap:8px}.hero9 .hhb{gap:9px}.hero9 .hcr .crest{width:58px;height:58px}
+.hero9 .hlv{font-size:calc(24px*var(--fz,1));line-height:1.08;letter-spacing:-.4px}.hero9 .hh small{font-size:calc(13.5px*var(--fz,1));line-height:1.2;margin-top:3px;opacity:.95}
+.pgs>.hero9 .htx{margin-top:18px}
+.lt9{position:relative;flex:none;text-shadow:none}.lt9 button{display:flex;align-items:center;gap:7px;height:44px;padding:0 12px;border-radius:16px;white-space:nowrap;font-weight:900;font-size:calc(15px*var(--fz,1));color:var(--ht,var(--hc))}
+.lt9 .i{width:18px;height:18px;flex:none}.lt9 .ch{display:flex;transition:transform .2s}.lt9 .ch .i{width:15px;height:15px}.lt9.o .ch{transform:rotate(180deg)}
+.lt9:not(.o)>button{color:#fff;background:rgb(255 255 255/.24);box-shadow:inset 0 0 0 2px #fff;text-shadow:0 1px 4px rgb(8 14 34/.5)}.lt9.o>button{background:#fff}
+.lt9:not(.o)>button:disabled{background:rgb(0 0 0/.2);box-shadow:none;opacity:1}
+.lt9>button:disabled .ch,.lt9.g:not(.lk)>button>.i{display:none}.lt9>.pr9{position:absolute;right:-5px;top:-10px;pointer-events:none;padding:4px 7px 3px;font-size:calc(10.5px*var(--fz,1))}
+.lt9>div{position:absolute;right:0;top:100%;display:grid;gap:8px;padding-top:8px;justify-items:end;visibility:hidden}.lt9.o>div{visibility:visible}
+.lt9>div button{background:#fff;box-shadow:0 3px 0 rgb(0 0 0/.22);transform:translateY(-14px);opacity:0;transition:transform .22s,opacity .22s}.lt9.o>div button{transform:none;opacity:1}.lt9.o>div button+button{transition-delay:.06s}
+.lt9>div button.no{background:#e9e3de;color:#6b615a}
+.vw9{position:relative}.bx9{position:absolute;z-index:3;left:-8px;right:-8px;bottom:8px;min-height:84px;display:flex;align-items:center;gap:13px;padding:8px 44px 8px 13px;border-radius:26px;background:#fff;color:#5d524b;text-shadow:none;box-shadow:0 5px 0 rgb(0 0 0/.18),0 12px 24px -8px rgb(0 0 0/.45);animation:bx9 .22s cubic-bezier(.3,1.4,.5,1)}
+@keyframes bx9{from{opacity:0;scale:.3 1}}
+.bx9>i{flex:none;min-width:58px;height:58px;border-radius:29px;display:grid;place-items:center;background:var(--ht,var(--hc));color:#fff;font-style:normal;font-weight:900;font-size:calc(23px*var(--fz,1))}
+.bx9>div{min-width:0}.bx9 b{display:block;font-size:calc(17px*var(--fz,1));font-weight:900;line-height:1.2;color:#2b2420}.bx9 span{display:block;font-size:calc(14.5px*var(--fz,1));font-weight:800;line-height:1.35}
+.bx9>button{position:absolute;right:0;top:0;bottom:0;width:44px;display:grid;place-items:center;color:var(--ht,var(--hc))}.bx9 .i{width:17px;height:17px}
+@media(max-width:379px){.hero9 .hh{gap:6px}.hero9 .hlv{font-size:calc(21.5px*var(--fz,1))}.hero9 .hh small{font-size:calc(12.5px*var(--fz,1))}.lt9:not(.lk)>button>.i{display:none}.lt9.g>button{padding:0 9px}}
+@media(max-width:350px){.hero9 .hhb{gap:7px}.hero9 .hcr .crest{width:48px;height:48px}.hero9 .hlv{font-size:calc(19px*var(--fz,1))}.hero9 .hh small{font-size:calc(11.5px*var(--fz,1))}.lt9 button{padding:0 9px;gap:4px;font-size:calc(13.5px*var(--fz,1))}.bx9{gap:9px;padding:8px 38px 8px 9px}.bx9>button{width:40px}.bx9 span{font-size:calc(12.5px*var(--fz,1))}.bx9>i{min-width:50px;height:50px}}
+@media(max-height:660px){.hero9 .hcr .crest{width:48px;height:48px}.pgs>.hero9 .htx{margin-top:8px}}
+@media(max-height:580px){.bx9{min-height:66px;bottom:6px}}
+@media(prefers-reduced-motion:reduce){.lt9 *,.bx9{transition:none!important;animation:none!important}}
+
 /* ---------- one lesson card for all levels: ground and Tilo stand still, only the writing moves (hbSet, 06a_kaydir.js) ---------- */
 .hst9{position:relative;margin:0 -16px;padding:10px 10px 0}.hst9>.pgv[data-p=lv]{margin:0;padding:0;border-radius:30px}.hst9>.pgv[data-p=lv] .pgs{padding:0}
 .hst9 .pgs>.hero9{background:none}.hst9 .pgs>.hero9::before,.hst9 .pgs>.hero9::after{display:none}
@@ -6687,17 +6711,28 @@ function orUser(){ORL=null;ORW=0;ORS='';if(FB&&FB.user)orLoad(1);orLink()}
 function orBest(){const l=FB&&FB.user?orPair().map(o=>orCalc(o)).filter(x=>x.n>0):[];return l.sort((a,b)=>b.n-a.n)[0]||null}
 
 /* ---------- home ---------- */
+/* the kind of lesson that is open; a tap lets the other two down (HXM). HXB = the lesson whose box is open: level|kind|number */
+let HXM=0,HXB='';
+function ltTabs(t,l,lk,pl){const o=HXM&&!lk&&l===curLevel(),c=LTY.find(x=>x[0]===t);
+ return `<div class="lt9${o?' o':''}${t==='gramer'?' g':''}${lk||pl?' lk':''}" role="group" aria-label="Ders türü"><button data-act="ltm" aria-expanded="${!!o}" aria-label="${c[1]}${lk?' (kilitli)':': ders türünü değiştir'}"${lk?' disabled':''}>${ic(lk||pl?'lock':c[2])}${c[1]}<span class="ch">${ic('down')}</span></button><div>${LTY.filter(x=>x!==c).map(([k,nm,icn])=>{const pk=proT(k,l),no=!lk&&!pk&&!chOk(k,l),dn=!lk&&!pk&&!no&&ltAll(k,l);return `<button data-act="ltsw" data-v="${k}" class="${no?'no':''}"${pk?` aria-label="${nm} (Pro)"`:no?` aria-label="${nm}: ${chTx(k,l)}"`:dn?` aria-label="${nm}: tamamlandı"`:''}>${ic(lk||pk||no?'lock':dn?'check':icn)}${nm}</button>`}).join('')}</div>${pl?'<span class="pr9">PRO</span>':''}</div>`}
+function hxBox(t,l){const[a,b,c]=HXB.split('|'),j=+c;if(a!==l||b!==t)return'';const p=ltSub(t,l,j).replace(/\u00a0/g,' ').split(' · '),m=p.find(x=>/^~\d+ dk$/.test(x)),op=ltDone(t,l,j)||ltOpen(t,l,j);
+ return `<div class="bx9"><i>${j+1}</i><div><b>${esc(ltTitle(t,l,j))}</b><span>${esc((op?p.filter(x=>x!==m):p).join(' · '))}</span>${m&&op?`<span>yaklaşık ${m.replace(/\D/g,'')} dakika</span>`:''}${op?'':`<span>Önce “${esc(ltTitle(t,l,ltCur(t,l)))}” bitmeli</span>`}</div><button data-act="bxx" aria-label="Kapat">${ic('x')}</button></div>`}
+/* closed at once, without drawing the card anew; e: what was tapped, inside of them nothing closes */
+function hxOff(e){if(!HXM&&!HXB||e&&e.closest&&e.closest('.lt9,.bx9'))return;HXM=0;HXB='';for(const o of $$('.lt9.o')){o.classList.remove('o');o.firstElementChild.setAttribute('aria-expanded','false')}for(const b of $$('.bx9'))b.remove();for(const p of $$('.pgv[data-p=lv] .pgs'))p._h=''}
+document.addEventListener('click',e=>hxOff(e.target),true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hxOff()});
+/* the cards are pushed to another level */
+document.addEventListener('scroll',e=>{const v=e.target;if((HXM||HXB)&&v.matches&&v.matches('.pgv[data-p=lv]')&&v.clientWidth){const x=v.scrollLeft%v.clientWidth;if(x>12&&x<v.clientWidth-12)hxOff()}},{capture:true,passive:true});
 /* the card of the level that is open now */
 function hero9(){const t=ltype(),l=curLevel(),lk=!lvUnlocked(l);
  const n=ltN(t,l),j=ltSel(t,l),nx=lsNx(t,l),done=ltCount(t,l),st=ltDone(t,l,j),pl=proLv(l),nl=L6.slice(L6.indexOf(l)+1).find(x=>!proLv(x)),up=!lk&&done>=n&&nl&&lvUnlocked(nl)?nl:'',nj=ltStep(t,l,j,1),nextOpen=nj<n&&ltOpen(t,l,nj),unit=t==='gramer'?'konu':'ders';
  const extra=t==='kelime'?`${fmt(lvKnown(l))} kelime`:t==='cumle'?`${PH?fmt(PH.p.filter((p,k)=>p[3]===l&&S.ph[k]).length):0} cümle`:'';
  /* the buttons look the same for everybody: a lock on what is closed, no other sign of Pro on the card */
  return `<section class="hero9" data-l="${l}">
- <div class="hh"><button class="hhb" data-act="lvbar" aria-label="${l} ${LVN[l]}: seviye seç"><span class="hcr">${lvImg(l,'pop')}</span><span class="grow"><b class="hlv">${l} · ${LVN[l]}</b><small>${LVE[l]}${pl?'':lk?' · kilitli':''}</small></span></button>${pl?'<span class="pr9">PRO</span>':''}</div>
- <div class="ltsw" role="group" aria-label="Ders türü">${LTY.map(([k,nm,icn])=>{const pk=proT(k,l),no=!lk&&!pk&&!chOk(k,l),dn=!lk&&!pk&&!no&&ltAll(k,l);return `<button data-act="ltsw" data-v="${k}" aria-pressed="${!lk&&k===t}" class="${lk||pk?'lk':no?'no':dn?'dn':''}"${lk?` disabled aria-label="${nm} (kilitli)"`:pk?` aria-label="${nm} (Pro)"`:no?` aria-label="${nm}: ${chTx(k,l)}"`:dn?` aria-label="${nm}: tamamlandı"`:''}>${ic(lk||pk?'lock':dn?'check':icn)}${nm}</button>`}).join('')}</div>
+ <div class="hh"><button class="hhb" data-act="lvbar" aria-label="${l} ${LVN[l]}${lk&&!pl?' (kilitli)':''}: seviye seç"><span class="hcr">${lvImg(l,'pop')}</span><span class="grow"><b class="hlv">${LVN[l]}</b><small>${LVE[l]}</small></span></button>${ltTabs(t,l,lk,pl)}</div>
  <div class="htx"><button class="htb" data-act="tilo" aria-label="Tilo konuşsun"></button><div class="lbl"${nx>=0&&nx!==j?` data-act="lspick" data-j="${nx}" role="button" tabindex="0"`:''}>${pl?'Pro ile açılır':lk?'Bu seviye kilitli':done>=n?`${LTY.find(x=>x[0]===t)[1]} dersleri tamamlandı`:st?ltRe(t,l,j)?'Pekiştirildi':'Tamamlandı':`Sıradaki ${unit}${nx>=0?' '+(nx+1):''}`}</div>
- <h2>${esc(ltTitle(t,l,j))}</h2><div class="sub">${esc(ltSub(t,l,j))}</div></div>
- <button class="meta" data-act="lslist" aria-label="${done}/${n} ${unit} tamam, bütün listeyi aç"><span>${done}/${n} ${unit}${extra?` · ${extra}`:' tamam'}${ic('down')}</span></button>${lsStrip(t,l,j,n)}
+ <h2>${esc(ltTitle(t,l,j))}</h2></div>
+ <button class="meta" data-act="lslist" aria-label="${done}/${n} ${unit} tamam, bütün listeyi aç"><span>${done}/${n} ${unit}${extra?` · ${extra}`:' tamam'}${ic('down')}</span></button><div class="vw9">${lsStrip(t,l,j,n)}<div role="status">${hxBox(t,l)}</div></div>
  <div class="go"><button class="nav" data-act="lesj" data-d="-1" ${ltStep(t,l,j,-1)<0?'disabled':''} aria-label="Önceki ${unit}">${ic('back')}</button><button class="play${pl?' pb9':''}" data-act="play">${pl?`<span class="pi">${ic('crown')}</span>Pro al`:lk?`<span class="pi">${ic('lock')}</span>Kilidi aç`:`<span class="pi">${ic(st?'repeat':'play')}</span>${t==='gramer'?st?'Konuyu tekrarla':'Konuyu aç':st?'Dersi tekrarla':'Derse başla'}`}</button><button class="nav${nextOpen||nj>=n?'':' lk'}" data-act="lesj" data-d="1" ${nj>=n?'disabled':''} aria-label="${nextOpen?'Sonraki '+unit:'Sonraki '+unit+' kilitli'}">${ic(nextOpen||nj>=n?'next':'lock')}</button></div>${up?`<button class="lvup" data-act="lvl" data-l="${up}">${up} · ${LVN[up]} seviyesine geç${ic('next')}</button>`:''}</section>`}
 function home(){const t=ltype(),l=curLevel();
  if(t==='cumle'&&(!PH||!DL))needData().then(()=>{if(CUR!=='home')return;/* now it is known whether something is left there */if(!HTU)tabHome();else if(HTU===1)S.ui.lt=ltKeep(curLevel());refreshView()}).catch(()=>{});
@@ -6984,7 +7019,7 @@ function hfSheet(z){SH=null;const lg=need('lig')?['Pro’da','lig']:gtOff('lig')
    The arrows, the five numbers and the three kinds of lessons answer when the finger leaves the glass, without waiting for the click of the phone (which it drops when taps follow
    each other quickly, or while something still moves). The card is not built anew either: only what differs is written into it, so a button stays the same button under the finger.
    Everything below the card and the saving wait until the taps have stopped */
-const HFA=new Set(['lesj','lspick','ltsw']);
+const HFA=new Set(['lesj','lspick','ltsw','ltm','bxx']);
 function morph(a,b){if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.replaceWith(b);return}if(a.nodeType!==1){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;return}
  for(const x of[...a.attributes])if(x.name!=='style'&&!b.hasAttribute(x.name))a.removeAttribute(x.name);for(const x of b.attributes)if(a.getAttribute(x.name)!==x.value)a.setAttribute(x.name,x.value);
  const c=[...a.childNodes],d=[...b.childNodes];if(c.length!==d.length){a.replaceChildren(...d);return}c.forEach((x,i)=>morph(x,d[i]))}
@@ -6997,7 +7032,7 @@ function heroNow(){if(CUR!=='home'||ltype()==='cumle'&&(!PH||!DL))return refresh
  v.addEventListener('touchend',e=>{for(const t of e.changedTouches){const g=T.get(t.identifier);if(!g)continue;T.delete(t.identifier);
   /* the page or the cards went along with the finger, or it stayed very long: no tap */
   if(!g.b.isConnected||Date.now()-g.t>900||Math.abs(scTop()-g.s)>6||Math.abs(((lvE()||{}).scrollLeft||0)-g.l)>8)continue;
-  if(e.cancelable)e.preventDefault();if(LVO)lvRow(0);if(QPO)qPan(0);if(!g.b.disabled)tapDo(g.b,e)}},{passive:false})}
+  if(e.cancelable)e.preventDefault();if(LVO)lvRow(0);if(QPO)qPan(0);if(!g.b.disabled){hxOff(g.b);tapDo(g.b,e)}}},{passive:false})}
 
 /* ---------- Tekrar, Konuşma, Dinleme ----------
    One tap starts right away with the chosen level, or with the one that is open */
@@ -11300,7 +11335,7 @@ addEventListener('resize',()=>{if(TUR)setTimeout(turPut,120)});
 const nuSet=s=>{if(!S.ui.nu)return;S.ui.nu.s=s;saveLocal();top()};
 const NUT=[
  {go:'home',q:'.hero9 .hhb',t:'Seviyen',x:'Buraya dokununca A1’den C2’ye altı seviye açılır.',p:'teach'},
- {go:'home',q:'.hero9 .ltsw',t:'Üç ders türü',x:'Önce kelimeler. Birkaç dersten sonra cümle ve dil bilgisi dersleri de açılır.',p:'read'},
+ {go:'home',q:'.hero9 .lt9',t:'Üç ders türü',x:'Önce kelimeler. Birkaç dersten sonra cümle ve dil bilgisi dersleri de açılır.',p:'read'},
  {go:'home',q:'.hero9 .vs9',t:'Ders sıran',x:'Biten, sıradaki ve kilitli derslerin burada. Her derste 5 kelime var.',p:'star'},
  {go:'home',q:'#mnb',t:'Bölümler',x:'Bu ok sınav yolunu ve sana özel bölümünü açar.',p:'run'},
  {n:'oyunlar',t:'Alıştırmalar',x:'Öğrendiğin kelimelerle oyunlar, dinleme ve konuşma. Yanlışların da burada seni bekler.',p:'cheer'},
@@ -11391,8 +11426,8 @@ const ACT={
  phsave:()=>savePhoto(),phdel:()=>{S.prof.img='';if(S.prof.av<0)S.prof.av=0;touchPic();save();closeSheet();top();refreshView();toast('Fotoğraf kaldırıldı')},phback:()=>{PC=null;if(CUR==='onb')closeSheet();else avPick()},
  lvl:b=>{const l=b.dataset.l;if(pgTo('lv',L6.indexOf(l))){sfx('tap');return}ljBase();S.ui.lg=l;if(lvUnlocked(l))S.ui.lh=l;S.ui.lt=ltKeep(l);HTU=1;touch();save();sfx('tap');refreshView()},
  lesj:b=>{const t=ltype(),l=curLevel(),n=ltN(t,l),j=ltStep(t,l,ltSel(t,l),+b.dataset.d);if(j<0||j>=n)return;if(+b.dataset.d>0&&!ltOpen(t,l,j)){buzz(30);toast(lvUnlocked(l)?'Önce “'+ltTitle(t,l,ltCur(t,l))+'” bitmeli':proLv(l)?l+' TiloTalk Pro’da':l+' seviyesi kilitli');return}S.ui.lj[ljKey(t,l)]=j;HTU=2;touch();save();heroNow()},
- lslist:()=>lsSheet(),lspick:b=>lsPick(+b.dataset.j,!!b.closest('.vs9,.htx')),
- play:()=>{const t=ltype(),l=curLevel();ltStart(t,l,ltSel(t,l))},ltsw:b=>{const v=b.dataset.v,l=curLevel();if(!lvUnlocked(l))return;if(proT(v,l))return proSheet(v==='kelime'?l:v);if(!chOk(v,l)){sfx('tap');return toast(chTx(v,l))}/* finished: only the list opens, for repeating */if(ltAll(v,l))return lsSheet(v);S.ui.lt=S.ui.lts[l]=v;S.ui.lh=l;HTU=2;touch();save();sfx('tap');heroNow()},
+ lslist:()=>lsSheet(),lspick:b=>{const j=+b.dataset.j;if(b.closest('.vs9')&&lvUnlocked(curLevel())){const t=ltype(),l=curLevel();hiOff();HXB=l+'|'+t+'|'+j;if(!ltDone(t,l,j)&&!ltOpen(t,l,j)){buzz(30);return heroNow()}}lsPick(j,!!b.closest('.vs9,.htx'))},
+ play:()=>{const t=ltype(),l=curLevel();ltStart(t,l,ltSel(t,l))},ltm:()=>{sfx('tap');HXB='';HXM=HXM?0:1;if(HXM)hiOff();heroNow()},bxx:()=>{sfx('tap');hxOff()},ltsw:b=>{const v=b.dataset.v,l=curLevel();hxOff();if(!lvUnlocked(l))return;if(proT(v,l))return proSheet(v==='kelime'?l:v);if(!chOk(v,l)){sfx('tap');return toast(chTx(v,l))}/* finished: only the list opens, for repeating */if(ltAll(v,l))return lsSheet(v);S.ui.lt=S.ui.lts[l]=v;S.ui.lh=l;HTU=2;touch();save();sfx('tap');heroNow()},
  lesnext:()=>{const{t,l,j}=G,n=ltStep(t,l,j,1);S.ui.lj[ljKey(t,l)]=n;ltStart(t,l,n)},lesagain:()=>{if(G.kind==='lvx')return startLvx(G.xl);if(G.kind==='place')return startPlace(G.from);const{t,l,j,from}=G;if(G.kind==='g'&&from==='ogren')return startGr(l,j,'ogren');ltStart(t,l,j)},
  mn:()=>{sfx('tap');mnTog()},brd:()=>{mnTog(false);closeSheet();if(CUR==='home')SCR()?SCR().scrollTo({top:0,behavior:RM?'auto':'smooth'}):scrollTo({top:0,behavior:RM?'auto':'smooth'});else if(CUR==='yol')hzAt(1);else go(MD)},lvinfo:()=>lvInfo(),bstuse:b=>{const k=b.dataset.k,l=!!b.closest('#sheet');bstUse(k);if(l&&k==='x2')lvInfo();else if(CUR==='seri')refreshView()},lvplay:()=>{closeSheet();qLes(ltype())},hpinfo:()=>hpSheet(),hpgo:()=>hpGo(),trial:b=>trSheet(b.dataset.v),trgo:()=>trGo(),trpl:b=>{PRP=b.dataset.v;SHN=null;closeSheet();go('pro')},
  qgo:b=>{const f=QGO[b.dataset.q];if(f)f()},bknt:()=>bkNight(),vtry:()=>{stopSpeak();speak('hello')},
