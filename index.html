@@ -8282,7 +8282,7 @@ const PHN='M6.600 3.200 9.300 3c.500 0 .900.300 1.100.700l1.200 3.200c.150.450 0
  arIc=(p,c='',f=0)=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true" fill="${f?'currentColor':'none'}" stroke="${f?'none':'currentColor'}" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`,ARPH=c=>arIc(`<path d="${PHN}"/>`,c,1),ARBK=arIc('<path d="M4 4.500v5h5M4.600 9.300A8.300 8.300 0 1 1 3.800 13.500"/>'),ARUP=arIc('<path d="M12 19V5.500M5.800 11.500 12 5.300l6.200 6.200"/>');
 /* without Pro one call a week is free: used up with the first thing the learner says (S.sn.arw = Monday of that week) */
 const FRAR=1,arFw=()=>FRAR>0&&S.sn.arw!==weekStart(),arNo=()=>need('ara')&&!arFw();
-function rAra(){const t=+hNow().split('/')[1],h=t&&arHs().find(x=>x.t===t);if(h)return arOld(h);if(arNo())return snHd(ARHD)+`<section class="arh arw9"><div class="arhp"><b></b></div><h2>Bu haftaki konuşmanı yaptın</h2><p>Yeni ücretsiz konuşman pazartesi açılıyor. Beklemeden devam etmek istersen Pro’da konuşma sınırsız.</p><button class="btn pri wide prbtn" data-act="prosh" data-k="ara">${ic('crown')}Pro’ya geç</button></section>`+dzCard()+arHist();if(gtOff('ara'))return gtPage('ara');
+function rAra(){const t=+hNow().split('/')[1],h=t&&arHs().find(x=>x.t===t);if(h)return arOld(h);if(arNo())return snHd(ARHD)+`<section class="arh arw9"><div class="arhp"><b></b></div><h2>Bu haftaki konuşmanı yaptın</h2><p>Yeni ücretsiz konuşman pazartesi açılıyor. Beklemeden devam etmek istersen Pro’da Tilo’yu her gün arayabilirsin.</p><button class="btn pri wide prbtn" data-act="prosh" data-k="ara">${ic('crown')}Pro’ya geç</button></section>`+dzCard()+arHist();if(gtOff('ara'))return gtPage('ara');
  return arPg()}
 const arWarm=()=>{setTimeout(()=>{tlImg('tilo-q');Object.keys(ARP).forEach(k=>tlImg('ara-'+k))},300);return''};
 /* ----- the call ----- */
@@ -10232,14 +10232,14 @@ const isPro=()=>!!S&&(!!(STP&&STP.on)||!!S.set.pro||!S.set.own&&!!gfOn()||!!trOn
    the free version is back; once the purchase is open the plan that was chosen goes on. S.trl = {t: its begin, p: the plan, x: 1 = its end was told, r: 1 = the
    reminder was shown}. Only the begin is kept, so nobody can move the end. The phone remembers it as well (TRK): starting over brings no second week */
 const TRD=7,TRMS=TRD*864e5,TRW=2,TRK='tilotalk-deneme',TRP=['yil','ay','uc','alti'];
-/* milliseconds left, 0 = not running */
-const trOn=()=>{const t=S&&S.trl&&S.trl.t||0,l=t?t+TRMS-Date.now():0;return l>0&&l<=TRMS+6e4?l:0};
+/* milliseconds left, 0 = not running. In a store build only the store's own free week counts: one begun on the web comes along with the account and opens nothing there */
+const trOn=()=>{const t=!NAT()&&S&&S.trl&&S.trl.t||0,l=t?t+TRMS-Date.now():0;return l>0&&l<=TRMS+6e4?l:0};
 const trEnd=()=>S.trl.t+TRMS,trUsed=()=>!!(S.trl&&S.trl.t)||!!(lsG(TRK)||{}).t;
 /* the plan the week belongs to: the one for a month, or the shortest one that is offered */
 const trPl=()=>TRP.find(id=>!cfg().off.includes(id))||'',trFree=()=>NAT()?TRP.some(id=>trFor(id)):!trUsed()&&!!trPl()&&PRB().length>0,trFor=id=>TRP.includes(id)&&(NAT()?!!(stPl(id)&&stPl(id).tr)&&!isPro():trFree());
 /* the free week alone keeps Pro open (no gift, no switch) */
 const trOnly=()=>trOn()>0&&!S.set.pro&&!(!S.set.own&&gfOn());
-const trSoon=()=>trOnly()&&trOn()<=TRW*864e5&&!S.trl.r,trOver=()=>!!S.trl.t&&!S.trl.x&&!trOn()&&!isPro();
+const trSoon=()=>trOnly()&&trOn()<=TRW*864e5&&!S.trl.r,trOver=()=>!NAT()&&!!S.trl.t&&!S.trl.x&&!trOn()&&!isPro();
 const trLeft=()=>{const h=Math.ceil(trOn()/36e5);return h>24?Math.ceil(h/24)+' gün':h>1?h+' saat':'1 saatten az'};
 /* of two begins the earlier one counts */
 const trMin=(a,b)=>{a=a&&a.t?a:null;b=b&&b.t?b:null;if(!a||!b)return a||b||{t:0,p:'',x:0,r:0};const c=a.t<=b.t?a:b;return{...c,x:a.x||b.x?1:0,r:a.r||b.r?1:0}};
@@ -10320,7 +10320,7 @@ const freeLvs=()=>L6.filter(l=>!cfg().p[l]),proLvs=()=>L6.filter(l=>cfg().p[l]);
 /* what Pro brings right now: icon, tone, title, line, name of the part. The order is the owner's: hearts, voice, levels, lessons, clothes, books, then the rest */
 function PRB(){const c=cfg(),p=c.p,o=[],lv=proLvs(),gn=proGs().filter(g=>!gSen(g)).map(g=>g.n),qn=c.q.map(x=>QKP.find(q=>q[0]===x)[1]),add=(on,id,...x)=>{if(on)o.push([...x,id])},sL=proK('cumle'),gL=proK('gramer'),all6=sL.length>5&&gL.length>5;
  add(p.ozel,'ozel','target','t-lav','Sana özel çalışma',ozP()?`${ozP()[1]}: kelime, cümle, konuşma ve yazma`:'Amacına göre kelime, cümle, konuşma ve yazma');
- add(p.ara,'ara','mic','t-ok','Tilo’yu ara','Dilediğin kadar görüntülü konuş, cümlelerinin daha doğal hâlini gör');
+ add(p.ara,'ara','mic','t-ok','Tilo’yu ara','Her gün görüntülü konuş, cümlelerinin daha doğal hâlini gör');
  add(p.can,'can','heart','t-co','Sınırsız can','Öğrenmeye kesintisiz devam et');
  add(p.ses,'ses','sound','t-sky','Holden’ın sesi','Kelimeleri, cümleleri ve kitapları Holden’ın doğal sesiyle dinle');
  add(lv.length,'sv','crown','t-am','Tüm seviyeler açık',andTx(lv)+' dahil, istediğin seviyeden başla');
@@ -10376,7 +10376,7 @@ function plPick(v){PRP=v;if(trOnly()&&TRP.includes(v)&&S.trl.p!==v){S.trl.p=v;to
 const PRNO='Satın alma, TiloTalk App Store’a gelince açılacak. Şu an ödeme alınmıyor.';
 /* free and Pro side by side. all: 0 = the rows as the page shows them, 1 = with the hidden ones as {id,r,h}, 2 = the app's own rows without the owner's changes */
 function prTab(all){const c=cfg(),p=c.p,fl=freeLvs(),o=[],r=(id,n,a,b='v')=>o.push({id,r:[n,a,b]}),yn=k=>p[k]?'':'v',lk=k=>{const a=freeK(k);return a.length>5?['v']:[a.length?lvSpan(a):'','A1–C2']},wn=a=>fmt(a.reduce((s,l)=>s+(LVIDX[l]||[]).length,0));
- if(p.ozel)r('ozel','Sana özel çalışma','İlk konu','Hepsi');if(p.ara)r('ara','Tilo’yu ara',FRAR?'Haftada 1':'','Sınırsız'),r('aradz','Konuşmanda düzeltmeler','');r('can','Sınırsız can',yn('can'));r('acik','Bütün dersler hemen açık','');r('seviye','Seviyeler','A1–'+(fl[fl.length-1]||'A1'),'A1–C2');
+ if(p.ozel)r('ozel','Sana özel çalışma','İlk konu','Hepsi');if(p.ara)r('ara','Tilo’yu ara',FRAR?'Haftada 1':'','Her gün'),r('aradz','Konuşmanda düzeltmeler','');r('can','Sınırsız can',yn('can'));r('acik','Bütün dersler hemen açık','');r('seviye','Seviyeler','A1–'+(fl[fl.length-1]||'A1'),'A1–C2');
  r('grozet','Rozetler','Level '+GTL.rozetler,'Hemen');
  r('kelime','Kelimeler',wn(fl),wn(L6));if(!p.kelimeler)r('tumk','Kelime listesinin tamamı','');r('kostum','Efsane kostümler',yn('kostum'));r('ses','Holden’ın sesi',yn('ses'));
  r('cumle','Cümle dersleri',...lk('cumle'));r('deyim','Deyimler ve phrasal verb',yn('deyim'));r('diyalog','Diyalog ve konuşma',...lk('diyalog'));r('gramer','Dil bilgisi dersleri',...lk('gramer'));r('kitap','Sesli kitaplar',p.kitap?c.bk.length?c.bk.length+'':'':BKT+'',BKT+'');if(shown('sinavlar'))r('hazirlik','Sınav hazırlığı',yn('hazirlik'));
@@ -10386,7 +10386,7 @@ function prTab(all){const c=cfg(),p=c.p,fl=freeLvs(),o=[],r=(id,n,a,b='v')=>o.pu
 /* every single thing Pro brings with the settings c, in the words of the app: name, icon, tone, the number that counts, title, line, pictures */
 function PRI(c=cfg()){const p=c.p,sL=L6.filter(l=>c.ls.includes(l)),gL=L6.filter(l=>c.lg.includes(l)),fr=a=>a.length>5?'':` ${andTx(L6.filter(l=>!a.includes(l)))} ücretsiz.`,o=[],nd=PHD.size||1147,np=PH?PH.p.length:4758,add=(on,id,i,tn,big,t,d,x='')=>{if(on)o.push({id,i,tn,big,t,d,x})},pic=(a,cl)=>`<span class="pxs ${cl}" aria-hidden="true">${a.map(u=>`<img src="img/${u}.webp" alt="" loading="lazy" draggable="false">`).join('')}</span>`;
  add(p.ozel,'ozel','target','lav','','Sana özel çalışma',(ozP()?`Amacın: ${ozP()[1]}. `:'Amacını seç. ')+'Kelimeler, cümleler, konuşma ve yazma buna göre hazırlanır.');
- add(p.ara,'ara','mic','ok','','Tilo’yu ara','Dilediğin kadar ara. Konuşma bitince cümlelerinin daha doğal hâlini gör.');
+ add(p.ara,'ara','mic','ok','','Tilo’yu ara','Her gün ara. Konuşma bitince cümlelerinin daha doğal hâlini gör.');
  add(p.can,'can','heart','co','∞','Sınırsız can','Öğrenmeye kesintisiz devam et.');
  add(1,'acik','path','ok','A1–C2','Tüm seviyeler','İstediğin seviyeden ve dersten hemen başla.');
  const lv=L6.filter(l=>p[l]);add(lv.length,'sv','crown','am','',lv.length>1?andTx(lv)+' seviyeleri':lv[0]+' '+LVN[lv[0]].toLocaleLowerCase('tr')+' seviyesi',andTx(lv.map(l=>LVN[l]))+(lv.every(l=>l[0]==='C')?': haberlerde, iş hayatında ve kitaplarda geçen kelimeler.':' seviyesinin kelimeleri ve dersleri.'));
@@ -10477,8 +10477,8 @@ const PRS={gecit:['Beklemeden başla',()=>'Görevler, kitaplar, rozetler, lig ve
  oyun:['Bu oyun Pro’da',()=>`Pro ile ${GAMES.length} oyunun hepsi açılır.`,'dance'],
  soru:['Bu soru türü Pro’da',()=>'Pro ile bütün alıştırma türleri derslerine eklenir.','think'],
  ozel:['Sana özel çalışma Pro’da',()=>`${ozP()?ozP()[1]+' için':'Amacına göre'} seçilmiş bütün konular, cümleler, konuşma ve yazma. İlk konu ücretsiz.`,'teach'],
- ara:['Tilo’yu dilediğin kadar ara',()=>'Tilo seni dinler, cevap verir, hatanı düzeltir. Çekinmeden konuş.','speak'],
- aradz:['Cümlelerinin daha doğal hâli',()=>'Konuşma bitince Tilo her cümleni düzeltir, eksik kelimeyi renkli gösterir. Aramalar da sınırsız.','teach'],
+ ara:['Tilo’yu her gün ara',()=>'Tilo seni dinler, cevap verir, hatanı düzeltir. Çekinmeden konuş.','speak'],
+ aradz:['Cümlelerinin daha doğal hâli',()=>'Konuşma bitince Tilo her cümleni düzeltir, eksik kelimeyi renkli gösterir. Tilo’yu her gün arayabilirsin.','teach'],
  can:['Sınırsız can',()=>'Öğrenmeye kesintisiz devam et.','heart'],
  ses:['Holden’ın sesi Pro’da',()=>'Kelimeleri, cümleleri ve kitapları Holden’ın doğal, kayıtlı sesiyle dinle.','listen'],
  kostum:['Efsane kostümler Pro’da',()=>'Anka kuşu, Buz kralı, Samuray ve altı kostüm daha yalnızca Pro’da.','star'],
@@ -10505,7 +10505,7 @@ const proSheet=k=>proPop(k);
 /* what the home page has to say by itself: news for the owner, the end of a gift, or the offer. The offer comes when the app is opened, at most once
    in cfg().pop.d days; none of them on top of anything else */
 let POT=0,PRW=null;
-function popNow(){if(!S||!S.onb||nuOn()||TUR)return null;if(S.ui.ctn)return crtPop;if(ownNew())return ownHi;if(PRW!=null){if(!isPro())return()=>{const k=PRW;PRW=null;proSheet(k)};PRW=null}if(gfOver())return gfBye;if(S.trl.t&&!S.trl.x&&!trOn()&&isPro()){S.trl.x=1;touch()}if(trOver())return trBye;if(trSoon())return trWarn;if(lvAsk())return lvAskSh;const c=cfg().pop;return c.on&&!isPro()&&DAY()>=(S.ui.pop||0)+c.d&&PRB().length?()=>proPop(''):null}
+function popNow(){if(!S||!S.onb||nuOn()||TUR)return null;if(S.ui.ctn)return crtPop;if(ownNew())return ownHi;if(PRW!=null){if(!isPro())return()=>{const k=PRW;PRW=null;proSheet(k)};PRW=null}if(gfOver())return gfBye;if(!NAT()&&S.trl.t&&!S.trl.x&&!trOn()&&isPro()){S.trl.x=1;touch()}if(trOver())return trBye;if(trSoon())return trWarn;if(lvAsk())return lvAskSh;const c=cfg().pop;return c.on&&!isPro()&&DAY()>=(S.ui.pop||0)+c.d&&PRB().length?()=>proPop(''):null}
 function popCheck(n=0){clearTimeout(POT);if(!popNow())return;
  POT=setTimeout(()=>{if(CUR!=='home'||document.hidden)return;if(mnOn())return popCheck(n);if($('#boot,#pm9')||$('#bdg,#flx')||$('#qsg')||$('#tsay')||S.achq.length||!$('#sheet').hidden){if(n<6)popCheck(n+1);return}const f=popNow();if(f)f()},1300)}
 /* the same as a page: the closed tabs of Öğren, a book or a room opened by its address */
@@ -10544,13 +10544,13 @@ function pqP3(all){let v=plans().map(p=>p[0]);if(!all&&v.length>3)v=v.filter(x=>
 const pqGo=pg=>`<button class="pqgo" data-act="prbuy"><span class="prcta">${prCta()}</span></button><p class="pqs prsub"${prSub()?'':' hidden'}>${prSub()}</p><p class="pqn">${prNo()}${pg?'':` ${kdBtn()} · <button data-act="gopro">Karşılaştır</button>`}</p>`;
 const pqHas=()=>{const p=cfg().p,all=freeK('cumle').length<6||freeK('gramer').length<6;return{ara:p.ara,kitap:p.kitap,kostum:p.kostum,can:p.can,ses:p.ses,ders:1,gr:freeK('gramer').length<6,all}};
 /* ----- the city ----- */
-function pqCity(){const h=pqHas(),l=[[h.ara,'Sınırsız konuşma'],[1,'Bütün dersler'],[h.kitap,BKT+' sesli kitap'],[h.can,'Sınırsız can'],[h.gr,nGR()+' dil bilgisi konusu'],[h.ses,'Doğal ses'],[h.kostum&&!h.ara,'Efsane kostümler']].filter(x=>x[0]).slice(0,6);
+function pqCity(){const h=pqHas(),l=[[h.ara,'Her gün konuşma'],[1,'Bütün dersler'],[h.kitap,BKT+' sesli kitap'],[h.can,'Sınırsız can'],[h.gr,nGR()+' dil bilgisi konusu'],[h.ses,'Doğal ses'],[h.kostum&&!h.ara,'Efsane kostümler']].filter(x=>x[0]).slice(0,6);
  return `<div class="pq pqc"><i class="pqbg"></i><b class="pqb">TiloTalk Pro</b><div class="pqa"><img src="img/tl-w-C1.webp" alt="" draggable="false"></div><h2>Bu işi bitirelim.</h2><p class="pqd">İngilizceyi yarım bırakma, bu sefer sök.</p><ul class="pql">${l.map(x=>`<li>${PQT('#ffb27a')}${x[1]}</li>`).join('')}</ul>${pqP3()}${pqGo()}</div>`}
 /* ----- six pictures ----- */
 const PQA=(x,c='')=>`<svg class="pqar ${c}" viewBox="0 0 173 122" aria-hidden="true">${x}</svg>`;
 const pqBk=(u,x,y,r)=>`<g transform="rotate(${r} ${x+32} ${y+43})"><rect x="${x-1.5}" y="${y-1.5}" width="67" height="89" rx="8.500" fill="#f1ece4"/><svg x="${x}" y="${y}" width="64" height="86" viewBox="0 0 64 86"><image href="img/b/${u}.webp" width="64" height="86" preserveAspectRatio="xMidYMid slice"/></svg></g>`;
 const PQV={
- ara:()=>['Sınırsız konuşma','pk',PQA('<image href="img/tl-speak.webp" x="14" y="0" width="145" height="138"/>','up')+'<i class="pqh"><svg viewBox="0 0 24 24" fill="#fff"><path transform="rotate(135 12 12)" d="'+PHN+'"/></svg></i>'],
+ ara:()=>['Her gün konuşma','pk',PQA('<image href="img/tl-speak.webp" x="14" y="0" width="145" height="138"/>','up')+'<i class="pqh"><svg viewBox="0 0 24 24" fill="#fff"><path transform="rotate(135 12 12)" d="'+PHN+'"/></svg></i>'],
  kitap:()=>[BKT+' sesli kitap','bk',PQA(pqBk('b1-1',10,22,-11)+pqBk('b2-3',99,22,11)+pqBk('a1-4',54.5,12,0))],
  kostum:()=>['Efsane kostümler','ko',PQA('<image href="img/tl-w-buz.webp" x="-6" y="8" width="112" height="112"/><image href="img/tl-w-samuray.webp" x="67" y="8" width="112" height="112"/><image href="img/tl-w-anka.webp" x="22" y="0" width="128" height="128"/>','up')],
  can:()=>['Sınırsız can','he',PQA('<defs><radialGradient id="pqhg" cx=".34" cy=".25" r=".95"><stop offset="0" stop-color="#ffc0ea"/><stop offset=".36" stop-color="#ec5fc0"/><stop offset="1" stop-color="#6d3be0"/></radialGradient></defs><g transform="translate(36 14)"><path d="M50 88C20 68 5 50 5 30 5 14 17 5 29 5c9 0 17 5 21 13C54 10 62 5 71 5c12 0 24 9 24 25 0 20-15 38-45 58z" fill="url(#pqhg)"/><path d="M50 43c-5-7-10-11-16-11a11 11 0 1 0 0 22c6 0 11-4 16-11s10-11 16-11a11 11 0 1 1 0 22c-6 0-11-4-16-11z" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round"/></g>')],
@@ -10560,9 +10560,9 @@ function pqAll(k){const h=pqHas(),x=k&&k!=='can'?prs(k):null,T=['ara','kitap','k
  return `<div class="pq pqc pqv"><i class="pqbg"></i><b class="pqb">TiloTalk Pro</b><h2>Hepsi seninle.</h2>${x?`<p class="pqd">${x[0]}</p>`:''}<div class="pqg n${T.length}">${T.map(i=>{const[t,c,a]=PQV[i]();return `<div class="pqt9 ${c}">${a}<p>${t}</p></div>`}).join('')}</div>${pqP3()}${pqGo()}</div>`}
 /* ----- the gold card ----- */
 const pqCard=()=>`<div class="pqk"><div class="pqk1"><i class="ct"></i><i class="tn"></i><i class="fl"></i><img src="img/tl-w-gent.webp" alt="" draggable="false"><i class="in"></i></div><b class="l">TiloTalk</b><b class="p">PRO</b><span class="n"><b>${esc((S.prof.name||'Senin kartın').slice(0,16))}</b><small>Sınırsız üye</small></span></div>`;
-function pqGold(){const h=pqHas();return `<div class="pq pqo"><div class="pqa">${pqCard()}</div><h2>Çekinmeden konuş.</h2><p class="pqd">Tilo seni dinler, cevap verir, hatanı düzeltir. Dilediğin kadar.</p><ul class="pql one">${[[1,'A1’den C2’ye bütün dersler'],[h.kitap,BKT+' sesli kitap'],[h.can,'Can ve bekleme yok']].filter(x=>x[0]).map(x=>`<li>${PQT('#e3c68e')}${x[1]}</li>`).join('')}</ul>${pqP3()}${pqGo()}</div>`}
+function pqGold(){const h=pqHas();return `<div class="pq pqo"><div class="pqa">${pqCard()}</div><h2>Çekinmeden konuş.</h2><p class="pqd">Tilo seni dinler, cevap verir, hatanı düzeltir. Her gün.</p><ul class="pql one">${[[1,'A1’den C2’ye bütün dersler'],[h.kitap,BKT+' sesli kitap'],[h.can,'Can ve bekleme yok']].filter(x=>x[0]).map(x=>`<li>${PQT('#e3c68e')}${x[1]}</li>`).join('')}</ul>${pqP3()}${pqGo()}</div>`}
 /* ----- the page: free and Pro side by side ----- */
-function pqTab(){const c=cfg(),p=c.p,fs=k=>{const a=freeK(k);return a.length?lvSpan(a):'–'},r=[[p.ara,'Tilo ile konuşma',FRAR?'Haftada 1':'–','Sınırsız'],[p.can,'Can',HPMAX+'','Sınırsız'],[proK('cumle').length,'Cümle dersleri',fs('cumle'),'A1–C2'],[proK('gramer').length,'Dil bilgisi',fs('gramer'),nGR()+' konu'],[p.kitap,'Sesli kitap',c.bk.length?c.bk.length+'':'–',BKT+''],[p.ses,'Doğal ses','–','Var'],[p.kostum&&!p.ara,'Efsane kostümler','–','Var']].filter(x=>x[0]);
+function pqTab(){const c=cfg(),p=c.p,fs=k=>{const a=freeK(k);return a.length?lvSpan(a):'–'},r=[[p.ara,'Tilo ile konuşma',FRAR?'Haftada 1':'–','Her gün'],[p.can,'Can',HPMAX+'','Sınırsız'],[proK('cumle').length,'Cümle dersleri',fs('cumle'),'A1–C2'],[proK('gramer').length,'Dil bilgisi',fs('gramer'),nGR()+' konu'],[p.kitap,'Sesli kitap',c.bk.length?c.bk.length+'':'–',BKT+''],[p.ses,'Doğal ses','–','Var'],[p.kostum&&!p.ara,'Efsane kostümler','–','Var']].filter(x=>x[0]);
  return `<div class="pqtb" role="table" aria-label="Ücretsiz ve Pro"><div role="row"><span></span><span role="columnheader">Ücretsiz</span><b role="columnheader">PRO</b></div>${r.map(x=>`<div role="row"><span role="rowheader">${x[1]}</span><span role="cell">${x[2]}</span><b role="cell">${x[3]}</b></div>`).join('')}</div>`}
 /* the same as a window */
 const pqPage=()=>`<div class="pq pqo pqtp"><b class="pqb">TiloTalk Pro</b><h2>Pro ile kesintisiz öğren.</h2>${pqTab()}${pqP3()}${pqGo()}</div>`;
@@ -11409,6 +11409,10 @@ const stPl=id=>STP&&STP.pl&&STP.pl[id]||null;
 function stTake(r){if(!r||!r.pl)return;const was=!!(STP&&STP.on);STP={on:r.on?1:0,id:r.id||'',cur:r.cur||'TRY',pl:r.pl};lsS(STK,STP);if(was!==!!STP.on&&S&&S.onb){top();renderDock();IMM.includes(CUR)||refreshView()}else if(CUR==='pro')refreshView()}
 /* without internet the last answer counts */
 async function stInit(){if(!SBR())return;STP=lsG(STK)||STP;try{stTake(await SBR().durum())}catch(e){}try{SBR().addListener('degisti',stTake)}catch(e){}ntNat()}
+/* a plan can end or go on while the app waits in the background: asked again on the way back, at most once a minute */
+let STT=0;
+async function stAsk(){if(document.hidden||!SBR()||!S||STW||Date.now()-STT<6e4)return;STT=Date.now();try{const r=await SBR().durum();if(!STW)stTake(r)}catch(e){}}
+document.addEventListener('visibilitychange',stAsk);
 async function stBuy(id){if(STW)return;if(!stPl(id)){toast(mgAd()+(AND9()?'’e':'’a')+' ulaşılamadı. İnterneti kontrol edip yeniden dene.');stInit();return}STW=1;let r=null;try{r=await SBR().al({id})}catch(e){}STW=0;
  if(!r){toast('Satın alma tamamlanamadı. Ücret alınmadı.');return}if(r.r==='iptal')return;if(r.r==='bekliyor'){toast('Satın alma onay bekliyor. Onaylanınca Pro kendiliğinden açılır.');return}
  stTake(r);if(!STP.on)return;S.ui.pop=DAY();touch();save();const nh=CUR==='ders'&&!!G&&G.phase==='nohp';closeSheet();top();if(nh)hpTick();confetti();sfx('lvl');SH=null;
