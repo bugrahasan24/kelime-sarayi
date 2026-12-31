@@ -60,7 +60,7 @@ def inspect(exam, number):
     return [exam,number,len(qs),len(tokens),benchmark or '',ratio,rare,round(median(f for _,f in refs),2),longest,shortest]
 
 rows = [inspect(k,i) for k in ('ydt','yds','fen','sag','sos') for i in range(1,6)]
-with (root / 'denetim-v177.csv').open('w', encoding='utf-8-sig', newline='') as f:
+with (root / 'denetim-v179.csv').open('w', encoding='utf-8-sig', newline='') as f:
     writer = csv.writer(f,delimiter=';',lineterminator='\n')
     writer.writerow(['Sınav','Kitapçık','Soru','İngilizce sözcük','Tam referans medyanı','Okuma yükü %','Seyrek %','Referans seyrek %','Tek başına en uzun doğru','Tek başına en kısa doğru'])
     writer.writerows(rows)
