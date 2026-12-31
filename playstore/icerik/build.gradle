@@ -1,0 +1,9 @@
+// Sesler, resimler ve konuşma tanıma: uygulamayla birlikte iner, ayrı bir indirme beklenmez.
+apply plugin: 'com.android.asset-pack'
+
+assetPack {
+    packName = 'icerik'
+    dynamicDelivery {
+        deliveryType = 'install-time'
+    }
+}
