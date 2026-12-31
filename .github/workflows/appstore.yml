@@ -45,6 +45,12 @@ jobs:
       - name: Dosyaları hazırla
         working-directory: appstore
         run: npm ci --ignore-scripts --no-audit --no-fund && node hazirla.mjs
+      # App Store yalnız Xcode 26 ve sonrasıyla derlenen paketi kabul eder; macos-15'te varsayılan 16.4'tür
+      - name: Xcode 26'yı seç
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          [ -n "$X" ] || { echo "::error::Bu Mac'te Xcode 26 yok"; exit 1; }
+          sudo xcode-select -s "$X" && xcodebuild -version
       - name: Xcode projesini üret
         run: brew install xcodegen && cd appstore/ios && xcodegen
       - name: Derle
@@ -88,6 +94,12 @@ jobs:
         run: |
           for x in TAKIM ANAHTAR_NO YAYINCI ANAHTAR; do [ -n "${!x}" ] || { echo "::error::Eksik gizli değer: $x (appstore/REHBER.md)"; exit 1; }; done
           printf '%s' "$ANAHTAR" > "$RUNNER_TEMP/asc.p8"
+      # App Store yalnız Xcode 26 ve sonrasıyla derlenen paketi kabul eder; macos-15'te varsayılan 16.4'tür
+      - name: Xcode 26'yı seç
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          [ -n "$X" ] || { echo "::error::Bu Mac'te Xcode 26 yok"; exit 1; }
+          sudo xcode-select -s "$X" && xcodebuild -version
       - run: cd appstore && npm ci --ignore-scripts --no-audit --no-fund && node hazirla.mjs && brew install xcodegen && cd ios && xcodegen
       - name: Paketle ve yükle
         working-directory: appstore/ios

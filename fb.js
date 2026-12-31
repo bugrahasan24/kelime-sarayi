@@ -331,6 +331,12 @@ async function olcAdd(r) {
 }
 const olcAll = pf => asOwner(async () => { const o = {}; (await getDocs(query(collection(db, 'olcum'), where(documentId(), '>=', String(Math.floor(Date.now() / 864e5) - 398)), limit(400)))).forEach(s => { o[s.id] = s.data(); }); return o; }, pf);
 
+/* ---------- şikâyetler: sikayet/{rastgele numara} = { k: 'lig' | 'tilo', x: yazı, t: an } ----------
+   Şikâyet edenin kim olduğu yazılmaz; yalnızca sahip okur ve siler. */
+async function sikYaz(k, x) { await inTime(setDoc(doc(collection(db, 'sikayet')), { k, x: String(x).slice(0, 600), t: serverTimestamp() })); return true; }
+const sikAl = pf => asOwner(async () => (await getDocs(query(collection(db, 'sikayet'), limit(200)))).docs.map(s => { const d = s.data(); return { id: s.id, k: d.k, x: d.x, t: d.t ? d.t.toMillis() : 0 }; }).sort((a, b) => b.t - a.t), pf);
+const sikSil = (id, pf) => asOwner(() => deleteDoc(doc(db, 'sikayet', id)), pf);
+
 /* ---------- Firebase kurallarını sahibin adına yükleme ----------
    Sahip, projeyi kurduğu Google hesabını seçer ve Firebase iznini verir. İzin yalnızca bu birkaç saniye bellekte durur, hiçbir yere yazılmaz.
    Google izni olmayan hiç kimse bununla bir şey değiştiremez: kapıyı uygulama değil, Google tutar.
@@ -374,7 +380,7 @@ async function kurYaz(text) {
   } catch (e) { return 'net'; }
 }
 
-const FB = { ready: true, kurYaz, olcAdd, olcAll, ortList, ortNew, ortBak, ortGir, ortYaz, ortSil, bilBak, bilYaz, bilSil, bilKey, hex, accountHTML, act, render, auth, sendCfg, kodBak, kodAl, kodSil, indBak, indAl, indList, indNew, indSet, indDel, login: () => openSheet('giris'), google: () => act.fbgoogle(), out: () => act.fbout(), get user() { return user; } };
+const FB = { ready: true, kurYaz, sikYaz, sikAl, sikSil, olcAdd, olcAll, ortList, ortNew, ortBak, ortGir, ortYaz, ortSil, bilBak, bilYaz, bilSil, bilKey, hex, accountHTML, act, render, auth, sendCfg, kodBak, kodAl, kodSil, indBak, indAl, indList, indNew, indSet, indDel, login: () => openSheet('giris'), google: () => act.fbgoogle(), out: () => act.fbout(), get user() { return user; } };
 
 function init(ks) {
   if (started || !ks) return;

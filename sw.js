@@ -1,12 +1,12 @@
 // TiloTalk: works offline after the first visit.
 // The page and its scripts are cached at install; sounds and pictures the first time they are used.
-const V = 'tilotalk-v161';
+const V = 'tilotalk-v171';
 const MEDIA = 'tilotalk-media-v2';
 const DATA = 'tilotalk-data';
 const NOTE = 'tilotalk-bildirim'; // what the page has planned to remind of
 // Words, sentences, books: the address carries the fingerprint of the content. A stored file opens at once and is never asked for again;
 // changed content has a new address. Both lists are filled in by the build. MORE is stored only when a book is read aloud.
-const FILES = ['words6.json?v=d35df347', 'ipucu.json?v=31d85ce6', 'pv.json?v=03ddbb1a', 'phrases.json?v=5d9f4480', 'dialogs.json?v=25385a11', 'gram.json?v=10a9567f', 'books.json?v=1ebdc606', 'sinav.json?v=dffd556f', 'parca.json?v=01fb88e8', 'deneme.json?v=bbafe750', 'a/anl.json?v=6b24f170'];
+const FILES = ['words6.json?v=d35df347', 'ipucu.json?v=31d85ce6', 'pv.json?v=03ddbb1a', 'phrases.json?v=5d9f4480', 'dialogs.json?v=25385a11', 'gram.json?v=10a9567f', 'books.json?v=1ebdc606', 'sinav.json?v=ac5079d3', 'parca.json?v=01fb88e8', 'deneme.json?v=db2f02fd', 'a/anl.json?v=358e8005'];
 const MORE = ['a/tilov.json?v=0a8017c7', 'a/idx.json?v=ab1d4397', 'a/pt.json?v=8617b318', 'ab/meta.json?v=802c915b', 'ab/wt.json?v=0dc547e0'];
 const CORE = ['index.html', 'fb.js', 'live.js', 'grup-soru.js', 'lig.js', 'manifest.webmanifest',
   'icons/tilo-192.png', 'icons/tilo-512.png', 'icons/tilo-180.png',
@@ -19,7 +19,7 @@ const WARM = ['wave', 'cheer', 'trophy', 'dance', 'think', 'sad', 'heart', 'fire
   // the league emblem is in the top bar of every page
   .concat(Array.from({ length: 18 }, (_, k) => `img/ld/${k}.webp`))
   // the listener for the speaking exercises
-  .concat(['mic.js', 'tok2.json', 'ort.js', 'ear7.js', 'ear.bin'].map(p => `k1/${p}`));
+  .concat(['mic.js', 'tok2.json', 'ort.js', 'ear8.js', 'ear.bin'].map(p => `k1/${p}`));
 const warm = () => caches.open(MEDIA).then(c => Promise.all(WARM.map(u => c.match(u).then(h => h || c.add(u)).catch(() => {}))));
 
 /* ---------- data files ---------- */
@@ -70,7 +70,7 @@ self.addEventListener('activate', e => {
     .then(() => self.clients.claim()));
   e.waitUntil(tidy().catch(() => {}));
   // clips, small badge pictures and sound packs from earlier versions are no longer used
-  e.waitUntil(caches.open(MEDIA).then(c => c.keys().then(rs => Promise.all(rs.filter(r => /\/k1\/(?:ear[1-6]|ses[12])\.js|\/a\/t\d\d\.mp3|\/tilo-p\.webp|\/(?:isik-\d|vakit-\d|gun-\d|kapak)\.webp|\/img\/tilo-(?:w-\w+|cheer|dance|fire|heart|listen|read|run|sad|sleep|speak|star|teach|think|trophy|wave|wow)\.webp|\/tiloa-|\/tilo-(acc|lv)-|\/games1\.webp|\/img\/tv\/|\/tilo-d\.webp|\/img\/l[gvc]\/|\/img\/b[dl]\/|\/a\/w\d\d\.mp3|\/a\/p\d+\.mp3|\/a\/l[a-z]\d+\.mp3|\/ab\/l-|\/ab\/c2-[1-5]-\db?\.mp3|\/img\/tilo-(?:[abeg]|k[12])\.webp|\/ab\/(a1-1-[0123]|a1-2-[234]|a1-3-[23]|a1-4-[02]|a1-5-[01234]|a2-1-1|a2-2-[0124]|a2-3-[023]|a2-4-[0123]|a2-5-[0123]|b1-2-[23]|b1-3-[23]|b1-4-[02]|b1-5-[01]|c2-2-[01])\.mp3/.test(r.url)).map(r => c.delete(r))))).then(warm).catch(() => {}));
+  e.waitUntil(caches.open(MEDIA).then(c => c.keys().then(rs => Promise.all(rs.filter(r => /\/k1\/(?:ear[1-7]|ses[12])\.js|\/a\/t\d\d\.mp3|\/tilo-p\.webp|\/(?:isik-\d|vakit-\d|gun-\d|kapak)\.webp|\/img\/tilo-(?:w-\w+|cheer|dance|fire|heart|listen|read|run|sad|sleep|speak|star|teach|think|trophy|wave|wow)\.webp|\/tiloa-|\/tilo-(acc|lv)-|\/games1\.webp|\/img\/tv\/|\/tilo-d\.webp|\/img\/l[gvc]\/|\/img\/b[dl]\/|\/a\/w\d\d\.mp3|\/a\/p\d+\.mp3|\/a\/l[a-z]\d+\.mp3|\/ab\/l-|\/ab\/c2-[1-5]-\db?\.mp3|\/img\/tilo-(?:[abeg]|k[12])\.webp|\/ab\/(a1-1-[0123]|a1-2-[234]|a1-3-[23]|a1-4-[02]|a1-5-[01234]|a2-1-1|a2-2-[0124]|a2-3-[023]|a2-4-[0123]|a2-5-[0123]|b1-2-[23]|b1-3-[23]|b1-4-[02]|b1-5-[01]|c2-2-[01])\.mp3/.test(r.url)).map(r => c.delete(r))))).then(warm).catch(() => {}));
 });
 /* ---------- notifications ----------
    The page leaves a list (nt.json, 10h_bildirim.js): on; q = from and to which minute of the day; z = up to when everything has been shown;

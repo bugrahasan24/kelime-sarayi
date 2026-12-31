@@ -1,0 +1,78 @@
+# Google Play sürümü: playstore/ değişince projeyi derler ve benzetilmiş Android telefonda açıp dener.
+# Çıkan .aab paketi Play Console'a elle yüklenir. İmza için iki gizli değer gerekir (playstore/REHBER.md); yoksa paket imzasızdır.
+name: Google Play sürümü
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'claude/**', 'codex/**']
+    paths: ['playstore/**', '.github/workflows/playstore.yml']
+permissions:
+  contents: read
+concurrency: { group: 'playstore-${{ github.ref }}', cancel-in-progress: true }
+jobs:
+  derle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: 8.14.3 }
+      - name: Dosyaları hazırla
+        working-directory: playstore
+        run: npm ci --ignore-scripts --no-audit --no-fund && node hazirla.mjs
+      - name: Derle
+        working-directory: playstore
+        env:
+          SURUM_NO: ${{ github.run_number }}
+          ANAHTAR: ${{ secrets.PLAY_ANAHTAR }}
+          PLAY_ANAHTAR_SIFRE: ${{ secrets.PLAY_ANAHTAR_SIFRE }}
+        run: |
+          if [ -n "$ANAHTAR" ]; then printf '%s' "$ANAHTAR" | base64 -d > "$RUNNER_TEMP/yukleme.jks"; export PLAY_ANAHTAR_DOSYA="$RUNNER_TEMP/yukleme.jks"; else echo "::notice::Paket imzasız: PLAY_ANAHTAR gizli değeri yok"; fi
+          gradle --no-daemon :app:bundleDebug :app:bundleRelease
+          rm -f "$RUNNER_TEMP/yukleme.jks"
+          ls -l app/build/outputs/bundle/*/
+      - name: Deneme telefonu için paket
+        run: |
+          curl -sSLo bt.jar https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar
+          # yalnız bu denemeye özel, atılan anahtar
+          keytool -genkeypair -keystore deneme.jks -storepass denemedeneme -keypass denemedeneme -alias deneme -keyalg RSA -validity 30 -dname CN=deneme
+          java -jar bt.jar build-apks --mode=universal --bundle=playstore/app/build/outputs/bundle/debug/app-debug.aab --output=t.apks --ks=deneme.jks --ks-pass=pass:denemedeneme --ks-key-alias=deneme --key-pass=pass:denemedeneme
+          unzip -o t.apks universal.apk && ls -l universal.apk
+          java -jar bt.jar build-apks --bundle=playstore/app/build/outputs/bundle/debug/app-debug.aab --output=s.apks
+          java -jar bt.jar get-size total --apks=s.apks
+      - uses: actions/upload-artifact@v4
+        with: { name: tilotalk-aab, path: playstore/app/build/outputs/bundle/release/app-release.aab, retention-days: 14 }
+      - uses: actions/upload-artifact@v4
+        with: { name: deneme-apk, path: universal.apk, retention-days: 7 }
+  dene:
+    needs: derle
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: { api: [30, 35] }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: playstore/deneme }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/download-artifact@v4
+        with: { name: deneme-apk }
+      - name: KVM
+        run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Benzetilmiş telefonda aç ve dene
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disk-size: 6000M
+          script: node playstore/deneme/dene.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'ekran-${{ matrix.api }}', path: "ekran*.png\nkayit.txt", if-no-files-found: ignore, retention-days: 7 }
