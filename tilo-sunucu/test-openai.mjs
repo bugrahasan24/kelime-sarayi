@@ -9,6 +9,12 @@ let called=0;
 globalThis.fetch=async(u,r)=>{assert.equal(u,'https://api.openai.com/v1/chat/completions');called++;let data=JSON.parse(r.body);assert.equal(data.store,false);return Response.json({choices:[{message:{content:data.response_format?JSON.stringify({en:'Hello!',tr:'Merhaba!',mood:'happy',sev:'A1'}):'Örnek'}}]})}
 let req=(path,q,o='https://bugrahasan24.github.io')=>app.fetch(new Request('https://example.com/'+path,{headers:{Origin:o},method:'POST',body:JSON.stringify(q)}),env,is);
 assert.equal((await req('koc',{metin:'hi'})).status,503)
+env.AI={run:async(model,{messages})=>{
+ assert.match(model,/gemma/);assert.match(messages.at(-1).content,/YDS/);assert.equal(messages[1].content,'past')
+ return {response:'Tilo'}
+}}
+assert.equal((await (await req('tilo-koc',{metin:'why',sinav:'YDS',gec:[[true,'past']]})).json()).cevap,'Tilo')
+assert.equal(called,0)
 env.OPENAI_API_KEY='test';env.OPENAI_DAILY_LIMIT='2'
 assert.equal((await req('koc',{metin:'hi'},'https://other.example')).status,403)
 assert.equal((await req('koc',{})).status,400)
