@@ -38,7 +38,9 @@ jobs:
       - name: Deneme telefonu için paket
         run: |
           curl -sSLo bt.jar https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar
-          java -jar bt.jar build-apks --mode=universal --bundle=playstore/app/build/outputs/bundle/debug/app-debug.aab --output=t.apks
+          # yalnız bu denemeye özel, atılan anahtar
+          keytool -genkeypair -keystore deneme.jks -storepass denemedeneme -keypass denemedeneme -alias deneme -keyalg RSA -validity 30 -dname CN=deneme
+          java -jar bt.jar build-apks --mode=universal --bundle=playstore/app/build/outputs/bundle/debug/app-debug.aab --output=t.apks --ks=deneme.jks --ks-pass=pass:denemedeneme --ks-key-alias=deneme --key-pass=pass:denemedeneme
           unzip -o t.apks universal.apk && ls -l universal.apk
           java -jar bt.jar build-apks --bundle=playstore/app/build/outputs/bundle/debug/app-debug.aab --output=s.apks
           java -jar bt.jar get-size total --apks=s.apks

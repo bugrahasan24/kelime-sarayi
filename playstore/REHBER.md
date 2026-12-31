@@ -15,12 +15,13 @@ Paket `.github/workflows/playstore.yml` ile GitHub'da derlenir; Android Studio g
 5. **Paket:** Actions > Google Play sürümü > Run workflow. Biten çalışmadan `tilotalk-aab` indirilir, Play Console > Test > Kapalı test bölümüne yüklenir. Sürüm numarası her derlemede kendiliğinden artar.
 6. **Abonelik** (Para kazanma > Abonelikler; önce bir paket yüklenmiş olmalı). Tek abonelik, kimliği `tilotalk.pro`, adı `TiloTalk Pro`. İçinde otomatik yenilenen temel planlar:
 
-| Temel plan kimliği | Süre | Teklif |
-| --- | --- | --- |
-| `ay` | 1 ay | 7 gün ücretsiz |
-| `alti` | 6 ay | 7 gün ücretsiz |
-| `yil` | 1 yıl | 7 gün ücretsiz |
-| `uc` (şimdilik kapalı) | 3 ay | 7 gün ücretsiz |
+| Temel plan kimliği | Süre | Fiyat | Teklif |
+| --- | --- | --- | --- |
+| `ay` | 1 ay | 199,99 TL | 7 gün ücretsiz |
+| `alti` | 6 ay | 799,99 TL | 7 gün ücretsiz |
+| `yil` | 1 yıl | 999,99 TL | 7 gün ücretsiz |
+
+   3 aylık plan (`uc`) kapalıdır, açılmaz (kullanıcı kararı).
 
    Teklif: "Yeni müşteri edinme", bu aboneliği hiç almamış olanlar, tek aşama, ücretsiz deneme, 7 gün. Başka süre girilirse uygulama onu deneme saymaz. Uygulama fiyatı Play'den okur; Play'de açılmayan plan görünmez.
 7. **Lisans testi** (Ayarlar > Lisans testi): kendi Gmail adresin eklenir, satın alma ücret alınmadan denenir. Satın alma, iptal, geri yükleme, bildirim, mikrofon ve geri tuşu gerçek telefonda denenir.
