@@ -27,6 +27,8 @@ Paket `.github/workflows/playstore.yml` ile GitHub'da derlenir; Android Studio g
 7. **Lisans testi** (Ayarlar > Lisans testi): kendi Gmail adresin eklenir, satın alma ücret alınmadan denenir. Satın alma, iptal, geri yükleme, bildirim, mikrofon ve geri tuşu gerçek telefonda denenir.
 8. 14 gün dolunca "Üretim erişimi" istenir, onaydan sonra yayına alınır.
 
+Not: Çok eski “Android System WebView” sürümünde (Android 11 benzetilmiş telefondaki 83) uygulama çalışır ama ana sayfanın renkleri bozuk görünür. Play'li telefonlarda bu parça kendiliğinden güncellenir.
+
 ## Mağaza kaydı
 
 - **Ad (30):** TiloTalk: İngilizce Öğren
