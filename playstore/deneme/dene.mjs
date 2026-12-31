@@ -33,13 +33,13 @@ if (ws) {
   await bekle(15000);
   resim('ekran-1.png');
   console.log('::notice::' + await js('navigator.userAgent'));
-  bak('mağaza sürümü olduğunu biliyor', await js('NAT()&&AND9()') === true);
-  bak('TiloPro köprüsü', await js('!!SBR()&&!!LNB()') === true);
-  bak('kelimeler yüklendi', await js('(async()=>{for(let i=0;i<30&&!W.length;i++)await new Promise(r=>setTimeout(r,500));return W.length})()') > 5000);
+  bak('mağaza sürümü olduğunu biliyor', await js('KS.nat&&Capacitor.getPlatform()==="android"') === true);
+  bak('TiloPro köprüsü', await js('!!Capacitor.Plugins.TiloPro&&!!Capacitor.Plugins.LocalNotifications') === true);
+  bak('kelimeler yüklendi', await js('(async()=>{for(let i=0;i<30&&!KS.W.length;i++)await new Promise(r=>setTimeout(r,500));return KS.W.length})()') > 5000);
   for (const f of ['img/tl-wave.webp', 'a/fx1.mp3', 'ab/meta.json', 'k1/ear.bin', 'k1/ort31.bin', 'lisans.txt'])
     bak(f, await js(`fetch('${f}').then(async r=>r.ok&&(await r.arrayBuffer()).byteLength>100&&!/html/.test(r.headers.get('content-type')||''))`) === true);
   bak('ses çözülüyor', await js(`fetch('a/fx1.mp3').then(r=>r.arrayBuffer()).then(b=>new OfflineAudioContext(1,44100,44100).decodeAudioData(b)).then(b=>b.duration>.1)`) === true);
-  const d = await js(`Promise.race([SBR().durum().then(r=>'cevap '+JSON.stringify(r),e=>'ret '+e.message),new Promise(r=>setTimeout(r,20000,'cevap yok'))])`);
+  const d = await js(`Promise.race([Capacitor.Plugins.TiloPro.durum().then(r=>'cevap '+JSON.stringify(r),e=>'ret '+e.message),new Promise(r=>setTimeout(r,20000,'cevap yok'))])`);
   bak('mağaza sorusu yanıt veriyor (bu telefonda Play yok)', /^(cevap \{|ret )/.test(d), d);
   bak('paylaşma var', await js(`navigator.canShare({files:[new File(['x'],'a.png',{type:'image/png'})]})`) === true);
   console.log('::notice::ekran ' + await js(`JSON.stringify([innerWidth,innerHeight,getComputedStyle(document.documentElement).getPropertyValue('--safe-area-inset-top'),(()=>{const e=document.createElement('i');e.style.cssText='position:fixed;height:env(safe-area-inset-top)';document.body.append(e);const h=e.getBoundingClientRect().height;e.remove();return h})()])`));
