@@ -9739,7 +9739,7 @@ function rBkRes(){const b=bookOf(G.bk),n=G.n0||G.qs.length,nx=G.pass&&bkNext(b);
    sinav.json (built by build/v9/sinav/kur.py): w words per exam [title, [word | [english, turkish]]], c sentences [title, [[en, tr]]],
    t lessons {id: [title, line, blocks]}, p passages {id: [title, text]}, q questions {t lesson, e part, p passage, g gap, k kind, s stem, o [right, wrong…], y why}.
    Every text and question is our own; the numbers about the exams are public */
-const snQAll=()=>SN?SN.q.length:353;
+const snQAll=()=>SN?SN.q.length:464;
 let SN=null,SNP=null,SNR=['',''];
 const SNOS=['kel','dil','cloze','tamam','ceviri','parag','diya','yakin','ptam','bozan'],SNOY=['kel','dil','cloze','tamam','ceviri','parag','diya','yakin','ptam','durum','bozan'],SNM={kel:2,dil:2,cloze:5,tamam:2,ceviri:1,parag:4,diya:1,yakin:1,ptam:1,bozan:1};
 /* id, name, line, tone, facts, parts of the questions, sentences, lessons, mock: [kind → questions, minutes, wrong answers that cost one right] */
@@ -9763,7 +9763,7 @@ const snWs=x=>SN.w[snK(x)]||[],snCs=x=>SN.c[snK(x)]||SN.c.osym,snE=x=>x.fl?['osy
 /* the numbers of the questions of one lesson, for this exam */
 const snQs=(x,t)=>{const e=snE(x);return SN.q.map((q,k)=>k).filter(k=>SN.q[k].t===t&&(e[0]!=='osym'||e.includes(SN.q[k].e)))};
 const snOk=a=>a.filter(k=>S.sn.q[k]).length;
-function loadSN(){if(SN)return Promise.resolve(SN);return SNP=SNP||fetch('sinav.json?v=ac5079d3').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{for(const x of SNX){if(x.w)d.w[x.id]=d.w[x.w];if(x.s)d.c[x.id]=d.c[x.s]}return SN=d}).catch(e=>{SNP=null;throw e})}
+function loadSN(){if(SN)return Promise.resolve(SN);return SNP=SNP||fetch('sinav.json?v=9eb845e2').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{for(const x of SNX){if(x.w)d.w[x.id]=d.w[x.w];if(x.s)d.c[x.id]=d.c[x.s]}return SN=d}).catch(e=>{SNP=null;throw e})}
 /* a word of a set: its number in the word list, or its own pair */
 const snI=w=>typeof w==='string'?IDX.get(w.toLowerCase())??IDX.get(w):null,snIds=l=>l.map(snI).filter(i=>i!=null);
 const snWait=()=>{loadSN().then(()=>{if(CUR==='sinavlar')refreshView()}).catch(()=>{const e=$('#snw');if(e)e.textContent='Sınavlar yüklenemedi. İnterneti kontrol edip yeniden dene.'});return '<p class="empty" id="snw">Yükleniyor…</p>'};
@@ -11429,10 +11429,10 @@ function imSet(){document.documentElement.classList.toggle('imm',IMM.includes(CU
    A way of its own beside the levels (#yol/yds and so on, HZE). It climbs from below: every word set of sinav.json is a part with lessons of five words, a lesson for every kind of question,
    sentences, speaking, a review and a test; after every third part a short mock, at the summit the mocks with as many questions as the exam (deneme.json, HZM: [questions, minutes]).
    HZU: [list of sinav.json, set] in their order. S.sn.hr {lgs|ydt|yds|fen|sag|sos: {step: stars, .5 = skipped by the level check}}: the names of the steps must not change. The whole path belongs to Pro (HZF: free steps, none), hearts are never lost here */
-const HZE=['lgs','ydt','yds','yokdil'],HZF=0,HZG=[9,6,11,8],HZU={lgs:[0,1,2,3,4,5,6,7,8,9].map(j=>['lgs',j]),ydt:[0,1,2,3,4,5].map(j=>['ydt',j]),yds:[0,4,6,9,1,10,5,7,11,2,8,3,12].map(j=>['yds',j]),...Object.fromEntries(['fen','sag','sos'].map(f=>[f,[[f,0],['yds',HZG[0]],[f,1],['yds',HZG[1]],[f,2],['yds',HZG[2]],['yds',HZG[3]],[f,3]]]))},
+const HZE=['lgs','ydt','yds','yokdil'],HZF=0,HZG=[9,6,11,8],HZU={lgs:[0,1,2,3,4,5,6,7,8,9].map(j=>['lgs',j]),ydt:[0,1,2,3,4,5,6,7,8,9,10].map(j=>['ydt',j]),yds:[0,4,6,9,1,10,5,7,11,2,8,3,12,13,17,14,15,16].map(j=>['yds',j]),...Object.fromEntries(['fen','sag','sos'].map(f=>[f,[[f,0],['yds',HZG[0]],[f,1],['yds',HZG[1]],[f,2],['yds',HZG[2]],['yds',HZG[3]],[f,3],[f,4],[f,6],[f,5]]]))},
  HZB={...Object.fromEntries(['lgs','ydt','yds'].map(e=>[e,[1,2,3,4,5].map(n=>[e+n])])),...Object.fromEntries(['fen','sag','sos'].map(f=>[f,['',2,3,4,5].map(n=>['kom'+n,f+n])]))},HZL='tilotalk-den',HZM={lgs:[10,15],ydt:[80,120]},hzM=(x=hzX())=>HZM[x.id]||[80,180];
 let DN=null,DNP=null,HZC={},HZS=0;
-function loadDN(){if(DN)return Promise.resolve(DN);return DNP=DNP||Promise.all([loadSN(),fetch('deneme.json?v=57f737a8').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})]).then(([,d])=>{Object.assign(SN.p,d.p);DN=d;if(MD==='yol')top();return DN}).catch(e=>{DNP=null;throw e})}
+function loadDN(){if(DN)return Promise.resolve(DN);return DNP=DNP||Promise.all([loadSN(),fetch('deneme.json?v=3d375090').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})]).then(([,d])=>{Object.assign(SN.p,d.p);DN=d;if(MD==='yol')top();return DN}).catch(e=>{DNP=null;throw e})}
 const hzX=()=>snX(HZE.includes(S.ui.hz)?S.ui.hz:'yds'),hzK=()=>snK(hzX()),hzD=(k=hzK())=>{const o=S.sn.hr||(S.sn.hr={});return o[k]||(o[k]={})},
  hzNd=o=>Object.values(o).filter(s=>s>=1).length,hzAll=()=>Object.values(S.sn.hr||{}).reduce((a,o)=>a+hzNd(o),0);
 const HZN={w:['cards','Yeni kelimeler'],d:['bookopen','Soru türü'],c:['chat','Cümle çalışması'],s:['mic','Konuşma'],r:['repeat','Pekiştirme'],t:['trophy','Bölüm testi'],k:['clock','Kısa deneme'],b:['crown','Büyük deneme']};
