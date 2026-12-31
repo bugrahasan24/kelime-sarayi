@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`, Android kabuğu `playstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v176`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v180`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -60,6 +60,7 @@
 - Tilo ses paketleri `a/tnNN.mp3`: yeni kayıtlar yeni pakete eklenir (tn25’ten sonrası), `a/anl.json` boş kayıtla 60’ın katına tamamlanır; eski paketler telefonlarda saklı olduğundan değiştirilmez.
 
 ## Durum
+- v180 · YÖKDİL ortak bölümünde 40 soru (20 cümle tamamlama, 20 çeviri) ÖSYM kelime düzeyine getirildi. Değişen sorular yarım denemelerde yeniden sorulur (`DN180`). Öğretmen kontrolü bekliyor.
 - v179 · YDT, YDS ve YÖKDİL'de kesintisiz süreli prova ve duraklatılabilir çalışma ayrıldı. Eski sonuçlar geçmişte kalır, yeni prova ortalamasına girmez. Yol denemesi için %80 yanıt ve %50 doğru gerekir. Ücretsiz 10 soruluk tanı, soru süresi, yanlış konuları 2. ve 7. gün yeniden sınama eklendi. Kısa denemeler dört bölümde 80 ayrı soru kullanır. 115 tam deneme kaydı güncellendi, ders havuzuna 97 soru eklendi. Güncellenen sorular EX179 ile işaretli. Ölçümler sinav-analiz/denetim-v179.csv dosyasında. Tarayıcı testi için python tests/sinav.py çalıştırılır. Gerçek adaylarla güçlük eşitlemesi ve mağaza ödemesi doğrulanmadı.
 - v178 · YDT denemelerinde 65 soru (30 çeviri, 20 cümle tamamlama, 15 yakın anlam) ÖSYM kelime düzeyine yakın yeniden yazıldı, 5 boşluk doldurma metni genişletildi. Düzeltme: v167–v176 arasında değişen sorular yarım kalan denemelerde eski seçimle açılıyordu; artık yeniden sorulur (`DN177`, `DN178`, `exChanged`). Kayıtlı denemedeki soru değişirse `hzPut` içindeki `rev` artırılır ve değişen sorular yeni bir listeye yazılır.
 - v177 · Yalnız YDT, YDS, YÖKDİL. Yeni kelimeler tek tek görsel kartlar, çeviri ve sınav ipucuyla çalışılır. Sınav yolunda 4 × 20 kısa denemenin toplam dağılımı tam kitapçıkla eşleşir. 50 soru yenilendi, 30 YÖKDİL metni genişletildi, 9 yeni okuma sorusu ve 15 eski soru sırayı koruyarak ders havuzuna eklendi. 25 formun anahtarlı puanlama testi geçti. Bağımsız çözüm ve pilot bekliyor. Ölçümler sinav-analiz/karsilastirma-v177.md içinde.
