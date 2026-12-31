@@ -100,17 +100,20 @@ input,textarea{font:inherit;color:var(--ink)}
 .dkt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;height:52px;color:var(--mut);-webkit-touch-callout:none}
 .dki{display:grid;place-items:center;width:44px;height:36px;transition:transform .2s ease}.dki .i{width:29px;height:29px}
 .dkt:active .dki{transform:scale(.9)}
+/* the word below the drawing. Large letters grow it only as far as six of them stand side by side */
+.dkt{gap:1px}.dkt .dki{height:29px}.dkt .dki .i{width:25px;height:25px}.dkx{display:block;font-size:min(calc(11.5px*var(--fz,1)),12.5px);font-weight:800;line-height:14px;letter-spacing:-.15px;white-space:nowrap}.dkc .dkx{font-weight:800}
+@media(max-width:379px){.dkx{font-size:min(calc(10.5px*var(--fz,1)),11px);letter-spacing:-.25px}}@media(max-width:340px){.dkx{font-size:min(calc(10px*var(--fz,1)),10px);letter-spacing:-.35px}}
 /* a coloured ground (dkz) slides below the drawings; the drawings stay where they are and only change from grey to colour. Nothing but place and opacity is moved: the phone does that without painting anew */
 .dkz{position:absolute;z-index:0;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/var(--dn,5));border-radius:26px;background:var(--dkw);will-change:transform;transition:transform .34s cubic-bezier(.25,1,.35,1),opacity .2s;pointer-events:none;font-style:normal}
 .dkc{position:absolute;z-index:2;inset:5px;display:grid;grid-template-columns:repeat(var(--dn,5),minmax(0,1fr));pointer-events:none}
-.dkc .dkt{opacity:0}.dkc .dkt,.dock>.dkt .dki{transition:opacity .2s ease,transform .2s ease}
+.dkc .dkt{opacity:0}.dkc .dkt,.dock>.dkt :is(.dki,.dkx){transition:opacity .2s ease,transform .2s ease}
 .dkc .dkt{color:var(--co)}:root[data-theme=night] .dkc .dkt{color:#ff9a8d}.df9{fill:none;stroke:currentColor;stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}.df9 .f{fill:currentColor}.df9 .w{fill:none;stroke:var(--dkw)}.df9 .wd{fill:var(--dkw);stroke:none}.dki .df9{stroke-width:1.850}.df9 .wv{stroke-width:1.600}/* the dumbbell: filled, and beside the chosen page the same outline drawn hollow */.df9 .dh{fill:currentColor;stroke:none;display:none}.o9 .dh{display:inline}.o9 .dl{display:none}.df9 .k{stroke-width:1.500}.df9 .h{fill:none;stroke:var(--dkw);stroke-width:5}.o9 .h{stroke:var(--dkc);fill:var(--dkc)}.df9 .pg{opacity:0;fill:currentColor;stroke:var(--dkw);stroke-width:1.200}.o9 .f{fill:none}.o9 .w{stroke:currentColor}.o9 .wd{fill:currentColor}
 /* under the finger: the ground is moved with it, without any transition of its own */
-.dock.dg :is(.dkz,.dkc .dkt,.dkt .dki){transition:none}
-.dock.nw :is(.dkz,.dkc .dkt,.dkt .dki){transition:none}.dock.no .dkz{opacity:0}.dock.open::before{opacity:0}
+.dock.dg :is(.dkz,.dkc .dkt,.dkt .dki,.dkt .dkx){transition:none}
+.dock.nw :is(.dkz,.dkc .dkt,.dkt .dki,.dkt .dkx){transition:none}.dock.no .dkz{opacity:0}.dock.open::before{opacity:0}
 /* Pro */
-.dkp{color:#7a4be0;font-weight:900;gap:1px}:root[data-theme=night] .dkp{color:#b99bff}.dkp .dki{width:35px;height:35px;border-radius:50%;color:#fff;background:linear-gradient(160deg,#b08cff,#7c4df0 50%,#c04fc4);box-shadow:inset 0 1.500px 0 rgb(255 255 255/.4),inset 0 -2px 4px rgb(60 20 150/.3),0 4px 9px -3px rgb(90 40 190/.6)}
-.dkp .dki .i{width:20px;height:20px;stroke-width:2.200}.dkc .dkp{color:#7a4be0!important}:root[data-theme=night] .dkc .dkp{color:#c9b2ff!important}.dock.vp{--dkw:color-mix(in srgb,#8a5cf5 17%,var(--dkc))}
+.dkp{color:#7a4be0;font-weight:900;gap:1px}:root[data-theme=night] .dkp{color:#b99bff}.dkt.dkp .dki{width:29px;height:29px;border-radius:50%;color:#fff;background:linear-gradient(160deg,#b08cff,#7c4df0 50%,#c04fc4);box-shadow:inset 0 1.500px 0 rgb(255 255 255/.4),inset 0 -2px 4px rgb(60 20 150/.3),0 4px 9px -3px rgb(90 40 190/.6)}
+.dkt.dkp .dki .i{width:17px;height:17px;stroke-width:2.200}.dkc .dkp{color:#7a4be0!important}:root[data-theme=night] .dkc .dkp{color:#c9b2ff!important}.dock.vp{--dkw:color-mix(in srgb,#8a5cf5 17%,var(--dkc))}
 @media(prefers-reduced-motion:reduce){.dkz{transition:none!important}}
 /* the answer to a tap */
 .df9 :is(path,g,circle,rect){transform-origin:12px 12px}.dki .df9{overflow:visible}
@@ -1511,8 +1514,8 @@ html:has(#sheet:not([hidden]) .qts) .toasts{bottom:auto;top:calc(14px + env(safe
 .bev .i{flex:none;width:19px;height:19px;color:var(--co);margin-top:1px}
 .mish+.lkb{margin-top:10px}.lkb+.rw{margin-top:12px}.lkd{display:flex;align-items:center;gap:6px;font-weight:800;margin:6px 2px 0}.lkd .i{width:18px;height:18px;color:var(--ok)}.lkd+.rw{margin-top:10px}
 /* the line "12/61 ders tamam" opens the list of all lessons */
-/* only the words open the list, not the whole line: right of them lies Tilo */.hero9 button.meta{width:max-content;max-width:100%;align-self:flex-start;padding:0 6px 0 0;color:inherit;align-items:center;text-align:left;min-height:30px;margin-top:4px}
-.hero9 .meta .i{width:15px;height:15px;margin-left:3px;vertical-align:-3px}.hero9 .meta+.prog{margin-top:3px}
+/* how many lessons there are: small, above the name of the lesson; opens the list */.hero9 .htx .meta{position:relative;z-index:1;display:flex;align-items:center;justify-content:flex-start;gap:4px;width:max-content;min-height:44px;margin:-10px 0 -8px;padding:0 14px 0 3px;color:inherit;font-size:calc(15px*var(--fz,1));font-weight:800;opacity:1}
+.hero9 .meta .i{width:15px;height:15px}
 .lsh{font-size:calc(21px*var(--fz,1));font-weight:900;margin:4px 0 14px}.lsh small{font-size:calc(14px*var(--fz,1));color:var(--mut);font-weight:800;margin-left:4px}
 .lss .sh-x{margin-bottom:-6px}
 @media (max-width:350px){.lsh{font-size:calc(18.5px*var(--fz,1))}.lsh small{margin-left:2px}}
@@ -2346,8 +2349,8 @@ button.lbr{width:100%;border:0;font:inherit;font-weight:800;color:inherit;text-a
 .ozg{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin-top:14px;border-radius:17px;background:#fff;color:var(--z2);font-size:calc(16.5px*var(--fz,1));font-weight:900;box-shadow:0 3px 0 rgb(0 0 0/.18)}.ozg.pb9{color:#fff;background:linear-gradient(180deg,#ab8cff,#7c4df0 52%,#6a3be2);box-shadow:inset 0 2px 0 rgb(255 255 255/.42),0 0 0 2px rgb(255 255 255/.35),0 4px 0 2px #4622a8}.ozg .i{width:20px;height:20px}
 .ozw{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ozw>div{padding:13px 12px;border-radius:18px;background:var(--card);box-shadow:var(--sh1)}.ozw .ti{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;margin-bottom:8px}.ozw b{display:block;font-size:calc(15.5px*var(--fz,1));font-weight:900}.ozw small{display:block;font-size:calc(12.5px*var(--fz,1));font-weight:700;line-height:1.3;color:var(--mut);margin-top:2px}
 /* short screens (small phones, a browser with its bars): "Derse başla" is in sight without scrolling */
-@media(max-height:660px){.lvrow{margin-top:0}.pgv[data-p=lv]{margin-top:9px}.hero9{padding-top:11px;padding-bottom:13px}.hero9 .hcr .crest{width:46px;height:46px}.hero9 .htx{min-height:112px}.hero9 .htilo{width:158px;height:169px;top:-16px;right:-26px}.hero9 .htb{width:106px;height:146px}.hero9 button.meta{margin-top:0}}
-@media(max-height:600px){.hero9 .hcr .crest{width:38px;height:38px}.hero9 .hlv{font-size:calc(17px*var(--fz,1))}.hero9 .hh small{font-size:calc(12px*var(--fz,1))}.hero9 .htx{min-height:86px}.hero9 .htilo{width:138px;height:147px;top:-14px;right:-23px}.hero9 .htb{width:92px;height:126px}.hero9 h2{font-size:calc(20px*var(--fz,1))}.hero9 .sub{font-size:calc(13px*var(--fz,1));margin-top:1px}.hero9 .lbl{margin-top:2px}.hero9 button.meta{min-height:24px}.hero9 .play{height:50px}.hero9 .nav{height:50px}}
+@media(max-height:660px){.lvrow{margin-top:0}.pgv[data-p=lv]{margin-top:9px}.hero9{padding-top:11px;padding-bottom:13px}.hero9 .hcr .crest{width:46px;height:46px}.hero9 .htx{min-height:112px}.hero9 .htilo{width:158px;height:169px;top:-16px;right:-26px}.hero9 .htb{width:106px;height:146px}}
+@media(max-height:600px){.hero9 .hcr .crest{width:38px;height:38px}.hero9 .hlv{font-size:calc(17px*var(--fz,1))}.hero9 .hh small{font-size:calc(12px*var(--fz,1))}.hero9 .htx{min-height:86px}.hero9 .htilo{width:138px;height:147px;top:-14px;right:-23px}.hero9 .htb{width:92px;height:126px}.hero9 h2{font-size:calc(20px*var(--fz,1))}.hero9 .sub{font-size:calc(13px*var(--fz,1));margin-top:1px}.hero9 .lbl{margin-top:2px}.hero9 .play{height:50px}.hero9 .nav{height:50px}}
 @media(max-height:580px){.vs9{height:46px;margin:4px 0 10px}.vs9 button{width:34px;height:34px}.vs9 .c{width:43px;height:43px;font-size:calc(19px*var(--fz,1))}}
 
 .lvn9{font-size:calc(13px*var(--fz,1));margin:9px 4px 0;text-align:center}
@@ -2714,17 +2717,18 @@ html.axl main{padding-bottom:calc(var(--dks) + 12px)}
 .bx9 .i{width:17px;height:17px;flex:none;color:var(--ht,var(--hc))}.bx9>button{position:absolute;right:2px;top:2px;width:44px;height:44px;display:grid;place-items:center;z-index:2}
 /* the name of the lesson: written once, so it makes room for the open box */
 .pgs>.hero9 .htx h2:not(.lg){font-size:calc(36px*var(--fz,1));line-height:1.05;letter-spacing:-.8px;margin:4px 0 0 2px;max-width:none}.htx h2{transition:opacity .2s}.pgs>.hero9 .htx h2.lg{font-size:calc(26px*var(--fz,1));line-height:1.15;letter-spacing:-.4px;margin:4px 0 0 2px;max-width:72%}
-.pgs>.hero9 .htx .lbl{margin:6px 0 0 3px}.htx:has(~.vw9 .bx9)>:is(h2,.lbl){opacity:0}
+.pgs>.hero9 .htx .lbl{margin:6px 0 0 3px}.htx:has(~.vw9 .bx9)>:is(h2,.lbl,.meta){opacity:0}
+/* a menu or a box is open: the cards do not go along with the finger */.pgv[data-p=lv]:has(.lt9.o,.bx9),.pgv[data-p=lv]:has(.lt9.o,.bx9) *{touch-action:none}.pgv[data-p=lv] .bx9 :is(ul,li){touch-action:pan-y!important}
 /* the numbers: the chosen one always in the middle, the others move along (vsMorph) */
 .vs9{display:block}.vs9::before{left:0;right:0}.vs9 button{position:absolute;top:50%;left:calc(50% + var(--k)*21%);transform:translate(-50%,-50%);transition:left .34s cubic-bezier(.3,1.1,.5,1),opacity .25s,width .25s,height .25s}.vs9 .f{opacity:0;pointer-events:none}
-.vs9 .c.k{background:rgb(255 255 255/.84)}.vs9 .c:not(.k)::before{content:"";position:absolute;left:50%;top:-14px;width:8px;height:8px;margin-left:-5px;border:solid #fff;border-width:3px 0 0 3px;border-radius:2px;transform:rotate(45deg)}
+.vs9 .c.k{background:rgb(255 255 255/.84)}.vs9{isolation:isolate}.vs9 .t{z-index:1}
 .hero9 .play.lk9{background:rgb(255 255 255/.9)}
 /* the three kinds of lesson: boxes of the same size */
 .lt9{width:131px}.lt9 button{width:100%;padding:0 9px;gap:5px;font-size:calc(14.5px*var(--fz,1))}.lt9>button .ch{margin-left:auto}.lt9 .i{width:17px;height:17px}.lt9 .ch .i{width:13px;height:13px}.lt9>div{left:0;justify-items:stretch}
 .hero9 .hh small{font-size:calc(13px*var(--fz,1))}
 @media(max-width:379px){.hero9 .hh small{font-size:calc(12.5px*var(--fz,1))}.lt9{width:114px}.lt9 button{font-size:calc(14px*var(--fz,1))}.lt9 button:not(.ik)>.i{display:none}.lt9 .ik>.i{width:14px;height:14px}}
 @media(max-width:350px){.hero9 .hh small{font-size:calc(11.5px*var(--fz,1))}.lt9{width:102px}.lt9 button{font-size:calc(13.5px*var(--fz,1))}.lt9 .ik{padding:0 6px;gap:4px}.pgs>.hero9 .htx h2:not(.lg){font-size:calc(31px*var(--fz,1))}.pgs>.hero9 .htx h2.lg{font-size:calc(23px*var(--fz,1))}.bx9 li{font-size:calc(18px*var(--fz,1))}.bx9 .se li{font-size:calc(13px*var(--fz,1))}.bx9 p{font-size:calc(13px*var(--fz,1))}}
-@media(max-height:580px){.bx9{bottom:6px}.vs9 .c:not(.k)::before{display:none}}
+@media(max-height:580px){.bx9{bottom:6px}}
 @media(prefers-reduced-motion:reduce){.lt9 *,.bx9,.vs9 button{transition:none!important;animation:none!important}}
 
 /* ---------- one lesson card for all levels: ground and Tilo stand still, only the writing moves (hbSet, 06a_kaydir.js) ---------- */
@@ -4144,11 +4148,8 @@ function lgToday(r){if(r.me)return xpDay(DAY());if(r.re)return 0;const p0=S.lg.g
 const lgSee=bd=>{const me=bd.findIndex(r=>r.me);S.lg.bh={w:S.lg.w,t:S.lg.t,k:bd.slice(me+1).map(r=>r.k)}};
 /* rivals who went past since the learner last looked */
 function lgPassed(bd){const h=S.lg.bh;if(!h||h.w!==S.lg.w||h.t!==S.lg.t)return[];const me=bd.findIndex(r=>r.me);return bd.slice(0,me).filter(r=>h.k.includes(r.k)).reverse()}
-/* all XP goes through here; overtaking is announced once per burst */
-let lgT=0,lgA=null;
-function lgAdd(n){if(ligOff())return;const a=board(),ra=a.findIndex(r=>r.me);if(!lgA)lgA={r:ra+1,up:new Set(a.slice(0,ra).map(r=>r.k))};S.lg.p+=n;const bd=board();lgSee(bd);lgNet();clearTimeout(lgT);
- lgT=setTimeout(()=>{const x=lgA;lgA=null;if(!x||!S||!W.length)return;const b=board(),r=b.findIndex(q=>q.me),got=b.slice(r+1).filter(q=>x.up.has(q.k)),U=lgUp(S.lg.t,b.length);if(r+1>=x.r||!got.length)return;
-  const nm=got[0].n+(got.length>1?' ve '+(got.length-1)+' kişi daha':'');news((r===0?'Ligde birincisin!':U&&r<U&&x.r>U?'Yükselme bölgesine girdin!':'Ligde '+(r+1)+'. oldun!'),'Geçtiğin: '+nm,r===0?'trophy':'run','lig')},1500)}
+/* all XP goes through here */
+function lgAdd(n){if(ligOff())return;S.lg.p+=n;lgSee(board());lgNet()}
 function myRank(){return board().findIndex(r=>r.me)+1}
 /* a new week. Without points in the old one nobody was in a group: the league stays as it is */
 function leagueRoll(){const w=weekStart(),o=S.lg;if(!o.w){o.w=w;o.p=o.p||0;o.s=lgSeed();return}
@@ -4189,10 +4190,10 @@ function lgNet(){const o=S.lg;if(!lgOn()||!o.w||!o.p||o.old)return;const u=LGO.u
  if(o.g&&o.gu===u)return LGO.push(o.g,lgMe());
  if(lgJ||Date.now()<lgJt)return;lgJ=1;const w=o.w,t=o.t,q={w,t,d:lgWin(lgOff(w)),b:Math.round(lgTarget(w,t)),s:lgSeed()};
  LGO.join(q,lgMe()).then(r=>{lgJ=0;const o=S.lg;if(r&&o.w===w&&o.t===t&&!o.old&&LGO.uid()===u)lgTook(r,u)},()=>{lgJ=0;lgJt=Date.now()+6e4}).then(lgDraw)}
-function lgTook(r,u){const o=S.lg;Object.assign(o,{g:r.id,gu:u,gs:r.s,gb:r.b,gd:r.d,gm:lgCut(r.m)});delete o.bh;lgA=null;clearTimeout(lgT);touch();save();top();
+function lgTook(r,u){const o=S.lg;Object.assign(o,{g:r.id,gu:u,gs:r.s,gb:r.b,gd:r.d,gm:lgCut(r.m)});delete o.bh;touch();save();top();
  let nu=0;if(!S.st.lgn){S.st.lgn=1;if(S.set.lgi&&!S.ui.lgi)S.ui.lgi=nu=1;news('Lig grubuna girdin',`Gruptakiler seni “${lgMe().n}” olarak görür${S.set.lgi?', adına dokununca ilerlemeni de':''}`,'wave','grup')}
  if(nu||o.p>((o.gm[u]||{}).p||0))lgNet()}
-function lgQuit(){const o=S.lg,p=o.g&&LGO&&LGO.uid()===o.gu?LGO.leave(o.g):null;for(const k of['g','gu','gs','gb','gd','gm','bh'])delete o[k];lgA=null;touch();save();return p}
+function lgQuit(){const o=S.lg,p=o.g&&LGO&&LGO.uid()===o.gu?LGO.leave(o.g):null;for(const k of['g','gu','gs','gb','gd','gm','bh'])delete o[k];touch();save();return p}
 /* last week's group: the last points of the others come from the server, or the ones known here count */
 function lgWait(){clearTimeout(lgW);lgW=setTimeout(()=>{lgW=0;if(S&&S.lg.old){lgClose(S.lg.old);top();lgDraw();lgNet()}},LGO?9000:15000);const o=S.lg.old;if(LGO&&LGO.uid()===o.gu)LGO.end(o.g,{...lgMe(),p:o.p})}
 const LGK={quit:()=>lgQuit(),on(a){LGO=a;LGK.user()},user(){if(!S||!W.length||!LGO)return;leagueRoll();if(S.lg.old)lgWait();else{lgNet();const o=S.lg;if(lgOn()&&o.g&&o.gu===LGO.uid())LGO.pull(o.g)}lgDraw()},
@@ -4713,7 +4714,7 @@ function toast(m){ptlLet();if(TQ.includes(m))return;if(TQ.length>=4)TQ.shift();T
 const NWQ=[],NWC={trophy:'255 196 84',star:'255 206 92',fire:'255 140 84',run:'146 126 246',sad:'140 170 214',cheer:'112 206 178',wave:'255 150 132',teach:'120 184 240'};let NWT=0,NWK=0,NWE=0;
 function news(m,u,p,k,f){if(nuOn())return;const j=NWQ.findIndex(x=>x[3]===k);if(j>=0)NWQ.splice(j,1);if(NWQ.length>3)NWQ.shift();NWQ.push([m,u,p,k,f]);clearTimeout(NWT);NWT=setTimeout(nwTick,60)}
 /* something lies over the home page: neither the bubble of Tilo nor news may show, and what shows goes at once */
-const hmFr=()=>CUR!=='home'||document.hidden||!!QPO||!!LVO||!!WP||mnOn()||dkOpen()||!$('#sheet').hidden||!!$('#boot,#yer9,#pm9,#bdg,#qsg,#flx,#tur,#yas')||ptlOn();
+const hmFr=()=>CUR!=='home'||document.hidden||!!QPO||!!LVO||!!HXM||!!HXB||!!WP||mnOn()||dkOpen()||!$('#sheet').hidden||!!$('#boot,#yer9,#pm9,#bdg,#qsg,#flx,#tur,#yas')||ptlOn();
 const nwOk=()=>!hmFr()&&!tBusy&&!NWE&&!$('#tsay');
 function nwTick(){clearTimeout(NWT);if(!NWQ.length){NWK=0;return}if(!nwOk())NWK=0;else if(++NWK>2){NWK=0;nwShow(NWQ.shift())}NWT=setTimeout(nwTick,350)}
 async function nwShow(x){NWE=1;const i=new Image();i.alt='';i.draggable=false;i.src=`img/tilo-${x[2]}.webp`;await Promise.race([i.decode().catch(()=>{}),wait(1500)]);NWE=0;if(!nwOk()){if(!NWQ.some(y=>y[3]===x[3]))NWQ.unshift(x);clearTimeout(NWT);NWT=setTimeout(nwTick,350);return}
@@ -4796,10 +4797,10 @@ function top(){if(!S)return;const mb=$('#mnb');if(mb){if(!mb.innerHTML)mb.innerH
 const mnOn=()=>$('.top').classList.contains('mno');
 function mnTiles(){const l=curLevel(),n=hzNd(hzD()),p=ozP(),T=(k,b,s,t,g,pr)=>k===MD?'':`<button class="mnt" data-act="go" data-h="${k}"><i style="background-image:url(img/${g}.webp)"></i>${t?`<img src="img/tl-${t}.webp" alt="" draggable="false">`:''}${pr?proTag():''}<span><b>${b}</b><small>${s}</small></span></button>`;
  return T('home','Dersler',`${l} · ${LVN[l]}`,'','mn-kitap')+T('yol','Sınav yolu',`${hzX().n}${n?` · ${n} adım bitti`:hzX().fl?'':' yolu'}`,'','mn-yol2')+T('ozel','Sana özel',p?esc(p[1]):'Amacına göre çalış','','mn-kose',need('ozel'))}
-function mnTog(v){const h=$('.top'),w=$('#mnw');v=v??!mnOn();if(v===mnOn())return;if(v){lvRow(0);$('#mnc').innerHTML=mnTiles();void w.offsetWidth}
+function mnTog(v){const h=$('.top'),w=$('#mnw');v=v??!mnOn();if(v===mnOn())return;if(v){oneOff();hbOff();$('#mnc').innerHTML=mnTiles();void w.offsetWidth}
  h.classList.toggle('mno',v);$('#mnd').classList.toggle('on',v);w.inert=!v;const b=$('#mnb');b.setAttribute('aria-expanded',String(v));b.setAttribute('aria-label',v?'Bölümleri kapat':'Bölümleri aç')}
 /* ---------- bottom sheet ---------- */
-function sheet(html,cls){ptlLet();const ts=$('#tsay');if(ts){ts.remove();document.documentElement.classList.remove('tson')}const b=$('#shBody');b.innerHTML=html;$('.sh').className='sh'+(cls?' '+cls:'');shPull(0);const was=$('#sheet').hidden;$('#sheet').hidden=false;document.body.style.overflow='hidden';if(was)setTimeout(()=>{const x=$('.sh-x');if(x)x.focus({preventScroll:true})},30)}
+function sheet(html,cls){ptlLet();oneOff();const ts=$('#tsay');if(ts){ts.remove();document.documentElement.classList.remove('tson')}const b=$('#shBody');b.innerHTML=html;$('.sh').className='sh'+(cls?' '+cls:'');shPull(0);const was=$('#sheet').hidden;$('#sheet').hidden=false;document.body.style.overflow='hidden';if(was)setTimeout(()=>{const x=$('.sh-x');if(x)x.focus({preventScroll:true})},30)}
 /* pulled down by the notch or, while its text stands at the top, anywhere: the sheet follows the finger and closes past a quarter of
    its height or with a flick. Windows in the middle of the screen and the question before leaving a lesson have no notch: they stay */
 let SHD=null;
@@ -4932,14 +4933,17 @@ let KBT=0,KBR=0;
 function kbGo(to){const e=$('#dock .dkc .n-kitaplar');if(!e)return;const put=()=>{e.innerHTML=kbDraw(KBT,1)};cancelAnimationFrame(KBR);if(RM||document.hidden){KBT=to;return put()}if(KBT===to)return put();let l=0;const st=n=>{const d=l?Math.min(50,n-l):0;l=n;KBT=to?Math.min(1,KBT+d/800):Math.max(0,KBT-d/260);put();if(KBT!==to)KBR=requestAnimationFrame(st)};KBR=requestAnimationFrame(st)}
 const dkIc=(id,i,f)=>DKN[id=NVA[id]||id]!=null?`<svg class="i df9 n-${id.replace('/','-')}${f?'':' o9'}" viewBox="0 0 24 24" aria-hidden="true">${id==='kitaplar'?kbDraw(f?KBT:0,f):DKN[id]}</svg>`:f&&DKI[i]?`<svg class="i df9" viewBox="0 0 24 24" aria-hidden="true">${DKI[i]}</svg>`:ic(i);
 function dkTab(id,f){const i=nvTx(id)[1];return `<i class="dki">${dkIc(id,i,f)}${gtOff(id)?`<em class="dkl">${ic('lock')}</em>`:''}</i>`}
-const dkNm=id=>nvTx(id)[0]+(gtOff(id)?`, Level ${GTL[id]} olunca açılır`:'');
+/* the word below the drawing: one short word that says what the page is for */
+const NVT={home:'Dersler',oyunlar:'Pratik',ogren:'Öğren',kitaplar:'Kitaplık',ara:'Canlı',lig:'Lig',more:'Diğer',ozel:'Özel',dolap:'Dolap',seviye:'Seviye',yol:'Yol',yalis:'Alıştırma',yogren:'Konular',koc:'Koç',dnm:'Deneme',snv:'Sınavlar','ozel/w':'Kelime','ozel/c':'Cümle','ozel/s':'Konuş','ozel/y':'Yaz','ozel/amac':'Amacım'};
+const dkSh=id=>id==='pro'?'Pro':NVT[id]||nvTx(id)[0],dkLb=id=>`<small class="dkx">${dkSh(id)}</small>`;
+const dkNm=id=>dkSh(id)+(gtOff(id)?`, Level ${GTL[id]} olunca açılır`:'');
 /* A capsule that floats over the page. Behind the chosen page lies a coloured ground (dkz), over the row the same row once more in colour (dkc), of which only the chosen one is seen; the ground slides to the
    page that is chosen, or goes with the finger. The row is only built anew when other entries stand in it, otherwise the window could not slide */
 function renderDock(){const d=$('#dock');if(!d)return;const k=dkKey(),{fr,b,l}=nvNow(),on=dkNow(),h=document.documentElement.classList,mo=l.includes(on)&&!b.includes(on);DKF=k;
  h.toggle('hm',CUR==='home');h.toggle('hy',CUR==='yol'||CUR==='koc');if(CUR!=='koc')h.remove('kcy');h.toggle('axl',CUR==='oyunlar');h.toggle('prf',fr&&CUR==='pro');h.toggle('full',CUR==='seri'||CUR==='indir');dkMore(0);
  const pc=id=>id==='pro'&&fr?' dkp':'';
  if(DKT!==k||!d.firstChild){DKT=k;d.style.setProperty('--dn',b.length);
-  d.innerHTML=`<i class="dkz" aria-hidden="true"></i><span class="dkc" aria-hidden="true">${b.map(id=>`<span class="dkt${pc(id)}">${dkTab(id,1)}</span>`).join('')}</span>`+b.map(id=>{const x=`class="dkt${pc(id)}" data-n="${id}"`,t=dkTab(id);
+  d.innerHTML=`<i class="dkz" aria-hidden="true"></i><span class="dkc" aria-hidden="true">${b.map(id=>`<span class="dkt${pc(id)}">${dkTab(id,1)}${dkLb(id)}</span>`).join('')}</span>`+b.map(id=>{const x=`class="dkt${pc(id)}" data-n="${id}"`,t=dkTab(id)+dkLb(id);
    return id==='more'?`<button ${x} id="dkn" data-act="dkmore" aria-expanded="false" aria-controls="dkm" aria-label="${l.map(y=>nvTx(y)[0]).join(', ')}">${t}</button>`:id==='seviye'?`<button ${x} data-act="plcs" aria-label="${dkNm(id)}">${t}</button>`:`<a href="#${id}" ${x} aria-label="${dkNm(id)}">${t}</a>`}).join('')
    +(l.length?`<div class="dkm" id="dkm" hidden>${l.map(id=>{const[n,i,t]=nvTx(id),x=`<span class="ti ${t}">${ic(i)}</span><span>${n}</span>${gtOff(id)?`<small class="dkg">${ic('lock')}Level ${GTL[id]}</small>`:''}`;return id==='seviye'?`<button data-act="plcs">${x}</button>`:`<a href="#${id}" data-n="${id}">${x}</a>`}).join('')}</div>`:'');d.classList.add('nw')}
  for(const e of d.querySelectorAll('[data-n]')){const o=e.dataset.n==='more'?mo:e.dataset.n===on;e.classList.toggle('on',o);if(o&&e.dataset.n!=='more')e.setAttribute('aria-current','page');else e.removeAttribute('aria-current')}
@@ -4947,7 +4951,7 @@ function renderDock(){const d=$('#dock');if(!d)return;const k=dkKey(),{fr,b,l}=n
 /* where the window stands: a number of a button, also between two of them; -1 = the page that is open (none of them: the window is not there) */
 const dkTs=()=>[...$('#dock').children].filter(x=>x.classList.contains('dkt'));
 /* moved directly, without a variable that would make the whole bar be worked out again for every step of the finger */
-function dkPos(d,n,k){const z=d.firstChild,c=z&&z.nextSibling;if(!c)return;if(k>=0)z.style.transform=`translate3d(${(k*100).toFixed(2)}%,0,0)`;const a=dkTs();[...c.children].forEach((e,i)=>{const o=k<0?0:Math.max(0,1-Math.abs(k-i));e.style.opacity=o;const g=a[i]&&a[i].firstChild;if(g)g.style.opacity=1-o})}
+function dkPos(d,n,k){const z=d.firstChild,c=z&&z.nextSibling;if(!c)return;if(k>=0)z.style.transform=`translate3d(${(k*100).toFixed(2)}%,0,0)`;const a=dkTs();[...c.children].forEach((e,i)=>{const o=k<0?0:Math.max(0,1-Math.abs(k-i));e.style.opacity=o;if(a[i])for(const g of a[i].children)g.style.opacity=1-o})}
 function dkSet(k){const d=$('#dock'),a=dkTs(),o=a.findIndex(x=>x.classList.contains('on'));if(k<0)k=o;d.classList.toggle('no',k<0);dkPos(d,a.length,k);if(k<0)return;const t=a[Math.round(k)];d.classList.toggle('vp',!!t&&t.classList.contains('dkp'))}
 /* the finger goes along the bar: the window follows it, the page stays; the page under the finger opens when it leaves. Away from the bar nothing is opened */
 let DKD=null;
@@ -5636,7 +5640,9 @@ let HTU=0;
 function tabHome(){const u=S.ui;HTU=0;u.lg=homeLv();u.lt=ltKeep(u.lg);ljBase()}
 /* a finished lesson stays open, also when a new topic came in before it */
 const ltOpen=(t,l,j)=>!ltNo(t,l)&&lvUnlocked(l)&&(j<=ltCur(t,l)||!!ltDone(t,l,j));
-function ltTitle(t,l,j){if(t==='kelime')return 'Ders '+(j+1);if(t==='cumle'){const x=plSeq(l)[j];return x&&x.t==='d'?'Diyalog: '+x.ds.map(y=>y.d.t).join('\u00a0· '):'Cümle dersi '+(plSeq(l).slice(0,j+1).filter(y=>y.t==='p').length||1)}const x=grTopics(l)[j];return x?x.t:'Dil bilgisi'}
+function ltTitle(t,l,j){if(t!=='gramer')return 'Ders '+(j+1);const x=grTopics(l)[j];return x?x.t:'Dil bilgisi'}
+/* what a lesson is about, where its number already stands beside it: the dialogues have names */
+function ltTopic(t,l,j){const x=t==='cumle'&&plSeq(l)[j];return x&&x.t==='d'?'Diyalog: '+x.ds.map(y=>y.d.t).join('\u00a0· '):ltTitle(t,l,j)}
 function ltSub(t,l,j){if(t==='kelime'){return `${LES} kelime · ${lesWq(LES)} alıştırma · ~${lesTime(LES+lesWq(LES),11)} dk`}if(t==='cumle'){const x=plSeq(l)[j];if(!x)return 'Yükleniyor…';return x.t==='d'?`${x.ds.length>1?'2 kısa sohbet':'1 kısa sohbet'} · ~${lesTime(x.ds.reduce((a,y)=>a+y.d.l.length,0)+x.ds.length*LPT,10)} dk`:`${x.ids.length} cümle · ${partsOf(x.ids.length)*PLT} alıştırma · ~${lesTime(x.ids.length+partsOf(x.ids.length)*PLT,11)} dk`}const x=grTopics(l)[j];return x?`~${GRM}\u00a0dk · ${x.en}`:''}
 /* minutes of a grammar lesson: its pages about five, the twenty questions about five */
 const GRM=10;
@@ -6211,7 +6217,7 @@ function bdClose(now){const e=$('#bdg');clearTimeout(BDT);if(!e)return;S.achq=S.
 function bdNext(){if(!$('#bdg'))return;bdClose();if(!bdShow())setTimeout(celebrate,300)}
 /* the quests first, after a lesson, game or review that was left; then the badges, then the level in the top bar, then the flame, and the offer only when nothing else is there; nothing starts behind the opening cover */
 let CBT=0;
-function celebrate(){clearTimeout(CBT);if($('#boot,#pm9')){CBT=setTimeout(celebrate,400);return}if(TUR)return;if(nuOn()){QSA=0;top();nuStep();return}if($('#qsg')||$('#bdg,#flx'))return;if(QSA&&CUR==='home'&&$('#sheet').hidden){QSA=0;if(qsOpen())return}if(bdShow())return;/* now the level in the top bar, then the rest */{const w=lvPend();top();if(w){CBT=setTimeout(celebrate,w);return}}if(S.ui.gt&&CUR==='home'&&$('#sheet').hidden){gtNew();if(!$('#sheet').hidden)return}if(CUR==='home'&&$('#sheet').hidden&&chNew())return;if(!flCheck())popCheck()}
+function celebrate(){clearTimeout(CBT);if($('#boot,#pm9')||CUR==='home'&&oneIn()){CBT=setTimeout(celebrate,400);return}if(TUR)return;if(nuOn()){QSA=0;top();nuStep();return}if($('#qsg')||$('#bdg,#flx'))return;if(QSA&&CUR==='home'&&$('#sheet').hidden){QSA=0;if(qsOpen())return}if(bdShow())return;/* now the level in the top bar, then the rest */{const w=lvPend();top();if(w){CBT=setTimeout(celebrate,w);return}}if(S.ui.gt&&CUR==='home'&&$('#sheet').hidden){gtNew();if(!$('#sheet').hidden)return}if(CUR==='home'&&$('#sheet').hidden&&chNew())return;if(!flCheck())popCheck()}
 
 /* ---------- the three quests of the day as bars ----------
    They stand one below the other on the home page. As soon as a lesson, a game, a review or a book is finished they fill the whole screen for a
@@ -6759,25 +6765,31 @@ function ltTabs(t,l,lk,pl){const o=HXM&&!lk&&l===curLevel(),c=LTY.find(x=>x[0]==
  return `<div class="lt9${o?' o':''}${t==='gramer'?' g':''}${lk||pl?' lk':''}" role="group" aria-label="Ders türü"><button data-act="ltm" class="${lk||pl?'ik':''}" aria-expanded="${!!o}" aria-label="${c[1]}${lk?' (kilitli)':': ders türünü değiştir'}"${lk?' disabled':''}>${ic(lk||pl?'lock':c[2])}${c[1]}<span class="ch">${ic('down')}</span></button><div>${LTY.filter(x=>x!==c).map(([k,nm,icn])=>{const pk=proT(k,l),no=!lk&&!pk&&!chOk(k,l),dn=!lk&&!pk&&!no&&ltAll(k,l);return `<button data-act="ltsw" data-v="${k}" class="${no?'no ':''}${pk||no||dn?'ik':''}"${pk?` aria-label="${nm} (Pro)"`:no?` aria-label="${nm}: ${chTx(k,l)}"`:dn?` aria-label="${nm}: tamamlandı"`:''}>${ic(lk||pk||no?'lock':dn?'check':icn)}${nm}</button>`}).join('')}</div>${pl?'<span class="pr9">PRO</span>':''}</div>`}
 function hxBox(t,l){const[a,b,c]=HXB.split('|'),j=+c;if(a!==l||b!==t)return'';const p=ltSub(t,l,j).replace(/\u00a0/g,' ').split(' · '),m=p.find(x=>/^~\d+ dk$/.test(x)),w=t==='kelime',
  ls=w?lesIt(l,j).map(i=>i>=0?W[i][0]:isPv(i)&&PVB&&PVB[pvI(i)]?PVB[pvI(i)][0]:'').filter(Boolean):t==='cumle'?((plSeq(l)[j]||{}).ids||[]).map(i=>PH.p[i][0]):[],x=[m&&`yaklaşık ${m.replace(/\D/g,'')} dakika`,...(w?[]:p.filter(y=>y!==m))].filter(Boolean).join(' · ');
- return `<div class="bx9"><i aria-label="${esc(ltTitle(t,l,j))}">${j+1}</i><button data-act="bxx" aria-label="Kapat">${ic('x')}</button>${ls.length?`<ul class="${w?'':'se'}" lang="en">${ls.map(y=>`<li>${esc(y)}</li>`).join('')}</ul>`:`<h3>${esc(ltTitle(t,l,j))}</h3>`}<p>${ic('clock')}${esc(x)}</p></div>`}
+ return `<div class="bx9"><i aria-label="${esc(ltTitle(t,l,j))}">${j+1}</i><button data-act="bxx" aria-label="Kapat">${ic('x')}</button>${ls.length?`<ul class="${w?'':'se'}" lang="en">${ls.map(y=>`<li>${esc(y)}</li>`).join('')}</ul>`:`<h3>${esc(ltTopic(t,l,j))}</h3>`}<p>${ic('clock')}${esc(x)}</p></div>`}
 /* a number or an arrow: the lesson comes to the middle. One that is still closed can be looked at, not opened */
 function hxGo(j){const t=ltype(),l=curLevel();if(!lvUnlocked(l))return lockSheet(l);if(ltOpen(t,l,j))return lsPick(j,1);HXP=l+'|'+t+'|'+j;sfx('tap');heroNow()}
 const hxNo=(t,l)=>{buzz(30);toast('Önce “'+ltTitle(t,l,ltCur(t,l))+'” bitmeli')};
 /* closed at once, without drawing the card anew; e: what was tapped, inside of them nothing closes */
 function hxOff(e){if(!HXM&&!HXB||e&&e.closest&&e.closest('.lt9,.bx9'))return;HXM=0;HXB='';for(const o of $$('.lt9.o')){o.classList.remove('o');o.firstElementChild.setAttribute('aria-expanded','false')}for(const b of $$('.bx9'))b.remove();for(const p of $$('.pgv[data-p=lv] .pgs'))p._h=''}
-document.addEventListener('click',e=>hxOff(e.target),true);
+/* Only one thing is open on the home page: the kinds of lesson, the box of a lesson, the row of levels, the quests or the curtain with the three parts. While one is, a tap beside it does nothing but close it,
+   and neither the balloon of Tilo nor news comes (hmFr) */
+const oneIn=()=>HXB?'.bx9':HXM?'.lt9':QPO?'.qpn9,.qhd9':LVO?'.lvrow':mnOn()?'#mnw,#mnb,#mnd':'';
+function oneOff(){hxOff();if(QPO)qPan(0);if(LVO)lvRow(0);if(mnOn())mnTog(false)}
+function oneTap(t){const s=oneIn();if(!s||!$('#sheet').hidden||t.closest&&t.closest(s+',#sheet,#qsg,#bdg,#flx,#tur,#yas,#pm9,#yer9'))return false;if(t.closest&&t.closest('.htb'))LVC=Date.now();oneOff();return true}
+document.addEventListener('click',e=>{if(e.isTrusted&&oneTap(e.target)){e.stopPropagation();e.preventDefault()}},true);
+/* the strokes of the page rest as well */
+document.addEventListener('touchstart',e=>{const s=oneIn();if(s&&!e.target.closest(s)&&(HXM||HXB||e.target.closest('#dock')))e.stopPropagation()},{capture:true,passive:true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hxOff()});
 /* the cards are pushed to another level */
 document.addEventListener('scroll',e=>{const v=e.target;if((HXM||HXB)&&v.matches&&v.matches('.pgv[data-p=lv]')&&v.clientWidth){const x=v.scrollLeft%v.clientWidth;if(x>12&&x<v.clientWidth-12)hxOff()}},{capture:true,passive:true});
 /* the card of the level that is open now */
 function hero9(){const t=ltype(),l=curLevel(),lk=!lvUnlocked(l);
  const n=ltN(t,l),j=ltSel(t,l),nx=lsNx(t,l),done=ltCount(t,l),st=ltDone(t,l,j),pl=proLv(l),nl=L6.slice(L6.indexOf(l)+1).find(x=>!proLv(x)),up=!lk&&done>=n&&nl&&lvUnlocked(nl)?nl:'',nj=ltStep(t,l,j,1),shut=!lk&&!pl&&!ltNo(t,l)&&chOk(t,l)&&!ltOpen(t,l,j),unit=t==='gramer'?'konu':'ders';
- const extra=t==='kelime'?`${fmt(lvKnown(l))} kelime`:t==='cumle'?`${PH?fmt(PH.p.filter((p,k)=>p[3]===l&&S.ph[k]).length):0} cümle`:'';
  /* the buttons look the same for everybody: a lock on what is closed, no other sign of Pro on the card */
  return `<section class="hero9" data-l="${l}">
  <div class="hh"><button class="hhb" data-act="lvbar" aria-label="${l} ${LVN[l]}${lk&&!pl?' (kilitli)':''}: seviye seç"><span class="hcr">${lvImg(l,'pop')}</span><span class="grow"><b class="hlv">${LVN[l]}</b><small>${LVE[l]}</small></span></button>${ltTabs(t,l,lk,pl)}</div>
- <div class="htx"><button class="htb" data-act="tilo" aria-label="Tilo konuşsun"></button><h2 class="${ltTitle(t,l,j).length>18?'lg':''}">${esc(ltTitle(t,l,j))}</h2>${(x=>x?`<div class="lbl">${x}</div>`:'')(pl?'Pro ile açılır':lk?'Bu seviye kilitli':done>=n?`${LTY.find(x=>x[0]===t)[1]} dersleri tamamlandı`:st?ltRe(t,l,j)?'Pekiştirildi':'Tamamlandı':'')}</div>
- <button class="meta" data-act="lslist" aria-label="${done}/${n} ${unit} tamam, bütün listeyi aç"><span>${done}/${n} ${unit}${extra?` · ${extra}`:' tamam'}${ic('down')}</span></button><div class="vw9">${lsStrip(t,l,j,n)}<div role="status">${hxBox(t,l)}</div></div>
+ <div class="htx"><button class="htb" data-act="tilo" aria-label="Tilo konuşsun"></button><button class="meta" data-act="lslist" aria-label="${n} ${unit}, ${done} tamam, bütün listeyi aç">${n?n+' ':'Bütün '}${n?unit:unit+'ler'}${ic('down')}</button><h2 class="${t==='gramer'?'lg':''}">${esc(ltTitle(t,l,j))}</h2>${(x=>x?`<div class="lbl">${x}</div>`:'')(pl?'Pro ile açılır':lk?'Bu seviye kilitli':done>=n?`${LTY.find(x=>x[0]===t)[1]} dersleri tamamlandı`:st?ltRe(t,l,j)?'Pekiştirildi':'Tamamlandı':'')}</div>
+ <div class="vw9">${lsStrip(t,l,j,n)}<div role="status">${hxBox(t,l)}</div></div>
  <div class="go"><button class="nav" data-act="lesj" data-d="-1" ${ltStep(t,l,j,-1)<0?'disabled':''} aria-label="Önceki ${unit}">${ic('back')}</button><button class="play${pl?' pb9':shut?' lk9':''}" data-act="play">${pl?`<span class="pi">${ic('crown')}</span>Pro al`:lk?`<span class="pi">${ic('lock')}</span>Kilidi aç`:shut?`<span class="pi">${ic('lock')}</span>${t==='gramer'?'Konu':'Ders'} kilitli`:`<span class="pi">${ic(st?'repeat':'play')}</span>${t==='gramer'?st?'Konuyu tekrarla':'Konuyu aç':st?'Dersi tekrarla':'Derse başla'}`}</button><button class="nav${lk&&nj<n?' lk':''}" data-act="lesj" data-d="1" ${nj>=n?'disabled':''} aria-label="Sonraki ${unit}${lk?' kilitli':''}">${ic(lk&&nj<n?'lock':'next')}</button></div>${up?`<button class="lvup" data-act="lvl" data-l="${up}">${up} · ${LVN[up]} seviyesine geç${ic('next')}</button>`:''}</section>`}
 function home(){const t=ltype(),l=curLevel();
  if(t==='cumle'&&(!PH||!DL))needData().then(()=>{if(CUR!=='home')return;/* now it is known whether something is left there */if(!HTU)tabHome();else if(HTU===1)S.ui.lt=ltKeep(curLevel());refreshView()}).catch(()=>{});
@@ -6785,18 +6797,18 @@ function home(){const t=ltype(),l=curLevel();
  /* the row of levels waits behind the top bar (lvRow) */return lvrow+pgHost('lv')+`<div class="hrs">${hrest()}</div>`}
 /* the page does not move: nothing stands below the card. What lies over its lower part, the handle and the quests */
 function hrest(){return `<button class="qhd9" data-act="qpan" aria-label="Görevleri aç"></button>`+questPan()}
-/* where the learner stands: the chosen lesson in the middle, two on either side; two more wait unseen on the outer ones (.f), so that they can slide in and nothing reaches beyond the card. Filled = finished, a ring = still to come.
+/* where the learner stands: the chosen lesson in the middle, two on either side; two more wait unseen on the outer ones (.f), so that they can slide in and nothing reaches beyond the card. The next lesson to do never leaves the row: it stays at the left end while somebody leafs ahead, at the right end while they leaf back, and a tap brings them to it. Filled = finished, a ring = still to come.
    The next lesson to do (t) keeps its own colour wherever somebody has leafed to, as today does in a calendar */
 const lsNx=(t,l)=>{const j=ltCur(t,l);return!ltNo(t,l)&&lvUnlocked(l)&&!ltDone(t,l,j)?j:-1};
-function lsStrip(t,l,j,n){if(!n)return'';const un=!ltNo(t)&&lvUnlocked(l),nx=lsNx(t,l),xs=Array.from({length:9},(_,k)=>j-4+k).filter(x=>x>=0&&x<n),u=t==='gramer'?'konu':'ders';
- return `<div class="vs9${n>99?' w3':''}" role="group" aria-label="${n} ${t==='gramer'?'konunun':'dersin'} ${j+1}. sırasındasın">${xs.map(x=>{const st=ltDone(t,l,x),op=un&&(st||ltOpen(t,l,x));return `<button data-act="lspick" data-j="${x}" style="--k:${Math.max(-2,Math.min(2,x-j))}"${Math.abs(x-j)>2?' tabindex="-1" aria-hidden="true"':''} class="${Math.abs(x-j)>2?'f ':''}${x===j?op?'c':'c k':st?'d':op?'n':'n k'}${x===nx?' t':''}${st&&ltRe(t,l,x)?' r':''}"${x===j?' aria-current="step"':''} aria-label="${x+1}. ${u}${x===nx?', sıradaki '+u:st?ltRe(t,l,x)?', pekiştirildi':', bitti':op?'':', kilitli'}">${x+1}</button>`}).join('')}</div>`}
-/* all lessons of the level at a glance: opened by the line "12/61 ders tamam". A tap brings a lesson to the home page */
+function lsStrip(t,l,j,n){if(!n)return'';const un=!ltNo(t)&&lvUnlocked(l),nx=lsNx(t,l),xs=Array.from({length:9},(_,k)=>j-4+k).filter(x=>x>=0&&x<n),far=nx>=0&&Math.abs(nx-j)>2,out=x=>x!==nx&&(Math.abs(x-j)>2||far&&x-j===(nx<j?-2:2)),u=t==='gramer'?'konu':'ders';
+ return `<div class="vs9${n>99?' w3':''}" role="group" aria-label="${n} ${t==='gramer'?'konunun':'dersin'} ${j+1}. sırasındasın">${(nx<0||xs.includes(nx)?xs:nx<j?[nx,...xs]:[...xs,nx]).map(x=>{const st=ltDone(t,l,x),op=un&&(st||ltOpen(t,l,x));return `<button data-act="lspick" data-j="${x}" style="--k:${Math.max(-2,Math.min(2,x-j))}"${out(x)?' tabindex="-1" aria-hidden="true"':''} class="${out(x)?'f ':''}${x===j?op?'c':'c k':st?'d':op?'n':'n k'}${x===nx?' t':''}${st&&ltRe(t,l,x)?' r':''}"${x===j?' aria-current="step"':''} aria-label="${x+1}. ${u}${x===nx?', sıradaki '+u:st?ltRe(t,l,x)?', pekiştirildi':', bitti':op?'':', kilitli'}">${x+1}</button>`}).join('')}</div>`}
+/* all lessons of the level at a glance: opened by the line "171 ders" above the name of the lesson. A tap brings a lesson to the home page */
 let LST='';
 function lsSheet(t0){const t=LST=t0||ltype(),l=curLevel();if(t==='cumle'&&(!PH||!DL)){needData().then(()=>{if(CUR==='home')lsSheet(t)}).catch(()=>toast('Cümleler yüklenemedi'));return}
  SH=null;const n=ltN(t,l),cur=ltCur(t,l),sel=ltSel(t,l),un=!ltNo(t)&&lvUnlocked(l),done=ltCount(t,l),nx=lsNx(t,l),
  it=j=>{const st=ltDone(t,l,j),o=un&&(j<=cur||!!st),re=!!st&&ltRe(t,l,j),cl=`${st?' dn':''}${re?' re':''}${j===nx?' nx':''}${j===sel?' on':''}${o?'':' lk'}`,say=`${re?', pekiştirildi':st?', bitti':o?'':', kilitli'}`,at=`data-act="lspick" data-j="${j}"${j===sel?' aria-current="true"':''}`;
   if(t==='kelime')return `<button class="lsb${cl}" ${at} aria-label="Ders ${j+1}${say}"><b>${j+1}</b>${st?ic('check'):o?`<span class="lsn">${j===nx?'sıradaki':'yeni'}</span>`:ic('lock')}</button>`;
-  return `<button class="lsr${cl}" ${at} aria-label="${esc(ltTitle(t,l,j))}${say}"><span class="n">${j+1}</span><span class="grow"><b>${esc(ltTitle(t,l,j))}</b><small>${esc(ltSub(t,l,j))}</small></span>${st?ic('check'):o?ic('next'):ic('lock')}</button>`};
+  return `<button class="lsr${cl}" ${at} aria-label="${esc(ltTitle(t,l,j))}${say}"><span class="n">${j+1}</span><span class="grow"><b>${esc(ltTitle(t,l,j))}</b><small>${esc((x=>x===ltTitle(t,l,j)?'':x+' · ')(ltTopic(t,l,j))+ltSub(t,l,j))}</small></span>${st?ic('check'):o?ic('next'):ic('lock')}</button>`};
  sheet(`${shX()}<h2 class="lsh">${l} · ${LTY.find(x=>x[0]===t)[1]} ${t==='gramer'?'konuları':'dersleri'} <small>${done}/${n}</small></h2>${[...Array(n)].some((_,j)=>ltDone(t,l,j)&&ltRe(t,l,j))?`<p class="muted lsk"><i></i>${t==='gramer'?'Pekiştirdiğin konular':'Pekiştirdiğin dersler'}</p>`:''}<div class="${t==='kelime'?'lsg':'lsl'}">${[...Array(n)].map((_,j)=>it(j)).join('')}</div>`,'lss');
  const e=$('#shBody .on');if(e)e.scrollIntoView({block:'center'})}
 function lsPick(j,h){const t=!h&&LST||ltype(),l=curLevel();if(!lvUnlocked(l))return lockSheet(l);if(!ltOpen(t,l,j)){buzz(30);toast('Önce “'+ltTitle(t,l,ltCur(t,l))+'” bitmeli');return}
@@ -7000,9 +7012,9 @@ document.addEventListener('scroll',e=>{const t=e.target;if(t===document||!t.matc
    arrives at the top, it takes a second pull. While it is out, the first stroke upwards puts it away, the next one moves the page. A stroke to the side never touches it.
    The badge of the level on the card opens it as well */
 /* LVC: when a tap on Tilo has put it away */let LVC=0,LVO=0,LVPT=null,LVW=0;
-function lvRow(o){if(o)qPan(0);LVO=o?1:0;document.documentElement.classList.toggle('lvo',!!LVO);const e=$('.lvrow');if(e)e.inert=!LVO}
+function lvRow(o){if(o)oneOff();LVO=o?1:0;document.documentElement.classList.toggle('lvo',!!LVO);const e=$('.lvrow');if(e)e.inert=!LVO}
 {const v=$('#view');
- v.addEventListener('touchstart',e=>{LVPT=null;if(CUR!=='home'||QPO||e.touches.length>1||scTop()>0||PGR||LHM)return;const[x,y]=vxy(e.touches[0].clientX,e.touches[0].clientY);LVPT={x,y,m:LVO,on:0,l:y,t:e.timeStamp,v:0,k:LVO}},{passive:true});
+ v.addEventListener('touchstart',e=>{LVPT=null;if(CUR!=='home'||QPO||HXM||HXB||e.touches.length>1||scTop()>0||PGR||LHM)return;const[x,y]=vxy(e.touches[0].clientX,e.touches[0].clientY);LVPT={x,y,m:LVO,on:0,l:y,t:e.timeStamp,v:0,k:LVO}},{passive:true});
  v.addEventListener('touchmove',e=>{const g=LVPT;if(!g)return;const[x,y]=vxy(e.touches[0].clientX,e.touches[0].clientY),dx=Math.abs(x-g.x),dy=(y-g.y)*(g.m?-1:1);
   if(!g.on){if(PGR||LHM||PGT&&PGT.on){LVPT=null;return}
    /* clearly up or down, otherwise it is not meant for the row */
@@ -7018,14 +7030,14 @@ function lvRow(o){if(o)qPan(0);LVO=o?1:0;document.documentElement.classList.togg
  /* a tap anywhere on the card puts the row away as well; a button under the finger still does its work */
  v.addEventListener('click',e=>{if(LVO&&e.target.closest('.hero9')&&!e.target.closest('[data-act=lvbar],.lvrow')){if(e.target.closest('.htb'))LVC=Date.now();lvRow(0)}});
  /* a mouse wheel: the turn that arrives at the top does not count, only a new one */
- v.addEventListener('wheel',e=>{const n=Date.now();if(CUR==='home'&&n-LVW>320&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){if(e.deltaY<0)QPO?qPan(0):lvRow(1);else LVO?lvRow(0):qPan(1)}LVW=n},{passive:true})}
+ v.addEventListener('wheel',e=>{const n=Date.now();if(CUR==='home'&&!HXM&&!HXB&&n-LVW>320&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){if(e.deltaY<0)QPO?qPan(0):lvRow(1);else LVO?lvRow(0):qPan(1)}LVW=n},{passive:true})}
 /* ---------- the quests of the day ----------
    The home page stands still. A finger that pulls up brings the quests out from the lower edge of the card, as far as the feet of Tilo, and goes with them; pulling down, a tap beside
    them or on the handle puts them away. While the row of levels is out, the stroke upwards belongs to that row */
 let QPO=0,QPT9=null;
-function qPan(o){o=o&&!nuOn()?1:0;if(o&&LVO)lvRow(0);QPO=o;document.documentElement.classList.toggle('qpo',!!o);const e=$('.qpn9');if(e)e.inert=!o}
+function qPan(o){o=o&&!nuOn()?1:0;if(o)oneOff();QPO=o;document.documentElement.classList.toggle('qpo',!!o);const e=$('.qpn9');if(e)e.inert=!o}
 {const v=$('#view');
- v.addEventListener('touchstart',e=>{QPT9=null;if(CUR!=='home'||LVO||nuOn()||e.touches.length>1||PGR||LHM)return;const[x,y]=vxy(e.touches[0].clientX,e.touches[0].clientY);QPT9={x,y,m:QPO,on:0,l:y,t:e.timeStamp,v:0,k:QPO}},{passive:true});
+ v.addEventListener('touchstart',e=>{QPT9=null;if(CUR!=='home'||LVO||HXM||HXB||nuOn()||e.touches.length>1||PGR||LHM)return;const[x,y]=vxy(e.touches[0].clientX,e.touches[0].clientY);QPT9={x,y,m:QPO,on:0,l:y,t:e.timeStamp,v:0,k:QPO}},{passive:true});
  v.addEventListener('touchmove',e=>{const g=QPT9;if(!g)return;const[x,y]=vxy(e.touches[0].clientX,e.touches[0].clientY),dx=Math.abs(x-g.x),dy=(g.y-y)*(g.m?-1:1);
   if(!g.on){if(PGR||LHM||PGT&&PGT.on){QPT9=null;return}
    if(dy<=dx*1.5){if(Math.hypot(dx,dy)>12)QPT9=null;return}
@@ -7052,7 +7064,7 @@ setInterval(hfSec,1000);
 const hfMin=s=>{const m=Math.round(s/60);return s&&s<60?`${s} sn`:m<60?`${m} dk`:`${Math.floor(m/60)} sa${m%60?` ${m%60} dk`:''}`};
 let HFT=0;const hfDue=()=>S&&S.onb&&DAY()-weekStart()===6&&S.ui.hfd!==DAY();
 /* something is on the screen or in the hand: the window waits */
-const homeBusy=()=>document.hidden||!!$('#boot,#bdg,#qsg,#thi,#yer9,#pm9,#flx,#tur')||!$('#sheet').hidden||S.achq.length>0||!!PGR||!!PGT||!!LHM||!!LHD||!!LVO||!!QPO||Date.now()-HFU<1500;
+const homeBusy=()=>document.hidden||!!$('#boot,#bdg,#qsg,#thi,#yer9,#pm9,#flx,#tur')||!$('#sheet').hidden||S.achq.length>0||!!PGR||!!PGT||!!LHM||!!LHD||!!LVO||!!QPO||!!HXM||!!HXB||mnOn()||Date.now()-HFU<1500;
 function hfSoon(ms){clearTimeout(HFT);if(CUR!=='home'||!hfDue())return;HFT=setTimeout(()=>{if(CUR!=='home'||!hfDue())return;if(homeBusy())return hfSoon(2000);const z=hfSum();S.ui.hfd=DAY();touch();save();if(z.d||z.k||z.p||z.g)hfSheet(z)},ms||5000)}
 const CLD='<svg class="hfc" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path class="c1" d="M0 90V52c14-20 40-20 52-6 10-26 50-30 66-6 14-18 44-16 54 4 16-24 56-24 70 0 12-16 38-16 50 2 14-24 52-24 66 0 12-12 32-10 42 4v40z"/><path class="c2" d="M0 90V70c18-16 38-12 48 0 14-22 52-22 66-2 16-16 42-14 52 2 18-22 56-20 68 0 14-16 42-14 52 0 16-20 50-20 64 0 14-12 36-10 50 4v16z"/></svg>';
 function hfSheet(z){SH=null;const lg=need('lig')?['Pro’da','lig']:gtOff('lig')?[`Level ${GTL.lig}’${lvEk(GTL.lig)}`,'lig açılır']:(()=>{const x=lgLines(board());return[x.rk+'. sıra',tierName(x.t)]})(),
@@ -7079,7 +7091,7 @@ function heroNow(){if(CUR!=='home'||ltype()==='cumle'&&(!PH||!DL))return refresh
  v.addEventListener('touchend',e=>{for(const t of e.changedTouches){const g=T.get(t.identifier);if(!g)continue;T.delete(t.identifier);
   /* the page or the cards went along with the finger, or it stayed very long: no tap */
   if(!g.b.isConnected||Date.now()-g.t>900||Math.abs(scTop()-g.s)>6||Math.abs(((lvE()||{}).scrollLeft||0)-g.l)>8)continue;
-  if(e.cancelable)e.preventDefault();if(LVO)lvRow(0);if(QPO)qPan(0);if(!g.b.disabled){hxOff(g.b);tapDo(g.b,e)}}},{passive:false})}
+  if(e.cancelable)e.preventDefault();if(oneTap(g.b))continue;if(!g.b.disabled)tapDo(g.b,e)}},{passive:false})}
 
 /* ---------- Tekrar, Konuşma, Dinleme ----------
    One tap starts right away with the chosen level, or with the one that is open */
@@ -7327,7 +7339,7 @@ function rWords(){if(!PVB)pvLoad().then(()=>{if(CUR==='ogren'&&otCur()==='kelime
  <div class="rows" id="dl">${wordRows(o)}</div>${ogMore(o.length)}${wNext('kelime')}${pl.length?proRow(`${fmt(pl.reduce((a,l)=>a+lvWn9(l),0))} ${lvSpan(pl)} kelimesi Pro’da`,pl[pl.length-1]):''}`}
 /* the lesson that opens the next ones */
 function wNext(t){if(allOpen()||D.q.trim())return'';const l=homeLv();if(ltNo(t,l)||t==='cumle'&&!(PH&&DL)||ltAll(t,l))return'';const j=ltCur(t,l);
- return `<button class="card wnx9" data-act="wnx" data-t="${t}"><span class="ti t-co">${ic(t==='gramer'?'abc':t==='cumle'?'chat':'cards')}</span><span class="grow"><b>${l} · ${t==='gramer'?'Sıradaki konu':t==='cumle'?'Cümle dersi':'Ders '+(j+1)}</b><small>${t==='gramer'?esc(ltTitle(t,l,j)):t==='cumle'?'Bitirince yeni cümleler açılır':`Bitirince ${LES} yeni kelime açılır`}</small></span>${ic('next')}</button>`}
+ return `<button class="card wnx9" data-act="wnx" data-t="${t}"><span class="ti t-co">${ic(t==='gramer'?'abc':t==='cumle'?'chat':'cards')}</span><span class="grow"><b>${l} · ${t==='gramer'?'Sıradaki konu':'Ders '+(j+1)}</b><small>${t==='gramer'?esc(ltTitle(t,l,j)):t==='cumle'?'Bitirince yeni cümleler açılır':`Bitirince ${LES} yeni kelime açılır`}</small></span>${ic('next')}</button>`}
 /* ----- sentences: PHD holds the idioms (d), set phrases (k) and proverbs (a) by number ----- */
 let PHD=new Map();
 function loadPH(){if(PH)return Promise.resolve(PH);return PHP=PHP||fetch('phrases.json?v=5d9f4480').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{PH={p:d.p,c:d.c,ord:d.ord,ord0:d.ord0,ord73:d.ord73,ol:d.ol,n0:d.n0||d.p.length};PHD=new Map();for(const t in d.dy||{})d.dy[t].forEach(k=>PHD.set(k,t));PLS={};PHIDX=new Map();d.p.forEach((p,k)=>{PHIDX.set(p[0],k);PHIDX.set(p[0].toLowerCase(),k)});return PH}).catch(e=>{PHP=null;throw e})}
@@ -11571,7 +11583,7 @@ function tabReset(p){const u=S.ui;if(p==='home')tabHome();
  else if(p==='sinavlar'){SNR=['',''];u.snt='w'}else if(p==='kitaplar')u.bl=playLv()}
 function tabMove(r,prev){if(IMM.includes(r))return;const t=TBG[r]||'';if(t!==TBP){tabReset(TBP);TBP=t;if(t==='home')tabHome()}else if(r==='home'&&IMM.includes(prev)&&ltAll(ltype(),curLevel()))tabHome()}
 function go(h){HXP='';NAV=1;his(h);route()}
-function route(){mnTog(false);if(!(history.state&&history.state.t))his(hNow()||S.onb&&MDT[S.ui.md]&&S.ui.md||'home');const raw=hNow()||S.onb&&MDT[S.ui.md]&&S.ui.md||'home',parts=raw.split('/'),own=NAV;let r=parts[0]||'home';if(r==='kod'||r==='indir'&&parts[1])r=kodRoute(r,parts[1]||'');else if(r==='indir'&&APP()){r='home';his('home')}if(r==='hat'){if(!running()&&!LVR.includes(CUR))ntGo(parts.slice(1));r='home';his('home')}if(!ROUTES[r])r='home';if(!shown(r)){r='home';his('home')}NAV=0;
+function route(){oneOff();if(!(history.state&&history.state.t))his(hNow()||S.onb&&MDT[S.ui.md]&&S.ui.md||'home');const raw=hNow()||S.onb&&MDT[S.ui.md]&&S.ui.md||'home',parts=raw.split('/'),own=NAV;let r=parts[0]||'home';if(r==='kod'||r==='indir'&&parts[1])r=kodRoute(r,parts[1]||'');else if(r==='indir'&&APP()){r='home';his('home')}if(r==='hat'){if(!running()&&!LVR.includes(CUR))ntGo(parts.slice(1));r='home';his('home')}if(!ROUTES[r])r='home';if(!shown(r)){r='home';his('home')}NAV=0;
  /* the phone's back button or gesture in the middle of a lesson or a game: it closes an open sheet, otherwise Tilo asks */
  if(!own&&running()&&PMODE[r]!==G.mode){his(CUR);if($('#sheet').hidden)askQuit();else closeSheet();return}
  /* the same in a live race: the back button and the bottom menu ask first */
@@ -11783,8 +11795,7 @@ async function start(data){
  /* saved before v51: the level that was open last is the one somebody was on */if(S.onb&&!S.ui.ll&&lvUnlocked(S.ui.lg))S.ui.ll=S.ui.lg;
  /* the phrasal verbs belong to the word lessons; the cover is still there while they come */await Promise.race([pv,new Promise(r=>setTimeout(r,350))]);for(const p of['home','ogren','oyunlar','kitaplar'])tabReset(p);top();cvdSet();
  /* the cover stays until the first page is whole: sentences, letters and every picture that can be seen. Nothing is added to it afterwards */await Promise.race([needData().catch(()=>0),nap9(2500)]);route();await Promise.race([Promise.all([vkSet(),document.fonts?document.fonts.ready.catch(()=>0):0,...[...document.querySelectorAll('#view img,.top img,#dock img')].map(i=>{i.loading='eager';return i.decode?i.decode().catch(()=>0):0})]),nap9(2500)]);bootOut();vxInit();yerTaze();
- if(S.onb&&CUR==='home'){S.ui=S.ui||{};tiloHi(900);hfSoon();
-  const ov=ligOff()?[]:lgPassed(board());if(ov.length)setTimeout(()=>news(ov[0].n+(ov.length>1?' ve '+(ov.length-1)+' kişi':'')+' seni geçti',()=>`Ligde ${myRank()}. sıradasın`,'run','lig'),3200)}
+ if(S.onb&&CUR==='home'){S.ui=S.ui||{};tiloHi(900);hfSoon();}
  try{window.claude&&window.claude.hot&&window.claude.hot.snapshot&&window.claude.hot.snapshot(()=>({S}))}catch(e){}
  if('speechSynthesis' in window)try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=checkVoices;setTimeout(checkVoices,1500)}catch(e){}
  initCaps();if(window.KSFB&&window.KSFB.init)try{window.KSFB.init(window.KS)}catch(e){}
