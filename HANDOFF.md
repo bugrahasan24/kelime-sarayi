@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`, Android kabuğu `playstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v182`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v183`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -60,6 +60,7 @@
 - Tilo ses paketleri `a/tnNN.mp3`: yeni kayıtlar yeni pakete eklenir (tn25’ten sonrası), `a/anl.json` boş kayıtla 60’ın katına tamamlanır; eski paketler telefonlarda saklı olduğundan değiştirilmez.
 
 ## Durum
+- v183 · Tilo ile konuş sayfası eski hâline döndü (kullanıcı kararı): yuvarlak Tilo resmi, çevresinde yayılan halkalar, “Tilo’yu ara” (`arPg`, `.arh0`). Bütün konular altındaki “Konular” sekmesine basınca açılan pencerede (`arKon`, `.arkn`). 600 px’ten kısa ekranda açıklama cümlesi gizlenir. 320–430 px, gündüz ve gece denendi; gerçek telefonda denenmedi.
 - v182 · Satın alma öncesi: Tilo ile konuşma için “Sınırsız / Dilediğin kadar” yerine “Her gün” yazar (kullanıcı kararı; internetli Tilo’nun ortak günlük sınırı var). Web’de başlatılan ücretsiz hafta mağaza sürümünde Pro açmaz (`trOn`), orada mağazanın kendi haftası geçerlidir. Mağaza sürümünde uygulamaya dönünce abonelik yeniden sorulur (`stAsk`). Taklit mağaza köprüsüyle tarayıcıda 320 ve 430 px denendi; gerçek telefonda ve gerçek satın almayla denenmedi.
 - v181 · YDT, YDS ve YÖKDİL dışındaki sınavlar (LGS, TOEFL, IELTS, TOEIC, Cambridge, PTE) verilerden, metinlerden ve mağaza yazılarından da kaldırıldı. `sinav.json` içinde kaldırılan soruların yeri `{}` olarak durur; `S.sn.q` sırası bozulmasın diye silinmez. Eski sınavı seçili kalan kullanıcı YDS yoluna düşer ve Sınavlarım’dan değiştirir.
 - v180 · YÖKDİL ortak bölümünde 40 soru (20 cümle tamamlama, 20 çeviri) ÖSYM kelime düzeyine getirildi. Değişen sorular yarım denemelerde yeniden sorulur (`DN180`). Öğretmen kontrolü bekliyor.
