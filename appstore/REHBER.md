@@ -32,7 +32,7 @@ Fiyatlar uygulamadakiyle aynı girilir (Sahip ayarları > Fiyatlar). Mağaza sü
 
 - **Ad:** TiloTalk
 - **Alt başlık (30):** İngilizce kelime ve cümle
-- **Anahtar kelimeler (100):** `kelime,ingilizce,öğren,gramer,yds,yökdil,lgs,toefl,ielts,telaffuz,konuşma,dinleme,hikaye`
+- **Anahtar kelimeler (100):** `kelime,ingilizce,öğren,gramer,yds,ydt,yökdil,sınav,telaffuz,konuşma,dinleme,hikaye`
 - **Tanıtım metni:** Her gün birkaç dakika. Tilo ile kelime, cümle, gramer ve konuşma.
 - **Kategori:** Eğitim
 - **Gizlilik politikası adresi:** https://bugrahasan24.github.io/kelime-sarayi/#belge/gizlilik
@@ -48,7 +48,7 @@ Fiyatlar uygulamadakiyle aynı girilir (Sahip ayarları > Fiyatlar). Mağaza sü
 > • Söylediğini telefonunda dinleyip hangi kelimeyi düzelteceğini gösteren konuşma alıştırmaları
 > • Oyunlar, haftalık lig, rozetler ve arkadaşınla ortak seri
 >
-> TiloTalk Pro: bütün seviyeler, sınırsız can, doğal ses, cümle ve gramer dersleri, sesli kitaplar, phrasal verb’ler ve LGS, YDT, YDS, YÖKDİL, TOEFL, IELTS hazırlığı.
+> TiloTalk Pro: bütün seviyeler, sınırsız can, doğal ses, cümle ve gramer dersleri, sesli kitaplar, phrasal verb’ler ve YDT, YDS ve YÖKDİL hazırlığı.
 >
 > Pro bir aboneliktir. İlk 7 gün ücretsizdir. Dönem bitmeden en az 24 saat önce iptal edilmezse yenilenir. Abonelik App Store hesap ayarlarından yönetilir.
 > Kullanım koşulları: https://bugrahasan24.github.io/kelime-sarayi/#belge/kosul
