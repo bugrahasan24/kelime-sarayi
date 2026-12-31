@@ -2744,10 +2744,10 @@ html.axl main{padding-bottom:calc(var(--dks) + 12px)}
 .hst9 .pgs>.hero9{background:none}.hst9 .pgs>.hero9::before,.hst9 .pgs>.hero9::after{display:none}
 .hst9>.hbg9{position:absolute;inset:10px 10px 0;margin:0;padding:0;border-radius:30px;box-shadow:none;isolation:isolate;pointer-events:none}
 .hbg9>.hgl{position:absolute;inset:0;z-index:-1}.hgl>i{position:absolute;inset:0;background:var(--hg)}:root[data-vk] .hgl{display:none}
-.hst9>.hbg9 .htilo,.hst9>.hbg9 .gol9{position:absolute;top:auto;right:var(--tr,-10px);bottom:calc(var(--hb,190px) - 6px);width:auto;height:min(calc(var(--hh,230px)*.94),216px,calc(54*var(--vw)));aspect-ratio:1;object-fit:contain}
+.hst9>.hbg9 .htilo,.hst9>.hbg9 .gol9{position:absolute;top:auto;right:var(--tr,-10px);bottom:var(--tl,158px);width:auto;height:min(calc(var(--hh,230px)*.94),216px,calc(54*var(--vw)));aspect-ratio:1;object-fit:contain}
 .hst9>.hbg9 .gol9{z-index:0;background:radial-gradient(closest-side,rgb(20 12 20/.5),rgb(20 12 20/.26) 58%,transparent) 47% 101%/50% 11% no-repeat}
 .hst9>.hbg9 .htilo[src*="-dragon"],.hst9>.hbg9 .gol9:has(+[src*="-dragon"]){right:4px}
-@media(max-height:700px){.hst9>.hbg9{--tr:-12px}}@media(max-height:600px){.hst9>.hbg9{--tr:-14px}.hst9>.hbg9 .htilo,.hst9>.hbg9 .gol9{bottom:calc(var(--hb,170px) - 4px)}}
+@media(max-height:700px){.hst9>.hbg9{--tr:-12px}}@media(max-height:600px){.hst9>.hbg9{--tr:-14px}}
 /* the ears well away from the upper edge */
 .top{padding-top:calc(env(safe-area-inset-top) + 5px)}
 /* Tilo peeps out from behind the name: eyes free, no mouth (arma2 has none), the cheeks beside the letters; name and head stand a little higher than what is beside them */
@@ -2846,10 +2846,11 @@ html.axl main{padding-bottom:calc(var(--dks) + 12px)}
 .hdr{display:flex;flex-direction:column;gap:10px}.hdr .hrw{display:block;margin:0;padding:13px 15px;border-radius:20px;width:100%;text-align:left}.hrw>span{display:flex;align-items:center;gap:12px}.hrw .grow b{display:block;font-weight:900;font-size:calc(16.5px*var(--fz,1));line-height:1.25}.hrw small{display:block;color:var(--mut);font-weight:700;font-size:calc(13.5px*var(--fz,1));line-height:1.35}.hrw .btn{flex:none}.hrw .bar{margin-top:10px}.hrw .ok9{width:26px;height:26px;color:var(--ok);flex:none}
 .hdq{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}.hdq button{flex:1;min-width:56px;justify-content:center}
 .mnb{position:absolute;left:50%;top:calc(100% - 11.75px);z-index:2;width:42px;height:22px;margin-left:-21px;border-radius:11px;background:var(--card);color:var(--ink);box-shadow:0 0 0 1.500px var(--line2);display:grid;place-items:center}.mnb[hidden]{display:none}.mnb::before{content:"";position:absolute;inset:-9px -14px -13px}.mnb .i{width:15px;height:15px;stroke-width:2.8;transition:transform .32s cubic-bezier(.3,1.4,.5,1)}.mno .mnb .i{transform:rotate(180deg)}.mnb:active{transform:translateY(2px)}
-.mnw{position:absolute;left:0;right:0;top:100%;overflow:hidden;padding-bottom:40px;pointer-events:none;visibility:hidden;transition:visibility 0s .36s}.mno .mnw{visibility:visible;transition:none}
-.mnc{max-width:560px;margin:0 auto;display:grid;gap:12px;padding:26px 14px 18px;border-radius:0 0 34px 34px;background:var(--bg);transform:translate3d(0,-110%,0);transition:transform .36s cubic-bezier(.25,.95,.35,1);pointer-events:auto}.mno .mnc{transform:none}
-.mnt{position:relative;isolation:isolate;overflow:hidden;height:clamp(132px,calc(var(--mvh,100vh)*.21),176px);border-radius:24px;background:#4a3f4c;color:#fff;text-align:left}.mnt>i{position:absolute;inset:0;border-radius:inherit;background:center/cover no-repeat}.mnt::after{content:"";position:absolute;inset:35% 0 0;border-radius:0 0 24px 24px;background:linear-gradient(transparent,rgb(20 10 25/.82))}.mnt>img{position:absolute;right:8px;bottom:0;height:90%;width:auto;z-index:1}.mnt>span:last-child{position:absolute;left:14px;right:10px;bottom:11px;z-index:1}.mnt b{display:block;font-weight:900;font-size:calc(18.5px*var(--fz,1));line-height:1.15}.mnt small{display:block;font-weight:800;font-size:calc(13.5px*var(--fz,1));line-height:1.3;margin-top:2px}.mnt.on{box-shadow:0 0 0 4px var(--co)}.mnt:active{transform:scale(.98)}.mnt .prt{position:absolute;left:12px;top:12px;z-index:1}
-.mnd{position:fixed;inset:0;z-index:45;background:rgb(25 14 28/.5);opacity:0;pointer-events:none;transition:opacity .3s;touch-action:none}.mnd.on{opacity:1;pointer-events:auto}.top.mno{z-index:46}.lvo .mnb{visibility:hidden}
+/* the three parts lie exactly where the lesson card of the home page lies (.hero9 --fh) and cover it whole; the top bar and the tabs stay */
+.mnw{--mh:calc(100dvh - var(--tb) - env(safe-area-inset-top) - var(--dks) - 27px);position:absolute;left:0;right:0;top:100%;height:100dvh;overflow:hidden;pointer-events:none;visibility:hidden;transition:visibility 0s .36s}.mno .mnw{visibility:visible;transition:none}.cvd .mnw{--mh:calc(100dvh - var(--tb) - env(safe-area-inset-top) - var(--dks) - 47px)}
+.mnc{height:100%;padding:11.5px 10px 0;background:var(--bg);transform:translate3d(0,-101%,0);transition:transform .36s cubic-bezier(.25,.95,.35,1);pointer-events:auto;touch-action:none}.cvd .mnc{padding-top:21.5px}.mno .mnc{transform:none}.mnc>div{height:var(--mh);max-width:540px;margin:0 auto;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px}
+.mnt{position:relative;isolation:isolate;overflow:hidden;min-height:0;border-radius:26px;background:#4a3f4c;color:#fff;text-align:left}.mnt>i{position:absolute;inset:0;border-radius:inherit;background:50% 62%/cover no-repeat}.mnt::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(20deg,rgb(20 10 25/.86),rgb(20 10 25/.5) 26%,transparent 50%)}.mnt.on::after{box-shadow:inset 0 0 0 4px var(--co)}.mnt>span:last-child{position:absolute;left:18px;right:44%;bottom:14px;z-index:1;text-shadow:0 1px 5px rgb(20 10 25/.6)}.mnt b{display:block;font-weight:900;font-size:calc(21px*var(--fz,1));line-height:1.15}.mnt small{display:block;font-weight:800;font-size:calc(14px*var(--fz,1));line-height:1.3;margin-top:2px}.mnt:active{transform:scale(.98)}.mnt .prt{position:absolute;left:14px;top:14px;z-index:1}
+.mnd{position:fixed;inset:0;z-index:45;background:rgb(25 14 28/.5);opacity:0;pointer-events:none;transition:opacity .3s;touch-action:none}.mnd.on{opacity:1;pointer-events:auto}.top.mno{z-index:46}.mnv .dock{z-index:47}.lvo .mnb{visibility:hidden}
 .hzh .pgh{padding-top:14px}@media(max-width:374px){.mnt b{font-size:calc(17px*var(--fz,1))}}@media(max-width:350px){.mnt small{font-size:calc(12.5px*var(--fz,1))}}
 /* the first days */
 .nu9 .tp.fl,.nu9 .tp.hp{visibility:hidden}.nu9 .lhead .lhp,.nu9 .qhd9{display:none}
@@ -4802,12 +4803,12 @@ function top(){if(!S)return;const mb=$('#mnb');if(mb){if(!mb.innerHTML)mb.innerH
  if(ICP!==isPro())icPro();
  if(DKF!==dkKey())renderDock()}
 /* ---------- the curtain below the name ----------
-   Three parts of the app: the lessons, the exam path, the personal page. The arrow (#mnb) stands on the first page of each and opens the other two */
+   Three parts of the app: the lessons, the exam path, the personal page. The arrow (#mnb) stands on the first page of each and opens all three; the open one has a frame, a tap on it closes the curtain */
 const mnOn=()=>$('.top').classList.contains('mno');
-function mnTiles(){const l=curLevel(),n=hzNd(hzD()),p=ozP(),T=(k,b,s,t,g,pr)=>k===MD?'':`<button class="mnt" data-act="go" data-h="${k}"><i style="background-image:url(img/${g}.webp)"></i>${t?`<img src="img/tl-${t}.webp" alt="" draggable="false">`:''}${pr?proTag():''}<span><b>${b}</b><small>${s}</small></span></button>`;
- return T('home','Dersler',`${l} · ${LVN[l]}`,'','mn-kitap')+T('yol','Sınav yolu',`${hzX().n}${n?` · ${n} adım bitti`:hzX().fl?'':' yolu'}`,'','mn-yol2')+T('ozel','Sana özel',p?esc(p[1]):'Amacına göre çalış','','mn-kose',need('ozel'))}
-function mnTog(v){const h=$('.top'),w=$('#mnw');v=v??!mnOn();if(v===mnOn())return;if(v){oneOff();hbOff();$('#mnc').innerHTML=mnTiles();void w.offsetWidth}
- h.classList.toggle('mno',v);$('#mnd').classList.toggle('on',v);w.inert=!v;const b=$('#mnb');b.setAttribute('aria-expanded',String(v));b.setAttribute('aria-label',v?'Bölümleri kapat':'Bölümleri aç')}
+function mnTiles(){const l=curLevel(),n=hzNd(hzD()),p=ozP(),T=(k,b,s,g,pr)=>`<button class="mnt${k===MD?' on':''}" ${k===MD?'data-act="mn" aria-current="true"':`data-act="go" data-h="${k}"`}><i style="background-image:url(img/${g}.webp)"></i>${pr?proTag():''}<span><b>${b}</b><small>${s}</small></span></button>`;
+ return '<div>'+T('home','Dersler',`${l} · ${LVN[l]}`,'mn-ders3')+T('yol','Sınav yolu',`${hzX().n}${n?` · ${n} adım bitti`:hzX().fl?'':' yolu'}`,'mn-yol3')+T('ozel','Sana özel',p?esc(p[1]):'Amacına göre çalış','mn-ozel3',need('ozel'))+'</div>'}
+function mnTog(v){const h=$('.top'),w=$('#mnw');v=v??!mnOn();if(v===mnOn())return;if(v){/* nothing may lie over the pictures */oneOff();hbOff();hiOff();tsOff();nwOff(1);$('#mnc').innerHTML=mnTiles();void w.offsetWidth}
+ h.classList.toggle('mno',v);document.documentElement.classList.toggle('mnv',v);$('#mnd').classList.toggle('on',v);w.inert=!v;const b=$('#mnb');b.setAttribute('aria-expanded',String(v));b.setAttribute('aria-label',v?'Bölümleri kapat':'Bölümleri aç')}
 /* ---------- bottom sheet ---------- */
 function sheet(html,cls){ptlLet();oneOff();const ts=$('#tsay');if(ts){ts.remove();document.documentElement.classList.remove('tson')}const b=$('#shBody');b.innerHTML=html;$('.sh').className='sh'+(cls?' '+cls:'');shPull(0);const was=$('#sheet').hidden;$('#sheet').hidden=false;document.body.style.overflow='hidden';if(was)setTimeout(()=>{const x=$('.sh-x');if(x)x.focus({preventScroll:true})},30)}
 /* pulled down by the notch or, while its text stands at the top, anywhere: the sheet follows the finger and closes past a quarter of
@@ -5089,7 +5090,7 @@ const lsSay=(a='data-act="qsay"')=>`<button class="big-say lsb" ${a} aria-label=
 const SLWB=`<button class="chip" data-act="qslow">${ic('sound')}Yavaş dinle</button>`;
 const NOLIS=`<button class="chip skip" data-act="nolis">${ic('ear')}Şu an dinleyemiyorum</button>`,NOSPK=`<button class="chip skip" data-act="nospk">${ic('mic')}Şu an konuşamıyorum</button>`;
 /* the Turkish of a sentence with a gap stays hidden until it is asked for; when the question is answered it stands there anyway */
-const trBox=(q,t)=>t?`<div class="trs9${q.trs||q.done?' on':''}"><button class="chip" data-act="trsh">Türkçesini göster</button><p class="q-sub">${esc(t)}</p></div>`:'';
+const trBox=(q,t)=>t?`<p class="q-sub q-tr">${esc(t)}</p>`:'';
 const gapIn=q=>`<input id="spell" class="spell" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="Boşluğa geleni yaz" placeholder="boşluğa geleni yaz…" value="${esc(q.typed||'')}" ${q.done?'disabled':''}><div class="${q.done?'gho':''}"><div class="btns"><button class="btn pri wide" data-act="spell">Kontrol et</button></div></div>`;
 function qPrompt(q){
  if(q.dl||lisWr(q)||q.kind==='lisw')return lisPrompt(q);
@@ -5105,7 +5106,7 @@ function qPrompt(q){
  if(q.kind==='en2tr')return `${qWord(w[0])}${w[5]?`<p class="q-sub">${oknHTML(w[5])}</p>`:''}<p class="q-sub">Türkçe anlamı hangisi?</p>`;
  if(q.kind==='tr2en')return `${qWord(w[1],'tr',38)}<p class="q-sub">İngilizcesi hangisi?</p>`;
  if(q.kind==='listen')return `${lsSay(`data-act="say" data-i="${q.i}"`)}<p class="q-sub">Dinle ve anlamını seç</p><div class="row hints${q.done?' gho':''}">${SLWB}${G.mode==='lesson'?NOLIS:''}</div>`;
- if(q.kind==='sent')return `<p class="q-sent">${esc(w[8]).replace(/\*([^*]+)\*/,'<span class="blank">&nbsp;</span>')}</p>${w[9]?G.mode==='game'?`<div class="trs9${q.trs?' on':''}"><button class="chip" data-act="trsh">Türkçesi</button><p class="q-sub">${esc(w[9])}</p></div>`:trBox(q,w[9]):''}<p class="q-sub">Boşluğa hangisi gelir?</p>`;
+ if(q.kind==='sent')return `<p class="q-sent">${esc(w[8]).replace(/\*([^*]+)\*/,'<span class="blank">&nbsp;</span>')}</p>${w[9]?trBox(q,w[9]):''}<p class="q-sub">Boşluğa hangisi gelir?</p>`;
  if(q.kind==='yaz')return `<p class="q-sent">${esc(w[8]).replace(/\*([^*]+)\*/,'<span class="blank">&nbsp;</span>')}</p>${trBox(q,w[9])}<p class="q-sub">Boşluğa gelen kelimeyi yaz</p>`;
  if(q.kind==='spell')return `${qWord(w[1],'tr',38)}<p class="q-sub">İngilizcesini yaz${q.hint&1?` · ilk harfler: <b>${esc(w[0].slice(0,Math.ceil(w[0].length/3)))}</b>`:''}${q.hint&2?` · okunuşu: ${oknHTML(w[5])}`:''}</p>`;
  if(q.kind==='ana')return `${qWord(w[1],'tr',38)}<p class="q-sub">Harfleri doğru sıraya diz</p>`;
@@ -6017,7 +6018,7 @@ function grQuiz(t){const D=GM&&GM[t.id],used=new Set(),ky=s=>normS(plain(s)).rep
  /* a gap with choices made from an example: only where the forms are few and all of them known (GCL) */
  const cl=GCL[t.id],cx=()=>cl&&fr(b=>{const p=b[1].split('*');if(p.length<3||p.length%2===0||/[.?!] /.test(plain(b[1])))return null;
   for(const k of shuffle([...Array(p.length>>1).keys()].map(x=>x*2+1))){const l=p.slice(0,k).join(''),r=p.slice(k+1).join('').replace(/^ /,'');if(/[A-Za-z']$/.test(l)||/^[A-Za-z']/.test(p.slice(k+1).join('')))continue;const a=p[k],set=cl.find(x=>x.includes(a.toLowerCase()));if(!set)continue;const up=/^[A-Z]/.test(a),o=[a.toLowerCase(),...shuffle(set.filter(x=>x!==a.toLowerCase()&&!(/^yourse/.test(x)&&/^yourse/.test(a))))].slice(0,4).map(x=>up?x[0].toUpperCase()+x.slice(1):x),sn=l+'___ '+r;
-   const q=once(b[1],()=>grMc(o[0],o,{ex:b[1],gx:1,gap:1,sayg:b[3],tag:'Boşluk doldur',ph:`<p class="q-sent">${esc(sn).replace(/ (?=[.,?!])/g,'').replace('___','<span class="blank">&nbsp;</span>')}</p>`,sub:'Boşluğa hangisi gelir?',fb:[plain(b[1]),b[2]],say:grSay(b[1])}));if(q)return q}return null});
+   const q=once(b[1],()=>grMc(o[0],o,{ex:b[1],gx:1,gap:1,sayg:b[3],tag:'Boşluk doldur',ph:`<p class="q-sent">${esc(sn).replace(/ (?=[.,?!])/g,'').replace('___','<span class="blank">&nbsp;</span>')}</p>`,trt:b[2],sub:'Boşluğa hangisi gelir?',fb:[plain(b[1]),b[2]],say:grSay(b[1])}));if(q)return q}return null});
  /* only what the topic is about, always as a gap: with choices, to type in, and when a small topic has no more, a gap with choices once more to type in (la), or as it was (al) */
  const N=gqN(),g1=gaps.map(k=>{const q=grQ(t,k);return T1(q.gap?'Boşluk doldur':'Doğrusunu seç',q)}),o=[],ok=q=>!!q&&!(cl&&q.kind==='fill'&&!cl.some(x=>x.includes(String(q.ans[0]).toLowerCase())));
  const fw=[tw[0],te[0],tw[1],te[1],...tw.slice(2),...te.slice(2)].filter(ok),G1=N===10?6:g1.length,ch=N===10?shuffle(g1).slice(0,6):g1;
@@ -6062,7 +6063,7 @@ function startDlTest(){clearTimeout(G.tm);kaStop();stopSpeak();micOff();G.s=G.sc
 function fillB(s,a){const n=(s.match(/___/g)||[]).length,ps=n>1?a.split(' / '):[a];let k=0;const o=s.replace(/___ ?/g,m=>{const x=(ps[k]!=null?ps[k]:ps[0]).trim();k++;return x==='—'?'':x+(m.endsWith(' ')?' ':'')}).replace(/(\w) (?=’(?:ve|ll|m|s|re|d)\b)/g,'$1');return o.charAt(0).toUpperCase()+o.slice(1)}
 function grQ(t,k,tag){const[s,o,a,tr]=t.q[k],opts=o.split('|'),ord=shuffle(opts.map((x,j)=>j)),blank=s.includes('___'),full=blank?fillB(s.replace(/ ?\([^)]*\)/g,''),opts[a]):'';
  const ph=`<p class="q-sent">${esc(s).replace(/___/g,'<span class="blank">&nbsp;</span>')}</p>`;
- return{kind:'mc',gt:t.id,y:k,tag,ph,sub:blank?(s.split('___').length>2?'Boşluklara hangisi gelir?':'Boşluğa hangisi gelir?'):'',o:ord.map(j=>opts[j]),a:ord.indexOf(a),fb:[full||opts[a],tr||''],say:full||opts[a],gap:blank?1:0,sayBtn:0}}
+ return{kind:'mc',gt:t.id,y:k,tag,ph,trt:blank&&tr||'',sub:blank?(s.split('___').length>2?'Boşluklara hangisi gelir?':'Boşluğa hangisi gelir?'):'',o:ord.map(j=>opts[j]),a:ord.indexOf(a),fb:[full||opts[a],tr||''],say:full||opts[a],gap:blank?1:0,sayBtn:0}}
 
 /* ---------- exam bank: every English line below is a word, phrase or dialog line of the app itself ----------
    three parts like real placement tests: vocabulary, grammar, everyday phrases */
@@ -6148,7 +6149,7 @@ function exWord(l,used,gap){const gs=exWs(l),all=gs.flat(),bare=i=>{const w=W[i]
   return exMc(0,`<p class="q-sent">${esc(w[k]).replace(/\*([^*]+)\*/,'<span class="blank">&nbsp;</span>')}</p><p class="q-sub">${esc(w[k+1])}</p>`,'Boşluğa hangisi gelir?',[w[0],...o.map(x=>W[x][0])],[plain(w[k]),w[k+1]])}
  const o=shuffle(g.filter(x=>x!==i&&!sameM(x,i))).slice(0,3);
  return exMc(0,`<p class="q-sent">${esc(w[8]).replace(/\*([^*]+)\*/,'<u class="uw">$1</u>')}</p>`,'Altı çizili kelime ne demek?',[w[1],...o.map(x=>W[x][1])],[w[0]+' = '+w[1],w[9]])}
-function exGram(l,used){const t=exPick(grTopics(l),used,x=>'g'+x.id),q=grQ(t,2+rnd(Math.max(1,Math.min(6,t.q.length-2))));q.sec=1;return q}
+function exGram(l,used){const t=exPick(grTopics(l),used,x=>'g'+x.id),q=grQ(t,2+rnd(Math.max(1,Math.min(6,t.q.length-2))));q.sec=1;q.trt='';return q}
 /* everyday phrases: situation, meaning (both directions) */
 function exSit(l,used){const[p,...o]=exPick(EXD[l],used,x=>'d'+x[1]),t=exL(o[0]);return exMc(2,`<p class="q-sent tr">${esc(p)}</p>`,'İngilizce ne dersin?',o,[o[0],t.tr],{say:o[0],sayd:t.sayd,sayp:t.sayp})}
 function exMean(l,used,en){if(!PH)return exSit(l,used);const p=exPick(EXP[l].filter(x=>!used.has('d'+x)),used,x=>'p'+x),t=exL(p),o=shuffle(EXP[l].filter(x=>x!==p)).slice(0,3);
@@ -6862,7 +6863,7 @@ const tbAt=r=>{for(const e of(r||$('#view')).querySelectorAll('.htilo'))if(!e.st
    place that a level needs counts for all, so that he never moves. Without a landscape each level has its own colour: they run into each other with the finger (hbMix) */
 const HBR=window.ResizeObserver?new ResizeObserver(()=>hbPut()):null;
 function hbSet(){const g=$('.hbg9');if(!g)return;if(HBR)for(const x of $$('.hst9 .pgs .htx'))HBR.observe(x);const t=$('.htilo',g),u=`img/tl-${tiloOf()}.webp`;if(t&&t.getAttribute('src')!==u)t.setAttribute('src',u);hbPut()}
-function hbPut(){const g=$('.hbg9');if(!g||!g.offsetHeight)return;let b=0,h=1e4;for(const x of $$('.hst9 .pgs .htx')){const c=x.parentElement;b=Math.max(b,c.offsetHeight-x.offsetTop-x.offsetHeight);h=Math.min(h,x.offsetHeight)}if(h===1e4)return;g.style.setProperty('--hb',b+'px');g.style.setProperty('--hh',h+'px');/* the panel of the quests ends at the feet of Tilo */const t=$('.htilo',g);if(t)$('#view').style.setProperty('--qh',Math.floor((parseFloat(getComputedStyle(t).bottom)||0)+t.offsetHeight*.03)+'px')}
+function hbPut(){const g=$('.hbg9');if(!g||!g.offsetHeight)return;let b=0,h=1e4;for(const x of $$('.hst9 .pgs .htx')){const c=x.parentElement;b=Math.max(b,c.offsetHeight-x.offsetTop-x.offsetHeight);h=Math.min(h,x.offsetHeight)}if(h===1e4)return;g.style.setProperty('--hb',b+'px');g.style.setProperty('--hh',h+'px');/* the panel of the quests covers the numbers of the lessons with their ring (6px above the row); the feet of Tilo stand 5px above it, 3.3% of his picture lies empty below them */let q=0;for(const s of $$('.hst9 .pgs .vs9')){const c=s.closest('.hero9');let y=0;for(let e=s;e&&e!==c;e=e.offsetParent)y+=e.offsetTop;q=Math.max(q,c.offsetHeight-y+6)}q=q||b-20;$('#view').style.setProperty('--qh',q+'px');const t=$('.htilo',g);if(t)g.style.setProperty('--tl',q+5-Math.floor(t.offsetHeight*.033)+'px')}
 function hbMix(p){$$('.hbg9 .hgl>i').forEach((e,n)=>e.style.opacity=Math.max(0,Math.min(1,p-n+1)))}
 
 /* ---------- the hour of the day on the lesson card ----------
@@ -10422,7 +10423,7 @@ const proSheet=k=>proPop(k);
 let POT=0,PRW=null;
 function popNow(){if(!S||!S.onb||nuOn()||TUR)return null;if(S.ui.ctn)return crtPop;if(ownNew())return ownHi;if(PRW!=null){if(!isPro())return()=>{const k=PRW;PRW=null;proSheet(k)};PRW=null}if(gfOver())return gfBye;if(S.trl.t&&!S.trl.x&&!trOn()&&isPro()){S.trl.x=1;touch()}if(trOver())return trBye;if(trSoon())return trWarn;if(lvAsk())return lvAskSh;const c=cfg().pop;return c.on&&!isPro()&&DAY()>=(S.ui.pop||0)+c.d&&PRB().length?()=>proPop(''):null}
 function popCheck(n=0){clearTimeout(POT);if(!popNow())return;
- POT=setTimeout(()=>{if(CUR!=='home'||document.hidden)return;if($('#boot,#pm9')||$('#bdg,#flx')||$('#qsg')||$('#tsay')||S.achq.length||!$('#sheet').hidden){if(n<6)popCheck(n+1);return}const f=popNow();if(f)f()},1300)}
+ POT=setTimeout(()=>{if(CUR!=='home'||document.hidden)return;if(mnOn())return popCheck(n);if($('#boot,#pm9')||$('#bdg,#flx')||$('#qsg')||$('#tsay')||S.achq.length||!$('#sheet').hidden){if(n<6)popCheck(n+1);return}const f=popNow();if(f)f()},1300)}
 /* the same as a page: the closed tabs of Öğren, a book or a room opened by its address */
 function proPanel(k,more=''){const x=prs(k);return `<div class="card prpn">${mas(x[2])}${proTag()}<h2>${x[0]}</h2><p class="muted">${x[1]()}</p>${more}<div class="btns"><button class="btn pri wide prbtn" data-act="prosh" data-k="${k}">${ic('crown')}Pro’ya geç</button></div></div>`}
 /* home page: the offer, with Pro the way to all that belongs to it */
@@ -11995,7 +11996,7 @@ function tapDo(b,e){const f=ACT[b.dataset.act]||(window.KSFB&&window.KSFB.act&&w
  if(/^sw[lr]$/.test(b.dataset.act)&&G&&Date.now()-(G.sg||0)<140)return;
  if(b.closest('.fbx')&&/next$|^nextq$/.test(b.dataset.act)&&Date.now()-PT<250){const q=G&&G.q;/* right: it goes on as soon as it may; wrong: first it has to be read */if(q&&q.ok&&q.done)setTimeout(()=>{if(G&&G.q===q&&G.tf){const f=G.tf;clearTimeout(G.tm);G.tf=null;f()}},Math.max(0,250-Date.now()+PT));return}if(proHold(b.dataset.act,()=>f(b,e)))return;f(b,e)}
 /* a tap on the page that is already open: it goes back to its start */
-$('#dock').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const h=a.getAttribute('href').slice(1);dkMore(0);if(h==='yol'&&CUR==='yol'){hbOff();return hzAt(1)}if(h!==CUR)return go(h);
+$('#dock').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const h=a.getAttribute('href').slice(1);dkMore(0);if(h===CUR&&mnOn())return mnTog(false);if(h==='yol'&&CUR==='yol'){hbOff();return hzAt(1)}if(h!==CUR)return go(h);
  /* the page is open already: out of what was opened inside it, otherwise only up to its beginning. Nothing is built anew */
  const u=upOf();if(u!=='home'&&u.split('/')[0]===h&&!(h==='ozel'&&!OZR))return goUp();scGo(0,!RM)});
 /* the phone opens the microphone only inside a tap: when it had to close in the middle of an exercise, any tap brings it back */
