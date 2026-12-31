@@ -1,0 +1,19 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict'
+const src=fs.readFileSync(new URL('./sunucu.js',import.meta.url),'utf8').replace("import { DurableObject } from 'cloudflare:workers';","class DurableObject{}").replace("import YER from './yerler.js';","const YER={park:'a park'};");
+const {default:app,Sayac}=await import('data:text/javascript;base64,'+Buffer.from(src).toString('base64'));
+const m=new Map, s=new Sayac;
+s.ctx={storage:{get:async k=>m.get(k),put:async(k,v)=>typeof k==='object'?Object.entries(k).forEach(([a,b])=>m.set(a,b)):m.set(k,v),deleteAll:async()=>m.clear(),transaction:f=>f(s.ctx.storage)}}
+const env={SAYAC:{idFromName:()=>1,get:()=>s}},is={waitUntil:()=>{}}
+let called=0;
+globalThis.fetch=async(u,r)=>{assert.equal(u,'https://api.openai.com/v1/chat/completions');called++;let data=JSON.parse(r.body);assert.equal(data.store,false);return Response.json({choices:[{message:{content:data.response_format?JSON.stringify({en:'Hello!',tr:'Merhaba!',mood:'happy',sev:'A1'}):'Örnek'}}]})}
+let req=(path,q,o='https://bugrahasan24.github.io')=>app.fetch(new Request('https://example.com/'+path,{headers:{Origin:o},method:'POST',body:JSON.stringify(q)}),env,is);
+assert.equal((await req('koc',{metin:'hi'})).status,503)
+env.OPENAI_API_KEY='test';env.OPENAI_DAILY_LIMIT='2'
+assert.equal((await req('koc',{metin:'hi'},'https://other.example')).status,403)
+assert.equal((await req('koc',{})).status,400)
+assert.equal((await (await req('koc',{metin:'hello'})).json()).cevap,'Örnek')
+assert.equal((await (await req('konus',{openai:true,me:'Hello',lv:'A1',v:2})).json()).en,'Hello!')
+assert.equal((await req('koc',{metin:'hello'})).status,429)
+assert.equal(called,2)
+console.log('worker tests OK')
