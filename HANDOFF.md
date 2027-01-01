@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`, Android kabuğu `playstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v190`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v191`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -65,7 +65,7 @@
 - Takıldığın cümleyi getir (`tc*`, `.tcr`, `.tcs`): Öğren > Cümleler’in başında; Cümleler kilitliyse Öğren’in açık sekmesinde. Sunucuda `/tilo-cumle`; izin ve günlük hak Tilo’ya sor ile ortaktır. Kaydedilenler `S.sn.tk` (en çok 50), tekrar aralığı `TCI` (1, 1, 3, 7, 16, 30 gün).
 
 ## Durum
-- v190 · Şık şık açıklama 2. denemelere eklendi (`yds2`, `ydt2`, `kom2`, `fen2`, `sag2`, `sos2`): 286 soru, 1.144 gerekçe; toplam 572 soru, 2.288 gerekçe. Yazan yapay zekâdır, öğretmen denetiminden geçmedi. Kalan 18 set (3–5. denemeler) ve `sinav.json` alıştırmaları sırada. Üç soruda çeldirici de savunulabilir, şıklar değiştirilmedi, kullanıcı kararı bekliyor: `sag2` 13 (“with”), `sos2` 7 (“meets”), `ydt2` 22 (“because …”).
+- v190 · Şık şık açıklama 2. denemelere eklendi (`yds2`, `ydt2`, `kom2`, `fen2`, `sag2`, `sos2`): 286 soru, 1.144 gerekçe; toplam 572 soru, 2.288 gerekçe. Yazan yapay zekâdır, öğretmen denetiminden geçmedi. Kalan 18 set (3–5. denemeler) ve `sinav.json` alıştırmaları sırada. Çeldiricisi savunulabilen üç soruda şık kullanıcı onayıyla değiştirildi (v191): `sag2` 13, `sos2` 7, `ydt2` 22.
 - v189 · Yeni ders kartları, ders sonu akışı, beş sandık, parçalı kıyafetler, dolap, avatar çerçeveleri (Kor, Altın kanat), 30 gün belgesi, 5 üstü can. Ders sonundaki Pro satırı ve tekrar önerisi kalktı. Tarayıcıda 320×568 gece, 390×844 ve 430×932 gündüz denendi, `tests/sinav.py` geçti; gerçek telefonda denenmedi, sesler dinlenmedi. Sırada (henüz sandıktan çıkmaz): duvar kâğıdı, uygulama teması, sesli mini hikâye, altın tilki rozeti, efsane hikâye, arkadaşına 3 gün Pro; A2–C2 cümlelerine karşı cümle. Efsanede yer tutan ödül: 3 saat iki kat XP.
 - v188 · Şık şık açıklama ve Takıldığın cümleyi getir (yukarıdaki iki kural). Gerekçesi yazılan setler: YDS 1, YDT 1, YÖKDİL 1 (`kom`, `fen`, `sag`, `sos`): 286 soru, 1.144 gerekçe. Yazan yapay zekâdır, öğretmen denetiminden geçmedi; kullanıcı onayı görmedi. Kalanlar için v190 satırına bak. Gizlilik metni değişti, onay yeniden istenir (`IZV` 10). Tarayıcıda taklit cevapla 320 gündüz ve 430 gece denendi; gerçek telefon ve klavye denenmedi.
 - v187 · Ayrı OpenAI düğmesi kaldırıldı. Sunucuda etkinse serbest aramada ayrıca izin istenir. Yerel sınav koçunda hazır seçenekler ve net hesabı, çevrimiçi koçta yazışma korunur. Canlı /tilo-koc yanıt verdi. OpenAI kapalı, gerçek sesli görüşme denenmedi.
