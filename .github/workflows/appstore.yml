@@ -85,7 +85,7 @@ jobs:
           set -o pipefail
           xcodebuild -version
           xcodebuild -project TiloTalk.xcodeproj -scheme TiloTalk -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath ../build CODE_SIGNING_ALLOWED=NO build 2>&1 | tee ../build.log | grep -E "error:|warning: .*Tilo|BUILD" || true
-          grep -E "error:" ../build.log | sort -u | head -8 | while read -r l; do echo "::error::$l"; done
+          { grep -E "error:" ../build.log || true; } | sort -u | head -8 | while read -r l; do echo "::error::$l"; done
           grep -q "BUILD SUCCEEDED" ../build.log
       - name: Benzetilmiş iPhone'da aç
         working-directory: appstore
@@ -98,7 +98,7 @@ jobs:
           (xcrun simctl launch --console-pty "$ID" com.tilotalk.app > acilis.log 2>&1 &)
           sleep 75
           xcrun simctl io "$ID" screenshot ekran.png
-          grep -iE "error|TypeError|tilo" acilis.log | head -8 | while read -r l; do echo "::notice::$l"; done
+          { grep -iE "error|TypeError|tilo" acilis.log || true; } | head -8 | while read -r l; do echo "::notice::$l"; done
           echo "::notice::kayıt $(wc -l < acilis.log) satır"
           xcrun simctl spawn "$ID" launchctl list | grep -q com.tilotalk.app
       - uses: actions/upload-artifact@v4
