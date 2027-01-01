@@ -10103,7 +10103,7 @@ const snWs=x=>SN.w[snK(x)]||[],snCs=x=>SN.c[snK(x)]||SN.c.osym,snE=x=>x.fl?['osy
 /* the numbers of the questions of one lesson, for this exam */
 const snQs=(x,t)=>{const e=snE(x);return SN.q.map((q,k)=>k).filter(k=>SN.q[k].t===t&&(e[0]!=='osym'||e.includes(SN.q[k].e)||x.id==='ydt'&&SN.q[k].e==='ydt'))};
 const snOk=a=>a.filter(k=>S.sn.q[k]).length;
-function loadSN(){if(SN)return Promise.resolve(SN);return SNP=SNP||fetch('sinav.json?v=0d8625b2').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{for(const x of SNX){if(x.w)d.w[x.id]=d.w[x.w];if(x.s)d.c[x.id]=d.c[x.s]}return SN=d}).catch(e=>{SNP=null;throw e})}
+function loadSN(){if(SN)return Promise.resolve(SN);return SNP=SNP||fetch('sinav.json?v=06c58a0c').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{for(const x of SNX){if(x.w)d.w[x.id]=d.w[x.w];if(x.s)d.c[x.id]=d.c[x.s]}return SN=d}).catch(e=>{SNP=null;throw e})}
 /* a word of a set: its number in the word list, or its own pair */
 const snI=w=>typeof w==='string'?IDX.get(w.toLowerCase())??IDX.get(w):null,snIds=l=>l.map(snI).filter(i=>i!=null);
 const snWait=()=>{loadSN().then(()=>{if(CUR==='sinavlar')refreshView()}).catch(()=>{const e=$('#snw');if(e)e.textContent='Sınavlar yüklenemedi. İnterneti kontrol edip yeniden dene.'});return '<p class="empty" id="snw">Yükleniyor…</p>'};
@@ -10168,7 +10168,7 @@ function snQ(k,q=SN.q[k]){const b={sx:1,qx:k,t:q.t,spr:1,st:q.s,ps:q.p,gap:q.g||
  if(q.k==='b'){const o=['True','False','Not Given'];return{...b,kind:'mc',o,a:q.a,fb:[o[q.a],'']}}
  const fx=q.t==='bozan',r=fx?['I','II','III','IV','V'].map(v=>q.o.indexOf(v)):shuffle(q.o.map((v,j)=>j)),o=r.map(j=>q.o[j]);
  return{...b,kind:'mc',o,a:r.indexOf(0),pm:r,fb:[q.o[0],''],...(q.k==='l'?{say:q.s,lis:canListen()?1:0}:{})}}
-/* why each of the other answers is wrong (x in deneme.json: in the order of the file, without the right one). The chosen one stands first */
+/* why each of the other answers is wrong (x in deneme.json and sinav.json: in the order of the file, without the right one). The chosen one stands first */
 const snXr=(q,j)=>q.x&&q.pm&&q.kind==='mc'&&j!=null&&j!==q.a?q.x[q.pm[j]-1]||'':'';
 function snXs(q,no){const l=q.x&&q.pm&&q.o?q.o.map((v,j)=>j).filter(j=>j!==q.a&&snXr(q,j)&&!(no&&j===q.pick)).sort((a,b)=>(b===q.pick)-(a===q.pick)):[];
  return l.length?`<ul class="snx">${l.map(j=>`<li${j===q.pick?' class="me"':''}><b>${LTR[j]} · ${esc(q.o[j])}</b><span>${esc(snXr(q,j))}</span></li>`).join('')}</ul>`:''}
@@ -11867,7 +11867,7 @@ function imSet(){document.documentElement.classList.toggle('imm',IMM.includes(CU
 const HZE=['ydt','yds','yokdil'],HZF=0,HZG=[9,6,11,8],HZU={ydt:[0,1,2,3,4,5,6,7,8,9,10].map(j=>['ydt',j]),yds:[0,4,6,9,1,10,5,7,11,2,8,3,12,13,17,14,15,16].map(j=>['yds',j]),...Object.fromEntries(['fen','sag','sos'].map(f=>[f,[[f,0],['yds',HZG[0]],[f,1],['yds',HZG[1]],[f,2],['yds',HZG[2]],['yds',HZG[3]],[f,3],[f,4],[f,6],[f,5]]]))},
  HZB={...Object.fromEntries(['ydt','yds'].map(e=>[e,[1,2,3,4,5].map(n=>[e+n])])),...Object.fromEntries(['fen','sag','sos'].map(f=>[f,['',2,3,4,5].map(n=>['kom'+n,f+n])]))},HZL='tilotalk-den',HZM={ydt:[80,120]},hzM=(x=hzX())=>HZM[x.id]||[80,180];
 let DN=null,DNP=null,HZC={},HZS=0;
-function loadDN(){if(DN)return Promise.resolve(DN);return DNP=DNP||Promise.all([loadSN(),fetch('deneme.json?v=47bb7b52').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})]).then(([,d])=>{Object.assign(SN.p,d.p);DN=d;if(MD==='yol')top();return DN}).catch(e=>{DNP=null;throw e})}
+function loadDN(){if(DN)return Promise.resolve(DN);return DNP=DNP||Promise.all([loadSN(),fetch('deneme.json?v=f91c2fd5').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})]).then(([,d])=>{Object.assign(SN.p,d.p);DN=d;if(MD==='yol')top();return DN}).catch(e=>{DNP=null;throw e})}
 const hzX=()=>snX(HZE.includes(S.ui.hz)?S.ui.hz:'yds'),hzK=()=>snK(hzX()),hzD=(k=hzK())=>{const o=S.sn.hr||(S.sn.hr={});return o[k]||(o[k]={})},
  hzNd=o=>Object.values(o).filter(s=>s>=1).length,hzAll=()=>Object.values(S.sn.hr||{}).reduce((a,o)=>a+hzNd(o),0);
 const HZN={w:['cards','Yeni kelimeler'],d:['bookopen','Soru türü'],c:['chat','Cümle çalışması'],s:['mic','Konuşma'],r:['repeat','Pekiştirme'],t:['trophy','Bölüm testi'],k:['clock','Kısa deneme'],b:['crown','Büyük deneme']};
