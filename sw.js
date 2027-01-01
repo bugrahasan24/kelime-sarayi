@@ -1,6 +1,6 @@
 // TiloTalk: works offline after the first visit.
 // The page and its scripts are cached at install; sounds and pictures the first time they are used.
-const V = 'tilotalk-v190';
+const V = 'tilotalk-v192';
 const MEDIA = 'tilotalk-media-v2';
 const DATA = 'tilotalk-data';
 const NOTE = 'tilotalk-bildirim'; // what the page has planned to remind of
@@ -19,7 +19,7 @@ const WARM = ['wave', 'cheer', 'trophy', 'dance', 'think', 'sad', 'heart', 'fire
   // the league emblem is in the top bar of every page
   .concat(Array.from({ length: 18 }, (_, k) => `img/ld/${k}.webp`))
   // the chests, and the pictures and sounds of the screens after a lesson
-  .concat(['masa', 'teras', ...[1, 2, 3, 4, 5].flatMap(k => ['k', 'y', 'a'].map(x => x + k))].map(f => `img/sk/${f}.webp`))
+  .concat(['masa', 'teras', 'rozet', 'arama', ...[1, 2, 3, 4, 5].flatMap(k => ['k', 'y', 'a'].map(x => x + k))].map(f => `img/sk/${f}.webp`))
   .concat(['son', 'sonuc', 'seri', 'gorev', 'lig', 'bitis', 'parca', 'tamam', 'yuksel', ...[0, 1, 2, 3, 4].map(k => 'sandik' + k)].map(f => `a/sk-${f}.mp3`))
   // the listener for the speaking exercises
   .concat(['mic.js', 'tok2.json', 'ort.js', 'ear9.js', 'ear.bin'].map(p => `k1/${p}`));
