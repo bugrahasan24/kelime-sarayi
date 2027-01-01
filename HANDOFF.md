@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`, Android kabuğu `playstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v186`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v187`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -60,6 +60,7 @@
 - Tilo’ya sor (`tsOpen`, `tsAbout`, `TS`, `.tss`; kullanıcı kararı): kelime, cümle ve dil bilgisi kartlarında, sınav yolu kelimelerinde ve tekrarda sağ üstte “Sor”; konu sayfasında ve “Neden?” penceresinde “Tilo’ya sor”; nedeni olmayan yanlışta ve sınav alıştırmasında “Sor”. Cevaplanmamış soruda, seviye tespitinde ve denemede çıkmaz. Açık kart ya da soru, seviye ve yazılan gider; ad gitmez. İzni ayrıdır (`S.sn.ts`), Ayarlar > Gizlilik ve koşullar’dan kapanır. Günde ücretsiz 3, Pro 15 soru (`TSN`), cevap gelmezse haktan düşmez. Sunucuda `/tilo-sor`; ortak günlük hakkın %60’ında durur (`SOR`), kalanı sesli aramaya kalır.
 
 ## Durum
+- v187 · Ayrı OpenAI düğmesi kaldırıldı. Sunucuda etkinse serbest aramada ayrıca izin istenir. Yerel sınav koçunda hazır seçenekler ve net hesabı, çevrimiçi koçta yazışma korunur. Canlı /tilo-koc yanıt verdi. OpenAI kapalı, gerçek sesli görüşme denenmedi.
 - v186 · Konuşma: yarım kalan cümle kaldığı yerden ya da baştan söylenince eksik kelimeler dolar; cümlenin başı duyulmadıysa da ortadan devam edilebilir (`k1/ear9.js`, `track`: her kelimeden başlanabilir). Yeni kelime getiren deneme üç hakkı azaltmaz. Dinleyici değişince dosya adı değişir, çünkü telefonda önbellekte durur. 40 kayıtlı cümleyle eski ve yeni karşılaştırıldı (kaldığı yerden devam %80 → %100), yapay mikrofonla 320–430 px gündüz denendi; gerçek telefon ve gerçek sesle, gece görünümünde denenmedi.
 - v185 · Tilo’ya sor (yukarıdaki kural). Sunucu `main`e gönderilince kendiliğinden yüklenir (Actions > Tilo sunucusu). Gizlilik metinleri değişti, onay yeniden istenir (`IZV` 9). Yeni metinler ve 3 / 15 sınırı kullanıcı onayı görmedi. Tarayıcıda taklit cevapla 320 gündüz ve 430 gece denendi; gerçek yapay zekâ cevabı, gerçek telefon ve klavye denenmedi. Claude sayfasında düğme yoktur. Yol haritasında sıradaki işler: şık şık açıklama, “Takıldığın cümleyi getir”, Sana özel sahneleri.
 - v184 · Konum izni sorulmuyor: izin sayfasından konum satırı ve “Konumun kapalı” penceresi kalktı (`yerTaze`, `vkBl`). Aydınlatma metni buna göre güncellendi. Tarayıcıda izin sorulur, kapalı, açık ve bilinmiyor durumlarıyla, 320–430 px, gündüz ve gece denendi; gerçek telefonda denenmedi.
