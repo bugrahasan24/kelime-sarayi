@@ -11823,7 +11823,7 @@ function imSet(){document.documentElement.classList.toggle('imm',IMM.includes(CU
 const HZE=['ydt','yds','yokdil'],HZF=0,HZG=[9,6,11,8],HZU={ydt:[0,1,2,3,4,5,6,7,8,9,10].map(j=>['ydt',j]),yds:[0,4,6,9,1,10,5,7,11,2,8,3,12,13,17,14,15,16].map(j=>['yds',j]),...Object.fromEntries(['fen','sag','sos'].map(f=>[f,[[f,0],['yds',HZG[0]],[f,1],['yds',HZG[1]],[f,2],['yds',HZG[2]],['yds',HZG[3]],[f,3],[f,4],[f,6],[f,5]]]))},
  HZB={...Object.fromEntries(['ydt','yds'].map(e=>[e,[1,2,3,4,5].map(n=>[e+n])])),...Object.fromEntries(['fen','sag','sos'].map(f=>[f,['',2,3,4,5].map(n=>['kom'+n,f+n])]))},HZL='tilotalk-den',HZM={ydt:[80,120]},hzM=(x=hzX())=>HZM[x.id]||[80,180];
 let DN=null,DNP=null,HZC={},HZS=0;
-function loadDN(){if(DN)return Promise.resolve(DN);return DNP=DNP||Promise.all([loadSN(),fetch('deneme.json?v=022e6441').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})]).then(([,d])=>{Object.assign(SN.p,d.p);DN=d;if(MD==='yol')top();return DN}).catch(e=>{DNP=null;throw e})}
+function loadDN(){if(DN)return Promise.resolve(DN);return DNP=DNP||Promise.all([loadSN(),fetch('deneme.json?v=12562e78').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})]).then(([,d])=>{Object.assign(SN.p,d.p);DN=d;if(MD==='yol')top();return DN}).catch(e=>{DNP=null;throw e})}
 const hzX=()=>snX(HZE.includes(S.ui.hz)?S.ui.hz:'yds'),hzK=()=>snK(hzX()),hzD=(k=hzK())=>{const o=S.sn.hr||(S.sn.hr={});return o[k]||(o[k]={})},
  hzNd=o=>Object.values(o).filter(s=>s>=1).length,hzAll=()=>Object.values(S.sn.hr||{}).reduce((a,o)=>a+hzNd(o),0);
 const HZN={w:['cards','Yeni kelimeler'],d:['bookopen','Soru türü'],c:['chat','Cümle çalışması'],s:['mic','Konuşma'],r:['repeat','Pekiştirme'],t:['trophy','Bölüm testi'],k:['clock','Kısa deneme'],b:['crown','Büyük deneme']};
