@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`, Android kabuğu `playstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v188`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v189`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -62,7 +62,8 @@
 - Takıldığın cümleyi getir (`tc*`, `.tcr`, `.tcs`): Öğren > Cümleler’in başında; Cümleler kilitliyse Öğren’in açık sekmesinde. Sunucuda `/tilo-cumle`; izin ve günlük hak Tilo’ya sor ile ortaktır. Kaydedilenler `S.sn.tk` (en çok 50), tekrar aralığı `TCI` (1, 1, 3, 7, 16, 30 gün).
 
 ## Durum
-- v188 · Şık şık açıklama ve Takıldığın cümleyi getir (yukarıdaki iki kural). Gerekçesi yazılan setler: YDS 1, YDT 1, YÖKDİL 1 (`kom`, `fen`, `sag`, `sos`): 286 soru, 1.144 gerekçe. Yazan yapay zekâdır, öğretmen denetiminden geçmedi; kullanıcı onayı görmedi. Kalan 24 set (2–5. denemeler) ve `sinav.json` alıştırmaları sırada. Gizlilik metni değişti, onay yeniden istenir (`IZV` 10). Tarayıcıda taklit cevapla 320 gündüz ve 430 gece denendi; gerçek telefon ve klavye denenmedi.
+- v189 · Şık şık açıklama 2. denemelere eklendi (`yds2`, `ydt2`, `kom2`, `fen2`, `sag2`, `sos2`): 286 soru, 1.144 gerekçe; toplam 572 soru, 2.288 gerekçe. Yazan yapay zekâdır, öğretmen denetiminden geçmedi. Kalan 18 set (3–5. denemeler) ve `sinav.json` alıştırmaları sırada. Üç soruda çeldirici de savunulabilir, şıklar değiştirilmedi, kullanıcı kararı bekliyor: `sag2` 13 (“with”), `sos2` 7 (“meets”), `ydt2` 22 (“because …”).
+- v188 · Şık şık açıklama ve Takıldığın cümleyi getir (yukarıdaki iki kural). Gerekçesi yazılan setler: YDS 1, YDT 1, YÖKDİL 1 (`kom`, `fen`, `sag`, `sos`): 286 soru, 1.144 gerekçe. Yazan yapay zekâdır, öğretmen denetiminden geçmedi; kullanıcı onayı görmedi. Kalanlar için v189 satırına bak. Gizlilik metni değişti, onay yeniden istenir (`IZV` 10). Tarayıcıda taklit cevapla 320 gündüz ve 430 gece denendi; gerçek telefon ve klavye denenmedi.
 - v187 · Ayrı OpenAI düğmesi kaldırıldı. Sunucuda etkinse serbest aramada ayrıca izin istenir. Yerel sınav koçunda hazır seçenekler ve net hesabı, çevrimiçi koçta yazışma korunur. Canlı /tilo-koc yanıt verdi. OpenAI kapalı, gerçek sesli görüşme denenmedi.
 - v186 · Konuşma: yarım kalan cümle kaldığı yerden ya da baştan söylenince eksik kelimeler dolar; cümlenin başı duyulmadıysa da ortadan devam edilebilir (`k1/ear9.js`, `track`: her kelimeden başlanabilir). Yeni kelime getiren deneme üç hakkı azaltmaz. Dinleyici değişince dosya adı değişir, çünkü telefonda önbellekte durur. 40 kayıtlı cümleyle eski ve yeni karşılaştırıldı (kaldığı yerden devam %80 → %100), yapay mikrofonla 320–430 px gündüz denendi; gerçek telefon ve gerçek sesle, gece görünümünde denenmedi.
 - v185 · Tilo’ya sor (yukarıdaki kural). Sunucu `main`e gönderilince kendiliğinden yüklenir (Actions > Tilo sunucusu). Gizlilik metinleri değişti, onay yeniden istenir (`IZV` 9). Yeni metinler ve 3 / 15 sınırı kullanıcı onayı görmedi. Tarayıcıda taklit cevapla 320 gündüz ve 430 gece denendi; gerçek yapay zekâ cevabı, gerçek telefon ve klavye denenmedi. Claude sayfasında düğme yoktur. Yol haritasında sıradaki işler: şık şık açıklama, “Takıldığın cümleyi getir”, Sana özel sahneleri.
