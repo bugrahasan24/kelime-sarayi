@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`, Android kabuğu `playstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v209`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v211`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -71,6 +71,7 @@
 - Takıldığın cümleyi getir (`tc*`, `.tcr`, `.tcs`): Öğren > Cümleler’in başında; Cümleler kilitliyse Öğren’in açık sekmesinde. Sunucuda `/tilo-cumle`; izin ve günlük hak Tilo’ya sor ile ortaktır. Kaydedilenler `S.sn.tk` (en çok 50), tekrar aralığı `TCI` (1, 1, 3, 7, 16, 30 gün).
 
 ## Durum
+- v211 · Ders içindeki kart büyüdü (kullanıcı kararı): sağda ve solda 6 px boşluk (0 olmaz), üstte ilerleme çubuğuna, altta tuşlara yakın; tuşlar 6 px aşağıda (`.ls.swl`). Kelime, cümle ve dil bilgisi kartlarında geçerli. Denendi: 320×568 ve 430×932 gece, 360×740 ve 390×844 gündüz. Gerçek telefonda denenmedi.
 - v210 · Kullanıcı Üst 1, Kart 1, Görev 1 yerleşimi (çubuklar “parlak çubuk”) ve Pro takımı 1’i (Kuzey ışıkları) seçti, `index.html` içine işlendi. Denendi: 320×568, 320×640, 360×740, 390×844, 430×932; gündüz ve gece karışık. Gerçek telefonda denenmedi. Seçilmeyen Pro takımları (Bulut krallığı, Kiraz bahçesi) `tasarim/pro-yedek/` içinde, uygulamada kullanılmaz.
 - v209 · Sandık ödüllerine “Hemen kullan / Sonra kullan” ve Seri sayfasına “Ödüllerin” başlığı eklendi (yukarıdaki kural). Tarayıcıda 320 gece, 390 ve 430 gündüz denendi; `tests/sinav.py` çalıştırılmadı, gerçek telefonda denenmedi. Kısa bilgi yazılarını (“Başladı! … sürecek.” gibi) kullanıcı henüz görmedi.
 - v208 · Sesli okuma kuralı değişti (yukarıdaki v202 maddesine işlendi): `qVa` ve `qVw` kalktı, doğru cevap sesi beklemeden geçer. Sınav yolunda listede olmayan kelimelerin boşluk ve Türkçe → İngilizce soruları cevabı baştan okuyordu, o da düzeldi.
