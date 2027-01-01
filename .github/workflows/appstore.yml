@@ -30,13 +30,28 @@ jobs:
         working-directory: appstore/ios
         run: |
           swiftc --version
-          for f in App/*.swift Ortak/*.swift Widget/*.swift; do
+          for f in App/*.swift Ortak/*.swift Widget/*.swift ../deneme/*.swift; do
             swiftc -frontend -parse "$f" 2> hata.txt && echo "tamam $f" || { grep error: hata.txt | head -5 | while read -r l; do echo "::error::$l"; done; touch kotu; }
           done
           [ ! -e kotu ]
       - name: Dosyaları hazırla
         working-directory: appstore
         run: npm ci --ignore-scripts --no-audit --no-fund && node hazirla.mjs
+  # Widget'ların kuralları ve görünüşü: telefona yüklemeden resme çevrilir (appstore/deneme/ciz.swift)
+  widget:
+    runs-on: ${{ inputs.makine || 'macos-15' }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Widget'ları çiz
+        working-directory: appstore
+        env: { TZ: Europe/Istanbul }
+        run: |
+          swiftc -parse-as-library -target "$(uname -m)-apple-macosx14.0" ios/Ortak/WidgetKaydi.swift ios/Widget/Gorunumler.swift deneme/ciz.swift -o "$RUNNER_TEMP/ciz" 2> hata.txt || { grep error: hata.txt | head -8 | while read -r l; do echo "::error::$l"; done; exit 1; }
+          "$RUNNER_TEMP/ciz" ios/Widget/Assets.xcassets widget.png deneme/kayit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: widget, path: appstore/widget.png, if-no-files-found: ignore, retention-days: 7 }
   dene:
     runs-on: ${{ inputs.makine || 'macos-15' }}
     timeout-minutes: 60

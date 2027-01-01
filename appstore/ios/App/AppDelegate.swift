@@ -25,5 +25,10 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         w.rootViewController = TiloViewController()
         w.makeKeyAndVisible()
         window = w
+        if let u = connectionOptions.urlContexts.first?.url { TiloProPlugin.git(u) }
+    }
+
+    func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+        if let u = URLContexts.first?.url { TiloProPlugin.git(u) }
     }
 }
