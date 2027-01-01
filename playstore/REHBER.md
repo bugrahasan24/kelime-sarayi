@@ -4,6 +4,8 @@ Uygulama aynı sayfadır; bu klasör onu gerçek bir Android uygulamasına çevi
 
 Paket `.github/workflows/playstore.yml` ile GitHub'da derlenir; Android Studio gerekmez. Her derlemede uygulama iki benzetilmiş telefonda (Android 11 ve 15) açılıp denenir.
 
+Kapalı testin adım adım listesi, form cevapları ve denemeci mesajı: `KAPALI-TEST.md`.
+
 ## Sıra
 
 1. **Geliştirici hesabı.** play.google.com/console, bir kez 25 dolar. Kimlik doğrulaması ister. Kişisel hesapta yayından önce en az 12 denemecinin 14 gün aralıksız katıldığı bir kapalı test zorunludur; şirket hesabında (D-U-N-S numarası ister) zorunlu değildir.
@@ -36,7 +38,7 @@ Not: Çok eski “Android System WebView” sürümünde (Android 11 benzetilmi�
 - **Kategori:** Eğitim
 - **Gizlilik politikası:** https://bugrahasan24.github.io/kelime-sarayi/#belge/gizlilik
 - **Hesap silme adresi:** https://bugrahasan24.github.io/kelime-sarayi/#belge/hesapsil
-- **Simge:** 512 px, `icons/tilo-512.png`. Ayrıca 1024 × 500 öne çıkan görsel ve en az 2 telefon ekran görüntüsü gerekir.
+- **Simge:** 512 px, `icons/tilo-512.png`. Simge, 1024 × 500 öne çıkan görsel ve altı ekran görüntüsü `magaza/` klasöründe hazırdır.
 
 **Uzun açıklama:**
 
@@ -44,7 +46,9 @@ Not: Çok eski “Android System WebView” sürümünde (Android 11 benzetilmi�
 >
 > • Kısa dersler: kelime, cümle, dil bilgisi, dinleme ve konuşma
 > • Unutmaya başladığın kelimeyi zamanında karşına çıkaran tekrar
+> • Resimli sahneler: otelde, havaalanında, iş görüşmesinde geçen kelimeyi öğren, dinle, konuş, yaz
 > • Tilo ile İngilizce konuşma ve cümlelerinin daha doğal hâli
+> • Takıldığın yerde Tilo'ya sor, Türkçe açıklasın
 > • YDT, YDS ve YÖKDİL için çalışma yolu ve özgün denemeler
 > • Alıştırmalar, haftalık lig, rozetler ve arkadaşınla ortak seri
 >

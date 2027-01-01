@@ -36,7 +36,7 @@ if (ws) {
   bak('mağaza sürümü olduğunu biliyor', await js('KS.nat&&Capacitor.getPlatform()==="android"') === true);
   bak('TiloPro köprüsü', await js('!!Capacitor.Plugins.TiloPro&&!!Capacitor.Plugins.LocalNotifications') === true);
   bak('kelimeler yüklendi', await js('(async()=>{for(let i=0;i<30&&!KS.W.length;i++)await new Promise(r=>setTimeout(r,500));return KS.W.length})()') > 5000);
-  for (const f of ['img/tl-wave.webp', 'a/fx1.mp3', 'ab/meta.json', 'k1/ear.bin', 'k1/ort31.bin', 'lisans.txt'])
+  for (const f of ['img/tl-wave.webp', 'a/fx1.mp3', 'ab/meta.json', 'k1/ear.bin', 'k1/ort31.bin', 'img/kr2/0.webp', 'img/sz-ge3.webp', 'a/tn34.mp3', 'lisans.txt'])
     bak(f, await js(`fetch('${f}').then(async r=>r.ok&&(await r.arrayBuffer()).byteLength>100&&!/html/.test(r.headers.get('content-type')||''))`) === true);
   bak('ses çözülüyor', await js(`fetch('a/fx1.mp3').then(r=>r.arrayBuffer()).then(b=>new OfflineAudioContext(1,44100,44100).decodeAudioData(b)).then(b=>b.duration>.1)`) === true);
   const d = await js(`Promise.race([Capacitor.Plugins.TiloPro.durum().then(r=>'cevap '+JSON.stringify(r),e=>'ret '+e.message),new Promise(r=>setTimeout(r,20000,'cevap yok'))])`);
