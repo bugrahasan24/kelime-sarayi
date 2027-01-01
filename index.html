@@ -4517,7 +4517,7 @@ const SILMP3='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjE
 let MICO=false;/* microphone open: the phone must allow recording and playing together */
 function mediaSession(){try{const t=MICO?'play-and-record':'playback';if(navigator.audioSession&&navigator.audioSession.type!==t)navigator.audioSession.type=t}catch(e){}
  if(navigator.audioSession||!IOS)return;try{if(!SILA){SILA=new Audio(SILMP3);SILA.loop=true;SILA.setAttribute('playsinline','');SILA.preload='auto'}if(SILA.paused&&!document.hidden){const p=SILA.play();if(p&&p.catch)p.catch(()=>{})}}catch(e){}}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){try{SILA&&SILA.pause()}catch(e){}}else{try{if(AC&&AC.state!=='running')AC.resume().catch(()=>{})}catch(e){}}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){/* otherwise the rest of the word is heard on coming back */if(['ders','tekrar','oyun'].includes(CUR)&&!KRD&&vcOn())stopSpeak();try{SILA&&SILA.pause()}catch(e){}}else{try{if(AC&&AC.state!=='running')AC.resume().catch(()=>{})}catch(e){}}});
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 /* after a call, the lock screen or the microphone the phone may leave the engine asleep, or "running" without moving. Outside a tap it can
    only be asked to go on; a new one would stay silent, so ACB remembers to renew it inside the next tap */
@@ -4566,7 +4566,8 @@ function spRaw(n){if(SP.raw.has(n))return Promise.resolve(lru(SP.raw,n,SP.raw.ge
 /* only the bytes of one word; a kept pack comes back whole */
 async function spPart(n,c,ms){if(SP.nr)throw 0;const[r,b]=await getB('a/'+n+'.mp3',{headers:{Range:`bytes=${c.b0}-${c.b1-1}`}},ms);
  if(r.status===200&&b.byteLength>c.b1-c.b0){lru(SP.raw,n,b,8);return b.slice(c.b0,c.b1)}
- if(r.status!==206||b.byteLength>c.b1-c.b0||new Uint8Array(b)[0]!==255){SP.nr=1;throw 0}return b}
+ if(r.status!==206||b.byteLength>c.b1-c.b0||new Uint8Array(b)[0]!==255){SP.nr=1;throw 0}
+ /* some phones hand out the piece they kept of another word */const h=/bytes (\d+)-/.exec(r.headers.get('content-range')||'');if(h&&+h[1]!==c.b0){SP.nr=1;throw 0}return b}
 /* has it been recorded? Not known before idx.json is here: then say yes */
 const hasRec=(k,i)=>!SP.ix||!!spEnt(k,i);
 const orNo=p=>p.then(b=>{if(!b)throw 0;return b});
@@ -4605,7 +4606,7 @@ const vcGap=()=>Math.max(0,Math.max(SFE,VLS+150)-performance.now());
 /* the same word tapped again right away: it goes on instead of starting over and over */
 function vcSame(k){const t=performance.now(),s=k===VKY&&t-VLT<400&&vcOn();if(!s){VKY=k;VLT=t}return s}
 let VLT=0;
-function spStop(){if(SP.src){try{const s=SP.src,g=SP.g,t=AC?AC.currentTime:0;s.onended=null;if(g&&AC&&g.context===AC){g.gain.setValueAtTime(1,t);g.gain.linearRampToValueAtTime(0,t+.025);s.stop(t+.03)}else s.stop()}catch(e){}SP.src=null}if(EL&&!EL.paused&&ELU){try{EL.onended=null;EL.pause()}catch(e){}}}
+function spStop(){if(SP.src){try{const s=SP.src,g=SP.g,t=AC?AC.currentTime:0;s.onended=null;if(g&&AC&&g.context===AC){g.gain.setValueAtTime(1,t);g.gain.linearRampToValueAtTime(0,t+.025);s.stop(t+.03);/* an engine that sleeps would play the rest when it wakes up, on the next word */if(AC.state!=='running')g.disconnect();else setTimeout(()=>{try{g.disconnect()}catch(e){}},80)}else{s.stop();if(g)g.disconnect()}}catch(e){}SP.src=null}if(EL&&!EL.paused&&ELU){try{EL.onended=null;EL.pause()}catch(e){}}}
 let spTok=0,SPW=0,SPE=0,SPT=0;
 /* the round button shows that the sound is on its way */
 function spBusy(on){clearTimeout(SPW);const b=$('.big-say:not(.mic)');if(b)b.classList.remove('need');if(!on){if(b)b.classList.remove('ld');return}SPW=setTimeout(()=>{const x=$('.big-say:not(.mic)');if(x)x.classList.add('ld')},260)}
@@ -4613,18 +4614,18 @@ function spBusy(on){clearTimeout(SPW);const b=$('.big-say:not(.mic)');if(b)b.cla
 function spFail(net){spBusy(0);spkFx(false);if(KRD)kaEnd();const b=$('.big-say:not(.mic)');if(b){b.classList.remove('need');void b.offsetWidth;b.classList.add('need')}if(Date.now()-SPE>6000){SPE=Date.now();toast(net===2?'Bunun için telefonunda İngilizce ses yüklü değil':net?'Ses inmedi. İnternetine bakıp hoparlöre dokun':'Ses çalınamadı. Hoparlöre bir kez dokun')}}
 /* a: Tilo has the usual speed (.9) already in the recording */
 const spRate=a=>{const r=a?Math.min(1.25,Math.max(.8,(+S.set.rate||.9)/.9)):Math.min(1.15,Math.max(.8,+S.set.rate||1));return r>.97&&r<1.03?1:r};
-function spOn(ms){spkFx(true);clearTimeout(SPT);SPT=setTimeout(()=>spkFx(false),ms)}
+function spOn(ms){spkFx(true);clearTimeout(SPT);const tok=spTok;SPT=setTimeout(()=>{if(tok===spTok)spkFx(false)},ms)}
 /* first way: the audio engine. True only when its clock really moves */
 async function spCtx(x,tok){const c=await acReady();if(!c||tok!==spTok)return false;let s;const r=x.r||spRate(x.a);
  try{s=c.createBufferSource();s.buffer=x.b;s.playbackRate.value=r;const g=SP.g=c.createGain();s.connect(g);g.connect(c.destination);s.onended=()=>{if(SP.src===s){SP.src=null;clearTimeout(SPT);spkFx(false)}};SP.src=s;const t0=c.currentTime;s.start(t0+.02,x.off,x.dur);SP.cur={x,tok};SPC={tok,t:()=>(c.currentTime-t0-.02-(c.outputLatency||c.baseLatency||0))*r-.055};spOn(x.dur/r*1000+900);
   for(let n=0;n<5;n++){await wait(90);if(tok!==spTok)return true;if(c.state==='running'&&c.currentTime>t0+.03)return true}}catch(e){}
- if(SP.src===s){try{s.onended=null;s.stop()}catch(e){}SP.src=null}ACB=1;return false}
+ if(SP.src===s){try{s.onended=null;s.stop();s.disconnect()}catch(e){}SP.src=null}ACB=1;return false}
 /* second way: an ordinary player */
 function wav(x){const sr=x.b.sampleRate,d=x.b.getChannelData(0).subarray(Math.round(x.off*sr),Math.round((x.off+x.dur)*sr)),v=new DataView(new ArrayBuffer(44+d.length*2)),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
  w(0,'RIFF');v.setUint32(4,36+d.length*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,d.length*2,true);
  for(let i=0;i<d.length;i++)v.setInt16(44+i*2,Math.max(-1,Math.min(1,d[i]))*32767,true);return new Blob([v],{type:'audio/wav'})}
-function spEl(x,tok,sl){const r=x.r||sl||spRate(x.a);return new Promise(ok=>{try{const a=elGet();if(ELU)URL.revokeObjectURL(ELU);ELU=URL.createObjectURL(wav(x));a.src=ELU;a.preservesPitch=true;a.defaultPlaybackRate=a.playbackRate=r;a.onended=()=>{clearTimeout(SPT);spkFx(false)};
- const t=setTimeout(()=>ok(false),1800);Promise.resolve(a.play()).then(()=>{clearTimeout(t);if(tok!==spTok)a.pause();else{SP.cur={x,tok};SPC={tok,t:()=>a.currentTime-.055};spOn(x.dur/r*1000+900)}ok(true)},()=>{clearTimeout(t);ok(false)})}catch(e){ok(false)}})}
+function spEl(x,tok,sl){const r=x.r||sl||spRate(x.a);return new Promise(ok=>{try{const a=elGet();if(ELU)URL.revokeObjectURL(ELU);ELU=URL.createObjectURL(wav(x));a.src=ELU;a.preservesPitch=true;a.defaultPlaybackRate=a.playbackRate=r;const u=ELU;a.onended=()=>{if(tok!==spTok)return;clearTimeout(SPT);spkFx(false)};
+ let late=0;const t=setTimeout(()=>{late=1;if(ELU===u)a.pause();ok(false)},1800);Promise.resolve(a.play()).then(()=>{clearTimeout(t);/* the player may already belong to the next word */if(late||tok!==spTok){if(ELU===u)a.pause()}else{SP.cur={x,tok};SPC={tok,t:()=>a.currentTime-.055};spOn(x.dur/r*1000+900)}ok(true)},()=>{clearTimeout(t);ok(false)})}catch(e){ok(false)}})}
 /* ---------- slowly ----------
    The whole recording is drawn out in one piece, at SLWS of its speed and with the voice as deep as before: no cuts and no rests, so it flows like the normal reading */
 const SLWS=.7;
@@ -4636,7 +4637,7 @@ function spStretch(d,r,sr){const H=Math.round(sr*.016),N=2*H,R=Math.round(sr*.00
 async function spSlow(k,i,x,q){const key='s'+(q===SLWS?'':q)+vcNow()[0]+k+i;if(SP.clip.has(key))return lru(SP.clip,key,SP.clip.get(key),60);
  try{const sr=x.b.sampleRate,d=x.b.getChannelData(0).subarray(Math.round(x.off*sr),Math.round((x.off+x.dur)*sr)),y=spStretch(d,q,sr),b=new AudioBuffer({length:y.length,sampleRate:sr,numberOfChannels:1});b.getChannelData(0).set(y);
   return lru(SP.clip,key,{b,off:0,dur:y.length/sr,r:1,sp:q,pt:x.pt},60)}catch(e){return null}}
-async function spPlay(k,i,fb){const sl=SLO,sq=sl===2?ARSL:sl===3?.9:SLWS;SLO=0;if(QT||vcSame(k+i+(sl?'s':'')))return;const tok=VCT=++spTok;mediaSession();spStop();stopTTS();spBusy(1);
+async function spPlay(k,i,fb){const sl=SLO,sq=sl===2?ARSL:sl===3?.9:SLWS;SLO=0;if(QT||vcSame(k+i+(sl?'s':'')))return;const tok=VCT=++spTok;clearTimeout(SPT);mediaSession();spStop();stopTTS();spBusy(1);
  let x=await spClip(k,i);if(tok!==spTok)return;
  const gp=x?vcGap():0;if(gp>0){await wait(gp);if(tok!==spTok)return}if(x)VLS=performance.now();
  if(!x){spBusy(0);if(TTS||DEVOK){SLO=sl;VKY='';return fb()}return spFail(x===false?2:1)}
@@ -4649,11 +4650,12 @@ function enVoices(){try{return speechSynthesis.getVoices().filter(v=>/^en/i.test
 const hasAudio=()=>!!TTS||DEVOK||SP.ok;
 function checkVoices(){if(!('speechSynthesis' in window))return;const ok=enVoices().length>0;if(ok!==DEVOK){DEVOK=ok;refreshCaps()}}
 let SPON=false;/* something is being read aloud now */function spkFx(on){SPON=!!on;if(!on)VCT=0;micMute(on);arVoice(on);kaFx(on);if(SPB&&SPB.isConnected)SPB.classList.toggle('on',on);const l=$('.lsb');if(l)l.classList.toggle('on',on)}
-function stopTTS(){clearTimeout(DVT);try{if(TTS)Promise.resolve(TTS.stop()).catch(()=>{})}catch(e){}try{if('speechSynthesis' in window&&(DVL||speechSynthesis.speaking||speechSynthesis.pending)){DVQ=1;DVL=0;speechSynthesis.cancel()}}catch(e){}}
+/* DVU = null: the late end of a stopped utterance says nothing about the next voice */
+function stopTTS(){clearTimeout(DVT);DVU=null;try{if(TTS)Promise.resolve(TTS.stop()).catch(()=>{})}catch(e){}try{if('speechSynthesis' in window&&(DVL||speechSynthesis.speaking||speechSynthesis.pending)){DVQ=1;DVL=0;speechSynthesis.cancel()}}catch(e){}}
 function stopSpeak(){spTok++;spBusy(0);clearTimeout(SPT);spStop();stopTTS();spkFx(false)}
 /* the utterance is kept (DVU): some phones forget one that nobody holds and never report its end */
 /* DVL: a word was handed to the phone and its end was not reported yet; not every phone fills in "speaking" */
-let DVU=null,DVP=0,DVT=0,DVQ=0,DVL=0;
+let DVH=null,DVU=null,DVP=0,DVT=0,DVQ=0,DVL=0;
 /* iPhone lets a page speak by itself only after it has spoken once inside a tap */
 function dvPrime(){/* with the recorded voice, too: what has no recording is read by the phone. Then not in the middle of a lesson, where a tap may be starting a recording */
  if(DVP||!IOS||!DEVOK||!S||useRec()&&(vcOn()||CUR==='ders'||CUR==='oyun'||CUR==='kitap'))return;DVP=1;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
@@ -4665,9 +4667,9 @@ const dvMan=acc=>enVoices().filter(v=>!DVX.test(v.name)&&/\b(aaron|arthur|daniel
 const dvVoice=acc=>enVoices().map(v=>[dvRank(v,acc),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])[0]||null;
 /* phones swallow the end of a word or stumble over it when the voice is stopped and started in the same breath: it is only stopped when it is speaking,
    gets a moment before the next word, and a single word is given its full stop, so that it is read calmly to the end */
-function devSpeak(t,rate,onb){try{mediaSession();const one=!onb&&/^[A-Za-z][A-Za-z' -]{0,24}$/.test(t),u=DVU=new SpeechSynthesisUtterance(one?t+'.':t),acc=S.set.acc,sy=speechSynthesis;u.voice=TIL&&dvMan(acc)||dvVoice(acc);if(TIL)u.pitch=1.25;u.lang=u.voice?u.voice.lang.replace('_','-'):acc;u.rate=rate||S.set.rate;let done=0;const end=()=>{if(done)return;done=1;clearInterval(iv);if(DVU===u){DVL=0;spkFx(false)}if(onb)onb(null)};let iv=0;
+function devSpeak(t,rate,onb){try{mediaSession();const one=!onb&&/^[A-Za-z][A-Za-z' -]{0,24}$/.test(t),u=DVH=DVU=new SpeechSynthesisUtterance(one?t+'.':t),acc=S.set.acc,sy=speechSynthesis;u.voice=TIL&&dvMan(acc)||dvVoice(acc);if(TIL)u.pitch=1.25;u.lang=u.voice?u.voice.lang.replace('_','-'):acc;u.rate=rate||S.set.rate;let done=0;const end=()=>{if(done)return;done=1;clearInterval(iv);if(DVU===u){DVL=0;spkFx(false)}if(onb)onb(null)};let iv=0;
  /* some phones forget to say that the word is over */
- u.onstart=()=>{if(DVU!==u||done)return;spkFx(true);let q=0;clearInterval(iv);iv=setInterval(()=>{if(DVU!==u)return clearInterval(iv);if(sy.speaking||sy.pending)q=0;else if(++q>2)end()},200)};u.onend=u.onerror=end;if(onb)u.onboundary=e=>{if(e.name!=='sentence')onb(e.charIndex)};const run=DVQ||DVL||sy.speaking||sy.pending;if(run)sy.cancel();DVL=0;if(sy.paused)try{sy.resume()}catch(_){}DVQ=0;clearTimeout(DVT);/* only the last of a quick row of taps is spoken */const tok=spTok;DVT=setTimeout(()=>{if(tok!==spTok)return;VLS=performance.now();try{DVL=1;sy.speak(u)}catch(_){DVL=0}},Math.max(run?130:30,onb?0:vcGap()))}catch(e){}}
+ u.onstart=()=>{if(done)return;/* stopped before it began, and the phone begins all the same */if(DVU!==u){if(!DVL)sy.cancel();return}spkFx(true);let q=0;clearInterval(iv);iv=setInterval(()=>{if(DVU&&DVU!==u)return clearInterval(iv);if(sy.speaking||sy.pending)q=0;else if(++q>2)end()},200)};u.onend=u.onerror=end;if(onb)u.onboundary=e=>{if(e.name!=='sentence')onb(e.charIndex)};const run=DVQ||DVL||sy.speaking||sy.pending;if(run)sy.cancel();DVL=0;if(sy.paused)try{sy.resume()}catch(_){}DVQ=0;clearTimeout(DVT);/* only the last of a quick row of taps is spoken */const tok=spTok;DVT=setTimeout(()=>{if(tok!==spTok)return;VLS=performance.now();try{DVL=1;sy.speak(u)}catch(_){DVL=0}},Math.max(run?130:30,onb?0:vcGap()))}catch(e){}}
 function ttsSpeak(t,again){const tok=spTok,gp=again?0:vcGap();if(gp>0){clearTimeout(DVT);DVT=setTimeout(()=>{if(tok===spTok&&TTS)ttsSpeak(t,0)},gp);return}VLS=performance.now()-(again?0:151);const o={language:'en',rate:SLO===2?.85:SLO===3?.88:SLO?.7:Math.min(1.5,Math.max(.7,+S.set.rate||1))};SLO=0;if(TIL)o.voice='rounded';else if(S.set.tts)o.voice=S.set.tts;
  let p;try{p=TTS.speak(t,o)}catch(e){p=Promise.reject(e)}
  Promise.resolve(p).catch(e=>{const c=e&&e.code;if(c==='not_granted'&&tok!==spTok){TTS=null;return refreshCaps()}if(tok!==spTok)return;
@@ -4675,13 +4677,13 @@ function ttsSpeak(t,again){const tok=spTok,gp=again?0:vcGap();if(gp>0){clearTime
   else if(c==='busy'&&!again)setTimeout(()=>{if(TTS&&tok===spTok)ttsSpeak(t,1)},500);
   else if((c==='rate_limited'||c==='busy')&&DEVOK)devSpeak(t)})}
 let TIL=0;function synth(t,til){TIL=til?1:0;if(QT||vcSame(t+(SLO?'s':'')))return SLO=0;VCT=++spTok;spBusy(0);spStop();const sl=SLO===2?.75:SLO===3?.8:SLO&&.45;if(TTS)return ttsSpeak(t);SLO=0;if(DEVOK)devSpeak(t,sl)}
-function micYield(f){if(MIC&&MIC.on&&DICT){if(micKeep()){micMute(true);return false}MIC.on=false;micUI();Promise.race([DICT.stop().catch(()=>{}),wait(900)]).then(f);return true}return false}
+function micYield(f){if(MIC&&MIC.on&&DICT){if(micKeep()){micMute(true);return false}MIC.on=false;micUI();const tok=spTok;Promise.race([DICT.stop().catch(()=>{}),wait(900)]).then(()=>{if(tok===spTok)f()});return true}return false}
 /* speak(text): recorded voice when the text is a known word or phrase */
 function speak(t){t=plain(t).trim();if(!t)return;if(micYield(()=>speak(t)))return;
  if(useRec()){const k=t.toLowerCase();if(IDX.has(k))return spPlay('w',IDX.get(k),()=>synth(t));const pi=PHIDX.get(t)??PHIDX.get(k);if(pi!=null)return spPlay('p',pi,()=>synth(t));return spTx(t,()=>synth(t))}
  synth(t)}
 /* any other text: the recording that says it, otherwise the phone */
-function spTx(t,fb){if(!SP.an){spIdx().then(()=>{if(SP.an)spTx(t,fb);else fb()});return}const e=anFind(t);e?spPlay(e[0],e[1],fb):fb()}
+function spTx(t,fb){if(!SP.an){const tok=VCT=++spTok;spStop();stopTTS();spIdx().then(()=>{if(tok!==spTok)return;if(SP.an)spTx(t,fb);else fb()});return}const e=anFind(t);e?spPlay(e[0],e[1],fb):fb()}
 function speakW(i){if(!W[i])return;if(micYield(()=>speakW(i)))return;if(useRec())return spPlay('w',i,()=>synth(W[i][0]));synth(W[i][0])}
 function speakP(i){const p=PH&&PH.p[i];if(!p)return;if(micYield(()=>speakP(i)))return;if(useRec())return spPlay('p',i,()=>synth(p[0]));synth(p[0])}
 /* Tilo has a voice of his own (kind t: the text is the key); it is heard with and without Pro */
@@ -4934,7 +4936,7 @@ function shDrag(){const s=$('.sh'),st=(x,y,t)=>{SHD=null;if($('#sheet').hidden||
  /* with a mouse only by the notch, so that text can be handled as always */
  s.addEventListener('mousedown',e=>{if(e.button||!e.target.closest('.grab'))return;st(e.clientX,e.clientY,e.target);const m=v=>mv(v.clientX,v.clientY,v),u=v=>{up(0,v);removeEventListener('mousemove',m);removeEventListener('mouseup',u)};addEventListener('mousemove',m);addEventListener('mouseup',u)})}
 let SHN=null;/* what follows once the window is closed */
-function closeSheet(){if($('#sheet').hidden)return;$('#sheet').hidden=true;if(SYQ){const r=SYQ;SYQ=null;r(0)}document.body.style.overflow='';$('#shBody').innerHTML='';const had=SH;SH=null;WNL=null;micOff();setTimeout(()=>{celebrate();top()},300);if(QT)askEnd();if(had&&['ogren','home','profil','kitaplar','lig','ayarlar'].includes(CUR))refreshView();if(SHN){const f=SHN;SHN=null;f()}}
+function closeSheet(){if($('#sheet').hidden)return;$('#sheet').hidden=true;if(SYQ){const r=SYQ;SYQ=null;r(0)}document.body.style.overflow='';$('#shBody').innerHTML='';const had=SH;SH=null;WNL=null;if(had!=null)stopSpeak();micOff();setTimeout(()=>{celebrate();top()},300);if(QT)askEnd();if(had&&['ogren','home','profil','kitaplar','lig','ayarlar'].includes(CUR))refreshView();if(SHN){const f=SHN;SHN=null;f()}}
 const shX=()=>`<button class="ib sm sh-x" data-act="closesheet" aria-label="Kapat">${ic('x')}</button>`;
 function sayBtn(t,cls='',i){if(!hasAudio())return'';return `<button class="ib sm ${cls}" data-act="say" ${i!=null?`data-i="${i}"`:`data-t="${esc(t)}"`} aria-label="Dinle">${ic('sound')}</button>`}
 function sayP(pi,cls=''){if(!hasAudio())return'';return `<button class="ib sm ${cls}" data-act="sayp" data-i="${pi}" aria-label="Dinle">${ic('sound')}</button>`}
@@ -5261,8 +5263,8 @@ const qVx=q=>!S.set.auto||!hasAudio()||q.sx||q.bq||q.mk||q.lis||!G||['place','lv
 function qVa(q){if(qVx(q)||qVb(q))return false;if(q.kind==='sent'||q.kind==='yaz'){const t=plain(W[q.i][8]);TTS||DEVOK||anFind(t)?speakLong(t):speakW(q.i);return true}
  if(q.i!=null){if(!['tr2en','spell','ana','def','defsp','lissp'].includes(q.kind))return false;speakW(q.i);return true}
  if(!q.say||!['mc','ord','fill'].includes(q.kind))return false;qSpeak(q);return true}
-/* f when the voice is over, but never later than the text can take */
-function qVw(q,sp,f,ms){const t0=Date.now(),mx=sp?1800+String(q.say||q.i!=null&&W[q.i][8]||'').length*85:0,nx=()=>{if(!G||G.q!==q)return;const t=Date.now()-t0;if(sp&&t<mx&&(t<700||vcOn()))return gNext(nx,80);f()};gNext(nx,ms)}
+/* f when the voice is over, but never later than the text can take, counted from when it is heard */
+function qVw(q,sp,f,ms){let hr=0,t0=Date.now();const mx=sp?1800+String(q.say||q.i!=null&&W[q.i][8]||'').length*85:0,nx=()=>{if(!G||G.q!==q)return;if(sp&&!hr&&SPON){hr=1;t0=Date.now()}const t=Date.now()-t0;if(sp&&t<mx&&(t<700||vcOn()))return gNext(nx,80);f()};gNext(nx,ms)}
 function answer(ok,near){const q=G&&G.q;if(!q||q.done||q.mk)return;if(MIC&&MIC.i===GPI)micOff();q.done=true;q.ok=ok;q.near=!!near;if(!G.rd)G.k++;
  const wq=q.i!=null&&WK.includes(q.kind),pm=q.kind==='pair'?[...new Set(q.miss)]:[];
  if(ok){if(!G.rd)G.ok++;G.combo++;if(G.combo>S.st.cmb)S.st.cmb=G.combo;sfx('ok');buzz(8);if(q.kind==='listen'||q.lis)S.st.lis++;if(q.kind==='say')S.st.spk++;comboFx(true,G.combo)}
@@ -5287,7 +5289,7 @@ function anaPick(k){const q=G&&G.q;if(!q||q.done||q.tiles[k].u)return;q.tiles[k]
 /* a letter that was put is touched (at: its place): it goes back, its place stays free for the next one */
 function anaUndo(at=-1){const q=G&&G.q;if(!q||q.done)return;if(at<0){at=q.built.length-1;while(at>=0&&q.built[at]==null)at--}if(at<0||q.built[at]==null)return;q.tiles[q.built[at]].u=0;q.built[at]=null;while(q.built.length&&q.built[q.built.length-1]==null)q.built.pop();sfx('tap');rerender()}
 function anaClear(){const q=G&&G.q;if(!q||q.done)return;q.built=[];q.tiles.forEach(t=>t.u=0);rerender()}
-function nextQ(){if(!G)return;clearTimeout(G.tm);G.tf=null;
+function nextQ(){if(!G)return;clearTimeout(G.tm);G.tf=null;stopSpeak();/* nothing of this word is heard on the next one */
  if(G.mode==='lesson')return lesNext();
  if(G.k>=G.n)return endGame();
  /* the question after this one is drawn too, so that its sound is ready in time */
@@ -5574,7 +5576,7 @@ function swipe(dir){const g=G;if(!g||g.busy||g.over||g.ci>=g.ids.length||!(g.mod
  else if(isPv(i)||isI3(i)){const n=isI3(i)?i3Nm(i3K(i)):PVB[pvI(i)][0];if(dir>0){pvKn()[n]=1;delete S.pvq[n]}else S.pvq[n]=[0,0];touch()}
  else if(G.kind==='p'){if(dir>0){if(!S.ph[i]){S.ph[i]=DAY();S.st.ph++;dqInc('ph',1)}delete S.phq[i]}else{S.phq[i]=[0,0]}G.marks[i]=dir>0?3:1;touch()}
  else{markList(i,dir>0?3:1);G.marks[i]=dir>0?3:1;studied(i);S.st.cards++}
- activity();save();sfx(dir>0?'swR':'swL');buzz(10);
+ activity();save();stopSpeak();sfx(dir>0?'swR':'swL');buzz(10);
  if(c){c.classList.remove('drag');c.style.transition='transform .2s ease-out, opacity .2s';c.style.transform=`translateX(${dir*130}%) rotate(${dir*18}deg)`;c.style.opacity='0';const st=$('.stamp.'+(dir>0?'r':'l'),c);if(st)st.style.opacity=1}
  if(end)return void setTimeout(()=>{g.busy=0;if(G!==g)return;G.rev=false;G.spk=0;G.ci++;if(G.mode==='review')return endReview();G.kind==='p'?startPlTest():startTest()},RM?0:145);
  /* the page is not built anew: the card that lay below moves up while the thrown one is still on its way, so nothing flickers and the next stroke may follow at once */
@@ -7909,7 +7911,7 @@ const phfb=(q,p)=>(h=>q.ok?h:whIn(h))(fbP(q.ok,q.ok?(q.okt||(q.okt=OKT[rnd(OKT.l
 const gFin=()=>{const u=gPhr(G.g)?'cümle':'kelime',o=gmLv(G.src)&&!G.dy;return o&&!allOpen()?`Açtığın derslerdeki bütün ${u}leri bitirdin. Yeni ders açtıkça çoğalır.`:`Seçtiğin ${u}lerin hepsini bitirdin.`};
 const gNxt=()=>gUse(G.pool.find(k=>!G.used.has(k))??G.pool[rnd(G.pool.length)]);
 const ordNext=()=>phOrd(gNxt(),1);
-function nextPhQ(first){if(!G||G.over)return;clearTimeout(G.tm);G.tf=null;if(G.k>=G.n)return endGame();const k=G.nk!=null?G.nk:gNxt();G.nk=G.k+1<G.n?gNxt():null;spPre('p',k);spPre('p',G.nk);G.q=spread({k,opts:phOpts(k,false),t0:Date.now()});if(!first)rGame();if(S.set.auto)setTimeout(()=>{if(G&&G.q&&G.q.k===k&&!G.q.done)speakP(k)},first?400:100)}
+function nextPhQ(first){if(!G||G.over)return;clearTimeout(G.tm);G.tf=null;stopSpeak();if(G.k>=G.n)return endGame();const k=G.nk!=null?G.nk:gNxt();G.nk=G.k+1<G.n?gNxt():null;spPre('p',k);spPre('p',G.nk);G.q=spread({k,opts:phOpts(k,false),t0:Date.now()});if(!first)rGame();if(S.set.auto)setTimeout(()=>{if(G&&G.q&&G.q.k===k&&!G.q.done)speakP(k)},first?400:100)}
 function phAns(j){const q=G&&G.q;if(!q||q.done)return;q.pick=q.opts[j];q.done=true;q.ok=q.pick===q.k;G.k++;tally(q.ok);activity();if(q.ok){G.ok++;G.combo++;if(G.combo>S.st.cmb)S.st.cmb=G.combo;sfx('ok');buzz(8);dqInc('ph',1);if(PHD.has(q.k))dqInc('dey',1);comboFx(true,G.combo)}else{const c=G.combo;G.bad++;G.combo=0;G.pm.push(q.k);if(!phLk(q.k))ynPut('p|'+q.k,'tr');sfx('no');buzz(30);comboFx(false,c)}PT=Date.now();save();rGame();if(q.ok)gNext(()=>{if(G&&G.q===q)nextPhQ()},NEXT)}
 /* matching against the clock: six fixed slots per side, solved pairs are replaced two at a time. The two halves of a pair never stand opposite each other */
 const MSL=6,MNEW=2;

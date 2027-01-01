@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`, Android kabuğu `playstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v204`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v205`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -68,6 +68,7 @@
 - Takıldığın cümleyi getir (`tc*`, `.tcr`, `.tcs`): Öğren > Cümleler’in başında; Cümleler kilitliyse Öğren’in açık sekmesinde. Sunucuda `/tilo-cumle`; izin ve günlük hak Tilo’ya sor ile ortaktır. Kaydedilenler `S.sn.tk` (en çok 50), tekrar aralığı `TCI` (1, 1, 3, 7, 16, 30 gün).
 
 ## Durum
+- v205 · Ses: sonraki soruya ya da karta geçince önceki ses durur (`nextQ`, `nextPhQ`, `swipe`), geç inen ya da mikrofonu bekleyen ses artık sonraki kelimede çalmaz (`spTok`), durdurulan telefon sesinin geç gelen bitişi yeni sesi etkilemez (`DVU`), ders sırasında uygulama arka plana alınınca ses kesilir. Otomatik geçiş sesi duyulduğu andan sayarak bekler (`qVw`). Tarayıcıda 320 ve 430 px, kayıtlı ses (yavaş internet) ve taklit telefon sesiyle eski sürümle karşılaştırıldı; gerçek telefonda denenmedi.
 - v204 · Kalan yedi amacın sahneleri: yaşam, okul, sınav, sohbet, dizi, oyun, gelişim; üçer sahne. 21 resim, 125 Tilo kaydı (`a/tn32.mp3`–`tn34.mp3`), 21 senaryo, 21 yazma görevi. Artık kullanılmayan “Sırada ne var?” listesi kaldırıldı. Kayıtlar yazıya çevrilip metinle karşılaştırıldı; 30 sahne tarayıcıda 320 gündüz ve 430 gece, ücretsiz hesapla ilk sahneler denendi. Gerçek telefonda denenmedi; metinleri kullanıcı henüz görmedi.
 - v203 · Ücretsiz tanı testleri her sınav ve alan için ayrı döner. Paragraf bölünmez, çeviri yönleri dengelenir. tests/sinav.py ardışık 100 turu ve şık gerekçesi eşleştirmesini de sınar. Soru metinleri, tasarım ve yol değişmedi.
 - v202 · Kullanıcı isteği, kurallar: kelime kartında İngilizce tanım ve ayarı yok; “Türkçesi için karta dokun” ve “Türkçesini göster” yazıları yok, karta ilk dokunuş kelimenin ve cümlenin Türkçesini birlikte açar; okunuş soluk gri. Ders kartının resmi `img/kr2/<yer>.webp` (640×667, 7.712 dosya, `krBig`, `krBPre`): `kr1` sayfalarından netleştirme modeliyle (Real-ESRGAN animevideov3) büyütüldü; yeni kelime resmi eklenince `kr2` dosyası da üretilir, yoksa `kr1` görünür. Yazmalı boşlukta (`gapIn`) sağda köşeli mikrofon (`gapGo`, `gapHeard`): duyulan yazılır, doğruysa kendiliğinden gönderilir, değilse düzeltilir. Sesli okuma kendiliğinden (`qVo`, `qVa`): İngilizcesi görünen soru açılınca, öbürleri cevap verilince okunur, sonraki soru sesi bekler (sınav, seviye tespiti hariç). Lig ekranı (`flYuk`): kendi kartın hep ortada; geçilen her kişi için bir darbe (`sk-darbe.mp3`), hiç geçilmediyse `sk-fist.mp3`. Ders sonu masası el yazısıdır (Caveat, uygulamanın içinde: `img/caveat*.woff2`, OFL); sıradaki cümle dersinden 3 cümle yazar, kalanı ve sığmayanı “…” (kullanıcı kararı). Tarayıcıda 320×568 gece ve 390×844 gündüz denendi; gerçek telefonda denenmedi, mikrofon benzetilerek denendi, yeni sesler dinlenmedi. Claude sayfası güncellenmedi.
