@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url)), root = join(here, '..');
-const ANA = ['index.html', 'fb.js', 'live.js', 'grup-soru.js', 'lig.js', 'lisans.txt', 'takvim.json', 'words6.json', 'phrases.json', 'dialogs.json', 'gram.json', 'books.json', 'sinav.json', 'pv.json', 'ipucu.json', 'parca.json', 'deneme.json', 'icons'];
+const ANA = ['index.html', 'fb.js', 'live.js', 'grup-soru.js', 'lig.js', 'lisans.txt', 'takvim.json', 'words6.json', 'phrases.json', 'dialogs.json', 'gram.json', 'books.json', 'sinav.json', 'pv.json', 'ipucu.json', 'sohbet.json', 'parca.json', 'deneme.json', 'icons'];
 const ICERIK = ['a', 'ab', 'img', 'k1'];
 
 async function kopyala(liste, out) {

@@ -6359,7 +6359,7 @@ const CKBK=['a2-1','b1-1','b2-1','c1-1'],CKD0={1:[[30,'k',0],[28,'xp',10],[22,'c
  4:[[45,'k',3],[12,'x2',60],[10,'fr','kor'],[8,'bg'],[8,'ara',1],[8,'frz',2],[7,'hp',1440],[2,'up']],
  /* always: the certificate and a piece, the first time the golden fox and the golden wings as well. These fill it up to four or five */5:[[15,'bk',1],[15,'ara',2],[13,'x2',60],[12,'hp',1440],[12,'pro',1],[10,'full3'],[8,'tam'],[8,'bg'],[7,'lgk',1]]};
 /* the books a chest can hold: still closed and not won yet; the ones nearest to the level of the learner first */
-const ckBks=n=>{if(!need('kitap')||gtOff('kitaplar'))return[];const l=(n?L6.flatMap(x=>[1,2,3,4,5,6].map(k=>x.toLowerCase()+'-'+k)):CKBK).filter(id=>need('b:'+id)),q=L6.indexOf(playLv()),f=id=>Math.abs(L6.indexOf(id.slice(0,2).toUpperCase())-q),m=Math.min(...l.map(f));return l.filter(id=>f(id)===m)},ckBgs=()=>VKW.filter(x=>x[0]!=='s'&&!S.ck.bg[x[0]]),arLeft=()=>Math.max(0,(S.ck.ar|0)-(S.ck.au|0));
+const ckBks=n=>{if(!need('kitap')||gtOff('kitaplar'))return[];const l=(n?L6.flatMap(x=>[1,2,3,4,5,6].map(k=>x.toLowerCase()+'-'+k)):CKBK).filter(id=>need('b:'+id)),q=L6.indexOf(playLv()),f=id=>Math.abs(L6.indexOf(id.slice(0,2).toUpperCase())-q),m=Math.min(...l.map(f));return l.filter(id=>f(id)===m)},ckBgs=()=>VKW.filter(x=>!vkHas(x[0])),arLeft=()=>Math.max(0,(S.ck.ar|0)-(S.ck.au|0));
 const wrLeft=t=>WR.filter(x=>x[3]===t&&wrP(x[0])<3),ckPro=()=>!!S&&!!S.ck&&!NAT()&&S.ck.pr>Date.now()&&S.ck.pr-Date.now()<2592e6;
 const ckUse=([,k,n])=>k==='can'||k==='hp'||k==='full'?need('can'):k==='full3'?S.frz<1:k==='bk'?ckBks(n).length>0:k==='bg'?ckBgs().length>0:k==='ara'?need('ara')&&!gtOff('ara')&&!!DICT:k==='frz'?S.frz<FRMAX:k==='lgk'?S.lgk<3&&!ligOff():k==='fr'?!S.ck.fr[n]:k==='pro'?!NAT()&&!isPro():k==='tam'?wrLeft(4).length>0:k==='k'?!need('dolap'):true;
 const CFR={kor:['Kor çerçeve','h10'],kanat:['Altın kanat çerçeve','h11']};
@@ -7213,7 +7213,7 @@ function vkler(d,yer){const[,la,lo]=yer,R=Math.PI/180,sn=x=>Math.sin(x*R),cs=x=>
  const h=s==null?6:s,n=(24-2*h)/7,f=ha(-18),y=ha(-17),as=ha(Math.atan(1/(1+Math.tan(Math.abs(la-dec)*R)))/R),m=x=>Math.round(x*60);
  return[m(no-(f==null?h+n:f))-2,m(no-h)-6,m(no)+5,m(no+(as==null?h*.6:as))+4,m(no+h)+7,m(no+(y==null?h+n:y))+1].map((x,i)=>i===0?x-(x<0?-1440:0):x)}
 /* no place known: always the picture of noon, nothing laid over it */const vkVar=()=>!!YER&&(YER.v>0||YER.la!=null);
-const VKW=[['1','Göl terası'],['2','Ağaç evi'],['3','Kasaba meydanı'],['s','Sade']],/* the places come out of the chests (S.ck.bg); until then the card is plain */vkHas=k=>k==='s'||!!(S&&S.ck&&S.ck.bg&&S.ck.bg[k]),vkTm=()=>{if(!S||!S.set)return'1';const o=S.set.ort;return VKW.some(x=>x[0]===o)&&vkHas(o)?o:o||YER&&YER.k?'s':(VKW.find(x=>x[0]!=='s'&&vkHas(x[0]))||['s'])[0]};
+const VKW=[['1','Göl terası'],['2','Ağaç evi'],['3','Kasaba meydanı'],['s','Sade']],/* the lake is there for everybody, the other places come out of the chests (S.ck.bg) */vkHas=k=>k==='s'||k==='1'||!!(S&&S.ck&&S.ck.bg&&S.ck.bg[k]),vkTm=()=>{if(!S||!S.set)return'1';const o=S.set.ort;return VKW.some(x=>x[0]===o)&&vkHas(o)?o:o||YER&&YER.k?'s':(VKW.find(x=>x[0]!=='s'&&vkHas(x[0]))||['s'])[0]};
 /* [the time now, the one that follows, how far it has come up: 0–1] */
 function vkBl(d=new Date()){if(!vkVar())return[2,3,0];const v=vkler(d,vkYer(d)),t=d.getHours()*60+d.getMinutes(),n=v[5]>=1440&&t<v[5]-1440?4:t>=v[5]||t<v[0]?5:t>=v[4]?4:t>=v[3]?3:t>=v[2]?2:1;let e=v[[0,2,3,4,5,0][n]];if(n===5&&t>=e||n===4&&t<v[4]&&e<1440)e+=1440;if(n===4&&t<v[4]&&e>=1440)e-=1440;
  const x=1-(e-t)/45,f=x>0?x*x*(3-2*x):0;return[n,n%5+1,Math.round(f*100)/100]}
@@ -11657,8 +11657,8 @@ function ntPlan(now=Date.now()){const n=S.set.ntf,z=new Date(now),T=DAY(),at=(d,
  /* a day holds NTM of them beside its words, NTG minutes apart; the two about hearts come when they come and may stand closer */
  const out=[];for(let d=0;d<8;d++){const w=WL.filter(x=>x.d===d),v=[];L.filter(x=>x.d===d).sort((a,b)=>a.p-b.p||a.t-b.t).forEach(x=>{if(v.length<NTM&&(x.k==='can'||w.every(y=>Math.abs(y.t-x.t)>=wg*6e4)&&v.every(y=>Math.abs(y.t-x.t)>=NTG*6e4||y.k==='can')))v.push(x)});out.push(...w,...v)}
  return out.sort((a,b)=>a.t-b.t).map(({d,...x})=>x)}
-/* where a tap leads that belongs to no page (#hat/…): k/word, t/level/lesson = its cards, p/level/lesson = its test. It waits until the cover of the start is gone */
-function ntGo(a){let n=0;const f=()=>{if(!S||!S.onb||n++>60||CUR!=='home')return;if($('#boot')||PGR)return void setTimeout(f,250);const[k,x,y]=a,j=+y;if(k==='k'){if(W[+x])openWord(+x)}else if(L6.includes(x)&&j>=0&&j<lesN(x)&&ltDone('kelime',x,j))k==='t'?startLt(x,j):k==='p'&&startPek(x,j)};setTimeout(f,60)}
+/* where a tap leads that belongs to no page (#hat/…): k/word, t/level/lesson = its cards, p/level/lesson = its test, b = the next word lesson. It waits until the cover of the start is gone */
+function ntGo(a){let n=0;const f=()=>{if(!S||!S.onb||n++>60||CUR!=='home')return;if($('#boot')||PGR)return void setTimeout(f,250);const[k,x,y]=a,j=+y;if(k==='k'){if(W[+x])openWord(+x)}else if(k==='b'){const l=curLevel(),c=lsNx('kelime',l);if(c>=0){HXP='';S.ui.lj[l]=c;chGo('kelime',l)}}else if(L6.includes(x)&&j>=0&&j<lesN(x)&&ltDone('kelime',x,j))k==='t'?startLt(x,j):k==='p'&&startPek(x,j)};setTimeout(f,60)}
 
 /* ---------- showing ---------- */
 let NTL=[],NTT=0,NTZ=0;/* the stored list; the timer; up to when everything has been shown */
@@ -11690,7 +11690,7 @@ function ntBadge(){if(!navigator.setAppBadge||!PWA)return;try{const c=ntOn()&&S.
 async function ntClear(){if(ntWhy())return;try{const r=await navigator.serviceWorker.ready;(await r.getNotifications()).forEach(n=>{if(/^tilotalk-/.test(n.tag)&&n.tag!=='tilotalk-test')n.close()})}catch(e){}}
 async function ntReg(){if(!ntOn())return;try{const r=await navigator.serviceWorker.ready;if(!r.periodicSync||!APP())return;const p=await navigator.permissions.query({name:'periodic-background-sync'});if(p.state!=='granted')return;await r.periodicSync.register('tilotalk',{minInterval:3*36e5});NTB=1}catch(e){}}
 async function ntTest(){if(NAT()){try{await LNB().schedule({notifications:[{id:1,title:'TiloTalk',body:'Bildirimler çalışıyor.',schedule:{at:new Date(Date.now()+3e3)}}]});toast('3 saniye sonra gelecek')}catch(e){toast('Bildirim gösterilemedi')}return}const ok=await ntShow({k:'test',b:'TiloTalk',m:'Bildirimler çalışıyor.',u:'home'});if(!ok)toast('Bildirim gösterilemedi')}
-const ntHid=()=>{if(!S||!W.length||!S.onb)return;if(document.hidden){if(ntOn()){ntSave().then(ntArm);ntArm()}}else{clearTimeout(NTT);ntClear();ntDrain();ntFb();orLoad()}ntBadge()};
+const ntHid=()=>{if(!S||!W.length||!S.onb)return;if(document.hidden){if(ntOn()){ntSave().then(ntArm);ntArm()}else if(NAT())wgPut()}else{clearTimeout(NTT);ntClear();ntDrain();ntFb();orLoad()}ntBadge()};
 document.addEventListener('visibilitychange',ntHid);
 /* a notification was tapped while the app was still there (sw.js) */
 if(PWA&&'serviceWorker'in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.tilo==='cevap')return void ntDrain();const u=e.data&&e.data.tilo==='git'&&String(e.data.u||'');if(!u||!S||!S.onb||!ROUTES[u.split('/')[0]]||running()||LVR.includes(CUR))return;closeSheet();go(u)});
@@ -11699,7 +11699,7 @@ function ntInit(){mnKeep();ntDrain();ntReg();if(!document.hidden)ntClear();ntBad
 /* ---------- the App Store build (appstore/ in the repository) ----------
    The same page inside an app of its own. There, and only there, a bridge called TiloPro is at hand (appstore/ios/TiloProPlugin.swift):
    durum() → {on, id, cur, pl: {ay|uc|alti|yil: {n: price as a number, tr: 1 = the free week is still open for this person}}}, al({id}), geriYukle(), yonet(),
-   widget({n, done, best}), titre(). What the store says counts: prices, the free week and whether Pro is open. In the browser NAT() is false and nothing here runs.
+   widget({j: what wgData gives, as text}), the event hedef {u} = a widget was tapped, titre(). What the store says counts: prices, the free week and whether Pro is open. In the browser NAT() is false and nothing here runs.
    The rules of the store: no codes that open Pro, a button to restore, the terms beside the price, no Google sign-in without Apple's own */
 function NAT(){try{return !!(window.Capacitor&&window.Capacitor.isNativePlatform())}catch(e){return false}}
 /* the build of Google Play (playstore/): the same bridge, other words */
@@ -11711,7 +11711,7 @@ const STK='tilotalk-magaza';let STW=0,NTP9='sor';/* a purchase is under way; wha
 const stPl=id=>STP&&STP.pl&&STP.pl[id]||null;
 function stTake(r){if(!r||!r.pl)return;const was=!!(STP&&STP.on);STP={on:r.on?1:0,id:r.id||'',cur:r.cur||'TRY',pl:r.pl};lsS(STK,STP);if(was!==!!STP.on&&S&&S.onb){top();renderDock();IMM.includes(CUR)||refreshView()}else if(CUR==='pro')refreshView()}
 /* without internet the last answer counts */
-async function stInit(){if(!SBR())return;STP=lsG(STK)||STP;try{stTake(await SBR().durum())}catch(e){}try{SBR().addListener('degisti',stTake)}catch(e){}ntNat()}
+async function stInit(){if(!SBR())return;STP=lsG(STK)||STP;try{SBR().addListener('hedef',e=>wgGo(e&&e.u))}catch(e){}try{stTake(await SBR().durum())}catch(e){}try{SBR().addListener('degisti',stTake)}catch(e){}ntNat()}
 /* a plan can end or go on while the app waits in the background: asked again on the way back, at most once a minute */
 let STT=0;
 async function stAsk(){if(document.hidden||!SBR()||!S||STW||Date.now()-STT<6e4)return;STT=Date.now();try{const r=await SBR().durum();if(!STW)stTake(r)}catch(e){}}
@@ -11731,7 +11731,22 @@ let NTN='';
 async function ntPutN(){const l=LNB();if(!l)return;const j=JSON.stringify(NTL);if(j===NTN)return;NTN=j;
  try{const o=(await l.getPending()).notifications;if(o.length)await l.cancel({notifications:o.map(x=>({id:x.id}))});
   if(NTL.length)await l.schedule({notifications:NTL.slice(0,60).map((x,k)=>({id:1000+k,title:x.b,body:x.m,schedule:{at:new Date(x.t),allowWhileIdle:true},...(x.c?{actionTypeId:'kelime'}:{}),extra:{u:x.u,c:x.c}}))})}catch(e){NTN=''}}
-function wgPut(){const b=SBR();if(b&&S)try{Promise.resolve(b.widget({n:streak(),done:S.days[DAY()]>0?1:0,best:Math.max(S.best,streak()),day:DAY()})).catch(()=>{})}catch(e){}}
+/* what the widgets of the phone draw from (appstore/ios/Ortak/WidgetKaydi.swift). They go on for days while the app is closed: the words of eight days (the same as in ntPick), every date of the exam, the days that were worked on.
+   What is missing (closed for this learner, nothing to tell) is left out and its place is filled by something else */
+function wgData(){const T=DAY(),l=curLevel(),c=ltCur('kelime',l),x=hzX(),o=sdOf(),ids=lsNx('kelime',l)>=0?lesWords(l,c):[],w={},pick=ntPick();
+ const wd=i=>{const w=W[i];return{i,w:w[0],t:w[1],l:w[2],p:POS[w[3]]||'',s:w[4]||'',x:String(w[8]||''),y:String(w[9]||'')}};
+ for(let d=T;d<T+8;d++){const a=(pick[d]||[]).filter(i=>W[i]);w[d]=(a.length?a:ids.slice((d-T)%3).slice(0,3)).map(wd)}
+ const r={v:2,day:T,n:streak(),best:Math.max(S.best,streak()),frz:S.frz|0,days:[],w,ex:{id:x.id,n:x.n,on:S.ui.hz?1:0,d:o?[o.t,...sdNx(x.id).filter(t=>t>o.t)]:[]},lv:{k:l,d:lesCount(l),n:lesN(l)}};
+ for(let d=T-13;d<=T;d++)if(act(d))r.days.push(d);
+ if(ids.length)r.ls={j:c+1,n:ids.length};
+ if(!need('tekrar'))r.rp=listIdx(1).length;
+ if(!dqOff()){const q=dqList();r.dq=[q.filter(y=>dqVal(y)>=y.goal).length,q.length]}
+ if(!need('lig')&&!gtOff('lig')&&S.lg.p>0&&!S.lg.old)r.lg={t:S.lg.t,n:tierName(S.lg.t),r:myRank(),e:weekStart()+7};
+ try{const t=S.ui.hz&&!need('hazirlik')&&Object.keys(hzD()).length&&hzTm(x,hzK(),sdDy());if(t&&t.n>0&&t.n<9)r.ex.st=[t.t,t.n]}catch(e){}
+ return r}
+function wgPut(){const b=SBR();if(b&&S&&S.onb&&W.length)try{Promise.resolve(b.widget({j:JSON.stringify(wgData())})).catch(()=>{})}catch(e){}}
+/* a widget was tapped: its page (u), also when the tap is what started the app */
+function wgGo(u){u=String(u||'').replace(/[^\w/-]/g,'');let n=0;const f=()=>{if(!S||!S.onb||!W.length||$('#boot'))return void(n++<120&&setTimeout(f,250));if(!u||!ROUTES[u.split('/')[0]]&&!/^hat\//.test(u)||running()||LVR.includes(CUR))return;closeSheet();go(u)};f()}
 /* Android shows the page without navigator.share: the bridge opens the window of the phone in its place */
 if(AND9()&&!navigator.share)try{const b64=f=>new Promise((a,z)=>{const r=new FileReader();r.onload=()=>a(String(r.result).split(',')[1]||'');r.onerror=z;r.readAsDataURL(f)});
  navigator.canShare=d=>!(d&&d.files)||d.files.length===1&&/^image\/(png|jpeg)$/.test(d.files[0].type);

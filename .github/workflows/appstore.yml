@@ -30,13 +30,33 @@ jobs:
         working-directory: appstore/ios
         run: |
           swiftc --version
-          for f in App/*.swift Ortak/*.swift Widget/*.swift; do
+          for f in App/*.swift Ortak/*.swift Widget/*.swift ../deneme/*.swift; do
             swiftc -frontend -parse "$f" 2> hata.txt && echo "tamam $f" || { grep error: hata.txt | head -5 | while read -r l; do echo "::error::$l"; done; touch kotu; }
           done
           [ ! -e kotu ]
       - name: Dosyaları hazırla
         working-directory: appstore
         run: npm ci --ignore-scripts --no-audit --no-fund && node hazirla.mjs
+  # Widget'ların kuralları ve görünüşü: telefona yüklemeden resme çevrilir (appstore/deneme/ciz.swift)
+  widget:
+    runs-on: ${{ inputs.makine || 'macos-15' }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Widget'ları çiz
+        working-directory: appstore
+        env: { TZ: Europe/Istanbul }
+        run: |
+          swiftc -parse-as-library -target "$(uname -m)-apple-macosx14.0" ios/Ortak/WidgetKaydi.swift ios/Widget/Gorunumler.swift deneme/ciz.swift -o "$RUNNER_TEMP/ciz" 2> hata.txt || { grep error: hata.txt | head -8 | while read -r l; do echo "::error::$l"; done; exit 1; }
+          "$RUNNER_TEMP/ciz" ios/Widget/Assets.xcassets widget.png deneme/kayit.json
+      # Resim iş kaydından da okunabilsin (elle başlatılınca)
+      - name: Resmi kayda yaz
+        if: github.event_name == 'workflow_dispatch'
+        working-directory: appstore
+        run: sips -s format jpeg -s formatOptions 70 widget.png --out widget.jpg > /dev/null && echo RESIM-BAS && base64 -i widget.jpg -b 180 && echo RESIM-SON
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: widget, path: appstore/widget.png, if-no-files-found: ignore, retention-days: 7 }
   dene:
     runs-on: ${{ inputs.makine || 'macos-15' }}
     timeout-minutes: 60
@@ -52,14 +72,20 @@ jobs:
           [ -n "$X" ] || { echo "::error::Bu Mac'te Xcode 26 yok"; exit 1; }
           sudo xcode-select -s "$X" && xcodebuild -version
       - name: Xcode projesini üret
-        run: brew install xcodegen && cd appstore/ios && xcodegen
+        run: |
+          # Homebrew Intel Mac'i desteklemiyor; orada aracın kendi sürümü indirilir
+          if [ "$(uname -m)" = arm64 ]; then brew install xcodegen; else
+            curl -fsSL -o "$RUNNER_TEMP/xg.zip" https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip && unzip -qo "$RUNNER_TEMP/xg.zip" -d "$RUNNER_TEMP/xg"
+            export PATH="$RUNNER_TEMP/xg/xcodegen/bin:$PATH"
+          fi
+          cd appstore/ios && xcodegen
       - name: Derle
         working-directory: appstore/ios
         run: |
           set -o pipefail
           xcodebuild -version
           xcodebuild -project TiloTalk.xcodeproj -scheme TiloTalk -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath ../build CODE_SIGNING_ALLOWED=NO build 2>&1 | tee ../build.log | grep -E "error:|warning: .*Tilo|BUILD" || true
-          grep -E "error:" ../build.log | sort -u | head -8 | while read -r l; do echo "::error::$l"; done
+          { grep -E "error:" ../build.log || true; } | sort -u | head -8 | while read -r l; do echo "::error::$l"; done
           grep -q "BUILD SUCCEEDED" ../build.log
       - name: Benzetilmiş iPhone'da aç
         working-directory: appstore
@@ -72,7 +98,7 @@ jobs:
           (xcrun simctl launch --console-pty "$ID" com.tilotalk.app > acilis.log 2>&1 &)
           sleep 75
           xcrun simctl io "$ID" screenshot ekran.png
-          grep -iE "error|TypeError|tilo" acilis.log | head -8 | while read -r l; do echo "::notice::$l"; done
+          { grep -iE "error|TypeError|tilo" acilis.log || true; } | head -8 | while read -r l; do echo "::notice::$l"; done
           echo "::notice::kayıt $(wc -l < acilis.log) satır"
           xcrun simctl spawn "$ID" launchctl list | grep -q com.tilotalk.app
       - uses: actions/upload-artifact@v4

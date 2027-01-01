@@ -22,11 +22,15 @@ public class TiloProPlugin: CAPPlugin, CAPBridgedPlugin {
 
     /// Sayfadaki plan adı → App Store Connect'teki ürün kimliği. Dördü de aynı abonelik grubundadır.
     static let urunler = ["ay": "tilotalk.pro.ay", "uc": "tilotalk.pro.uc", "alti": "tilotalk.pro.alti", "yil": "tilotalk.pro.yil"]
+    private static weak var ortak: TiloProPlugin?
+    private static var bekleyen: String?
     private var liste: [String: Product] = [:]
     private var dinleyen: Task<Void, Never>?
 
     /// Başka cihazda alınan, onay bekleyip sonradan onaylanan ya da iade edilen abonelikler buradan gelir.
     override public func load() {
+        Self.ortak = self
+        if let u = Self.bekleyen { Self.bekleyen = nil; hedefle(u) }
         dinleyen = Task { [weak self] in
             for await sonuc in Transaction.updates {
                 if case .verified(let t) = sonuc { await t.finish() }
@@ -38,6 +42,14 @@ public class TiloProPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     deinit { dinleyen?.cancel() }
+
+    private func hedefle(_ u: String) { notifyListeners("hedef", data: ["u": u], retainUntilConsumed: true) }
+
+    /// Widget'a dokunuldu: adresin sonundaki sayfa, sayfa hazır olunca ona iletilir.
+    static func git(_ adres: URL) {
+        guard let u = WidgetKaydi.sayfa(adres) else { return }
+        if let p = ortak { p.hedefle(u) } else { bekleyen = u }
+    }
 
     private func urunleriAl() async {
         guard liste.count < Self.urunler.count else { return }
@@ -101,7 +113,7 @@ public class TiloProPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     @objc func widget(_ call: CAPPluginCall) {
-        SeriKaydi(seri: call.getInt("n") ?? 0, bugun: (call.getInt("done") ?? 0) > 0, enUzun: call.getInt("best") ?? 0, gun: call.getInt("day") ?? 0).yaz()
+        WidgetKaydi.yaz(call.getString("j") ?? "")
         WidgetCenter.shared.reloadAllTimelines()
         call.resolve()
     }
