@@ -1,6 +1,6 @@
 // TiloTalk: works offline after the first visit.
 // The page and its scripts are cached at install; sounds and pictures the first time they are used.
-const V = 'tilotalk-v201';
+const V = 'tilotalk-v202';
 const MEDIA = 'tilotalk-media-v2';
 const DATA = 'tilotalk-data';
 const NOTE = 'tilotalk-bildirim'; // what the page has planned to remind of
@@ -10,7 +10,7 @@ const FILES = ['words6.json?v=d35df347', 'ipucu.json?v=31d85ce6', 'sohbet.json?v
 const MORE = ['a/tilov.json?v=0a8017c7', 'a/idx.json?v=ab1d4397', 'a/pt.json?v=8617b318', 'ab/meta.json?v=802c915b', 'ab/wt.json?v=0dc547e0'];
 const CORE = ['index.html', 'fb.js', 'live.js', 'grup-soru.js', 'lig.js', 'manifest.webmanifest',
   'icons/tilo-192.png', 'icons/tilo-512.png', 'icons/tilo-180.png',
-  'img/tl-wave.webp', 'img/tl-w-plain.webp', 'img/tl-cheer.webp', 'img/tl-think.webp', 'img/tl-read.webp', 'img/tl-star.webp', 'img/tl-sleep.webp', 'a/fx1.mp3'];
+  'img/tl-wave.webp', 'img/tl-w-plain.webp', 'img/tl-cheer.webp', 'img/tl-think.webp', 'img/tl-read.webp', 'img/tl-star.webp', 'img/tl-sleep.webp', 'a/fx1.mp3', 'img/caveat.woff2', 'img/caveat-x.woff2'];
 // Moving Tilo clips for the result screens and the league emblems: fetched ahead so they start without a wait. A failure here is harmless.
 const WARM = ['wave', 'cheer', 'trophy', 'dance', 'think', 'sad', 'heart', 'fire'].map(p => `img/tilof-${p}.webp`)
   .concat(['tilo-q', 'tilo-v', 'ara-kafe', 'ara-okul', 'ara-sehir', 'ara-ev', 'ara-is', 'ara-park', 'ort-1', 'ort-2', 'ort-3', 'al-dinle', 'al-soyle', 'mn-ders3', 'mn-yol3', 'mn-ozel3', 'hz-patika',
@@ -20,7 +20,7 @@ const WARM = ['wave', 'cheer', 'trophy', 'dance', 'think', 'sad', 'heart', 'fire
   .concat(Array.from({ length: 18 }, (_, k) => `img/ld/${k}.webp`))
   // the chests, and the pictures and sounds of the screens after a lesson
   .concat(['masa', 'teras', 'rozet', 'arama', ...[1, 2, 3, 4, 5].flatMap(k => ['k', 'y', 'a'].map(x => x + k))].map(f => `img/sk/${f}.webp`))
-  .concat(['son', 'sonuc', 'seri', 'gorev', 'lig', 'bitis', 'parca', 'tamam', 'yuksel', ...[0, 1, 2, 3, 4].map(k => 'sandik' + k)].map(f => `a/sk-${f}.mp3`))
+  .concat(['son', 'sonuc', 'seri', 'gorev', 'darbe', 'fist', 'bitis', 'parca', 'tamam', 'yuksel', ...[0, 1, 2, 3, 4].map(k => 'sandik' + k)].map(f => `a/sk-${f}.mp3`))
   // the listener for the speaking exercises
   .concat(['mic.js', 'tok2.json', 'ort.js', 'ear9.js', 'ear.bin'].map(p => `k1/${p}`));
 const warm = () => caches.open(MEDIA).then(c => Promise.all(WARM.map(u => c.match(u).then(h => h || c.add(u)).catch(() => {}))));
