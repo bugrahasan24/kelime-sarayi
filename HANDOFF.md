@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`, Android kabuğu `playstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v198`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v199`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -67,7 +67,8 @@
 - Takıldığın cümleyi getir (`tc*`, `.tcr`, `.tcs`): Öğren > Cümleler’in başında; Cümleler kilitliyse Öğren’in açık sekmesinde. Sunucuda `/tilo-cumle`; izin ve günlük hak Tilo’ya sor ile ortaktır. Kaydedilenler `S.sn.tk` (en çok 50), tekrar aralığı `TCI` (1, 1, 3, 7, 16, 30 gün).
 
 ## Durum
-- v198 · Şık şık açıklama `sinav.json` alıştırmalarına eklendi: 344 soru, 1.376 gerekçe (`x`, sıra `o[1]`–`o[4]`; `bozan` ve boş `{}` dışında hepsi). Denemelerle birlikte 1.774 soru, 7.096 gerekçe. Yazan yapay zekâdır, öğretmen denetiminden geçmedi. 5. denemelerde kullanıcı onayıyla altı soru düzeltildi: `yds5` 2, 3, 32; `ydt5` 20, 29; `sos5` 3. Kullanıcı kararı bekliyor, değiştirilmedi: `sinav.json` 23 “can’t” savunulabilir; 571’de “sanayi Devrimi” küçük harfle yazılmış. Numaralar 0’dan başlar.
+- v199 · `sinav.json` içinde iki soru kullanıcı onayıyla düzeltildi: 23 (“can’t” yerine “needn’t to”) ve 571 (“Sanayi Devrimi” yazımı). Şık şık açıklama işi bitti; bekleyen soru yok.
+- v198 · Şık şık açıklama `sinav.json` alıştırmalarına eklendi: 344 soru, 1.376 gerekçe (`x`, sıra `o[1]`–`o[4]`; `bozan` ve boş `{}` dışında hepsi). Denemelerle birlikte 1.774 soru, 7.096 gerekçe. Yazan yapay zekâdır, öğretmen denetiminden geçmedi. 5. denemelerde kullanıcı onayıyla altı soru düzeltildi: `yds5` 2, 3, 32; `ydt5` 20, 29; `sos5` 3. Burada bekleyen iki soru v199’da düzeltildi.
 - v197 · Şık şık açıklama 5. denemelere eklendi (`yds5`, `ydt5`, `kom5`, `fen5`, `sag5`, `sos5`): 286 soru, 1.144 gerekçe. Bütün denemeler bitti: 30 set, 1.430 soru, 5.720 gerekçe. Yazan yapay zekâdır, öğretmen denetiminden geçmedi. `sinav.json` için v198 satırına bak. 4. denemelerde çeldiricisi savunulabilen beş soruda altı şık kullanıcı onayıyla değiştirildi: `sos4` 0, 10, 13; `sag4` 2; `kom4` 20. Burada bekleyen altı soru v198’de düzeltildi.
 - v196 · Şık şık açıklama 4. denemelere eklendi (`yds4`, `ydt4`, `kom4`, `fen4`, `sag4`, `sos4`): 286 soru, 1.144 gerekçe; toplam 1.144 soru, 4.576 gerekçe. Yazan yapay zekâdır, öğretmen denetiminden geçmedi. Kalanlar için v197 satırına bak.
 - v195 · Şık şık açıklama 3. denemelere eklendi (`yds3`, `ydt3`, `kom3`, `fen3`, `sag3`, `sos3`): 286 soru, 1.144 gerekçe; toplam 858 soru, 3.432 gerekçe. Yazan yapay zekâdır, öğretmen denetiminden geçmedi. Kalanlar için v197 satırına bak.

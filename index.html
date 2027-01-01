@@ -10074,7 +10074,7 @@ const snWs=x=>SN.w[snK(x)]||[],snCs=x=>SN.c[snK(x)]||SN.c.osym,snE=x=>x.fl?['osy
 /* the numbers of the questions of one lesson, for this exam */
 const snQs=(x,t)=>{const e=snE(x);return SN.q.map((q,k)=>k).filter(k=>SN.q[k].t===t&&(e[0]!=='osym'||e.includes(SN.q[k].e)||x.id==='ydt'&&SN.q[k].e==='ydt'))};
 const snOk=a=>a.filter(k=>S.sn.q[k]).length;
-function loadSN(){if(SN)return Promise.resolve(SN);return SNP=SNP||fetch('sinav.json?v=bdb54255').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{for(const x of SNX){if(x.w)d.w[x.id]=d.w[x.w];if(x.s)d.c[x.id]=d.c[x.s]}return SN=d}).catch(e=>{SNP=null;throw e})}
+function loadSN(){if(SN)return Promise.resolve(SN);return SNP=SNP||fetch('sinav.json?v=06c58a0c').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{for(const x of SNX){if(x.w)d.w[x.id]=d.w[x.w];if(x.s)d.c[x.id]=d.c[x.s]}return SN=d}).catch(e=>{SNP=null;throw e})}
 /* a word of a set: its number in the word list, or its own pair */
 const snI=w=>typeof w==='string'?IDX.get(w.toLowerCase())??IDX.get(w):null,snIds=l=>l.map(snI).filter(i=>i!=null);
 const snWait=()=>{loadSN().then(()=>{if(CUR==='sinavlar')refreshView()}).catch(()=>{const e=$('#snw');if(e)e.textContent='Sınavlar yüklenemedi. İnterneti kontrol edip yeniden dene.'});return '<p class="empty" id="snw">Yükleniyor…</p>'};
