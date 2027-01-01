@@ -23,6 +23,7 @@ assert.equal((await req('tilo-sor',{metin:'a'},'https://other.example')).status,
  y({ingilizce:true,tr:'Keşke bilseydim.',parca:[{en:'I wish',tr:'keşke'},{en:'x'}],neden:'Çünkü.',konu:1});assert.deepEqual(await (await req('tilo-cumle',k)).json(),{tr:'Keşke bilseydim.',parca:[['I wish','keşke']],neden:'Çünkü.',konu:1});assert.match(gor.messages[0].content,/0 To be; 1 Wishes/)
  y({ingilizce:true,tr:'a',parca:null,neden:'',konu:7});assert.deepEqual(await (await req('tilo-cumle',k)).json(),{tr:'a',parca:[],neden:'',konu:-1})
  y({ingilizce:false,tr:'',parca:[],neden:'',konu:-1});assert.deepEqual(await (await req('tilo-cumle',k)).json(),{gecersiz:true})
+ {let n=0;env.AI={run:async()=>({response:n++?JSON.stringify({ingilizce:true,tr:'b',parca:[],neden:'',konu:0}):'{"tr":"kes'})};assert.equal((await (await req('tilo-cumle',k)).json()).tr,'b');assert.equal(n,2)}
  y({tr:''});assert.equal((await req('tilo-cumle',k)).status,503);assert.equal((await req('tilo-cumle',{metin:' '})).status,400)}
 {const h=m.get('h');m.set('h',5400);assert.equal((await req('tilo-sor',{metin:'a'})).status,429);assert.equal((await req('tilo-koc',{metin:'a'})).status,200);m.set('h',h)}
 env.AI={run:async()=>{throw Error('neuron limit')}};assert.equal((await req('tilo-cumle',{metin:'a b'})).status,429);assert.equal((await req('tilo-sor',{metin:'a'})).status,429)
