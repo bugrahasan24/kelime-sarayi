@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`, Android kabuğu `playstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v216`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v217`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -72,6 +72,7 @@
 - Takıldığın cümleyi getir (`tc*`, `.tcr`, `.tcs`): Öğren > Cümleler’in başında; Cümleler kilitliyse Öğren’in açık sekmesinde. Sunucuda `/tilo-cumle`; izin ve günlük hak Tilo’ya sor ile ortaktır. Kaydedilenler `S.sn.tk` (en çok 50), tekrar aralığı `TCI` (1, 1, 3, 7, 16, 30 gün).
 
 ## Durum
+- v217 · Sahip ayarları > “Hepsini aç” (kullanıcı isteği): Bütün kıyafetler, Bütün manzaralar, Bütün çerçeveler için üç anahtar ve profile giden “Hepsine bak” (`haOn`, `haTog`, `S.set.ha`; önceki seçim `S.set.hb`). Yalnız sahipte çalışır, Pro kapalıyken de açar. Açılanlar kazanılmış sayılmaz: sandıklar ve rozetler gerçek kayda bakar (`wrGot`, `wrP`, `vkGot`, `S.ck.fr`), ekran `wrOk`, `wrV`, `vkHas`, `frHas` kullanır. Anahtar kapanınca önceki seçim geri gelir. Yeni yazılar kullanıcı onayı görmedi. Denendi: 320×568 ve 430×932 gece, 390×844 gündüz; `tests/sinav.py` geçti. Gerçek telefonda denenmedi.
 - v216 · Profil yeniden düzenlendi (kullanıcı isteği): lig, seri ve level kartı profil resminin hemen altında; dolabın tamamı, temalar, manzaralar ve çerçeveler profilde; alttaki dört satır kalktı. Denendi: 320×568 ve 430×900 gece, 360×740 ve 390×844 gündüz. Gerçek telefonda denenmedi.
 - v215 · Dünya turu (kullanıcı hepsini seçti): 8 kıyafet, 6 arka plan, 6 çerçeve (yukarıdaki kurallar). Çerçeve seçimi resimli kutulara geçti (`.frg9`). Ana ekranın üst bölümü için sunulan dört taslak seçilmedi, üst bölüm aynı kalır. Sandık ağırlıkları (arka plan 12, çerçeve 10) öneridir. Denendi: 250’şer Destansı ve Efsane, 150 Epik açılışı (hepsi çıkıyor); 320×568, 390×844, 430×932, gündüz ve gece. Gerçek telefonda denenmedi.
 - v214 · Kelime kartının resmi kenardan kenara net (kullanıcı isteği): yanlardaki bulanık kopya ve soluk kenar kalktı, resim kartın enini doldurur, fazlası üstten ve alttan kesilir (`.tp0 .k0`). Testteki resimli şıklar, soru resmi ve kelime sayfası da `img/kr2` resmini gösterir (`.kh`); inemezse `kr1` kalır. 7.712 `kr2` dosyası tarandı: eksik ya da bozuk yok, resim dosyaları değişmedi. Tarayıcıda 320, 375, 402 ve 430 px, gündüz ve gece denendi; gerçek telefonda denenmedi.
