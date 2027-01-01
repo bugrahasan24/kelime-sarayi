@@ -8684,24 +8684,92 @@ const OYR=[
  [/\b(\w+) \1\b/i,'<b>$1</b> iki kez yazılmış.']];
 /* names of places, days and people are not in the word list */
 const oyMin=lv=>L6.indexOf(lv)<1?8:L6.indexOf(lv)<3?14:20;
+/* Observable task evidence. Regexes run against normalized English words.
+   Each row corresponds to an OYZ entry; the tests check every model answer. */
+function oyGoals(k,text){
+ const j=arToks(text).join(' '),q=text.split(/[.!?]+/).filter(x=>x.trim()).map(x=>arToks(x).join(' '));
+ const sentences=text.split(/(?<=[.!?])\s+/).filter(x=>x.trim());
+ const asks=(text.match(/[^.!?]*[a-z][^.!?]*\?/gi)||[]).map(x=>arToks(x).join(' '));
+ const why=/because|since|reason|so that|as a result|that is why|that's why|due to|as it/;
+ const example=/for example|for instance|such as|one example|to illustrate|like when/;
+ const illness=/sick|ill|unwell|cold|flu|headache|fever|ache|pain|hurts|sore|cough|stomachache/;
+ const past=/was|were|had|did|went|made|saw|met|took|got|ran|felt|ate|read|gave|lost|won|came|found|bought|[a-z]{3,}ed/;
+ const date=/today|tomorrow|next|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december|\d+/;
+ const order=/i(?:'d| would) like|i want|can (?:you|i|we)|may (?:i|we)|could (?:you|i|we)|please|i'll (?:take|have|get)|give me|bring me|we'd like|we would like/;
+ const wants=re=>q.some((line,i)=>!taskHas(line,/don't want|do not want|wouldn't like|no thanks/)&&taskHas(line,re)&&(taskHas(line,order)||i>0&&/^and /.test(line)&&taskHas(q[i-1],order)));
+ const rules=[
+ [['Adını belirt',TASK_NAME],['Nerede yaşadığını yaz',/live in .+|living in .+|home is .+|based in .+/],['İşini veya okulunu anlat',TASK_JOB]],
+ [['Sabah yaptığın üç farklı şeyi anlat',[/wake|woke|get up|got up/,/breakfast|eat|ate/,/shower|wash|bath/,/dress|put on/,/brush/,/leave|go|walk|drive|take the bus/,/drink|coffee|tea/,/run|exercise|stretch|yoga/,/read|check|listen/,/make|prepare|cook/].filter(r=>taskHas(j,r)).length>=3]],
+ [['İçecek iste',wants(TASK_DRINK)],['Yiyecek iste',wants(TASK_FOOD)],['Fiyatı sor',asks.some(x=>taskHas(x,TASK_PRICE)||taskHas(x,/cost|price|total|bill|how many (?:liras|dollars|euros)/))]],
+ [['Sevdiğin yeri belirt',/favou?rite place|love|like|enjoy|prefer/],['Yeri en az iki cümleyle anlat',sentences.length>=2&&taskHas(j,/place|park|beach|city|town|home|room|near|there|garden|cafe|school|library|lake|forest|village|museum/)]],
+ [['Hafta sonundan söz et',/weekend|saturday|sunday/],['Geçmişte yaptığın şeyi anlat',past]],
+ [['Gelemeyeceğini belirt',/can't|unable|won't|have to cancel|need to cancel|need to reschedule|not available/],['Başka bir gün öner',q.some(t=>taskHas(t,TASK_DAY)&&taskHas(t,/free|instead|another|reschedule|how about|what about|can we|could we|can i|would|change|move|possible|available/))]],
+ [['Otelden veya konaklamadan söz et',/hotel|room|reservation|booking|stay|check in|breakfast|reception/],['İki farklı soru sor',new Set(asks).size>=2]],
+ [['Gelecek yıl için planını anlat',msBoth(/next year|coming year/,msPlan)(j)],['Nedenini yaz',why]],
+ [['Teşekkür et',/thank|thanks|grateful|appreciate/],['Yardımın etkisini açıkla',/helped|made|could|able|managed|thanks to|easier|improved|finished|solved/]],
+ [['Evden çalışmayı değerlendir',/work(?:ing)? from home|remote work|work remotely|home office/],['Neden belirt',why],['Örnek ver',example]],
+ [['Üründeki sorunu anlat',/broken|stopped working|doesn't work|not working|faulty|damaged|defect|defective|won't|didn't work/],['Ne istediğini belirt',/refund|replace|replacement|exchange|repair|money back|fix/]],
+ [['Geçmişte yaşadığın olayı anlat',msBoth(/i|we|me|us/,past)(j)],['Olayın zamanını veya etkisini ekle',/when|ago|last|yesterday|suddenly|never|remember|forgotten|one day|then|while|felt/]],
+ [['Başvurduğun işi belirt',/apply|applying|position|role|job|application/],['Deneyimini veya becerini anlat',/experience|worked|skills|qualified|good at|trained|strength|years/],['En az üç cümle kur',sentences.length>=3]],
+ [['Sosyal medyadan söz et',/social media|social networks|social networking/],['İyi yanını yaz',/helps?|easier|connect|touch|benefit|useful|positive|advantage|friends/],['Olumsuz yanını yaz',/distraction|distract|harm|bad|negative|waste|risk|addiction|addictive|dangerous|disadvantage|problem/]],
+ [['Koşulu yaz',/if|wish|had i|were i/],['Farklı sonucu belirt',/would|could|might|i'd|we'd/]],
+ [['Karara itirazını belirt',/decision|appeal|object|oppose|complaint|concern/],['Resmî bir talep ekle',/request|reconsider|urge|respectfully|kindly|ask you|writing to|would like/]],
+ [['Araştırma sonucunu belirt',/research|survey|study|data|results|findings|percent|statistics/],['Olası nedeni açıkla',/due to|because|reason|caused|explain|may reflect|could be|might be|result of/]],
+ [['Teknolojiden söz et',/technology|digital|screens?|internet|phones?|social media/],['Yalnızlıkla ilişkilendir',/alone|lonely|loneliness|isolated|isolation|distant|disconnected|separate|apart/]],
+ [['Görüşme için teşekkür et',/thank|thanks|grateful|appreciate/],['İşi neden istediğini açıkla',msBoth(/job|position|company|role|team|work/,why)(j)]],
+ [['Ofisi anlat',/office|workplace|desk/],['Ekibi tanıt',/team|colleagues|coworkers|co workers/],['Ne yaptığını yaz',past]],
+ [['Görüşülen konuyu belirt',/discussed|talked|looked at|meeting|reviewed/],['Kararı yaz',/agreed|decided|decision|chose/],['Kimin ne yapacağını yaz',/will .+|going to .+|responsible for .+/]],
+ [['Hoş geldin de',/welcome|glad to have you/],['Odayı tanıt',/room|suite/],['Kahvaltı saatini yaz',msBoth(/breakfast/,TASK_TIME)(j)]],
+ [['Yemek öner',/recommend|suggest|special|try/],['Yemeği tarif et',/fresh|tasty|delicious|sweet|spicy|salty|healthy|grilled|hot|light|crispy/],['Yanında ne geldiğini yaz',/with .+|side of .+|includes .+/]],
+ [['Ne zaman yapıldığını anlat',/built|constructed|dates back|century|years ago/],['Mekânı tanıt',/town|castle|building|museum|church|mosque|temple|place|city|bridge|tower|palace/],['Yapılabilecek bir şey öner',/can .+|should .+|visit|explore/]],
+ [['Uçuş gecikmesini yaz',msBoth(/plane|flight|airport/,/late|delayed|delay|cancelled/)(j)],['Yeni varış saatini yaz',msBoth(/arrive|land|reach|be there|get there/,TASK_TIME)(j)]],
+ [['Ulaşım aracını söyle',/bus|tram|train|metro|taxi|subway/],['İneceği yeri belirt',/get off|stop|station|leave the/],['Yol tarifi ekle',/turn|cross|straight|past|walk|left|right/]],
+ [['Şikâyetini yaz',illness],['Ne zaman başladığını belirt',/since|ago|yesterday|started|for .+ (?:days|hours)/],['Yardım iste',/please|could you|can you|need|would like/]],
+ [['Evi beğendiğini belirt',/like|love|interested|perfect/],['Soru sor',asks.length>0],['Taşınma zamanını yaz',msBoth(/move|moving|start renting/,date)(j)]],
+ [['Hastalığını anlat',illness],['Doktor randevundan söz et',/doctor|appointment|clinic/],['Ne zaman döneceğini yaz',msBoth(/return|back|come in/,date)(j)]],
+ [['İhtiyacın olan belgeyi yaz',/letter|document|contract|proof|certificate|statement/],['Neden gerektiğini yaz',/permit|visa|applying|application|because|bank|office/],['Son tarihi belirt',/before|by|until|no later than/]],
+ [['Öğretmeninden söz et',/teacher|teaches|tutor/],['Yanında oturduğun kişiyi belirt',/next to|beside|sit with/],['Sevdiğin dersi yaz',/favou?rite|like|love|enjoy/]],
+ [['Kitabı tanıt',/book|novel|story/],['Konusunu anlat',/about|tells|follows/],['Neden sevdiğini yaz',/because|enjoyed|liked|loved|recommend/]],
+ [['Konuyu yaz',/project|topic|studied/],['Yöntemini açıkla',/built|made|used|measured|collected|created|asked|tested/],['Sonucu yaz',/result|found|learned|showed|discovered|outcome/]],
+ [['Çalışma günlerini belirt',/mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|saturdays?|sundays?|weekdays?/],['Çalışmanı anlat',/study|learn|practice|test|revise|read/],['Dinlenme zamanını yaz',/rest|relax|break|day off/]],
+ [['Kolay kısmı belirt',/easy|simple|straightforward/],['Zor kısmı anlat',/hard|difficult|challenging|tough/],['Nasıl hissettiğini yaz',/feel|felt|tired|happy|sad|worried|relieved/]],
+ [['Sınıfta telefon kullanımını değerlendir',msBoth(/phones?|smartphones?|mobiles?/,/school|students|class|classroom|lessons/)(j)],['Neden belirt',why],['Örnek ver',example]],
+ [['Tanışmaktan memnun olduğunu belirt',/meet|meeting|met/],['Hobini anlat',msLike],['Davet et',msRules.so1[2]]],
+ [['Buluşma yerini belirt',/meet|at .+|to the .+|my house|my place/],['Saati yaz',TASK_TIME],['Ne getireceklerini belirt',/bring|take|pack/]],
+ [['Kutlamayı tanıt',/party|birthday|celebration|wedding/],['Olanları anlat',past],['En iyi anı belirt',/best|favou?rite|highlight|funniest/]],
+ [['Türünü belirt',msRules.di2[0]],['Konusunu yaz',/about|follows|story of/],['Neden önerdiğini yaz',/great|funny|because|amazing|exciting|love|brilliant|worth/]],
+ [['Konseri ve sanatçıyı anlat',/concert|band|singer|played|festival/],['Nasıl hissettiğini yaz',/felt|feel|happy|excited|amazing|enjoyed|loved/]],
+ [['Sahnenin yerini belirt',/at|in|on|room|table|street|school|house|cafe|park/],['Karakterin hareketini anlat',/he|she|they|man|woman|boy|girl|waiter/],['Sahnenin sonunu yaz',sentences.length>=3&&taskHas(j,/when|finally|then|suddenly|end|last|opens|leaves/)]],
+ [['Oyunu tanıt',/game|play/],['Oyunculardan söz et',/players?|team|people|alone|friends/],['Neden sevdiğini belirt',why]],
+ [['Sorunu anlat',msRules.oy2[0]],['Başlangıç zamanını yaz',msRules.oy2[1]],['Denediğin çözümü anlat',/tried|turned|restarted|reinstalled|updated|reset|checked|cleared/]],
+ [['Uygulamanın işini anlat',/app|application/],['Hedef kitleni yaz',/people|users|students|children|anyone|everyone|for .+/],['Farkını belirt',msRules.oy3[2]]],
+ [['Alışkanlığını anlat',/gym|exercise|walk|run|sleep|drink|eat|yoga|swim|cycling|running|diet/],['Başlama zamanını yaz',/started|ago|since|began/],['Faydasını belirt',/better|more|less|healthier|stronger|helps|improved/]],
+ [['Malzemeleri belirt',/need|ingredients|cup|spoon|grams|some/],['Yapılış sırasını anlat',msBoth(/first|start/,/then|next|finally|after/)(j)]],
+ [['Hedefini yaz',msPlan],['Nedenini belirt',why],['İlk adımı yaz',/first|start|begin/],['İlerlemeyi nasıl izleyeceğini açıkla',/progress|calendar|track|record|mark|diary|check/]]
+ ];
+ return rules[k].map(([label,r])=>({label,done:typeof r==='boolean'?r:taskHas(j,r)}))
+}
 function oyChk(k,tx){const x=OYZ[k],t=tx.replace(/\s+/g,' ').trim(),ws=t.split(' ').filter(w=>/[a-z]/i.test(w)),er=[],add=m=>{if(!er.includes(m)&&er.length<6)er.push(m)};
  for(const[r,m,cs]of OYR){const f=r.exec(t);if(!f||cs&&!/(^| )i( |$|['’,.])/.test(t))continue;const g=(f[1]||'').toLowerCase();if(r.source.includes('\\1')&&/^(had|that|very|really|so)$/.test(g))continue;add(m.replace('$1',esc(g)))}
  if(/(^|[.!?] )[a-z]/.test(t))add('Her cümle büyük harfle başlar.');if(t&&!/[.!?]["”’)]?$/.test(t))add('Son cümlenin sonuna nokta koy.');
  const un=[];for(const w of t.matchAll(/[A-Za-z]+(?:['’][A-Za-z]+)?/g)){const s=w[0].toLowerCase().replace(/’/g,"'"),b=t.slice(0,w.index);if(s.length<3||/^[A-Z]/.test(w[0])&&b&&!/[.!?]["”]? $/.test(b)||lemma(s)>=0||s in LX||LC[s]||IRR[s]||/^(?:first|second|third|(?:four|fif|six|seven|eigh|nin|ten|eleven|twelf)th)$/.test(s)||s.includes("'")||un.includes(w[0]))continue;un.push(w[0])}
  const low=' '+t.toLowerCase().replace(/’/g,"'")+' ',kw=x[5].map(w=>[w,low.includes(w.replace(/’/g,"'"))]);
- return{n:ws.length,min:oyMin(x[0]),er,un:un.slice(0,5),kw,ok:ws.length>=oyMin(x[0])&&!er.length&&!un.length}}
+ const goals=oyGoals(k,t),complete=goals.every(g=>g.done)&&ws.length>=oyMin(x[0]);
+ return{n:ws.length,min:oyMin(x[0]),er,un:un.slice(0,5),kw,goals,complete,ok:complete&&!er.length&&!un.length}}
 let OYV=null;/* {k, tx: what was written, r: what was found} */
 const oyDn=()=>S.sn.y||(S.sn.y={});
 function rOyz(k){const x=OYZ[k];if(!OYV||OYV.k!==k)OYV={k,tx:'',r:null};const v=OYV,r=v.r;
  return snHd(esc(x[1]),x[0])+`<div class="card oyc"><p>${x[2]}</p><small class="muted">En az ${oyMin(x[0])} kelime · işine yarayabilir: ${x[5].map(w=>`<b>${esc(w)}</b>`).join(', ')}</small></div>
  <textarea id="oyt" class="oyt" rows="5" maxlength="600" lang="en" autocapitalize="sentences" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="İngilizce yaz…" aria-label="Yazın">${esc(v.tx)}</textarea>
  <div class="btns"><button class="btn pri wide" data-act="oychk">${r?'Yeniden kontrol et':'Kontrol et'}</button></div>
- ${r?`<div class="oyr" id="oyr" role="status"><h3 class="h2">${r.ok?'Çok iyi görünüyor!':r.n<r.min?'Biraz daha yaz':'Şunlara bak'}</h3>
- ${r.n<r.min?`<p class="oyl">${ic('pen')}<span>${r.n} kelime yazdın, en az ${r.min} olsun.</span></p>`:''}${r.er.map(m=>`<p class="oyl">${ic('spark')}<span>${m}</span></p>`).join('')}${r.un.length?`<p class="oyl">${ic('abc')}<span>Yazımını kontrol et: ${r.un.map(w=>`<b>${esc(w)}</b>`).join(', ')}</span></p>`:''}${r.ok?`<p class="oyl ok">${ic('check')}<span>Sık yapılan hatalardan hiçbirini bulmadım.</span></p>`:''}
+ ${r?`<div class="oyr" id="oyr" role="status"><h3 class="h2">${r.complete?'Görevi tamamladın!':'Görevi tamamlamak için'}</h3>
+ ${r.goals.map(g=>`<p class="oyl ${g.done?'ok':''}">${ic(g.done?'check':'pen')}<span>${g.done?'Tamam · ':''}${esc(g.label)}</span></p>`).join('')}
+ <h3 class="h2">Dil ve yazım</h3>
+ ${r.n<r.min?`<p class="oyl">${ic('pen')}<span>${r.n} kelime yazdın, en az ${r.min} olsun.</span></p>`:''}${r.er.map(m=>`<p class="oyl">${ic('spark')}<span>${m}</span></p>`).join('')}${r.un.length?`<p class="oyl">${ic('abc')}<span>Yazımını kontrol et: ${r.un.map(w=>`<b>${esc(w)}</b>`).join(', ')}</span></p>`:''}${!r.er.length&&!r.un.length&&r.n>=r.min?`<p class="oyl ok">${ic('check')}<span>Sık yapılan hatalardan hiçbirini bulmadım.</span></p>`:''}
  <h3 class="h2">Örnek cevap</h3><div class="card oym"><p class="en">${esc(x[3])}</p><p class="tr">${esc(x[4])}</p>${sayBtn(x[3])}</div>
- <p class="muted oyn">Kontrol, en sık yapılan hataları arar; her hatayı göremez. Kendi yazını örnekle karşılaştır.</p></div>`:''}`}
+ <p class="muted oyn">Kontrol bazı ifadeleri ve sık yapılan hataları arar. Farklı bir anlatımı kaçırabilir. Yazını örnekle karşılaştır.</p></div>`:''}`}
 function oyDo(){const e=$('#oyt');if(!e||!OYV)return;const k=OYV.k,t=e.value.trim();if(!t){toast('Önce bir şeyler yaz');e.focus();return}OYV.tx=e.value;OYV.r=oyChk(k,t);e.blur();const r=OYV.r;
- if(r.n>=r.min){activity();if(!oyDn()[k]){oyDn()[k]=1;const g=addXp(6);if(g)setTimeout(()=>toast('+'+g+' XP'),300)}touch();save();checkAch()}sfx(r.ok?'ok':'tap');rerender();const o=$('#oyr');if(o)o.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'})}
+ if(r.complete){activity();if(!oyDn()[k]){oyDn()[k]=1;const g=addXp(6);if(g)setTimeout(()=>toast('+'+g+' XP'),300)}touch();save();checkAch()}sfx(r.ok?'ok':'tap');rerender();const o=$('#oyr');if(o)o.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'})}
 /* ---------- the page ---------- */
 let OZR='',OZN=20;
 const OZX={id:'oz',n:'Sana özel',d:'',t:[],m:[{},0,0]},ozHs=()=>OZR==='amac'||!ozP();
@@ -8722,7 +8790,7 @@ function rOzel(){const p=ozP();
  if(ozHs())return ozHd(OZR==='amac'?'Amacım':'Sana özel')+`<p class="muted ozp">TiloTalk’u ne için kullanıyorsun? Kelimelerin, cümlelerin ve senaryoların buna göre seçilir.</p>${ozAm(S.prof.am,'ozam')}`;
  if(!PH||!DL)needData().then(()=>{if(CUR==='ozel'&&!OYV)refreshView()}).catch(()=>{});
  const a=OZR[0],sb=OZR.length>1,j=+OZR.slice(1),nd=need('ozel');if(a==='k'&&OZS[p[0]][j]&&!ozLk('k',j))return ozSet(p,j);if(a==='y'&&sb&&!nd&&OYZ[j]&&!need('cumle',OYZ[j][0]))return rOyz(j);
- if(a==='n'){const k=parseInt(OZR.slice(1));if(SZ[k]&&szZ(k)[1]===p[0]){if(!/y$/.test(OZR)||szLk(k))return rSz(k);return rOyz(SZY+k)+(OYV.r&&OYV.r.n>=OYV.r.min?`<div class="btns">${szBt(k)}</div>`:'')}}
+ if(a==='n'){const k=parseInt(OZR.slice(1));if(SZ[k]&&szZ(k)[1]===p[0]){if(!/y$/.test(OZR)||szLk(k))return rSz(k);return rOyz(SZY+k)+(OYV.r&&OYV.r.complete?`<div class="btns">${szBt(k)}</div>`:'')}}
  if(a==='w'||a==='k')return ozHd('Kelime',p[1])+ozW(p);
  if(a==='c'||a==='s'||a==='y'){const h=ozHd({c:'Cümle',s:'Konuş',y:'Yaz'}[a],p[1]);return h+(nd?proPanel('ozel'):a==='c'?ozC(p):a==='s'?ozS(p):ozY())}
  /* the first page: the purpose and its scenes */
@@ -9174,7 +9242,7 @@ const MSQ1=/^(?:and |so |but |okay |hey |tilo )*(?:(?:what|where|when|why|who|ho
 const taskHas=(j,re)=>new RegExp("(?:^| )(?:"+re.source+")(?= |$)").test(j);
 const TASK_DRINK=/coffee|espresso|latte|cappuccino|americano|tea|water|milk|juice|lemonade|coke|cola|soda|smoothie|drink|chocolate|mocha|beer|wine|milkshake/;
 const TASK_FOOD=/food|sandwich(?:es)?|toast|pizza|cake|bread|cookie|salad|soup|burger|hamburger|cheese|muffin|croissant|pasta|chicken|rice|fries|fish|eggs?|steak|wrap|dessert|pie|bagel|snack|biscuit|donut|pancakes?|waffles?|brownie|ice cream|kebab/;
-const TASK_PRICE=/how much|what (?:is|are) the price|what's the price|what do i owe|how expensive|what does .+ cost|how can i pay/;
+const TASK_PRICE=/how much|what (?:is|are) the price|what's the price|what do i owe|how expensive|what does .+ cost/;
 const TASK_DAY=/monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|today|next week|weekend/;
 const TASK_TIME=/\d+(?:am|pm)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|noon|midnight|morning|afternoon|evening|night/;
 const TASK_NAME=/(?:my name(?: is|'s)|call me|this is|i am|i'm) (?!a |an |the |a$|an$|from |in |working|going|very |fine|happy|sorry|good|well|here|at |looking|ready|hungry|tired|teacher|doctor|student|engineer|nurse|designer|developer)[a-zçğıöşü'-]+/;
