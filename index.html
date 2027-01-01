@@ -6422,7 +6422,7 @@ function hpAdd(n){if(!hpInf())hpNow();S.hp.n+=n;if(S.hp.n>=HPMAX)S.hp.t=Date.now
 /* ---- sounds of these screens, one file each ---- */
 const CKS={};let CKA=null;
 const ckLoadS=n=>CKS[n]||(CKS[n]=fetch(`a/sk-${n}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(decode).catch(()=>{delete CKS[n];return null}));
-function ckHush(){const k=CKA;CKA=null;if(k&&k.g&&AC)try{const n=AC.currentTime;k.g.gain.setValueAtTime(k.g.gain.value,n);k.g.gain.linearRampToValueAtTime(0,n+.12);k.s.stop(n+.14)}catch(e){}}
+function ckHush(){const k=CKA;CKA=null;flSus();if(k&&k.g&&AC)try{const n=AC.currentTime;k.g.gain.setValueAtTime(k.g.gain.value,n);k.g.gain.linearRampToValueAtTime(0,n+.12);k.s.stop(n+.14)}catch(e){}}
 function ckSnd(n){ckHush();if(!S||!S.set.sfx||QT)return;if(vcOn())stopSpeak();const k=CKA={},t0=performance.now();ckLoadS(n).then(b=>{if(!b||CKA!==k||performance.now()-t0>900)return;const c=actx();if(!c)return;const f=()=>{if(CKA!==k)return;try{mediaSession();fxOff(.05);k.s=c.createBufferSource();k.g=c.createGain();k.s.buffer=b;k.s.connect(k.g);k.g.connect(c.destination);k.s.start()}catch(e){}};c.state==='running'?f():c.resume().then(f).catch(()=>{})}).catch(()=>{})}
 /* ---- opening: one press for the first chest, then a tap on the screen brings and opens the next ----
    host: where it stands, list: kinds, from: the picture it rises from, done: afterwards */
@@ -6457,7 +6457,7 @@ function ckOpen(host,list,from,done){if(!BK&&list.some(k=>k>2))loadBooks().catch
 let FL=null;
 const flFt=(t,i,k,sh)=>`<div class="ft9"><button class="btn pri wide" data-k="${k}">${i?ic(i):''}${t}</button>${sh?`<button class="sh0" data-k="pay" data-v="${sh}" aria-label="Paylaş">${ic('share')}</button>`:''}</div>`;
 function flGo(l,f,r){if(!l.length){if(f)f();return false}qsClose();hiOff();const e=document.createElement('div');e.id='qsg';e.className='fl0';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');FL={e,l,i:-1,f:f||null,r};document.body.append(e);document.documentElement.classList.add('flw');e.addEventListener('click',flTap);
- for(const k of l)if(k==='lig'){ckLoadS('darbe');ckLoadS('fist')}else if(k!=='ac')ckLoadS({seviye:'tamam'}[k]||k);flNx();return true}
+ for(const k of l)if(k==='lig')['fist','lig1','lig2','kat1','kat2','kat3','kat4','kat5','kat6','kat7','kat8'].forEach(ckLoadS);else if(k!=='ac')ckLoadS({seviye:'tamam'}[k]||k);flNx();return true}
 function flNx(){const o=FL;if(!o)return;o.ac=0;if(++o.i>=o.l.length)return flEnd();flDraw(1);}
 function flDraw(nw){const o=FL,k=o.l[o.i];if(k==='ac'){const l=ckAll().slice(0,5);if(!l.length)return flNx();o.e.innerHTML='';return ckOpen(o.e,l,null,()=>ckAll().length?flDraw():flNx())}
  o.e.innerHTML=FLV[k](o);o.e.setAttribute('aria-label',(($('h1,h2',o.e)||{}).textContent)||'Ders sonu');usNow();if(!nw)return;if(k==='lig')ckHush();else ckSnd({seviye:'tamam'}[k]||k);const b=$('.btn',o.e);if(b)b.focus({preventScroll:true});
@@ -6497,23 +6497,29 @@ const FLV={
   const main=nu?['home','play','Devam et']:nx?['lesnext','play',gr?'Sonraki konu':'Sonraki ders']:og?['grback','back','Konulara dön']:[gr?'grretry':'lesagain','repeat',gr?'Testi yinele':'Dersi tekrarla'];
   const fd=nu?[]:[og?b(['act',gr?'grretry':'lesagain'],'repeat','Yinele'):b(['act','home'],'home','Ana sayfa'),mis?b(['yan'],'lens','Yanlışların'):'',gr?b(['act','lesagain'],'bookopen','Konu'):nx?b(['act','lesagain'],'repeat','Tekrarla'):''].filter(Boolean);
   return `<div class="sc9 ms9"><div class="df0"><div class="el9">${y(r.passed?`${nm} <em>bitti ✓</em>`:`${nm}`,.1)}${r.passed&&more?y('Sırada',.5,'s1')+y(nn,.8,'s2')+y({kelime:'Yeni kelimeler',gramer:'Yeni konu'}[t]||'Yeni cümleler',1.25,'s1 m')+sh.map((x,i)=>y(t==='cumle'?`<span>${esc(x)}</span>`:esc(x),1.5+i*.3,'s3')).join('')+(t==='cumle'&&it.length>3?y('…',2.4,'s3 dt'):''):r.passed?y(`${l} ${{kelime:'kelime dersleri',gramer:'konuları'}[t]||'cümle dersleri'}`,.5,'s1')+y('tamam!',.8,'s2'):y('Bir kez daha',.5,'s1')+y('dene!',.8,'s2')}</div></div><div class="al0"><div class="ft9"><button class="btn pri wide" data-k="act" data-v="${main[0]}">${ic(main[1])}${main[2]}</button><button class="sh0" data-k="pay" data-v="ders" aria-label="Paylaş">${ic('share')}</button></div>${fd.length?`<div class="fd9">${fd.join('')}</div>`:''}</div></div>`}};
-/* the own card stands in the middle from the first moment and stays there while it climbs: the list glides down under it, and every row that is passed gives one blow and one sound.
+/* the own card stands in the middle from the first moment and stays there while it climbs: the list glides down under it, and every row that is passed gives one blow, each stronger than the one before (flKat).
    Nobody passed: the list only rushes in (sk-fist). li9 has room above and below so that the first and the last can stand in the middle, too */
 function flYuk(o){const h=o.e,l=$('.ll9',h),b=$('.li9',h);if(!l||!b)return;const r=[...b.children],i=r.findIndex(x=>x.classList.contains('me')),me=r[i],y=$('.yk9',h);if(!me)return;
  me.style.position='relative';const H=r.length>1?r[1].offsetTop-r[0].offsetTop:55,pd=Math.max(0,(l.clientHeight-me.offsetHeight)/2-6);b.style.padding=`${pd}px 0`;l.scrollTop=i*H;me.style.position='';
  const m=Math.min(o.up,r.length-1-i);if(!m)return flVur('fist');
  const T=m<3?560:m<7?400:Math.max(130,2400/m),p=r.slice(i+1,i+1+m),no=(e,n)=>{$('i',e).textContent=n};
- if(RM){for(let k=0;k<m;k++)setTimeout(()=>{if(me.isConnected)flVur('darbe',k)},200+k*T);return}
+ /* the league's own sound: its rush and first stroke end on the first blow (.39 s into the file), its chord comes with the last one */
+ const D=Math.min(300,T*.8),h0=380+(RM?0:D*.55);setTimeout(()=>{if(me.isConnected)flVur('lig1',.68)},Math.max(0,h0-390));
+ if(RM){for(let k=0;k<m;k++)setTimeout(()=>{if(me.isConnected)flKat(k,m)},h0+k*T);return}
  /* q: how many are passed so far, with its fraction */
  const put=q=>{const k=Math.min(m-1,Math.floor(q)),f=q-k,u=Math.sin(Math.PI*Math.min(1,f));b.style.transform=`translateY(${-(m-q)*H}px)`;me.style.transform=`translateY(${(m-q)*H-u*12}px) scale(${1+u*.045})`;p.forEach((e,j)=>{const d=Math.max(0,Math.min(1,q-(m-1-j)));e.style.transform=`translateY(${-(1-d)*H}px)`})};
  l.style.overflow='hidden';me.classList.add('uc');no(me,i+1+m);p.forEach((e,k)=>no(e,i+1+k));y.style.opacity=0;put(0);
- const t0=performance.now()+380,D=Math.min(300,T*.8);let hit=0;
+ const t0=performance.now()+380;let hit=0;
  (function c(){if(!me.isConnected)return;const t=Math.max(0,performance.now()-t0),k=Math.min(m,Math.floor(t/T)),x=k>=m?0:Math.min(1,(t-k*T)/D),q=k>=m?m:k+x*x*(3-2*x);put(q);
-  while(hit<m&&t>=hit*T+D*.55){const e=p[m-1-hit];no(me,i+m-hit);no(e,i+1+m-hit);flVur('darbe',hit);buzz(18);$('.a',e).animate([{transform:'none'},{transform:'translateX(-5px) rotate(-9deg)'},{transform:'translateX(5px) rotate(7deg)'},{transform:'none'}],{duration:260});hit++}
+  while(hit<m&&t>=hit*T+D*.55){const e=p[m-1-hit];no(me,i+m-hit);no(e,i+1+m-hit);flKat(hit,m);buzz(18+Math.min(hit,7)*3);$('.a',e).animate([{transform:'none'},{transform:'translateX(-5px) rotate(-9deg)'},{transform:'translateX(5px) rotate(7deg)'},{transform:'none'}],{duration:260});hit++}
   if(k<m)return requestAnimationFrame(c);
   for(const e of[b,me,...p])e.style.transform='';l.style.overflow='';me.classList.remove('uc');me.animate([{transform:'none'},{transform:'scale(1.05)'},{transform:'none'}],{duration:420});y.style.opacity=1;y.animate([{transform:'scale(.5)',opacity:0},{transform:'scale(1.1)',opacity:1},{transform:'none'}],{duration:420})})()}
-/* short sounds that may overlap; each blow is a little higher than the one before */
-function flVur(n,k=0){if(!S.set.sfx||QT)return;const o=FL,t0=performance.now();ckLoadS(n).then(b=>{const c=b&&actx();if(!c||FL!==o||performance.now()-t0>600)return;const f=()=>{try{mediaSession();const s=c.createBufferSource();s.buffer=b;s.playbackRate.value=1+Math.min(k,12)*.035;s.connect(c.destination);s.start()}catch(e){}};c.state==='running'?f():c.resume().then(f).catch(()=>{})}).catch(()=>{})}
+/* short sounds that may overlap; the next screen silences them (ckHush) */
+const VUR=new Set();
+function flSus(){for(const v of VUR)try{const n=AC.currentTime;v.g.gain.setValueAtTime(v.g.gain.value,n);v.g.gain.linearRampToValueAtTime(0,n+.12);v.s.stop(n+.14)}catch(e){}VUR.clear()}
+function flVur(n,g=1){if(!S.set.sfx||QT)return;const o=FL,i=o&&o.i,t0=performance.now();ckLoadS(n).then(b=>{const c=b&&actx();if(!c)return;const f=()=>{if(!FL||FL!==o||o.i!==i||performance.now()-t0>600)return;try{mediaSession();const v={s:c.createBufferSource(),g:c.createGain()};v.s.buffer=b;v.g.gain.value=g;v.s.connect(v.g);v.g.connect(c.destination);v.s.onended=()=>VUR.delete(v);VUR.add(v);v.s.start()}catch(e){}};c.state==='running'?f():c.resume().then(f).catch(()=>{})}).catch(()=>{})}
+/* blow k of m, behind the sound of the league: eight different blows, from a light tap (kat1) to a great drum with a cymbal (kat8); a climb of more than eight places is spread over them */
+function flKat(k,m){flVur('kat'+(1+(m<9?k:Math.round(k*7/(m-1)))),.66);if(k===m-1)flVur('lig2',.68)}
 /* which of the screens follow. ders: a whole lesson with its result, otherwise only what there is to tell */
 const flSer=()=>!nuOn()&&S.days[DAY()]>0&&(S.ui.fld!==DAY()||ckN(4)+ckN(5)>0),flGor=all=>{if(nuOn()||dqOff())return false;const sh=dqToday().sh||{};return dqList().some(q=>{const b=qsV(q),a=Math.min(q.goal,sh[q.id]||0);return b>a&&(all||b>=q.goal)})||!!all&&ckN(1)+ckN(2)>0};
 function flDers(r){const nu=nuOn();return['sonuc',!nu&&(r.up||ckN(3)>0)&&'seviye',flSer()&&'seri',flGor(1)&&'gorev',!nu&&r.gain>0&&!need('lig')&&!gtOff('lig')&&!ligOff()&&S.lg.p>0&&'lig','bitis'].filter(Boolean)}
