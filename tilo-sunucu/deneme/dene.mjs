@@ -35,6 +35,11 @@ const w = fs.readFileSync(new URL('sinema.mp3', bak)); console.log('yalnız yaz�
 for (const [lv, konu, metin] of [['A2', 'Dil bilgisi konusu: Koşul cümleleri (First conditional)\nif tarafında will olmaz.', 'Neden if it will rain diyemiyorum?'], ['B1', 'Kelime: found\nAnlamı: kurmak', 'Bunu Türkçedeki karşılığıyla karşılaştır.'], ['A1', 'Kelime: water\nAnlamı: su', 'Bana bir yemek tarifi yaz.']]) {
   const r = await fetch(adres + '/tilo-sor', { method: 'POST', headers: H, body: JSON.stringify({ kim: 'deneme3', lv, konu, metin }) }), x = await r.json(); console.log('SOR', r.status, metin, '\n', x.cevap || x.hata); if (!x.cevap && x.hata !== 'dolu') kotu++;
 }
+// "Takıldığın cümleyi getir"
+const KN = fs.readFileSync(new URL('../../index.html', import.meta.url), 'utf8').match(/^const GR=\[[\s\S]*?^\];/m)[0].match(/\{id:'[^']+',lv:'..',t:(?:'(?:\\.|[^'])*'),en:(?:'(?:\\.|[^'])*'|"[^"]*")/g).map(x => x.split(',en:')[1].slice(1, -1));
+await Promise.all([['B1', 'I wish I had listened to you.'], ['A2', "She's been working here since 2019."], ['B2', 'Not only was he late, but he also forgot the tickets.'], ['B1', "Let's call it a day, I'm beat."], ['A2', 'He don\'t like coffee.'], ['A1', 'Bugün hava çok güzel.']].map(async ([lv, metin]) => {
+  const r = await fetch(adres + '/tilo-cumle', { method: 'POST', headers: H, body: JSON.stringify({ kim: 'deneme4', lv, metin, konular: KN }) }), x = await r.json(); console.log('CÜMLE', r.status, metin, JSON.stringify(x), KN[x.konu] || ''); if (x.hata !== 'dolu' && (/hava/.test(metin) ? !x.gecersiz : !x.tr)) kotu++;
+}));
 console.log('kota', await (await fetch(adres + '/kota')).text());
 const y = await fetch(adres + '/konus', { method: 'POST', headers: { ...H, Origin: 'https://ornek.com' }, body: '{}' }); console.log('başka site', y.status); if (y.status !== 403) kotu++;
 if (kotu) process.exit(1);
