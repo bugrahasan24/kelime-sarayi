@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`, Android kabuğu `playstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v197`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v198`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -67,6 +67,7 @@
 - Takıldığın cümleyi getir (`tc*`, `.tcr`, `.tcs`): Öğren > Cümleler’in başında; Cümleler kilitliyse Öğren’in açık sekmesinde. Sunucuda `/tilo-cumle`; izin ve günlük hak Tilo’ya sor ile ortaktır. Kaydedilenler `S.sn.tk` (en çok 50), tekrar aralığı `TCI` (1, 1, 3, 7, 16, 30 gün).
 
 ## Durum
+- v198 · Kullanıcı isteği, kurallar: kelime kartında İngilizce tanım ve ayarı yok; “Türkçesi için karta dokun” ve “Türkçesini göster” yazıları yok, karta ilk dokunuş kelimenin ve cümlenin Türkçesini birlikte açar; okunuş soluk gri. Ders kartının resmi `img/kr2/<yer>.webp` (640×667, 7.712 dosya, `krBig`, `krBPre`): `kr1` sayfalarından netleştirme modeliyle (Real-ESRGAN animevideov3) büyütüldü; yeni kelime resmi eklenince `kr2` dosyası da üretilir, yoksa `kr1` görünür. Yazmalı boşlukta (`gapIn`) sağda köşeli mikrofon (`gapGo`, `gapHeard`): duyulan yazılır, doğruysa kendiliğinden gönderilir, değilse düzeltilir. Sesli okuma kendiliğinden (`qVo`, `qVa`): İngilizcesi görünen soru açılınca, öbürleri cevap verilince okunur, sonraki soru sesi bekler (sınav, seviye tespiti hariç). Lig ekranı (`flYuk`): kendi kartın hep ortada; geçilen her kişi için bir darbe (`sk-darbe.mp3`), hiç geçilmediyse `sk-fist.mp3`. Ders sonu masasında sıradaki cümle dersinin 5 cümlesi de yazar. Tarayıcıda 320×568 gece ve 390×844 gündüz denendi; gerçek telefonda denenmedi, mikrofon benzetilerek denendi, yeni sesler dinlenmedi. Claude sayfası güncellenmedi.
 - v197 · Şık şık açıklama 5. denemelere eklendi (`yds5`, `ydt5`, `kom5`, `fen5`, `sag5`, `sos5`): 286 soru, 1.144 gerekçe. Bütün denemeler bitti: 30 set, 1.430 soru, 5.720 gerekçe. Yazan yapay zekâdır, öğretmen denetiminden geçmedi. Sırada `sinav.json` alıştırmaları var. 4. denemelerde çeldiricisi savunulabilen beş soruda altı şık kullanıcı onayıyla değiştirildi: `sos4` 0, 10, 13; `sag4` 2; `kom4` 20. Kullanıcı kararı bekliyor, değiştirilmedi: `yds5` 2 “hesitation”, `yds5` 3 “loosely”, `yds5` 32 “the author’s manuscript …”, `ydt5` 20 “In order that …”, `sos5` 3 “refine” savunulabilir; `ydt5` 29’da “orta Çağ” küçük harfle yazılmış. Numaralar dosyadaki sıradır, 0’dan başlar.
 - v196 · Şık şık açıklama 4. denemelere eklendi (`yds4`, `ydt4`, `kom4`, `fen4`, `sag4`, `sos4`): 286 soru, 1.144 gerekçe; toplam 1.144 soru, 4.576 gerekçe. Yazan yapay zekâdır, öğretmen denetiminden geçmedi. Kalanlar için v197 satırına bak.
 - v195 · Şık şık açıklama 3. denemelere eklendi (`yds3`, `ydt3`, `kom3`, `fen3`, `sag3`, `sos3`): 286 soru, 1.144 gerekçe; toplam 858 soru, 3.432 gerekçe. Yazan yapay zekâdır, öğretmen denetiminden geçmedi. Kalanlar için v197 satırına bak.
