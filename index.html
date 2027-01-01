@@ -4234,7 +4234,7 @@ const LGK={quit:()=>lgQuit(),on(a){LGO=a;LGK.user()},user(){if(!S||!W.length||!L
    Every record carries the time of its last change (upd). BASE holds, on this device, the version it last had in common with the account:
    changed only there → taken, changed only here → written, changed on both sides → joined. A device that starts empty has nothing in common yet:
    it takes what is in the account and never writes over it. Before a write after a pause the account is asked again (another device may have been busy) */
-/* phone app microphone: the app itself listens and understands (k1/ear8.js, on the device); opened once, it stays with the app and sleeps between two exercises */
+/* phone app microphone: the app itself listens and understands (k1/ear9.js, on the device); opened once, it stays with the app and sleeps between two exercises */
 function webDict(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;let rec=null,on=false,base=[],last=[],tm=0,mu=0;const P=[],F=[],T=[],emit=(a,x)=>a.forEach(f=>{try{f(x)}catch(e){}}),take=()=>{clearTimeout(tm);base=last.slice()};
  /* one session goes on over many words; `base` is the part of every result that has been used already */
  return{re:true,take,active:()=>!!(rec&&on),onPartial:f=>P.push(f),onFinal:f=>F.push(f),onState:f=>T.push(f),
@@ -4253,7 +4253,7 @@ function earDict(){const web=webDict(),AX=window.AudioContext||window.webkitAudi
  const F=[],T=[],V=[],Q=[],X=[],emit=(a,x)=>a.forEach(f=>{try{f(x)}catch(e){}});
  let wk=null,rdy=null,ctx=null,st=null,src=null,node=null,opening=null,mod=null,want=-1,wo=null,gen=0,lvt=0,wt=0,hrd=0,rop=0,/* the number of the last start: an older one gives up; stg = one is under way */sq=0,stg=0,pn=0,chk=0;
  const D={ear:true,re:false,onFinal:f=>{F.push(f);if(web)web.onFinal(x=>{if(!D.ear)f(x)})},onPartial:f=>{if(web)web.onPartial(x=>{if(!D.ear)f(x)})},onState:f=>{T.push(f);if(web)web.onState(x=>{if(!D.ear)f(x)})},onLevel:f=>V.push(f),onLoad:f=>Q.push(f),onWords:f=>X.push(f)};
- const nap=ms=>new Promise(r=>setTimeout(r,ms)),boot=()=>{if(wk)return wk;wk=new Worker('k1/ear8.js');return wk};
+ const nap=ms=>new Promise(r=>setTimeout(r,ms)),boot=()=>{if(wk)return wk;wk=new Worker('k1/ear9.js');return wk};
  D.warm=()=>rdy||(rdy=new Promise((ok,no)=>{const w=boot();w.onmessage=e=>{const m=e.data;
    if(m.t==='load')emit(Q,m.p);else if(m.t==='ready'){emit(Q,null);ok()}else if(m.t==='fail')no(new Error(m.m));else if(m.t==='lv'){/* z = only empty sound for so long: after the phone has read something it can leave the microphone open but deaf */if(!m.z)hrd=Date.now();if(m.z<1200)lvt=Math.max(lvt,Date.now());emit(V,m.v)}
    else if(m.t==='busy'){lvt=Date.now()+6000;emit(T,{state:'busy'})}else if(m.t==='sus'){if(D.onSus&&want!==-1)D.onSus(m.x)}else if(m.t==='none')emit(T,{state:'listening'});else if(m.t==='own'){const o=ry;if(o&&o.k===m.k){ry=null;o.ok(m.x.length>m.sr*.25?{x:m.x,sr:m.sr}:null)}}else if(m.t==='res'&&m.i===want)emit(F,{text:m.h||'',ok:m.ok,w:m.w,n:m.n,nr:m.nr});else if(m.t==='sp'){if(D.onVoice&&want!==-1)D.onVoice(m.x)}else if(m.t==='wl'&&m.i===want)X.forEach(f=>f(m.i,m.w))};
@@ -7797,10 +7797,10 @@ function sayBack(){const s=G&&G.s;if(!s||s.res!=null)return;if(s.ph==='r')sayRea
 /* ----- what was said ----- */
 const NUMW=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'],sayTk=t=>fNorm(String(t).replace(/\b\d{1,2}\b/g,x=>NUMW[+x]||x)).replace(/'/g,'').split(' ').filter(Boolean);
 const sayEq=(a,b)=>a===b||a.length>3&&b.length>2&&lev(a,b)<=(a.length>6?2:1);
-/* which words of the sentence are in the text, in their order; eq says when two words are the same */
-function hitWs(ws,text,eq=sayEq){const A=[],own=[],B=sayTk(text),n=ws.map((w,k)=>{const q=sayTk(w);q.forEach(x=>{A.push(x);own.push(k)});return q.length}),L=Array.from({length:A.length+1},()=>new Int16Array(B.length+1));
- for(let i=A.length-1;i>=0;i--)for(let j=B.length-1;j>=0;j--)L[i][j]=eq(A[i],B[j])?1+L[i+1][j+1]:Math.max(L[i+1][j],L[i][j+1]);
- const c=ws.map(()=>0);for(let i=0,j=0;i<A.length&&j<B.length;){if(eq(A[i],B[j])){c[own[i]]++;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+/* which words of the sentence are in the text, in their order; eq says when two words are the same. lit = heard before: a word that comes twice then counts for the place that is still missing */
+function hitWs(ws,text,eq=sayEq,lit){const A=[],own=[],B=sayTk(text),n=ws.map((w,k)=>{const q=sayTk(w);q.forEach(x=>{A.push(x);own.push(k)});return q.length}),L=Array.from({length:A.length+1},()=>new Int32Array(B.length+1)),pt=i=>lit&&!lit.has(own[i])?1001:1000;
+ for(let i=A.length-1;i>=0;i--)for(let j=B.length-1;j>=0;j--)L[i][j]=Math.max(eq(A[i],B[j])?pt(i)+L[i+1][j+1]:0,L[i+1][j],L[i][j+1]);
+ const c=ws.map(()=>0);for(let i=0,j=0;i<A.length&&j<B.length;){if(eq(A[i],B[j])&&L[i][j]===pt(i)+L[i+1][j+1]){c[own[i]]++;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
  return new Set(ws.map((w,k)=>k).filter(k=>c[k]*2>=n[k]))}
 /* ----- nobody has to wait -----
    When the learner has spoken and then says nothing for SAYQ ms, it is decided: near enough = right, otherwise wrong, and on to the next one. Somebody who says nothing at all gets SAYQ0 ms, but only once in a
@@ -7818,12 +7818,12 @@ function sayEnd(i,t){if(!isPh(i)){if(!t.sp)return;return sayWd(i,!!t.wn,t.last||
 function sayWd(i,ok,text){clearTimeout(SQT);MIC.done=true;MIC.on=false;micUI();if(!micKeep())DICT.stop().catch(()=>{});
  if(inSay())evalSay(ok?W[i][0]:text,ok);else{G.q.heard=ok?W[i][0]:text;if(DICT.ear)DICT.stop();answer(ok)}}
 /* a sentence: the words that were heard light up and stay lit over the three tries */
-function sayHeard(text,fin,r){const s=G.s,i=s.list[s.k],ws=sayWs(sayT(i));for(const k of r&&r.w?r.w:hitWs(ws,text))s.lit.add(k);/* a name is written in many ways: it counts as soon as anything else was heard */if(isDl(i)&&s.lit.size)ws.forEach((w,k)=>{if(w.includes(adNm()))s.lit.add(k)});kaPaint();MRE=0;if(fin){SVO=0;s.sp=1;G.sil=0;for(const k of r&&r.n||[])(s.nr||(s.nr=new Set())).add(k)}
+function sayHeard(text,fin,r){const s=G.s,i=s.list[s.k],ws=sayWs(sayT(i));for(const k of r&&r.w?r.w:hitWs(ws,text,sayEq,s.lit))s.lit.add(k);/* a name is written in many ways: it counts as soon as anything else was heard */if(isDl(i)&&s.lit.size)ws.forEach((w,k)=>{if(w.includes(adNm()))s.lit.add(k)});kaPaint();MRE=0;if(fin){SVO=0;s.sp=1;G.sil=0;for(const k of r&&r.n||[])(s.nr||(s.nr=new Set())).add(k)}
  if(s.lit.size>=ws.length||fin&&s.lit.size>=sayNd(ws.length)){MIC.done=true;MIC.on=false;if(DICT.pause)DICT.pause();else DICT.stop().catch(()=>{});return evalSay('',true)}
  sayWait();if(!fin)return;
- /* a paragraph can be said sentence by sentence: a try that brought new words does not count */
- const nw=isPg(i)&&s.lit.size>(s.lt||0);s.lt=s.lit.size;if(nw&&DICT.ear){s.heard='Güzel, devam et';const h=$('#heard');if(h)h.textContent=s.heard;return micStart(i,20)}
- if((s.tr=(s.tr||0)+1)<SAYT){buzz(15);s.heard=s.lit.size?'Soluk kalan kelimeleri bir daha söyle':'Tam duyamadım, bir daha söyle';const h=$('#heard');if(h){h.textContent=s.heard;h.classList.remove('hagn');void h.offsetWidth;h.classList.add('hagn')}if(DICT.ear)micStart(i,60);return}
+ /* the text can be said piece by piece: a try that brought new words does not count */
+ const nw=s.lit.size>(s.lt||0);s.lt=s.lit.size;if(nw&&isPg(i)&&DICT.ear){s.heard='Güzel, devam et';const h=$('#heard');if(h)h.textContent=s.heard;return micStart(i,20)}
+ if((s.tr=(s.tr||0)+(nw?0:1))<SAYT){buzz(15);s.heard=s.lit.size?'Soluk kalan kelimeleri bir daha söyle':'Tam duyamadım, bir daha söyle';const h=$('#heard');if(h){h.textContent=s.heard;h.classList.remove('hagn');void h.offsetWidth;h.classList.add('hagn')}if(DICT.ear)micStart(i,60);return}
  sayEnd(i,s)}
 function sayMatch(text,word){const t=String(text||'').toLowerCase(),target=clean(word);if(clean(t).includes(target))return true;return t.split(/[^a-z']+/).some(tok=>tok&&lev(clean(tok),target)<=(target.length>6?2:1))}
 function evalSay(text,ok){const s=G&&G.s;if(!s||s.res!=null)return;const i=s.list[s.k],p=isPh(i);clearTimeout(SQT);if(ok==null)ok=sayMatch(text,sayT(i));s.res=ok;if(G.dz)dzMark(PGS[pgI(i)].dz,ok);meEnd();s.kr=null;s.heard=p?'':text;PT=Date.now();if(MIC){MIC.done=true;MIC.on=false}tally(ok);

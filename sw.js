@@ -1,6 +1,6 @@
 // TiloTalk: works offline after the first visit.
 // The page and its scripts are cached at install; sounds and pictures the first time they are used.
-const V = 'tilotalk-v185';
+const V = 'tilotalk-v186';
 const MEDIA = 'tilotalk-media-v2';
 const DATA = 'tilotalk-data';
 const NOTE = 'tilotalk-bildirim'; // what the page has planned to remind of
@@ -19,7 +19,7 @@ const WARM = ['wave', 'cheer', 'trophy', 'dance', 'think', 'sad', 'heart', 'fire
   // the league emblem is in the top bar of every page
   .concat(Array.from({ length: 18 }, (_, k) => `img/ld/${k}.webp`))
   // the listener for the speaking exercises
-  .concat(['mic.js', 'tok2.json', 'ort.js', 'ear8.js', 'ear.bin'].map(p => `k1/${p}`));
+  .concat(['mic.js', 'tok2.json', 'ort.js', 'ear9.js', 'ear.bin'].map(p => `k1/${p}`));
 const warm = () => caches.open(MEDIA).then(c => Promise.all(WARM.map(u => c.match(u).then(h => h || c.add(u)).catch(() => {}))));
 
 /* ---------- data files ---------- */

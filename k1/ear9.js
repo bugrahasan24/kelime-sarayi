@@ -75,18 +75,24 @@ async function judge(x,i){const X=await encode(x),b=await beam(X),w=WD[i],n=Math
    fit nearly as well as whatever the model would rather have heard at the same moment (g, 0 = exactly this) */
 const SKP=14,GA=10,GB=3.3;
 function plan(text){const y=[],ws=[];for(const w of text.split(/\s+/)){const s=y.length;for(const p of norm(w))y.push(...uni(p));ws.push([s,y.length])}return{y,ws}}
-function track(text,lit){const{y,ws}=plan(text),U=y.length,bd=new Uint8Array(U+1),wd=new Int16Array(U+1).fill(-1);bd[U]=1;ws.forEach(([s,e],k)=>{bd[s]=1;if(e>s)wd[e]=k});
- const h={y,ws,U,bd,wd,has:new Set(lit||[]),a:new Float64Array(U+1).fill(-1e9),g:new Float64Array(U+1),nd:Array(U+1).fill(null)};h.a[0]=0;skips(h);return h}
-function skips(h){h.ws.forEach(([s,e],k)=>{const v=h.a[s]-(h.has.has(k)?1:SKP);if(e>s&&v>h.a[e]){h.a[e]=v;h.g[e]=0;h.nd[e]=h.nd[s]}})}
-async function hear(h,E,T){const{y,U,bd,wd}=h,c=[0,0,...y],R=(U+1)*T,EE=new Float32Array(R*320),D=new Float32Array(R*320);
- for(let u=0;u<=U;u++){const d=await dctx(c[u],c[u+1]);EE.set(E,u*T*320);for(let t=0;t<T;t++)D.set(d,(u*T+t)*320)}
+/* Somebody may begin in the middle: with the words that are still missing, or a little before them. Each word he may begin with has two places of its own (the model then knows
+   nothing of the words before), and silence costs the same everywhere. SKL = beginning after words that were heard already, SKU = after words that were not */
+const SKL=1,SKU=13;
+function track(text,lit){const{y,ws}=plan(text),U=y.length,bd=new Uint8Array(U+1),wd=new Int16Array(U+1).fill(-1),has=new Set(lit||[]),c=[0,0,...y],P=[];bd[U]=1;ws.forEach(([s,e],k)=>{bd[s]=1;if(e>s)wd[e]=k});
+ for(let u=0;u<=U;u++)P.push({u,x:c[u],z:c[u+1],f:u?[u-1]:[],v:u?-1e9:0});
+ /* a long text: only near the places where words are missing */
+ let all=1;ws.forEach(([s,e],k)=>{if(s&&e>s&&(ws.length<17||k<4||[0,1,2,3].some(d=>k+d<ws.length&&!has.has(k+d)&&has.has(k+d-1)))){const n=P.length;P.push({u:s,x:0,z:0,f:[],v:-(all?SKL:SKU),b:1},{u:s+1,x:0,z:y[s],f:[n],v:-1e9});if(s+2<=U)P[s+2].f.push(n+1)}if(!has.has(k))all=0});
+ const n=P.length;return{y,ws,U,bd,wd,P,has,a:Float64Array.from(P,p=>p.v),g:new Float64Array(n),nd:Array(n).fill(null),at:ws.map(([s])=>P.map((p,i)=>i).filter(i=>i&&P[i].u===s&&!P[i].b))}}
+function skips(h){h.ws.forEach(([s,e],k)=>{if(e>s)for(const i of h.at[k]){const v=h.a[i]-(h.has.has(k)?1:SKP);if(v>h.a[e]){h.a[e]=v;h.g[e]=0;h.nd[e]=h.nd[i]}}})}
+async function hear(h,E,T){const{y,bd,wd,P}=h,n=P.length,R=n*T,EE=new Float32Array(R*320),D=new Float32Array(R*320);
+ for(let i=0;i<n;i++){const d=await dctx(P[i].x,P[i].z);EE.set(E,i*T*320);for(let t=0;t<T;t++)D.set(d,(i*T+t)*320)}
  const L=await joint(EE,D,R),mx=new Float64Array(R).fill(-1e9);for(let r=0;r<R;r++)for(let k=0;k<500;k++)if(L[r*500+k]>mx[r])mx[r]=L[r*500+k];
- for(let t=0;t<T;t++){const a=new Float64Array(U+1),g=new Float64Array(U+1),nd=Array(U+1);
-  for(let u=0;u<=U;u++){const r=u*T+t,q=r-T;a[u]=h.a[u]+L[r*500];g[u]=bd[u]?0:h.g[u]+L[r*500]-mx[r];nd[u]=h.nd[u];
-   if(u){const l=L[q*500+y[u-1]],s=h.a[u-1]+l;if(s>a[u]){a[u]=s;g[u]=(bd[u-1]?0:h.g[u-1])+l-mx[q];nd[u]=wd[u]>=0?{k:wd[u],g:g[u],p:h.nd[u-1]}:h.nd[u-1]}}}
+ for(let t=0;t<T;t++){const a=new Float64Array(n),g=new Float64Array(n),nd=Array(n);
+  for(let i=0;i<n;i++){const u=P[i].u,r=i*T+t;a[i]=h.a[i]+L[r*500];g[i]=bd[u]?0:h.g[i]+L[r*500]-mx[r];nd[i]=h.nd[i];
+   for(const f of P[i].f){const q=f*T+t,l=L[q*500+y[u-1]],s=h.a[f]+l;if(s>a[i]){a[i]=s;g[i]=(bd[u-1]?0:h.g[f])+l-mx[q];nd[i]=wd[u]>=0?{k:wd[u],g:g[i],p:h.nd[f]}:h.nd[f]}}}
   h.a=a;h.g=g;h.nd=nd;skips(h)}}
 /* the words on the best way so far: [word, fit] */
-function said(h){let b=0;for(let u=1;u<=h.U;u++)if(h.a[u]>h.a[b])b=u;const o=[];for(let n=h.nd[b];n;n=n.p)o.unshift([n.k,n.g]);return o}
+function said(h){let b=0;for(let u=1;u<h.a.length;u++)if(h.a[u]>h.a[b])b=u;const o=[];for(let n=h.nd[b];n;n=n.p)o.unshift([n.k,n.g]);return o}
 const good=(h,k,g)=>g>=-(GA+GB*(h.ws[k][1]-h.ws[k][0]));
 /* nearly this word: does not light up, but counts when the learner has stopped */
 const close=h=>said(h).filter(([k,g])=>g>=-(18+5*(h.ws[k][1]-h.ws[k][0]))).map(x=>x[0]);
