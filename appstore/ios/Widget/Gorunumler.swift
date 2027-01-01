@@ -415,7 +415,7 @@ struct PanoGorunumu: View {
                         Image(systemName: "arrow.triangle.2.circlepath").yazi(14 * o, .black).foregroundStyle(Color(0xeaa52c))
                         Text(n > 0 ? "\(n) tekrar" : "Tekrar kalmadı").yazi(16 * o, .black)
                     }
-                } else if let v = k?.lv {
+                } else if let v = k?.lv, k?.lig(t) != nil || k?.gorev(t) == nil {
                     Text("\(v.k) · \(v.d)/\(v.n) ders").yazi(16 * o, .black)
                 }
             }
