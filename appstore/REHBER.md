@@ -1,6 +1,6 @@
 # TiloTalk'u App Store'a çıkarma
 
-Uygulama aynı sayfadır; bu klasör onu gerçek bir iPhone uygulamasına çevirir. Eklenenler: App Store aboneliği (StoreKit 2), telefonun kendi bildirimleri, ana ekran ve kilit ekranı widget'ı, titreşim.
+Uygulama aynı sayfadır; bu klasör onu gerçek bir iPhone uygulamasına çevirir. Eklenenler: App Store aboneliği (StoreKit 2), telefonun kendi bildirimleri, ana ekran widget'ları (kelime, seri, sınav sayacı, Tilo panosu) ve kilit ekranında seri, titreşim.
 
 ## Sıra
 
