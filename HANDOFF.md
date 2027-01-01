@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`, Android kabuğu `playstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v202`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v203`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -68,6 +68,7 @@
 - Takıldığın cümleyi getir (`tc*`, `.tcr`, `.tcs`): Öğren > Cümleler’in başında; Cümleler kilitliyse Öğren’in açık sekmesinde. Sunucuda `/tilo-cumle`; izin ve günlük hak Tilo’ya sor ile ortaktır. Kaydedilenler `S.sn.tk` (en çok 50), tekrar aralığı `TCI` (1, 1, 3, 7, 16, 30 gün).
 
 ## Durum
+- v203 · Ücretsiz tanı testleri her sınav ve alan için ayrı döner. Paragraf bölünmez, çeviri yönleri dengelenir. tests/sinav.py ardışık 100 turu ve şık gerekçesi eşleştirmesini de sınar. Soru metinleri, tasarım ve yol değişmedi.
 - v202 · Kullanıcı isteği, kurallar: kelime kartında İngilizce tanım ve ayarı yok; “Türkçesi için karta dokun” ve “Türkçesini göster” yazıları yok, karta ilk dokunuş kelimenin ve cümlenin Türkçesini birlikte açar; okunuş soluk gri. Ders kartının resmi `img/kr2/<yer>.webp` (640×667, 7.712 dosya, `krBig`, `krBPre`): `kr1` sayfalarından netleştirme modeliyle (Real-ESRGAN animevideov3) büyütüldü; yeni kelime resmi eklenince `kr2` dosyası da üretilir, yoksa `kr1` görünür. Yazmalı boşlukta (`gapIn`) sağda köşeli mikrofon (`gapGo`, `gapHeard`): duyulan yazılır, doğruysa kendiliğinden gönderilir, değilse düzeltilir. Sesli okuma kendiliğinden (`qVo`, `qVa`): İngilizcesi görünen soru açılınca, öbürleri cevap verilince okunur, sonraki soru sesi bekler (sınav, seviye tespiti hariç). Lig ekranı (`flYuk`): kendi kartın hep ortada; geçilen her kişi için bir darbe (`sk-darbe.mp3`), hiç geçilmediyse `sk-fist.mp3`. Ders sonu masası el yazısıdır (Caveat, uygulamanın içinde: `img/caveat*.woff2`, OFL); sıradaki cümle dersinden 3 cümle yazar, kalanı ve sığmayanı “…” (kullanıcı kararı). Tarayıcıda 320×568 gece ve 390×844 gündüz denendi; gerçek telefonda denenmedi, mikrofon benzetilerek denendi, yeni sesler dinlenmedi. Claude sayfası güncellenmedi.
 - v201 · Her amacın ilk sahnesi (kelime, dinle, konuş, yaz) ücretsiz; öbür sahneler Pro. Tarayıcıda ücretsiz hesapla üç amaçta baştan sona denendi.
 - v200 · Sana özel sahneleri: iş (İş görüşmesi, Ofiste ilk gün, Toplantıda sunum), turizm (Otel resepsiyonu, Restoranda servis, Şehir turu), seyahat (Havaalanında, Müzenin yolu, Eczanede). 9 resim, 47 Tilo kaydı (`a/tn31.mp3`), 9 senaryo, 9 yazma görevi. Tarayıcıda 320 gündüz ve 430 gece, Pro ve ücretsiz denendi; kayıtlar yazıya çevrilip metinle karşılaştırıldı. Gerçek telefonda denenmedi; metinleri kullanıcı henüz görmedi.

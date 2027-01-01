@@ -10260,13 +10260,28 @@ function exPool(x,t){
 function exSampleBtn(x){
  return ['ydt','yds','yokdil'].includes(x.id)?`<button class="btn pri wide" data-act="exsample" data-v="${x.id}">Ücretsiz tanı testi · 10 soru</button>`:''
 }
+// Rotate within each skill, keeping all questions about a passage together.
+function exSampleIds(x,round){
+ const take=(pool,n)=>Array.from({length:n},(_,i)=>pool[(round*n+i)%pool.length]);
+ const passages=new Map();
+ for(const i of exPool(x,'parag')){
+  const p=SN.q[i].p;if(!passages.has(p))passages.set(p,[]);
+  passages.get(p).push(i)
+ }
+ const translations=[[],[]];
+ for(const i of exPool(x,'ceviri'))translations[Number(/[çğıöşüİÇĞÖŞÜ]/.test(SN.q[i].s))].push(i);
+ const pair=translations.map(pool=>take(pool,1)[0]);
+ return [...take(exPool(x,'kel'),2),...take(exPool(x,'dil'),2),...take(exPool(x,'tamam'),1),
+  ...(x.id==='yds'?[pair[round%2]]:pair),...take([...passages.values()],1)[0]]
+}
 async function exSample(id){
  const x=snX(id);if(!x||!exSampleBtn(x))return;
  const page=CUR;
  try{await loadSN()}catch(e){toast('Sorular yüklenemedi. Bağlantını kontrol et.');return}
  if(page!==CUR||running())return;
- const pick=(t,n)=>exPool(x,t).slice(0,n);
- const ids=[...pick('kel',2),...pick('dil',2),...pick('tamam',1),...pick('ceviri',id==='yds'?1:2),...pick('parag',id==='yds'?4:3)];
+ const rounds=S.sn.sampleRound??={},key=snK(x),round=rounds[key]||0;
+ const ids=exSampleIds(x,round);
+ rounds[key]=round+1;touch();save();
  const m={end:Date.now()+(id==='ydt'?15:22.5)*60000};SNR=[id,''];
  snRun(x,{md:'x',ty:'x',sample:1,m,t0:Date.now()},ids.map(k=>({...snQ(k),mk:1})));snTick(m)
 }
