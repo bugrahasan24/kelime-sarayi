@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`, Android kabuğu `playstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v214`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v215`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -22,6 +22,7 @@
 - Alt sekmeler: Ana sayfa, Alıştırmalar (yataya yakın çapraz dambıl; büyük ve küçük plaka tek parça, köşeleri yuvarlak), Öğren, Kitaplar, Tilo ile konuş, Lig.
 - Tilo’nun baloncuğu (`hiSpot`, `hiAll`): yalnız o anki verilerden hesaplanan bilgi; öğüt, atasözü, dil bilgisi hatırlatması yok. Açık sekme ve seviyeye göre değişir, sekme ya da seviye değişince o yerin sözünü söyler. Günlük İngilizce yüzdesi, “kaç kelimede bir geçer” ve açılmamış dersin kelime ya da cümle listesi söylenmez (kullanıcı kararı).
 - Bildirimler (`ntPlan`, `ntPick`): günde 3 kez, her seferinde başka bir kelime (önce “Tekrar edeceğim” listesi, sonra unutulmaya yakın olanlar; anlamıyla, soru olarak ya da boşluklu cümleyle), yanında en çok 2 hatırlatma. Ders sonu tekrarı dersin akşamı (dersten en az 2 saat sonra; Pro’daki tekrar bölümüne bağlı), ders pekiştirme 2 gün sonra ders hatırlatmasından ayrı saatte 10 soruluk test (`startPek`, `startLt`). Pazartesi haftalık özet. 4 gündür gelmeyene günde 1 kelime. Tilo’nun hatırlatma sözleri kalır (kullanıcı kararı): “Alevin sönmesin”, “Tilo seni özledi”, “Tilo seni bekliyor”. “Günün oyunu” ve “Konuşma ve dinleme” hatırlatmaları kalktı. Dokunuş `#hat/k|t|p/…` ile doğrudan yerine gider (`ntGo`). Kelime saatleri ayarlardan seçilir (`S.set.ntf.w`, 0 = önerilen; aralarında en az 30 dakika). Kelime bildiriminde “Hatırladım / Hatırlamadım” düğmeleri (Android ve App Store sürümü; iPhone web uygulaması düğme göstermez): cevap `ntc.json`da bekler, `ntDrain` işler; “Hatırlamadım” anlamı gösterir ve kelimeyi listeye koyar. Ayın ilk günü aylık özet; özet günlerinde pekiştirme bir gün kayar (`ntSum`).
+- Profil sırası (`rProfile`, kullanıcı kararı): profil resmi, hemen altında lig, seri ve level kartı (`pOver`), sonra dolabın tamamı (`pDolap`), Temalar (Gündüz, Gece, Otomatik), Manzaralar ve Çerçeveler (`pTema`; kilitli ve Pro olanlar da görünür), sonra seviyeler ve ilerleme. Alttaki Sana özel, Seviye tespit sınavı, Sınavlar ve Kendi sesin satırları kalktı; “Kendi sesin” sayfasının (`#sesim`) artık girişi yoktur, kayıtlar silinmedi. Tema ve manzara Ayarlar’da, çerçeve profil resmi penceresinde de durur.
 - Aylık gelişim (`pMonth`, Profil): bu ay / geçen ay; gün, kelime dersi, öğrenilen kelime, XP farkı, en çok zorlayan 5 kelime. Öğrenilen kelime ay başındaki sayıdan hesaplanır (`S.sn.mk`, `mnKeep`); ay başı bilinmiyorsa yerine XP yazar.
 - Ana sayfa: yalnız ders kartı, sabit ekran; görevler aşağıdan çekilen panelde. Ek kartlar (Günün cümlesi vb.) ve sahip ayarındaki bölümleri kaldırıldı.
 - Ders kartı (ana sayfa): bütün seviyeler için tek kart. Manzara ve Tilo sabit (`.hbg9`), kaydırınca yalnız yazılar, sekmeler, ders sayıları ve tuşlar kayar (`.hst9 > .pgv`). “Sade” görünümde zemin rengi seviyeden seviyeye parmakla geçer (`hbMix`).
@@ -71,6 +72,7 @@
 - Takıldığın cümleyi getir (`tc*`, `.tcr`, `.tcs`): Öğren > Cümleler’in başında; Cümleler kilitliyse Öğren’in açık sekmesinde. Sunucuda `/tilo-cumle`; izin ve günlük hak Tilo’ya sor ile ortaktır. Kaydedilenler `S.sn.tk` (en çok 50), tekrar aralığı `TCI` (1, 1, 3, 7, 16, 30 gün).
 
 ## Durum
+- v215 · Profil yeniden düzenlendi (kullanıcı isteği): lig, seri ve level kartı profil resminin hemen altında; dolabın tamamı, temalar, manzaralar ve çerçeveler profilde; alttaki dört satır kalktı. Denendi: 320×568 ve 430×900 gece, 360×740 ve 390×844 gündüz. Gerçek telefonda denenmedi.
 - v214 · Kelime kartının resmi kenardan kenara net (kullanıcı isteği): yanlardaki bulanık kopya ve soluk kenar kalktı, resim kartın enini doldurur, fazlası üstten ve alttan kesilir (`.tp0 .k0`). Testteki resimli şıklar, soru resmi ve kelime sayfası da `img/kr2` resmini gösterir (`.kh`); inemezse `kr1` kalır. 7.712 `kr2` dosyası tarandı: eksik ya da bozuk yok, resim dosyaları değişmedi. Tarayıcıda 320, 375, 402 ve 430 px, gündüz ve gece denendi; gerçek telefonda denenmedi. v213 açık duran pull request 25’e ayrıldı; o birleşirken `V` 214’ten büyük olmalı.
 - v212 · Ana ekrandaki ders kartının dört yandaki boşluğu 6 pikselden 3 piksele indi (kullanıcı kararı). Denendi: 320×568 ve 430×932 gece, 360×740 ve 390×844 gündüz. Gerçek telefonda denenmedi.
 - v211 · Ders içindeki kart büyüdü (kullanıcı kararı): sağda ve solda 6 px boşluk (0 olmaz), üstte ilerleme çubuğuna, altta tuşlara yakın; tuşlar 6 px aşağıda (`.ls.swl`). Kelime, cümle ve dil bilgisi kartlarında geçerli. Denendi: 320×568 ve 430×932 gece, 360×740 ve 390×844 gündüz. Gerçek telefonda denenmedi.
