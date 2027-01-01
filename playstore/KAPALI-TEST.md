@@ -124,6 +124,7 @@ Her sorun bir satırda tutulur: tarih, kim, telefon modeli, ne oldu, ne yapıld�
 - [ ] Satın alma, iptal, geri yükleme (test kartıyla)
 - [ ] Klavye yazı alanını örtmüyor
 - [ ] Uçak modunda ders açılıyor
+- [ ] Şikâyet gönderiliyor: Sahip ayarları'ndan kurallar yeniden yayımlanır, sonra ligde bir ad şikâyet edilip Şikâyetler'de göründüğüne bakılır
 
 ## 10. Üretim erişimi
 

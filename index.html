@@ -5374,7 +5374,7 @@ function kmPut(){const w=$('.lhead .lbw');if(!w)return;const o=$('.kmb',w);if(o)
    - one such word in a short answer, two in a sentence; every word has to be there */
 const TYC={im:"i'm",ive:"i've",dont:"don't",doesnt:"doesn't",didnt:"didn't",isnt:"isn't",arent:"aren't",wasnt:"wasn't",werent:"weren't",cant:"can't",couldnt:"couldn't",wont:"won't",wouldnt:"wouldn't",shouldnt:"shouldn't",mustnt:"mustn't",neednt:"needn't",havent:"haven't",hasnt:"hasn't",hadnt:"hadn't",youre:"you're",theyre:"they're",youve:"you've",weve:"we've",theyve:"they've",youll:"you'll",theyll:"they'll",itll:"it'll",thats:"that's",whats:"what's",wheres:"where's",whos:"who's",theres:"there's",heres:"here's",hes:"he's",shes:"she's",lets:"let's"};
 const tyRaw=s=>normS(String(s||'').replace(/İ/g,'I').replace(/ı/g,'i')).replace(/\bok\b/g,'okay').replace(/\b\d{1,2}\b/g,x=>NUMW[+x]||x);
-const tyVar=(s,f)=>{const r=tyRaw(s),x=f?r.split(' ').map(w=>Object.hasOwn(TYC,w)?TYC[w]:w).join(' '):r;return[...new Set([r,x,...fVar(x)])].map(v=>v.split(' ').filter(Boolean))};
+const tyVar=(s,f)=>{const r=tyRaw(s),x=f?r.split(' ').map(w=>Object.prototype.hasOwnProperty.call(TYC,w)?TYC[w]:w).join(' '):r;return[...new Set([r,x,...fVar(x)])].map(v=>v.split(' ').filter(Boolean))};
 const tyReal=w=>IDX.has(w)||lemma(w)>=0||w in LX||!!LC[w]||!!IRR[w],tyOne=w=>w.replace(/(.)\1/g,'$1');
 const TYS=/(ing|ed|es|s|er|est|en)$/,tySfx=w=>(TYS.exec(w)||[''])[0];
 /* is t only a slip of r? */
@@ -6689,7 +6689,7 @@ function placeStage(up,ok,n){G.sc.push([ok,n,up]);if(up&&G.stage<5){G.stage++;pl
 const opLv=l=>{for(let k=L6.indexOf(l);k>0;k--)if(!proLv(L6[k]))return L6[k];return'A1'};
 function placeDone(lv){unlockTo(lv);S.place={done:1,lv,d:DAY(),ask:lvAskOff()};S.ui.lg=S.ui.ll=opLv(lv);S.ui.lh='';S.ui.lts={};S.ui.lt='kelime';S.onb=1;G.plv=lv;G.phase='res';touch();qsMark();save();checkAch();confetti();sfx('end');rerender()}
 function rPlaceRes(){const lv=G.plv,k=L6.indexOf(lv),pl=proLv(lv),fr=L6.slice(0,k).filter(x=>!proLv(x)),st=opLv(lv);
- return `<div class="ls res9"><div class="res">${lvImg(lv,'big pop')}<h2>Önerilen başlangıç · ${lv} ${LVN[lv]}</h2><p class="muted">${G.sc.at(-1)?.[2]||k?L6[G.sc.at(-1)?.[2]?k:k-1]+' aşamasını geçtin. ':''}Bu test ders seçimine yardımcı olur. Konuşma, dinleme ve yazma yeterliğini belgelemez.</p><p class="muted">${G.k} sorudan ${G.ok} doğru</p>
+ return `<div class="ls res9"><div class="res">${lvImg(lv,'big pop')}<h2>Önerilen başlangıç · ${lv} ${LVN[lv]}</h2><p class="muted">${G.sc.slice(-1)[0]?.[2]||k?L6[G.sc.slice(-1)[0]?.[2]?k:k-1]+' aşamasını geçtin. ':''}Bu test ders seçimine yardımcı olur. Konuşma, dinleme ve yazma yeterliğini belgelemez.</p><p class="muted">${G.k} sorudan ${G.ok} doğru</p>
  <div class="kp">${G.sec.map(([a,n],j)=>`<div><b>${n?a+'/'+n:'–'}</b><span>${['Kelime','Dil bilgisi','Günlük kalıp'][j]}</span></div>`).join('')}</div>
  <div class="chips plch">${G.sc.map(([a,n,up],j)=>`<span class="chip" aria-pressed="${up}">${L6[j]} ${a}/${n}</span>`).join('')}</div>
  <p class="muted" style="font-size:calc(14.5px*var(--fz,1))">${k?`${lvSpan(fr)} seviye${fr.length>1?'lerinin':'sinin'} dersleri açıldı, dersler sırayla ilerler.${pl?'':` ${lv} ${LVN[lv]} derslerinden başlıyorsun.`}`:'A1 Başlangıç seviyesinden başlıyorsun. Her seviyeyi bitirdikçe bir sonraki açılır.'}</p>
@@ -10338,7 +10338,7 @@ async function exSample(id){
  const page=CUR;
  try{await loadSN()}catch(e){toast('Sorular yüklenemedi. Bağlantını kontrol et.');return}
  if(page!==CUR||running())return;
- const rounds=S.sn.sampleRound??={},key=snK(x),round=rounds[key]||0;
+ const rounds=S.sn.sampleRound=S.sn.sampleRound??{},key=snK(x),round=rounds[key]||0;
  const ids=exSampleIds(x,round);
  rounds[key]=round+1;touch();save();
  const m={end:Date.now()+(id==='ydt'?15:22.5)*60000};SNR=[id,''];
@@ -12417,7 +12417,7 @@ function rYo(){const h=yHd('Öğren');if(need('hazirlik'))return h+proPanel('haz
 function dnGo(k){if(need('hazirlik'))return proSheet('hazirlik');const x=hzN(k),sv=hzSv();if(!x)return;if(sv&&sv.k===k)return dnSh(x,sv);exBrief(k)}
 function dnSh(x,sv){SH=null;sheet(`${shX()}<div class="gf9">${mas('think')}<h2>Kaldığın yerden sürsün mü?</h2>${sv.a.some(y=>y[2]!=null&&exChanged(sv,y[0]))?'<p>Yenilenen sorulardaki seçimlerini yeniden yapman gerekecek. Diğer yanıtların korunur.</p>':''}<p class="muted">${sv.a.filter(y=>y[2]!=null&&!exChanged(sv,y[0])).length}/${hzM()[0]} cevaplandı · ${sv.l>0?Math.ceil(sv.l/6e4)+' dakika kaldı':'Süre bitti · Sonucu gör'}</p></div><div class="btns"><button class="btn pri wide" data-act="hzres">Kaldığın yerden sürdür</button><button class="btn soft wide" data-act="dnn" data-k="${x.k}">Baştan başla</button></div>`)}
 function rDnm(){const h=yHd('Denemelerim');if(!DN)return h+hyLd('dnm');const x=hzX(),lk=need('hazirlik'),d=hzD(),us=hzU().us,sv=hzSv(),rw=(at,i,b,t,r)=>`<button class="card hrw" ${at}><span><img src="img/hz-${i}.webp" alt="" draggable="false"><span class="grow"><b>${b}</b><small>${t}</small></span>${lk?proTag():`<span class="btn pri sm">${r}</span>`}</span></button>`;
- return h+`<div class="exLead"><small>${hyFn()} · SINAV PROVASI</small><h2>${hzM()[0]} soru · ${hzM()[1]} dakika</h2><p>${snPen(x)}. ${sv?'Yarım kalan denemeni sürdürebilirsin.':'Sessiz bir ortam seç. İlk turda takıldığın soruları işaretle.'}</p><button class="btn" data-act="dnb" data-k="${sv?.k||us.at(-1).ns.find(y=>!d[y.k])?.k||'b0'}">${sv?'Sürdür':'Kitapçığı incele'} →</button></div><h3 class="h2">Büyük denemeler</h3><div class="hdr">${us[us.length-1].ns.map(y=>rw(`data-act="dnb" data-k="${y.k}"`,'b',`${x.n} ${hzT(y,x).toLocaleLowerCase('tr-TR')}`,`${hzM()[0]} soru · ${hzM()[1]} dakika${d[y.k]>=1?' · bitti':''}`,sv&&sv.k===y.k?'Sürdür':d[y.k]>=1?'Yeniden':'Başla')).join('')}</div>
+ return h+`<div class="exLead"><small>${hyFn()} · SINAV PROVASI</small><h2>${hzM()[0]} soru · ${hzM()[1]} dakika</h2><p>${snPen(x)}. ${sv?'Yarım kalan denemeni sürdürebilirsin.':'Sessiz bir ortam seç. İlk turda takıldığın soruları işaretle.'}</p><button class="btn" data-act="dnb" data-k="${sv?.k||us.slice(-1)[0].ns.find(y=>!d[y.k])?.k||'b0'}">${sv?'Sürdür':'Kitapçığı incele'} →</button></div><h3 class="h2">Büyük denemeler</h3><div class="hdr">${us[us.length-1].ns.map(y=>rw(`data-act="dnb" data-k="${y.k}"`,'b',`${x.n} ${hzT(y,x).toLocaleLowerCase('tr-TR')}`,`${hzM()[0]} soru · ${hzM()[1]} dakika${d[y.k]>=1?' · bitti':''}`,sv&&sv.k===y.k?'Sürdür':d[y.k]>=1?'Yeniden':'Başla')).join('')}</div>
  <h3 class="h2">Kısa deneme</h3><div class="hdr">${rw('data-act="dnk"','k','Kısa deneme',`${snMn(x)} soru · ${x.m[1]} dakika · 4 kısa denemede tam sınav dağılımı`,'Başla')}</div><p class="muted snm">${snPen(x)}.</p>${snHs(x)||`<p class="muted snm">Çözdüğün denemelerin sonuçları burada birikir.</p>`}`}
 /* the exam itself: which one, which field, when, and with what goal */
 function rSnv(){const h='<div class="yth"><h1 class="h1">Sınavlarım</h1></div>';if(!DN)return h+hyLd('snv');const x=hzX(),k=hzK();

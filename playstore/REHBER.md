@@ -71,4 +71,4 @@ Not: Çok eski “Android System WebView” sürümünde (Android 11 benzetilmi�
 
 ## Boyut
 
-Paket telefona yaklaşık 380 MB iner. Play sınırı ana bölümde 200 MB olduğu için sesler, resimler ve konuşma tanıma `icerik` paketindedir (uygulamayla birlikte iner).
+Paket telefona yaklaşık 540 MB iner (1 Ocak 2027; 150 MB kadarı büyük kelime resimleri, `img/kr2`). Mobil veride Play uyarı gösterir. Toplam sınır 4 GB. Play sınırı ana bölümde 200 MB olduğu için sesler, resimler ve konuşma tanıma `icerik` paketindedir (uygulamayla birlikte iner).
