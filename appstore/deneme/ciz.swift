@@ -8,6 +8,12 @@ func resim(_ ad: String) -> Image {
     fatalError("görsel yok: \(ad)")
 }
 
+struct Bag<V: View>: View {
+    let ic: V
+    init(_ s: String, @ViewBuilder _ v: () -> V) { ic = v() }
+    var body: some View { ic }
+}
+
 struct AnlamDugmesi: View {
     let anahtar: String, o: CGFloat, r: Renkler
     var body: some View { AnlamYuzu(o: o, r: r) }

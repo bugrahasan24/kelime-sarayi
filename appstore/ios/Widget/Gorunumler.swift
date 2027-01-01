@@ -324,14 +324,14 @@ struct PanoGorunumu: View {
         let r = Renkler(gece)
         VStack(spacing: 10 * o) {
             HStack(spacing: 10 * o) {
-                bag("seri") { seri }
-                if let l = k?.lig(t) { bag("lig") { lig(l) } } else if let v = k?.lv { bag("home") { seviye(v) } }
+                Bag("seri") { seri }
+                if let l = k?.lig(t) { Bag("lig") { lig(l) } } else if let v = k?.lv { Bag("home") { seviye(v) } }
             }
             .frame(height: 78 * o)
             kelime(r).frame(maxHeight: .infinity)
             HStack(spacing: 10 * o) {
-                bag("oyunlar") { isler(r) }
-                if let e = k?.ex, e.on == 1, let x = k?.sinav(t) { bag("yol/" + e.id) { sinav(e.n, x) }.frame(width: 124 * o) }
+                Bag("oyunlar") { isler(r) }
+                if let e = k?.ex, e.on == 1, let x = k?.sinav(t) { Bag("yol/" + e.id) { sinav(e.n, x) }.frame(width: 124 * o) }
             }
             .frame(height: 112 * o)
             ders(r).frame(height: 46 * o)
@@ -340,8 +340,6 @@ struct PanoGorunumu: View {
         .padding(14 * o)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
-
-    private func bag<V: View>(_ s: String, @ViewBuilder _ v: () -> V) -> some View { Link(destination: WidgetKaydi.adres(s), label: v) }
 
     private func kutu<V: View>(_ z: Color, @ViewBuilder _ v: () -> V) -> some View {
         v().padding(.horizontal, 14 * o).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading).background(z, in: RoundedRectangle(cornerRadius: 18 * o, style: .continuous))
@@ -388,7 +386,7 @@ struct PanoGorunumu: View {
 
     @ViewBuilder private func kelime(_ r: Renkler) -> some View {
         if let w = k?.kelime(t) {
-            bag("hat/k/\(w.i)") {
+            Bag("hat/k/\(w.i)") {
                 kutu(r.kutu) {
                     VStack(alignment: .leading, spacing: 2 * o) {
                         HStack(alignment: .firstTextBaseline, spacing: 10 * o) {
@@ -450,7 +448,7 @@ struct PanoGorunumu: View {
             .lineLimit(1)
             Spacer(minLength: 0)
             if k?.ls != nil {
-                bag("hat/b") {
+                Bag("hat/b") {
                     HStack(spacing: 5 * o) { Image(systemName: "play.fill").yazi(11 * o); Text("Başla").yazi(14 * o, .black) }
                         .foregroundStyle(.white).padding(.horizontal, 15 * o).frame(height: 34 * o).background(Renkler.dugme, in: Capsule())
                 }

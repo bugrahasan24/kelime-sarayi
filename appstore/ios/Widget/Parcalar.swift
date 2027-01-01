@@ -6,6 +6,13 @@ import WidgetKit
 
 func resim(_ ad: String) -> Image { Image(ad) }
 
+/// Panonun parçaları: her biri uygulamada kendi sayfasını açar.
+struct Bag<V: View>: View {
+    let sayfa: String, ic: V
+    init(_ s: String, @ViewBuilder _ v: () -> V) { sayfa = s; ic = v() }
+    var body: some View { Link(destination: WidgetKaydi.adres(sayfa)) { ic } }
+}
+
 /// iOS 17 ve sonrasında kelimenin anlamını uygulamayı açmadan gösterir.
 @available(iOSApplicationExtension 17.0, iOS 17.0, *)
 struct AnlamAc: AppIntent {
