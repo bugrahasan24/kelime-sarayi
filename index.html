@@ -5258,13 +5258,8 @@ function fbIn(q){const ti=q.okt||(q.okt=OKT[rnd(OKT.length)]);
  return fbP(false,'Yanlış',fbL(w[0],w[1],'Doğrusu: ',me?'Yazdığın: '+me:''),'nextq',sb)}
 function afterQ(){const q=G&&G.q;if(!q||q.done)return;if(!q.sp){q.sp=1;qPre(G.mode==='lesson'?G.qs&&G.qs[G.qi+1]:G.nq);const on=()=>G&&G.q===q&&!q.done;if(q.lis){const f=()=>{if(on())ptlOn()?setTimeout(f,80):qSpeak(q)};setTimeout(f,150)}else if(q.kind==='listen')setTimeout(()=>{if(on())speakW(q.i)},150);else if((q.kind==='en2tr'||q.kind==='res')&&S.set.auto)speakW(q.i);else if(qVo(q)){const f=()=>{if(on())ptlOn()?setTimeout(f,80):qSpeak(q)};setTimeout(f,120)}}if(q.kind==='spell'||q.kind==='defsp'||q.kind==='fill'||q.kind==='yaz'||lisWr(q)){const s=$('#spell');if(s&&!matchMedia('(pointer:coarse)').matches)s.focus()}}
 const WK=['en2tr','tr2en','listen','lisw','lissp','sent','yaz','spell','ana','def','defsp','say','res'];
-/* every English word and sentence is read by itself: at once when it stands in the question (qVo), otherwise as soon as it is answered, for it would give the answer away (qVa; true: something is being read) */
-const qVx=q=>!S.set.auto||!hasAudio()||q.sx||q.bq||q.mk||q.lis||!G||['place','lvx','s'].includes(G.kind),qVb=q=>q.kind==='mc'&&!!q.say&&q.sayBtn!==0&&(!q.pv||!!q.au),qVo=q=>!qVx(q)&&qVb(q);
-function qVa(q){if(qVx(q)||qVb(q))return false;if(q.kind==='sent'||q.kind==='yaz'){const t=plain(W[q.i][8]);TTS||DEVOK||anFind(t)?speakLong(t):speakW(q.i);return true}
- if(q.i!=null){if(!['tr2en','spell','ana','def','defsp','lissp'].includes(q.kind))return false;speakW(q.i);return true}
- if(!q.say||!['mc','ord','fill'].includes(q.kind))return false;qSpeak(q);return true}
-/* f when the voice is over, but never later than the text can take, counted from when it is heard */
-function qVw(q,sp,f,ms){let hr=0,t0=Date.now();const mx=sp?1800+String(q.say||q.i!=null&&W[q.i][8]||'').length*85:0,nx=()=>{if(!G||G.q!==q)return;if(sp&&!hr&&SPON){hr=1;t0=Date.now()}const t=Date.now()-t0;if(sp&&t<mx&&(t<700||vcOn()))return gNext(nx,80);f()};gNext(nx,ms)}
+/* read by itself only when a whole English word or sentence is given and its Turkish is asked for. A gap, or Turkish with English choices, stays silent before and after the answer */
+const qVo=q=>S.set.auto&&hasAudio()&&!q.sx&&!q.bq&&!q.mk&&!q.lis&&!!G&&!['place','lvx','s'].includes(G.kind)&&q.kind==='mc'&&!!q.say&&q.sayBtn!==0&&/^Türkçe/.test(q.sub||'');
 function answer(ok,near){const q=G&&G.q;if(!q||q.done||q.mk)return;if(MIC&&MIC.i===GPI)micOff();q.done=true;q.ok=ok;q.near=!!near;if(!G.rd)G.k++;
  const wq=q.i!=null&&WK.includes(q.kind),pm=q.kind==='pair'?[...new Set(q.miss)]:[];
  if(ok){if(!G.rd)G.ok++;G.combo++;if(G.combo>S.st.cmb)S.st.cmb=G.combo;sfx('ok');buzz(8);if(q.kind==='listen'||q.lis)S.st.lis++;if(q.kind==='say')S.st.spk++;comboFx(true,G.combo)}
@@ -5273,7 +5268,7 @@ function answer(ok,near){const q=G&&G.q;if(!q||q.done||q.mk)return;if(MIC&&MIC.i
  ynAns(q,ok);
  if(G.kind==='s'){if(wq)gameResult(q.i,ok);else snMark(q)}else if(G.mode==='lesson'&&G.kind!=='y'){if(G.kind==='w'){if(wq)lesAns(q,ok);else if(q.pv)pvMark(q);else if(q.wi!=null)lesAns({i:q.wi},ok);else if(!ok)pm.forEach(i=>lesAns({i},false))}}else if(wq)gameResult(q.i,ok);
  if(ok&&G.g&&(G.g.ph||G.g.mix&&q.sayp!=null))dqInc('ph',1);
- PT=Date.now();save();rerender();const sp=qVa(q);if(flSon(ok)){ckLoadS('sonuc');/* the voice first, its sound only when nothing is read */if(!sp)setTimeout(()=>{if(G&&G.q===q)ckSnd('son')},ok?420:380)}else if(ok&&!near&&!q.sx)qVw(q,sp,nextQ,NEXT)}
+ PT=Date.now();save();rerender();if(flSon(ok)){ckLoadS('sonuc');setTimeout(()=>{if(G&&G.q===q)ckSnd('son')},ok?420:380)}else if(ok&&!near&&!q.sx)gNext(()=>{if(G&&G.q===q)nextQ()},NEXT)}
 function answerMC(j){const q=G&&G.q;if(!q||q.done)return;if(q.mk)return q.o&&j<q.o.length?snPk(j):undefined;if(q.kind==='mc'){if(j>=q.o.length)return;q.pick=j;answer(j===q.a);return}if(!q.opts)return;q.pick=q.opts[j];answer(q.pick===q.i)}
 const clean=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[^a-z]/g,'');
 function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
