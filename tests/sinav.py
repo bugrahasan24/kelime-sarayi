@@ -52,6 +52,14 @@ with sync_playwright() as pw:
       (!q.p||ids.filter(j=>SN.q[j].p===q.p).length===SN.q.filter(y=>y.p===q.p).length)
     }))&&hzX().t.every(t=>a.filter(q=>q.t===t).length===hzRaw(hzN('b0')).filter(y=>y[1].t===t).length)
    })"""),k
+   assert run("""Array.from({length:100},(_,n)=>{
+    const ids=exSampleIds(hzX(),n),prev=exSampleIds(hzX(),n+1),qs=ids.map(i=>SN.q[i]);
+    const ps=qs.filter(q=>q.p),tr=qs.filter(q=>q.t==='ceviri');
+    return ids.length===10&&new Set(ids).size===10&&!ids.some(i=>prev.includes(i))&&
+     ps.every(q=>q.p===ps[0].p)&&ps.length===SN.q.filter(q=>q.p===ps[0].p).length&&
+     (!hzX().fl||qs.every(q=>!['kel','parag'].includes(q.t)||q.e===hzK()))&&
+     new Set(tr.map(q=>/[çğıöşüİÇĞÖŞÜ]/.test(q.s))).size===tr.length
+   }).every(Boolean)"""),k
    run("go('sinavlar');true")
    run("exSample(hzX().id)")
    assert run("G.sample===1&&G.qs.length===10"),k
@@ -60,6 +68,7 @@ with sync_playwright() as pw:
    for j in range(5):
     run(f"hzBig(hzN('b{j}'),null,true);true")
     assert run('G.qs.length===80&&G.qs.every(q=>{const [k,i]=q.qx.split(":");return q.o[q.a]===DN.d[k][i].o[0]&&(!q.ps||SN.p[q.ps])})')
+    assert run('G.qs.every(q=>q.t==="bozan"?q.o.join()==="I,II,III,IV,V":q.o.every((v,i)=>i===q.a||snXr(q,i)===q.x[q.pm[i]-1]&&snXr(q,i).trim()))')
     assert run('document.documentElement.scrollWidth')<=w
     assert run('Math.round((G.m.end-Date.now())/60000)')==(120 if x=='ydt' else 180)
     if j==0:
