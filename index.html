@@ -8807,7 +8807,7 @@ const arMs=o=>{const s=Math.max(0,Math.round(((o.t1||Date.now())-(o.t0||Date.now
 const arWt=o=>o.st==='w'||o.rc===3||o.st==='t'&&!!o.vw&&!ARV,arSt=o=>!o||arWt(o)?'':o.st==='t'?'Tilo konuşuyor':o.st==='ask'?'Biraz daha konuşalım mı?':o.st!=='me'?'':o.rc===2?'Göndermek için dokun':o.rc===1?MIC&&MIC.ld!=null?`Hazırlanıyor… %${MIC.ld}`:'Mikrofon açılıyor…':o.mn?'Mikrofona izin ver, sonra yeniden dokun':o.nh?'Seni duyamadım. Yeniden dokun':'Konuşmak için dokun';
 /* only what has changed is drawn again: Tilo goes on moving */
 function arPaint(){const o=ARA,e=$('.arV.on');if(!o||!e)return;e.className=`arV on s-${o.st}${o.rc?' r'+o.rc:''}${arWt(o)?' wt':''}`;$('#micst').textContent=arSt(o);
- const p=$('.arp',e),v=o.bv=Math.max(o.bv|0,o.st==='ask'||o.bye?100:Math.round(Math.min(1,o.n/o.nx)*100));p.firstChild.style.width=v+'%';p.setAttribute('aria-valuenow',v);
+ const p=$('.arp',e),v=o.bv=msOn(o)?Math.round(100*o.md.filter(Boolean).length/o.ms.s.length):Math.max(o.bv|0,o.st==='ask'||o.bye?100:Math.round(Math.min(1,o.n/o.nx)*100));p.firstChild.style.width=v+'%';p.setAttribute('aria-valuenow',v);
  sbPaint(o);msPaint(o);$('#arcf').hidden=!o.cf;$('.arc',e).hidden=o.st==='ask';$('.ard>.arx',e).hidden=o.st!=='ask';const m=$('.ar2',e);m.setAttribute('aria-label',arWt(o)?'Gönderiliyor':o.rc?'Gönder':'Konuş');m.disabled=o.st==='w'||o.rc===3}
 /* when he began to say the line, and the line: for the mouth (08f_ara2.js) */
 let ARF0=0,ARF1='';
@@ -8848,11 +8848,13 @@ const arCap=t=>{t=t.trim().replace(/\s+/g,' ').replace(/\bi\b(?=$|[ ',.!?’])/g
 /* ----- what the learner said ----- */
 /* dil: the server has heard another language than English. That brings no XP, and he asks for English */
 function arSay(t,voice,dil){const o=ARA;clearTimeout(ARSI);t=t.slice(0,o.ai===2?400:240);const gd=arGd(t),tw=gd?'':dil?'t':arTurk(arToks(t)),tk=o.ai&&tw!=='t'?'':tw;t=arMask(t);let x=arCap(t);const z=x.split(/[.!?] /).pop();if(voice&&!/[.!?]$/.test(x))x+=/^(what|where|when|why|who|how|which|do|does|did|are|is|can|could|would|will)\b/i.test(z)&&!/^(would|will) (like|be)/i.test(z)?'?':'.';
- const me=[0,x,0,'','','',0,''];o.l.push(me);ARH=x;o.n++;if(o.n===1&&need('ara')){S.ck.au=(S.ck.au|0)+1;touch();save()}o.si=0;if(!gd&&!tk){o.ws+=x.split(' ').length;const j=arToks(t).join(' ');if(!ARG.some(([r,a])=>a!=='b'&&j.split(' ').length<9&&r.test(j))){me[2]=arGive(o,t);if(!me[2]){}else if((me[3]=arCor(x)||''))me[6]=3;else if(me[2]<2&&!o.x&&!o.ms&&o.q&&/^(yes|no|yeah|nope|ok|okay)\b/i.test(x)===/^(yes|no)\b/i.test(o.q[1]))me[5]=arP(o.q[1])[0]}}
+ const me=[0,x,0,'','','',0,''];o.l.push(me);ARH=x;o.n++;if(o.n===1&&need('ara')){S.ck.au=(S.ck.au|0)+1;touch();save()}o.si=0;if(!gd&&!tk){o.ws+=x.split(' ').length;const j=arToks(t).join(' ');if(!ARG.some(([r,a])=>a!=='b'&&j.split(' ').length<9&&r.test(j))){me[2]=msOn(o)&&!msFit(o,t)?0:arGive(o,t);if(!me[2]){}else if((me[3]=arCor(x)||''))me[6]=3;else if(me[2]<2&&!o.x&&!o.ms&&o.q&&/^(yes|no|yeah|nope|ok|okay)\b/i.test(x)===/^(yes|no)\b/i.test(o.q[1]))me[5]=arP(o.q[1])[0]}}
  o.st='w';o.rc=0;o.nh=0;o.sb=0;o.fl='';arPaint();const at=Date.now(),go=r=>setTimeout(()=>{if(ARA!==o||o.st!=='w')return;if(r.bye)o.bye=1;o.ask=r.ask?1:0;o.fl=r.fl||'';arTilo(r.en,r.tr)},Math.max(0,(RM?100:o.ai===2?250:900)-(Date.now()-at)));
  /* what he does not talk about, and Turkish: the same answer with and without Claude */
  if(gd){o.rdy=null;const r=arGuard(o,gd);if(msOn(o)&&!r.ask){const g=ARGT[gd][0];return go({...arB(g,gd==='x'||gd==='y'?ARGX[0]:msQ(o)[1]),fl:r.fl})}return go(r)}if(tk){o.n--;o.rdy=null;if(tk==='t')return go({...arB(ARTT[(o.tt=(o.tt|0)+1)%2?0:1],o.ai?'|':o.q[0]),fl:'ciddi'});return go(arB(ARTG,o.ai?'|':o.q[0]))}
- const mr=msOn(o)?msSay(o,t):null;
+ const step=o.mi,mr=msOn(o)?msSay(o,t):null;
+ // A prefetched reply may assume success. Keep the spoken prompt and checklist in sync.
+ if(mr&&step===o.mi){o.rdy=null;return go(mr)}
  if(o.ai)return void arAsk(o).then(r=>{o.fa=0;if(msOn(o)&&r.ask)r.ask=0;go(r)}).catch(e=>{if(ARA!==o)return;if(mr){o.fa=(o.fa|0)+1;if(!tnFree()||o.fa>2)o.ai=0;return go(mr)}go(arLost(o,t,e))});
  go(mr||arNext(o,t))}
 /* no answer came. Once he says that the line was bad, and the learner says it again; after that he goes on by himself for this turn. He stops asking the server only when that is of no use */
@@ -9011,12 +9013,12 @@ function arStop(){if(VX.st)vxOff();clearTimeout(ART0);clearTimeout(ARSI);arRing(
 function arBye(){arStop();ptlBg('');if(ARA&&ARA.n){arCnt();arKeep(ARA)}ARA=null;ARH=''}
 function arCnt(){if(!ARA.ct){ARA.ct=1;S.sn.ard=[DAY()];touch();save()}}
 function arEnd(){const o=ARA;if(!o||o.st==='end')return;arStop();ptlBg('');if(o.st==='call'||!o.n){arBeep('end');ARA=null;return go('ara')}arBeep('end');o.st='end';o.t1=Date.now();ARH='';arCnt();arKeep(o);if(o.ms&&o.ms.id&&msAll(o))(S.sn.gv=S.sn.gv||{})[o.ms.id]=1;
- if(o.n>2){S.sn.ar=S.sn.ar||{};if(o.k)S.sn.ar[o.k]=1;dqInc('spk',1)}activity();touch();save();checkAch();setTimeout(()=>sfx('win'),350);refreshView();scGo(0)}
+ if(o.n>2&&(!o.ms||o.md.some(Boolean))){S.sn.ar=S.sn.ar||{};if(o.k)S.sn.ar[o.k]=1;dqInc('spk',1)}activity();touch();save();checkAch();setTimeout(()=>sfx('win'),350);refreshView();scGo(0)}
 /* the tasks of the talk */
-const msRes=o=>o.ms?`<div class="card msr"><b>${esc(o.ms.t)}</b>${o.ms.s.map((x,k)=>`<p class="${o.md[k]?'dn':''}"><i>${o.md[k]?ic('check'):''}</i>${x[0]}</p>`).join('')}</div>`:'';
+const msRes=o=>o.ms?`<div class="card msr"><b>${esc(o.ms.t)} · ${o.md.filter(Boolean).length}/${o.ms.s.length}</b>${o.ms.s.map((x,k)=>`<p class="${o.md[k]?'dn':''}"><i>${o.md[k]?ic('check'):''}</i>${x[0]}</p>`).join('')}</div>`:'';
 /* the whole talk: what Tilo said, what the learner said and how it would have been more natural */
 function arRes(o){const l=o.l,n=l.filter(x=>!x[0]&&x[3]).length;
- return `<div class="res arres">${masA(o.n>4?'cheer':'heart','pop')}<h2>${o.ms&&msAll(o)?'Görev tamam!':o.n>4?'Harika bir sohbetti!':'Güzel bir başlangıç!'}</h2>
+ return `<div class="res arres">${masA(o.n>4?'cheer':'heart','pop')}<h2>${o.ms?(msAll(o)?'Görev tamam!':'Konuşma özeti'):o.n>4?'Harika bir sohbetti!':'Güzel bir başlangıç!'}</h2>
  <div class="kp"><div><b>${arMs(o)}</b><span>konuşma</span></div><div><b>${o.ws}</b><span>kelime söyledin</span></div><div><b style="color:var(--am)">${o.xp?'+'+o.xp:'0'}</b><span>XP</span></div></div>${msRes(o)}${dzCard(o.t0)}
  <h3 class="h2 arh2">Konuşmanız${n?`<small>${n} cümle için önerim var</small>`:''}</h3>${arTalk(l)}
  <div class="btns arb9"><button class="btn pri wide" data-act="ara9">${ic('check')}Tamam</button></div></div>`}
@@ -9167,28 +9169,102 @@ const MSQ=/(^|\b(?:and|so|but|okay|yes|well|please|tilo) )(what|where|when|why|w
 /* a question put to Tilo, and tasks that are solved with one */
 const MSQ1=/^(?:and |so |but |okay |hey |tilo )*(?:(?:what|where|when|why|who|how|which)\b|(?:do|does|did|are|is|can|could|would|will|have|has) (?:you|we|i|it|there|they|he|she|this|that|the|your|tilo)\b)/,msAq=s=>!!s[4]||s[2].some(x=>x.includes('?|'));
 /* was that an answer to the open task? */
-function msFit(o,t){const w=arToks(t),j=w.join(' '),x=msQ(o)[4];if(!w.length||ARG.some(([r,a])=>a!=='b'&&w.length<9&&r.test(j)))return false;if(/^no\b/.test(j)&&msQ(o)[2].some(y=>/^No\b/.test(y)))return true;if(!msAq(msQ(o))&&MSQ1.test(j))return false;if(x==='?')return MSQ.test(j)&&w.length>1;if(x)return new RegExp(x).test(j)&&w.length>1;return w.length>1?!XPF.test(j):!XPF.test(j)&&!/^(good|fine|nice|great|bad|well)$/.test(j)&&arKnow(w[0])}
+/* Local, explainable checks for each scene. One rule per step, keyed by stable scene id.
+   Match whole words (including contractions), not fragments such as "tea" in "teacher". */
+const taskHas=(j,re)=>new RegExp("(?:^| )(?:"+re.source+")(?= |$)").test(j);
+const TASK_DRINK=/coffee|espresso|latte|cappuccino|americano|tea|water|milk|juice|lemonade|coke|cola|soda|smoothie|drink|chocolate|mocha|beer|wine|milkshake/;
+const TASK_FOOD=/food|sandwich(?:es)?|toast|pizza|cake|bread|cookie|salad|soup|burger|hamburger|cheese|muffin|croissant|pasta|chicken|rice|fries|fish|eggs?|steak|wrap|dessert|pie|bagel|snack|biscuit|donut|pancakes?|waffles?|brownie|ice cream|kebab/;
+const TASK_PRICE=/how much|what (?:is|are) the price|what's the price|what do i owe|how expensive|what does .+ cost|how can i pay/;
+const TASK_DAY=/monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|today|next week|weekend/;
+const TASK_TIME=/\d+(?:am|pm)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|noon|midnight|morning|afternoon|evening|night/;
+const TASK_NAME=/(?:my name(?: is|'s)|call me|this is|i am|i'm) (?!a |an |the |a$|an$|from |in |working|going|very |fine|happy|sorry|good|well|here|at |looking|ready|hungry|tired|teacher|doctor|student|engineer|nurse|designer|developer)[a-zçğıöşü'-]+/;
+const TASK_JOB=/work (?:as|in|at|for) .+|working as .+|my job is .+|i(?:'m| am) an? (?:\w+ ){0,2}(?:\w+er|[a-z]+ist|[a-z]+ian|[a-z]+or)|teacher|doctor|nurse|student|engineer|designer|manager|driver|lawyer|cook|chef|pilot|accountant|programmer|developer|architect|farmer|dentist|artist|musician|salesperson|waiter|scientist|cashier|police officer|unemployed|retired|i (?:teach|code|study|sell|design|write|build|drive|run a) .+/;
+const msQuestion=re=>j=>MSQ.test(j)&&taskHas(j,re);
+const msBoth=(a,b)=>j=>taskHas(j,a)&&taskHas(j,b);
+const msPlan=/i(?:'ll| will| want to| would like to|'d like to| am going to|'m going to| plan to| hope to| intend to| aim to) .+/;
+const msLike=/i (?:really )?(?:love|like|enjoy|prefer|play|watch|read) .+|my (?:favou?rite|hobby) .+/;
+const msPast=/i (?:was|had|saw|met|read|spent|took|flew|went|did|got|ate|lost|found|fell|won|forgot|bought|ran|made|broke|heard|felt|woke|[a-z]+ed)/;
+const msRules={
+ is1:[msBoth(TASK_NAME,TASK_JOB),j=>taskHas(j,TASK_TIME)&&taskHas(j,/start|finish|until|to|from|work|shift|till|between/),msQuestion(/work|do|job|teach|office|company|hours|career|team|colleagues|working/)],
+ is2:[/appointment|meeting|manager|calling about .+|speak to .+|book a .+/,msBoth(TASK_DAY,TASK_TIME),msQuestion(/where|address|location|find you|get there/)],
+ is3:[/i(?:'m| am| work| studied| have| graduated) .+|my name .+/,/good at .+|strength|i can .+|experience|skilled|i(?:'m| am) .+|i work well .+/,/solved|resolved|helped|managed|handled|i .+ by .+|i found a solution/,msQuestion(/company|team|role|job|work|offer|interview|position|salary|day|start|hear|next|training/)],
+ tu1:[/welcome|how (?:can|may) i help|can i help|help you/,j=>taskHas(j,TASK_DRINK)||taskHas(j,TASK_FOOD)||taskHas(j,/recommend .+|try our .+/),/costs? .+|liras?|euros?|dollars?|pounds?|it(?:'s| is) \d+/],
+ tu2:[/your name|reservation|who .+ booking|name please/,msBoth(/room|number|\d+/,/floor|upstairs|ground/),/breakfast|buffet|dining room/],
+ tu3:[/sorry|apologize|apologise|what happened|what went wrong/,/i can .+|we (?:could|can|will) .+|i(?:'ll| will) .+|replace|refund|change rooms/,/minutes?|hours?|seconds?|by .+|right away|soon/,/offer|free|discount|thank you|take care|call us|enjoy|apologies|hope .+/],
+ se1:[TASK_DRINK,j=>taskHas(j,TASK_FOOD)||/^(no thanks|no thank you|nothing else|i'm full|no i'm full)$/.test(j),msQuestion(/how much|price|cost|pay|bill|check|owe|expensive/)],
+ se2:[/looking for .+|get to .+|go to .+|where is .+|where's .+|visit .+|station|museum|airport|hotel|hospital|bank|park|centre|center|library/,msQuestion(/far|long|minutes|near|close|walk|distance/),msPlan],
+ se3:[/bag|suitcase|luggage|baggage|lost|missing|never arrived|didn't arrive/,j=>taskHas(j,/it is|it's|bag|suitcase|luggage|case|mine|it has|my|with/)&&taskHas(j,/big|small|large|blue|red|green|brown|black|grey|gray|yellow|white|pink|purple|wheels|leather|medium|dark|tag|looks like .+/),/inside|contains|clothes|passport|laptop|shoes|books|documents|in (?:it|my bag)|there (?:is|are) .+/,msQuestion(/when|how long|arrive|find|deliver|get it/)],
+ ya1:[TASK_NAME,/live (?:with|alone|by myself|on my own)|my (?:wife|husband|family|sister|brother|parents|friend|partner)|just me/,msQuestion(/supermarket|market|shop|store|grocer/)],
+ ya2:[/pain|hurts?|ache|headache|toothache|stomachache|cough|fever|sore|sick|cold|ill|dizzy|unwell|symptoms|i have .+/,/since .+|started .+|hours?|days?|weeks?|months?|yesterday/,/appointment|can i (?:come|see|book)|free .+|at .+|tomorrow|today/],
+ ya3:[/flat|house|apartment|bedroom|studio|home|place to live/,/i(?:'m| am| teach| work| live| study| have) .+|my name .+/,msQuestion(/rent|bills?|utilities|included/),/take it|i(?:'ll| will| would like| want| need| think| like| don't) .+|not for me|interested/],
+ ok1:[msBoth(TASK_NAME,/class|grade|year|school/),/maths?|science|english|history|art|music|geography|biology|physics|chemistry|pe|subject|lesson|literature|computer studies/,msQuestion(/break|recess|lunch|play|after class/)],
+ ok2:[/let's .+|we (?:can|could|should) .+|how about .+|project|topic|study .+/,msBoth(/i can|i'll|i will|my part|i do/,/you|your part|you'll/),/meet|after school|tomorrow|at .+|on .+/],
+ ok3:[/topic|presentation|talk about .+|discuss .+|speak about .+/,/important|need|because .+|helps?|matters?|essential|affects?/,/example|instance|such as .+|can .+|need .+|like .+/,/conclusion|in short|to sum up|thank you|we (?:must|should|need)|finally|in summary/],
+ si1:[/live .+|home|i(?:'m| am) from .+|my (?:town|city|village)/,/i .+|my day .+|every day .+/,msLike],
+ si2:[msPast,msPast,/than .+|more .+|less .+|both .+|as .+ as .+|compared|whereas|but .+/],
+ si3:[/i (?:think|believe|feel|prefer|agree|disagree) .+|opinion|my view/,/because .+|reason|since .+|it (?:helps|makes|saves|is|can) .+/,/others|some people|however|but .+|other hand|disagree|opponents/,/should|must|conclusion|overall|finally|to sum up|i (?:still )?(?:think|believe) .+/],
+ so1:[TASK_NAME,msLike,/would you like .+|let's .+|shall we .+|want to .+|come with .+|can we .+/],
+ so2:[/let's .+|how about .+|we (?:can|could|should) .+|would you like .+|shall we .+/,msBoth(TASK_TIME,/at .+|near .+|outside .+|in .+|park|station|cafe/),/bring|take|pack|carry/],
+ so3:[/i was .+|last .+|ago|yesterday|in \d+/,msPast,/felt .+|i was .+|scared|excited|afraid|happy|sad|nervous|relieved/,/learned|learnt|taught|now i .+|realized|realised/],
+ di1:[j=>taskHas(j,msLike)||taskHas(j,/series|show|film|movie|it(?:'s| is) .+/),/about .+|follows .+|story of .+|character/,/because .+|i (?:love|like|enjoy) .+|it(?:'s| is) .+/],
+ di2:[/action|comedy|horror|thriller|romance|romantic|adventure|drama|sci fi|science fiction|cartoon|animated|documentary|funny/,/tickets?|seats?|one|two|three|four|\d+/,msQuestion(/time|when|start|long|price|cost|tickets?|seats?|movie|film|screen|much|end/)],
+ di3:[/movie|film|drama|comedy|about .+|i (?:saw|watched) .+/,/acting|best|liked|loved|great|amazing|excellent|brilliant|strong|music/,/weak|bad|but .+|ending|boring|slow|rushed|didn't|disliked|too .+/,/recommend|fans|anyone|people|should watch|for .+/],
+ oy1:[msLike,/good|bad|well|beginner|expert|new|level|rank|years?|great|average|pro|learning/,/help|team|support|i(?:'ll| will| can) .+|defend|attack/],
+ oy2:[/problem|screen|work|working|error|broken|can't|won't|crashes|slow|issue|connect|freezes/,/started|yesterday|ago|since .+|today|last .+/,/works?|working|fixed|solved|still .+|better|again|nothing changed/],
+ oy3:[/app|idea|build .+|create .+/,/for .+|users|people|children|students|anyone/,/different|unlike|special|unique|uses .+|instead|it (?:can|helps|lets|has) .+/,/need|want|looking for .+|would like .+|help/],
+ ge1:[/woke|wake|breakfast|morning|shower|got up|get up|went|had .+|made .+/,/i .+|evening|dinner|night/,msQuestion(/day|how are you|what did you|how about you/)],
+ ge2:[/habit|want to .+|start .+|would like .+|i'd like .+|plan to .+/,/because .+|want to .+|helps?|reason|need .+|it(?:'s| is) .+/,msPlan],
+ ge3:[/goal|dream|want to .+|plan to .+|i'd like .+|hope to .+/,/time|money|shy|difficult|afraid|nervous|busy|fear|can't|problem|hard|lack|stops|don't .+/,msPlan,/i(?:'ll| will| can)|will .+|would .+|life .+/]
+};
+const msMissing=o=>o.intro===1?'What is your job?|Ne iş yapıyorsun?':'What is your name?|Adın ne?';
+function msCheck(o,t){
+ const w=arToks(t),j=w.join(' '),s=msQ(o),id=o.ms.id;
+ if(!j||w.length<9&&ARG.some(([r])=>r.test(j)))return {ok:false};
+ if(!id)return {ok:s[4]==='?'?MSQ.test(j)&&w.length>1:w.length>1&&!MSQ1.test(j)&&!XPF.test(j)};
+ if(id==='is1'&&!o.mi){
+  const job=taskHas(j,TASK_JOB),name=taskHas(j,TASK_NAME)&&!(job&&/^(i'm|i am) [^ ]+$/.test(j));
+  const bits=(o.intro||0)|(name?1:0)|(job?2:0);
+  return {ok:bits===3,bits,ask:msMissing({intro:bits})};
+ }
+ const rule=msRules[id]?.[o.mi];
+ return {ok:!!rule&&(typeof rule==='function'?rule(j):taskHas(j,rule))};
+}
+function msFit(o,t){return msCheck(o,t).ok}
+function msSkip(){
+ const o=ARA;if(!msOn(o)||o.st!=='me'||o.rc||o.cf)return;
+ o.mi++;o.mt=o.intro=o.hp=0;o.nx=o.n+o.ms.s.length-o.mi;
+ if(msOn(o)){o.q=[msQ(o)[1],'',[],''];const r=arB(ARMX.g,o.q[0]);arTilo(r.en,r.tr)}
+ else arEnd()
+}
 /* the learner has spoken: the task is ticked, and what Tilo says to it without the server */
 function msSay(o,t){const w=arToks(t),j=w.join(' '),s=msQ(o),n=o.ms.s.length,left=()=>{o.nx=o.n+n-o.mi;o.q=o.mi<n?[msQ(o)[1],'',[],'']:o.q},nxt=r=>{o.mi++;o.mt=0;left();if(o.mi<n)return arB(r,msQ(o)[1]);o.k='';o.lead=1;o.x='';return{...arB(r,arFQ()),ask:1}};
- if(msFit(o,t)){o.md[o.mi]=1;return nxt(s[3])}
- const again=(r,h,k)=>{if(k)o.n--;left();if(h)o.hq=1;return arB(r,msQ(o)[1])};
+ const check=msCheck(o,t);
+ if(check.ok){o.intro=0;o.md[o.mi]=1;return nxt(s[3])}
+ if(check.bits&&check.bits!==o.intro){
+  o.intro=check.bits;o.mt++;left();o.q[0]=check.ask;
+  return arB('Thank you!|Teşekkürler!',check.ask)
+ }
+ const again=(r,h,k)=>{if(k)o.n--;left();if(o.intro)o.q[0]=msMissing(o);if(h)o.hq=1;return arB(r,o.q[0])};
  if(w.length<9)for(const[r,a]of ARG)if(r.test(j)){if(a==='b')return{...arFar(o),bye:1};if(a==='r')return again('Of course.|Tabii.',0,1);if(a==='s'){SLO=2;return again('Okay, slowly.|Tamam, yavaşça.',0,1)}if(a==='m'){o.tr=2;return again('No problem. I will show you the Turkish.|Sorun değil. Türkçesini gösteriyorum.',0,1)}return again(ARMX.h,1,1)}
  /* a question in between is answered, then it goes on where they were */
  if(MSQ1.test(j)&&w.length>2&&!msAq(s)){for(const[r,a]of ARQ)if(r.test(j))return again(a,0,1);return again(ARMX.u,0,1)}
- if(++o.mt>1)return nxt(ARMX.g);return again(s[4]?ARMX.a:ARMX.m,1,0)}
+ o.mt++;
+ return again(s[4]?ARMX.a:ARMX.m,1,0)}
 /* the talk as the server gets it */
 function arGec(o){const l=o.l.map(x=>[x[0],x[1]]);if(!o.ms)return l.slice(-20);const q=k=>'“'+arP(o.ms.s[k][1])[0]+'”',n=o.ms.s.length,c=o.mi;
+ if(c<n&&l.length&&!l[l.length-1][0])return [[0,'Let’s do a role play. '+o.ms.r],[0,'Acknowledge the answer briefly. Now ask exactly this question: '+q(c)],...l.slice(-18)];
  return[[0,'Let’s do a role play. '+o.ms.r],[0,(c>=n?'We have finished it, so just go on talking with me.':'React to my last words in one short sentence. '+(c+1<n?`Then ask me: ${q(c+1)} `:'')+`If I gave no real answer to ${q(c)}, help me and ask it again.`)],...l.slice(-18)]}
 /* ----- what one could begin with ----- */
 const ARST=[[/\bwhy\b/,['Because …|Çünkü …','I think it is because …|Bence bunun nedeni …']],[/\bhow (?:was|were|did (?:it|you feel))\b/,['It was …|… idi','I felt …|… hissettim']],[/\bhow often\b/,['I do it every …|Bunu her … yaparım','Usually, I …|Genelde …']],[/\bhow long\b/,['For about …|Yaklaşık … boyunca','Since …|…’dan beri']],[/\bhow (?:many|much)\b/,['I have …|…’im var','About …|Yaklaşık …']],
  [/\bhow are you|how(?:’s|'s| is) (?:it|your day)\b/,['I’m … today.|Bugün …’im','My day was …|Günüm … geçti']],[/\bwhen\b|\bwhat time\b/,['At …|Saat …’de','I usually …|Genelde …']],[/\bwhere\b/,['In …|…’de','I go to …|…’ya giderim']],[/\bwho\b/,['With my …|… ile','My …|Benim …']],[/\b(?:what did|did you|last (?:week|night|weekend)|yesterday)\b/,['Yesterday, I …|Dün …','I went to …|…’ya gittim']],
  [/\b(?:what will|are you going to|tomorrow|plans?)\b/,['I’m going to …|… yapacağım','I want to …|… istiyorum']],[/\b(?:favou?rite|like|love|enjoy|prefer)\b/,['I like …|… severim','My favourite … is …|En sevdiğim … …']],[/\bdoing\b/,['I’m … now.|Şimdi … yapıyorum','I was …|… yapıyordum']],[/\b(?:think|opinion)\b/,['I think …|Bence …','In my opinion, …|Benim fikrimce …']],[/^\s*(?:do|does|are|is|can|have|has|would|will)\b/,['Yes, because …|Evet, çünkü …','No, I …|Hayır, ben …']]],
  ARSD=['I think …|Bence …','For me, …|Benim için …'];
-function arStr(o){if(msOn(o))return msQ(o)[2];if(!o.ai&&o.q&&o.q[1])return[o.q[1]];const x=arLast(),p=x?(x[1].match(/[^.!?…]+\?/g)||[x[1]]).pop().trim().toLowerCase():'';for(const[r,a]of ARST)if(r.test(p))return a;return ARSD}
+function arStr(o){if(msOn(o))return o.intro?[msQ(o)[2][o.intro===1?1:0]]:msQ(o)[2];if(!o.ai&&o.q&&o.q[1])return[o.q[1]];const x=arLast(),p=x?(x[1].match(/[^.!?…]+\?/g)||[x[1]]).pop().trim().toLowerCase():'';for(const[r,a]of ARST)if(r.test(p))return a;return ARSD}
 const msList=o=>o.ms?`<ul class="msl">${o.ms.s.map((x,k)=>`<li class="${o.md[k]?'dn':k===o.mi?'cu':k<o.mi?'sk':''}"><i>${o.md[k]?ic('check'):''}</i><span>${x[0]}</span></li>`).join('')}</ul>`:'';
 function msPaint(o){const a=$('#arms'),b=$('#arhl'),e=$('.arV.on');if(!a||!b||!e)return;const m=msList(o);if(a._x!==m){a.innerHTML=m;a._x=m}
  const on=o.st==='me'&&o.rc!==3&&!o.cf,h=!on?'':o.hp?`<button class="ahp" data-act="arhp" aria-label="Yardımı kapat"><small>${arStr(o).length>1?'Şöyle başlayabilirsin':'Şöyle diyebilirsin'}</small>${arStr(o).map(x=>{const[p,q]=arP(x);return `<span><b lang="en">${esc(p)}</b><em>${esc(q)}</em></span>`}).join('')}</button>`:o.rc?'':`<button class="ahb" data-act="arhp">Ne diyebilirim?</button>`;
- if(b._x!==h){b.innerHTML=h;b._x=h}e.classList.toggle('hlp',!!(on&&o.hp))}
+ const help=h+(on&&!o.rc&&!o.hp&&o.mt>0&&msOn(o)?'<button class="ahb" data-act="msskip">Geç</button>':'');
+ if(b._x!==help){b.innerHTML=help;b._x=help}e.classList.toggle('hlp',!!(on&&o.hp))}
 /* ----- the page before the call ----- */
 const arNr=l=>Math.abs(L6.indexOf(l)-L6.indexOf(playLv()));
 function arKon(){if(arNo())return proSheet('ara');const p=ozP()||ozP('sohbet'),dn=S.sn.gv||{},own=ARM.filter(m=>m[1]===p[0]).sort((a,b)=>!!dn[a[0]]-!!dn[b[0]]||arNr(a[2])-arNr(b[2])||L6.indexOf(a[2])-L6.indexOf(b[2])),oth=ARM.filter(m=>m[1]!==p[0]).sort((a,b)=>L6.indexOf(a[2])-L6.indexOf(b[2])),
@@ -9868,7 +9944,7 @@ const CORR=[
  [CR("\\bmore (better|worse|easier|bigger|smaller|cheaper|faster|older|younger|taller|happier|nicer|hotter|colder)\\b"),(m,a)=>a],[CR("\\bmost (best|biggest|easiest|tallest|oldest|nicest|cheapest|fastest)\\b"),(m,a)=>a],[CR("\\bmy (mother|father|brother|sister|friend|wife|husband|son|daughter|teacher|dog|cat) (name|job|car|house|birthday)\\b"),(m,a,b)=>`my ${a}'s ${b}`],
  [CR("\\bwhat (?:is )?means? (?:that |the word )?(\\w+)$"),(m,a)=>`what does ${a} mean`],[CR("(^|\\b(?:and|but|so) )(where|what|when|why|how) you ("+CVB+")\\b"),(m,p,q,v)=>`${p||''}${q} do you ${v}`],[CR("(^|\\b(?:and|but|so) )(where|how|who) you(?: (from|now|today))?(?=$|[.,!?])"),(m,p,q,z)=>`${p||''}${q} are you${z?' '+z:''}`],[CR("^(yes i (?:like|love|want))$"),(m,a)=>`${a} it`]];
 /* [the better sentence]; null when there is nothing to say */
-function arCor(x){let s=x.replace(/[.!?]+$/,'').replace(/[’`]/g,"'"),e=x.slice(s.length);const s0=s;for(const[r,f]of CORR){r.lastIndex=0;s=s.replace(r,f)}s=s.replace(/\s+/g,' ').trim();if(s.toLowerCase()===s0.toLowerCase())return null;return arCap(s).replace(/([.!?] )([a-z])/g,(m,a,c)=>a+c.toUpperCase()).replace(/\b(name is )(\S)/g,(m,a,c)=>a+c.toLocaleUpperCase('tr')).replace(/'/g,'’')+(e||'.')}
+function arCor(x){if(/^i (doctor|teacher|student|nurse|designer|driver|engineer|artist)[.!?]?$/i.test(x.trim()))return x.trim().replace(/^i (\w+).*/i,(_,job)=>'I am '+(/^[aeiou]/i.test(job)?'an ':'a ')+job.toLowerCase()+'.');let s=x.replace(/[.!?]+$/,'').replace(/[’`]/g,"'"),e=x.slice(s.length);const s0=s;for(const[r,f]of CORR){r.lastIndex=0;s=s.replace(r,f)}s=s.replace(/\s+/g,' ').trim();if(s.toLowerCase()===s0.toLowerCase())return null;return arCap(s).replace(/([.!?] )([a-z])/g,(m,a,c)=>a+c.toUpperCase()).replace(/\b(name is )(\S)/g,(m,a,c)=>a+c.toLocaleUpperCase('tr')).replace(/'/g,'’')+(e||'.')}
 /* the words that are not in what was said stand in another colour; where something was only left out, the word after it */
 function corHTML(a,b){const n=t=>t.toLowerCase().replace(/[’`]/g,"'").replace(/[^a-zçğıöşü0-9' -]/g,'').split(/\s+/).filter(Boolean),A=n(a),W0=b.split(/\s+/),B=W0.map(w=>n(w)[0]||''),m=A.length,k=B.length,L=Array.from({length:m+1},()=>new Uint8Array(k+1));
  for(let i=m-1;i>=0;i--)for(let j=k-1;j>=0;j--)L[i][j]=A[i]===B[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
@@ -12656,7 +12732,7 @@ const ACT={
  snt:b=>{if(S.ui.snt===b.dataset.v)return;S.ui.snt=b.dataset.v;touch();save();sfx('tap');refreshView()},snf:b=>{S.ui.snf=b.dataset.v;touch();save();sfx('tap');refreshView()},sncard:b=>snCards(+b.dataset.j),snwt:b=>snWT(+b.dataset.j),sncq:()=>snCQ(),sngo:b=>snStart(b.dataset.t),exsample:b=>exSample(b.dataset.v),snx:()=>snMockGo(),
  pvgo:()=>pvRun(dLv('kelime')),pvrp:b=>{const k=+b.dataset.k,n=PVB[k][0];if(S.pvq[n])delete S.pvq[n];else S.pvq[n]=[0,0];touch();save();toast(S.pvq[n]?'Tekrar listene eklendi':'Listeden çıkarıldı');pvOpen(k)},v3:()=>{IVC=null;S.ui.ot='kelime';S.ui.v3=1;S.ui.gsel='';D.q='';D.at={};touch();save();refreshView();scGo(0)},v3p:()=>{IVC=null;S.ui.ot='kelime';S.ui.v3=2;S.ui.gsel='';D.q='';D.at={};touch();save();refreshView();scGo(0)},v3b:()=>{S.ui.v3=0;touch();save();refreshView();scGo(0)},v3k:b=>ivCards(b.dataset.l),v3x:()=>ivClose(),v3n:b=>ivStep(+b.dataset.d),pvop:b=>pvOpen(+b.dataset.k),ozam:b=>ozSav(b.dataset.v),ozgo:()=>ozDay(),szgo:b=>szGo(+b.dataset.k,b.dataset.s),ozcd:b=>ozCards(+b.dataset.j),ozwt:b=>ozWT(+b.dataset.j),ozcq:()=>ozCQ(),ozlv:b=>{S.ui.ozl=b.dataset.v;OZN=20;sfx('tap');refreshView()},ozmo:()=>{OZN+=40;const y=scTop();refreshView();scGo(y)},
  oygo:b=>{const k=+b.dataset.k;need('cumle',OYZ[k][0])?proSheet('cumle'):go('ozel/y'+k)},oychk:()=>oyDo(),obam:b=>{OB.am=b.dataset.v;sfx('tap');$$('.oza button').forEach(e=>e.setAttribute('aria-pressed',e===b));const n=$('#obam');if(n)n.disabled=false},
- arac:()=>arCall(),msgo:b=>arCall(msBy(b.dataset.k)),msown:()=>msOwn(),msok:()=>msOwnGo(),arkon:()=>{sfx('tap');arKon()},arkam:()=>{closeSheet();go('ozel/amac')},arhp:()=>{const o=ARA;if(!o||o.st!=='me')return;o.hp=o.hp?0:1;sfx('tap');arPaint();if(!o.rc)arHush()},dzgo:b=>dzGo(+b.dataset.t),sbtr:()=>sbTap(),arcv:b=>arCv(+b.dataset.k),tnck:b=>{const v=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',v);$('[data-act=tnok]').disabled=!v},tnok:()=>tnDo(1),tnno:()=>tnDo(0),tnac:()=>tnSheet(null),tntog:()=>{if(S.sn.az===1){S.sn.az=0;touch();save();refreshView()}else tnSheet(()=>refreshView())},arsil:b=>arSil9(+b.dataset.t),aram:()=>arMic(),arar:()=>arAgain(),arab:()=>arEndQ(),arcon:()=>arCon(),arfin:()=>arEnd(),armore:()=>arMore(),arend:()=>arFin(),ara9:()=>{ARA=null;go('ara')},
+ arac:()=>arCall(),msgo:b=>arCall(msBy(b.dataset.k)),msown:()=>msOwn(),msok:()=>msOwnGo(),arkon:()=>{sfx('tap');arKon()},arkam:()=>{closeSheet();go('ozel/amac')},msskip:msSkip,arhp:()=>{const o=ARA;if(!o||o.st!=='me')return;o.hp=o.hp?0:1;sfx('tap');arPaint();if(!o.rc)arHush()},dzgo:b=>dzGo(+b.dataset.t),sbtr:()=>sbTap(),arcv:b=>arCv(+b.dataset.k),tnck:b=>{const v=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',v);$('[data-act=tnok]').disabled=!v},tnok:()=>tnDo(1),tnno:()=>tnDo(0),tnac:()=>tnSheet(null),tntog:()=>{if(S.sn.az===1){S.sn.az=0;touch();save();refreshView()}else tnSheet(()=>refreshView())},arsil:b=>arSil9(+b.dataset.t),aram:()=>arMic(),arar:()=>arAgain(),arab:()=>arEndQ(),arcon:()=>arCon(),arfin:()=>arEnd(),armore:()=>arMore(),arend:()=>arFin(),ara9:()=>{ARA=null;go('ara')},
  rolgo:b=>{const k=+b.dataset.k;if(need('diyalog',DL&&DL[k]?DL[k].lv:'A1'))return proSheet('diyalog');closeSheet();prDoor(()=>rolGo(k,0),DL[k]&&DL[k].lv)},rolfin:()=>rolFin(),dlls:()=>senLvs().length?rolSheet('mix'):proSheet('diyalog'),rolip:()=>rolTip(),rolh:()=>rolHide(),rolag:b=>{const c=G.sc;stopTimers();rolGo(c.k,+b.dataset.h)},rolls:()=>{const l=DL[G.sc.k].lv;rolSheet(l)},
  snagain:()=>{const g=G;if(g.md==='retry')return exMissed().length?exRedo():go('yalis');g.ex==='oz'?ozAg(g):g.md==='v'?pvRun(g.ty):g.md==='d'?snStart(g.ty):g.md==='w'?snWT(g.ty):g.md==='m'?yxMix():snCQ()},snpk:b=>snPk(+b.dataset.j),snpv:()=>snTo(G.qi-1),snnx:()=>snTo(G.qi+1),snls:()=>snList(),snto:b=>{closeSheet();snTo(+b.dataset.k)},snend:()=>snEnd(),
  phans:b=>phAns(+b.dataset.j),phnext:()=>nextPhQ(),

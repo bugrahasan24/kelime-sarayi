@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`, Android kabuğu `playstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v218`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v219`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -72,6 +72,7 @@
 - Takıldığın cümleyi getir (`tc*`, `.tcr`, `.tcs`): Öğren > Cümleler’in başında; Cümleler kilitliyse Öğren’in açık sekmesinde. Sunucuda `/tilo-cumle`; izin ve günlük hak Tilo’ya sor ile ortaktır. Kaydedilenler `S.sn.tk` (en çok 50), tekrar aralığı `TCI` (1, 1, 3, 7, 16, 30 gün).
 
 ## Durum
+- v219 · Konuşma görevlerinde adım bazlı yerel kontrol, ad ve mesleği ayrı tamamlama, eksik yanıtta yeniden deneme, Geç ve XP kontrolü. tests/feedback.py ve tests/roles.txt ile 30 senaryo.
 - v218 · Sahip ayarları > “Hepsini aç” (kullanıcı isteği): Bütün kıyafetler, Bütün manzaralar, Bütün çerçeveler için üç anahtar ve profile giden “Hepsine bak” (`haOn`, `haTog`, `S.set.ha`; önceki seçim `S.set.hb`). Yalnız sahipte çalışır, Pro kapalıyken de açar. Açılanlar kazanılmış sayılmaz: sandıklar ve rozetler gerçek kayda bakar (`wrGot`, `wrP`, `vkGot`, `S.ck.fr`), ekran `wrOk`, `wrV`, `vkHas`, `frHas` kullanır. Anahtar kapanınca önceki seçim geri gelir. Yeni yazılar kullanıcı onayı görmedi. Denendi: 320×568 ve 430×932 gece, 390×844 gündüz; `tests/sinav.py` geçti. Gerçek telefonda denenmedi.
 - v217 · Level ve seri sandıkları yeni kurala geçti (kullanıcı kararı, yukarıda). Level ve seri ekranları ile Seri sayfasının yazıları buna göre değişti. Denendi: 2–53. leveller, 37 günlük seri, eski kayıttan geçiş; 320×568 ve 430×932 gece, 390×844 gündüz. Gerçek telefonda denenmedi.
 - v216 · Profil yeniden düzenlendi (kullanıcı isteği): lig, seri ve level kartı profil resminin hemen altında; dolabın tamamı, temalar, manzaralar ve çerçeveler profilde; alttaki dört satır kalktı. Denendi: 320×568 ve 430×900 gece, 360×740 ve 390×844 gündüz. Gerçek telefonda denenmedi.
