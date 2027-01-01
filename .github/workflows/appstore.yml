@@ -49,6 +49,11 @@ jobs:
         run: |
           swiftc -parse-as-library -target "$(uname -m)-apple-macosx14.0" ios/Ortak/WidgetKaydi.swift ios/Widget/Gorunumler.swift deneme/ciz.swift -o "$RUNNER_TEMP/ciz" 2> hata.txt || { grep error: hata.txt | head -8 | while read -r l; do echo "::error::$l"; done; exit 1; }
           "$RUNNER_TEMP/ciz" ios/Widget/Assets.xcassets widget.png deneme/kayit.json
+      # Resim iş kaydından da okunabilsin (elle başlatılınca)
+      - name: Resmi kayda yaz
+        if: github.event_name == 'workflow_dispatch'
+        working-directory: appstore
+        run: sips -s format jpeg -s formatOptions 70 widget.png --out widget.jpg > /dev/null && echo RESIM-BAS && base64 -i widget.jpg -b 180 && echo RESIM-SON
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: widget, path: appstore/widget.png, if-no-files-found: ignore, retention-days: 7 }
@@ -67,7 +72,13 @@ jobs:
           [ -n "$X" ] || { echo "::error::Bu Mac'te Xcode 26 yok"; exit 1; }
           sudo xcode-select -s "$X" && xcodebuild -version
       - name: Xcode projesini üret
-        run: brew install xcodegen && cd appstore/ios && xcodegen
+        run: |
+          # Homebrew Intel Mac'i desteklemiyor; orada aracın kendi sürümü indirilir
+          if [ "$(uname -m)" = arm64 ]; then brew install xcodegen; else
+            curl -fsSL -o "$RUNNER_TEMP/xg.zip" https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip && unzip -qo "$RUNNER_TEMP/xg.zip" -d "$RUNNER_TEMP/xg"
+            export PATH="$RUNNER_TEMP/xg/xcodegen/bin:$PATH"
+          fi
+          cd appstore/ios && xcodegen
       - name: Derle
         working-directory: appstore/ios
         run: |
