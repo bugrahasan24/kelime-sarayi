@@ -25,6 +25,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      # Yükleme istendiyse eksik değer Mac beklemeden söylenir
+      - name: Gizli değerler var mı?
+        if: github.event_name == 'workflow_dispatch' && inputs.testflight
+        env:
+          APPLE_TAKIM: ${{ secrets.APPLE_TAKIM }}
+          ASC_ANAHTAR_NO: ${{ secrets.ASC_ANAHTAR_NO }}
+          ASC_YAYINCI: ${{ secrets.ASC_YAYINCI }}
+          ASC_ANAHTAR: ${{ secrets.ASC_ANAHTAR }}
+        run: |
+          e=0; for x in APPLE_TAKIM ASC_ANAHTAR_NO ASC_YAYINCI ASC_ANAHTAR; do [ -n "${!x}" ] || { echo "::error::Eksik gizli değer: $x (appstore/REHBER.md)"; e=1; }; done; exit $e
       - uses: actions/checkout@v4
       - name: Swift yazımı
         working-directory: appstore/ios
@@ -106,8 +116,8 @@ jobs:
         with: { name: ekran, path: "appstore/ekran.png\nappstore/acilis.log", if-no-files-found: ignore, retention-days: 7 }
   yukle:
     if: github.event_name == 'workflow_dispatch' && inputs.testflight
-    needs: dene
-    runs-on: macos-15
+    needs: [yazim, dene]
+    runs-on: ${{ inputs.makine || 'macos-15' }}
     timeout-minutes: 60
     env:
       TAKIM: ${{ secrets.APPLE_TAKIM }}
@@ -126,7 +136,14 @@ jobs:
           X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
           [ -n "$X" ] || { echo "::error::Bu Mac'te Xcode 26 yok"; exit 1; }
           sudo xcode-select -s "$X" && xcodebuild -version
-      - run: cd appstore && npm ci --ignore-scripts --no-audit --no-fund && node hazirla.mjs && brew install xcodegen && cd ios && xcodegen
+      - name: Dosyaları hazırla, Xcode projesini üret
+        run: |
+          # Homebrew Intel Mac'i desteklemiyor; orada aracın kendi sürümü indirilir
+          if [ "$(uname -m)" = arm64 ]; then brew install xcodegen; else
+            curl -fsSL -o "$RUNNER_TEMP/xg.zip" https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip && unzip -qo "$RUNNER_TEMP/xg.zip" -d "$RUNNER_TEMP/xg"
+            export PATH="$RUNNER_TEMP/xg/xcodegen/bin:$PATH"
+          fi
+          cd appstore && npm ci --ignore-scripts --no-audit --no-fund && node hazirla.mjs && cd ios && xcodegen
       - name: Paketle ve yükle
         working-directory: appstore/ios
         run: |
