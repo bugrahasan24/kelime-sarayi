@@ -8334,7 +8334,7 @@ const rolEnd=()=>{const{k,r}=G.sc,d=DL[k],m=rolMe(d,r),o=[];for(let q=m[m.length
 function rolSheet(src){const st=S.sn.sc||{},ls=src==='mix'?senLvs():[src];S.pool=gmLv(src)?src:S.pool;SH=null;
  sheet(`${shX()}<h2 class="lsh">Diyaloglar</h2><p class="muted gsp">Tilo konuşur, sıra gelince cevabı sen okursun.</p>${ls.map(l=>`${ls.length>1?`<h3 class="gsl">${l} · ${LVN[l]}</h3>`:''}<div class="lsl">${DL.map((d,k)=>[d,k]).filter(x=>x[0].lv===l).map(([d,k],n)=>`<button class="lsr${st[d.id]?' dn':''}" data-act="rolgo" data-k="${k}"><span class="n">${n+1}</span><span class="grow"><b>${esc(d.t)}</b><small>${rolMe(d,rolR(d)).length} cümle söylersin</small></span>${ic(st[d.id]?'check':'next')}</button>`).join('')}</div>`).join('')}`,'lss')}
 const rolS=k=>{const d=DL[k],r=rolR(d),me=rolMe(d,r);for(let j=0;j<Math.min(4,d.l.length);j++)dlPre(DLOFF[k]+j);return{list:me.map(j=>-2e6-(DLOFF[k]+j)),k:0,heard:'',res:null,lit:new Set(),ph:'r',rd:-1,vis:1,fin:0}};
-function rolGo(k,hid){if(need('diyalog',DL&&DL[k]?DL[k].lv:'A1'))return proSheet('diyalog');const ld=[needData(),spIdx()];
+function rolGo(k,hid){if(!szFr(k)&&need('diyalog',DL&&DL[k]?DL[k].lv:'A1'))return proSheet('diyalog');const ld=[needData(),spIdx()];
  Promise.all(ld).then(()=>{const d=DL[k];if(!rolMe(d,rolR(d)).length)return;stopSpeak();const g=GAMES.find(x=>x.id==='soyle'),s=rolS(k);
   G={mode:'game',rid:'soyle',g,dy:0,src:S.pool,qk:'rol',pool:[],pp:[],pg:null,dp:null,n:s.list.length,fin:0,k:0,ok:0,bad:0,combo:0,miss:[],used:new Set(),up:new Set(),q:null,over:false,pm:[],sc:{k,r:rolR(d),h:hid?1:0,no:[]},s};
   if(DICT&&DICT.warm)DICT.warm().catch(()=>{});closeSheet();go('oyun')}).catch(()=>toast('Diyalog yüklenemedi'))}
@@ -8497,13 +8497,13 @@ const SZ=[
 const SZ0=20,SZY=18,szZ=k=>ZN[SZ0+k],szOf=p=>SZ.map((x,k)=>k).filter(k=>szZ(k)[1]===p[0]),szDk=k=>DL?DL.findIndex(d=>d.id==='z'+(12+SZ0+k)):-1;
 const SZT=[['w','Kelimeler','Sahnede geçen 8 kelime','cards','t-am'],['l','Dinle','Karşındaki ne diyor?','ear','t-sky'],['s','Konuş','Cevapları sen söyle','mic','t-ok'],['y','Yaz','','pen','t-co']];
 const szDn=(k,a)=>a==='y'?!!oyDn()[SZY+k]:!!((S.sn.zs||{})[SZ[k][0]]||{})[a]||a==='s'&&!!(S.sn.sc||{})['z'+(12+SZ0+k)],szN=k=>SZT.filter(x=>szDn(k,x[0])).length,szNx=k=>SZT.find(x=>!szDn(k,x[0]));
-/* without Pro the words of the first scene are open, as with the sets of words */
-const szLk=(k,a)=>need('ozel')&&!(a==='w'&&szOf(ozP())[0]===k);
+/* without Pro the whole first scene of a purpose is open */
+const szLk=k=>need('ozel')&&szOf(ozP())[0]!==k,szFr=d=>{const k=szCur();return k>=0&&szDk(k)===d&&!szLk(k)};
 function szPut(k,a){const o=S.sn.zs||(S.sn.zs={}),e=o[SZ[k][0]]||(o[SZ[k][0]]={});e[a]=1;touch()}
 /* the scene that is open now: -1 = none */
 const szCur=()=>CUR!=='onb'&&MD==='ozel'&&/^n\d/.test(OZR)?parseInt(OZR.slice(1)):-1;
 const szIds=k=>SZ[k][2].split(',').map(w=>IDX.get(w)).filter(i=>i!=null&&!need(W[i][2]));
-function szGo(k,a){if(!SZ[k])return;if(szLk(k,a))return proSheet('ozel');if(OZR!=='n'+k){OZR='n'+k}
+function szGo(k,a){if(!SZ[k])return;if(szLk(k))return proSheet('ozel');if(OZR!=='n'+k){OZR='n'+k}
  if(a==='w')return snRun(OZX,{md:'zw',ty:''+k},ozWq(shuffle(szIds(k)),ozKs()));
  if(a==='y')return go('ozel/n'+k+'y');
  if(!DL)return void needData().then(()=>szGo(k,a)).catch(()=>toast('Sahne yüklenemedi'));
@@ -8512,12 +8512,12 @@ function szGo(k,a){if(!SZ[k])return;if(szLk(k,a))return proSheet('ozel');if(OZR!
 /* the button that leads on, on the pages at the end of a step */
 const szBt=k=>{const n=szNx(k);return `<button class="btn pri wide" data-act="${n?`szgo" data-k="${k}" data-s="${n[0]}`:`go" data-h="ozel/n${k}`}">${ic(n?n[3]:'check')}${n?'Sıradaki: '+n[1]:'Sahneyi bitir'}</button>`};
 const szDots=k=>`<span class="szd" role="img" aria-label="4 adımdan ${szN(k)} tanesi bitti">${SZT.map(x=>`<i${szDn(k,x[0])?' class="on"':''}></i>`).join('')}</span>`;
-const szCard=k=>{const z=szZ(k),n=szN(k);return `<button class="szc" data-act="go" data-h="ozel/n${k}"><img src="img/sz-${SZ[k][0]}.webp" alt="" draggable="false"><span class="szl">${z[0]}</span>${szLk(k,'w')?proTag('w'):n===4?`<span class="szo" role="img" aria-label="Tamamlandı">${ic('check')}</span>`:''}<span class="szt"><b>${esc(z[2])}</b>${szDots(k)}</span></button>`};
+const szCard=k=>{const z=szZ(k),n=szN(k);return `<button class="szc" data-act="go" data-h="ozel/n${k}"><img src="img/sz-${SZ[k][0]}.webp" alt="" draggable="false"><span class="szl">${z[0]}</span>${szLk(k)?proTag('w'):n===4?`<span class="szo" role="img" aria-label="Tamamlandı">${ic('check')}</span>`:''}<span class="szt"><b>${esc(z[2])}</b>${szDots(k)}</span></button>`};
 function rSz(k){const z=szZ(k),n=szNx(k),l=szOf(ozP()),w=l[l.indexOf(k)+1],nd=need('ozel');
  return snHd(esc(z[2]),z[0])+`<div class="szh"><img src="img/sz-${SZ[k][0]}.webp" alt="" draggable="false"><p>${esc(SZ[k][1])}</p></div>
- ${n?szLk(k,n[0])?'':`<button class="btn pri wide szb" data-act="szgo" data-k="${k}" data-s="${n[0]}">${ic('play')}${szN(k)?'Devam et':'Sahneye başla'}</button>`:`<div class="card szf"><h2>Sahne tamam!</h2><p class="muted">Kelimeleri öğrendin, dinledin, konuştun ve yazdın.</p>${w!=null?`<button class="btn pri wide" data-act="go" data-h="ozel/n${w}">${ic('next')}Sıradaki sahne</button>`:''}</div>`}
- <div class="gtl">${SZT.map(([a,t,d,i,c],j)=>{const ok=szDn(k,a),lk=szLk(k,a);return `<button class="gtr" data-act="${lk?'prosh" data-k="ozel':`szgo" data-k="${k}" data-s="${a}`}"><span class="ti ${ok?'t-ok':c}">${ic(ok?'check':i)}</span><span class="grow"><b>${j+1}. ${t}</b><small>${a==='y'?esc(OYZ[SZY+k][1]):d}</small></span>${lk?proTag():ic('next')}</button>`}).join('')}</div>
- ${nd?`<button class="btn wide pb9 ozpb" data-act="prosh" data-k="ozel">${ic('crown')}Pro al</button>`:''}
+ ${n?szLk(k)?'':`<button class="btn pri wide szb" data-act="szgo" data-k="${k}" data-s="${n[0]}">${ic('play')}${szN(k)?'Devam et':'Sahneye başla'}</button>`:`<div class="card szf"><h2>Sahne tamam!</h2><p class="muted">Kelimeleri öğrendin, dinledin, konuştun ve yazdın.</p>${w!=null?`<button class="btn pri wide" data-act="go" data-h="ozel/n${w}">${ic('next')}Sıradaki sahne</button>`:''}</div>`}
+ <div class="gtl">${SZT.map(([a,t,d,i,c],j)=>{const ok=szDn(k,a),lk=szLk(k);return `<button class="gtr" data-act="${lk?'prosh" data-k="ozel':`szgo" data-k="${k}" data-s="${a}`}"><span class="ti ${ok?'t-ok':c}">${ic(ok?'check':i)}</span><span class="grow"><b>${j+1}. ${t}</b><small>${a==='y'?esc(OYZ[SZY+k][1]):d}</small></span>${lk?proTag():ic('next')}</button>`}).join('')}</div>
+ ${nd&&(szLk(k)||!n)?`<button class="btn wide pb9 ozpb" data-act="prosh" data-k="ozel">${ic('crown')}Pro al</button>`:''}
  <h3 class="h2">Sahnenin kelimeleri</h3><div class="rows">${szIds(k).map(i=>wRow(i)).join('')}</div>`}
 /* the slips that speakers of Turkish make most often: what is found, what is right. $1 stands for the part that was found */
 const OYR=[
@@ -8593,7 +8593,7 @@ function rOzel(){const p=ozP();
  if(ozHs())return ozHd(OZR==='amac'?'Amacım':'Sana özel')+`<p class="muted ozp">TiloTalk’u ne için kullanıyorsun? Kelimelerin, cümlelerin ve senaryoların buna göre seçilir.</p>${ozAm(S.prof.am,'ozam')}`;
  if(!PH||!DL)needData().then(()=>{if(CUR==='ozel'&&!OYV)refreshView()}).catch(()=>{});
  const a=OZR[0],sb=OZR.length>1,j=+OZR.slice(1),nd=need('ozel');if(a==='k'&&OZS[p[0]][j]&&!ozLk('k',j))return ozSet(p,j);if(a==='y'&&sb&&!nd&&OYZ[j]&&!need('cumle',OYZ[j][0]))return rOyz(j);
- if(a==='n'){const k=parseInt(OZR.slice(1));if(SZ[k]&&szZ(k)[1]===p[0]){if(!/y$/.test(OZR)||szLk(k,'y'))return rSz(k);return rOyz(SZY+k)+(OYV.r&&OYV.r.n>=OYV.r.min?`<div class="btns">${szBt(k)}</div>`:'')}}
+ if(a==='n'){const k=parseInt(OZR.slice(1));if(SZ[k]&&szZ(k)[1]===p[0]){if(!/y$/.test(OZR)||szLk(k))return rSz(k);return rOyz(SZY+k)+(OYV.r&&OYV.r.n>=OYV.r.min?`<div class="btns">${szBt(k)}</div>`:'')}}
  if(a==='w'||a==='k')return ozHd('Kelime',p[1])+ozW(p);
  if(a==='c'||a==='s'||a==='y'){const h=ozHd({c:'Cümle',s:'Konuş',y:'Yaz'}[a],p[1]);return h+(nd?proPanel('ozel'):a==='c'?ozC(p):a==='s'?ozS(p):ozY())}
  /* the first page: the purpose, and one thing to do of every kind */

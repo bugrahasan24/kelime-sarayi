@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`, Android kabuğu `playstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v200`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v201`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -61,13 +61,14 @@
 - Konuşurken yardım (`arStr`, `ARST`): “Ne diyebilirim?” düğmesi iki cümle başlangıcı gösterir, cümleyi kullanıcı tamamlar.
 - Hatanı söyleyerek düzelt (`dz*`, Pro): her aramadan en çok 3 düzeltme telefonda durur (`tilotalk-dzl`), ertesi gün, sonra 3 ve 7 gün sonra yeniden sorulur; üç kez doğru söylenince çıkar. Konuşma silinince onlar da silinir.
 - Sana özel senaryoları: `ZN` ile her amaca A1 ve A2 senaryosu (z12–z31), ardından dokuz sahnenin senaryoları (z32–z40). Yeni senaryo yalnız sona eklenir, numara sıraya bağlıdır.
-- Sahneler (`SZ`, `sz*`, `.sz*`; kullanıcı kararı): iş, turizm ve seyahatte Özel sekmesi “Sırada ne var?” listesi yerine üç resimli sahne gösterir (`img/sz-<id>.webp`). Sahne tek hikâyedir: 8 kelime, dinleme soruları, konuşma, yazma. Sıra numarası bağlıdır: `SZ[k]` = `ZN[20+k]` = `OYZ[18+k]`; yeni sahne eklenirse bu eşleşme (`SZ0`, `SZY`) gözetilir. Biten adım `S.sn.zs`, yazma `S.sn.y`. Kelime ve dinleme %60 ile biter. Pro’suz yalnız ilk sahnenin kelimeleri açıktır. Öbür yedi amaçta liste durur.
+- Sahneler (`SZ`, `sz*`, `.sz*`; kullanıcı kararı): iş, turizm ve seyahatte Özel sekmesi “Sırada ne var?” listesi yerine üç resimli sahne gösterir (`img/sz-<id>.webp`). Sahne tek hikâyedir: 8 kelime, dinleme soruları, konuşma, yazma. Sıra numarası bağlıdır: `SZ[k]` = `ZN[20+k]` = `OYZ[18+k]`; yeni sahne eklenirse bu eşleşme (`SZ0`, `SZY`) gözetilir. Biten adım `S.sn.zs`, yazma `S.sn.y`. Kelime ve dinleme %60 ile biter. Pro’suz her amacın ilk sahnesi dört adımıyla açıktır (`szLk`, `szFr`; kullanıcı kararı). Öbür yedi amaçta liste durur.
 - Tilo ses paketleri `a/tnNN.mp3` (ses: Supertonic 3, konuşmacı 5, hız 0,8, 1,17 kat ince, tiz +5,5 dB; eski kayıtlarla ölçülerek bulundu): yeni kayıtlar yeni pakete eklenir (tn25’ten sonrası), `a/anl.json` boş kayıtla 60’ın katına tamamlanır; eski paketler telefonlarda saklı olduğundan değiştirilmez.
 - Tilo’ya sor (`tsOpen`, `tsAbout`, `TS`, `.tss`; kullanıcı kararı): kelime, cümle ve dil bilgisi kartlarında, sınav yolu kelimelerinde ve tekrarda sağ üstte “Sor”; konu sayfasında ve “Neden?” penceresinde “Tilo’ya sor”; nedeni olmayan yanlışta ve sınav alıştırmasında “Sor”. Cevaplanmamış soruda, seviye tespitinde ve denemede çıkmaz. Açık kart ya da soru, seviye ve yazılan gider; ad gitmez. İzni ayrıdır (`S.sn.ts`), Ayarlar > Gizlilik ve koşullar’dan kapanır. Günde ücretsiz 3, Pro 15 soru (`TSN`), cevap gelmezse haktan düşmez. Sunucuda `/tilo-sor`; ortak günlük hakkın %60’ında durur (`SOR`), kalanı sesli aramaya kalır.
 - Şık şık açıklama: `deneme.json` sorusunda `x` = dört yanlış şıkkın gerekçesi, dosyadaki şık sırasıyla (`o[1]`–`o[4]`). `snXr`, `snXs`; deneme sonucunda, sınav alıştırmasında, “Neden?” penceresinde ve sınav koçuna giden bilgide kullanılır. `x` yoksa ekran eskisi gibi kalır. “Anlatımı bozan” sorularında `x` yazılmaz.
 - Takıldığın cümleyi getir (`tc*`, `.tcr`, `.tcs`): Öğren > Cümleler’in başında; Cümleler kilitliyse Öğren’in açık sekmesinde. Sunucuda `/tilo-cumle`; izin ve günlük hak Tilo’ya sor ile ortaktır. Kaydedilenler `S.sn.tk` (en çok 50), tekrar aralığı `TCI` (1, 1, 3, 7, 16, 30 gün).
 
 ## Durum
+- v201 · Her amacın ilk sahnesi (kelime, dinle, konuş, yaz) ücretsiz; öbür sahneler Pro. Tarayıcıda ücretsiz hesapla üç amaçta baştan sona denendi.
 - v200 · Sana özel sahneleri: iş (İş görüşmesi, Ofiste ilk gün, Toplantıda sunum), turizm (Otel resepsiyonu, Restoranda servis, Şehir turu), seyahat (Havaalanında, Müzenin yolu, Eczanede). 9 resim, 47 Tilo kaydı (`a/tn31.mp3`), 9 senaryo, 9 yazma görevi. Tarayıcıda 320 gündüz ve 430 gece, Pro ve ücretsiz denendi; kayıtlar yazıya çevrilip metinle karşılaştırıldı. Gerçek telefonda denenmedi; metinleri kullanıcı henüz görmedi.
 - v199 · `sinav.json` içinde iki soru kullanıcı onayıyla düzeltildi: 23 (“can’t” yerine “needn’t to”) ve 571 (“Sanayi Devrimi” yazımı). Şık şık açıklama işi bitti; bekleyen soru yok.
 - v198 · Şık şık açıklama `sinav.json` alıştırmalarına eklendi: 344 soru, 1.376 gerekçe (`x`, sıra `o[1]`–`o[4]`; `bozan` ve boş `{}` dışında hepsi). Denemelerle birlikte 1.774 soru, 7.096 gerekçe. Yazan yapay zekâdır, öğretmen denetiminden geçmedi. 5. denemelerde kullanıcı onayıyla altı soru düzeltildi: `yds5` 2, 3, 32; `ydt5` 20, 29; `sos5` 3. Burada bekleyen iki soru v199’da düzeltildi.
