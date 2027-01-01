@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`, Android kabuğu `playstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v212`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v214`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -71,6 +71,7 @@
 - Takıldığın cümleyi getir (`tc*`, `.tcr`, `.tcs`): Öğren > Cümleler’in başında; Cümleler kilitliyse Öğren’in açık sekmesinde. Sunucuda `/tilo-cumle`; izin ve günlük hak Tilo’ya sor ile ortaktır. Kaydedilenler `S.sn.tk` (en çok 50), tekrar aralığı `TCI` (1, 1, 3, 7, 16, 30 gün).
 
 ## Durum
+- v214 · Kelime kartının resmi kenardan kenara net (kullanıcı isteği): yanlardaki bulanık kopya ve soluk kenar kalktı, resim kartın enini doldurur, fazlası üstten ve alttan kesilir (`.tp0 .k0`). Testteki resimli şıklar, soru resmi ve kelime sayfası da `img/kr2` resmini gösterir (`.kh`); inemezse `kr1` kalır. 7.712 `kr2` dosyası tarandı: eksik ya da bozuk yok, resim dosyaları değişmedi. Tarayıcıda 320, 375, 402 ve 430 px, gündüz ve gece denendi; gerçek telefonda denenmedi. v213 açık duran pull request 25’e ayrıldı; o birleşirken `V` 214’ten büyük olmalı.
 - v212 · Ana ekrandaki ders kartının dört yandaki boşluğu 6 pikselden 3 piksele indi (kullanıcı kararı). Denendi: 320×568 ve 430×932 gece, 360×740 ve 390×844 gündüz. Gerçek telefonda denenmedi.
 - v211 · Ders içindeki kart büyüdü (kullanıcı kararı): sağda ve solda 6 px boşluk (0 olmaz), üstte ilerleme çubuğuna, altta tuşlara yakın; tuşlar 6 px aşağıda (`.ls.swl`). Kelime, cümle ve dil bilgisi kartlarında geçerli. Denendi: 320×568 ve 430×932 gece, 360×740 ve 390×844 gündüz. Gerçek telefonda denenmedi.
 - v210 · Kullanıcı Üst 1, Kart 1, Görev 1 yerleşimi (çubuklar “parlak çubuk”) ve Pro takımı 1’i (Kuzey ışıkları) seçti, `index.html` içine işlendi. Denendi: 320×568, 320×640, 360×740, 390×844, 430×932; gündüz ve gece karışık. Gerçek telefonda denenmedi. Seçilmeyen Pro takımları (Bulut krallığı, Kiraz bahçesi) `tasarim/pro-yedek/` içinde, uygulamada kullanılmaz.
