@@ -5,6 +5,8 @@ from pathlib import Path
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from playwright.sync_api import sync_playwright
 
+# A new level and its chest have a screen of their own before the result (FL, flEnd); the tests close it and look at the result.
+
 html=Path('index.html').read_text()
 for name in ['deneme.json','sinav.json']:
     tag=name+'?v='+hashlib.sha256(Path(name).read_bytes()).hexdigest()[:8]
@@ -53,7 +55,7 @@ with sync_playwright() as pw:
    run("go('sinavlar');true")
    run("exSample(hzX().id)")
    assert run("G.sample===1&&G.qs.length===10"),k
-   run("snEnd();true")
+   run("snEnd();if(FL)flEnd();true")
    assert run("document.body.innerText.includes('Tanı testi')")
    for j in range(5):
     run(f"hzBig(hzN('b{j}'),null,true);true")
@@ -63,12 +65,12 @@ with sync_playwright() as pw:
     if j==0:
      run('snPk(G.q.a);exFlag();snTo(3);clearInterval(G.tick);hzBig(hzN("b0"),hzSv());true')
      assert run('G.qi===3&&G.qs[0].flag&&G.qs[0].pick===G.qs[0].a&&G.m.strict')
-    run("G.qs.forEach((q,i)=>q.pick=i<60?q.a:i<72?(q.a+1)%5:null);snEnd();true")
+    run("G.qs.forEach((q,i)=>q.pick=i<60?q.a:i<72?(q.a+1)%5:null);snEnd();if(FL)flEnd();true")
     assert run('[G.ok,G.bad,G.hzp,hzSv()]')==[60,12,True,None]
     assert run("document.body.innerText.includes('"+('57' if x=='ydt' else '75')+"')"),k
     assert run('document.documentElement.scrollWidth')<=w,(k,j)
    assert run("exStats(hzX()).mean")== (57 if x=='ydt' else 75)
-   run("hzBig(hzN('b2'));G.qs.slice(0,40).forEach(q=>q.pick=(q.a+1)%5);snEnd();true")
+   run("hzBig(hzN('b2'));G.qs.slice(0,40).forEach(q=>q.pick=(q.a+1)%5);snEnd();if(FL)flEnd();true")
    assert run('[G.ok,G.bad,G.hzp]')==[0,40,False]
    run("hzBig(hzN('b0'),null,true);clearInterval(G.tick);hzBig(hzN('b0'),{...hzSv(),deadline:Date.now()-100});true")
    assert run("G.phase==='res'&&G.ok===0")
@@ -76,7 +78,7 @@ with sync_playwright() as pw:
    assert run("exDue().length===0&&exDue(hzK(),Date.now()+3*86400000).length>0")
    run("hzBig(hzN('b1'));clkHold(1,true);true")
    assert run("!!G.m.hid")
-   run("clkHold(1,false);snEnd();true")
+   run("clkHold(1,false);snEnd();if(FL)flEnd();true")
    run("hzBig(hzN('b1'),null,true);clkHold(1,true);true")
    assert run("!G.m.hid")
    run("clkHold(1,false);G.m.end=Date.now()-1;snPk(0);true")
