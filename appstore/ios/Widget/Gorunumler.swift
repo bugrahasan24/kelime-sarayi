@@ -30,31 +30,46 @@ extension View {
 struct Alev: View {
     var boy: CGFloat, dis = Renkler.ates, ic = Color(0xfff1cf)
     var body: some View {
-        Canvas { c, s in
-            c.scaleBy(x: s.width / 42, y: s.height / 56)
-            c.translateBy(x: -15, y: -9)
-            var p = Path()
-            p.move(to: CGPoint(x: 39, y: 15.2))
-            p.addCurve(to: CGPoint(x: 51.5, y: 46), control1: CGPoint(x: 41.5, y: 24.5), control2: CGPoint(x: 51.5, y: 30.5))
-            p.addArc(center: CGPoint(x: 36, y: 46), radius: 15.5, startAngle: .degrees(0), endAngle: .degrees(180), clockwise: false)
-            p.addCurve(to: CGPoint(x: 25.5, y: 26), control1: CGPoint(x: 20.5, y: 38), control2: CGPoint(x: 24.2, y: 33))
-            p.addCurve(to: CGPoint(x: 32, y: 34.2), control1: CGPoint(x: 28.8, y: 28), control2: CGPoint(x: 31, y: 30.8))
-            p.addCurve(to: CGPoint(x: 35.8, y: 15.8), control1: CGPoint(x: 35.2, y: 29.5), control2: CGPoint(x: 36.5, y: 22.5))
-            p.addCurve(to: CGPoint(x: 39, y: 15.2), control1: CGPoint(x: 36.2, y: 13.8), control2: CGPoint(x: 38.3, y: 13.5))
-            p.closeSubpath()
-            c.fill(p, with: .color(dis))
-            c.stroke(p, with: .color(dis), style: StrokeStyle(lineWidth: 5, lineJoin: .round))
-            var q = Path()
-            q.move(to: CGPoint(x: 36.5, y: 41))
-            q.addCurve(to: CGPoint(x: 43.5, y: 53.5), control1: CGPoint(x: 37.5, y: 45.5), control2: CGPoint(x: 43.5, y: 47.5))
-            q.addArc(center: CGPoint(x: 36, y: 53.5), radius: 7.5, startAngle: .degrees(0), endAngle: .degrees(180), clockwise: false)
-            q.addCurve(to: CGPoint(x: 36.5, y: 41), control1: CGPoint(x: 28.5, y: 48), control2: CGPoint(x: 34.5, y: 46.5))
-            q.closeSubpath()
-            c.fill(q, with: .color(ic))
-            c.stroke(q, with: .color(ic), style: StrokeStyle(lineWidth: 2.5, lineJoin: .round))
+        let b = boy / 56
+        ZStack {
+            AlevDisi().fill(dis)
+            AlevDisi().stroke(dis, style: StrokeStyle(lineWidth: 5 * b, lineJoin: .round))
+            AlevIci().fill(ic)
+            AlevIci().stroke(ic, style: StrokeStyle(lineWidth: 2.5 * b, lineJoin: .round))
         }
         .frame(width: boy * 0.75, height: boy)
         .accessibilityHidden(true)
+    }
+}
+
+private func sigdir(_ p: Path, _ r: CGRect) -> Path {
+    p.applying(CGAffineTransform(translationX: -15, y: -9)).applying(CGAffineTransform(scaleX: r.width / 42, y: r.height / 56))
+}
+
+private struct AlevDisi: Shape {
+    func path(in r: CGRect) -> Path {
+        var p = Path()
+        p.move(to: CGPoint(x: 39, y: 15.2))
+        p.addCurve(to: CGPoint(x: 51.5, y: 46), control1: CGPoint(x: 41.5, y: 24.5), control2: CGPoint(x: 51.5, y: 30.5))
+        p.addArc(center: CGPoint(x: 36, y: 46), radius: 15.5, startAngle: .degrees(0), endAngle: .degrees(180), clockwise: false)
+        p.addCurve(to: CGPoint(x: 25.5, y: 26), control1: CGPoint(x: 20.5, y: 38), control2: CGPoint(x: 24.2, y: 33))
+        p.addCurve(to: CGPoint(x: 32, y: 34.2), control1: CGPoint(x: 28.8, y: 28), control2: CGPoint(x: 31, y: 30.8))
+        p.addCurve(to: CGPoint(x: 35.8, y: 15.8), control1: CGPoint(x: 35.2, y: 29.5), control2: CGPoint(x: 36.5, y: 22.5))
+        p.addCurve(to: CGPoint(x: 39, y: 15.2), control1: CGPoint(x: 36.2, y: 13.8), control2: CGPoint(x: 38.3, y: 13.5))
+        p.closeSubpath()
+        return sigdir(p, r)
+    }
+}
+
+private struct AlevIci: Shape {
+    func path(in r: CGRect) -> Path {
+        var p = Path()
+        p.move(to: CGPoint(x: 36.5, y: 41))
+        p.addCurve(to: CGPoint(x: 43.5, y: 53.5), control1: CGPoint(x: 37.5, y: 45.5), control2: CGPoint(x: 43.5, y: 47.5))
+        p.addArc(center: CGPoint(x: 36, y: 53.5), radius: 7.5, startAngle: .degrees(0), endAngle: .degrees(180), clockwise: false)
+        p.addCurve(to: CGPoint(x: 36.5, y: 41), control1: CGPoint(x: 28.5, y: 48), control2: CGPoint(x: 34.5, y: 46.5))
+        p.closeSubpath()
+        return sigdir(p, r)
     }
 }
 

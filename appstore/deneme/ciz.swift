@@ -47,8 +47,15 @@ struct Ciz {
         }
         .background(Color(0xd9d3e2))
         let z = ImageRenderer(content: hepsi)
-        z.scale = 1.5
-        guard let g = z.cgImage, let p = NSBitmapImageRep(cgImage: g).representation(using: .png, properties: [:]) else { fatalError("çizilemedi") }
+        // Ekran kartı olmayan Mac'te de çalışsın diye doğrudan bir CGContext'e çizilir.
+        var resim: CGImage?
+        z.render(rasterizationScale: 1.5) { boy, ciz in
+            guard let g = CGContext(data: nil, width: Int(boy.width * 1.5), height: Int(boy.height * 1.5), bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return }
+            g.scaleBy(x: 1.5, y: 1.5)
+            ciz(g)
+            resim = g.makeImage()
+        }
+        guard let g = resim, let p = NSBitmapImageRep(cgImage: g).representation(using: .png, properties: [:]) else { fatalError("çizilemedi") }
         try p.write(to: URL(fileURLWithPath: CommandLine.arguments[2]))
         // Kurallar: seri, gün dönümü, sınav
         func bak(_ a: String, _ b: Bool) { print("::\(b ? "notice" : "error")::\(b ? "tamam" : "HATA") · \(a)"); if !b { kotu = true } }
