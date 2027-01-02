@@ -8988,7 +8988,7 @@ function rArama(){const o=ARA;if(!o)return'';if(o.st==='end')return arRes(o);
   <div class="arx" hidden><button class="btn soft" data-act="arend">Bitir</button><button class="btn pri" data-act="armore">Devam et</button></div></div>
  <div class="arcf" id="arcf" role="alertdialog" aria-modal="true" aria-labelledby="arct" hidden><div><b id="arct">Konuşma sonlandırılsın mı?</b><div class="arx"><button class="btn soft" data-act="arcon">Devam et</button><button class="btn dan" data-act="arfin">Sonlandır</button></div></div></div></div>`}
 /* the place behind him; the colour at its upper edge goes on behind the clock of the phone */
-const ARTC={ev:'#b49983',is:'#d3cabf',kafe:'#d5b791',okul:'#b7a78e',park:'#8e9961',sehir:'#93bcda'},arBg=()=>`<img class="arbg" src="img/ara-${ARA.pl}.webp" alt="" draggable="false">`;
+const ARTC={ev:'#b49983',is:'#d3cabf',kafe:'#d5b791',okul:'#b7a78e',park:'#8e9961',sehir:'#93bcda',kafe2:'#89684f',park2:'#2a3939',sehir2:'#3b5282'},arBg=()=>`<img class="arbg" src="img/ara-${ARA.pl}.webp" alt="" draggable="false">`;
 const arMs=o=>{const s=Math.max(0,Math.round(((o.t1||Date.now())-(o.t0||Date.now()))/1000));return Math.floor(s/60)+':'+p2(s%60)};
 /* what stands above the button */
 /* on its way to Tilo, or he is about to speak: three dots jump in the button, nothing is written */
@@ -10066,12 +10066,22 @@ const ARP={
   h:'It’s sunny and warm today.|Bugün hava güneşli ve sıcak.',f:'We had a little picnic with sandwiches and fruit.|Sandviç ve meyveyle küçük bir piknik yaptık.',
   o:[['The flowers here are so beautiful!|Buradaki çiçekler çok güzel!','Is there a park near your home?|Evinin yakınında park var mı?','Yes, there is a small park. I walk there every day.|Evet, küçük bir park var. Her gün orada yürürüm.',[['@no far','That’s a pity. Maybe you can go to one at the weekend.|Yazık. Belki hafta sonu birine gidebilirsin.'],['@yes small big walk','That’s great! Fresh air is good for us.|Harika! Temiz hava bize iyi gelir.']],'I see.|Anlıyorum.'],
      ['I can hear the birds. They are so happy today!|Kuşları duyuyorum. Bugün çok mutlular!','What do you like doing outside?|Dışarıda ne yapmayı seversin?','I like walking and riding my bike.|Yürümeyi ve bisiklete binmeyi severim.',[['walk walking run running','Me too! I run very fast.|Ben de! Çok hızlı koşarım.'],['bike bicycle cycling','I would like to have a bike, too.|Benim de bir bisikletim olsun isterim.'],['play football basketball','Can I play with you one day?|Bir gün seninle oynayabilir miyim?'],['picnic eat sit','Food tastes better outside.|Dışarıda yemek daha lezzetli olur.'],['nothing @no','That’s okay. Home is nice, too.|Sorun değil. Ev de güzel.']],'That sounds great.|Kulağa harika geliyor.']]}};
-const ARPK=Object.keys(ARP);
+/* the same café, park and city after dark, each with its own picture: only what is different in the evening */
+const arEve=(k,x)=>({...ARP[k],...x});
+ARP.kafe2=arEve('kafe',{t:'It’s evening here. It’s dark outside, and the windows across the street are lit.|Burada akşam. Dışarısı karanlık, karşıdaki pencerelerde ışık var.',h:'It’s warm and cosy here.|Burası sıcacık ve rahat.'});
+ARP.park2=arEve('park',{t:'It’s evening here. The sky is dark blue, and the lamp is on.|Burada akşam. Gökyüzü lacivert, lamba yanıyor.',d:'I’m taking an evening walk with my family.|Ailemle akşam yürüyüşü yapıyorum.',
+  s:'You can see big trees, flowers, a bench, a lamp and a small lake.|Büyük ağaçları, çiçekleri, bir bankı, bir lambayı ve küçük bir gölü görebilirsin.',a:'I’m here with my dad and my little brother.|Babam ve küçük kardeşimle geldim.',y:'We like a short walk after dinner.|Akşam yemeğinden sonra kısa bir yürüyüşü severiz.',
+  c:'It’s very quiet here in the evening.|Burası akşamları çok sessiz.',h:'It’s dry and a little cool. My scarf keeps me warm.|Hava kuru ve biraz serin. Atkım beni sıcak tutuyor.',f:'We had dinner at home before we came.|Gelmeden önce evde akşam yemeği yedik.',
+  o:[ARP.park.o[0],['I like walking here.|Burada yürümeyi seviyorum.',...ARP.park.o[1].slice(1)]]});
+ARP.sehir2=arEve('sehir',{t:'It’s evening here. The sky is dark blue and purple, and the street lamps are on.|Burada akşam. Gökyüzü lacivert ve mor, sokak lambaları yanıyor.',d:'I’m taking a walk and looking at the lights.|Yürüyüş yapıyor, ışıklara bakıyorum.',
+  s:'You can see skyscrapers with bright windows, some trees and a long street behind me.|Arkamda pencereleri ışıklı gökdelenleri, birkaç ağacı ve uzun bir caddeyi görebilirsin.',y:'We were at a bookshop, and now we’re going home.|Bir kitapçıdaydık, şimdi eve gidiyoruz.',
+  h:'It’s dry and a little cool. My scarf keeps me warm.|Hava kuru ve biraz serin. Atkım beni sıcak tutuyor.'});
+const ARPK=Object.keys(ARP),ARPA=['ev','kafe2','park2','sehir2'];
 /* is it dark outside now? About sunset in Turkey, month by month */
 const arDark=(d=new Date())=>d.getHours()<6||d.getHours()*60+d.getMinutes()>=[1065,1100,1130,1165,1195,1220,1220,1190,1145,1095,1060,1050][d.getMonth()];
-/* another place every time, all of them in turn; but whoever calls again within half an hour finds him where he was (arz: end of the last call). The living room is the only picture of an evening: by day it is left out,
-   after dark he is there every other time at least; in the bright pictures he goes by what the picture shows (ARP t) */
-function arPlace(){{const k=(S.sn.arp||[]).slice(-1)[0];if(ARP[k]&&Date.now()-(S.sn.arz||0)<18e5&&Date.now()>=(S.sn.arz||0))return k}const l=S.sn.arp=(S.sn.arp||[]).filter(k=>ARP[k]),dk=arDark();let k;if(dk&&l[l.length-1]!=='ev')k='ev';else{const a=dk?['kafe','park','sehir']:ARPK.filter(k=>k!=='ev'),f=a.filter(k=>!l.slice(-4).includes(k)),r=f.length?f:a.filter(k=>k!==l[l.length-1]);k=r[Math.random()*r.length|0]}S.sn.arp=l.concat(k).slice(-4);return k}
+/* another place every time, all of them in turn; but whoever calls again within half an hour finds him where he was (arz: end of the last call), and if it has got dark meanwhile, in the evening picture of the same place.
+   After dark only the pictures of an evening come up (ARPA), by day only the bright ones */
+function arPlace(){const dk=arDark(),n=S.sn.arz||0,l=S.sn.arp=(S.sn.arp||[]).filter(k=>ARP[k]),z=l[l.length-1];if(z&&Date.now()-n<18e5&&Date.now()>=n)return dk&&ARP[z+'2']?l[l.length-1]=z+'2':z;const a=ARPK.filter(k=>ARPA.includes(k)===dk),f=a.filter(k=>!l.slice(1-a.length).includes(k)),r=f.length?f:a.filter(k=>k!==z),k=r[Math.random()*r.length|0];S.sn.arp=l.concat(k).slice(-4);return k}
 /* the learner asks where Tilo is, what he sees there … */
 const ARPQ=[
  [/\bwhat time is it\b|\bwhat(?:'s| is) the time\b|\bis it (?:still |already )?(?:very |so )?(?:morning|noon|afternoon|evening|night|dark|late|light|bright|day)\b/,'t'], [/\bwhat (are|r) you (doing|up to)\b|\bwhat's up\b/,'d'],[/\bwho (are|is) (you )?(there )?with\b|\bwho is (there|with you|next to you)\b|\bare you (there )?alone\b/,'a'],[/\bwhy are you (there|here|at|in)\b/,'y'],
@@ -10383,7 +10393,7 @@ function arStepTx([k,w],soft,h){const q=(x,t)=>h?`<${t}>${esc(x)}</${t}>`:`“${
 const ARHK='tilotalk-ara';let ARHL=null;
 const arHs=()=>{if(ARHL)return ARHL;try{const a=JSON.parse(localStorage.getItem(ARHK)||'[]');ARHL=Array.isArray(a)?a.filter(x=>x&&x.t&&Array.isArray(x.l)):[]}catch(e){ARHL=[]}return ARHL};
 const arHsv=()=>{if(!ARHL)return;try{ARHL.length?localStorage.setItem(ARHK,JSON.stringify(ARHL)):localStorage.removeItem(ARHK)}catch(e){}},arHwipe=()=>{ARHL=[];arHsv();DZL=[];dzSv();tanWipe();BLC={r:1,u:0,f:[]};try{localStorage.removeItem(BLK)}catch(e){}};
-const ARPN9={kafe:'Kafede',okul:'Okulda',sehir:'Şehirde',ev:'Evde',is:'İş yerinde',park:'Parkta'};
+const ARPN9={kafe:'Kafede',okul:'Okulda',sehir:'Şehirde',ev:'Evde',is:'İş yerinde',park:'Parkta'};for(const k of['kafe','park','sehir'])ARPN9[k+'2']=ARPN9[k];
 function arKeep(o){if(o.kp||!o.n)return;o.kp=1;const l=arHs();l.unshift({t:o.t0||Date.now(),s:Math.max(1,Math.round(((o.t1||Date.now())-(o.t0||Date.now()))/1000)),p:o.pl,x:o.xp,l:o.l});S.sn.arz=Date.now();S.st.ta=(S.st.ta||0)+l[0].s;ARHL=l.slice(0,15);arHsv();dzAdd(l[0])}
 const arDay=t=>{const d=new Date(t),n=new Date(),q=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);return(q<1?'Bugün':q<2?'Dün':d.toLocaleDateString('tr-TR',{day:'numeric',month:'long'}))+' '+p2(d.getHours())+'.'+p2(d.getMinutes())},arSec=s=>s<60?s+' sn':Math.floor(s/60)+' dk'+(s%60?' '+s%60+' sn':'');
 const arHist=()=>{const l=arHs();return l.length?`<section class="arhs"><h2 class="h2">Geçmiş konuşmalar</h2><div class="rows">${l.map(h=>`<button class="arhr" data-act="go" data-h="ara/${h.t}"><img src="img/ara-${esc(h.p)}.webp" alt="" loading="lazy"><span class="grow"><b>${arDay(h.t)}</b><small>${ARPN9[h.p]||''} · ${arSec(h.s)}</small></span><em>+${h.x} XP</em>${ic('next')}</button>`).join('')}</div></section>`:''};
