@@ -1,4 +1,4 @@
-"""From project root, run python tests/store.py with Playwright and Chromium installed."""
+"""From project root, run python tests/screens.py with Playwright and Chromium installed."""
 import json, shutil, threading
 from pathlib import Path
 html=Path("index.html").read_text()
@@ -34,10 +34,10 @@ with sync_playwright() as pw:
    run("S.set.pro="+str(int(route not in ['home','pro']))+";go("+json.dumps(route)+");true")
    p.wait_for_timeout(380)
    bad=p.evaluate("""()=>[document.documentElement.scrollWidth>innerWidth+1,!document.querySelector('#view').innerText.trim()]""")
-   if any(bad):print(w,route,'layout',bad,flush=True)
-   if errors:print(w,route,errors,flush=True);errors.clear()
+   assert not any(bad),(route,bad)
+   assert not errors,(route,errors)
    if ax:
     violations=p.evaluate("""async()=> (await axe.run(document.querySelector('#view'),{runOnly:['button-name','link-name','label','aria-valid-attr-value','aria-required-attr','aria-allowed-attr','image-alt','scrollable-region-focusable','color-contrast']})).violations.map(v=>[v.id,v.nodes.length,v.nodes.slice(0,3).map(n=>n.target.join(' '))])""")
-    if violations:print(w,route,json.dumps(violations),flush=True)
+    assert not violations,(w,route,violations)
   print(w,len(paths),'checked',flush=True)
   p.close()

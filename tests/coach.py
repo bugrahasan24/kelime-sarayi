@@ -1,4 +1,4 @@
-"""From project root, run python tests/store.py with Playwright and Chromium installed."""
+"""From project root, run python tests/coach.py with Playwright and Chromium installed."""
 import json, shutil, threading
 from pathlib import Path
 html=Path("index.html").read_text()
@@ -33,7 +33,10 @@ with sync_playwright() as pw:
      for(let n=1;n<=3;n++){
       const o=make(n,tanLv());o.l.push([0,'Yes']);tanAl(o,next);
       for(let j=0;j<5;j++){
-       const m=[0,'I would like to discuss '+['music','food','sports','films','travel'][j]];
+       const topic=['music','food','sports','films','travel','books','school','art','science','fashion'][(k+j)%10];
+       const place=['at school','in London','at home','at work','with friends'][Math.floor(k/10)%5];
+       const start=['I really enjoy talking about','Could you tell me more about','I have recently learned about','It would be helpful to explore','My friend and I discussed','I want to ask about'][Math.floor(k/50)];
+       const m=[0,start+' '+topic+' '+place];
        o.l.push(m);tanAl(o,next,m);tanAl(o,next,m);
        if(j<4&&o.lv!==L6[base])return false
       }
@@ -44,8 +47,15 @@ with sync_playwright() as pw:
     }
     return true
   })()""")
+  assert run("""(()=>{const sr=16000, d=Float32Array.from({length:sr},(_,i)=>Math.sin(440*2*Math.PI*i/sr));
+    return [.85,.93,1,1.08,1.15].every(r=>{
+      const y=spStretch(d,r,sr),hz=y.slice(800,-800).reduce((n,x,i,a)=>n+(x>0&&a[i-1]<=0),0)*sr/(y.length-1600);
+      return Math.abs(y.length/sr-1/r)<.02&&Math.abs(hz-440)<6
+    })})()""")
   run("blSheet();true")
-  p.select_option('#coachLevel','B1')
+  p.wait_for_timeout(400)
+  p.screenshot(path=f'/tmp/coach{w}.png')
+  p.select_option('#coachLevel' ,'B1')
   assert run("tanLv()==='B1'")
   assert run("!blOn('r')&&!blOn('u')")
   p.select_option('[data-coach="speed"]','4')

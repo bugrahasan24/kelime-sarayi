@@ -50,6 +50,9 @@ with sync_playwright() as pw:
  # another topic: he offers to leave the role play, and then talks about it
  assert run("""(()=>{const o=mk('is1');let r=sy(o,"Let's talk about football");if(!/stop our role play/.test(r[0])||!o.of)return 1;r=sy(o,'Yes');return !o.ms&&r[0].includes('?')?0:[2,r]})()""")==0
  assert run("""(()=>{const o=mk('is1');sy(o,'What is your favourite food?');if(o.of)return 1;sy(o,'Where do you live?');if(!o.of)return 2;sy(o,'No, go on');return o.ms&&o.mi===0&&!o.of?0:3})()""")==0
+ assert run('''(()=>{for(const [s,lv] of [['My level is B1','B1'],['Seviyem A2','A2'],['Please speak at C one level','C1']]){
+   const o=mk('');sy(o,s);if(o.lv!==lv||o.xp||o.n||!o.l[0][8])return false
+  }return !arInt('My brother is at B1')&&!arInt('My level is B1?')&&!arInt('My level is B1 but I need A2')})()''')
  # slowly stays slow, also in the free talk; a wish brings no points
  assert run("""(()=>{for(const id of['is1','']){const o=mk(id);o.sb=0;const r=sy(o,'Can you speak slowly please');if(!o.slow||!/slowly/.test(r[0])||o.xp||o.n)return 1;sy(o,'Normal speed please');if(o.slow)return 2;sy(o,"I don't understand");if(o.tr!==2||!o.mx||!o.hq)return 3}return 0})()""")==0
  # corrections: on the screen, gone once said right, off when unwanted
@@ -61,11 +64,11 @@ with sync_playwright() as pw:
  # the summary judges only what it can know: no verdict offline or with too little speech, names are not judged
  assert run("""(()=>{if(evTx('It is 9:30, I am 25.')!=='It is nine thirty I am twenty five'||evTx('In 1999 I was born.'))return 1;
   const c={s:'I think the weather is very nice in Zonguldak today',sv:1,d:5},w=c.s.split(' ').map((x,k)=>[x==='weather'?-7:x==='Zonguldak'?-30:0,2,k*.3]),e={a:.3,z:4,pa:[],f0:Array.from({length:99},(_,k)=>[.5+k*.03,k%10]),w},m=[[c,e],[c,e],[c,e]];
-  const l=m.map(()=>[0,c.s+'.',0,'','','',1,'']),r=evSum(m,l,'A2');if(r.p[0]!==3||r.p[3].join()!=='weather'||r.f[0]!==3||r.t[0]!==3||r.g[0]!==3)return [2,r];
+  const l=m.map(()=>[0,c.s+'.',0,'','','',1,'']),r=evSum(m,l,'A2');if(r.p[0]!==3||r.p[3].join()!=='weather'||r.f[0]!==2||r.s!==0||r.t[0]!==3||r.g[0]!==3)return [2,r];
   const o=evSum(m.map(([c,e])=>[{...c,sv:0},e]),l.map(x=>{const y=[...x];y[6]=0;return y}),'A2');if(o.p[0]||o.g[0]||!o.f[0])return 3;const q=evSum([],[],'A2');return q.p[0]||q.f[0]||q.t[0]||q.g[0]?4:0})()""")==0
  # points, level and words of the talk; the web leaves out what was not measured
  assert run("""(()=>{const se=['Yesterday I visited my grandmother because she was ill','We cooked delicious soup and talked about her childhood','I think old stories are really interesting','My brother wants to become an engineer in Germany','He studies every evening although he is tired'].map(x=>[0,x,0,'','','',1,'']);
-  const r=evSum([],se,'A2',{sl:[1,2,2]});if(r.lv!=='B1'||r.lt||!r.k[0]||r.g[1]!==100||r.s)return [1,r];if(!evSum([],se,'A2',{}).lt||evSum([],[],'A2',{}).lv)return 2;
+  if(evSum([],se,'A2',{sl:[1,2,2]}).lv)return 4;const r=evSum([],se,'A2',{sl:[1,2,2,2,1,2,2,1,2,2]});if(r.lv!=='B1'||r.lt||!r.k[0]||r.g[1]!==100||r.s)return [1,r];if(!evSum([],se,'A2',{}).lt||evSum([],[],'A2',{}).lv)return 2;
   const n=evNet({p:[2,60],f:[0,0],t:[0,0],g:[3,90],k:[2,70]});return (n.match(/<circle/g)||[]).length===3&&n.includes('–')&&!evNet({p:[2,60]})?0:3})()""")==0
  # sentences end at . ? ! only; every one has its own Turkish
  assert run("""(()=>{const E='Good morning. I am at a small cafe, near the park, and it smells like fresh bread. What did you have for breakfast today?',T='Günaydın. Parkın yanında, küçük bir kafedeyim. Taze ekmek kokuyor. Bugün kahvaltıda ne yedin?';const a=arCum(E);
@@ -109,7 +112,7 @@ with sync_playwright() as pw:
  assert run("(()=>{const a=evCard(null,1);owSet(c=>{c.sh=['konusma']});const b=evCard(null,1);owSet(c=>{c.sh=[]});return a===''&&b.includes('Konuşman nasıldı?')&&evCard(null,1)===''})()")
  run("ARA=null;go('ara');true")
  p.locator('[data-act=blset]').click();p.wait_for_timeout(300)
- assert p.locator('[data-act=blsw]').count()==4
+ assert p.locator('[data-act=blsw]').count()==2 and p.locator('[data-coach]').count()==6
  run("blAdd({t0:1},'I live in Ankara');blSheet();true");p.locator('[data-act=bldel]').click();assert run('blL().length')==0
  assert run("document.documentElement.scrollWidth<=innerWidth")
  assert not errors,errors

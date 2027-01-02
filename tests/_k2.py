@@ -61,11 +61,11 @@ with sync_playwright() as pw:
  # the summary judges only what it can know: no verdict offline or with too little speech, names are not judged
  print(run("""(()=>{if(evTx('It is 9:30, I am 25.')!=='It is nine thirty I am twenty five'||evTx('In 1999 I was born.'))return 1;
   const c={s:'I think the weather is very nice in Zonguldak today',sv:1,d:5},w=c.s.split(' ').map((x,k)=>[x==='weather'?-7:x==='Zonguldak'?-30:0,2,k*.3]),e={a:.3,z:4,pa:[],f0:Array.from({length:99},(_,k)=>[.5+k*.03,k%10]),w},m=[[c,e],[c,e],[c,e]];
-  const l=m.map(()=>[0,c.s+'.',0,'','','',1,'']),r=evSum(m,l,'A2');if(r.p[0]!==3||r.p[3].join()!=='weather'||r.f[0]!==3||r.t[0]!==3||r.g[0]!==3)return [2,r];
+  const l=m.map(()=>[0,c.s+'.',0,'','','',1,'']),r=evSum(m,l,'A2');if(r.p[0]!==3||r.p[3].join()!=='weather'||r.f[0]!==2||r.s!==0||r.t[0]!==3||r.g[0]!==3)return [2,r];
   const o=evSum(m.map(([c,e])=>[{...c,sv:0},e]),l.map(x=>{const y=[...x];y[6]=0;return y}),'A2');if(o.p[0]||o.g[0]||!o.f[0])return 3;const q=evSum([],[],'A2');return q.p[0]||q.f[0]||q.t[0]||q.g[0]?4:0})()"""));1
  run("ARA=null;go('ara');true")
  p.locator('[data-act=blset]').click();p.wait_for_timeout(300)
- assert p.locator('[data-act=blsw]').count()==4
+ assert p.locator('[data-act=blsw]').count()==2 and p.locator('[data-coach]').count()==6
  run("blAdd({t0:1},'I live in Ankara');blSheet();true");p.locator('[data-act=bldel]').click();assert run('blL().length')==0
  assert run("document.documentElement.scrollWidth<=innerWidth")
  assert not errors,errors
