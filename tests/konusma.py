@@ -55,8 +55,8 @@ with sync_playwright() as pw:
   }return !arInt('My brother is at B1')&&!arInt('My level is B1?')&&!arInt('My level is B1 but I need A2')})()''')
  # slowly stays slow, also in the free talk; a wish brings no points
  assert run("""(()=>{for(const id of['is1','']){const o=mk(id);o.sb=0;const r=sy(o,'Can you speak slowly please');if(!o.slow||!/slowly/.test(r[0])||o.xp||o.n)return 1;sy(o,'Normal speed please');if(o.slow)return 2;sy(o,"I don't understand");if(o.tr!==2||!o.mx||!o.hq)return 3}return 0})()""")==0
- # corrections: on the screen, gone once said right, off when unwanted
- assert run("""(()=>{let o=mk('');delete S.sn.dzk;sy(o,'Yesterday I go to school.');if(o.cx||!o.l[0][3])return 6;S.sn.dzk=1;o=mk('');sy(o,'Yesterday I go to school.');if(!o.cx)return 1;const r=sy(o,o.cx[3]);if(!/exactly/.test(r[0]))return [2,r];sy(o,"Don't correct me");if(S.sn.dzk!==0)return 3;sy(o,'Yesterday I go to school.');if(o.cx)return 4;sy(o,'Correct my mistakes please');return S.sn.dzk===0?5:0})()""")==0
+ # corrections: never during the call, whatever was set before; they wait for the dialogue at the end
+ assert run("""(()=>{S.sn.coach_fix=S.sn.dzk=1;const o=mk('');sy(o,'Yesterday I go to school.');if(o.cx||!o.l[0][3]||coachOpt('fix')!==0)return 1;if(!arTalk(o.l).includes('ipu'))return 2;sy(o,"Don't correct me");if(S.sn.coach_fix!==0)return 3;sy(o,'Correct my mistakes please');if(S.sn.coach_fix!==0)return 4;return /Konuşurken/.test(coachControls())?5:0})()""")==0
  # memory: notes by rules, never the name to the server, nothing unless it is switched on, one or all can be deleted
  assert run("""(()=>{blWipe();blG().r=1;const o=mk('');for(const t of['My name is Ahmet','I am a teacher','I live in Ankara','I love playing chess','I have two cats',"I don't like rain",'I have an exam on Friday','Do you like tea','I am tired'])blAdd(o,t);
   const k=blL().map(x=>x.k).sort().join();if(k!=='ad,hay,is,plan,sev,sevme,yer')return [1,k,JSON.stringify(blL())];if(typeof blSrv!=='undefined'||blHi())return 2;blG().u=1;blL().forEach(x=>x.t-=864e5);if(!blHi())return 4;
@@ -84,17 +84,32 @@ with sync_playwright() as pw:
  en9='Good morning. I am at a small cafe near the park and it smells like fresh bread. What did you have for breakfast today?';tr9='Günaydın. Parkın yanında bir kafedeyim ve taze ekmek kokuyor. Bugün kahvaltıda ne yedin?'
  run("clearTimeout(ART0);ARA.st='me';ARA.l.push([1,'"+en9+"','"+tr9+"']);refreshView();ARA.sb=0;ARA.st='me';arPaint();window.su0=$('#arst').hidden;ARA.su=1;ARA.st='t';ARV=1;ARF1=arLast()[1];ARF0=Date.now();arPaint();window.t0=bxT();window.sbn=0;new MutationObserver(()=>sbn++).observe($('#arsb'),{childList:true,subtree:true,characterData:true,attributes:true});true")
  assert run('su0'),'without the button there is no subtitle'
- b9=p.locator('#arsb .sbs');assert p.locator('#arsb .sbs span').inner_text()==en9 and run('sbOk()')
- # while the voice goes on, in pieces or from the beginning again, nothing changes
- for k in range(6):run("ARF0=Date.now()-"+str([0,4000,200,6000,0,9000][k])+";arPaint();true");p.wait_for_timeout(120)
- assert run('sbn')==0
- b9.click();assert p.locator('#arsb .sbs span').inner_text()==tr9 and run('sbOk()&&bxT()===t0');run("ARV=0;ARA.st='me';arPaint();true");assert p.locator('#arsb .sbs span').inner_text()==tr9
- b9.click();assert p.locator('#arsb .sbs span').inner_text()==en9
+ b9=p.locator('#arsb .sbs');s9=lambda:p.locator('#arsb .sbs span').inner_text();assert s9()=='Good morning.' and run('sbOk()')
+ # sentence after sentence, only forward: also when the voice comes in pieces or its clock begins again; after the last word all of it
+ run("SP.cur=null;sbTick(ARA);window.sbl=[];new MutationObserver(()=>{const e=$('#arsb .sbs span');e&&sbl.push(e.textContent)}).observe($('#arsb'),{childList:true});true")
+ for k in [0,4000,200,0,9500,0,300]:run("ARF0=Date.now()-"+str(k)+";true");p.wait_for_timeout(260)
+ assert run('sbl')==['I am at a small cafe near the park and it smells like fresh bread.','What did you have for breakfast today?'],run('sbl')
+ b9.click();assert s9()=='Bugün kahvaltıda ne yedin?' and run('sbOk()&&bxT()===t0');run("ARV=0;ARA.st='me';arPaint();true");assert s9()==tr9 and run('sbOk()')
+ b9.click();assert s9()==en9
  # a very long line stays below the chin: the label moves to the edge, the rest can be scrolled to
  run("ARA.l.push([1,'"+en9+" "+en9+" "+en9+"','"+tr9+"']);arPaint();true");assert run("$('#arst').classList.contains('uz')&&$('#arsb').classList.contains('kay')&&$('#arsb').getBoundingClientRect().top>=$('#tlv').getBoundingClientRect().bottom-$('#tlv').getBoundingClientRect().height*(TLC-.01)&&parseFloat(getComputedStyle($('#arsb')).fontSize)>=13");run("ARA.l.pop();arPaint();true")
  # the X beside the bar, the bulb beside the button; help opens only by it; the XP fills the bar when it arrives
- assert p.locator('.art [data-act=arab]').count()==1 and p.locator('.ard [data-act=arab]').count()==0 and p.locator('.ahp').count()==0
- p.locator('.arc [data-act=arhp]').click();assert p.locator('.ahp').count()==1;p.locator('.arc [data-act=arhp]').click();assert p.locator('.ahp').count()==0
+ assert p.locator('.art [data-act=arab]').count()==1 and p.locator('.ard [data-act=arab]').count()==0 and p.locator('.arfk').count()==0
+ # the bulb: two whole answers above his head, nothing below; the learner's own name; corrections only after the call
+ run("S.prof.name='Ada';ARA.l.push([1,'Nice! What’s your name?','Güzel! Adın ne?']);ARA.ms=null;ARA.of=null;ARA.st='me';ARA.rc=0;arPaint();true");p.locator('.arc [data-act=arhp]').click()
+ assert p.locator('#arms .arfk b').all_inner_texts()==['My name is Ada.','I am Ada.'] and p.locator('#arhl,.ahp').count()==0
+ run("ARA.l[ARA.l.length-1][1]='What is your favourite colour?';ARA.fk={'What is your favourite colour?':['I like blue.|Maviyi severim.','My favourite colour is red.|En sevdiğim renk kırmızı.']};ARA.ide=null;arPaint();true");assert p.locator('#arms .arfk b').first.inner_text()=='I like blue.'
+ p.locator('.arc [data-act=arhp]').click();assert p.locator('.arfk').count()==0;run("ARA.l.pop();ARA.l.push([0,'I wake up 8.',2,'I wake up at 8.','','',3,'']);arPaint();true");assert 'wake' not in p.locator('#arms').inner_text();run("ARA.l.pop();true")
+ # every prepared question has two different answers without a gap
+ assert run('''(()=>{const o={ai:0,ms:null,l:[],lv:'A2',ak:new Set()},old=ARA,bad=[];ARA=o;try{for(const q of [...ART.flatMap(a=>a[5]),...Object.values(ARP).flatMap(x=>x.o.map(y=>y.slice(1))),...ARDQ.map(y=>y.slice(2)),...ARG1]){o.q=q;o.l=[[1,...arP(q[0])]];const a=arIde(o);if(a.length!==2||a[0]===a[1]||a.some(x=>/…|\\{/.test(x)||!arP(x)[1])||ARIQ.includes(a[1]))bad.push([q[0],a])}}finally{ARA=old}return bad})()''')==[],'ideas'
+ # the list to revise: words, sentences and grammar without the server; to the server only with leave, never in a role play or to OpenAI
+ assert run('''(()=>{const sv=[0,0,0,S.sn.tlr,ARA];
+  const o=ARA={ai:0,ms:null,l:[[1,'Hi!','']],ak:new Set(),q:ARG1[0],n:3,lv:'A2',pl:'ev',rv:{w:[['journey','yolculuk']],s:[['Long time no see.','Görüşmeyeli uzun zaman oldu.']],d:[{t:'Geniş zaman',en:'Present Simple',x:['I *work* here.','Burada çalışıyorum.']}],ph:1}};
+  try{const it=t=>(arInt(t)||[])[0];if(it('Can we practise my words')!=='rv'||it('Let’s talk about my grammar')!=='rv'||it('I work with words')||(arInt('kelimelerimi tekrar edelim',1)||[])[0]!=='rv')return 1;
+   if(!/journey/.test(rvGo(o,'practise my words').en)||!/Long time/.test(rvGo(o,'my sentences').en)||!/I work here/.test(rvGo(o,'my grammar').en))return 2;
+   if(!/^I often use “journey”/.test(arIde(Object.assign(o,{l:[[1,rvQ(Object.assign(o,{ak:new Set()}),'w')[0].split('|')[0],'']],q:rvQ(Object.assign(o,{ak:new Set()}),'w')}))[0]))return 3;
+   S.sn.tlr=0;if(rvSend(o).tek)return 4;S.sn.tlr=1;const k=rvSend(o).tek;if(!k||k.k[0]!=='journey'||k.d[0]!=='Present Simple'||JSON.stringify(k).includes('yolculuk'))return 5;o.openai=1;if(rvSend(o).tek)return 6;o.openai=0;o.ms={};if(rvSend(o).tek)return 7;o.ms=null;o.ai=2;if(it('Can we practise my words'))return 8;return 0
+  }finally{S.sn.tlr=sv[3];ARA=sv[4]}})()''')==0
  assert run("""(()=>{const h=arTalk([[0,'my name Ali',2,'My name is Ali.','','',3,''],[0,"I'd like to visit London",2,'','','',1,'']]);return (h.match(/class="bb2"/g)||[]).length===2&&h.includes('arok ipu')?0:h})()""")==0
  # the button opens it, the next thing he says closes it
  assert run("(()=>{const q=window.ck9=[];ARA.st='me';arAgain();q.push(ARA.su);arTilo('Nice. Do you like tea?','Güzel. Çay sever misin?');q.push(ARA.su);return q.join()})()")=='1,0'
@@ -114,7 +129,7 @@ with sync_playwright() as pw:
  assert run("(()=>{const a=evCard(null,1);owSet(c=>{c.sh=['konusma']});const b=evCard(null,1);owSet(c=>{c.sh=[]});return a===''&&b.includes('Konuşman nasıldı?')&&evCard(null,1)===''})()")
  run("ARA=null;go('ara');true")
  p.locator('[data-act=blset]').click();p.wait_for_timeout(300)
- assert p.locator('[data-act=blsw]').count()==2 and p.locator('[data-coach]').count()==6
+ assert p.locator('[data-act=blsw]').count()==3 and p.locator('[data-coach]').count()==6
  run("blAdd({t0:1},'I live in Ankara');blSheet();true");p.locator('[data-act=bldel]').click();assert run('blL().length')==0
  assert run("document.documentElement.scrollWidth<=innerWidth")
  assert not errors,errors
