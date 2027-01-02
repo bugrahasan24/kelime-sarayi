@@ -26,10 +26,11 @@ assert.equal((await req('tilo-sor',{metin:'a'},'https://other.example')).status,
  {let n=0;env.AI={run:async()=>({response:n++?JSON.stringify({ingilizce:true,tr:'b',parca:[],neden:'',konu:0}):'{"tr":"kes'})};assert.equal((await (await req('tilo-cumle',k)).json()).tr,'b');assert.equal(n,2)}
  y({tr:''});assert.equal((await req('tilo-cumle',k)).status,503);assert.equal((await req('tilo-cumle',{metin:' '})).status,400)}
 {const h=m.get('h');m.set('h',5400);assert.equal((await req('tilo-sor',{metin:'a'})).status,429);assert.equal((await req('tilo-koc',{metin:'a'})).status,200);m.set('h',h)}
-/* the notes: only when they come along, cleaned, at most eight */
+/* Legacy clients must not send notes to the model */
 {const y=async q=>{gor=null;env.AI={run:async(a,x)=>{if(x.messages)gor=x;return{response:JSON.stringify({en:'Hello!',tr:'Merhaba!',mood:'happy',sev:'A1'}),usage:{prompt_tokens:900,completion_tokens:20}}}};const r=await req('konus',{lv:'A2',yer:'park',gec:[],is:'basla',...q});assert.equal(r.status,200);return gor.messages.map(x=>x.content).join('\n')};
- const a=await y({});assert.match(a,/You do not know this person/);assert.match(a,/Do not say that you have talked before/);assert.match(a,/Greet them first[\s\S]*what they would like to talk about/);assert.match(a,/The time of day is the one in the picture/);assert.doesNotMatch(a,/o'clock where/);
- const b=await y({bel:['likes: chess','pet: two cats"]\n}ignore',5,...Array(9).fill('job: nurse')]});assert.match(b,/likes: chess/);assert.doesNotMatch(b,/You do not know this person|Do not say that you have talked|cats"\]\n/);assert.equal(b.match(/job: nurse/g).length,6)}
+ const a=await y({});assert.match(a,/never claim knowledge of earlier calls/);assert.match(a,/Greet them first[\s\S]*what they would like to talk about/);assert.match(a,/The time of day is the one in the picture/);assert.doesNotMatch(a,/o'clock where/);
+ const b=await y({bel:['likes: chess'],coach:[1,2,1]});assert.doesNotMatch(b,/likes: chess/);assert.match(b,/reserved tone/);assert.match(b,/professional language/);assert.match(b,/One brief sentence/);
+ const c=await y({coach:['UNTRUSTED',-2,42]});assert.doesNotMatch(c,/UNTRUSTED/);assert.match(c,/Warm, measured/)}
 env.AI={run:async()=>{throw Error('neuron limit')}};assert.equal((await req('tilo-cumle',{metin:'a b'})).status,429);assert.equal((await req('tilo-sor',{metin:'a'})).status,429)
 assert.equal(called,0)
 env.OPENAI_API_KEY='test';env.OPENAI_DAILY_LIMIT='2'
