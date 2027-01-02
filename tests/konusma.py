@@ -63,6 +63,25 @@ with sync_playwright() as pw:
   const c={s:'I think the weather is very nice in Zonguldak today',sv:1,d:5},w=c.s.split(' ').map((x,k)=>[x==='weather'?-7:x==='Zonguldak'?-30:0,2,k*.3]),e={a:.3,z:4,pa:[],f0:Array.from({length:99},(_,k)=>[.5+k*.03,k%10]),w},m=[[c,e],[c,e],[c,e]];
   const l=m.map(()=>[0,c.s+'.',0,'','','',1,'']),r=evSum(m,l,'A2');if(r.p[0]!==3||r.p[3].join()!=='weather'||r.f[0]!==3||r.t[0]!==3||r.g[0]!==3)return [2,r];
   const o=evSum(m.map(([c,e])=>[{...c,sv:0},e]),l.map(x=>{const y=[...x];y[6]=0;return y}),'A2');if(o.p[0]||o.g[0]||!o.f[0])return 3;const q=evSum([],[],'A2');return q.p[0]||q.f[0]||q.t[0]||q.g[0]?4:0})()""")==0
+ # points, level and words of the talk; the web leaves out what was not measured
+ assert run("""(()=>{const se=['Yesterday I visited my grandmother because she was ill','We cooked delicious soup and talked about her childhood','I think old stories are really interesting','My brother wants to become an engineer in Germany','He studies every evening although he is tired'].map(x=>[0,x,0,'','','',1,'']);
+  const r=evSum([],se,'A2',{sl:[1,2,2]});if(r.lv!=='B1'||r.lt||!r.k[0]||r.g[1]!==100||r.s)return [1,r];if(!evSum([],se,'A2',{}).lt||evSum([],[],'A2',{}).lv)return 2;
+  const n=evNet({p:[2,60],f:[0,0],t:[0,0],g:[3,90],k:[2,70]});return (n.match(/<circle/g)||[]).length===3&&n.includes('–')&&!evNet({p:[2,60]})?0:3})()""")==0
+ # sentences end at . ? ! only; every one has its own Turkish
+ assert run("""(()=>{const E='Good morning. I am at a small cafe, near the park, and it smells like fresh bread. What did you have for breakfast today?',T='Günaydın. Parkın yanında, küçük bir kafedeyim. Taze ekmek kokuyor. Bugün kahvaltıda ne yedin?';const a=arCum(E);
+  if(a.length!==3||!a[1].includes(','))return [1,a];if(arTrK(E,T,0)!=='Günaydın.'||arTrK(E,T,1)!=='Parkın yanında, küçük bir kafedeyim. Taze ekmek kokuyor.'||arTrK(E,T,2)!=='Bugün kahvaltıda ne yedin?')return [2,arTrK(E,T,1)];return arCum('Mr. Brown is 3.5 m tall. Really?!').length===2?0:3})()""")==0
+ # hints: what to add, leave out or change; an answer to another question; praise names words that were said
+ assert run("""(()=>{if(!/“is” ekle/.test(arWhy('my name Ali',arCor('my name Ali')))||!/“go” yerine “went”/.test(arWhy('Yesterday I go home','Yesterday I went home'))||!/“the” çıkar/.test(arWhy('I like the football','I like football')))return 1;
+  const o=mk('');S.prof.name='Ada';o.l=[[1,'Hi! What is your name?','']];if(arOffQ(o,'I am a teacher')!=='My name is Ada.'||arOffQ(o,'My name is Ali')||arOffQ(o,'What is your name'))return 2;
+  if(!/I’d like to/.test(arIyi("I'd like to visit London"))||arIyi('My cat sleeps a lot'))return 3;const h=ipHTML('I am a teacher','My name is Ada.',AROFF,4,0);if(!h.includes('İpucu')||!h.includes('ipu'))return 4;
+  o.ai=0;o.q=ARG1[0];const r=arNext(o,'banana table seven window');return ARODD.some(x=>r.en.startsWith(x.split('|')[0]))?0:[5,r.en]})()""")==0
+ # the subtitle: a strip of its own under the picture, two lines at most while he speaks, no Turkish before a tap
+ run("ARA=null;S.sn.az=0;S.prof.age=30;go('ara');true");p.wait_for_timeout(1200);run("arCall();true");p.wait_for_timeout(500)
+ run("""clearTimeout(ART0);ARA.st='me';ARA.l.push([1,'Good morning. I am at a small cafe near the park and it smells like fresh bread. What did you have for breakfast today?','Günaydın. Parkın yanında bir kafedeyim ve taze ekmek kokuyor. Bugün kahvaltıda ne yedin?']);refreshView();ARA.sb=1;ARA.st='t';arPaint();true""")
+ assert run("$$('#arsb p').every(x=>{x.classList.add('cur');const n=Math.round(x.clientHeight/parseFloat(getComputedStyle(x).lineHeight));x.classList.remove('cur');return n<3})")
+ run("ARA.st='me';arPaint();true");assert p.locator('#arsb .sbs').count()==3 and 'Günaydın' not in p.locator('#arsb').inner_text()
+ p.locator('#arsb .sbs').nth(1).click();assert p.locator('#arsb .sbt').inner_text()=='Parkın yanında bir kafedeyim ve taze ekmek kokuyor.'
+ assert run("$('#arst').getBoundingClientRect().top>=$('.ars').getBoundingClientRect().bottom-1")
  run("ARA=null;go('ara');true")
  p.locator('[data-act=blset]').click();p.wait_for_timeout(300)
  assert p.locator('[data-act=blsw]').count()==4
