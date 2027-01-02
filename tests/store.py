@@ -74,6 +74,28 @@ with sync_playwright() as pw:
   assert run("arSt({st:'me',mn:'no_mic'}).includes('bulunamadı')")
   run("nativeSpeak('Two tickets, please.',.9)")
   assert run("calls.at(-1)==='Two tickets, please.'&&!nativeReading")
+  if w==390:
+   run("S.prof.name='MiraTest';loadPH().then(()=>true)")
+   assert run("SP.an.backup.size===275")
+   assert run("!dlSource(343,dlLine(343)[1])")  # Native voice takes precedence.
+   run("window.Capacitor=undefined;S.set.pro=1;DEVOK=false;true")
+   coverage=run("""DL.flatMap((d,k)=>d.l.map((r,j)=>{
+     const i=DLOFF[k]+j,src=dlSource(i,r[1]);
+     return src?src[0]:r[1].toLowerCase().includes('miratest')?'name':'missing'
+   }))""")
+   assert coverage.count("name")==7 and coverage.count("backup")==275 and "missing" not in coverage,coverage.count("missing")
+   assert run("""(async()=>{
+    for(let k=0;k<DL.length;k++)for(let j=0;j<DL[k].l.length;j++){
+     const src=dlSource(DLOFF[k]+j,DL[k].l[j][1]);
+     if(!src)continue; // The seven personalized lines are checked above.
+     const x=await spClip(...src);
+     if(!x||src[0]==='backup'&&x.b.duration<x.off+x.dur-.024)return false;
+     const sr=x.b.sampleRate,v=x.b.getChannelData(0).subarray(Math.round(x.off*sr),Math.round((x.off+x.dur)*sr));
+     if(!v.length||!(v.reduce((s,q)=>s+q*q,0)/v.length>.0001))return false
+    }
+    return true
+   })()""")
+   print(len(coverage),"dialogue lines, all fixed clips decoded",flush=True)
   assert not errors,errors
   print(w,theme,'OK',flush=True)
   p.close()

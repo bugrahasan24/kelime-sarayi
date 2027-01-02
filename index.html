@@ -4581,12 +4581,17 @@ const lru=(m,k,v,n)=>{m.delete(k);m.set(k,v);while(m.size>n)m.delete(m.keys().ne
 function getB(u,o,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(u,{...o,signal:c.signal}).then(async r=>{if(!r.ok)throw 0;return[r,await r.arrayBuffer()]}).finally(()=>clearTimeout(t))}
 const txJ=b=>JSON.parse(new TextDecoder().decode(b));
 /* where every recording of Tilo starts: counted up once from the lengths */
-function anMake(d){const o={s:d.s,l:d.l,a:{},ti:new Map(d.t.map((t,i)=>[t,i]))};for(const k in d.l){const l=d.l[k],n=d.s[k],a=o.a[k]=new Uint32Array(l.length);for(let i=1;i<l.length;i++)a[i]=i%n?a[i-1]+l[i-1]:0}return o}
-function spIdx(){if(!SP.idx)SP.idx=getB('a/anl.json?v=7fe68edf',{},9000).catch(()=>getB('a/anl.json?v=7fe68edf',{},15000)).then(([,b])=>{SP.ok=true;SP.fail=0;return SP.an=anMake(txJ(b))}).catch(()=>{SP.idx=null;if(++SP.fail>2){SP.ok=false;setTimeout(()=>{SP.ok=true;SP.fail=0},30000)}return null});
+function anMake(d){const o={backup:new Map(Object.entries(d.backup||{})),s:d.s,l:d.l,a:{},ti:new Map(d.t.map((t,i)=>[t,i]))};for(const k in d.l){const l=d.l[k],n=d.s[k],a=o.a[k]=new Uint32Array(l.length);for(let i=1;i<l.length;i++)a[i]=i%n?a[i-1]+l[i-1]:0}return o}
+function spIdx(){if(!SP.idx)SP.idx=getB('a/anl.json?v=8192d810',{},9000).catch(()=>getB('a/anl.json?v=8192d810',{},15000)).then(([,b])=>{SP.ok=true;SP.fail=0;return SP.an=anMake(txJ(b))}).catch(()=>{SP.idx=null;if(++SP.fail>2){SP.ok=false;setTimeout(()=>{SP.ok=true;SP.fail=0},30000)}return null});
  return S&&vcNow()==='holden'?holIdx().then(()=>SP.idx):SP.idx}
 let HOP=null;const holIdx=()=>HOP=HOP||getB('a/idx.json?v=ab1d4397',{},12000).then(([,b])=>SP.ix=txJ(b)).catch(()=>{HOP=null;return null});
 /* one recording: {n: pack, c: where it is in it, d: length in ms, a: 1 = Tilo}; null when there is none */
-function spEnt(k,i){if(k!=='t'&&SP.ix&&vcNow()==='holden'){const e=SP.ix[k]&&SP.ix[k][i];if(e&&e.length<=3)return{n:spName(k,i,SP.ix),c:cutOf(e),d:e[1],h:1}}
+function spEnt(k,i){
+ if(k==='backup'){
+  const e=SP.an&&SP.an.backup.get(i);
+  return e?{n:'dub'+p2(e[2]),c:cutL(e[0],e[1]),d:e[1]*FRM,a:1}:null
+ }
+ if(k!=='t'&&SP.ix&&vcNow()==='holden'){const e=SP.ix[k]&&SP.ix[k][i];if(e&&e.length<=3)return{n:spName(k,i,SP.ix),c:cutOf(e),d:e[1],h:1}}
  const A=SP.an;if(!A)return null;if(k==='t')i=A.ti.get(i);const l=A.l[k]&&A.l[k][i];return l?{n:(k==='t'?'tn':k)+p2(Math.floor(i/A.s[k])),c:cutL(A.a[k][i],l),d:l*FRM,a:1}:null}
 /* which recording says this text */
 let ANF=null;const anKey=t=>String(t).toLowerCase().replace(/[’]/g,"'").replace(/[^a-z0-9']+/g,' ').trim();
@@ -4685,7 +4690,10 @@ async function nativeSpeak(t,rate){
  const bridge=nativeReader();if(!bridge)return spFail(2);
  const tok=nativeReading=spTok;spkFx(true);
  try{await bridge.oku({text:t,rate:rate||S.set.rate||1,lang:S.set.acc||'en-US'})}
- catch(e){if(tok===spTok)spFail(2)}
+ catch(e){if(tok===spTok){
+  if(spEnt('backup',t)){nativeReading=0;spkFx(false);return spPlay('backup',t,()=>spFail(2))}
+  spFail(2)
+ }}
  finally{if(nativeReading===tok){nativeReading=0;if(tok===spTok)spkFx(false)}}
 }
 const hasAudio=()=>!!TTS||DEVOK||SP.ok||!!nativeReader();
@@ -4738,11 +4746,17 @@ function dlSource(i,t){
   if(spEnt('d',i))return ['d',i];
   const match=anFind(t);if(match&&spEnt(...match))return match
  }
- return u?['T',u]:null
+ if(u)return ['T',u];
+ // Fixed lines only. Leave names and the learner's selected system voice alone.
+ return !DEVOK&&!TTS&&!nativeReader()&&spEnt('backup',t)?['backup',t]:null
 }
 function dlPre(i){const ln=dlLine(i);if(ln){const src=dlSource(i,ln[1]);if(src)spPre(...src)}}
-function speakD(i){
+function speakD(i,loaded){
  const ln=dlLine(i);if(!ln||micYield(()=>speakD(i)))return;
+ if(!loaded&&SP.ok&&(!SP.an||useRec()&&!SP.ix)){
+  const tok=VCT=++spTok;spStop();stopTTS();
+  return spIdx().then(()=>{if(tok===spTok)return speakD(i,true)})
+ }
  const t=ln[1],fb=()=>synth(t,dlTi(i)),src=dlSource(i,t);
  if(src)return spPlay(...src,fb);
  fb()
@@ -6840,7 +6854,7 @@ const YAS={
   ['Hesabın',['Şifreni kimseyle paylaşma. Hesabınla yapılanlardan sen sorumlusun.','Doğru ve sana ait bir e-posta adresi kullan.','Hesabını istediğin zaman silebilirsin.']],
   ['Uyman gerekenler',['İsminde ve resminde hakaret, küfür ya da başkasının kimliğini kullanma.','Lig ve yarışlarda hile yapma, uygulamayı bozmaya çalışma.','Dersleri, sesleri ve çizimleri izinsiz kopyalayıp dağıtma. Bunların hakları sahiplerine aittir.']],
   ...(PWA?[['Tilo’nun sesi','İnternetli Tilo’yu açarsan sesini üreten model (Supertonic 3, OpenRAIL-M lisansı) telefonuna iner. Bu modeli yasalara aykırı işlerde, birini taklit etmek, aldatmak, taciz etmek, ayrımcılık yapmak ya da zarar vermek için kullanamazsın. Yasakların tam listesi <a href="lisans.txt" target="_blank" rel="noopener">ses lisanslarındadır</a>.']]:[]),
- ['Ücretsiz ve Pro sürüm','Bazı bölümler TiloTalk Pro’dadır. Fiyat ve yenileme koşulları satın almadan önce açıkça gösterilir. Web denemesi yedi gün sonunda ödeme alınmadan biter. Mağaza aboneliklerinde ücretsiz deneme yalnızca uygun hesaplara, satın alma ekranında belirtilen süreyle sunulur. Zamanında iptal edilmezse deneme sonunda gösterilen tutar alınır ve abonelik her dönem yenilenir. Pro kodları kişiye özel ve tek kullanımlıktır, satılamaz.'],
+ ['Ücretsiz ve Pro sürüm','Bazı bölümler TiloTalk Pro’dadır. Fiyat ve yenileme koşulları satın almadan önce açıkça gösterilir. Web sürümünde yeni deneme veya satın alma başlatılmaz. Önceden başlayan web denemeleri yedi gün sonunda ödeme alınmadan biter. Mağaza aboneliklerinde ücretsiz deneme yalnızca uygun hesaplara, satın alma ekranında belirtilen süreyle sunulur. Zamanında iptal edilmezse deneme sonunda gösterilen tutar alınır ve abonelik her dönem yenilenir. Pro kodları kişiye özel ve tek kullanımlıktır, satılamaz.'],
   ['Sorumluluk',['Dersler ve seviye tespit sınavı bilgi amaçlıdır; resmî bir belge ya da sınav sonucu yerine geçmez.','Uygulamanın kesintisiz ve hatasız çalışacağı garanti edilemez. Misafir kullanımda telefon değişirse ya da uygulama silinirse ilerleme kaybolabilir.','Yasaların tanıdığı tüketici hakların saklıdır.']],
   ['Değişiklik ve hukuk','Koşullar değişirse uygulama yeni hâlini gösterir ve yeniden onayını ister. Bu koşullara Türkiye Cumhuriyeti hukuku uygulanır.']]],
  riza:()=>['Açık Rıza Metni',[
