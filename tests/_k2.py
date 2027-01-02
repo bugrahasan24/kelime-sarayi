@@ -55,8 +55,8 @@ with sync_playwright() as pw:
  # corrections: on the screen, gone once said right, off when unwanted
  assert run("""(()=>{let o=mk('');sy(o,'Yesterday I go to school.');if(!o.cx)return 1;const r=sy(o,o.cx[3]);if(!/exactly/.test(r[0]))return [2,r];sy(o,"Don't correct me");if(S.sn.dzk!==0)return 3;sy(o,'Yesterday I go to school.');if(o.cx)return 4;sy(o,'Correct my mistakes please');return S.sn.dzk===0?5:0})()""")==0
  # memory: notes by rules, never the name to the server, nothing unless it is switched on, one or all can be deleted
- assert run("""(()=>{blWipe();const o=mk('');for(const t of['My name is Ahmet','I am a teacher','I live in Ankara','I love playing chess','I have two cats',"I don't like rain",'I have an exam on Friday','Do you like tea','I am tired'])blAdd(o,t);
-  const k=blL().map(x=>x.k).sort().join();if(k!=='ad,hay,is,plan,sev,sevme,yer')return [1,k,JSON.stringify(blL())];if(blSrv().length||blHi())return 2;blG().u=1;if(blSrv().length!==6||JSON.stringify(blSrv()).includes('Ahmet'))return 3;blL().forEach(x=>x.t-=864e5);if(!blHi())return 4;
+ assert run("""(()=>{blWipe();blG().r=1;const o=mk('');for(const t of['My name is Ahmet','I am a teacher','I live in Ankara','I love playing chess','I have two cats',"I don't like rain",'I have an exam on Friday','Do you like tea','I am tired'])blAdd(o,t);
+  const k=blL().map(x=>x.k).sort().join();if(k!=='ad,hay,is,plan,sev,sevme,yer')return [1,k,JSON.stringify(blL())];if(typeof blSrv!=='undefined'||blHi())return 2;blG().u=1;blL().forEach(x=>x.t-=864e5);if(!blHi())return 4;
   sy(o,'Forget everything about me');if(!blL().length)return 5;sy(o,'Yes');if(blL().length)return 6;blG().r=0;blAdd(o,'I live in Ankara');const n=blL().length;blG().r=1;blG().u=0;blS();return n?7:0})()""")==0
  # the summary judges only what it can know: no verdict offline or with too little speech, names are not judged
  print(run("""(()=>{if(evTx('It is 9:30, I am 25.')!=='It is nine thirty I am twenty five'||evTx('In 1999 I was born.'))return 1;
