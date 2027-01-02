@@ -194,7 +194,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
         cur.starting = true;
         updateDoc(roomRef(code), { state: 'play', startAt: serverTimestamp() }).catch(() => { cur.starting = false; });
       }
-      if (cur.room && cur.room.state === 'play' && cur.k >= 0 && cur.k < cur.room.qs.length) paintBoard(); else refresh();
+      if (cur.room && cur.room.state === 'play' && cur.k >= 0 && cur.k < cur.room.qs.length) return; refresh();
     }));
   }
 
@@ -222,6 +222,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
 
   function showQ() {
     clearInterval(tick);
+    if (!R.k) top0();
     R.q = { t0: Date.now(), pick: null, done: false };
     refresh();
     const q = R.room.qs[R.k];
@@ -641,7 +642,11 @@ export function createLive({ db, KS, getUser, openLogin }) {
     if (document.getElementById('grcss')) return;
     const e = document.createElement('style'); e.id = 'grcss';
     e.textContent = `.lhead .ib[data-act=lvleave]{background:none;box-shadow:none;border:0;width:40px;margin:0 -8px 0 -6px;color:var(--mut)}.lhead .ib[data-act=lvleave] .i{width:27px;height:27px;stroke-width:2.6}
-.lhead #lbar{transition:width .1s linear}.lfb{flex:none;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800}
+.lhead #lbar{transition:width .1s linear}
+html .ls.lqf.lqf.lqf{--q:1;min-height:0;height:calc(var(--ah) - var(--mt,10px) - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}html.ios.imm .ls.lqf.lqf.lqf{height:calc(var(--ah) - var(--mt,28px) - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+.lqf>.lhead{flex:none;padding-bottom:calc(12px*var(--q))}.lqf>.qz{flex:1 0 auto;gap:calc(14px*var(--q));padding-bottom:0}.lqf .qp{flex:1 0 auto;min-height:0;padding:calc(14px*var(--q)) 14px}.lqf .q-sent{max-width:100%;font-weight:900;overflow-wrap:break-word}.lqf .q-sent.lqb{font-size:calc(28px*var(--fz,1))}.lqf .qp .q-sub{margin-top:calc(10px*var(--q))}
+.lqf .opts{flex:none;margin:0;gap:calc(clamp(7px,var(--ah)*.0143,12px)*var(--q))}.lqf .opts .opt{min-height:calc(clamp(50px,var(--ah)*.094,86px)*var(--q));padding:calc(8px*var(--q)) 14px}.lqf .opt>span:last-child{min-width:0;overflow-wrap:break-word}.lqf .opt .k{flex:none;width:calc(34px*var(--q));height:calc(34px*var(--q))}.lqf .big-say{zoom:var(--q)}.lqf>.lfb{padding-top:calc(8px*var(--q));min-height:calc(52px*var(--q));line-height:1.25}
+.lfb{flex:none;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800}
 .lrs{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}.lrs>.mas{flex:0 1 auto;width:auto;height:min(calc(var(--ah)*.2),180px);min-height:0;margin:0 auto 2px}
 .ltb{--gd:linear-gradient(160deg,#ffe9a3,#e9a92c 32%,#b8741a 52%,#ffd970 76%,#c9861f);position:relative;display:flex;flex-direction:column;border:4px solid transparent;border-radius:28px;background:linear-gradient(var(--card3),var(--card3)) padding-box,var(--gd) border-box;box-shadow:0 14px 34px -14px rgb(120 72 10/.55)}
 .lrs .ltb{flex:1 1 auto;min-height:calc(var(--n)*46px + 116px);max-height:calc(var(--n)*124px + 122px)}
@@ -697,6 +702,27 @@ export function createLive({ db, KS, getUser, openLogin }) {
   // Oyun ekranlarının başı, derslerdeki gibi: çıkış, çubuk, soru sayısı.
   const gHead = (bar, n) => `<div class="lhead"><button class="ib sm" data-act="lvleave" aria-label="Oyundan çık">${KS.ic('x')}</button>${bar}<span class="cnt" aria-label="Soru ${R.k + 1}/${n}">${R.k + 1}/${n}</span></div>`;
 
+  // Soru ekranı, iki oyunda da aynı. show: doğru cevap görünüyor.
+  function quiz(show, T) {
+    const { esc } = KS, n = R.room.qs.length, qd = R.room.qs[R.k], q = R.q, lf = Math.max(0, T - (Date.now() - q.t0)), big = qd.p.length < 28;
+    const opts = qd.o.map((x, j) => `<button class="opt ${show ? (j === qd.a ? 'right' : j === q.pick ? 'wrong' : 'dim') : q.done ? (j === q.pick ? 'lpk' : 'dim') : ''}" data-act="lvans" data-j="${j}" ${q.done ? 'disabled' : ''}><span class="k">${LTR[j]}</span><span>${esc(x)}</span></button>`).join('');
+    requestAnimationFrame(fit);
+    return `<div class="ls lqf">${gHead(`<div class="lbw"><div class="bar lbar9"><i id="lbar" style="width:${show ? 0 : lf / T * 100}%"></i></div></div>`, n)}
+<div class="qz k-mc"><div class="qp">${qd.l ? KS.lsSay('data-act="lvsay"') : ''}${qd.p ? `<p class="q-sent${big ? ' lqb' : ''}">${esc(qd.p).replace(/___/g, '<span class="blank">&nbsp;</span>')}</p>` : ''}<p class="q-sub">${esc(qd.s)}${show ? '' : ` · <span id="ltm">${Math.ceil(lf / 1000)}</span> sn`}</p></div><div class="opts">${opts}</div></div>
+<div class="lfb" aria-live="polite">${show ? `<b style="font-size:calc(18px*var(--fz,1));color:${q.ok ? 'var(--ok)' : 'var(--no)'}">${q.ok ? `Doğru! +${q.gain}` : q.pick < 0 ? 'Süre doldu' : 'Yanlış'}</b>${qd.f ? `<p class="muted" style="margin:3px 0 0;font-weight:800">${esc(qd.f)}</p>` : ''}` : grp() ? `<span class="muted" style="font-weight:800">${q.done ? 'Cevabın alındı, diğerleri bekleniyor' : ''}<br><span id="lcnt">${cntT()}</span></span>` : ''}</div></div>`;
+  }
+  // Soru, şıklar ve cevap satırı ekrana sığana kadar yazı (--fz) ve boşluklar (--q) birlikte küçülür. Aynı soruda yeniden büyümez.
+  function fit() {
+    const e = document.querySelector('.lqf'), q = R && R.q;
+    if (!e || !q) return;
+    const f = parseFloat(getComputedStyle(e.parentElement).getPropertyValue('--fz')) || 1, key = `${innerWidth}x${innerHeight}x${f}`;
+    if (q.fk !== key) { q.fk = key; q.fz = 1; }
+    const set = z => { e.style.setProperty('--q', z); e.style.setProperty('--fz', f * z); };
+    const over = () => e.scrollHeight > e.clientHeight + 1 || [...e.querySelectorAll('.qp,.opt')].some(x => x.scrollWidth > x.clientWidth + 1);
+    for (set(q.fz); q.fz > .4 && over(); set(q.fz)) q.fz = +(q.fz - .04).toFixed(2);
+  }
+  addEventListener('resize', () => requestAnimationFrame(fit));
+
   function groupView() {
     css();
     const { ic, esc } = KS;
@@ -736,12 +762,7 @@ ${lab('Soru sayısı')}<div class="chips lgc">${NS.map(n => chip('lvn', n, n ===
       return `<div class="ls">${gHead('<span style="flex:1"></span>', n)}<div class="lrs">${R.rk.length < 5 ? KS.mas('cheer', '') : ''}${rankHTML(sub)}</div></div>`;
     }
     if (R.k < n && R.q) {
-      const qd = r.qs[R.k], q = R.q, show = R.ph === 'a', lf = Math.max(0, GQT - (Date.now() - q.t0)), big = qd.p.length < 28;
-      const opts = qd.o.map((x, j) => `<button class="opt ${show ? (j === qd.a ? 'right' : j === q.pick ? 'wrong' : 'dim') : q.done ? (j === q.pick ? 'lpk' : 'dim') : ''}" data-act="lvans" data-j="${j}" ${q.done ? 'disabled' : ''}><span class="k">${LTR[j]}</span><span>${esc(x)}</span></button>`).join('');
-      const say = qd.l ? KS.lsSay('data-act="lvsay"') : '';
-      return `<div class="ls">${gHead(`<div class="lbw"><div class="bar lbar9"><i id="lbar" style="width:${show ? 0 : lf / GQT * 100}%"></i></div></div>`, n)}
-<div class="qz k-mc"><div class="qp">${say}${qd.p ? `<p class="q-sent" style="${big ? 'font-size:calc(28px*var(--fz,1));' : ''}font-weight:900">${esc(qd.p).replace(/___/g, '<span class="blank">&nbsp;</span>')}</p>` : ''}<p class="q-sub">${esc(qd.s)}${show ? '' : ` · <span id="ltm">${Math.ceil(lf / 1000)}</span> sn`}</p></div><div class="opts">${opts}</div></div>
-<div class="lfb" aria-live="polite">${show ? `<b style="font-size:calc(18px*var(--fz,1));color:${q.ok ? 'var(--ok)' : 'var(--no)'}">${q.ok ? `Doğru! +${q.gain}` : q.pick < 0 ? 'Süre doldu' : 'Yanlış'}</b>${qd.f ? `<p class="muted" style="margin:3px 0 0;font-weight:800">${esc(qd.f)}</p>` : ''}` : `<span class="muted" style="font-weight:800">${q.done ? 'Cevabın alındı, diğerleri bekleniyor' : ''}<br><span id="lcnt">${cntT()}</span></span>`}</div></div>`;
+      return quiz(R.ph === 'a', GQT);
     }
     // sonuç
     { const m0 = mine(); if (m0 && R.score < (m0.score || 0)) { R.score = m0.score; R.ok = m0.ok || 0; } }
@@ -882,7 +903,6 @@ ${all || R.solo ? xpCard() : ''}
     const side = (p, right) => `<div style="display:flex;align-items:center;gap:9px;flex:1;min-width:0;${right ? 'flex-direction:row-reverse;text-align:right' : ''}">${av(p ? p.av : -1, 44)}<span style="min-width:0;line-height:1.25"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${KS.esc(p ? p.name : '…')}</b><span style="display:flex;align-items:baseline;gap:6px;${right ? 'flex-direction:row-reverse' : ''}"><b style="font-size:calc(19px*var(--fz,1));color:var(--am)">${p ? p.score || 0 : 0}</b><small class="muted">${p ? (p.done ? (left(p) ? 'Ayrıldı' : 'Bitirdi') : (p.k || 0) + '/' + n) : ''}</small></span></span></div>`;
     return `<div class="sr2" style="gap:6px">${side(m, false)}<b class="muted" style="flex:none">VS</b>${side(o, true)}</div>`;
   }
-  function paintBoard() { const el = document.getElementById('lsb'); if (el) el.innerHTML = vs(); }
 
   // Oyun, galibiyet ve kazanma oranı: iki yarış sayfasının üstünde.
   const stat = k => KS.onc ? KS.onc(k) : '';
@@ -935,18 +955,8 @@ ${all || R.solo ? xpCard() : ''}
 
     // oyun
     if (R.k >= 0 && R.k < n && R.q) {
-      const qd = r.qs[R.k], q = R.q;
-      const left = Math.max(0, QT() - (Date.now() - q.t0));
-      const opts = qd.o.map((x, j) => {
-        const cls = q.done ? (j === qd.a ? 'right' : j === q.pick ? 'wrong' : 'dim') : '';
-        return `<button class="opt ${cls}" data-act="lvans" data-j="${j}" ${q.done ? 'disabled' : ''}><span class="k">${LTR[j]}</span><span>${esc(x)}</span></button>`;
-      }).join('');
-      const big = qd.p.length < 28;
-      return `${head(`Soru ${R.k + 1}/${n}`)}
-<div style="height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:-4px 0 10px"><div id="lbar" style="height:100%;width:${q.done ? 0 : left / QT() * 100}%;background:var(--am);transition:width .2s linear"></div></div>
-<div class="qz k-mc"><div class="qp"><p class="q-sent" style="${big ? 'font-size:calc(30px*var(--fz,1));' : ''}font-weight:900">${esc(qd.p)}</p><p class="q-sub">${esc(qd.s)} · <span id="ltm">${Math.ceil(left / 1000)}</span> sn</p></div><div class="opts">${opts}</div></div>
-${q.done ? `<p style="text-align:center;font-weight:900;margin:10px 0;color:${q.ok ? 'var(--ok)' : 'var(--no)'}">${q.ok ? `Doğru! +${q.gain}` : q.pick < 0 ? 'Süre doldu' : 'Yanlış'}</p>` : ''}
-<div class="grp" id="lsb" style="margin-top:12px">${vs()}</div>`;
+      css();
+      return quiz(R.q.done, QT());
     }
 
     // sonuç (biten odaya yeniden girilirse sayılar oyuncunun kaydından gelir)
@@ -1017,8 +1027,8 @@ ${xpCard()}
     pending();
   }
 
-  // Grup oyunu ekranın tamamını kaplar: üst çubuk ve alt sekmeler görünmez.
-  const full = () => !!(me() && onLive() && grp());
+  // Sorular ve grup oyunu ekranın tamamını kaplar: üst çubuk ve alt sekmeler görünmez.
+  const full = () => !!(me() && onLive() && (grp() || R && R.q && playing()));
 
   return { render, act, onUser, pending, playing, full, askLeave, moved, sweep };
 }

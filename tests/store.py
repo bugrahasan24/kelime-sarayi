@@ -76,7 +76,7 @@ with sync_playwright() as pw:
   assert run("calls.at(-1)==='Two tickets, please.'&&!nativeReading")
   if w==390:
    run("S.prof.name='MiraTest';loadPH().then(()=>true)")
-   assert run("SP.an.backup.size===275")
+   assert run("SP.an.backup.size===280")
    assert run("!dlSource(343,dlLine(343)[1])")  # Native voice takes precedence.
    run("window.Capacitor=undefined;S.set.pro=1;DEVOK=false;true")
    coverage=run("""DL.flatMap((d,k)=>d.l.map((r,j)=>{
