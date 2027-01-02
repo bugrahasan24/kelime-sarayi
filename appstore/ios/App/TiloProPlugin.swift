@@ -78,7 +78,6 @@ public class TiloProPlugin: CAPPlugin, CAPBridgedPlugin, AVSpeechSynthesizerDele
         readingEnded(utterance)
     }
 
-    private var liste: [String: Product] = [:]
     private var dinleyen: Task<Void, Never>?
 
     /// Başka cihazda alınan, onay bekleyip sonradan onaylanan ya da iade edilen abonelikler buradan gelir.
@@ -105,26 +104,32 @@ public class TiloProPlugin: CAPPlugin, CAPBridgedPlugin, AVSpeechSynthesizerDele
         if let p = ortak { p.hedefle(u) } else { bekleyen = u }
     }
 
-    private func urunleriAl() async {
-        guard liste.count < Self.urunler.count else { return }
-        guard let p = try? await Product.products(for: Array(Self.urunler.values)) else { return }
-        for (ad, kimlik) in Self.urunler { if let u = p.first(where: { $0.id == kimlik }) { liste[ad] = u } }
+    // Each request reads a single StoreKit snapshot, even when a restore overlaps a refresh.
+    private func urunleriAl() async -> [String: Product] {
+        guard let products = try? await Product.products(for: Array(Self.urunler.values)) else { return [:] }
+        var result: [String: Product] = [:]
+        for (ad, kimlik) in Self.urunler {
+            result[ad] = products.first(where: { $0.id == kimlik })
+        }
+        return result
+    }
+
+    private func haftalikDeneme(_ u: Product) async -> Bool {
+        guard let a = u.subscription, let offer = a.introductoryOffer, offer.paymentMode == .freeTrial,
+              (offer.period.unit == .week && offer.period.value * offer.periodCount == 1 ||
+               offer.period.unit == .day && offer.period.value * offer.periodCount == 7) else { return false }
+        return await a.isEligibleForIntroOffer
     }
 
     private func cevap() async -> [String: Any] {
-        await urunleriAl()
+        let liste = await urunleriAl()
         var acik = "", planlar: [String: Any] = [:]
         for await sonuc in Transaction.currentEntitlements {
             guard case .verified(let t) = sonuc, t.revocationDate == nil else { continue }
             if let ad = Self.urunler.first(where: { $0.value == t.productID })?.key { acik = ad }
         }
         for (ad, u) in liste {
-            var deneme = 0
-            if let a = u.subscription, let offer = a.introductoryOffer,
-               offer.paymentMode == .freeTrial,
-               (offer.period.unit == .week && offer.period.value * offer.periodCount == 1 ||
-                offer.period.unit == .day && offer.period.value * offer.periodCount == 7),
-               await a.isEligibleForIntroOffer { deneme = 1 }
+            let deneme = (await haftalikDeneme(u)) ? 1 : 0
             planlar[ad] = ["n": NSDecimalNumber(decimal: u.price).doubleValue, "tr": deneme, "display": u.displayPrice]
         }
         return ["on": acik.isEmpty ? 0 : 1, "id": acik, "cur": liste.values.first?.priceFormatStyle.currencyCode ?? "TRY", "pl": planlar]
@@ -137,8 +142,13 @@ public class TiloProPlugin: CAPPlugin, CAPBridgedPlugin, AVSpeechSynthesizerDele
     @objc func al(_ call: CAPPluginCall) {
         let ad = call.getString("id") ?? ""
         Task { @MainActor in
-            await urunleriAl()
-            guard let u = liste[ad] else { return call.reject("urun yok") }
+            let liste = await urunleriAl()
+            guard let u = liste[ad], call.getString("display") == u.displayPrice,
+                  call.getBool("trial") == (await haftalikDeneme(u)) else {
+                var c = await cevap()
+                c["r"] = "degisti"
+                return call.resolve(c)
+            }
             do {
                 switch try await u.purchase() {
                 case .success(let sonuc):

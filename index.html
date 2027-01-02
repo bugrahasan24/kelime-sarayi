@@ -4679,7 +4679,7 @@ async function spPlay(k,i,fb){const sl=SLO,sq=sl===2?ARSL:sl===3?.9:SLWS;SLO=0;i
  spFail(0)}
 /* device / claude tts */
 function enVoices(){try{return speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang))}catch(e){return[]}}
-const nativeReader=()=>!AND9()&&SBR()?.oku?SBR():null;
+const nativeReader=()=>{const b=SBR();return !AND9()&&b&&b.oku?b:null};
 let nativeReading=0;
 async function nativeSpeak(t,rate){
  const bridge=nativeReader();if(!bridge)return spFail(2);
@@ -4692,7 +4692,7 @@ const hasAudio=()=>!!TTS||DEVOK||SP.ok||!!nativeReader();
 function checkVoices(){if(!('speechSynthesis' in window))return;const ok=enVoices().length>0;if(ok!==DEVOK){DEVOK=ok;refreshCaps()}}
 let SPON=false;/* something is being read aloud now */function spkFx(on){SPON=!!on;if(!on)VCT=0;micMute(on);arVoice(on);kaFx(on);if(SPB&&SPB.isConnected)SPB.classList.toggle('on',on);const l=$('.lsb');if(l)l.classList.toggle('on',on)}
 /* DVU = null: the late end of a stopped utterance says nothing about the next voice */
-function stopTTS(){if(nativeReading){nativeReading=0;nativeReader()?.sustur().catch(()=>{})}clearTimeout(DVT);DVU=null;try{if(TTS)Promise.resolve(TTS.stop()).catch(()=>{})}catch(e){}try{if('speechSynthesis' in window&&(DVL||speechSynthesis.speaking||speechSynthesis.pending)){DVQ=1;DVL=0;speechSynthesis.cancel()}}catch(e){}}
+function stopTTS(){if(nativeReading){nativeReading=0;const b=nativeReader();if(b&&b.sustur)b.sustur().catch(()=>{})}clearTimeout(DVT);DVU=null;try{if(TTS)Promise.resolve(TTS.stop()).catch(()=>{})}catch(e){}try{if('speechSynthesis' in window&&(DVL||speechSynthesis.speaking||speechSynthesis.pending)){DVQ=1;DVL=0;speechSynthesis.cancel()}}catch(e){}}
 function stopSpeak(){spTok++;spBusy(0);clearTimeout(SPT);spStop();stopTTS();spkFx(false)}
 /* the utterance is kept (DVU): some phones forget one that nobody holds and never report its end */
 /* DVL: a word was handed to the phone and its end was not reported yet; not every phone fills in "speaking" */
@@ -6840,7 +6840,7 @@ const YAS={
   ['Hesabın',['Şifreni kimseyle paylaşma. Hesabınla yapılanlardan sen sorumlusun.','Doğru ve sana ait bir e-posta adresi kullan.','Hesabını istediğin zaman silebilirsin.']],
   ['Uyman gerekenler',['İsminde ve resminde hakaret, küfür ya da başkasının kimliğini kullanma.','Lig ve yarışlarda hile yapma, uygulamayı bozmaya çalışma.','Dersleri, sesleri ve çizimleri izinsiz kopyalayıp dağıtma. Bunların hakları sahiplerine aittir.']],
   ...(PWA?[['Tilo’nun sesi','İnternetli Tilo’yu açarsan sesini üreten model (Supertonic 3, OpenRAIL-M lisansı) telefonuna iner. Bu modeli yasalara aykırı işlerde, birini taklit etmek, aldatmak, taciz etmek, ayrımcılık yapmak ya da zarar vermek için kullanamazsın. Yasakların tam listesi <a href="lisans.txt" target="_blank" rel="noopener">ses lisanslarındadır</a>.']]:[]),
- ['Ücretsiz ve Pro sürüm','Bazı bölümler TiloTalk Pro’dadır. Fiyat ve yenileme koşulları satın almadan önce açıkça gösterilir. Süreli planların ilk 7 günü ücretsizdir; ücretsiz deneme kişi başına bir kezdir, bitmeden iptal edilirse ücret alınmaz. Pro kodları kişiye özel ve tek kullanımlıktır, satılamaz.'],
+ ['Ücretsiz ve Pro sürüm','Bazı bölümler TiloTalk Pro’dadır. Fiyat ve yenileme koşulları satın almadan önce açıkça gösterilir. Web denemesi yedi gün sonunda ödeme alınmadan biter. Mağaza aboneliklerinde ücretsiz deneme yalnızca uygun hesaplara, satın alma ekranında belirtilen süreyle sunulur. Zamanında iptal edilmezse deneme sonunda gösterilen tutar alınır ve abonelik her dönem yenilenir. Pro kodları kişiye özel ve tek kullanımlıktır, satılamaz.'],
   ['Sorumluluk',['Dersler ve seviye tespit sınavı bilgi amaçlıdır; resmî bir belge ya da sınav sonucu yerine geçmez.','Uygulamanın kesintisiz ve hatasız çalışacağı garanti edilemez. Misafir kullanımda telefon değişirse ya da uygulama silinirse ilerleme kaybolabilir.','Yasaların tanıdığı tüketici hakların saklıdır.']],
   ['Değişiklik ve hukuk','Koşullar değişirse uygulama yeni hâlini gösterir ve yeniden onayını ister. Bu koşullara Türkiye Cumhuriyeti hukuku uygulanır.']]],
  riza:()=>['Açık Rıza Metni',[
@@ -11073,7 +11073,8 @@ const prMo=id=>`ayda\u00a0${tl(prNow(id)/planOf(id)[3])}`;
 function planTx(id){const m=planOf(id)[3],tr=trFor(id);return m>1?tr?'İlk 7 gün ücretsiz · '+prMo(id):prMo(id).replace('a','A'):tr?'İlk 7 gün ücretsiz':'İstediğin zaman bırak'}
 const plNm=id=>planOf(id)[1]+' plan',prCta=(id=prSel())=>NAT()&&!stPl(id)?'Fiyatları yeniden yükle':!NAT()&&!trFor(id)?'Plan hakkında bilgi al':trFor(id)?`${TRD} gün ücretsiz dene`:plNm(id)+'la devam et';
 /* what follows the free week; without one what the plan costs */
-const plPay=id=>{const p=planOf(id);return `${p[2]==='ay'?'ayda':p[2]==='yıl'?'yılda':p[2]+'da bir'} ${tl(prNow(id))}`},trLine=id=>NAT()?`İlk 7 gün ücretsiz, sonra ${plPay(id)}`:'Deneme bitince ücretsiz sürüme dönersin. Ödeme alınmaz.',prSub=(id=prSel())=>!NAT()?(trFor(id)?trLine(id):''):!stPl(id)?'Mağaza fiyatlarına ulaşılamadı.':trFor(id)?`7 günün sonunda ${plPay(id)}`:plPay(id);
+const storePrice=id=>NAT()&&stPl(id)&&stPl(id).display||tl(prNow(id));
+const plPay=id=>{const p=planOf(id);return `${p[2]==='ay'?'ayda':p[2]==='yıl'?'yılda':p[2]+'da bir'} ${storePrice(id)}`},trLine=id=>NAT()?`İlk 7 gün ücretsiz, sonra ${plPay(id)}`:'Deneme bitince ücretsiz sürüme dönersin. Ödeme alınmaz.',prSub=(id=prSel())=>!NAT()?(trFor(id)?trLine(id):''):!stPl(id)?'Mağaza fiyatlarına ulaşılamadı.':trFor(id)?`7 günün sonunda ${plPay(id)}`:plPay(id);
 function plPick(v){PRP=v;if(trOnly()&&TRP.includes(v)&&S.trl.p!==v){S.trl.p=v;touch();save()}sfx('tap');$$('[data-act=prpl]').forEach(x=>x.setAttribute('aria-checked',String(x.dataset.v===v)));$$('.prcta').forEach(x=>{x.textContent=prCta()});$$('.prsub').forEach(x=>{x.textContent=prSub();x.hidden=!prSub()})}
 const PRNO='Web sürümünde satın alma kapalıdır. Gösterilen fiyatlar bilgi amaçlıdır.';
 /* free and Pro side by side. all: 0 = the rows as the page shows them, 1 = with the hidden ones as {id,r,h}, 2 = the app's own rows without the owner's changes */
@@ -11238,7 +11239,7 @@ const PQT=c=>`<svg class="pqt" viewBox="0 0 20 20" aria-hidden="true"><path d="M
 const pqNm=id=>({ay:'1 ay',uc:'3 ay',alti:'6 ay',yil:'1 yıl'})[id];
 /* the price of a month stands large, what is paid at once below it */
 /* the App Store wants the sum that is really taken to be the largest number; what it makes a month stands small below it */
-const pqPr=id=>{const m=planOf(id)[3];if(NAT())return `<b>${esc(stPl(id).display||tl(prNow(id)))}</b><small>${m>1?prMo(id):'her ay'}</small>`;return `${prWas(id)}<b>${tl(prNow(id)/m)}${m>1?'<i>/ay</i>':''}</b><small>${m>1?'toplam '+tl(prNow(id)):'her ay'}</small>`};
+const pqPr=id=>{const m=planOf(id)[3];if(NAT())return `<b>${esc(storePrice(id))}</b><small>${m>1?prMo(id):'her ay'}</small>`;return `${prWas(id)}<b>${tl(prNow(id)/m)}${m>1?'<i>/ay</i>':''}</b><small>${m>1?'toplam '+tl(prNow(id)):'her ay'}</small>`};
 const pqBt=(id,c,x)=>`<button role="radio" class="${c}" data-act="prpl" data-v="${id}" aria-checked="${id===PRP}">${x}${pqPr(id)}</button>`;
 /* three: the year in the middle and larger, the month on the left, six months on the right. all: every plan, on the page of Pro */
 function pqP3(all){if(NAT()&&!plans().some(p=>stPl(p[0])))return '';let v=plans().map(p=>p[0]);if(!all&&v.length>3&&PRP!=='uc')v=v.filter(x=>x!=='uc');const b=plBest()||v[v.length-1],o=v.filter(x=>x!==b),l=v.length===3?[o[0],b,o[1]]:v;if(!v.includes(PRP))PRP=b;
@@ -12123,7 +12124,8 @@ async function stBuy(id){if(STW)return;if(isPro())return;if(!stPl(id)||!SBR()){
  STW=1;
  try{stTake(await SBR().durum())}catch(e){toast('Mağazaya ulaşılamadı. Bağlantını kontrol et.')}finally{STW=0}
  closeSheet();go('pro');return
-}STW=1;let r=null;try{r=await SBR().al({id})}catch(e){}STW=0;
+}STW=1;let r=null;try{r=await SBR().al({id,display:stPl(id).display,trial:!!stPl(id).tr})}catch(e){}STW=0;
+ if(r&&r.r==='degisti'){stTake(r);closeSheet();go('pro');toast('Fiyat veya deneme hakkı değişti. Lütfen planı tekrar kontrol et.');return}
  if(!r){toast('Satın alma doğrulanamadı. Mağaza hesabını kontrol et veya geri yüklemeyi dene.');return}if(r.r==='iptal')return;if(r.r==='bekliyor'){toast('Satın alma onay bekliyor. Onaylanınca Pro kendiliğinden açılır.');return}
  if(!r.pl||!r.on)return toast('Pro henüz doğrulanamadı. Satın alımını geri yüklemeyi dene.');stTake(r);S.ui.pop=DAY();touch();save();const nh=CUR==='ders'&&!!G&&G.phase==='nohp';closeSheet();top();if(nh)hpTick();confetti();sfx('lvl');SH=null;
  sheet(`${shX()}<div class="gf9">${prArt('')}<h2>Pro senin!</h2><p class="muted">Bütün bölümler açık, canların sınırsız.</p></div><div class="btns"><button class="btn wide prbtn" data-act="${nh?'hpgo':'closesheet'}">${nh?'Derse devam et':'Harika!'}</button></div>`)}
@@ -12849,7 +12851,7 @@ const ACT={
  smplay:()=>smPlay(),simg:()=>simgSh(),gtles:()=>{go('home');qLes(ltype())},gtgo:b=>{closeSheet();b.dataset.h==='gorev'?ACT.toq():b.dataset.h==='soyle'||b.dataset.h==='dinle'?go('oyunlar/tek'):go(b.dataset.h)},chgo:b=>chGo(b.dataset.t,b.dataset.l),tilo:()=>hiTap(),thi:()=>hiGo(),gopro:()=>{SHN=null;closeSheet();go('pro')},dkmore:()=>{sfx('tap');dkMore(dkOpen()?0:1)},prosh:b=>proSheet(b.dataset.k),prpl:b=>plPick(b.dataset.v),prbuy:b=>{
  if(NAT()){
   const shown=b.parentElement.querySelector('[data-act="prpl"][aria-checked="true"]');
-  if((!shown&&stPl(prSel()))||shown&&(shown.dataset.v!==prSel()||shown.querySelector('b')?.textContent!==(stPl(prSel())?.display||tl(prNow(prSel())))||b.textContent.trim()!==prCta())){
+  if((!shown&&stPl(prSel()))||shown&&(shown.dataset.v!==prSel()||!stPl(prSel())||!shown.querySelector('b')||shown.querySelector('b').textContent!==storePrice(prSel())||b.textContent.trim()!==prCta())){
    closeSheet();go('pro');toast('Güncel planı kontrol edip tekrar seç.');return
   }
  }
