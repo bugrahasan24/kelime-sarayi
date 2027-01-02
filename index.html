@@ -8501,7 +8501,10 @@ const gmLv=s=>s==='mix'||L6.includes(s);
 /* dy: only idioms and set phrases, of the level chosen in their list */
 const phPool=(src,dy)=>dy?PH.p.map((p,k)=>k).filter(k=>PHD.has(k)&&(src==='mix'?gmLvs().includes(PH.p[k][3]):PH.p[k][3]===src)):gmLv(src)?(src==='mix'?gmLvs():[src]).flatMap(gmPhr):[];
 /* what was asked lately waits until the rest has had its turn, over several rounds as well */
-const GSE9={};
+const GSE9={};/* kept on the phone, so that a game goes on with other questions after the app was closed */
+try{const o=JSON.parse(localStorage.getItem('tt_gse'));for(const k in o)if(Array.isArray(o[k]))GSE9[k]=new Set(o[k])}catch(e){}
+const gseKeep=()=>{try{const o={};for(const k in GSE9)if(GSE9[k].size)o[k]=[...GSE9[k]];localStorage.setItem('tt_gse',JSON.stringify(o))}catch(e){}};
+addEventListener('pagehide',gseKeep);document.addEventListener('visibilitychange',()=>{if(document.hidden)gseKeep()});
 function gQue(k,a){const s=GSE9[k]||(GSE9[k]=new Set()),n=a.filter(i=>!s.has(i));if(!n.length){s.clear();return shuffle([...a])}return[...shuffle(n),...shuffle(a.filter(i=>s.has(i)))]}
 const gUse=i=>{G.used.add(i);if(GSE9[G.qk])GSE9[G.qk].add(i);return i},gUseP=k=>{G.up.add(k);if(GSE9[G.qk+'p'])GSE9[G.qk+'p'].add(k);return k};
 /* ---------- the words of the games: from all levels that are open, or from the one chosen under the cards of the review (S.ui.gsv) ---------- */

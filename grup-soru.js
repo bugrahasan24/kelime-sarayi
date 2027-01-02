@@ -29,14 +29,29 @@ const MODAL = [
   ['You ___ feed the animals at the zoo.', 3, 'Hayvanat bahçesinde hayvanları beslemek yasak.']];
 const EK = { modal: MODAL, mustnt: MODAL.filter(x => x[1] > 1) };
 
-export function createSoru({ KS, phrases, grammar }) {
+// Sorulanları hatırlar (bu telefonda, en yeni 6.000 soru): yeni oyunda önce hiç sorulmamışlar, onlar bitince en eskiden sorulanlar gelir.
+export const qKey = q => ((q.o.length === 2 && q.f || (q.v || q.p) + '|' + q.o[q.a]) + '|' + q.o.length).replace(/['’]/g, '');
+export function createMem(store, name = 'tt_soru', max = 6000) {
+  const h = x => { let a = 5381, b = 52711; for (let k = 0; k < x.length; k++) { const c = x.charCodeAt(k); a = a * 33 ^ c; b = b * 31 ^ c; } return (a >>> 0).toString(36) + (b >>> 20).toString(36); };
+  let m = new Map(), at = 0;
+  try { for (const k of JSON.parse(store.getItem(name)) || []) m.set(k, ++at); } catch (e) {}
+  const age = q => m.get(h(qKey(q))) || 0;
+  return {
+    age,
+    add(q) { const k = h(qKey(q)); m.delete(k); m.set(k, ++at); if (m.size > max) m = new Map([...m].slice(-max)); try { store.setItem(name, JSON.stringify([...m.keys()])); } catch (e) {} },
+    // sıra korunur: önce sorulmamışlar, sonra eskiden yeniye
+    sort: l => l.map((q, k) => [q, age(q), k]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(x => x[0])
+  };
+}
+
+export function createSoru({ KS, phrases, grammar, mem = createMem({ getItem: () => null, setItem() {} }) }) {
   const W = () => KS.W, shuffle = a => KS.shuffle(a), pickN = (a, n) => shuffle(a.slice()).slice(0, n);
   const plainT = x => String(x || '').replace(/<[^>]+>/g, '').replace(/[*_]/g, '').trim();
   const low = x => String(x).toLowerCase().replace(/’/g, "'").replace(/[^a-z0-9' ]/g, '').replace(/\s+/g, ' ').trim();
   const mc = (p, s, right, others, x = {}) => { const o = shuffle([right, ...others]); return { p, s, o, a: o.indexOf(right), w: -1, ...x }; };
   const words = (lv, f) => shuffle((KS.LVIDX()[lv] || []).filter(i => !f || f(W()[i])));
   // f: soruyu kurar ya da olmazsa null döndürür
-  const take = (list, n, f) => { const out = []; for (const x of list) { if (out.length >= n) break; const q = f(x, out.length); if (q) out.push(q); } return out; };
+  const take = (list, n, f) => { const out = [], old = []; for (const x of list) { if (out.length >= n) break; const q = f(x, out.length); if (q) (mem.age(q) ? old : out).push(q); } return [...out, ...mem.sort(old)].slice(0, n); };
   const others = (i, key) => { const l = KS.distract(i, 3, key).map(key); return l.length === 3 ? l : null; };
   const EN = i => W()[i][0], TR = i => W()[i][1];
   const means = t => t.toLocaleLowerCase('tr').replace(/\([^)]*\)/g, '').split(/[,;/]/).map(x => x.trim()).filter(Boolean);
@@ -120,8 +135,8 @@ export function createSoru({ KS, phrases, grammar }) {
     }
   };
   async function phr(lv, n, f, make) {
-    const P = await phrases(), idx = P.map((x, k) => k), own = shuffle(idx.filter(k => P[k][3] === lv && f(P[k]))), rest = shuffle(idx.filter(k => P[k][3] === lv && !f(P[k])));
-    return take([...own, ...rest], n, k => {
+    const P = await phrases(), idx = P.map((x, k) => k), own = shuffle(idx.filter(k => P[k][3] === lv && f(P[k])));
+    return take(own, n, k => {
       const no = new Set([P[k][1]]), ds = [];
       for (let t = 0; t < 400 && ds.length < 3; t++) { const j = idx[Math.floor(Math.random() * idx.length)]; if (P[j][0] !== P[k][0] && !no.has(P[j][1]) && (P[j][3] === lv || t > 300)) { no.add(P[j][1]); ds.push(j); } }
       return ds.length === 3 ? make(k, ds, P) : null;
@@ -194,7 +209,7 @@ export function createSoru({ KS, phrases, grammar }) {
   };
 
   // Aynı soru iki kez sorulmaz.
-  const uniq = l => { const s = new Set(); return l.filter(q => { const k = q && (q.v || q.p) + '|' + q.o[q.a]; return q && !s.has(k) && s.add(k); }); };
+  const uniq = l => { const s = new Set(); return l.filter(q => { const k = q && qKey(q); return q && !s.has(k) && s.add(k); }); };
   // Doğru şık art arda üç kez aynı harfte durmaz.
   function even(qs) {
     qs.forEach((q, k) => {
@@ -208,8 +223,9 @@ export function createSoru({ KS, phrases, grammar }) {
   // Kesme işareti her yerde aynı görünür; okunacak cümle (v) kaydını bulabilsin diye olduğu gibi kalır.
   const kes = x => x.replace(/(\w)'(\w)/g, '$1’$2');
   async function build(g, lv, topic, n) {
-    return (await make(g, lv, topic, n)).map(q => ({ ...q, p: kes(q.p), s: kes(q.s), o: q.o.map(kes), ...(q.f ? { f: kes(q.f) } : {}) }));
+    return (await make(g, lv, topic, n)).map(temiz);
   }
+  const temiz = q => ({ ...q, p: kes(q.p), s: kes(q.s), o: q.o.map(kes), ...(q.f ? { f: kes(q.f) } : {}) });
 
   // g: alıştırma, lv: seviye, topic: '' kelime ve cümleler, '*' seviyenin bütün konuları, yoksa konunun adı
   async function make(g, lv, topic, n) {
@@ -220,13 +236,13 @@ export function createSoru({ KS, phrases, grammar }) {
       return even(shuffle(Array.from({ length: each }, (_, k) => shuffle(l.map(a => a[k]))).flat().filter(Boolean).slice(0, n)));
     }
     const D = await grammar(), ts = KS.GR().filter(t => topic === '*' ? t.lv === lv : t.id === topic), ms = ts.map(t => stuff(t, D));
-    const mk = id => shuffle(uniq(ms.flatMap(KONU[id])));
+    const mk = id => mem.sort(shuffle(uniq(ms.flatMap(KONU[id]))));
     const all = () => { const l = Object.keys(KONU).map(mk), out = []; for (let k = 0; l.some(a => a[k]); k++) out.push(...shuffle(l.map(a => a[k]).filter(Boolean))); return out; };
-    if (g === 'karisik') return even(shuffle(uniq(all()).slice(0, n)));
+    if (g === 'karisik') return even(shuffle(mem.sort(uniq(all())).slice(0, n)));
     const own = mk(g);
     // Yalnız seçilen alıştırma sorulur. Konunun hazır sorusu azsa aynı türde yenileri kurulur; yine yetmezse oyun daha kısa olur.
-    const more = own.length < n && DEVAM[g] ? shuffle(ms.flatMap(DEVAM[g])) : [];
-    return even(shuffle(uniq([...own, ...more]).slice(0, n)));
+    const more = own.filter(q => !mem.age(q)).length < n && DEVAM[g] ? shuffle(ms.flatMap(DEVAM[g])) : [];
+    return even(shuffle(mem.sort(uniq([...own, ...more])).slice(0, n)));
   }
   return { build };
 }

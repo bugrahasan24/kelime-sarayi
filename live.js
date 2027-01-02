@@ -9,9 +9,9 @@
 import {
   doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, onSnapshot, serverTimestamp, runTransaction
 } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
-import { createSoru, KONULU } from './grup-soru.js';
+import { createSoru, createMem, KONULU } from './grup-soru.js';
 
-const NS = [10, 20, 30]; // seçilebilen soru sayıları
+const NS = [10, 20]; // seçilebilen soru sayıları (en çok 20)
 const MAX = 10;        // odadaki en fazla kişi
 const CH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const LTR = ['A', 'B', 'C', 'D'];
@@ -54,7 +54,8 @@ export function createLive({ db, KS, getUser, openLogin }) {
   const myName = () => KS.ad().slice(0, 24);
   const myAv = () => KS.avNet(); // karakter ve çerçeve tek sayıda
   const link = c => `${location.origin}${location.pathname}?oda=${c}`;
-  const soru = createSoru({ KS, phrases: () => loadPH().then(d => d.p), grammar: loadGM });
+  const mem = createMem(localStorage);
+  const soru = createSoru({ KS, mem, phrases: () => loadPH().then(d => d.p), grammar: loadGM });
   // syn: herkesin aynı soruda birlikte ilerlediği oyunlar (grup oyunu ve düello)
   const syn = (r = R) => grp(r) || !!(r && r.room && r.room.mode === 'duel');
   const grp = (r = R) => !!(r && r.room && String(r.room.mode).startsWith('g:'));
@@ -116,9 +117,9 @@ export function createLive({ db, KS, getUser, openLogin }) {
 
   // Düello: aynı seviyeden karışık, hepsi şıklı sorular.
   async function duelQs(level) {
-    const g = await grammarQs(level, '', 3).catch(() => []);
-    const p = await phraseQs(level, 3).catch(() => []);
-    const w = wordQs(level, DN - g.length - p.length);
+    const g = mem.sort(await grammarQs(level, '', 999).catch(() => [])).slice(0, 3);
+    const p = mem.sort(await phraseQs(level, 30).catch(() => [])).slice(0, 3);
+    const w = mem.sort(wordQs(level, 60)).slice(0, DN - g.length - p.length);
     return even(shuffle([...w, ...p, ...g]).slice(0, DN));
   }
 
@@ -469,6 +470,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
     if (!R.h) { R.h = {}; R.players.forEach(p => { R.h[p.id] = { ok: p.ok || 0, score: p.score || 0, st: 0 }; }); }
     R.ph = 'q'; R.rk = null;
     R.q = { t0: Date.now(), pick: null, done: false };
+    mem.add(R.room.qs[R.k]);
     refresh(); top0();
     const cur = R, q = R.q;
     setTimeout(() => { if (R === cur && R.q === q && !q.done && !asking()) gSay(false); }, 250);
