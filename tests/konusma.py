@@ -75,13 +75,13 @@ with sync_playwright() as pw:
   const o=mk('');S.prof.name='Ada';o.l=[[1,'Hi! What is your name?','']];if(arOffQ(o,'I am a teacher')!=='My name is Ada.'||arOffQ(o,'My name is Ali')||arOffQ(o,'What is your name'))return 2;
   if(!/I’d like to/.test(arIyi("I'd like to visit London"))||arIyi('My cat sleeps a lot'))return 3;const h=ipHTML('I am a teacher','My name is Ada.',AROFF,4,0);if(!h.includes('İpucu')||!h.includes('ipu'))return 4;
   o.ai=0;o.q=ARG1[0];const r=arNext(o,'banana table seven window');return ARODD.some(x=>r.en.startsWith(x.split('|')[0]))?0:[5,r.en]})()""")==0
- # the subtitle: a strip of its own under the picture, two lines at most while he speaks, no Turkish before a tap
+ # the subtitle: a box on his chest, never on his face, two lines at most while he speaks, no Turkish before a tap
  run("ARA=null;S.sn.az=0;S.prof.age=30;go('ara');true");p.wait_for_timeout(1200);run("arCall();true");p.wait_for_timeout(500)
  run("""clearTimeout(ART0);ARA.st='me';ARA.l.push([1,'Good morning. I am at a small cafe near the park and it smells like fresh bread. What did you have for breakfast today?','Günaydın. Parkın yanında bir kafedeyim ve taze ekmek kokuyor. Bugün kahvaltıda ne yedin?']);refreshView();ARA.sb=1;ARA.st='t';arPaint();true""")
  assert run("$$('#arsb p').every(x=>{x.classList.add('cur');const n=Math.round(x.clientHeight/parseFloat(getComputedStyle(x).lineHeight));x.classList.remove('cur');return n<3})")
  run("ARA.st='me';arPaint();true");assert p.locator('#arsb .sbs').count()==3 and 'Günaydın' not in p.locator('#arsb').inner_text()
  p.locator('#arsb .sbs').nth(1).click();assert p.locator('#arsb .sbt').inner_text()=='Parkın yanında bir kafedeyim ve taze ekmek kokuyor.'
- assert run("$('#arst').getBoundingClientRect().top>=$('.ars').getBoundingClientRect().bottom-1")
+ assert run("(()=>{const t=$('#tlv').getBoundingClientRect();return $('#arst').getBoundingClientRect().top>=t.bottom-t.height*TLC&&t.top>=0})()")
  run("ARA=null;go('ara');true")
  p.locator('[data-act=blset]').click();p.wait_for_timeout(300)
  assert p.locator('[data-act=blsw]').count()==4

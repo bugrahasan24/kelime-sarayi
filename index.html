@@ -2388,17 +2388,14 @@ button.lbr{width:100%;border:0;font:inherit;font-weight:800;color:inherit;text-a
 html:has(.arV),html:has(.arV) body{overflow:hidden;overscroll-behavior:none}.arV{touch-action:none;overscroll-behavior:none}
 .art{position:absolute;z-index:3;left:18px;right:18px;top:16px;display:flex;align-items:center;gap:12px}.arp{flex:1;height:12px;border-radius:9px;background:rgb(20 14 28/.42);overflow:hidden}.arp i{display:block;height:100%;width:0;border-radius:9px;background:#fff;transition:width .6s ease-out}
 .arxp{position:absolute;right:0;top:26px;padding:5px 13px;border-radius:99px;background:#fff;color:#a35a00;font-size:calc(18px*var(--fz,1));font-weight:900;opacity:0;pointer-events:none}.arxp.go{animation:arxp 2.6s ease-out}@keyframes arxp{0%{opacity:0;transform:translateY(10px) scale(.7)}9%{opacity:1;transform:translateY(0) scale(1.12)}16%,82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10px)}}
-.arst{position:relative;z-index:2;flex:none;overflow:hidden;padding:13px 12px 11px;background:#0d0b12}.arst[hidden],.arsb[hidden]{display:none}:root .arV .arst .arbg{filter:blur(4px) brightness(.85)!important;transform:scale(1.25);object-position:50% 78%}
-/* a grey cloud one can see through: the same shape over and over along the upper and lower edge, one layer, so that nothing gets darker where they meet */
-.arsb{position:relative;max-width:520px;margin:0 auto;padding:15px 19px 16px;box-sizing:border-box;text-align:left;font-size:calc(clamp(17px,calc(var(--ah)*.0235),21px)*var(--fz,1));line-height:1.36;font-weight:700;color:#fff;text-shadow:0 1px 3px rgb(20 20 30/.55)}
-.arsb::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:30px;--g:#5d626f;opacity:.66;background:radial-gradient(ellipse 50% 100% at 50% 100%,var(--g) 97%,transparent) 50% 0/46px 13px round no-repeat,radial-gradient(ellipse 50% 100% at 50% 0,var(--g) 97%,transparent) 50% 100%/46px 13px round no-repeat,linear-gradient(var(--g),var(--g)) 50% 50%/100% calc(100% - 24px) no-repeat;background-repeat:round no-repeat,round no-repeat,no-repeat}
-.arst{isolation:isolate}.arst .arbg{z-index:-2}
-.arsb:not(.all){min-height:calc(2.72em + 31px)}.arsb p{display:none;margin:0}.arsb p.cur{display:block}.sbw{opacity:.55;transition:opacity .12s}.sbw.on{opacity:1}
-.arsb .sbi{max-height:calc(var(--ah)*.36 - 31px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none}.arsb .sbi::-webkit-scrollbar{display:none}
-.arV .sbs{display:inline;border-radius:7px;padding:1px 3px;margin:0 -1px;font:inherit;color:inherit;text-align:left;text-shadow:inherit;text-decoration:underline dotted rgb(255 255 255/.6) 1.5px;text-underline-offset:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}.arV .sbs:active{transform:none;background:rgb(255 255 255/.2)}.arV .sbs.on{background:#ffd479;color:#2a1c08;text-shadow:none;text-decoration:none}.arsb .sbt{display:block;margin-top:9px;padding-top:8px;border-top:1px solid rgb(255 255 255/.35);font-size:.9em}
-/* the picture gets shorter then, and Tilo with it: he is seen whole above the strip */
-.sbo:not(.hlp) #arhl{justify-content:flex-start;left:10px;bottom:10px}.sbo .ahb{padding:9px 14px!important;font-size:calc(14px*var(--fz,1))!important}
-.ars{container-type:size}@supports(width:1cqh){.sbo .tlv{width:min(calc(80*var(--vw)),calc(var(--ah)*.41),460px,calc((100cqh - 46px)*.94))}}
+.arst{position:absolute;z-index:2;left:14px;right:14px;bottom:14px;display:flex;justify-content:center;pointer-events:none}.arst>*{pointer-events:auto}.arst[hidden],.arsb[hidden],.arV.hlp .arst{display:none}#arcxb:empty{display:none}#arcxb{width:100%;max-width:520px}
+/* a dark box one can see through, on Tilo's chest and never on his face: when it is taller than the chest he stands higher (sbLift) */
+.arsb{width:fit-content;max-width:min(100%,520px);padding:11px 17px 13px;box-sizing:border-box;border-radius:14px;background:rgb(42 27 14/.8);text-align:left;font-size:calc(clamp(17px,calc(var(--ah)*.0235),21px)*var(--fz,1));line-height:1.5;font-weight:600;color:#fff}
+.arsb p{display:none;margin:0}.arsb p.cur{display:block}.sbw{border-bottom:2px dashed rgb(255 255 255/.5);opacity:.6;transition:opacity .12s}.sbw.on,.all .sbw{opacity:1}
+.arsb .sbi{max-height:calc(var(--ah)*.3);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none}.arsb .sbi::-webkit-scrollbar{display:none}
+.arV .sbs{display:inline;border-radius:6px;padding:0;margin:0;font:inherit;line-height:inherit;color:inherit;text-align:left}.arV .sbs:active{transform:none;background:rgb(255 255 255/.18)}.arV .sbs.on{color:#ffd479}.sbs.on .sbw{border-color:#ffd479}.arsb .sbt{display:block;margin:5px 0 7px;padding-left:10px;border-left:3px solid #ffd479;font-size:.92em;line-height:1.36}
+.tlx{position:absolute;left:50%;bottom:-1px;width:var(--tw,0);height:var(--lf,0);transform:translateX(-47%);display:none}.lft .tlx{display:block}.lft .tlv{width:var(--tw)!important;bottom:calc(var(--lf) - 2px)!important}
+.sbo:not(.hlp) #arhl{justify-content:flex-start;bottom:calc(var(--sb,0px) + 22px)}.sbo:not(.hlp) .ahb{padding:9px 14px;font-size:calc(14px*var(--fz,1))!important}
 html:has(.arV) .wpop [data-act=open]{display:none}
 .ard{position:relative;z-index:2;flex:none;padding:12px 16px calc(env(safe-area-inset-bottom) + 22px);height:calc(172px + env(safe-area-inset-bottom));box-sizing:border-box;display:flex;flex-direction:column;align-items:center;background:#0d0b12}.arl{margin:2px 0 13px;font-size:calc(17.5px*var(--fz,1));font-weight:800;height:1.4em;line-height:1.4;white-space:nowrap;text-align:center}
 .arc{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%;max-width:400px}.arc[hidden],.arx[hidden]{display:none}.arc>:first-child{justify-self:start;margin-left:14px}.arc>:last-child{justify-self:end;margin-right:14px}.arV .ar1{width:60px;height:60px;background:#2c2836}.arV .ar1.x{background:#d64550}
@@ -8974,9 +8971,8 @@ function arBeep(k){if(QT||!S.set.sfx)return;try{(k==='open'?[[523,0],[784,.1]]:k
 function rArama(){const o=ARA;if(!o)return'';if(o.st==='end')return arRes(o);
  if(o.st==='call')return `<div class="arV call" style="--tc:${ARTC[o.pl]}">${arBg()}<div class="ark"><div class="arhp"><i></i><i></i><i></i><b></b></div><b>Tilo</b><span role="status">Aranıyor<em>.</em><em>.</em><em>.</em></span></div>
   <div class="arkb"><button data-act="arab" class="no" aria-label="Aramayı kapat">${ARPH()}</button></div></div>`;
- return `<div class="arV on" style="--tc:${ARTC[o.pl]}"><div class="ars">${arBg()}<div class="arw">${arTl()}</div>
- <div class="art"><div class="arp" role="progressbar" aria-label="Konuşmanın ilerleyişi" aria-valuemin="0" aria-valuemax="100"><i></i></div><b class="arxp" id="arxp" role="status"></b></div><div id="arms">${msList(o)}</div><div id="arhl"></div></div>
- <div class="arst" id="arst" hidden>${arBg()}<div class="arsb" id="arsb" hidden></div><div id="arcxb"></div></div>
+ return `<div class="arV on" style="--tc:${ARTC[o.pl]}"><div class="ars">${arBg()}<div class="arw">${arTl()}<canvas class="tlx" id="tlx" width="1080" height="4" aria-hidden="true"></canvas></div>
+ <div class="art"><div class="arp" role="progressbar" aria-label="Konuşmanın ilerleyişi" aria-valuemin="0" aria-valuemax="100"><i></i></div><b class="arxp" id="arxp" role="status"></b></div><div id="arms">${msList(o)}</div><div class="arst" id="arst" hidden><div class="arsb" id="arsb" hidden></div><div id="arcxb"></div></div><div id="arhl"></div></div>
  <div class="ard"><p class="arl" id="micst" role="status"></p>
   <div class="arc"><button class="ar1" data-act="arar" aria-label="Yavaşça tekrar söyle, altyazıyı göster">${ARBK}</button><button class="ar2" data-act="aram" aria-label="Konuş"><i></i><i></i><span>${MICG}</span><span>${ARUP}</span><span class="ar3"><b></b><b></b><b></b></span></button><button class="ar1 x" data-act="arab" aria-label="Aramayı bitir">${ARPH()}</button></div>
   <div class="arx" hidden><button class="btn soft" data-act="arend">Bitir</button><button class="btn pri" data-act="armore">Devam et</button></div></div>
@@ -9668,7 +9664,7 @@ const msList=o=>o.ms?`<ul class="msl">${o.ms.s.map((x,k)=>`<li class="${o.md[k]?
 function msPaint(o){const a=$('#arms'),b=$('#arhl'),e=$('.arV.on');if(!a||!b||!e)return;const m=msList(o)+(o.nt?`<div class="arcx"><small>${esc(o.nt[0])}</small><span>${esc(o.nt[1])}</span></div>`:'');if(a._x!==m){a.innerHTML=m;a._x=m}
  const on=o.st==='me'&&o.rc!==3&&!o.cf,h=!on?'':o.hp?`<button class="ahp" data-act="arhp" aria-label="Yardımı kapat">${o.mx?`<small>Tilo’nun sorusu</small><p>${esc(arP(arCur(o))[1]||'')}</p>`:''}<small>${arStr(o).length>1?'Şöyle başlayabilirsin':'Şöyle diyebilirsin'}</small>${arStr(o).map(x=>{const[p,q]=arP(x);return `<span><b lang="en">${esc(p)}</b><em>${esc(q)}</em></span>`}).join('')}</button>`:o.rc?'':`<button class="ahb" data-act="arhp">Ne diyebilirim?</button>`;
  const help=h+(on&&!o.rc&&!o.hp&&o.mt>0&&msOn(o)?'<button class="ahb" data-act="msskip">Geç</button>':'');
- if(b._x!==help){b.innerHTML=help;b._x=help}e.classList.toggle('hlp',!!(on&&o.hp))}
+ if(b._x!==help){b.innerHTML=help;b._x=help}e.classList.toggle('hlp',!!(on&&o.hp));sbLift()}
 /* ----- the page before the call ----- */
 const arNr=l=>Math.abs(L6.indexOf(l)-L6.indexOf(playLv()));
 function arKon(){if(arNo())return proSheet('ara');const p=ozP()||ozP('sohbet'),dn=S.sn.gv||{},own=ARM.filter(m=>m[1]===p[0]).sort((a,b)=>!!dn[a[0]]-!!dn[b[0]]||arNr(a[2])-arNr(b[2])||L6.indexOf(a[2])-L6.indexOf(b[2])),oth=ARM.filter(m=>m[1]!==p[0]).sort((a,b)=>L6.indexOf(a[2])-L6.indexOf(b[2])),
@@ -10230,6 +10226,7 @@ function tlDraw(now){const T=TL,o=ARA,dt=Math.max(.001,Math.min(.1,(now-T.t)/100
  x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,1080,1190);x.drawImage(T.im,0,0,1080,1190,0,0,1080,1190);
  const arm=(v,y,X,px,py,d)=>{v=Math.max(0,Math.min(30.9,v));const k=Math.min(15,Math.round(v/2)),r=d*(v-2*k)*Math.PI/180;x.save();x.translate(px,py);x.rotate(r);x.drawImage(T.im,k%8*288,y+(k/8|0)*356,288,356,X-px,833-py,288,356);x.restore()};arm(T.al,1190,0,261,898.2,1);arm(T.ar,1902,666,695.7,898.2,-1);
  if(T.lid)x.drawImage(T.im,1090,T.lid===1?10:209,540,189,207,419,540,189);
+ const ex=$('#tlx');if(ex&&ex.offsetHeight){const c=ex.getContext('2d');c.clearRect(0,0,1080,4);c.drawImage(T.e,0,1184,1080,1,0,0,1080,4)}
  x.setTransform(.9,0,0,.9,-216,-192.6);tlMouth(x,[769,871,0,3.45],T)}
 /* the mouth below the nose at g = [x, y, lean, size]: closed a smile, open lips with teeth and tongue */
 function tlMouth(x,g,T){const o1=T.op,sm=T.sm,w=(21.500-T.nw2*6.500*Math.min(1,o1*2.5)+Math.max(0,sm)*2.500-Math.max(0,-sm)*4),yc=24-sm*4.500,line=v=>{x.strokeStyle='#43201d';x.lineWidth=v;x.lineCap=x.lineJoin='round'};
@@ -10241,7 +10238,7 @@ function tlMouth(x,g,T){const o1=T.op,sm=T.sm,w=(21.500-T.nw2*6.500*Math.min(1,o
  x.restore()}
 
 /* ---------- Tilo’yu ara: subtitles, XP of an answer, better sentences, the calls of the past ---------- */
-/* ----- the subtitle: only when the learner has asked to hear it again. It has a strip of its own under the picture, so that nothing stands in front of Tilo. While he speaks at most two lines
+/* ----- the subtitle: only when the learner has asked to hear it again. It stands in a dark box on his chest, as the learner wished; his face stays free. While he speaks at most two lines
    go by; when he has finished all of it stands there, every sentence a button that shows its own Turkish. No Turkish before that ----- */
 const ARSL=.84;/* how fast he speaks then */
 /* whole sentences: they end at . ? ! …, never at a comma; not after Mr. or inside 3.5 */
@@ -10256,15 +10253,21 @@ function sbCut(t,e){const c=getComputedStyle(e),w=Math.max(140,e.clientWidth-par
  const P=[];let k=0;for(const q of arCum(t)){const ws=sayWs(q);let i=0;const l=P[P.length-1];if(l&&lines([...l.w,...ws])<3){l.w.push(...ws);k+=ws.length;continue}
   while(i<ws.length){let n=1;while(i+n<ws.length&&lines(ws.slice(i,i+n+1))<3)n++;/* rather behind a comma, and no single word left over */if(i+n<ws.length){let j=n;while(j>n*.55&&!/[,;:—]$/.test(ws[i+j-1]))j--;if(j>n*.55)n=j;else if(ws.length-i-n===1&&n>3)n--}P.push({a:k,w:ws.slice(i,i+n)});i+=n;k+=n}}return P}
 const sbRun=(t,e)=>sbCut(t,e).map(p=>`<p data-a="${p.a}">${p.w.map(w=>`<span class="sbw">${esc(w)}</span>`).join(' ')}</p>`).join('');
-function sbAll(x,o){const k=o.sx&&o.sx[0]===x?o.sx[1]:-1;return '<div class="sbi">'+arCum(x[1]).map((s,j)=>`<button class="sbs${j===k?' on':''}" data-act="sbtr" data-k="${j}" lang="en" aria-expanded="${j===k}">${esc(s)}</button>`).join(' ')+(k>=0?`<p class="sbt" role="status">${esc(o.sx[2]||'…')}</p>`:'')+'</div>'}
+function sbAll(x,o){const k=o.sx&&o.sx[0]===x?o.sx[1]:-1;return '<div class="sbi">'+arCum(x[1]).map((s,j)=>`<button class="sbs${j===k?' on':''}" data-act="sbtr" data-k="${j}" lang="en" aria-expanded="${j===k}">${sayWs(s).map(w=>`<span class="sbw">${esc(w)}</span>`).join(' ')}</button>`+(j===k?`<p class="sbt" role="status">${esc(o.sx[2]||'…')}</p>`:'')).join(' ')+'</div>'}
 function sbPaint(o){const e=$('#arsb'),g=$('#arst'),c=$('#arcxb'),x=arLast(),on=!!(o.sb&&x&&!o.rc&&o.st!=='w'&&o.st!=='ask'&&o.st!=='call'),cx=o.cx&&!o.rc&&!on&&o.st!=='ask'?cxHTML(o.cx):'';if(c._x!==cx){c.innerHTML=cx;c._x=cx}g.hidden=!on&&!cx;$('.arV').classList.toggle('sbo',!g.hidden);
- if(!on){if(!e.hidden){wpClose();e.hidden=true;e.innerHTML='';e._x=null}return}
- e.hidden=false;const all=o.st!=='t'||!hasAudio()||QT,key=all?'a'+(o.sx&&o.sx[0]===x?o.sx[1]+(o.sx[2]||''):''):'r';if(e._x!==x||e._k!==key){e.classList.toggle('all',all);e.innerHTML=all?sbAll(x,o):sbRun(x[1],e);e._x=x;e._k=key}if(!all&&!ARV)sbTick(0)}
+ if(!on){if(!e.hidden){wpClose();e.hidden=true;e.innerHTML='';e._x=null}return sbLift()}
+ e.hidden=false;const all=o.st!=='t'||!hasAudio()||QT,key=all?'a'+(o.sx&&o.sx[0]===x?o.sx[1]+(o.sx[2]||''):''):'r';if(e._x!==x||e._k!==key){e.classList.toggle('all',all);e.innerHTML=all?sbAll(x,o):sbRun(x[1],e);e._x=x;e._k=key}if(!all&&!ARV)sbTick(0);sbLift()}
+/* Tilo's chin is a third of his height above the lower edge. When the box needs more room than that he stands higher, and on a small screen he gets smaller; his body goes on behind the box */
+const TLC=.33;
+function sbLift(){const v=$('.arV.on'),g=$('#arst'),a=$('.ars'),t=$('#tlv');if(!v||!g||!t)return;v.classList.remove('lft');const o=ARA,h=g.offsetHeight;v.style.setProperty('--sb',h+'px');if(!h)return;
+ const run=o&&o.st==='t'&&!$('#arsb').hidden&&!$('#arsb').classList.contains('all'),e=run?parseFloat(getComputedStyle($('#arsb')).lineHeight)*2+24:h,B=e+20+($('#arhl .ahb')?34:0),A=a.clientHeight-44,H0=t.offsetHeight;if(B<=H0*TLC)return;
+ const H=Math.max(120,Math.min(H0,(A-B)/(1-TLC)));v.style.setProperty('--tw',(H*1080/1190).toFixed(1)+'px');v.style.setProperty('--lf',Math.max(0,B-H*TLC).toFixed(1)+'px');v.classList.add('lft')}
+addEventListener('resize',()=>{if(ARA&&CUR==='arama')sbLift()});
 /* the words light up as he says them */
 function sbTick(t){const e=$('#arsb');if(!e||e.hidden||e.classList.contains('all'))return;const sw=$$('.sbw',e),tm=tlWords(sw.length);let k=0;while(k+1<sw.length&&tm[k+1]<=t+.05)k++;sw.forEach((s,j)=>s.classList.toggle('on',j<=k));
  let c=null;for(const p of $$('p',e)){if(+p.dataset.a<=k)c=p}$$('p',e).forEach(p=>p.classList.toggle('cur',p===c))}
 /* on a small screen the Turkish may lie below the edge of the cloud */
-const sbSee=()=>{const e=$('#arsb .sbi'),t=e&&$('.sbt',e);if(t)e.scrollTop=e.scrollHeight};
+const sbSee=()=>{const e=$('#arsb .sbi'),t=e&&$('.sbt',e);if(t)e.scrollTop+=Math.min($('.sbs.on',e).getBoundingClientRect().top-e.getBoundingClientRect().top,Math.max(0,t.getBoundingClientRect().bottom-e.getBoundingClientRect().bottom+4))};
 /* a sentence is touched: its Turkish comes and goes */
 function sbTap(k){const o=ARA,x=arLast();if(!o||!x)return;clearTimeout(ARSI);sfx('tap');if(o.sx&&o.sx[0]===x&&o.sx[1]===k)o.sx=null;else{const q=o.sx=[x,k,x[2]?arTrK(x[1],x[2],k):''];if(!q[2])arTrOf(x).then(t=>{if(ARA!==o||o.sx!==q)return;if(t)q[2]=arTrK(x[1],t,k);else{o.sx=null;toast('Çevirisi için internet gerekiyor')}sbPaint(o);sbSee()})}sbPaint(o);sbSee();if(o.st==='me')arHush()}
 /* the Turkish of a whole line of the talk: it came with the answer (Tilo x[2], the learner x[7]) or is fetched now and kept */
