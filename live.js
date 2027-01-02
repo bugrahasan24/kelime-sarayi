@@ -55,7 +55,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
   const myAv = () => KS.avNet(); // karakter ve çerçeve tek sayıda
   const link = c => `${location.origin}${location.pathname}?oda=${c}`;
   const mem = createMem(localStorage);
-  const soru = createSoru({ KS, mem, phrases: () => loadPH().then(d => d.p), grammar: loadGM });
+  const soru = createSoru({ KS, mem, phrases: () => loadPH().then(d => d.p), grammar: loadGM, ornek: () => KS.orn ? KS.orn() : null });
   // syn: herkesin aynı soruda birlikte ilerlediği oyunlar (grup oyunu ve düello)
   const syn = (r = R) => grp(r) || !!(r && r.room && r.room.mode === 'duel');
   const grp = (r = R) => !!(r && r.room && String(r.room.mode).startsWith('g:'));
@@ -93,8 +93,10 @@ export function createLive({ db, KS, getUser, openLogin }) {
   }
 
   // Bir dil bilgisi konusunun çoktan seçmeli soruları: boşluk doldurma, çeviri ve doğru cümleyi seçme.
-  function topicQs(t, D) {
+  function topicQs(t, D, b) {
     const out = [];
+    // Yazılmış örnek bankası (ornek.json)
+    for (const [s, w, tr] of (b && b.s) || []) { const x = s.split('*'); out.push(mc(x[0] + '___' + x[2], tr, x[1], w.split('/'))); }
     for (const [sent, o, a, tr] of (t.q || [])) {
       const opts = o.split('|');
       if (opts.length < 2) continue;
@@ -109,9 +111,10 @@ export function createLive({ db, KS, getUser, openLogin }) {
 
   async function grammarQs(level, topic, n) {
     const G = KS.GR(), D = await loadGM().catch(() => ({}));
+    const B = (KS.orn && (await KS.orn().catch(() => null)) || {}).t || {};
     const t0 = G.find(t => t.id === topic);
-    const mine = t0 ? shuffle(topicQs(t0, D[t0.id])) : [];
-    const rest = shuffle(G.filter(t => t !== t0 && t.lv === level).flatMap(t => topicQs(t, D[t.id])));
+    const mine = t0 ? shuffle(topicQs(t0, D[t0.id], B[t0.id])) : [];
+    const rest = shuffle(G.filter(t => t !== t0 && t.lv === level).flatMap(t => topicQs(t, D[t.id], B[t.id])));
     return [...mine, ...rest].slice(0, n);
   }
 
