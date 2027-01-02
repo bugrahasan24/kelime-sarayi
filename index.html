@@ -9231,7 +9231,7 @@ const evPt=(v,l)=>{if(v<=l[0][0])return l[0][1];for(let i=1;i<l.length;i++)if(v<
 function evWd(se){const T=[],U=new Map();for(const x of se)for(const w of arToks(x[1])){if(EVF.has(w)||/'/.test(w)||w.length<3||/\d/.test(w))continue;const i=IDX.has(w)?IDX.get(w):lemma(w,'','');if(!(i>=0))continue;T.push(i);U.set(i,w)}
  const u=[...U.keys()],hi=u.filter(i=>L6.indexOf(W[i][2])>1).sort((a,b)=>L6.indexOf(W[b][2])-L6.indexOf(W[a][2]));return{n:T.length,u:u.length,hi:hi.map(i=>U.get(i))}}
 /* the level of the talk: what the server said after every answer (the middle one), else estimated from the length of the sentences, the words and the mistakes, and never higher than B1 */
-function evLv(o,se,k,bad){const v=o&&o.sl||[];if(v.length>=3){const s=[...v].sort((a,b)=>a-b);return[L6[s[s.length>>1]],0]}if(se.length<4)return['',0];
+function evLv(o,se,k,bad){const v=o&&o.sl||[];if(v.length>=5){const s=[...v].sort((a,b)=>a-b);return[L6[s[s.length>>1]],v.length<10?1:0]}if(se.length<5||v.length)return['',0];
  const n=evMd(se.map(x=>arToks(x[1]).length)),j=se.map(x=>arToks(x[1]).join(' ')).join(' . '),c=(j.match(/\b(?:because|but|so|when|if|although|which|who|while|after|before|that)\b/g)||[]).length/se.length,z=(n>=9?2:n>=6?1:0)+(c>=.5?1:0)+(k.hi.length>=3?1:0)-(bad/se.length>.4?1:0);return[L6[z>=3?2:z>=1?1:0],1]}
 const evMd=l=>{const s=[...l].sort((a,b)=>a-b);return s.length?s[s.length>>1]:0},evQ=(s,q)=>s[Math.min(s.length-1,Math.floor(s.length*q))];
 /* m: [clip, what the listener measured] of every turn that could be heard well */
@@ -9257,7 +9257,7 @@ function evSum(m,l,lv,o){
 async function evRun(o){if(o.er||!o.cl)return;o.er=1;if(!evOn()){o.cl=[];return}const m=[];const t0=Date.now();
  if(DICT&&DICT.ev)for(const c of o.cl){if(Date.now()-t0>45e3)break;if(!c.x)continue;c.d=c.x.length/16000;const e=await DICT.ev(c.x,c.s);c.x=null;if(e&&!e.err&&e.sn>=14&&e.cl<.01&&e.z>e.a)m.push([c,e])}
  o.cl=[];/* the corrections of the last sentences may still be on their way */if(o.l.some(x=>x[0]&&!x[2]))await wait(1500);
- o.ev=evSum(m,o.l,o.lv,o);const h=arHs().find(x=>x.t===o.t0);if(h){h.ev=o.ev;arHsv()}const e=$('#arev');if(e&&ARA===o)e.outerHTML=evCard(o.ev,1)}
+ tanFinish(o);o.ev=evSum(m,o.l,o.baseLv||o.lv,o);const h=arHs().find(x=>x.t===o.t0);if(h){h.ev=o.ev;arHsv()}const e=$('#arev');if(e&&ARA===o)e.outerHTML=evCard(o.ev,1)}
 const EVB=['Ölçülemedi','Geliştir','İyi yolda','Güçlü'],EVR=[['p','Telaffuz','mic'],['f','Akıcılık','clock'],['t','Tonlama','speak'],['g','Dil bilgisi','pen'],['k','Kelime bilgisi','cards']];
 const EVL={A1:'Kendini basit cümlelerle tanıtabiliyorsun.',A2:'Günlük konularda kısa cümlelerle konuşabiliyorsun.',B1:'Bildiğin konularda rahatça anlatabiliyorsun.',B2:'Görüşünü ayrıntılı savunabiliyorsun.',C1:'Akıcı ve esnek konuşuyorsun.',C2:'Ana dili gibi konuşuyorsun.'};
 /* the web: five corners, the points stand at the corners. A corner that could not be measured has a dash and is left out of the shape; with fewer than three there is no shape to draw */
@@ -9658,12 +9658,16 @@ const BLH={
 function blHi(){if(!blOn('u'))return null;const u=S.sn.blh||(S.sn.blh=[]),l=blL().filter(x=>BLH[x.k]&&Date.now()-x.t>18e5);if(!l.length)return null;const x=l.find(y=>!u.includes(y.k))||l[l.length-1],h=BLH[x.k],q=h[2]&&vxHas()?h[2](x.v):h[0];S.sn.blh=[...u.filter(k=>k!==x.k),x.k].slice(-4);return{q:[q,h[1],[['bad terrible awful not_good not_well sad','Oh, I’m sorry to hear that. I hope you feel better soon.|Bunu duyduğuma üzüldüm. Umarım yakında daha iyi hissedersin.'],['@no nothing','That’s okay. There is always next week.|Sorun değil. Önümüzde bir hafta daha var.']],'Thank you for telling me.|Söylediğin için teşekkürler.'],hi:arB('Hey! It’s good to see you again.|Selam! Seni yeniden görmek güzel.',q)}}
 /* the page: what he knows, and how he talks */
 const blSw=(k,on,n,d,i,c)=>`<button class="sr2" role="switch" aria-checked="${!!on}" data-act="blsw" data-k="${k}"><span class="ti ${c}">${ic(i)}</span><span class="tx"><b>${n}</b><small>${d}</small></span><span class="sw"></span></button>`;
-function blSheet(){const l=blL();SH=null;sheet(`${shX()}<h2 class="lsh">Bellek ve konuşma</h2><div class="grp">
+function coachLevel(v){
+ const g=tanG();g.manual=L6.includes(v)?v:'';g.last=g.count=g.calls=g.dir=0;tanS();blSheet()
+}
+function blSheet(){const l=blL();SH=null;sheet(`${shX()}<h2 class="lsh">Bellek ve konuşma</h2><label class="sr2"><span class="tx"><b>Konuşma seviyesi</b><small>Yeni aramalarda geçerli. Otomatik seçim birkaç görüşmeye göre uyarlanır.</small></span><select id="coachLevel" aria-label="Konuşma seviyesi">${['',...L6].map(v=>`<option value="${v}" ${v===(tanG().manual||'')?'selected':''}>${v||'Otomatik'}</option>`).join('')}</select></label><div class="grp">
  ${blSw('r',blOn('r'),'Anlattıklarımı hatırla','Kendin hakkında söylediklerini not alır. Notlar yalnız bu telefonda durur.','cards','t-sky')}
  ${blSw('u',blOn('u'),'Hatırladıklarına göre konuş','Sohbette bu notları kullanır.'+(tnCan()?' İnternetli Tilo’da notlar, adın dışında, cevap için sunucuya gönderilir; orada saklanmaz.':''),'user','t-ok')}
  ${blSw('dz',S.sn.dzk===1,'Hatalarımı konuşurken göster','Kapalıyken ipuçlarını konuşma bitince görürsün.','pen','t-co')}
  ${blSw('sl',S.sn.yv===1,'Yavaş konuş','Konuşurken “speak slowly” ya da “yavaş konuş” da diyebilirsin.','clock','t-am')}</div>
  <h3 class="msh">Tilo’nun hatırladıkları</h3>${l.length?`<div class="bll">${l.map(x=>`<div><span><small>${BLN[x.k]}</small><b lang="en">${esc(x.v)}</b></span><button data-act="bldel" data-k="${x.k}" data-v="${esc(x.v)}" aria-label="Sil: ${esc(x.v)}">${ic('trash')}</button></div>`).join('')}</div><div class="btns"><button class="btn soft wide" data-act="blall">${ic('trash')}Hepsini sil</button></div>`:`<p class="muted bl0">${blOn('r')?'Henüz bir not yok. Tilo’ya kendinden bahsettikçe burada görünür.':'Not alma kapalı.'}</p>`}`,'lss')}
+document.addEventListener('change',e=>{if(e.target.id==='coachLevel')coachLevel(e.target.value)});
 function blTog(k){const B=blG();if(k==='dz'){S.sn.dzk=S.sn.dzk===1?0:1;touch();save()}else if(k==='sl'){S.sn.yv=S.sn.yv===1?0:1;touch();save()}else{B[k]=B[k]?0:1;blS()}sfx('tap');blSheet()}
 const blRow=()=>`<button class="gtr blr" data-act="blset"><span class="ti t-sky">${ic('cards')}</span><span class="grow"><b>Bellek ve konuşma</b><small>${blL().length?`Tilo senin hakkında ${blL().length} şey hatırlıyor`:'Tilo neyi hatırlasın, nasıl konuşsun?'}</small></span>${ic('next')}</button>`;
 function blAll(b){if(!b.dataset.ok){b.dataset.ok=1;b.classList.add('dan');b.textContent='Emin misin? Silmek için yeniden dokun';return}blWipe();blSheet();toast('Tilo hepsini unuttu')}
@@ -10462,7 +10466,7 @@ function tnLive(q,o){const c=new AbortController(),R={en:'',tr:''};let k=tnG().k
   if(!r.body||!r.body.getReader)for(const l of(await r.text()).split('\n'))l.trim()&&got(JSON.parse(l));else{const g=r.body.getReader();for(;;){const{done,value}=await g.read();if(done)break;b+=d.decode(value,{stream:true});let i;while((i=b.indexOf('\n'))>=0){const l=b.slice(0,i).trim();b=b.slice(i+1);if(l)got(JSON.parse(l))}}if(b.trim())got(JSON.parse(b))}no({code:'empty'})})().catch(no);return L}
 /* what comes afterwards finds its place in the talk */
 function tnRest(o,r){if(!o||r.dn||!r.en)return;r.dn=1;const i=o.l.findIndex(x=>x[0]&&x[1]===r.en),lm=r.lm;if(i>=0&&r.tr){o.l[i][2]=r.tr;const e=$('#arsb');if(ARA===o&&e&&e._x===o.l[i]){e._x=null;sbPaint(o)}}
- if(lm){tanAl(o,r.sev);const of=r.tip==='off',f=of?arNm(r.fix||''):arFx(r.fix,lm[1],r.tip==='better'?.2:.4);if(f.length>4&&arMask(f)===f&&arToks(f).join(' ')!==arToks(lm[1]).join(' ')){lm[3]=f.slice(0,240);lm[4]=(r.why||'').slice(0,220);lm[6]=of?4:r.tip==='better'?2:3;if(!lm[8])cxSet(o,lm)}else if(r.tip&&r.tip!=='off'&&!lm[3]&&(r.tip==='ok'||r.fix)){lm[6]=1;lm[5]='';const i=String(r.iyi||'').trim().slice(0,160);/* only words that were really said are praised */const m=/“([^”]+)”/.exec(i);if(m&&arToks(lm[1]).join(' ').includes(arToks(m[1]).join(' ')))lm[9]=i}if(r.metr)lm[7]=r.metr;/* the call is over already: it still finds its way into the list */if(o.kp){arHsv();dzAdd({t:o.t0,l:o.l});if(ARA===o&&o.st==='end'&&CUR==='arama')refreshView()}}else r.dn=0}
+ if(lm){if(r.tip!=="off")tanAl(o,r.sev,lm);const of=r.tip==='off',f=of?arNm(r.fix||''):arFx(r.fix,lm[1],r.tip==='better'?.2:.4);if(f.length>4&&arMask(f)===f&&arToks(f).join(' ')!==arToks(lm[1]).join(' ')){lm[3]=f.slice(0,240);lm[4]=(r.why||'').slice(0,220);lm[6]=of?4:r.tip==='better'?2:3;if(!lm[8])cxSet(o,lm)}else if(r.tip&&r.tip!=='off'&&!lm[3]&&(r.tip==='ok'||r.fix)){lm[6]=1;lm[5]='';const i=String(r.iyi||'').trim().slice(0,160);/* only words that were really said are praised */const m=/“([^”]+)”/.exec(i);if(m&&arToks(lm[1]).join(' ').includes(arToks(m[1]).join(' ')))lm[9]=i}if(r.metr)lm[7]=r.metr;/* the call is over already: it still finds its way into the list */if(o.kp){arHsv();dzAdd({t:o.t0,l:o.l});if(ARA===o&&o.st==='end'&&CUR==='arama')refreshView()}}else r.dn=0}
 /* the learner pauses: the answer is asked for already now, on trial. Whoever goes on speaking throws it away, whoever taps finds it (nearly) ready */
 const tnQ=(o,a)=>({ses:tnWav(a),lv:o.lv,yer:o.pl,gec:arGec(o),bel:o.ms?[]:blSrv(),is:o.n+1>=o.nx?'son':''});
 function tnPause(on){const o=ARA;if(!o||o.st!=='me'||o.rc!==2||o.ai!==2||!o.rg)return;if(o.openai)return;if(!on){if(o.sp){o.sp.stop();o.sp=null}return}if(o.sp||(o.spn|0)>2||!tnFree())return;o.spn=(o.spn|0)+1;const n=o.spn;
@@ -10537,12 +10541,36 @@ async function arVox(o,t,slow){const tok=VCT=++spTok,n=o.l.length,live=()=>ARA==
 function tnHi(o){tnAsk({openai:!!o.openai,lv:o.lv,yer:o.pl,gec:[],bel:blSrv(),is:'basla',son:(S.sn.arl||[]).slice(-5)},9000).then(r=>{if(ARA===o&&o.st==='call'&&r.en&&arMask(r.en)===r.en){o.hz={en:r.en,tr:r.tr};S.sn.arl=[...(S.sn.arl||[]),r.en.slice(0,120)].slice(-6);touch()}}).catch(()=>{})}
 /* ----- of a talk only the level the learner speaks on is kept, on this phone: {lv, al: the level of the app at that time}. Tilo remembers nobody; notes from before are dropped ----- */
 const TANK='tt_tan';let TANC=null;
-const tanG=()=>{if(TANC)return TANC;try{const g=JSON.parse(localStorage.getItem(TANK)||'{}');TANC={lv:L6.includes(g.lv)?g.lv:'',al:g.al||''};if(g.f)tanS()}catch(e){TANC={lv:'',al:''}}return TANC},tanS=()=>{try{localStorage.setItem(TANK,JSON.stringify(TANC))}catch(e){}},tanWipe=()=>{TANC={lv:'',al:''};try{localStorage.removeItem(TANK)}catch(e){}};
+const tanG=()=>{if(TANC)return TANC;try{const g=JSON.parse(localStorage.getItem(TANK)||'{}');TANC={manual:L6.includes(g.manual)?g.manual:'',last:+g.last||0,anchor:g.anchor,dir:g.dir,calls:g.calls|0,count:g.count|0,lv:L6.includes(g.lv)?g.lv:'',al:g.al||''};if(g.f)tanS()}catch(e){TANC={lv:'',al:''}}return TANC},tanS=()=>{try{localStorage.setItem(TANK,JSON.stringify(TANC))}catch(e){}},tanWipe=()=>{TANC={lv:'',al:''};try{localStorage.removeItem(TANK)}catch(e){}};
 /* the level he found out himself; when the learner has reached another level in the app since then, that one counts again */
-const tanLv=()=>{const g=tanG(),a=arLv();return g.lv&&g.al===a?g.lv:a};
-/* after every answer: how good was the learner's English? */
-function tanAl(o,lv){const g=tanG(),me=arMeL(o);lv=String(lv||'').trim().slice(0,2).toUpperCase();
- if(!L6.includes(lv)||!me||me[1].split(' ').length<4)return;(o.sl||(o.sl=[])).push(L6.indexOf(lv));o.sv.push(L6.indexOf(lv));const c=L6.indexOf(o.lv),[a,b]=o.sv.slice(-2);if(o.sv.length>1&&(a>c&&b>c||a<c&&b<c)){o.lv=L6[c+(b>c?1:-1)];o.sv=[];g.lv=o.lv;g.al=arLv();tanS()}}
+const tanLv=()=>{const g=tanG(),a=arLv();return L6.includes(g.manual)?g.manual:g.lv&&g.al===a?g.lv:a};
+function tanAl(o,lv,me=arMeL(o)){
+ if(!me||me[0]||me[8]||!o.l.includes(me)||o.assessed)return;
+ const words=arToks(me[1]),key=words.join(' '),rank=L6.indexOf(String(lv||'').trim().toUpperCase());
+ if(rank<0||words.length<3||new Set(words).size<3||!/[a-z]/i.test(key))return;
+ const seen=o.samples||(o.samples=new Map());
+ if(seen.has(key)||[...seen.values()].some(x=>x.me===me))return;
+ seen.set(key,{me,rank,n:words.length});
+ const list=[...seen.values()].sort((a,b)=>o.l.indexOf(a.me)-o.l.indexOf(b.me));
+ o.sl=list.map(x=>x.rank);
+ if(tanG().manual||list.length<5)return;
+ const base=L6.indexOf(o.baseLv||(o.baseLv=o.lv)),last=list.slice(-5);
+ // One temporary step at most. Brief but valid answers are never evidence for demotion.
+ const dir=last.filter(x=>x.rank>base&&x.n>=5).length>=4?1:last.filter(x=>x.rank<base&&x.n>=4).length>=4?-1:0;
+ o.lv=L6[base+dir]
+}
+function tanFinish(o){
+ if(o.assessed)return;
+ o.assessed=true;
+ const g=tanG(),a=arLv(),v=o.samples?[...o.samples.values()].filter(x=>x.n>=4):[];
+ if(g.manual||v.length<5||o.ms||!o.t0||g.last===o.t0)return;
+ const base=L6.indexOf(tanLv()),dir=[1,-1].find(d=>v.filter(x=>(x.rank-base)*d>0&&(d<0||x.n>=5)).length>=v.length*.75);
+ const same=g.anchor===a&&g.dir===dir&&o.t0>g.last&&o.t0-g.last<30*864e5;
+ g.last=o.t0;g.anchor=a;g.dir=dir||0;
+ g.calls=dir?(same?g.calls+1:1):0;g.count=dir?(same?g.count+v.length:v.length):0;
+ if(g.calls>=3&&g.count>=15){g.lv=L6[base+dir];g.al=a;g.calls=g.count=g.dir=0}
+ tanS()
+}
 const arMeL=o=>[...o.l].reverse().find(x=>!x[0]);
 /* ----- consent ----- */
 function tnSheet(f){SH=null;const a=S.prof.age;sheet(`${shX()}<div class="tnh">${mas('wave')}</div><h2 class="tnt">Tilo artık her şeyi konuşabiliyor</h2><p class="tnx">Aklına ne gelirse sor. Sana daha iyi cevap verebilmesi için şu bilgilere ihtiyacı var:</p>
