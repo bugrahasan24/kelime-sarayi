@@ -1,16 +1,19 @@
 import Foundation
 import StoreKit
 import UIKit
+import AVFoundation
 import WidgetKit
 import Capacitor
 
 /// Sayfanın (10i_magaza.js) konuştuğu köprü: App Store aboneliği, widget ve titreşim.
 /// durum, al, geriYukle hep aynı cevabı verir: { on, id, cur, pl: { ay: { n, tr }, … } }
 @objc(TiloProPlugin)
-public class TiloProPlugin: CAPPlugin, CAPBridgedPlugin {
+public class TiloProPlugin: CAPPlugin, CAPBridgedPlugin, AVSpeechSynthesizerDelegate {
     public let identifier = "TiloProPlugin"
     public let jsName = "TiloPro"
     public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "oku", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "sustur", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "durum", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "al", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "geriYukle", returnType: CAPPluginReturnPromise),
@@ -24,6 +27,57 @@ public class TiloProPlugin: CAPPlugin, CAPBridgedPlugin {
     static let urunler = ["ay": "tilotalk.pro.ay", "uc": "tilotalk.pro.uc", "alti": "tilotalk.pro.alti", "yil": "tilotalk.pro.yil"]
     private static weak var ortak: TiloProPlugin?
     private static var bekleyen: String?
+    // Only used if WebKit has no English voice. Keep the callback until playback ends.
+    private lazy var reader = AVSpeechSynthesizer()
+    private var reading: (AVSpeechUtterance, CAPPluginCall)?
+
+    @objc func oku(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            guard let text = call.getString("text"), !text.isEmpty, text.count <= 600,
+                  let voice = AVSpeechSynthesisVoice(language: call.getString("lang") ?? "en-US")
+                    ?? AVSpeechSynthesisVoice(language: "en-US") else {
+                return call.reject("İngilizce ses bulunamadı")
+            }
+            self.stopReading()
+            let line = AVSpeechUtterance(string: text)
+            line.voice = voice
+            line.rate = AVSpeechUtteranceDefaultSpeechRate * Float(max(0.5, min(1.4, call.getDouble("rate") ?? 1)))
+            self.reader.delegate = self
+            self.reading = (line, call)
+            self.reader.speak(line)
+        }
+    }
+
+    private func stopReading() {
+        guard let (_, previous) = reading else { return }
+        reading = nil
+        reader.stopSpeaking(at: .immediate)
+        previous.resolve()
+    }
+
+    @objc func sustur(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            self.stopReading()
+            call.resolve()
+        }
+    }
+
+    private func readingEnded(_ line: AVSpeechUtterance) {
+        DispatchQueue.main.async {
+            guard let (current, call) = self.reading, current === line else { return }
+            self.reading = nil
+            call.resolve()
+        }
+    }
+
+    public func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+        readingEnded(utterance)
+    }
+
+    public func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
+        readingEnded(utterance)
+    }
+
     private var liste: [String: Product] = [:]
     private var dinleyen: Task<Void, Never>?
 
@@ -66,8 +120,12 @@ public class TiloProPlugin: CAPPlugin, CAPBridgedPlugin {
         }
         for (ad, u) in liste {
             var deneme = 0
-            if let a = u.subscription, a.introductoryOffer?.paymentMode == .freeTrial, await a.isEligibleForIntroOffer { deneme = 1 }
-            planlar[ad] = ["n": NSDecimalNumber(decimal: u.price).doubleValue, "tr": deneme]
+            if let a = u.subscription, let offer = a.introductoryOffer,
+               offer.paymentMode == .freeTrial,
+               (offer.period.unit == .week && offer.period.value * offer.periodCount == 1 ||
+                offer.period.unit == .day && offer.period.value * offer.periodCount == 7),
+               await a.isEligibleForIntroOffer { deneme = 1 }
+            planlar[ad] = ["n": NSDecimalNumber(decimal: u.price).doubleValue, "tr": deneme, "display": u.displayPrice]
         }
         return ["on": acik.isEmpty ? 0 : 1, "id": acik, "cur": liste.values.first?.priceFormatStyle.currencyCode ?? "TRY", "pl": planlar]
     }
@@ -99,7 +157,7 @@ public class TiloProPlugin: CAPPlugin, CAPBridgedPlugin {
 
     @objc func geriYukle(_ call: CAPPluginCall) {
         Task {
-            try? await AppStore.sync()
+            do { try await AppStore.sync() } catch { return call.reject(error.localizedDescription) }
             call.resolve(await cevap())
         }
     }
@@ -107,7 +165,7 @@ public class TiloProPlugin: CAPPlugin, CAPBridgedPlugin {
     @objc func yonet(_ call: CAPPluginCall) {
         Task { @MainActor in
             guard let s = self.bridge?.viewController?.view.window?.windowScene else { return call.reject("ekran yok") }
-            try? await AppStore.showManageSubscriptions(in: s)
+            do { try await AppStore.showManageSubscriptions(in: s) } catch { return call.reject(error.localizedDescription) }
             call.resolve(await cevap())
         }
     }
