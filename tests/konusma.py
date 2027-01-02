@@ -70,27 +70,28 @@ with sync_playwright() as pw:
  assert run("""(()=>{const se=['Yesterday I visited my grandmother because she was ill','We cooked delicious soup and talked about her childhood','I think old stories are really interesting','My brother wants to become an engineer in Germany','He studies every evening although he is tired'].map(x=>[0,x,0,'','','',1,'']);
   if(evSum([],se,'A2',{sl:[1,2,2]}).lv)return 4;const r=evSum([],se,'A2',{sl:[1,2,2,2,1,2,2,1,2,2]});if(r.lv!=='B1'||r.lt||!r.k[0]||r.g[1]!==100||r.s)return [1,r];if(!evSum([],se,'A2',{}).lt||evSum([],[],'A2',{}).lv)return 2;
   const n=evNet({p:[2,60],f:[0,0],t:[0,0],g:[3,90],k:[2,70]});return (n.match(/<circle/g)||[]).length===3&&n.includes('–')&&!evNet({p:[2,60]})?0:3})()""")==0
- # sentences end at . ? ! only; every one has its own Turkish
- assert run("""(()=>{const E='Good morning. I am at a small cafe, near the park, and it smells like fresh bread. What did you have for breakfast today?',T='Günaydın. Parkın yanında, küçük bir kafedeyim. Taze ekmek kokuyor. Bugün kahvaltıda ne yedin?';const a=arCum(E);
-  if(a.length!==3||!a[1].includes(','))return [1,a];if(arTrK(E,T,0)!=='Günaydın.'||arTrK(E,T,1)!=='Parkın yanında, küçük bir kafedeyim. Taze ekmek kokuyor.'||arTrK(E,T,2)!=='Bugün kahvaltıda ne yedin?')return [2,arTrK(E,T,1)];return arCum('Mr. Brown is 3.5 m tall. Really?!').length===2?0:3})()""")==0
+ # sentences end at . ? ! only
+ assert run("""(()=>{const E='Good morning. I am at a small cafe, near the park, and it smells like fresh bread. What did you have for breakfast today?';const a=arCum(E);
+  if(a.length!==3||!a[1].includes(','))return [1,a];return arCum('Mr. Brown is 3.5 m tall. Really?!').length===2?0:3})()""")==0
  # hints: what to add, leave out or change; an answer to another question; praise names words that were said
  assert run("""(()=>{if(!/“is” eklemeliydin/.test(arWhy('my name Ali',arCor('my name Ali')))||!/“go” yerine “went” kullanmalıydın/.test(arWhy('Yesterday I go home','Yesterday I went home'))||!/“the” fazla, çıkarmalıydın/.test(arWhy('I like the football','I like football')))return 1;
   const o=mk('');S.prof.name='Ada';o.l=[[1,'Hi! What is your name?','']];if(arOffQ(o,'I am a teacher')!=='My name is Ada.'||arOffQ(o,'My name is Ali')||arOffQ(o,'What is your name'))return 2;
   if(!/I’d like to/.test(arIyi("I'd like to visit London"))||arIyi('My cat sleeps a lot'))return 3;const h=ipHTML('I am a teacher','My name is Ada.',AROFF,4,0);if(!h.includes('İpucu')||!h.includes('ipu'))return 4;
   o.ai=0;o.q=ARG1[0];const r=arNext(o,'banana table seven window');return ARODD.some(x=>r.en.startsWith(x.split('|')[0]))?0:[5,r.en]})()""")==0
- # the subtitle: one or two lines on his chest, never on his face; only the last question stays and can be translated; Tilo keeps his size
+ # the subtitle: all he has said, standing still below his chin; a tap turns it into Turkish and back; Tilo keeps his size
  run("ARA=null;S.sn.az=0;S.prof.age=30;go('ara');true");p.wait_for_timeout(1200);run("arCall();true");p.wait_for_timeout(500)
- run("window.bxT=()=>{const r=$('#tlv').getBoundingClientRect();return [r.top,r.height].map(Math.round).join()};window.lnN=e=>{const c=getComputedStyle(e);return Math.round((e.clientHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom))/parseFloat(c.lineHeight))};true")
- run("""clearTimeout(ART0);ARA.st='me';ARA.l.push([1,'Good morning. I am at a small cafe near the park and it smells like fresh bread. What did you have for breakfast today?','Günaydın. Parkın yanında bir kafedeyim ve taze ekmek kokuyor. Bugün kahvaltıda ne yedin?']);refreshView();ARA.sb=0;ARA.st='me';arPaint();window.su0=$('#arst').hidden;ARA.su=1;ARA.sb=1;ARA.sbt=Date.now();ARA.st='t';arPaint();window.t0=bxT();true""")
+ run("window.bxT=()=>{const r=$('#tlv').getBoundingClientRect();return [r.top,r.height].map(Math.round).join()};window.sbOk=()=>{const t=$('#tlv').getBoundingClientRect(),e=$('#arsb');return $('#arst').getBoundingClientRect().top>=t.bottom-t.height*(TLC-.01)&&e.scrollHeight<=e.clientHeight+1};true")
+ en9='Good morning. I am at a small cafe near the park and it smells like fresh bread. What did you have for breakfast today?';tr9='Günaydın. Parkın yanında bir kafedeyim ve taze ekmek kokuyor. Bugün kahvaltıda ne yedin?'
+ run("clearTimeout(ART0);ARA.st='me';ARA.l.push([1,'"+en9+"','"+tr9+"']);refreshView();ARA.sb=0;ARA.st='me';arPaint();window.su0=$('#arst').hidden;ARA.su=1;ARA.st='t';ARV=1;ARF1=arLast()[1];ARF0=Date.now();arPaint();window.t0=bxT();window.sbn=0;new MutationObserver(()=>sbn++).observe($('#arsb'),{childList:true,subtree:true,characterData:true,attributes:true});true")
  assert run('su0'),'without the button there is no subtitle'
- assert run("$$('#arsb p').length>1&&$$('#arsb p').every(x=>{const c=x.className;x.className='cur';const n=lnN(x);x.className=c;return n<3})")
- run("ARA.st='me';arPaint();true");b9=p.locator('#arsb .sbs');assert b9.count()==1 and b9.inner_text()=='What did you have for breakfast today?' and run("lnN($('#arsb .sbs'))<3&&$('#arsbt').hidden")
- assert run("getComputedStyle($('#arsb .sbw')).borderBottomStyle")=='none'
- # a question of usual length stands in one line
- run("ARA.l.push([1,'I am fine too. What are you doing today?','Ben de iyiyim. Bugün ne yapıyorsun?']);arPaint();true");assert run("lnN($('#arsb .sbs'))===1");run("ARA.l.pop();arPaint();true")
- b9.click();assert p.locator('#arsbt').inner_text()=='Bugün kahvaltıda ne yedin?' and run("lnN($('#arsbt'))===1&&bxT()===t0")
- assert run("(()=>{const t=$('#tlv').getBoundingClientRect();return $('#arst').getBoundingClientRect().top>=t.bottom-t.height*(TLC+.04)})()")
- b9.click();assert run("$('#arsbt').hidden")
+ b9=p.locator('#arsb .sbs');assert p.locator('#arsb .sbs span').inner_text()==en9 and run('sbOk()')
+ # while the voice goes on, in pieces or from the beginning again, nothing changes
+ for k in range(6):run("ARF0=Date.now()-"+str([0,4000,200,6000,0,9000][k])+";arPaint();true");p.wait_for_timeout(120)
+ assert run('sbn')==0
+ b9.click();assert p.locator('#arsb .sbs span').inner_text()==tr9 and run('sbOk()&&bxT()===t0');run("ARV=0;ARA.st='me';arPaint();true");assert p.locator('#arsb .sbs span').inner_text()==tr9
+ b9.click();assert p.locator('#arsb .sbs span').inner_text()==en9
+ # a very long line stays below the chin: the label moves to the edge, the rest can be scrolled to
+ run("ARA.l.push([1,'"+en9+" "+en9+" "+en9+"','"+tr9+"']);arPaint();true");assert run("$('#arst').classList.contains('uz')&&$('#arsb').classList.contains('kay')&&$('#arsb').getBoundingClientRect().top>=$('#tlv').getBoundingClientRect().bottom-$('#tlv').getBoundingClientRect().height*(TLC-.01)&&parseFloat(getComputedStyle($('#arsb')).fontSize)>=13");run("ARA.l.pop();arPaint();true")
  # the X beside the bar, the bulb beside the button; help opens only by it; the XP fills the bar when it arrives
  assert p.locator('.art [data-act=arab]').count()==1 and p.locator('.ard [data-act=arab]').count()==0 and p.locator('.ahp').count()==0
  p.locator('.arc [data-act=arhp]').click();assert p.locator('.ahp').count()==1;p.locator('.arc [data-act=arhp]').click();assert p.locator('.ahp').count()==0
@@ -108,7 +109,7 @@ with sync_playwright() as pw:
   at(21);S.sn.arp=['park'];S.sn.arz=Date.now()-6e5;if(arPlace()!=='park2'||arPlace()!=='park2')return [8];at(14);S.sn.arp=['park'];S.sn.arz=Date.now()-6e5;if(arPlace()!=='park')return [9];S.sn.arz=0;
   }finally{window.Date=D;blG().u=0}
   const o=mk('');o.pl='park';o.n=0;o.q=ARG1[0];if(!arOpen(o).en.startsWith('You can talk about your day'))return 4;o.q=ARG1[0];const r=arNext(o,"Hi Tilo, I'm fine, thank you");if(!r.en.includes(arP(ARG1[0][0])[0]))return [5,r.en];o.q=ARG1[0];const f=arNext(o,'I want to talk about films');if(/It’s so nice/.test(f.en))return [6,f.en];
-  return arHere('what time is it','park').includes('afternoon')&&arHere('what time is it','ev').includes('evening')&&ARPK.every(k=>ARP[k].t&&ARPN9[k]&&ARTC[k])&&ARPA.every(k=>/evening/.test(arHere('what time is it',k))&&!/sunny|the sun |afternoon|birds/.test(JSON.stringify(ARP[k])))?0:7})()""")==0
+  return arHere('what time is it','park').includes('afternoon')&&arHere('what time is it','ev').includes('evening')&&ARPK.every(k=>ARP[k].t&&ARPN9[k]&&ARTC[k]&&(!SP.an||[...'twdsaylchf'].every(q=>tilU(arP(ARP[k][q])[0]))))&&ARPA.every(k=>/evening/.test(arHere('what time is it',k))&&!/sunny|the sun |afternoon|birds/.test(JSON.stringify(ARP[k])))?0:7})()""")==0
  # the verdict on the talk is away until the owner wants it
  assert run("(()=>{const a=evCard(null,1);owSet(c=>{c.sh=['konusma']});const b=evCard(null,1);owSet(c=>{c.sh=[]});return a===''&&b.includes('Konuşman nasıldı?')&&evCard(null,1)===''})()")
  run("ARA=null;go('ara');true")
