@@ -91,6 +91,11 @@ with sync_playwright() as pw:
  assert run('sbl')==['I am at a small cafe near the park and it smells like fresh bread.','What did you have for breakfast today?'],run('sbl')
  b9.click();assert s9()=='Bugün kahvaltıda ne yedin?' and run('sbOk()&&bxT()===t0');run("ARV=0;ARA.st='me';arPaint();true");assert s9()==tr9 and run('sbOk()')
  b9.click();assert s9()==en9
+ # the list to revise as a topic: without leave the call stays on the phone; the first line already asks, and it goes on with the list
+ run("window.ARO9=ARA;ARA=null;S.sn.az=0;S.gr.ps=40;arKon();true");assert '1 konu' in p.locator('[data-act=rvgo]').inner_text()
+ p.click('[data-act=rvgo]');p.wait_for_function("window.check('!!(ARA&&ARA.rvc&&ARA.rd)')")
+ r9=run("(()=>{const o=ARA,r=o.rd;if(!/practise some grammar/.test(r.en)||o.ai||o.ms)return [1,r.en];o.l=[[1,r.en,r.tr]];const i=arIde(o),x=GR.find(g=>g.id==='ps').x[0][0].split('*').join('');if(i.length!==2||!i[0].startsWith(x)||/^Yes/.test(i[1]))return [2,i];o.rv.w=[['journey','yolculuk']];o.n=1;const n=arNext(o,'I play football with my friends every day');return /journey/.test(n.en)?0:[3,n.en]})()");assert r9==0,r9
+ run("clearTimeout(ART0);stopSpeak();S.gr.ps=undefined;ARA=ARO9;go('arama');true");p.wait_for_timeout(400);run("ARA.st='me';arPaint();true")
  # a very long line stays below the chin: the label moves to the edge, the rest can be scrolled to
  run("ARA.l.push([1,'"+en9+" "+en9+" "+en9+"','"+tr9+"']);arPaint();true");assert run("$('#arst').classList.contains('uz')&&$('#arsb').classList.contains('kay')&&$('#arsb').getBoundingClientRect().top>=$('#tlv').getBoundingClientRect().bottom-$('#tlv').getBoundingClientRect().height*(TLC-.01)&&parseFloat(getComputedStyle($('#arsb')).fontSize)>=13");run("ARA.l.pop();arPaint();true")
  # the X beside the bar, the bulb beside the button; help opens only by it; the XP fills the bar when it arrives

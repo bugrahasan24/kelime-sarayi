@@ -8999,16 +8999,17 @@ function rAra(){const t=+hNow().split('/')[1],h=t&&arHs().find(x=>x.t===t);if(h)
  return arPg()}
 const arWarm=()=>{setTimeout(()=>{tlImg('tilo-q');tlImg('tilo-b');Object.keys(ARP).forEach(k=>tlImg('ara-'+k))},300);return''};
 /* ----- the call ----- */
-function arCall(ms=null,openai=false){if(arNo())return proSheet('ara');if(gtOff('ara'))return go('ara');if(!DICT)return toast('Tilo ile konuşmak için mikrofon gerekiyor. Bu tarayıcı desteklemiyor');if(tnCan()&&S.sn.az==null)return tnSheet(()=>arCall(ms));if(!ms&&!openai&&tnOn()&&S.sn.tlr==null&&rvAny({}))return rvSheet(()=>arCall(ms));
- if(!ms&&!openai&&tnOn()&&tnFree()&&Date.now()<exVoiceUntil)return exVoiceOpt();
+/* rv: the call begins with the list to revise (rvCall) */
+function arCall(ms=null,openai=false,rv=0){if(arNo())return proSheet('ara');if(gtOff('ara'))return go('ara');if(!DICT)return toast('Tilo ile konuşmak için mikrofon gerekiyor. Bu tarayıcı desteklemiyor');if(tnCan()&&S.sn.az==null)return tnSheet(()=>arCall(ms,openai,rv));if(!ms&&!openai&&tnOn()&&(S.sn.tlr==null||rv===1&&S.sn.tlr!==1)&&rvAny({}))return rvSheet(()=>arCall(ms,openai,rv&&2));
+ if(!ms&&!openai&&!rv&&tnOn()&&tnFree()&&Date.now()<exVoiceUntil)return exVoiceOpt();
  closeSheet();stopSpeak();dvPrime();if(MIC||HF)micOff();HF=0;
- const L=tanLv(),pl=ms&&ms.pl||arPlace(),g=ms?msHi(ms):arHi(),o=ARA={ms,mi:0,mt:0,md:[],hp:0,openai,lv:L,q:g.q,k:'',ak:new Set(),x:'',lead:0,el:0,l:[],st:'call',n:0,nx:ms?ms.s.length:ARNX,xp:0,sd:new Set(),ws:0,mn:0,rc:0,sb:0,tr:0,pl,fl:'',si:0,dt:0,cf:0,slow:0,pace:coachRate(),cl:[],ai:SAMPLE?1:tnOn()&&tnFree()?2:0,hr:0,fa:0,sv:[],hz:null,t0:0,t1:0,pk:0,go:0,rd:null};
+ const L=tanLv(),pl=ms&&ms.pl||arPlace(),g=ms?msHi(ms):arHi(),o=ARA={ms,mi:0,mt:0,md:[],hp:0,openai,lv:L,q:g.q,k:'',ak:new Set(),x:'',lead:0,el:0,l:[],st:'call',n:0,nx:ms?ms.s.length:ARNX,xp:0,sd:new Set(),ws:0,mn:0,rc:0,sb:0,tr:0,pl,fl:'',si:0,dt:0,cf:0,slow:0,pace:coachRate(),cl:[],ai:SAMPLE?rv?0:1:tnOn()&&tnFree()&&!(rv&&S.sn.tlr!==1)?2:0,hr:0,fa:0,sv:[],hz:null,t0:0,t1:0,pk:0,go:0,rd:null};
  S.sn.arn=(S.sn.arn|0)+1;if(DICT&&DICT.warm)DICT.warm().catch(()=>{});loadPH().catch(()=>0);spIdx();loadTv();loadPar().catch(()=>0);tlPre(o.pl).then(()=>{o.im=1;if(o.go)arPick()});setTimeout(()=>{o.im=1;if(o.go)arPick()},9000);
  CUR==='arama'?refreshView():go('arama');ptlBg('#0d0b12');
- const hi=g.hi;
+ let hi=g.hi;if(rv){const q=rvQ(o,'');if(q){o.rvk=o.rvc=1;o.q=q;o.lead=1;hi=arB(ARHG[arNew('aro',ARHG.length)],q[0])}}
  /* the first words come from the tap that starts the call: that is when Claude may ask for leave */
  if(o.ai===2||PWA&&!SAMPLE&&vxHas())vxOpen();
- if(o.ai===2&&!ms)tnHi(o);
+ if(o.ai===2&&!ms&&!o.rvc)tnHi(o);
  if(o.ai===1&&!ms)arAsk(o).then(r=>{o.rd=r;S.sn.arl=[...(S.sn.arl||[]),r.en].slice(-6)}).catch(()=>{o.ai=0;o.rd=hi}).then(()=>{if(o.go)arPick()});else o.rd=hi;
  clearTimeout(ART0);const ring=()=>{if(ARA!==o||o.st!=='call')return;arRing(1);clearTimeout(ART0);ART0=setTimeout(()=>arPick(),RM||QT?1500:4300)};
  /* the phone asks for the microphone before it rings, not in the middle of the talk; without it the call goes on and says so at the first turn */
@@ -9130,7 +9131,7 @@ function arTop(w,not){let b='',n=0;for(const k in ARK){if(k===not)continue;const
 /* the next question: of the topic, of the learner's own one, or of another topic Tilo turns to */
 const arQk=(k,j)=>k+j;
 function arNx(o,k,l){const m=S.sn.arq||(S.sn.arq={});let b=null,n=1e9;l.forEach((q,j)=>{const v=m[arQk(k,j)]|0;if(!o.ak.has(q[Array.isArray(q)&&l===ARP[o.pl].o?1:0])&&v<n){n=v;b=[q,j]}});if(!b)return null;m[arQk(k,b[1])]=S.sn.arn|0||1;return b[0]}
-function arQ(o,turn){/* the list to revise: only when the learner has asked for it, then until it is through */if(!o.ai&&!o.ms&&!turn&&o.rvk){const q=rvQ(o,typeof o.rvk==='string'?o.rvk:'');if(q){o.q=q;o.lead=1;o.x='';return q[0]}o.rvk=0}const pick=()=>{const a=ART.find(x=>x[0]===o.k);return a&&arNx(o,o.k,a[5])};let pre='';
+function arQ(o,turn){/* the list to revise: only when the learner has asked for it, then until it is through */if(!o.ai&&!o.ms&&o.rvk){const q=rvQ(o,typeof o.rvk==='string'?o.rvk:'');if(q){o.q=q;o.lead=1;o.x='';return q[0]}o.rvk=0}const pick=()=>{const a=ART.find(x=>x[0]===o.k);return a&&arNx(o,o.k,a[5])};let pre='';
  if(o.x){const f=ARF[o.xi++];if(f){o.q=[f[0],f[1],[],'I see. That is interesting.|Anlıyorum. Bu ilginç.'];return o.q[0]}o.x=''}
  let q=turn?null:pick();
  if(!q){const l=(ARS[o.lv]||ARS.B1).concat(ARS.A2).filter(k=>k!==o.k&&ART.find(x=>x[0]===k)[5].every(y=>!o.ak.has(y[0]))),d=S.sn.art||(S.sn.art={}),u=[...new Set(l)].map(k=>[d[k]|0,Math.random(),k]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,3);o.k=u.length?u[Math.random()*u.length|0][2]:'tanis';d[o.k]=S.sn.arn|0||1;q=pick()||ART[0][5][0];pre=ARK[o.k][2];o.kn=0}
@@ -9210,6 +9211,7 @@ function arNext(o,t){const w=arToks(t),j=w.join(' '),q=o.q,L=L6.indexOf(o.lv),en
  if(!rp)rp=el?el[0]:/^because\b/.test(j)?'That’s a good reason.|Bu iyi bir neden.':w.some(x=>ARN.test(x))?'I see. Thank you for telling me.|Anlıyorum. Söylediğin için teşekkürler.':q[3];
  if(back&&w.length<5&&!own)rp=q[4]||'Hmm, let me think… I like it, too!|Hmm, bir düşüneyim… Ben de severim!';else if(back)rp=arMix(rp,q[4]||'And me? I’m still thinking about that one!|Ya ben? Hâlâ bunu düşünüyorum!');
  if(fo&&!end){o.q=fo;o.dt=1;return arB(rp,fo[0])}
+ /* the list to revise goes on, whatever the sentence was about */if(o.rvk)return nxt(rp,()=>arQ(o));
  if(hello){if(k2&&p2_>1)return nxt(rp,()=>arGoK(o,k2));return nxt(rp,()=>Math.random()<.35?arQ(o,1):arG1(o))}
  if(el&&!end){o.el=1;o.q=el[1];return arB(rp,el[1][0])}
  o.el=0;
@@ -9664,7 +9666,7 @@ function arDo(o,it,t){const[k,m]=it,ms=msOn(o),q=arCur(o),B=(a,b=q)=>arB(a,b);
  if(k==='w'){const w=m[1]||m[2],i=IDX.has(w)?IDX.get(w):lemma(w,'','');if(!(i>=0))return o.ai&&!ms?null:B(ARX9.w0);o.nt=[W[i][0],W[i][1]];return B(ARX9.w)}
  if(k==='h'){if(ms||!o.ai&&o.q[1]&&!arIs1(o.q)){o.hq=1;return B(ARX9.h)}o.hq=1;return B(ARX9.t,ARX9.oq)}
  if(k==='x'){if(ms)return msNext(o);return o.ai?null:B(ARX9.on,arQ(o,1))}
- if(k==='rv')return ms||o.ai?null:rvGo(o,t);if(k==='k'){o.rvk=0;if(ms)return B(ARX9.k,msFree(o,''));return o.ai?null:B(ARX9.k,arQ(o,1))}
+ if(k==='rv')return ms||o.ai?null:rvGo(o,t);if(k==='k'){o.rvk=o.rvc=0;if(ms)return B(ARX9.k,msFree(o,''));return o.ai?null:B(ARX9.k,arQ(o,1))}
  if(k==='q')return blOn('u')&&blL().length?B(ARX9.q):B(ARX9.q0,'');
  if(k==='u'){if(/^(?:everything|all|about me|me)$/.test((/forget (everything|all|about me|me)\b/.exec(arToks(t).join(' '))||[])[1]||'')){o.of={t:'wipe'};return B(ARX9.u1,'')}blUndo(o);return B(ARX9.u)}
  if(k==='n'){S.sn.coach_fix=S.sn.dzk=0;touch();save();return B(ARX9.n)}if(k==='c'){S.sn.coach_fix=S.sn.dzk=0;touch();save();return B(ARX9.c)}
@@ -9763,15 +9765,19 @@ const blRow=()=>`<button class="gtr blr" data-act="blset"><span class="ti t-sky"
 function blAll(b){if(!b.dataset.ok){b.dataset.ok=1;b.classList.add('dan');b.textContent='Emin misin? Silmek için yeniden dokun';return}blWipe();blSheet();toast('Tilo hepsini unuttu')}
 /* ----- what the learner wants to revise: words, phrasal verbs and sentences marked "Tekrar edeceğim", and the grammar that is not safe yet (a test below %80, or a mistake that waits). Tilo works on them when the learner asks for it.
    Without the server everything stays on the phone. To the server go only with leave (S.sn.tlr) a few of them out of the lessons, never a sentence the learner has typed in ----- */
+const rvGr=()=>{const y=new Set(need('yanlis')?[]:Object.keys(S.yn).filter(k=>k[0]==='g').map(k=>k.split('|')[1]));return GR.filter(g=>lvUnlocked(g.lv)&&(S.gr[g.id]!=null&&S.gr[g.id]<80||y.has(g.id)))};
 function rvList(o){if(o.rv&&(o.rv.ph||!PH))return o.rv;const c=(a,n)=>shuffle([...a]).slice(0,n),w=[];for(const i of c(revW(),24)){if(i>=0&&W[i])w.push([W[i][0],W[i][1]]);else if(isPv(i)&&PVB&&PVB[pvI(i)])w.push([PVB[pvI(i)][0],'']);if(w.length>7)break}
- const s=PH?c(revP(),12).map(i=>PH.p[-1-i]).filter(x=>x&&x[0].length<110).slice(0,4).map(x=>[x[0],x[1]]):[],y=new Set(need('yanlis')?[]:Object.keys(S.yn).filter(k=>k[0]==='g').map(k=>k.split('|')[1])),
- d=GR.filter(g=>lvUnlocked(g.lv)&&(S.gr[g.id]!=null&&S.gr[g.id]<80||y.has(g.id))).sort((a,b)=>(S.gr[a.id]??0)-(S.gr[b.id]??0)).slice(0,3).map(g=>({t:g.t,en:g.en,x:(g.x||[])[0]}));return o.rv={w,s,d,ph:!!PH}}
-const rvAny=o=>{const v=rvList(o);return v.w.length+v.s.length+v.d.length},rvSend=o=>{if(S.sn.tlr!==1||o.openai||o.ms||!rvAny(o))return{};const v=rvList(o);return{tek:{k:v.w.map(x=>x[0]),c:v.s.map(x=>x[0]),d:v.d.map(x=>x.en)}}};
+ const s=PH?c(revP(),12).map(i=>PH.p[-1-i]).filter(x=>x&&x[0].length<110).slice(0,4).map(x=>[x[0],x[1]]):[],
+ d=rvGr().sort((a,b)=>(S.gr[a.id]??0)-(S.gr[b.id]??0)).slice(0,3).map(g=>({t:g.t,en:g.en,x:(g.x||[])[0],y:(g.x||[])[1]}));return o.rv={w,s,d,ph:!!PH}}
+const rvAny=o=>{const v=rvList(o);return v.w.length+v.s.length+v.d.length},rvSend=o=>{if(S.sn.tlr!==1||o.openai||o.ms||!rvAny(o))return{};const v=rvList(o);return{tek:{k:v.w.map(x=>x[0]),c:v.s.map(x=>x[0]),d:v.d.map(x=>x.en),...(o.rvc&&o.rvk?{on:1}:{})}}};
+/* the row among the topics: how much there is, and the call that begins with it */
+const rvRow=()=>{const n=[[revW().length,'kelime'],[revP().length,'cümle'],[rvGr().length,'konu']].filter(x=>x[0]).map(x=>fmt(x[0])+' '+x[1]).join(' · ');return `<button class="gtr" data-act="rvgo"><span class="ti t-co">${ic('repeat')}</span><span class="grow"><b>Tekrar listemi çalışalım</b><small>${n||'Listen şimdilik boş'}</small></span>${ic('next')}</button>`};
+function rvCall(){const go=()=>rvAny({})?arCall(null,false,1):toast('Listen boş. Derslerde “Tekrar edeceğim” dediklerin burada birikir.');loadPH().then(go,go)}
 /* without the server: the next thing of the list as a question. k: w words, s sentences, d grammar, '' whatever there is */
 function rvQ(o,k){const v=rvList(o),a=[...(k&&k!=='w'?[]:v.w.map(x=>['w',x])),...(k&&k!=='s'?[]:v.s.map(x=>['s',x])),...(k&&k!=='d'?[]:v.d.map(x=>['d',x]))].filter(([y,x])=>!o.ak.has('rv'+(x.en||x[0])));if(!a.length)return null;const[y,x]=k?a[0]:a[Math.random()*a.length|0],ok='Great, you used it well!|Harika, çok güzel kullandın!',no='Thank you. That was good practice.|Teşekkürler. Güzel bir alıştırma oldu.',ks=s=>arToks(s).join('_')||'@';o.ak.add('rv'+(x.en||x[0]));
- if(y==='w')return[`Let’s practise “${x[0]}”. Can you make a sentence with it?|Hadi “${x[0]}” sözünü çalışalım. Onunla bir cümle kurar mısın?`,`I often use “${x[0]}”.|“${x[0]}” sözünü sık kullanırım.`,[[ks(x[0]),ok]],no];
- if(y==='s')return[`One of your sentences is: “${x[0]}” Can you use it in a little story?|Cümlelerinden biri şu: “${x[1]}” Onu küçük bir hikâyede kullanır mısın?`,`I can say: ${x[0]}|Şöyle diyebilirim: ${x[1]}`,[[ks(x[0]),ok]],no];
- const e=(x.x||['',''])[0].replace(/\*/g,''),f=(x.x||['',''])[1];return[`Let’s practise some grammar. For example: “${e}” Can you make a sentence like that?|Hadi biraz dil bilgisi çalışalım: ${x.t}. Örneğin: “${f}” Buna benzer bir cümle kurar mısın?`,`${e}|${f}`,[],no]}
+ if(y==='w')return[`Let’s practise “${x[0]}”. Can you make a sentence with it?|Hadi “${x[0]}” sözünü çalışalım. Onunla bir cümle kurar mısın?`,`I often use “${x[0]}”.|“${x[0]}” sözünü sık kullanırım.`,[[ks(x[0]),ok]],no,`I learned “${x[0]}” in this app.|“${x[0]}” sözünü bu uygulamada öğrendim.`];
+ if(y==='s')return[`One of your sentences is: “${x[0]}” Can you use it in a little story?|Cümlelerinden biri şu: “${x[1]}” Onu küçük bir hikâyede kullanır mısın?`,`I can say: ${x[0]}|Şöyle diyebilirim: ${x[1]}`,[[ks(x[0]),ok]],no,`My friend often says: ${x[0]}|Arkadaşım sık sık şöyle der: ${x[1]}`];
+ const e=(x.x||['',''])[0].replace(/\*/g,''),f=(x.x||['',''])[1];return[`Let’s practise some grammar. For example: “${e}” Can you make a sentence like that?|Hadi biraz dil bilgisi çalışalım: ${x.t}. Örneğin: “${f}” Buna benzer bir cümle kurar mısın?`,`${e}|${f}`,[],no,x.y?x.y[0].replace(/\*/g,'')+'|'+x.y[1]:'']}
 /* the line that begins it, when the learner asks for it */
 function rvGo(o,t){const k=/gram|dil ?bilgisi/i.test(t)?'d':/sentence|c[üu]mle/i.test(t)?'s':/word|vocab|kelime/i.test(t)?'w':'',q=rvQ(o,k)||rvQ(o,'');if(!q)return arB('Your list is empty. Let’s just talk!|Listen boş. Hadi sadece konuşalım!',arQ(o,1));o.rvk=k||1;o.x='';o.k='';o.lead=1;o.q=q;return arB(ARX9.r,q[0])}
 /* ----- the bulb: two whole answers to the question that is open. They come from the task, from the prepared question, from the server (o.fk) or from ARID, which knows the usual questions:
@@ -9945,7 +9951,7 @@ function arIdF(s){const f=k=>k==='ad'?1:blOn('u')?(blL().find(x=>x.k===k)||{}).v
 function arIde(o){const x=arLast();if(!x)return[];const q=arLq(),l=[],add=s=>{s=arNm(s||'');const k=arToks(arP(s)[0]).join(' ');if(k&&l.length<2&&!l.some(y=>arToks(arP(y)[0]).join(' ')===k))l.push(s)},j=q.toLowerCase().replace(/’/g,"'"),f=j&&ARID.find(([r])=>r.test(j)),own=f?f.slice(1).filter(s=>/\{(?!ad)/.test(s)&&!arIdF(s).startsWith(s.split('|')[2]+'|')).map(arIdF):[];
  const still=s=>arP(s)[0].endsWith(q)||x[1].endsWith(arP(s)[0]);
  if(msOn(o)&&!o.of){const s=msQ(o)[2],p=msPrt(o);if(o.intro&&p){const u=p[o.intro===1?1:0];add(u[3]);if(f)f.slice(1).forEach(y=>add(arIdF(y)));add(s[u[2]])}else{const e=(MSE[o.ms.id]||[])[o.mi]||'';add(e);/* a beginning that says something else */s.filter(y=>!arP(e)[0].toLowerCase().startsWith(arP(y)[0].split('…')[0].trim().toLowerCase()||'~')).forEach(add)}}
- else if(q&&(!o.of)){const sv=o.fk&&o.fk[x[1]];own.slice(0,1).forEach(add);if(sv)sv.forEach(add);else if(!o.ai&&o.q&&o.q[1]&&still(o.q[0]))add(o.q[1]);if(q&&ARI2[q])add(ARI2[q])}
+ else if(q&&(!o.of)){const sv=o.fk&&o.fk[x[1]];own.slice(0,1).forEach(add);if(sv)sv.forEach(add);else if((!o.ai||o.rvc)&&o.q&&o.q[1]&&still(o.q[0])){add(o.q[1]);if(o.q[4])add(o.q[4])}if(q&&ARI2[q])add(ARI2[q])}
  else if(o.fk&&o.fk[x[1]])o.fk[x[1]].forEach(add);
  if(f)f.slice(1).forEach(y=>add(arIdF(y)));(q?ARIQ:ARIS).forEach(add);return l}
 const msList=o=>o.ms?`<ul class="msl">${o.ms.s.map((x,k)=>`<li class="${o.md[k]?'dn':k===o.mi?'cu':k<o.mi?'sk':''}"><i>${o.md[k]?ic('check'):''}</i><span>${x[0]}</span></li>`).join('')}</ul>`:'';
@@ -9959,7 +9965,7 @@ function arKon(){if(arNo())return proSheet('ara');const p=ozP()||ozP('sohbet'),d
  rw=m=>`<button class="gtr" data-act="msgo" data-k="${m[0]}"><span class="ti lvt" style="background:var(--${m[2]})">${m[2]}</span><span class="grow"><b>${m[3]}</b><small>${m[7].length} görev · yaklaşık ${m[2]==='A1'?2:m[2]==='A2'?3:4} dakika</small></span>${ic(dn[m[0]]?'check':'next')}</button>`;
  SH=null;sheet(`${shX()}<h2 class="lsh">Bugün ne konuşalım?</h2><button class="msa" data-act="arkam">Amacın: <b>${p[1]}</b> · Değiştir</button><div class="gtl">${own.map(rw).join('')}
  <button class="gtr mso" data-act="msown"><span class="ti t-co">${ic('pen')}</span><span class="grow"><b>Kendi konunu yaz</b><small>“Yarın Alman müşteriyle toplantım var”</small></span>${ic('next')}</button>
- <button class="gtr" data-act="arac"><span class="ti t-ok">${ARPH('i')}</span><span class="grow"><b>Serbest sohbet</b><small>Aklına gelen her şey</small></span>${ic('next')}</button></div>
+ <button class="gtr" data-act="arac"><span class="ti t-ok">${ARPH('i')}</span><span class="grow"><b>Serbest sohbet</b><small>Aklına gelen her şey</small></span>${ic('next')}</button>${rvRow()}</div>
  <h3 class="msh">Diğer konular</h3><div class="gtl">${oth.map(rw).join('')}</div>`,'lss')}
 /* the page has Tilo's picture and the button; every topic waits in the drawer below (arKon) */
 function arPg(){if(tnOn()&&tnFree())exCheckVoice();return snHd(ARHD)+`<section class="arh arh0"><div class="arhp"><i></i><i></i><b></b></div><h2>Tilo seni bekliyor</h2><p>Aklına gelen her şeyden konuş. Tilo seni dinler, ona göre cevap verir.</p>
@@ -10437,7 +10443,7 @@ function arDet(o,j){const L=L6.indexOf(o.lv);for(const[r,x,q,h,l]of ARDQ)if(l<=L
 function arOpen(o){if(msOn(o))return arB(ARMX.w,msQ(o)[1]);
  /* no topic yet: first some ideas */if(!o.n&&!o.idf&&arIs1(o.q)){o.idf=1;o.hg=1;return arB(ARX9.t,ARX9.oq)}
  /* one of the notes, now and then and once in a call at most */if(!o.ai&&!o.bm&&Math.random()<.3){const m=blHi();if(m){o.bm=1;o.q=m.q;o.k=o.x='';o.lead=1;return arB('No problem. I have a question for you!|Sorun değil. Sana bir sorum var!',m.q[0])}}
- const l0=ARP[o.pl].o.filter(x=>!o.ak.has(x[1]));if((o.si|0)%2===1&&l0.length){const[s,q,h,b,d]=arNx(o,'@'+o.pl,ARP[o.pl].o);o.ak.add(q);o.q=[q,h,b,d];o.x='';o.lead=1;return arB(s,q)}
+ const l0=ARP[o.pl].o.filter(x=>!o.ak.has(x[1]));if((o.si|0)%2===1&&l0.length&&!o.rvk){const[s,q,h,b,d]=arNx(o,'@'+o.pl,ARP[o.pl].o);o.ak.add(q);o.q=[q,h,b,d];o.x='';o.lead=1;return arB(s,q)}
  return arB('No problem. I have a question for you!|Sorun değil. Sana bir sorum var!',arQ(o,1))}
 /* ----- what he feels while he says a sentence ----- */
 const ARFE=[
@@ -10864,7 +10870,7 @@ function tnSheet(f){SH=null;const a=S.prof.age;sheet(`${shX()}<div class="tnh">$
  <div class="btns"><button class="btn pri wide" data-act="tnok" disabled>Tamam, konuşalım</button><button class="btn soft wide" data-act="tnno">İnternetsiz Tilo ile konuş</button></div><button class="tnm" data-act="yasal" data-k="riza">Nerede ve nasıl işlendiğini oku (Açık Rıza Metni)</button>`,'tns');TNC=f}
 let TNC=null,RVC=null;
 /* who has said yes to the server before is asked once whether the list may go there too */
-function rvSheet(f){SH=null;RVC=f;sheet(`${shX()}<div class="tnh">${mas('teach')}</div><h2 class="tnt">Tekrar listeni birlikte çalışalım mı?</h2><p class="tnx">Aramada “Let’s practise my words” dersen Tilo, tekrar edeceğin kelimeleri, cümleleri ve dil bilgisi konularını seninle çalışır. Sen istemeden sormaz.</p>
+function rvSheet(f){SH=null;RVC=f;sheet(`${shX()}<div class="tnh">${mas('teach')}</div><h2 class="tnt">Tekrar listeni birlikte çalışalım mı?</h2><p class="tnx">Konular’dan seçince ya da aramada “Let’s practise my words” deyince Tilo, tekrar edeceğin kelimeleri, cümleleri ve dil bilgisi konularını seninle çalışır. Sen istemeden sormaz.</p>
  <ul class="tnl"><li>Bunun için listenden birkaçı, konuşurken Cloudflare’ın yurt dışındaki sunucusuna gönderilir. Orada saklanmaz.</li><li>Adın ve kendi yazdığın cümleler gönderilmez. “Bellek ve konuşma” bölümünden kapatabilirsin.</li></ul>
  <div class="btns"><button class="btn pri wide" data-act="rvok">İzin veriyorum</button><button class="btn soft wide" data-act="rvno">Hayır, sadece konuşalım</button></div>`,'tns')}
 function rvDo(y){const f=RVC;RVC=null;S.sn.tlr=y?1:0;touch();save();closeSheet();if(f)setTimeout(f,60)}
@@ -13627,7 +13633,7 @@ const ACT={
  snt:b=>{if(S.ui.snt===b.dataset.v)return;S.ui.snt=b.dataset.v;touch();save();sfx('tap');refreshView()},snf:b=>{S.ui.snf=b.dataset.v;touch();save();sfx('tap');refreshView()},sncard:b=>snCards(+b.dataset.j),snwt:b=>snWT(+b.dataset.j),sncq:()=>snCQ(),sngo:b=>snStart(b.dataset.t),exsample:b=>exSample(b.dataset.v),snx:()=>snMockGo(),
  pvgo:()=>pvRun(dLv('kelime')),pvrp:b=>{const k=+b.dataset.k,n=PVB[k][0];if(S.pvq[n])delete S.pvq[n];else S.pvq[n]=[0,0];touch();save();toast(S.pvq[n]?'Tekrar listene eklendi':'Listeden çıkarıldı');pvOpen(k)},v3:()=>{IVC=null;S.ui.ot='kelime';S.ui.v3=1;S.ui.gsel='';D.q='';D.at={};touch();save();refreshView();scGo(0)},v3p:()=>{IVC=null;S.ui.ot='kelime';S.ui.v3=2;S.ui.gsel='';D.q='';D.at={};touch();save();refreshView();scGo(0)},v3b:()=>{S.ui.v3=0;touch();save();refreshView();scGo(0)},v3k:b=>ivCards(b.dataset.l),v3x:()=>ivClose(),v3n:b=>ivStep(+b.dataset.d),pvop:b=>pvOpen(+b.dataset.k),ozam:b=>ozSav(b.dataset.v),ozgo:()=>ozDay(),szgo:b=>szGo(+b.dataset.k,b.dataset.s),ozcd:b=>ozCards(+b.dataset.j),ozwt:b=>ozWT(+b.dataset.j),ozcq:()=>ozCQ(),ozlv:b=>{S.ui.ozl=b.dataset.v;OZN=20;sfx('tap');refreshView()},ozmo:()=>{OZN+=40;const y=scTop();refreshView();scGo(y)},
  oygo:b=>{const k=+b.dataset.k;need('cumle',OYZ[k][0])?proSheet('cumle'):go('ozel/y'+k)},oychk:()=>oyDo(),obam:b=>{OB.am=b.dataset.v;sfx('tap');$$('.oza button').forEach(e=>e.setAttribute('aria-pressed',e===b));const n=$('#obam');if(n)n.disabled=false},
- arac:()=>arCall(),msgo:b=>arCall(msBy(b.dataset.k)),msown:()=>msOwn(),msok:()=>msOwnGo(),arkon:()=>{sfx('tap');arKon()},arkam:()=>{closeSheet();go('ozel/amac')},msskip:msSkip,blset:()=>{sfx('tap');blSheet()},blsw:b=>blTog(b.dataset.k),bledit:blEdit,bldel:b=>{const B=blG();B.f=B.f.filter(x=>x.k!==b.dataset.k||x.v!==b.dataset.v);blS();blSheet()},blall:b=>blAll(b),arhp:()=>{const o=ARA;if(!o||o.st!=='me'||o.rc===3)return;o.hp=o.hp?0:1;o.hb=0;sfx('tap');arPaint();if(!o.rc)arHush()},dzgo:b=>dzGo(+b.dataset.t),sbtr:()=>sbTap(),arcv:b=>arCv(+b.dataset.k),tnck:b=>{const v=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',v);$('[data-act=tnok]').disabled=!v},tnok:()=>tnDo(1),rvok:()=>rvDo(1),rvno:()=>rvDo(0),tnno:()=>tnDo(0),tnac:()=>tnSheet(null),tntog:()=>{if(S.sn.az===1){S.sn.az=0;touch();save();refreshView()}else tnSheet(()=>refreshView())},arsil:b=>arSil9(+b.dataset.t),aram:()=>arMic(),arar:()=>arAgain(),arab:()=>arEndQ(),arcon:()=>arCon(),arfin:()=>arEnd(),armore:()=>arMore(),arend:()=>arFin(),ara9:()=>{ARA=null;go('ara')},
+ arac:()=>arCall(),msgo:b=>arCall(msBy(b.dataset.k)),msown:()=>msOwn(),msok:()=>msOwnGo(),arkon:()=>{sfx('tap');arKon()},arkam:()=>{closeSheet();go('ozel/amac')},msskip:msSkip,blset:()=>{sfx('tap');blSheet()},blsw:b=>blTog(b.dataset.k),bledit:blEdit,bldel:b=>{const B=blG();B.f=B.f.filter(x=>x.k!==b.dataset.k||x.v!==b.dataset.v);blS();blSheet()},blall:b=>blAll(b),arhp:()=>{const o=ARA;if(!o||o.st!=='me'||o.rc===3)return;o.hp=o.hp?0:1;o.hb=0;sfx('tap');arPaint();if(!o.rc)arHush()},dzgo:b=>dzGo(+b.dataset.t),sbtr:()=>sbTap(),arcv:b=>arCv(+b.dataset.k),tnck:b=>{const v=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',v);$('[data-act=tnok]').disabled=!v},tnok:()=>tnDo(1),rvgo:()=>rvCall(),rvok:()=>rvDo(1),rvno:()=>rvDo(0),tnno:()=>tnDo(0),tnac:()=>tnSheet(null),tntog:()=>{if(S.sn.az===1){S.sn.az=0;touch();save();refreshView()}else tnSheet(()=>refreshView())},arsil:b=>arSil9(+b.dataset.t),aram:()=>arMic(),arar:()=>arAgain(),arab:()=>arEndQ(),arcon:()=>arCon(),arfin:()=>arEnd(),armore:()=>arMore(),arend:()=>arFin(),ara9:()=>{ARA=null;go('ara')},
  rolgo:b=>{const k=+b.dataset.k;if(need('diyalog',DL&&DL[k]?DL[k].lv:'A1'))return proSheet('diyalog');closeSheet();prDoor(()=>rolGo(k,0),DL[k]&&DL[k].lv)},rolfin:()=>rolFin(),dlls:()=>senLvs().length?rolSheet('mix'):proSheet('diyalog'),rolip:()=>rolTip(),rolh:()=>rolHide(),rolag:b=>{const c=G.sc;stopTimers();rolGo(c.k,+b.dataset.h)},rolls:()=>{const l=DL[G.sc.k].lv;rolSheet(l)},
  snagain:()=>{const g=G;if(g.md==='retry')return exMissed().length?exRedo():go('yalis');g.ex==='oz'?ozAg(g):g.md==='v'?pvRun(g.ty):g.md==='d'?snStart(g.ty):g.md==='w'?snWT(g.ty):g.md==='m'?yxMix():snCQ()},snpk:b=>snPk(+b.dataset.j),snpv:()=>snTo(G.qi-1),snnx:()=>snTo(G.qi+1),snls:()=>snList(),snto:b=>{closeSheet();snTo(+b.dataset.k)},snend:()=>snEnd(),
  phans:b=>phAns(+b.dataset.j),phnext:()=>nextPhQ(),
