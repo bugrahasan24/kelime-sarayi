@@ -1,16 +1,16 @@
 // TiloTalk: works offline after the first visit.
 // The page and its scripts are cached at install; sounds and pictures the first time they are used.
-const V = 'tilotalk-v224';
+const V = 'tilotalk-v225';
 const MEDIA = 'tilotalk-media-v2';
 const DATA = 'tilotalk-data';
 const NOTE = 'tilotalk-bildirim'; // what the page has planned to remind of
 // Words, sentences, books: the address carries the fingerprint of the content. A stored file opens at once and is never asked for again;
 // changed content has a new address. Both lists are filled in by the build. MORE is stored only when a book is read aloud.
-const FILES = ['words6.json?v=d35df347', 'ipucu.json?v=31d85ce6', 'sohbet.json?v=caed9ccf', 'pv.json?v=03ddbb1a', 'phrases.json?v=5d9f4480', 'dialogs.json?v=25385a11', 'gram.json?v=10a9567f', 'books.json?v=1ebdc606', 'sinav.json?v=06c58a0c', 'parca.json?v=01fb88e8', 'deneme.json?v=f91c2fd5', 'a/anl.json?v=8192d810'];
+const FILES = ['words6.json?v=d35df347', 'ipucu.json?v=31d85ce6', 'sohbet.json?v=caed9ccf', 'pv.json?v=03ddbb1a', 'phrases.json?v=5d9f4480', 'dialogs.json?v=25385a11', 'gram.json?v=10a9567f', 'books.json?v=1ebdc606', 'sinav.json?v=06c58a0c', 'parca.json?v=01fb88e8', 'deneme.json?v=f91c2fd5', 'a/anl.json?v=d4d472a2'];
 const MORE = ['a/tilov.json?v=0a8017c7', 'a/idx.json?v=ab1d4397', 'a/pt.json?v=8617b318', 'ab/meta.json?v=802c915b', 'ab/wt.json?v=0dc547e0'];
 const CORE = ['index.html', 'fb.js', 'live.js', 'grup-soru.js', 'lig.js', 'manifest.webmanifest',
   'icons/tilo-192.png', 'icons/tilo-512.png', 'icons/tilo-180.png',
-  'img/tl-wave.webp', 'img/tl-w-plain.webp', 'img/tl-cheer.webp', 'img/tl-think.webp', 'img/tl-read.webp', 'img/tl-star.webp', 'img/tl-sleep.webp', 'a/fx1.mp3', 'img/caveat.woff2', 'img/caveat-x.woff2'];
+  'img/tl-wave.webp', 'img/tl-w-plain.webp', 'img/tl-cheer.webp', 'img/tl-think.webp', 'img/tl-read.webp', 'img/tl-star.webp', 'img/tl-sleep.webp', 'a/dub06.mp3', 'a/fx1.mp3', 'img/caveat.woff2', 'img/caveat-x.woff2'];
 // Moving Tilo clips for the result screens and the league emblems: fetched ahead so they start without a wait. A failure here is harmless.
 const WARM = ['wave', 'cheer', 'trophy', 'dance', 'think', 'sad', 'heart', 'fire'].map(p => `img/tilof-${p}.webp`)
   .concat(['tilo-q', 'tilo-v', 'ara-kafe', 'ara-okul', 'ara-sehir', 'ara-ev', 'ara-is', 'ara-park', 'ort-1', 'ort-2', 'ort-3', 'ort-4', 'al-dinle', 'al-soyle', 'mn-ders3', 'mn-yol3', 'mn-ozel3', 'hz-patika',

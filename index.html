@@ -1858,6 +1858,9 @@ html.ios .yah{padding-top:calc(24px + env(safe-area-inset-top))}
 .plr.lk{min-height:46px}.plk{box-shadow:none}
 /* --cfz: how much a word card shrinks its text until it fits (cardFit) */
 .sc .emo{font-size:calc(58px*min(1,var(--cfz,1)*var(--fz,1)))}
+.sc .tr{position:relative}.sc .tr:not(.hd9) .showmeaning{display:none}
+.sc .showmeaning{position:absolute;top:0;left:0;visibility:visible;white-space:nowrap;border-radius:14px;background:var(--skyl);color:var(--ink);padding:0 12px;height:40px;display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:800;letter-spacing:normal}
+.showmeaning .i{width:18px;height:18px}
 .sc .hd9{visibility:hidden}.sc .w{font-size:min(calc(46px*var(--cfz,1)*var(--fz,1)),calc((min(calc(100*var(--vw)),560px) - 78px)/var(--n,8)*1.63));overflow-wrap:anywhere;word-break:normal;max-width:100%}
 .sc .w.ph{font-size:calc(31px*var(--cfz,1)*var(--fz,1))}
 .sc .ok{font-size:calc(17px*var(--cfz,1)*var(--fz,1))}.sc .def{font-size:calc(16.5px*var(--cfz,1)*var(--fz,1))}.sc .tr{font-size:calc(24px*var(--cfz,1)*var(--fz,1));line-height:1.25;overflow-wrap:anywhere;max-width:100%}
@@ -2887,6 +2890,40 @@ html.axl main{padding-bottom:calc(var(--dks) + 12px)}
 /* the first days */
 .nu9 .tp.fl,.nu9 .tp.hp{visibility:hidden}.nu9 .lhead .lhp,.nu9 .qhd9{display:none}
 #tur{position:fixed;inset:0;z-index:400;overflow:hidden;touch-action:none}#tur.mv{background:rgb(16 9 28/.5)}
+/* First visit and Settings share the same three chapter guide. */
+#tur.guide{margin:auto;border:0;background:var(--bg);color:var(--ink);padding:0;width:100%;height:100%;max-width:500px;max-height:100%;touch-action:pan-y;overscroll-behavior:contain}
+.guide::backdrop{background:#19162b99}
+.guide[open]{display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)!important}
+.guidetop,.guidefoot,.guidetabs{display:flex;align-items:center;gap:8px;padding:0 16px;flex-shrink:0}
+.guidetop{justify-content:space-between;min-height:48px;font-size:17px;font-weight:900}
+.guidetop button{height:44px;width:44px;margin-right:-10px;color:var(--mut)}
+.guidetop .i{width:23px;height:23px}
+.guidetabs{gap:4px;padding:0 14px}
+.guidetabs button{flex:1;min-height:44px;border-radius:15px;font-weight:850;font-size:14px;color:var(--mut)}
+.guidetabs [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.guidebody{overflow:auto;overscroll-behavior:contain;flex:1;padding:12px 16px 6px;display:flex;flex-direction:column;gap:12px}
+.guideart{position:relative;flex:1 0 clamp(118px,21vh,216px);max-height:244px;overflow:hidden;border-radius:23px}
+.guideart img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:50% 54%}
+.guideart h2{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:16px;color:white;font-size:clamp(23px,6.8vw,31px);line-height:1.12;letter-spacing:-.7px;background:linear-gradient(90deg,#182038cf,transparent 75%)}
+.guideart small{font-size:11px;font-weight:900;letter-spacing:1.3px;margin-bottom:7px;color:#ffe5b1}
+.guideart span{font-size:14px;font-weight:700;max-width:54%;line-height:1.3;letter-spacing:0;margin-top:6px}
+.guidelist{background:var(--card);border:1px solid var(--line);border-radius:21px;padding:2px 14px;flex:0 0 auto}
+.guideitem{display:flex;align-items:center;gap:12px;min-height:clamp(51px,7.45vh,69px);padding:6px 0}
+.guideitem+.guideitem{border-top:1px solid var(--line)}
+.guideitem .ti{display:grid;place-items:center;flex:none;width:37px;height:37px;border-radius:13px}
+.guideitem .i{width:23px;height:23px}
+.guideitem b{display:block;font-size:calc(15.5px*var(--fz,1));font-weight:900;line-height:1.2}
+.guideitem p,.guidehint{font-size:calc(13px*var(--fz,1));color:var(--mut);font-weight:650;line-height:1.3;margin:2px 0 0}
+.guidehint{text-align:center;margin:auto 0;padding:2px 4px}
+.guidefoot{padding:10px 16px 12px}
+.guidefoot .btn{flex:1;font-size:16px;min-height:50px}
+.guidefoot .soft{flex:0 0 52px;padding:0}
+.guidefoot .i{width:21px;height:21px}
+@media(max-height:705px){
+ .guidebody{gap:6px;padding:6px 12px 0}.guideart{flex-basis:99px;border-radius:17px}.guideart span{font-size:12px}.guideart h2{padding:12px}.guideart small{margin-bottom:4px}
+ .guidetop{min-height:44px;font-size:16px}.guidetabs button{font-size:13px}.guideitem{gap:9px;padding:4px 0;min-height:43px}.guideitem .ti{width:31px;height:31px;border-radius:10px}.guideitem .i{width:20px;height:20px}
+ .guideitem b{font-size:calc(14px*var(--fz,1))}.guideitem p,.guidehint{font-size:calc(12px*var(--fz,1));margin-top:0}.guidefoot{padding:6px 12px}.guidefoot .btn{min-height:46px;height:46px;font-size:15px}
+}
 #tur.mv>*{opacity:0}
 .tuh{position:absolute;box-shadow:0 0 0 3000px rgb(16 9 28/.74);pointer-events:none}.tuh::after{content:"";position:absolute;inset:-4px;border-radius:inherit;border:3.5px solid #ffc93c;animation:tuh 1.4s ease-out infinite}
 @keyframes tuh{0%{transform:scale(1);opacity:1}70%,100%{transform:scale(1.07);opacity:.15}}
@@ -2974,6 +3011,8 @@ html.flw #sheet{z-index:95}
 /* ---------- the cards of a lesson: a scene above, the words below ---------- */
 .sc:has(>.tp0){padding:0;justify-content:flex-start;overflow:hidden;align-items:stretch}
 .tp0{position:relative;flex:0 0 var(--tp,54%);background:var(--card3) 50% 100%/cover;border-radius:30px 30px 0 0;min-height:0}.tp0>.in9{position:absolute;inset:0;overflow:hidden;border-radius:inherit}/* the picture fills its place from edge to edge, sharp: what is too much is cut off above and below (or at the sides), nothing is blurred or faded */.tp0>.in9{container-type:size}.tp0 .k0{position:absolute;border-radius:0;margin:0;box-shadow:none;max-width:none;aspect-ratio:.96;object-fit:cover;left:0;width:100%;height:auto;top:38%;transform:translateY(-38%);font-size:calc(92px*var(--fz,1));background-color:transparent}@container (max-aspect-ratio:.96){.tp0 .k0{top:0;height:100%;width:auto;left:50%;transform:translateX(-50%)}}
+/* Keep the waving hand and face in the opening card on shorter displays. */
+@container (min-aspect-ratio:1.08){.tp0 .k0[data-i="682"],.tp0 .k0[data-kb="682"]{top:7%;transform:translateY(-7%)}}
 .sc .tp0 .say{position:absolute;right:20px;bottom:-28px;margin:0;width:56px;height:56px;border-radius:50%;background:var(--co);color:#fff;box-shadow:0 3px 0 color-mix(in srgb,var(--co) 82%,#000),0 0 0 5px var(--card);z-index:3}.tp0 .say .i{width:25px;height:25px}
 .sc:has(>.tp0) .lvb{z-index:3;top:14px;left:14px}.sc:has(>.tp0) .was9{z-index:3;top:14px;right:14px;background:var(--card);border-radius:12px;padding:4px 10px}.sc:has(>.tp0) .dyt{background:var(--card)}
 .bd0{flex:1;min-height:0;padding:16px 20px 18px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;justify-content:flex-start}.bd0 .w{padding-right:62px}.sc .bd0 .ok{margin-top:3px}.sc .bd0 .tr{margin-top:calc(6px*var(--cfz,1))}.sc .bd0 .exz{flex:none;display:block;padding:0;max-width:none;margin-top:auto;width:100%;border-top:2px solid var(--line);padding-top:calc(9px*var(--cfz,1))}.sc .bd0 .ok,.sc .bd0 .ok b{color:var(--dim);font-weight:700}.sc .bd0 .exb{margin:0;text-align:left;max-width:none}.sc .bd0 .ex{font-size:calc(17px*var(--cfz,1)*var(--fz,1));color:var(--ink);font-weight:700;max-width:none}.sc .bd0 .ex b{color:var(--co)}.sc .bd0 .def{margin-top:8px;text-align:left}.bd0 .ckh{margin-top:auto!important;width:100%;text-align:left;background:var(--card2)!important}.bd0 .i3d{width:100%}
@@ -4582,7 +4621,7 @@ function getB(u,o,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),m
 const txJ=b=>JSON.parse(new TextDecoder().decode(b));
 /* where every recording of Tilo starts: counted up once from the lengths */
 function anMake(d){const o={backup:new Map(Object.entries(d.backup||{})),s:d.s,l:d.l,a:{},ti:new Map(d.t.map((t,i)=>[t,i]))};for(const k in d.l){const l=d.l[k],n=d.s[k],a=o.a[k]=new Uint32Array(l.length);for(let i=1;i<l.length;i++)a[i]=i%n?a[i-1]+l[i-1]:0}return o}
-function spIdx(){if(!SP.idx)SP.idx=getB('a/anl.json?v=8192d810',{},9000).catch(()=>getB('a/anl.json?v=8192d810',{},15000)).then(([,b])=>{SP.ok=true;SP.fail=0;return SP.an=anMake(txJ(b))}).catch(()=>{SP.idx=null;if(++SP.fail>2){SP.ok=false;setTimeout(()=>{SP.ok=true;SP.fail=0},30000)}return null});
+function spIdx(){if(!SP.idx)SP.idx=getB('a/anl.json?v=d4d472a2',{},9000).catch(()=>getB('a/anl.json?v=d4d472a2',{},15000)).then(([,b])=>{SP.ok=true;SP.fail=0;return SP.an=anMake(txJ(b))}).catch(()=>{SP.idx=null;if(++SP.fail>2){SP.ok=false;setTimeout(()=>{SP.ok=true;SP.fail=0},30000)}return null});
  return S&&vcNow()==='holden'?holIdx().then(()=>SP.idx):SP.idx}
 let HOP=null;const holIdx=()=>HOP=HOP||getB('a/idx.json?v=ab1d4397',{},12000).then(([,b])=>SP.ix=txJ(b)).catch(()=>{HOP=null;return null});
 /* one recording: {n: pack, c: where it is in it, d: length in ms, a: 1 = Tilo}; null when there is none */
@@ -4733,7 +4772,16 @@ function speak(t){t=plain(t).trim();if(!t)return;if(micYield(()=>speak(t)))retur
  synth(t)}
 /* any other text: the recording that says it, otherwise the phone */
 function spTx(t,fb){if(!SP.an){const tok=VCT=++spTok;spStop();stopTTS();spIdx().then(()=>{if(tok!==spTok)return;if(SP.an)spTx(t,fb);else fb()});return}const e=anFind(t);e?spPlay(e[0],e[1],fb):fb()}
-function speakW(i){if(!W[i])return;if(micYield(()=>speakW(i)))return;if(useRec())return spPlay('w',i,()=>synth(W[i][0]));synth(W[i][0])}
+function speakW(i){if(!W[i])return;if(micYield(()=>speakW(i)))return;if(useRec())return spPlay('w',i,()=>synth(W[i][0]));
+ const t=W[i][0];
+ if(!DEVOK&&!TTS&&!nativeReader()){
+  if(!SP.an&&SP.ok){
+   const tok=VCT=++spTok;spStop();stopTTS();
+   return spIdx().then(()=>{if(tok===spTok)return SP.an?speakW(i):spFail(2)})
+  }
+  if(spEnt('backup',t))return spPlay('backup',t,()=>spFail(2))
+ }
+ synth(t)}
 function speakP(i){const p=PH&&PH.p[i];if(!p)return;if(micYield(()=>speakP(i)))return;if(useRec())return spPlay('p',i,()=>synth(p[0]));synth(p[0])}
 /* Tilo has a voice of his own (kind t: the text is the key); it is heard with and without Pro */
 const tilRec=t=>!!tilU(t);
@@ -5178,7 +5226,7 @@ function upOf(){if(STO)return CUR;if(CUR==='sahip')return'ayarlar';if(CUR==='aya
  if(CUR==='ozel'&&OZR){if(MD!=='ozel')return'ayarlar/profil';return/^n\d+y/.test(OZR)?'ozel/'+OZR.slice(0,-1):OZR==='amac'||!OZR[1]?'ozel':ozTb()}
  if(CUR==='ogren'&&S.ui.v3&&S.ui.ot==='kelime')return'ogren/kelime';if(CUR==='ogren'&&S.ui.gsel&&S.ui.ot==='gramer')return'ogren/gramer';if(LVR.includes(CUR))return'oyunlar/cevrimici';if(CUR==='arama'||CUR==='ara'&&hNow().split('/')[1])return'ara';return MD}
 function goUp(){const u=upOf();if(CUR==='yol'&&hbOff())return;if(u===MD&&CUR===MD&&!(CUR==='ozel'&&OZR))return;if(u==='ogren/gramer'){S.ui.gsel='';GQ=null;touch();save()}go(u)}
-function backNow(){if($('#yas'))return yasOut();if($('#pm9'))return;if($('#qsg'))return flBack();if($('#bdg'))return bdNext();if($('#flx'))return flxTap();if(mnOn())return mnTog(false);if(dkOpen())return dkMore(0);if(!$('#sheet').hidden)return closeSheet();if(WP)return wpClose();if(gdOn())return backAsk();
+function backNow(){if(TUR&&TUR.guide)return TUR.close();if($('#yas'))return yasOut();if($('#pm9'))return;if($('#qsg'))return flBack();if($('#bdg'))return bdNext();if($('#flx'))return flxTap();if(mnOn())return mnTog(false);if(dkOpen())return dkMore(0);if(!$('#sheet').hidden)return closeSheet();if(WP)return wpClose();if(gdOn())return backAsk();
  if(G&&PMODE[CUR]===G.mode)return leave();if(CUR==='onb')return OB.step>1||OB.ad?ACT.obback():0;if(CUR==='indir'&&!S.onb)return;goUp()}
 /* GDW = the entry was made without a tap; Chrome passes over such a one, so the next tap makes another */
 let GDW=1;
@@ -5591,7 +5639,7 @@ function scC(k,en,say){const x=PHQ&&PHQ[k],q=!!x&&x[0]==='>',o=x?x.replace(/^>/,
 function cardHTML(i,rev,mode){if(isI3(i))return i3CardHTML(i3K(i),rev,mode);if(isPv(i))return pvCardHTML(pvI(i),rev,mode);if(i<0)return phCardHTML(-1-i,rev,mode);if(G&&G.kind==='p')return phCardHTML(i,rev);const w=W[i],R=stampR(mode),ck=ckOf(i),hd=rev?'':' hd9',pc=krC(i)>=0&&S.set.emo,ex=w[8]?esc(w[8]).replace(/\*([^*]+)\*/,'<b>$1</b>'):'',sb=scB(`<button class="ib co say" data-act="say" data-i="${i}" aria-label="Dinle">${ic('sound')}</button>`);
  return `<span class="stamp r">${R[0]}</span><span class="stamp l">${R[1]}</span><span class="lvb">${lvdot(w[2])}${pvOf(w[0])?'<span class="dyt">Phrasal verb</span>':''}</span>${crdWas(lst(i),i)}
  ${pc?scP(i,sb):scT(ex,sb,i)}<div class="bd0"><div class="w" style="--n:${wdMax(w[0])}">${esc(w[0])}</div>${w[5]?`<div class="ok">${oknHTML(w[5])}</div>`:''}
- <p class="tr${hd}">${esc(w[1])}</p>${ck?`<p class="ckh${hd}">${esc(ck[0])}</p>`:''}
+ <p class="tr${hd}">${esc(w[1])}${mode==='lesson'&&nuOn()&&!nuN()?`<button class="showmeaning" data-act="showmeaning">${ic('cards')}Anlamını göster</button>`:''}</p>${ck?`<p class="ckh${hd}">${esc(ck[0])}</p>`:''}
  ${ex?`<div class="exz"><div class="exb">${pc?`<p class="ex">${ex}</p>`:''}${w[9]?trB(ck?ckTr(w[9],ck):esc(w[9]),rev):''}</div></div>`:''}</div>`}
 /* the longest part of a word: a long one is set smaller so that it stays in one piece */
 const wdMax=s=>Math.max(...String(s).split(/[\s-]+/).map(x=>x.length));
@@ -10886,7 +10934,7 @@ const STF={
 const STG=[['profil','hesap','bildirim'],['pro'],['ders','gorunum','ses'],['yedek','gizlilik']];
 function rSettings(){const p=STF[STO];if(p)return stPg(p[0],p[4]());
  const r=k=>stRow('ayarlar/'+k,STF[k][1],STF[k][2],STF[k][0],STF[k][3]());
- return stPg('Ayarlar',STG.map(g=>`<div class="grp">${g.map(r).join('')}${g[0]==='pro'&&S.set.own?stRow('sahip','gear','t-co','Sahip ayarları',cfg().t>cfg().s?'Göndermediğin değişiklikler var':'Ayrıcalıklar, fiyatlar, kişiler'):''}</div>`).join('')+instRow())+`<button class="verl" data-act="ver">TiloTalk · sürüm ${VER}</button>`}
+ return stPg('Ayarlar',STG.map(g=>`<div class="grp">${g.map(r).join('')}${g[0]==='pro'&&S.set.own?stRow('sahip','gear','t-co','Sahip ayarları',cfg().t>cfg().s?'Göndermediğin değişiklikler var':'Ayrıcalıklar, fiyatlar, kişiler'):''}</div>`).join('')+`<div class="grp"><button class="sr2" data-act="guide">${stI('bookopen','t-sky')}<span class="tx"><b>TiloTalk rehberi</b><small>Bölümleri ve sekmeleri tanı</small></span>${ic('next')}</button></div>`+instRow())+`<button class="verl" data-act="ver">TiloTalk · sürüm ${VER}</button>`}
 function stProf(){return `<div class="grp"><button class="sr2 stav" data-act="avpick"><span class="pav sm">${myAv()}</span><span class="tx"><b>Profil resmi</b><small>${need('foto')?'Karakterini seç':'Fotoğrafını koy ya da karakter seç'}</small></span>${ic('next')}</button><label class="sr2" for="pname">${stI('user','t-co')}<span class="tx"><b>Adın</b></span><input id="pname" class="search stin" maxlength="24" placeholder="Adını yaz" value="${esc(S.prof.name)}" aria-label="Adın"></label><label class="sr2" for="page">${stI('star','t-am')}<span class="tx"><b>Yaşın</b><small>İsteğe bağlı, kimse görmez</small></span><input id="page" class="search stin s" maxlength="3" inputmode="numeric" placeholder="Yaş" value="${S.prof.age||''}" aria-label="Yaşın"></label></div>
  <div class="grp">${stRow('profil','medal','t-lav','Profilini gör','İlerleme, dolap ve rozetler')}${stRow('ozel/amac','target','t-sky','Amacın',ozP()?ozP()[1]:'Seçilmedi')}</div>`}
 function stHes(){return `<div class="grp">${FB&&FB.ready&&FB.accountHTML?FB.accountHTML():`<div class="sr2">${stI('link','t-sky')}<span class="tx"><b>E-posta ile giriş</b><small>Hesaplar telefon uygulamasında açılır. İlerlemen şimdilik ${syncState==='bulut'?'Claude hesabınla eşitleniyor':'bu cihazda kayıtlı'}.</small></span></div>`}</div>
@@ -12741,43 +12789,105 @@ function kcRe(raw){const t=kcNo(raw),x=hzX(),ty=kcTy(t),n=(t.match(/\d+/g)||[]).
 /* the keyboard: the talk ends above it */
 {const vv=window.visualViewport,f=()=>{const a=document.activeElement,h=document.documentElement,on=CUR==='koc'&&!ROT&&!!a&&a.id==='kcin'&&!!vv&&h.clientHeight-vv.height>120;if(on===h.classList.contains('kcy')&&!on)return;h.classList.toggle('kcy',on);if(on){const t=$('.top');h.style.setProperty('--kch',Math.max(220,Math.round(vv.height)-(t?t.offsetHeight:0)-20)+'px');scrollTo(0,0)}const l=$('.kcl');if(l)l.scrollTop=l.scrollHeight};
  if(vv)vv.addEventListener('resize',f);document.addEventListener('focusin',()=>setTimeout(f,350));document.addEventListener('focusout',()=>setTimeout(f,120))}
-/* ---------- the first days: a guide with arrows ----------
-   S.ui.nu {s: 1 the first lesson, 2 the pages have been shown, 9 done; b: lessons before; n: times the first arrow stood}. Only somebody who has just begun has it. Until NUL lessons are done
+/* ---------- the first days: chapter guide, lesson, two pointers ----------
+   S.ui.nu {s: 1 first lesson, 3 pointers shown, 8 rewards, 9 done; b: lessons before; guide: intro dismissed}. Only somebody who has just begun has it. Until NUL lessons are done
    hearts, flame, quests, badges and offers stay away (class nu9); then the guide shows them */
 const NUL=5,nuOn=()=>!!(S&&S.ui.nu&&S.ui.nu.s<9),nuN=()=>S.st.les-(S.ui.nu.b||0)+hzAll();
 let TUR=null;
 const turAt=s=>$$(s.q).find(e=>{const r=crect(e);return r.width>8&&r.height>8&&r.left>=-2&&r.right<=vpW()+2&&r.bottom<=vpH()+2&&r.top>=0});
-function turOff(){const a=TUR;TUR=null;if(a){clearTimeout(a.tm);a.e.remove()}}
+function turOff(){const a=TUR;TUR=null;if(a){clearTimeout(a.tm);if(a.guide&&a.e.open&&a.e.close)a.e.close();a.e.remove()}}
 function tur(st,end,sk){turOff();const e=document.createElement('div');e.id='tur';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');e.setAttribute('aria-label','Rehber');document.body.append(e);const a=TUR={st,end,sk,k:-1,e};
  e.addEventListener('click',v=>{if(TUR!==a)return;const b=v.target.closest('button');if(b)return b.dataset.t==='x'?(turOff(),end(1)):turNx();const s=a.st[a.k];if(!s||!a.r)return;if(!s.f)return;const[x,y]=vxy(v.clientX,v.clientY),r=a.r;if(x>=r.left-8&&x<=r.right+8&&y>=r.top-8&&y<=r.bottom+8){const t=a.t;turOff();end();t.click()}else{e.classList.remove('nd');void e.offsetWidth;e.classList.add('nd')}});
  turNx()}
 function turNx(){const a=TUR;a.k++;const s=a.st[a.k];if(!s){turOff();return a.end()}a.e.classList.add('mv');if(s.go&&CUR!==s.go){a.nv=1;go(s.go);a.nv=0}let n=0;
  const w=()=>{if(TUR!==a||a.st[a.k]!==s)return;const t=turAt(s);if(!t)return n++<25?void(a.tm=setTimeout(w,100)):turNx();a.t=t;turPut()};a.tm=setTimeout(w,s.go?RM?60:420:40)}
-function turPut(){const a=TUR,s=a&&a.st[a.k];if(!s||!a.t||!a.t.isConnected&&!(a.t=turAt(s)))return;const r=a.r=crect(a.t),p=s.pd??6,h=vpH(),w=vpW(),up=r.top+r.height/2>h*.5,cx=Math.max(30,Math.min(w-30,r.left+r.width/2)),rd=Math.min(parseFloat(getComputedStyle(a.t).borderTopLeftRadius)||14,(r.height+2*p)/2)+p/2,n=a.st.length,l=a.k===n-1;
+function turPut(){const a=TUR,s=a&&!a.guide&&a.st[a.k];if(!s||!a.t||!a.t.isConnected&&!(a.t=turAt(s)))return;const r=a.r=crect(a.t),p=s.pd??6,h=vpH(),w=vpW(),up=r.top+r.height/2>h*.5,cx=Math.max(30,Math.min(w-30,r.left+r.width/2)),rd=Math.min(parseFloat(getComputedStyle(a.t).borderTopLeftRadius)||14,(r.height+2*p)/2)+p/2,n=a.st.length,l=a.k===n-1;
  a.e.classList.remove('mv');a.e.innerHTML=`<i class="tuh" style="left:${r.left-p}px;top:${r.top-p}px;width:${r.width+2*p}px;height:${r.height+2*p}px;border-radius:${rd}px"></i>
  <svg class="tua${up?'':' dw'}" viewBox="0 0 40 52" style="left:${cx-20}px;top:${up?r.top-p-58:r.bottom+p+6}px" aria-hidden="true"><path d="M20 3v38M6 29l14 15 14-15"/></svg>
  <div class="tub" style="${up?`bottom:${h-r.top+p+62}px`:`top:${r.bottom+p+62}px`}"><img src="img/tl-${s.p||'wave'}.webp" alt="" draggable="false"><div><b>${esc(s.t)}</b><p>${esc(s.x)}</p></div>${s.f?a.sk?'<div class="tuf"><button class="tus" data-t="x">Sonra</button></div>':'':`<div class="tuf">${l||n<3?'':`<button class="tus" data-t="x">Turu geç</button>`}<span>${a.k+1}/${n}</span><button class="btn pri" data-t="n">${l?s.b||'Tamam':'Devam'}</button></div>`}</div>`;
  const b=$('.btn',a.e);if(b)b.focus({preventScroll:true})}
 addEventListener('resize',()=>{if(TUR)setTimeout(turPut,120)});
 const nuSet=s=>{if(!S.ui.nu)return;S.ui.nu.s=s;saveLocal();top()};
-const NUT=[
- {go:'home',q:'.hero9 .hhb',t:'Seviyen',x:'Buraya dokununca A1’den C2’ye altı seviye açılır.',p:'teach'},
- {go:'home',q:'.hero9 .lt9',t:'Üç ders türü',x:'Önce kelimeler. Birkaç dersten sonra cümle ve dil bilgisi dersleri de açılır.',p:'read'},
- {go:'home',q:'.hero9 .vs9',t:'Ders sıran',x:'Biten, sıradaki ve kilitli derslerin burada. Her derste 5 kelime var.',p:'star'},
- {go:'home',q:'#mnb',t:'Bölümler',x:'Bu ok sınav yolunu ve sana özel bölümünü açar.',p:'run'},
- {n:'oyunlar',t:'Alıştırmalar',x:'Öğrendiğin kelimelerle oyunlar, dinleme ve konuşma. Yanlışların da burada seni bekler.',p:'cheer'},
- {n:'ogren',t:'Öğren',x:'Bütün kelimeler, cümleler ve dil bilgisi konuları. Aradığını burada bulursun.',p:'think'},
- {n:'kitaplar',t:'Kitaplar',x:'Seviyene uygun hikâyeler. Bilmediğin kelimeye dokun, anlamı çıksın.',p:'read'},
- {n:'ara',t:'Tilo’yu ara',x:'Bir konu seç, Tilo ile İngilizce konuş.',p:'speak'},
- {n:'lig',t:'Lig',x:'Topladığın XP ile her hafta başkalarıyla yarış.',p:'trophy'},
- {go:'home',q:'.av9',t:'Profilin',x:'İstatistiklerin, rozetlerin ve ayarların burada.',p:'heart'},
- {go:'home',q:'.hero9 .play',t:'Hepsi bu kadar!',x:'Sıradaki dersin hazır. İstediğin zaman başlayabilirsin.',p:'cheer',b:'Tamam'}];
-const nuT=()=>NUT.filter(s=>!s.n||nvNow().b.includes(s.n)).map(s=>s.n?{...s,go:s.n,q:`#dock a[data-n="${s.n}"]`,pd:2}:s);
-/* called whenever a page has come to rest (celebrate). true = the guide has the word */
-function nuStep(){if(!nuOn())return false;if(TUR||document.hidden||!$('#sheet').hidden||$('#pm9,#boot'))return true;const u=S.ui.nu,n=nuN();
- if(u.s===1&&!n){const y=CUR==='yol';if(CUR==='home'||y&&DN){u.n=(u.n||0)+1;saveLocal();tur([y?{q:'.hzn.cur',t:'Yolun buradan başlıyor',x:'Sıradaki adım hep parlar. Dokun, ilk dersini aç.',p:'run',f:1}:{q:'.hero9 .play',t:'İlk dersin hazır',x:'5 kelime, yaklaşık 3 dakika. Başlamak için düğmeye dokun.',p:'cheer',f:1}],()=>0,u.n>2)}else if(y)setTimeout(nuStep,500);return true}
+const guidePages=[
+ ['Dersler','ders','Günde 5 kelimeyle başla.',NVB,[
+ 'Seviyeni seç, sıradaki dersi aç.',
+ 'Oyunlarla çalış, yanlışlarını tekrarla.',
+ 'Kelime, cümle ve dil bilgisi ara.',
+ 'Hikâye oku, kelimelere dokun.',
+ 'Tilo ile sesli İngilizce konuş.',
+ 'XP topla, haftalık sıralamanı gör.']],
+ ['Sınav yolu','yol','Sınavına adım adım hazırlan.',MDT.yol,[
+ 'Sıradaki sınav görevini aç.',
+ 'Soru türlerine göre alıştırma yap.',
+ 'Sınav konularını gözden geçir.',
+ 'Eksiklerini ve önerileri incele.',
+ 'Süre tutarak deneme çöz.',
+ 'Sınavları ve tarihlerini incele.']],
+ ['Sana özel','ozel','Hedefine uygun İngilizce çalış.',MDT.ozel,[
+ 'Hedefine uygun çalışmalarını gör.',
+ 'İşine yarayan sözcükleri öğren.',
+ 'Günlük ifadelerle cümle kur.',
+ 'Bir rol seç, konuşmayı tamamla.',
+ 'Kısa bir metin yaz, geri bildirim al.',
+ 'Öğrenme hedefini değiştir.']]
+];
+function guideOpen(replay=false){
+ if(TUR)return;
+ const e=document.createElement('dialog'),y=CUR==='yol',u=S.ui.nu;
+ const a=TUR={e,guide:true};
+ const exam=!replay&&y&&DN&&hzCur()&&!hzPro(hzCur())?hzCur().k:null;
+ e.id='tur';e.className='guide';e.setAttribute('aria-labelledby','guideTitle');
+ let page=y?1:MD==='ozel'?2:0;
+ const close=()=>{
+  if(TUR!==a)return;
+  if(!replay){u.guide=1;saveLocal()}
+  turOff()
+ };
+ const start=()=>{
+  if(TUR!==a)return;
+  close();
+  if(replay)return;
+  if(exam)return hzGo(exam);
+  if(y)go('home');
+  const l=curLevel(),level=lvUnlocked(l)&&!proT('kelime',l)?l:'A1';
+  ltStart('kelime',level,curLesson(level))
+ };
+ const draw=()=>{
+  const [title,art,blurb,ids,lines]=guidePages[page],colors=['t-co','t-ok','t-sky','t-lav','t-co','t-am'];
+  e.innerHTML=`<div class="guidetop"><b id="guideTitle">TiloTalk rehberi</b><button data-do="close" aria-label="Rehberi kapat">${ic('x')}</button></div>
+  <div class="guidetabs" role="group" aria-label="Bölümler">${guidePages.map(([label],i)=>`<button data-page="${i}" aria-pressed="${i===page}">${label}</button>`).join('')}</div>
+  <div class="guidebody"><div class="guideart"><img alt="" src="img/mn-${art}3.webp"><h2 aria-live="polite"><small>BÖLÜM 0${page+1} / 03</small>${title}<span>${blurb}</span></h2></div>
+  <div class="guidelist">${ids.map((id,i)=>`<div class="guideitem">${stI((page?NVM:NVI)[id][1],colors[i])}<div><b>${dkSh(id)}</b><p>${lines[i]}</p></div></div>`).join('')}</div>
+  <p class="guidehint">${page===0?'Bölüm değiştirmek için ana ekranda TiloTalk logosunun altındaki oka dokun.':page===1?'Sınav yolu için Pro üyeliği gerekebilir.':'Profil resminden ayarlara ve bu rehbere ulaşabilirsin.'}</p></div>
+  <div class="guidefoot">${page?`<button class="btn soft" data-page="${page-1}" aria-label="Önceki bölüm">${ic('back')}</button>`:''}<button class="btn pri" data-do="start">${replay?'Rehberi kapat':exam?'Sınav yoluna başla':y?'A1 dersine başla':'İlk dersime başla'}</button>${page<2?`<button class="btn soft" data-page="${page+1}" aria-label="Sonraki bölüm">${ic('next')}</button>`:''}</div>`;
+ };
+ e.addEventListener('cancel',v=>{v.preventDefault();close()});
+ e.addEventListener('click',v=>{
+  v.stopPropagation();const b=v.target.closest('button');if(!b)return;
+  if(b.dataset.page!=null){page=+b.dataset.page;draw();$('.guidetabs [aria-pressed=true]',e).focus({preventScroll:true});return}
+  b.dataset.do==='start'?start():close()
+ });
+ e.addEventListener('keydown',v=>v.stopPropagation());
+ a.close=close;draw();document.body.append(e);
+ if(e.showModal)e.showModal();else{e.setAttribute('open','');e.setAttribute('role','dialog');e.setAttribute('aria-modal','true')}
+ $('.guidetabs [aria-pressed=true]',e).focus({preventScroll:true})
+}
+
+function nuStep(){
+ if(!nuOn())return false;
+ if(TUR||document.hidden||!$('#sheet').hidden||$('#pm9,#boot,#qsg,#flx,#bdg'))return true;
+ const u=S.ui.nu,n=nuN();
+ if(u.s===1&&!n){
+  if(!u.guide&&(CUR==='home'||CUR==='yol'))guideOpen();
+  return true
+ }
  if(CUR!=='home')return true;
- if(u.s<3){tur(nuT(),sk=>{nuSet(3);if(CUR!=='home')go('home')});return true}
+ if(u.s<3){
+  nuSet(3);
+  tur([{q:'#mnb',t:'İlk dersini bitirdin!',x:'Bu okla Dersler, Sınav yolu ve Sana özel arasında geçiş yapabilirsin.',p:'cheer'},
+   {q:'.av9',t:'Profilin ve ayarların',x:'İlerlemeni burada gör. Ayarlar’dan TiloTalk rehberini tekrar açabilirsin.',p:'star',b:'Tamam'}],()=>0);
+  return true
+ }
  if(n<NUL)return true;
  S.ui.nu.s=8;document.documentElement.classList.remove('nu9');TPK={};const inf=hpInf(),st=streak();
  setTimeout(()=>{if(CUR!=='home'){nuSet(3);return}tur([{go:'home',q:'.tp.hp',t:inf?'Sınırsız canın var':'Artık canın var',x:inf?'Yanlış yapsan da ders durmaz.':'Beş canın var. Derste her yanlış bir can götürür, her saat bir can geri gelir.',p:'heart'},{go:'home',q:'.tp.fl',t:'Alevin yanıyor',x:st>1?`${st} gündür buradasın. Her gün en az bir çalışma yap, alevin sönmesin.`:'Her gün en az bir çalışma yaparsan serin uzar, alevin renk değiştirir.',p:'fire'},...(dqOff()?[]:[{go:'home',q:'.qhd9',t:'Günlük görevler',x:'Bu çizgiyi yukarı çek ya da dokun: her gün üç küçük görev ve bir sandık.',p:'star',b:'Başlayalım'}])],()=>{nuSet(9);confetti();sfx('lvl');setTimeout(celebrate,1500)})},120);return true}
@@ -12849,6 +12959,7 @@ function tick(f){if(!S||!W.length||document.hidden)return;vkSet();const t=DAY(),
 setInterval(tick,20000);if(!RM)setInterval(()=>brMv(),45e3);
 /* ---------- actions ---------- */
 const ACT={
+ guide:()=>guideOpen(true),showmeaning:()=>reveal(),
  lvbar:()=>{sfx('tap');lvRow(!LVO)},pmok:()=>pmGo(),ort:b=>vkTa(b.dataset.v),home:()=>{stopTimers();G=null;go(MD)},go:b=>go(b.dataset.h),toq:()=>{if(CUR!=='home')go('home');setTimeout(()=>{if(CUR==='home')qPan(1)},RM?30:260)},qpan:()=>{sfx('tap');qPan(!QPO)},closesheet:()=>closeSheet(),seri:()=>{closeSheet();go('seri')},srmon:b=>{SRM+=+b.dataset.d;const y=SCR()?SCR().scrollTop:scrollY;refreshView();scGo(y)},srchest:()=>openChest(),qcopen:()=>{sfx('tap');flGo([dqOff()?'ac':'gorev'],()=>{top();refreshView()})},cerceve:b=>{const v=b.dataset.v,sh=!$('#sheet').hidden;if(v&&!frHas(v)){sfx('tap');return toast(v==='kuzey'?'Bu çerçeve Pro’da destansı sandıktan çıkar':`Bu çerçeve ${v==='kanat'?'efsane':v==='kor'?'destansı':'destansı ve efsane'} sandıktan çıkar`)}S.ck.fo=v;touch();save();TPK={};top();refreshView();if(sh)avPick()},dlt:b=>{sfx('tap');DLT=+b.dataset.v;DLS='';refreshView()},dls:b=>{sfx('tap');DLS=b.dataset.v;refreshView()},srshare:()=>shareSeri(),orcagir:()=>orCall(),orkod:()=>orKod(),orgir:()=>orJoin(),orkisi:b=>orWho(b.dataset.k),orbitir:b=>orEnd(b.dataset.k),orcopy:b=>copyTx(orMsg(b.dataset.k),'Davet kopyalandı'),shr:b=>shSheet(b.dataset.k),shgo:()=>shGo(),shcopy:()=>{if(SHW)copyTx(shMsg(SHW),'Mesaj ve bağlantı kopyalandı')},
  phsave:()=>savePhoto(),phdel:()=>{S.prof.img='';if(S.prof.av<0)S.prof.av=0;touchPic();save();closeSheet();top();refreshView();toast('Fotoğraf kaldırıldı')},phback:()=>{PC=null;if(CUR==='onb')closeSheet();else avPick()},
  lvl:b=>{const l=b.dataset.l;if(pgTo('lv',L6.indexOf(l))){sfx('tap');return}ljBase();S.ui.lg=l;if(lvUnlocked(l))S.ui.lh=l;S.ui.lt=ltKeep(l);HTU=1;touch();save();sfx('tap');refreshView()},

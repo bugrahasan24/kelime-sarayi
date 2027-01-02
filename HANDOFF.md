@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`, Android kabuğu `playstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v224`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v225`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -73,6 +73,7 @@
 - Takıldığın cümleyi getir (`tc*`, `.tcr`, `.tcs`): Öğren > Cümleler’in başında; Cümleler kilitliyse Öğren’in açık sekmesinde. Sunucuda `/tilo-cumle`; izin ve günlük hak Tilo’ya sor ile ortaktır. Kaydedilenler `S.sn.tk` (en çok 50), tekrar aralığı `TCI` (1, 1, 3, 7, 16, 30 gün).
 
 ## Durum
+- v225 · İlk girişte üç bölüm ve 18 sekme tek rehberde, her sayfadan derse geçiş, Ayarlar’dan tekrar açma. İlk derste Anlamını göster düğmesi, A1’deki ilk beş kelime için yerel yedek ses, ders sonunda bölüm oku ve profil ipucu. tests/guide.py yeni misafirle beş kart ve 21 soruyu tamamlar. 320, 390, 430 px, gündüz ve gece. Fiziksel iPhone, StoreKit Sandbox ve v225 simülatör testi ayrıca gerekli.
 - v224 · 275 sabit replik için yerel Supertonic 3 sesinden altı yedek paket. Sıra mevcut kayıtlar, seçili cihaz sesi, yedek kayıt. 940 sabit replik tarayıcıda çözüldü, ses seviyesi kontrol edildi. Ad içeren 7 replik dinamik kalır. iOS gizlilik beyanına ses ve diğer kullanıcı içeriği eklendi. App Store Connect beyanı, gerçek cihaz ve StoreKit testleri ayrıca doğrulanmalı.
 - v223 · Yıllık plan kartı öbür ikisiyle aynı boya indi (kullanıcı isteği). Denendi: 320×568 ve 430×932 gündüz, 390×844 gece. `main`deki mağaza düzeltmeleriyle (v221, v222) birleştirildi; web denemesi açıklama gösterir. tests/store.py yeni davranışa göre güncellendi. Gerçek telefonda denenmedi.
 - v223 · Web’de 7 günlük deneme artık Pro’yu açmaz, açıklama gösterir; plan sırası ve varsayılan aylık plan (yukarıdaki kural). Daha önce başlamış denemeler süresini doldurur. Denendi: 320×568 ve 430×932 gündüz, 390×844 gece; tests/feedback.py. Gerçek telefonda ve mağaza sürümünde denenmedi.
