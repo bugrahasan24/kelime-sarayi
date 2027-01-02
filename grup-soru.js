@@ -70,13 +70,13 @@ export function createSoru({ KS, phrases, grammar }) {
   };
 
   // Kolay karıştırılan yazılışlar: iki harf yer değiştirir, bir harf düşer, ikizlenir ya da sesli değişir. Gerçek bir kelime çıkmaz.
-  function typos(w) {
+  function typos(w, kept) { // kept: sesliler değişmez
     const s = new Set(), V = 'aeiou';
     for (let k = 1; k < w.length; k++) {
       if (k + 1 < w.length && w[k] !== w[k + 1]) s.add(w.slice(0, k) + w[k + 1] + w[k] + w.slice(k + 2));
       if (w[k] === w[k - 1]) s.add(w.slice(0, k) + w.slice(k + 1));
       else if (!V.includes(w[k]) && V.includes(w[k - 1])) s.add(w.slice(0, k) + w[k] + w.slice(k));
-      if (V.includes(w[k])) for (const v of 'aeiu') if (v !== w[k]) s.add(w.slice(0, k) + v + w.slice(k + 1));
+      if (!kept && V.includes(w[k])) for (const v of 'aeiu') if (v !== w[k]) s.add(w.slice(0, k) + v + w.slice(k + 1));
     }
     return [...s].filter(x => x !== w && !KS.IDX.has(x));
   }
@@ -144,7 +144,7 @@ export function createSoru({ KS, phrases, grammar }) {
   const exOth = (tr, all) => { const l = pickN([...new Set(all.map(e => e[1]))].filter(t => t !== tr), 3); return l.length === 3 ? l : null; };
   const both = m => [...m.m, ...m.t];
   const KONU = {
-    bosluk: m => m.g.map(fill),
+    bosluk: m => m.g.filter(x => x[0].includes('___')).map(fill), // “Doğru cümleyi seç” soruları boşluk doldurma değildir
     anlamsec: m => [...m.t.map(([o, tr]) => mc(plainT(tr), 'İngilizcesi hangisi?', o[0], o.slice(1))), ...m.x.map(([en, tr]) => { const d = exOth(tr, m.x); return d && mc(en, 'Türkçesi hangisi?', tr, d, { v: en }); })],
     es: m => m.x.map(([en, tr], k) => {
       const o = m.x.filter(e => e[1] !== tr && e[0].length < 46), d = pickN(o, 3);
@@ -155,6 +155,42 @@ export function createSoru({ KS, phrases, grammar }) {
     diz: m => m.x.map(([en, tr]) => orderQ(en, tr, true)),
     yaz: m => both(m).map(([o, tr]) => mc(plainT(tr), 'Hangisi doğru yazılmış?', o[0], o.slice(1))),
     karma: m => m.x.map(([en, tr]) => orderQ(en, tr, false))
+  };
+
+  // Konunun hazır sorusu azsa aynı alıştırmanın devamı: konunun kendi örnek cümlelerinden, yine aynı türde.
+  const gap = (en, w) => en.replace(new RegExp(`(^|[^\\w’'-])${w}(?![\\w’'-])`), '$1___');
+  const DEVAM = {
+    bosluk: m => [
+      // doğru ve yanlış cümleler tek yerde ayrılıyorsa orası boşluk olur
+      ...both(m).map(([o, tr]) => {
+        const a = o.map(x => plainT(x).split(/\s+/)), R = a[0]; let s = 0, e = 0;
+        while (a.every(x => s < x.length - 1 && x[s] === R[s])) s++;
+        while (a.every(x => x.length - e > s + 1 && x[x.length - 1 - e] === R[R.length - 1 - e])) e++;
+        const end = (R.join(' ').match(/[.?!]+$/) || [''])[0], c = a.map(x => { const y = x.slice(s, x.length - e).join(' '); return e ? y : y.replace(/[.?!]+$/, ''); });
+        if (o.length < 3 || s + e < 2 || c.some(y => !y || y.split(' ').length > 3) || new Set(c).size < c.length) return null;
+        return mc([...R.slice(0, s), '___' + (e ? '' : end), ...R.slice(R.length - e)].filter(Boolean).join(' '), plainT(tr), c[0], c.slice(1));
+      }),
+      // örnek cümledeki bir kelime
+      ...m.x.map(([en, tr]) => {
+        const l = shuffle([...new Set(en.match(/[a-z]{4,}/g) || [])].filter(w => KS.IDX.has(w) && gap(en, w) !== en && en.split(w).length === 2));
+        for (const w of l) {
+          const i = KS.IDX.get(w), f = typeof i === 'number' && means(TR(i)).some(x => x.length > 2 && tr.toLocaleLowerCase('tr').includes(x.slice(0, Math.max(3, x.length - 3))));
+          if (!f) continue;
+          const d = KS.distract(i, 3, EN);
+          if (d.length === 3 && !d.some(j => same(i, j))) return mc(gap(en, w), tr, w, d.map(EN));
+        }
+        return null;
+      })],
+    yildirim: m => m.x.map(([en, tr]) => {
+      const ok = Math.random() < .5, sw = swaps(en, false), o = m.x.filter(e => e[1] !== tr), bad = sw.length ? pickN(sw, 1)[0] : (pickN(o, 1)[0] || [])[0];
+      return ok || bad ? { p: ok ? en : bad, s: `“${tr}” için bu cümle doğru mu?`, o: ['Doğru', 'Yanlış'], a: ok ? 0 : 1, w: -1, f: en } : null;
+    }),
+    // bir kelimesi yanlış yazılmış cümleler; iki yazılışı da doğru olabilen ekler ve başka kelimeye dönebilen sesli değişimi dışarıda
+    yaz: m => m.x.map(([en, tr]) => {
+      const l = [...new Set(en.match(/[a-z]{5,}/g) || [])].filter(w => !/[lsp]{1,2}(ed|ing|er)$/.test(w) && gap(en, w) !== en).flatMap(w => typos(w, true).map(y => gap(en, w).replace('___', y)));
+      const d = pickN([...new Set(l)], 3);
+      return d.length === 3 && en.length < 70 ? mc(tr, 'Hangisi doğru yazılmış?', en, d) : null;
+    })
   };
 
   // Aynı soru iki kez sorulmaz.
@@ -188,8 +224,9 @@ export function createSoru({ KS, phrases, grammar }) {
     const all = () => { const l = Object.keys(KONU).map(mk), out = []; for (let k = 0; l.some(a => a[k]); k++) out.push(...shuffle(l.map(a => a[k]).filter(Boolean))); return out; };
     if (g === 'karisik') return even(shuffle(uniq(all()).slice(0, n)));
     const own = mk(g);
-    // Konunun bu alıştırmaya uyan sorusu azsa kalanı aynı konunun öbür sorularıyla tamamlanır.
-    return even(uniq([...own, ...(own.length < n ? all() : [])]).slice(0, n));
+    // Yalnız seçilen alıştırma sorulur. Konunun hazır sorusu azsa aynı türde yenileri kurulur; yine yetmezse oyun daha kısa olur.
+    const more = own.length < n && DEVAM[g] ? shuffle(ms.flatMap(DEVAM[g])) : [];
+    return even(shuffle(uniq([...own, ...more]).slice(0, n)));
   }
   return { build };
 }
