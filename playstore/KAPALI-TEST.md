@@ -58,7 +58,7 @@ Veri toplanıyor: evet. İletimde şifreli: evet. Silme istenebilir: evet. Rekla
 | Fotoğraf | Evet | İsteğe bağlı (profil resmi) | Uygulamanın çalışması |
 | Uygulama etkileşimi (ilerleme, puan) | Evet | İsteğe bağlı (hesap açılırsa) | Uygulamanın çalışması |
 | Ses kaydı | Evet, geçici işlenir | İsteğe bağlı ("Tilo'yu ara", ayrıca izinle) | Uygulamanın çalışması |
-| Uygulama içi mesaj (Tilo'ya sor, sınav koçu) | Evet, geçici işlenir | İsteğe bağlı (ayrıca izinle) | Uygulamanın çalışması |
+| Uygulama içi mesaj (Takıldığın cümleyi getir, sınav koçu) | Evet, geçici işlenir | İsteğe bağlı (ayrıca izinle) | Uygulamanın çalışması |
 | Konum | Hayır, telefondan çıkmaz | | |
 
 ### İçerik derecelendirme anketi
@@ -103,7 +103,7 @@ Test kartıyla her şey hızlandırılmıştır: ücretsiz hafta yaklaşık 3 da
 | 2–3 | Birer ders; sesler ve Türkçe açıklamalar anlaşılıyor mu |
 | 4 | Özel sekmesinde bir sahne: kelime, dinle, konuş, yaz |
 | 5 | Mikrofonla konuşma; Tilo doğru duyuyor mu |
-| 6 | "Tilo'ya sor" ile bir soru |
+| 6 | Sınav koçuna bir soru |
 | 7 | Test kartıyla Pro; sonra Ayarlar'dan iptal ve "Geri yükle" |
 | 8–9 | Sınav yolu ya da 10 soruluk tanı testi |
 | 10 | İnternetsiz bir ders, gece görünümü |
