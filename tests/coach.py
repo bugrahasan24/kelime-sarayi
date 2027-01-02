@@ -25,6 +25,22 @@ with sync_playwright() as pw:
   run("S.prof.am='seyahat';S.prof.name='Test';turOff();go('home');true")
   p.wait_for_function("!document.querySelector('#boot')")
   p.wait_for_timeout(550)
+  assert run("""(async()=>{
+    const x=new Float32Array(48000);x[16000]=.000001;x[31999]=.02;
+    const a=tnUploadSamples({sr:16000,x});
+    if(a.x.length!==22400||a.x[3200]!==x[16000]||a.x[19199]!==x[31999]||x.length!==48000)return false;
+    const row=[0,'How was your trip?'],o={l:[[1,'Good.','Önceki'],row,[1,'Good.','']]};
+    tnRest(o,{en:'Good.',tr:'Yeni',replyAt:2,lm:row});
+    if(o.l[0][2]!=='Önceki'||o.l[2][2]!=='Yeni')return false;
+    const old=DICT,prev=ARA;let finish;
+    try{
+      DICT={recNow:()=>new Promise(ok=>finish=ok)};
+      ARA=Object.assign(o,{st:'me',rc:2,ai:2,rg:1});
+      tnPause(true);tnPause(false);
+      finish({sr:16000,x});await Promise.resolve();
+      return !o.pendingSample&&!o.sp
+    }finally{DICT=old;ARA=prev}
+  })()""")
   assert run("""(()=>{
     const make=(n,lv)=>({lv,t0:n,l:[]});
     for(let k=0;k<300;k++){

@@ -1,5 +1,5 @@
 """From project root, run python tests/screens.py with Playwright and Chromium installed."""
-import json, shutil, threading
+import os, json, shutil, threading
 from pathlib import Path
 html=Path("index.html").read_text()
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -11,7 +11,7 @@ threading.Thread(target=server.serve_forever,daemon=True).start()
 url=f'http://127.0.0.1:{server.server_port}/'
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=shutil.which('chromium'))
- for w,theme in [(320,"day"),(390,"night"),(430,"day")]:
+ for w,theme in [(w,t) for w in (320,390,430) for t in ("day","night") if t in os.getenv("THEMES","day night")]:
   p=b.new_page(viewport={'width':w,'height':568 if w==320 else 844},service_workers='block')
   src=html.replace('const hot=window.claude','window.check=code=>eval(code);const hot=window.claude')
   p.route('**/*',lambda r:r.fulfill(body=src,content_type='text/html') if r.request.url==url else r.continue_() if r.request.url.startswith(url) else r.abort())
@@ -25,19 +25,25 @@ with sync_playwright() as pw:
   run("S.prof.am='seyahat';S.prof.name='Test';turOff();go('home');true")
   p.wait_for_function("!document.querySelector('#boot')")
   p.wait_for_timeout(550)
-  import os
   ax=os.getenv('AXE_PATH')
   if ax:p.add_script_tag(path=ax)
   run("Promise.all([needData(),loadDN(),loadSN(),loadGM(),loadBooks()]).then(()=>true)")
   paths=run("[...NVB,...MDT.yol,...MDT.ozel,'profil','dolap','rozetler','ayarlar',...Object.keys(STF).map(k=>'ayarlar/'+k),'pro','indir','seri','sinavlar','ozel/y0']")
-  for route in paths:
-   run("S.set.pro="+str(int(route not in ['home','pro']))+";go("+json.dumps(route)+");true")
+  paths=list(dict.fromkeys(paths+['ozel/y47','ozel/y24']))
+  for route in ['offer']+paths+['coach']:
+   if route=='offer' and not p.locator('#sheet').is_visible():continue
+   if route!='offer':run('closeSheet();true')
+   if route=='coach':
+    run('blSheet();true')
+   elif route!='offer':
+    run("S.set.pro="+str(int(route not in ['home','pro']))+";go("+json.dumps(route)+");true")
    p.wait_for_timeout(380)
-   bad=p.evaluate("""()=>[document.documentElement.scrollWidth>innerWidth+1,!document.querySelector('#view').innerText.trim()]""")
+   if route not in ('offer','coach'):run('closeSheet();true')
+   bad=p.evaluate("""()=>[document.documentElement.scrollWidth>innerWidth+1,!document.querySelector(document.querySelector('#sheet').hidden?'#view':'#shBody').innerText.trim()]""")
    assert not any(bad),(route,bad)
    assert not errors,(route,errors)
    if ax:
-    violations=p.evaluate("""async()=> (await axe.run(document.querySelector('#view'),{runOnly:['button-name','link-name','label','aria-valid-attr-value','aria-required-attr','aria-allowed-attr','image-alt','scrollable-region-focusable','color-contrast']})).violations.map(v=>[v.id,v.nodes.length,v.nodes.slice(0,3).map(n=>n.target.join(' '))])""")
+    violations=p.evaluate("""async()=> (await axe.run(document.querySelector(document.querySelector('#sheet').hidden?'#view':'#shBody'),{runOnly:['button-name','link-name','label','aria-valid-attr-value','aria-required-attr','aria-allowed-attr','image-alt','scrollable-region-focusable','color-contrast']})).violations.map(v=>[v.id,v.nodes.length,v.nodes.slice(0,3).map(n=>n.target.join(' '))])""")
     assert not violations,(w,route,violations)
-  print(w,len(paths),'checked',flush=True)
+  print(w,theme,len(paths)+1,'checked',flush=True)
   p.close()

@@ -2614,7 +2614,7 @@ html:has(.arV) .wpop [data-act=open]{display:none}
 .pqc{--ust:#171c34}.pqo{--ust:#2a2039;background:radial-gradient(95% 46% at 50% 26%,#46325d 0,#2a2039 48%,#16121c 100%)}.arV{--ust:#0d0b12}.sheet:has(.pqo){background:#16121c}
 /* the three packets on the screens with the orange button */
 .pqc .pq3 button{border-color:rgb(255 255 255/.18)}.pqc .pq3 span{color:#c3c7da}.pqc .pq3 small{color:#9aa1bd}.pqc .pq3 [aria-checked=true]{border-color:#ffb27a;background:rgb(255 178 122/.12)}
-.pqc .pq3 .bst{background:linear-gradient(160deg,#fffaf4,#f6e8da);color:#2b1a12}.pqc .pq3 .bst span{color:#7a6456}.pqc .pq3 .bst small{color:#8b7566}.pqc .pq3 em{background:#e8683f}.pqc .pq3 .bst[aria-checked=true]{background:linear-gradient(160deg,#fffaf4,#f6e8da);box-shadow:0 0 0 2.5px #0e101e,0 0 0 5px #ff8a5f}
+.pqc .pq3 .bst{background:linear-gradient(160deg,#fffaf4,#f6e8da);color:#2b1a12}.pqc .pq3 .bst span{color:#7a6456}.pqc .pq3 .bst small{color:#8b7566}.pqc .pq3 em{background:#ad382f}.pqc .pq3 .bst[aria-checked=true]{background:linear-gradient(160deg,#fffaf4,#f6e8da);box-shadow:0 0 0 2.5px #0e101e,0 0 0 5px #ff8a5f}
 /* free and Pro side by side, as a window */
 .pqtp{gap:0}.pqtp h2{margin-top:10px;font-size:calc(clamp(26px,calc(8*var(--vw)),34px)*var(--fz,1))}.pqtp .pqtb{flex:1;display:flex;flex-direction:column;text-align:left;max-height:460px;margin-bottom:auto}.pqtp .pqtb>div{flex:1}
 
@@ -9051,7 +9051,7 @@ function arMicOff(){const m=MIC;MIC=null;if(m&&DICT)(isIOS()&&DICT.off?DICT.off(
 /* the button. The learner's turn: open the microphone; listening: send; Tilo is still talking: he stops and listens */
 function arMic(){const o=ARA;if(!o||o.cf||['call','w','ask','end'].includes(o.st))return;clearTimeout(ARSI);wpClose();
  if(o.st==='t'){if(o.bye||o.ask)return;stopSpeak();arTurn()}
- if(!o.rc){if(!DICT)return toast('Mikrofon kullanılamıyor');clearTimeout(ART0);o.rc=1;o.tr0=Date.now();o.mn=0;o.bf='';ARH='';o.rt=0;HF=0;MRE=MFL=0;arPaint();o.rg=o.sg=0;o.spn=o.spx=0;if(o.sp)o.sp.stop();o.sp=null;micStart(ARI);return}
+ if(!o.rc){if(!DICT)return toast('Mikrofon kullanılamıyor');clearTimeout(ART0);o.rc=1;o.tr0=Date.now();o.mn=0;o.bf='';ARH='';o.rt=0;HF=0;MRE=MFL=0;arPaint();o.rg=o.sg=0;o.spn=o.spx=0;tnCancelPause(o);micStart(ARI);return}
  if(o.rc===1){/* a second tap right after the first: the microphone is only just opening */if(Date.now()-(o.tr0||0)<1500)return;o.rc=0;arMicOff();return arPaint()}
  if(o.rc===2)arSend()}
 /* from micUI: what the microphone is doing */
@@ -9242,7 +9242,7 @@ async function arAsk(o,more){if(o.ai===2)return tnNext(o,more);const end=!more&&
 document.addEventListener('visibilitychange',()=>{const o=ARA;if(!document.hidden||!o||CUR!=='arama')return;arRing(0);if(o.rc){o.rc=0;ARH='';MIC=null;arPaint()}if(DICT&&DICT.off)DICT.off()});
 addEventListener('pagehide',()=>{if(ARA&&DICT&&DICT.off)DICT.off()});
 /* ----- the end ----- */
-function arStop(){if(VX.st)vxOff();clearTimeout(ART0);clearTimeout(ARSI);arRing(0);stopSpeak();MIC=null;HF=0;if(DICT){try{(DICT.off?DICT.off():DICT.stop()).catch(()=>{})}catch(e){}}micUI()}
+function arStop(){if(ARA)tnCancelPause(ARA);if(VX.st)vxOff();clearTimeout(ART0);clearTimeout(ARSI);arRing(0);stopSpeak();MIC=null;HF=0;if(DICT){try{(DICT.off?DICT.off():DICT.stop()).catch(()=>{})}catch(e){}}micUI()}
 /* another page was opened in the middle of a call */
 function arBye(){arStop();ptlBg('');if(ARA&&ARA.n){arCnt();arKeep(ARA)}ARA=null;ARH=''}
 function arCnt(){if(!ARA.ct){ARA.ct=1;S.sn.ard=[DAY()];touch();save()}}
@@ -10557,14 +10557,31 @@ function tnLive(q,o){q.coach=coachPrefs();const c=new AbortController(),R={en:''
  tm(q.ses?12000:9000);(async()=>{const r=await fetch(TNU+'/konus',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kim:k,v:2,openai:!!o.openai,...q}),signal:c.signal,credentials:'omit',referrerPolicy:'no-referrer'}),d=new TextDecoder();let b='';
   if(!r.body||!r.body.getReader)for(const l of(await r.text()).split('\n'))l.trim()&&got(JSON.parse(l));else{const g=r.body.getReader();for(;;){const{done,value}=await g.read();if(done)break;b+=d.decode(value,{stream:true});let i;while((i=b.indexOf('\n'))>=0){const l=b.slice(0,i).trim();b=b.slice(i+1);if(l)got(JSON.parse(l))}}if(b.trim())got(JSON.parse(b))}no({code:'empty'})})().catch(no);return L}
 /* what comes afterwards finds its place in the talk */
-function tnRest(o,r){if(!o||r.dn||!r.en)return;r.dn=1;const i=o.l.findIndex(x=>x[0]&&x[1]===r.en),lm=r.lm;if(i>=0&&r.tr){o.l[i][2]=r.tr;const e=$('#arsb');if(ARA===o&&e&&e._x===o.l[i]){e._x=null;sbPaint(o)}}
+function tnRest(o,r){if(!o||r.dn||!r.en)return;r.dn=1;const lm=r.lm,i=r.replyAt??-1;if(i>=0&&o.l[i]?.[0]&&o.l[i][1]===r.en&&r.tr){o.l[i][2]=r.tr;const e=$('#arsb');if(ARA===o&&e&&e._x===o.l[i]){e._x=null;sbPaint(o)}}
  if(lm){if(r.tip!=="off")tanAl(o,r.sev,lm);const of=r.tip==='off',f=of?arNm(r.fix||''):arFx(r.fix,lm[1],r.tip==='better'?.2:.4);if(f.length>4&&arMask(f)===f&&arToks(f).join(' ')!==arToks(lm[1]).join(' ')){lm[3]=f.slice(0,240);lm[4]=(r.why||'').slice(0,220);lm[6]=of?4:r.tip==='better'?2:3;if(!lm[8])cxSet(o,lm)}else if(r.tip&&r.tip!=='off'&&!lm[3]&&(r.tip==='ok'||r.fix)){lm[6]=1;lm[5]='';const i=String(r.iyi||'').trim().slice(0,160);/* only words that were really said are praised */const m=/“([^”]+)”/.exec(i);if(m&&arToks(lm[1]).join(' ').includes(arToks(m[1]).join(' ')))lm[9]=i}if(r.metr)lm[7]=r.metr;/* the call is over already: it still finds its way into the list */if(o.kp){arHsv();dzAdd({t:o.t0,l:o.l});if(ARA===o&&o.st==='end'&&CUR==='arama')refreshView()}}else r.dn=0}
 /* the learner pauses: the answer is asked for already now, on trial. Whoever goes on speaking throws it away, whoever taps finds it (nearly) ready */
 const tnQ=(o,a)=>({ses:tnWav(a),lv:o.lv,yer:o.pl,gec:arGec(o),is:o.n+1>=o.nx?'son':''});
-function tnPause(on){const o=ARA;if(!o||o.st!=='me'||o.rc!==2||o.ai!==2||!o.rg)return;if(o.openai)return;if(!on){if(o.sp){o.sp.stop();o.sp=null}return}if(o.sp||(o.spn|0)>2||!tnFree())return;o.spn=(o.spn|0)+1;const n=o.spn;
- DICT.recNow().then(a=>{if(ARA!==o||o.rc!==2||o.spn!==n||o.spx===n||!a||a.x.length<a.sr*.5)return;o.sp=tnLive(tnQ(o,a),o)})}
+function tnCancelPause(o){
+ o.pendingSample=null;
+ if(o.sp)o.sp.stop();
+ o.sp=null
+}
+function tnPause(on){const o=ARA;if(!o||o.st!=='me'||o.rc!==2||o.ai!==2||!o.rg)return;if(o.openai)return;if(!on)return tnCancelPause(o);if(o.pendingSample||o.sp||(o.spn|0)>2||!tnFree())return;o.spn=(o.spn|0)+1;const n=o.spn,token=o.pendingSample={};
+ DICT.recNow().then(a=>{
+  if(o.pendingSample!==token||ARA!==o||o.rc!==2||o.spn!==n||o.spx===n||!a||a.x.length<a.sr*.5)return;
+  o.sp=tnLive(tnQ(o,a),o)
+ }).catch(()=>{}).finally(()=>{if(o.pendingSample===token)o.pendingSample=null})}
 /* what was recorded, as a small sound file: 16 kHz, one channel, written as text */
-function tnWav(r){const k=r.sr/16000,n=Math.floor(r.x.length/k),y=new Float32Array(n);for(let i=0;i<n;i++){const a=Math.floor(i*k),b=Math.max(a+1,Math.floor((i+1)*k));let s=0;for(let j=a;j<b;j++)s+=r.x[j]||0;y[i]=s/(b-a)}
+/* Trim only digital silence at the edges of the upload. Keep the original for timing. */
+function tnUploadSamples(r){
+ const x=r.x,pad=Math.ceil(r.sr*.2);
+ let a=0,b=x.length;
+ while(a<b&&x[a]===0)a++;
+ if(a===b)return r;
+ while(b>a&&x[b-1]===0)b--;
+ return {sr:r.sr,x:x.subarray(Math.max(0,a-pad),Math.min(x.length,b+pad))}
+}
+function tnWav(r){r=tnUploadSamples(r);const k=r.sr/16000,n=Math.floor(r.x.length/k),y=new Float32Array(n);for(let i=0;i<n;i++){const a=Math.floor(i*k),b=Math.max(a+1,Math.floor((i+1)*k));let s=0;for(let j=a;j<b;j++)s+=r.x[j]||0;y[i]=s/(b-a)}
  let m=.02;for(const v of y)m=Math.max(m,Math.abs(v));const g=Math.min(8,.9/m),v=new DataView(new ArrayBuffer(44+n*2)),w=(o,t)=>{for(let i=0;i<4;i++)v.setUint8(o+i,t.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
  for(let i=0;i<n;i++)v.setInt16(44+i*2,y[i]*g*32767,true);const u=new Uint8Array(v.buffer);let s='';for(let i=0;i<u.length;i+=8190)s+=btoa(String.fromCharCode(...u.subarray(i,i+8190)));return s}
 /* the end of the learner's turn: the sound goes out, what was said and the answer come back. nix = nothing was said, old = the listener on the phone takes over */
@@ -10591,8 +10608,8 @@ function arSee(en,tr){if(VX.st!==2||!/^I see[.!] /.test(en))return[en,tr];const[
 async function tnFil(o,lm,w){let r=null;await Promise.race([w.then(x=>{r=x}),wait(Math.max(300,2000-(Date.now()-(o.ts||0))))]);if(r)return r;const live=()=>ARA===o&&o.st==='w';
  if(VX.st===2&&live()&&!QT&&hasAudio()){const k=/\?$/.test(lm?lm[1]:'')?1:0,c=SP.clip.get(vxK(tnFlN(k)));if(c){TNFI[k]++;const tok=VCT=++spTok;mediaSession();spStop();stopTTS();ARV=1;const played=await spCtx(c,tok).catch(()=>false);if(played)await wait(Math.max(0,c.dur*1000-60));if(live())ARV=0;await w}}return w}
 async function tnNext(o,more){const lm=o.l[o.l.length-1],L=o.rdy;o.rdy=null;const w=(L||tnLive({lv:o.lv,yer:o.pl,gec:arGec(o),is:more?'devam':o.n>=o.nx?'son':''},o).en),r=await(more?w:tnFil(o,lm,w));if(!r.en||arMask(r.en)!==r.en)throw{code:'empty'};if(r.end==null&&!more)r.end=o.n>=o.nx;
- /* the rest may be here already, or it comes while he speaks */if(lm&&!lm[0]){r.lm=lm;if(r.tr||r.sev)tnRest(o,r)}
- return{en:r.en,tr:r.tr,bye:r.bye,ask:!!r.end&&!r.bye,fl:{happy:'mutlu',curious:'merak',surprised:'saskin',sad:'uzgun',serious:'ciddi',proud:'mutlu'}[r.mood]||''}}
+ r.replyAt=o.l.length;/* the rest may be here already, or it comes while he speaks */if(lm&&!lm[0]){r.lm=lm;if(r.tr||r.sev)tnRest(o,r)}
+ return{en:r.en,get tr(){return r.tr},bye:r.bye,ask:!!r.end&&!r.bye,fl:{happy:'mutlu',curious:'merak',surprised:'saskin',sad:'uzgun',serious:'ciddi',proud:'mutlu'}[r.mood]||''}}
 /* ----- his voice, made on the phone. VX.st: 0 not open, 1 opening, 2 ready, 3 does not run here ----- */
 const VX={w:null,st:0,p:-1,k:0,q:new Map(),op:null,a:5};
 function vxW(){if(VX.w)return VX.w;const w=VX.w=new Worker('k1/ses3.js');w.onmessage=e=>{const m=e.data;if(m.t==='yuk'){VX.p=m.p;const b=$('#tnp');if(b)b.textContent='%'+m.p}else if(m.t==='indi'){VX.p=-1;tnP({d:1});vxOff();if(CUR==='ara')refreshView()}else if(m.t==='hazir'||m.t==='kotu'&&m.w==='ac'){if(VX.op)VX.op(m)}else if(m.t==='kotu'){VX.p=-1;vxOff()}else if(m.t==='ses'){const f=VX.q.get(m.k);VX.q.delete(m.k);if(f)f(m)}};w.onerror=()=>{if(VX.op)VX.op({t:'kotu'});VX.w=null;vxClr();VX.q.forEach(f=>f({}));VX.q.clear();VX.p=-1;VX.st=0};return w}
