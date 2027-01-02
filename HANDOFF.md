@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`, Android kabuğu `playstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v224`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v225`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -73,6 +73,7 @@
 - Takıldığın cümleyi getir (`tc*`, `.tcr`, `.tcs`): Öğren > Cümleler’in başında; Cümleler kilitliyse Öğren’in açık sekmesinde. Sunucuda `/tilo-cumle`; izin ve günlük hak Tilo’ya sor ile ortaktır. Kaydedilenler `S.sn.tk` (en çok 50), tekrar aralığı `TCI` (1, 1, 3, 7, 16, 30 gün).
 
 ## Durum
+- v225 · Profil resmi ve çerçeveler (kullanıcı isteği): sol üstteki çerçeveli resim sığan en büyük boyda (`.f9`, `CFM`, `frV`); profildeki resim her zaman yuvarlak, üstünde kalem yok, resme basınca değiştirilir. Çerçeveler Rakip bul ve Yarışma odasında herkese görünür (`avNet`, `avFace`): çerçeve, `av` sayısının içinde gider (karakter + 150 × sıra; karakter yoksa −1 − sıra), bu yüzden `firestore.rules` değişmedi ve eski sürümler karakteri doğru gösterir. `FRN` sırası değişmez, yeni çerçeve sona eklenir ve `CFM` ölçüsü girilir. Odadayken çerçeve değişirse lobideki kayıt yenilenir (`reface`, `live.js`). Denendi: 320×568 ve 430×932 gece, 360×740 ve 390×844 gündüz; oda, sıralama ve eşleşme taklit sunucuyla. Gerçek sunucuda iki telefonla ve `tests/*.py` ile denenmedi.
 - v224 · 275 sabit replik için yerel Supertonic 3 sesinden altı yedek paket. Sıra mevcut kayıtlar, seçili cihaz sesi, yedek kayıt. 940 sabit replik tarayıcıda çözüldü, ses seviyesi kontrol edildi. Ad içeren 7 replik dinamik kalır. iOS gizlilik beyanına ses ve diğer kullanıcı içeriği eklendi. App Store Connect beyanı, gerçek cihaz ve StoreKit testleri ayrıca doğrulanmalı.
 - v223 · Yıllık plan kartı öbür ikisiyle aynı boya indi (kullanıcı isteği). Denendi: 320×568 ve 430×932 gündüz, 390×844 gece. `main`deki mağaza düzeltmeleriyle (v221, v222) birleştirildi; web denemesi açıklama gösterir. tests/store.py yeni davranışa göre güncellendi. Gerçek telefonda denenmedi.
 - v223 · Web’de 7 günlük deneme artık Pro’yu açmaz, açıklama gösterir; plan sırası ve varsayılan aylık plan (yukarıdaki kural). Daha önce başlamış denemeler süresini doldurur. Denendi: 320×568 ve 430×932 gündüz, 390×844 gece; tests/feedback.py. Gerçek telefonda ve mağaza sürümünde denenmedi.

@@ -53,7 +53,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
   const refresh = () => { if (onLive()) try { KS.refresh(); } catch (e) {} };
   // Öbür oyuncular ilk adı ve soyadın baş harfini görür; isim yazılmadıysa "Oyuncu". E-posta adresinden hiçbir şey görünmez.
   const myName = () => KS.ad().slice(0, 24);
-  const myAv = () => (KS.S.prof.av == null ? -1 : KS.S.prof.av | 0);
+  const myAv = () => KS.avNet(); // karakter ve çerçeve tek sayıda
   const link = c => `${location.origin}${location.pathname}?oda=${c}`;
   const soru = createSoru({ KS, phrases: () => loadPH().then(d => d.p), grammar: loadGM });
   const grp = (r = R) => !!(r && r.room && String(r.room.mode).startsWith('g:'));
@@ -368,13 +368,24 @@ export function createLive({ db, KS, getUser, openLogin }) {
       s = await getDoc(roomRef(code));
     }
     if (!s.exists() || s.data().mode !== 'grup') return 'Bu kodla açık bir oda yok.';
-    if (!(await getDoc(plRef(code, u))).exists()) {
+    const mp = await getDoc(plRef(code, u));
+    if (mp.exists()) await reface(code, mp.data());
+    else {
       if ((await getDocs(collection(db, 'rooms', code, 'players'))).size >= MAX) return 'Oda dolu (en fazla 10 kişi).';
       await setDoc(plRef(code, u), newP());
     }
     if (!me() || me().uid !== u) return '';
     listen(code); refresh();
     return '';
+  }
+
+  // Karakter ya da çerçeve değiştiyse lobideki kayıt yenilenir. Kurallar yalnız yeni kayıtta resim kabul eder, bu yüzden silinip yazılır; oyun sırası korunur.
+  let facing = false;
+  async function reface(code, p) {
+    if (facing || !p || p.av === myAv()) return;
+    facing = true;
+    const ref = plRef(code, me().uid), g = p.score || 0;
+    try { await Promise.all([deleteDoc(ref), setDoc(ref, newP()), ...(g ? [updateDoc(ref, { score: g })] : [])]); } catch (e) {} finally { facing = false; }
   }
 
   function listen(code) {
@@ -645,7 +656,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
 .lrc0{position:relative;height:100%;display:flex;align-items:center;gap:11px;padding:0 15px 0 10px;border-radius:18px;background:var(--card);border:2px solid var(--line);font-weight:800;transition:background-color .3s,border-color .3s,box-shadow .3s}
 .lrk.st{flex:none}.lrk.st .lrw{position:relative;height:auto}.lrk.st .lrc0{min-height:66px}
 .lrn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:900;font-size:calc(18px*var(--fz,1));background:var(--card3);color:var(--mut)}
-.lra{flex:none;height:76%;max-height:66px;aspect-ratio:1;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--line)}.lrk.st .lra{height:48px}
+.lra{flex:none;height:76%;max-height:66px;aspect-ratio:1;display:flex}.lra .fa9{width:100%;height:100%}.lrk.st .lra{height:48px}
 .m1 .lrn{background:linear-gradient(150deg,#ffe58f,#e39d17);color:#5c3a00}.m2 .lrn{background:linear-gradient(150deg,#f3f6fb,#a9b4c4);color:#37414f}.m3 .lrn{background:linear-gradient(150deg,#f3bd8f,#b8692f);color:#4a2204}
 .m1 .lrc0{border-color:#eab02f;background:linear-gradient(90deg,rgb(244 178 42/.3),rgb(244 178 42/.06)),var(--card)}.m2 .lrc0{border-color:#b4bfce;background:linear-gradient(90deg,rgb(150 166 190/.28),rgb(150 166 190/.05)),var(--card)}.m3 .lrc0{border-color:#cf8a54;background:linear-gradient(90deg,rgb(200 120 62/.25),rgb(200 120 62/.05)),var(--card)}
 .lrw.me .lrc0{border-color:var(--co);box-shadow:0 0 0 2px var(--co)}.lrw.off{opacity:.5}
@@ -673,7 +684,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
 
   // Lig tablosu: başlık şeridi, sütun adları ve satırlar. st: 1 ise satırlar sabittir (sonuç sayfası).
   const board = (tag, sub, rows, st, go) => `<div class="ltb${rows.length > 7 ? ' sk' : ''}" style="--n:${rows.length}"><div class="lth"><${tag}>${KS.ic('trophy')}Sıralama</${tag}>${sub ? `<p>${sub}</p>` : ''}</div><div class="ltc" aria-hidden="true"><span>Oyuncu</span><span>Puan</span></div><div class="lrk${st ? ' st' : go ? ' go' : ''}"${st ? '' : ' id="lrk"'}>${rows.join('')}</div></div>`;
-  const rowHTML = (p, rank, score, cls, style, info, move) => `<div class="lrw${p.id === me().uid ? ' me' : ''}${medal(rank, score)}${left(p) ? ' off' : ''}${cls}" data-u="${KS.esc(p.id)}"${style}><div class="lrc0"><span class="lrn">${rank}</span><span class="lra">${KS.avImg(p.av)}</span><span class="lrx"><b>${KS.esc(p.name)}${p.id === me().uid ? ' (sen)' : ''}</b>${left(p) ? '<small>Ayrıldı</small>' : info}</span>${move}<span class="lsc">${score}</span></div></div>`;
+  const rowHTML = (p, rank, score, cls, style, info, move) => `<div class="lrw${p.id === me().uid ? ' me' : ''}${medal(rank, score)}${left(p) ? ' off' : ''}${cls}" data-u="${KS.esc(p.id)}"${style}><div class="lrc0"><span class="lrn">${rank}</span><span class="lra">${KS.avFace(p.av)}</span><span class="lrx"><b>${KS.esc(p.name)}${p.id === me().uid ? ' (sen)' : ''}</b>${left(p) ? '<small>Ayrıldı</small>' : info}</span>${move}<span class="lsc">${score}</span></div></div>`;
   function rankHTML(sub) {
     const go = Date.now() - R.rkT > HOLD;
     return board('h1', sub, R.rk.map(x => {
@@ -834,6 +845,7 @@ ${all || R.solo ? xpCard() : ''}
   // Sayfa değişti (fb.js): rakip aranırken ya da düello başlamadan çıkan kişi sıradan da çıkar, başlamış yarışa dönen oynamaya başlar.
   function moved() {
     if (KS.CUR === 'canli' && !L) restore();
+    else if (KS.CUR === 'canli' && L && L.ready && !R) reface(L.code, L.players.find(p => p.id === me().uid));
     if (onLive()) { if (R && R.room && R.room.state === 'play' && R.k < 0 && mine()) begin(); return; }
     if (M) { stopSearch(true); KS.toast('Rakip arama durdu'); }
     else if (R && R.room && R.room.mode === 'duel' && R.room.state === 'lobby') leave();
@@ -862,7 +874,7 @@ ${all || R.solo ? xpCard() : ''}
 
   /* ---------- görünüm ---------- */
   const head = t => `<div class="row" style="margin:2px 0 12px;flex-wrap:nowrap"><button class="ib sm" data-act="${playing() ? 'lvleave' : R && R.room && R.room.mode === 'duel' ? 'lvback' : 'go'}" data-h="oyunlar/cevrimici" aria-label="${playing() ? 'Oyundan çık' : 'Geri'}">${KS.ic(playing() ? 'x' : 'back')}</button><h1 class="h1" style="margin:0">${t}</h1></div>`;
-  const av = (a, s = 40) => `<span style="width:${s}px;height:${s}px;border-radius:50%;overflow:hidden;flex:none;display:inline-flex;align-items:center;justify-content:center;background:var(--line)">${KS.avImg(a)}</span>`;
+  const av = (a, s = 40) => `<span style="width:${s}px;height:${s}px;flex:none;display:inline-flex">${KS.avFace(a).replace('<span class="fa9"', `<span class="fa9" style="width:${s}px;height:${s}px"`)}</span>`;
   const place = p => 1 + R.players.filter(x => (x.score || 0) > (p.score || 0)).length;
   // Düelloda sıralama yerine iki kişilik skor çubuğu.
   function vs() {
@@ -885,7 +897,7 @@ ${all || R.solo ? xpCard() : ''}
     if (M) {
       const sec = Math.floor((Date.now() - M.t0) / 1000);
       if (M.phase === 'found') return `${hd('Rakip bul')}<div class="card" style="text-align:center">${KS.mas('cheer', 'pop')}<h2 style="font-size:calc(21px*var(--fz,1));font-weight:900;margin-top:6px">Rakip bulundu!</h2>
-<div style="display:flex;justify-content:center;align-items:center;gap:10px;margin:10px 0">${av(myAv(), 52)}<b class="muted">VS</b>${av(M.opp.av, 52)}</div><p style="font-weight:900;margin:0">${esc(M.opp.name)}</p><p class="muted">Sorular hazırlanıyor…</p></div>`;
+<div style="display:flex;justify-content:center;align-items:center;gap:20px;margin:14px 0">${av(myAv(), 52)}<b class="muted">VS</b>${av(M.opp.av, 52)}</div><p style="font-weight:900;margin:0">${esc(M.opp.name)}</p><p class="muted">Sorular hazırlanıyor…</p></div>`;
       if (!M.tick) M.tick = setInterval(() => { const e = document.getElementById('dlsec'); if (!M) return; if (e) e.textContent = Math.floor((Date.now() - M.t0) / 1000); }, 1000);
       return `${hd('Rakip bul')}<div class="card" style="text-align:center">${KS.mas('think', 'bob')}<h2 style="font-size:calc(21px*var(--fz,1));font-weight:900;margin-top:6px">Rakip aranıyor…</h2>
 <p class="muted" style="margin:6px 0 2px">${esc(M.level)} seviyesindeki oyuncular aranıyor · <span id="dlsec">${sec}</span> sn</p>
@@ -896,7 +908,7 @@ ${all || R.solo ? xpCard() : ''}
       const r = R.room;
       if (r.state === 'closed') return `${hd('Rakip bul')}<div class="card" style="text-align:center">${KS.mas('think', '')}<h2 style="font-size:calc(20px*var(--fz,1));font-weight:900">Rakip ayrıldı</h2><p class="muted" style="margin:6px 0 14px">Yeni bir rakip bulabilirsin.</p><div class="btns"><button class="btn pri wide" data-act="dlfind">${ic('bolt')}Yeni rakip bul</button></div></div>`;
       if (r.state === 'lobby') { const o = opp(); return `${hd('Rakip bul')}<div class="card" style="text-align:center">${KS.mas('cheer', 'pop')}<h2 style="font-size:calc(21px*var(--fz,1));font-weight:900;margin-top:6px">Rakip bulundu!</h2>
-<div style="display:flex;justify-content:center;align-items:center;gap:10px;margin:10px 0">${av(myAv(), 52)}<b class="muted">VS</b>${av(o ? o.av : -1, 52)}</div><p style="font-weight:900;margin:0">${esc(o ? o.name : r.hostName || '')}</p><p class="muted">Oyun başlıyor…</p></div>`; }
+<div style="display:flex;justify-content:center;align-items:center;gap:20px;margin:14px 0">${av(myAv(), 52)}<b class="muted">VS</b>${av(o ? o.av : -1, 52)}</div><p style="font-weight:900;margin:0">${esc(o ? o.name : r.hostName || '')}</p><p class="muted">Oyun başlıyor…</p></div>`; }
     }
     if (R && R.room) return null; // oyun ve sonuç: ortak görünüm
     const cl = DL || KS.curLevel();
