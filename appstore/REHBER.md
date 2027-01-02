@@ -50,14 +50,14 @@ Fiyatlar uygulamadakiyle aynı girilir (Sahip ayarları > Fiyatlar). Mağaza sü
 >
 > TiloTalk Pro: bütün seviyeler, sınırsız can, doğal ses, cümle ve gramer dersleri, sesli kitaplar, phrasal verb’ler ve YDT, YDS ve YÖKDİL hazırlığı.
 >
-> Pro bir aboneliktir. İlk 7 gün ücretsizdir. Dönem bitmeden en az 24 saat önce iptal edilmezse yenilenir. Abonelik App Store hesap ayarlarından yönetilir.
+> Pro bir aboneliktir. Uygun hesaplarda ve seçili planlarda 7 günlük ücretsiz deneme sunulabilir. Deneme sonunda iptal edilmemişse ekranda gösterilen ücret alınır. Dönem bitmeden en az 24 saat önce iptal edilmezse yenilenir. Abonelik App Store hesap ayarlarından yönetilir.
 > Kullanım koşulları: https://bugrahasan24.github.io/kelime-sarayi/#belge/kosul
 >
 > TiloTalk'un sınavları düzenleyen kurumlarla bağlantısı yoktur.
 
 ## İnceleme için bilinmesi gerekenler
 
-- Hesap isteğe bağlıdır; misafir olarak her şey denenebilir. Hesap silme: Ayarlar > Hesap.
+- Hesap isteğe bağlıdır; misafirler ücretsiz içeriğe erişebilir. Pro içeriği için etkin abonelik veya uygun bir deneme gerekir. Hesap silme: Ayarlar > Hesap.
 - Ligdeki sanal rakipler uygulamada böyle adlandırılır.
 - Mağaza sürümünde Pro kodu ve indirim kodu girişi yoktur, "Geri yükle" vardır. Google ile giriş gösterilmez (gösterilirse Apple ile giriş de zorunlu olur).
 - **Uygulama gizliliği formu:** ad, e-posta, kullanıcı kimliği, oyun içeriği, ürün etkileşimi. Hepsi kullanıcıyla ilişkili, yalnızca uygulamanın çalışması için; izleme yok. **Ses verisi:** alıştırmalardaki ses telefonda çözülür, gönderilmez. “Tilo’yu ara” bölümünde ise kullanıcı açık rıza verirse konuştuğu ses, son cümleler ve seviyesi cevap hazırlansın diye Cloudflare’a gider, orada saklanmaz. Bu yüzden formda “Ses verisi” işaretlenir (amaç: uygulamanın çalışması; kullanıcıyla ilişkili değil; izleme yok). Bu bölüm 18 yaşından küçüklere kapalıdır.

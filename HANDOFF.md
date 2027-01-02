@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`, Android kabuğu `playstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v222`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v223`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -73,8 +73,10 @@
 - Takıldığın cümleyi getir (`tc*`, `.tcr`, `.tcs`): Öğren > Cümleler’in başında; Cümleler kilitliyse Öğren’in açık sekmesinde. Sunucuda `/tilo-cumle`; izin ve günlük hak Tilo’ya sor ile ortaktır. Kaydedilenler `S.sn.tk` (en çok 50), tekrar aralığı `TCI` (1, 1, 3, 7, 16, 30 gün).
 
 ## Durum
-- v222 · Yıllık plan kartı öbür ikisiyle aynı boya indi (kullanıcı isteği). Denendi: 320×568 ve 430×932 gündüz, 390×844 gece. Gerçek telefonda denenmedi.
-- v221 · Web’de 7 günlük deneme artık Pro’yu açmaz, açıklama gösterir; plan sırası ve varsayılan aylık plan (yukarıdaki kural). Daha önce başlamış denemeler süresini doldurur. Denendi: 320×568 ve 430×932 gündüz, 390×844 gece; tests/feedback.py. Gerçek telefonda ve mağaza sürümünde denenmedi.
+- v223 · Yıllık plan kartı öbür ikisiyle aynı boya indi (kullanıcı isteği). Denendi: 320×568 ve 430×932 gündüz, 390×844 gece. `main`deki mağaza düzeltmeleriyle (v221, v222) birleştirildi; web denemesi açıklama gösterir. tests/store.py yeni davranışa göre güncellendi. Gerçek telefonda denenmedi.
+- v223 · Web’de 7 günlük deneme artık Pro’yu açmaz, açıklama gösterir; plan sırası ve varsayılan aylık plan (yukarıdaki kural). Daha önce başlamış denemeler süresini doldurur. Denendi: 320×568 ve 430×932 gündüz, 390×844 gece; tests/feedback.py. Gerçek telefonda ve mağaza sürümünde denenmedi.
+- v222 · Satın alma anında StoreKit ürün fiyatı ve deneme hakkı yeniden kontrol edilir. Değişmişse satın alma açılmaz. Koşullar ve mağaza açıklaması güncellendi. tests/store.py deneme bitişini, bekleyen, başarısız ve değişen siparişi, başarılı alımı ve erişimin geri alınmasını da sınar.
+- v221 · Web denemesi ödeme başlatmaz. Mağaza planlarında geçerli fiyat ve deneme uygunluğu aranır. Geri yükleme hataları, mikrofon bilgisi, dar ekranda Pro tablosu ve Tilo balonu düzeltildi. WebKit İngilizce ses bulamazsa iOS yerleşik seslendirmeyi dener. tests/store.py.
 - v220 · Yazma bölümünün 48 görevinde tamamlanan ve eksik adımlar dil kontrolünden ayrı gösterilir. Görev şartları ve kelime sınırı sağlanınca ilk tamamlamada XP verilir. tests/feedback.py.
 - v219 · Konuşma görevlerinde adım bazlı yerel kontrol, ad ve mesleği ayrı tamamlama, eksik yanıtta yeniden deneme, Geç ve XP kontrolü. tests/feedback.py ve tests/roles.txt ile 30 senaryo.
 - v218 · Sahip ayarları > “Hepsini aç” (kullanıcı isteği): Bütün kıyafetler, Bütün manzaralar, Bütün çerçeveler için üç anahtar ve profile giden “Hepsine bak” (`haOn`, `haTog`, `S.set.ha`; önceki seçim `S.set.hb`). Yalnız sahipte çalışır, Pro kapalıyken de açar. Açılanlar kazanılmış sayılmaz: sandıklar ve rozetler gerçek kayda bakar (`wrGot`, `wrP`, `vkGot`, `S.ck.fr`), ekran `wrOk`, `wrV`, `vkHas`, `frHas` kullanır. Anahtar kapanınca önceki seçim geri gelir. Yeni yazılar kullanıcı onayı görmedi. Denendi: 320×568 ve 430×932 gece, 390×844 gündüz; `tests/sinav.py` geçti. Gerçek telefonda denenmedi.
