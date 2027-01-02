@@ -6177,7 +6177,7 @@ const say3=k=>speak(IV[k].slice(0,3).map(f=>f.split(',')[0]).join(', '));
 let GM=null,GMP=null;/* how many questions the test of a topic has: Ayarlar > Dersler */const gqN=()=>S.set.gq===10?10:20;
 function loadGM(){if(GM)return Promise.resolve(GM);return GMP=GMP||fetch('gram.json?v=10a9567f').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{return GM=d.t}).catch(e=>{GMP=null;throw e})}
 /* more examples of every topic, for the tests and the online games: t[id]={r:rules,s:[[sentence with *answer*, wrong/wrong, Turkish, number of its rule]]} */
-let OR=null,ORP=null;function loadOR(){if(OR)return Promise.resolve(OR);return ORP=ORP||fetch('ornek.json?v=73b21e6c').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>OR=d).catch(e=>{ORP=null;throw e})}
+let OR=null,ORP=null;function loadOR(){if(OR)return Promise.resolve(OR);return ORP=ORP||fetch('ornek.json?v=f57bc473').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>OR=d).catch(e=>{ORP=null;throw e})}
 /* without gram.json (very first start offline) the short built-in text is shown as cards */
 function grCards(t){const d=GM&&GM[t.id];return d?d.c:[['Konu anlatımı',['h',t.b]],['Örnekler',...t.x.map(([e,tr])=>['x',e,tr])]]}
 const grExs=t=>grCards(t).flatMap(c=>c.slice(1)).filter(b=>b[0]==='x');
@@ -6285,8 +6285,8 @@ function grBank(t){const b=OR&&OR.t&&OR.t[t.id];if(!b)return[];const cu=x=>x.rep
  return grMc(a,[a,...cu(w).split('/')],{...x,gap:1,tag:'Boşluk doldur',ph:`<p class="q-sent">${esc(gap).replace('___','<span class="blank">&nbsp;</span>')}</p>`,trt:tr,sub:'Boşluğa hangisi gelir?',fb:[full,tr],say:grSay(full)})})}
 /* another test every time: first what was not asked yet, then what was asked longest ago */
 function grNew(t){const old=grQuiz(t),bk=grBank(t);if(!bk.length)return old;const N=gqN(),k=q=>normS(plain(q.kind==='fill'?q.right:q.fb[0])).replace(/[^a-z0-9]+/g,' ').trim(),id='gr|'+t.id,sn=GSE9[id]||(GSE9[id]=new Set()),at=new Map([...sn].map((x,j)=>[x,j+1])),us=new Set(),a=[];
- [...shuffle(old),...bk].forEach(q=>{const x=k(q);if(!us.has(x)){us.add(x);a.push([at.get(x)||0,q,x])}});
- const o=a.map((x,j)=>[x,j]).sort((x,y)=>x[0][0]-y[0][0]||x[1]-y[1]).slice(0,N).map(x=>x[0]);o.forEach(x=>{sn.delete(x[2]);sn.add(x[2])});return shuffle(o.map(x=>x[1]))}
+ [shuffle(old),bk].forEach(l=>l.forEach((q,j)=>{const x=k(q);if(!us.has(x)){us.add(x);a.push([at.get(x)||0,q,x,j/l.length])}}));
+ const o=a.sort((x,y)=>x[0]-y[0]||x[3]-y[3]).slice(0,N);o.forEach(x=>{sn.delete(x[2]);sn.add(x[2])});return shuffle(o.map(x=>x[1]))}
 function grTest(){const qs=grNew(G.topic);G.qs=qs;G.phase='test';resPre();G.qi=0;G.q=qs[0];G.k=0;G.ok=0;G.bad=0;G.combo=0;G.lost=0;save()}
 
 /* ---------- sentence lessons, dialog lessons, grammar lessons ---------- */
