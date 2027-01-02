@@ -73,7 +73,7 @@ with sync_playwright() as pw:
   assert run("document.documentElement.scrollWidth<=innerWidth")
   run("""S.sn.az=0;go('ara');arCall(msBy('is1'));clearTimeout(ART0);
    ARA.st='me';ARA.mt=1;ARA.n=1;ARA.intro=1;refreshView();arPaint();true""")
-  p.locator('[data-act=msskip]').click()
+  p.locator('.arc [data-act=arhp]').click();p.locator('[data-act=msskip]').click()
   assert run('ARA.mi===1&&!ARA.md[0]&&!ARA.intro&&!ARA.xp')
   assert not errors,errors
   print(w,theme,'OK')
