@@ -44,7 +44,7 @@ export function createMem(store, name = 'tt_soru', max = 6000) {
   };
 }
 
-export function createSoru({ KS, phrases, grammar, mem = createMem({ getItem: () => null, setItem() {} }) }) {
+export function createSoru({ KS, phrases, grammar, ornek, mem = createMem({ getItem: () => null, setItem() {} }) }) {
   const W = () => KS.W, shuffle = a => KS.shuffle(a), pickN = (a, n) => shuffle(a.slice()).slice(0, n);
   const plainT = x => String(x || '').replace(/<[^>]+>/g, '').replace(/[*_]/g, '').trim();
   const low = x => String(x).toLowerCase().replace(/’/g, "'").replace(/[^a-z0-9' ]/g, '').replace(/\s+/g, ' ').trim();
@@ -127,15 +127,16 @@ export function createSoru({ KS, phrases, grammar, mem = createMem({ getItem: ()
     },
     dinle: async (lv, n) => phr(lv, n, () => true, (k, ds, P) => mc('', 'Dinle, anlamını seç', P[k][1], ds.map(j => P[j][1]), { v: P[k][0], l: 1, f: P[k][0] })),
     diz: async (lv, n) => phr(lv, n, () => true, (k, ds, P) => orderQ(P[k][0], P[k][1], true)),
-    kalip: async (lv, n) => phr(lv, n, x => x[2] === 'kalip' || x[2] === 'deyim', (k, ds, P) => mc(P[k][0], 'Anlamı hangisi?', P[k][1], ds.map(j => P[j][1]), { v: P[k][0] })),
+    kalip: async (lv, n) => phr(lv, n, x => x[2] === 'kalip' || x[2] === 'deyim', (k, ds, P) => mc(P[k][0], 'Anlamı hangisi?', P[k][1], ds.map(j => P[j][1]), { v: P[k][0] }), ((await bank()).kalip || {})[lv]),
     // Seviyenin durumları yetmezse en yakın seviyelerinkiler gelir.
-    soyle: (lv, n) => {
+    soyle: async (lv, n) => {
+      const B = (await bank()).soyle || {};
       const at = KS.L6.indexOf(lv), ls = KS.L6.slice().sort((a, b) => Math.abs(KS.L6.indexOf(a) - at) - Math.abs(KS.L6.indexOf(b) - at));
-      return take(ls.flatMap(l => shuffle((KS.EXD[l] || []).slice())), n, ([s, r, ...x]) => mc(s, 'Ne dersin?', r, x.slice(0, 3)));
+      return take(ls.flatMap(l => shuffle([...(KS.EXD[l] || []), ...(B[l] || [])])), n, ([s, r, ...x]) => mc(s, 'Ne dersin?', r, x.slice(0, 3)));
     }
   };
-  async function phr(lv, n, f, make) {
-    const P = await phrases(), idx = P.map((x, k) => k), own = shuffle(idx.filter(k => P[k][3] === lv && f(P[k])));
+  async function phr(lv, n, f, make, more) {
+    const P0 = await phrases(), P = more ? [...P0, ...more.map(([en, tr]) => [en, tr, 'kalip', lv])] : P0, idx = P.map((x, k) => k), own = shuffle(idx.filter(k => P[k][3] === lv && f(P[k])));
     return take(own, n, k => {
       const no = new Set([P[k][1]]), ds = [];
       for (let t = 0; t < 400 && ds.length < 3; t++) { const j = idx[Math.floor(Math.random() * idx.length)]; if (P[j][0] !== P[k][0] && !no.has(P[j][1]) && (P[j][3] === lv || t > 300)) { no.add(P[j][1]); ds.push(j); } }
@@ -158,6 +159,18 @@ export function createSoru({ KS, phrases, grammar, mem = createMem({ getItem: ()
   const fill = ([s, r, o, tr]) => mc(s, tr, r, o);
   const exOth = (tr, all) => { const l = pickN([...new Set(all.map(e => e[1]))].filter(t => t !== tr), 3); return l.length === 3 ? l : null; };
   const both = m => [...m.m, ...m.t];
+  // Yazılmış örnek bankası (ornek.json): cümle, yanlış şıklar, Türkçesi. Yıldızlı yer doğru cevaptır; “—” o yere bir şey gelmez demektir.
+  const bank = async () => { try { return (ornek && await ornek()) || {}; } catch (e) { return {}; } };
+  const birles = x => x.replace(/—/g, '').replace(/ +(?='(?:m|s|re|ve|ll|d)(?![a-z]))/g, '').replace(/ {2,}/g, ' ').replace(/ (?=[.,?!])/g, '').trim();
+  function bankIn(m, b) {
+    for (const [s, w, tr] of (b && b.s) || []) {
+      const p = s.split('*'), full = birles(p.join('')), ws = w.split('/');
+      m.g.push([p[0] + '___' + p[2], p[1], ws, tr]);
+      m.m.push([[full, ...ws.map(x => birles(p[0] + x + p[2]))], tr, 1]);
+      if (!/[→/…]/.test(full)) m.x.push([full, tr]);
+    }
+    return m;
+  }
   const KONU = {
     bosluk: m => m.g.filter(x => x[0].includes('___')).map(fill), // “Doğru cümleyi seç” soruları boşluk doldurma değildir
     anlamsec: m => [...m.t.map(([o, tr]) => mc(plainT(tr), 'İngilizcesi hangisi?', o[0], o.slice(1))), ...m.x.map(([en, tr]) => { const d = exOth(tr, m.x); return d && mc(en, 'Türkçesi hangisi?', tr, d, { v: en }); })],
@@ -177,7 +190,7 @@ export function createSoru({ KS, phrases, grammar, mem = createMem({ getItem: ()
   const DEVAM = {
     bosluk: m => [
       // doğru ve yanlış cümleler tek yerde ayrılıyorsa orası boşluk olur
-      ...both(m).map(([o, tr]) => {
+      ...both(m).filter(e => !e[2]).map(([o, tr]) => {
         const a = o.map(x => plainT(x).split(/\s+/)), R = a[0]; let s = 0, e = 0;
         while (a.every(x => s < x.length - 1 && x[s] === R[s])) s++;
         while (a.every(x => x.length - e > s + 1 && x[x.length - 1 - e] === R[R.length - 1 - e])) e++;
@@ -220,6 +233,9 @@ export function createSoru({ KS, phrases, grammar, mem = createMem({ getItem: ()
     return qs;
   }
 
+  // Aynı cümlenin başka bir boşluğu aynı oyuna ancak yer kalırsa girer.
+  const tek = l => { const s = new Set(), a = [], b = []; for (const q of l) { const k = low(q.p.includes('___') ? birles(q.p.replace('___', q.o[q.a])) : q.p + q.o[q.a]); (s.has(k) ? b : a).push(q); s.add(k); } return [...a, ...b]; };
+
   // Kesme işareti her yerde aynı görünür; okunacak cümle (v) kaydını bulabilsin diye olduğu gibi kalır.
   const kes = x => x.replace(/(\w)'(\w)/g, '$1’$2');
   async function build(g, lv, topic, n) {
@@ -235,14 +251,14 @@ export function createSoru({ KS, phrases, grammar, mem = createMem({ getItem: ()
       for (const id of ids) l.push(uniq(await KELIME[id](lv, each)));
       return even(shuffle(Array.from({ length: each }, (_, k) => shuffle(l.map(a => a[k]))).flat().filter(Boolean).slice(0, n)));
     }
-    const D = await grammar(), ts = KS.GR().filter(t => topic === '*' ? t.lv === lv : t.id === topic), ms = ts.map(t => stuff(t, D));
+    const D = await grammar(), B = (await bank()).t || {}, ts = KS.GR().filter(t => topic === '*' ? t.lv === lv : t.id === topic), ms = ts.map(t => bankIn(stuff(t, D), B[t.id]));
     const mk = id => mem.sort(shuffle(uniq(ms.flatMap(KONU[id]))));
     const all = () => { const l = Object.keys(KONU).map(mk), out = []; for (let k = 0; l.some(a => a[k]); k++) out.push(...shuffle(l.map(a => a[k]).filter(Boolean))); return out; };
     if (g === 'karisik') return even(shuffle(mem.sort(uniq(all())).slice(0, n)));
     const own = mk(g);
     // Yalnız seçilen alıştırma sorulur. Konunun hazır sorusu azsa aynı türde yenileri kurulur; yine yetmezse oyun daha kısa olur.
     const more = own.filter(q => !mem.age(q)).length < n && DEVAM[g] ? shuffle(ms.flatMap(DEVAM[g])) : [];
-    return even(shuffle(mem.sort(uniq([...own, ...more])).slice(0, n)));
+    return even(shuffle(tek(mem.sort(uniq([...own, ...more]))).slice(0, n)));
   }
   return { build };
 }

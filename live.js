@@ -55,7 +55,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
   const myAv = () => KS.avNet(); // karakter ve çerçeve tek sayıda
   const link = c => `${location.origin}${location.pathname}?oda=${c}`;
   const mem = createMem(localStorage);
-  const soru = createSoru({ KS, mem, phrases: () => loadPH().then(d => d.p), grammar: loadGM });
+  const soru = createSoru({ KS, mem, phrases: () => loadPH().then(d => d.p), grammar: loadGM, ornek: () => KS.orn ? KS.orn() : null });
   // syn: herkesin aynı soruda birlikte ilerlediği oyunlar (grup oyunu ve düello)
   const syn = (r = R) => grp(r) || !!(r && r.room && r.room.mode === 'duel');
   const grp = (r = R) => !!(r && r.room && String(r.room.mode).startsWith('g:'));

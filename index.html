@@ -6176,12 +6176,14 @@ const say3=k=>speak(IV[k].slice(0,3).map(f=>f.split(',')[0]).join(', '));
 /* ---------- grammar lessons: swipe pages from gram.json, then a quiz (gaps with choices, gaps to type, multiple choice) ---------- */
 let GM=null,GMP=null;/* how many questions the test of a topic has: Ayarlar > Dersler */const gqN=()=>S.set.gq===10?10:20;
 function loadGM(){if(GM)return Promise.resolve(GM);return GMP=GMP||fetch('gram.json?v=10a9567f').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{return GM=d.t}).catch(e=>{GMP=null;throw e})}
+/* more examples of every topic, for the tests and the online games: t[id]={r:rules,s:[[sentence with *answer*, wrong/wrong, Turkish, number of its rule]]} */
+let OR=null,ORP=null;function loadOR(){if(OR)return Promise.resolve(OR);return ORP=ORP||fetch('ornek.json?v=73b21e6c').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>OR=d).catch(e=>{ORP=null;throw e})}
 /* without gram.json (very first start offline) the short built-in text is shown as cards */
 function grCards(t){const d=GM&&GM[t.id];return d?d.c:[['Konu anlatımı',['h',t.b]],['Örnekler',...t.x.map(([e,tr])=>['x',e,tr])]]}
 const grExs=t=>grCards(t).flatMap(c=>c.slice(1)).filter(b=>b[0]==='x');
 function startGr(l,j,from,o){const t=grTopics(l)[j];if(!t)return;const at=CUR;let dn=0;o=o||{};
  const run=()=>{if(dn++||CUR!==at)return;stopSpeak();G=newG({kind:'g',t:'gramer',l,j,topic:t,phase:'learn',pi:0,go:o.c?{c:o.c,k:0}:null,from,ids:[]});if(from==='ogren')G.hp=G.hc=0;if(G.phase==='learn')grPrefetch();if(o.test)grTest();go('ders')};
- if(GM)return run();loadGM().then(run,run);setTimeout(run,5000)}
+ if(GM&&OR)return run();Promise.all([loadGM(),loadOR().catch(()=>{})]).then(run,run);setTimeout(run,5000)}
 /* what is read aloud: no stars, arrows, brackets */
 const grSay=s=>s.replace(/\*/g,'').replace(/\(([A-Za-z ]+)\)/g,'$1').replace(/\s*→\s*/g,' ').replace(/[“”"]/g,'').replace(/(^|\s)—\s*/g,'$1').replace(/\s+\/\s+/g,' ').replace(/…/g,'').replace(/\s+/g,' ').trim();
 function speakG(n,t){if(micYield(()=>speakG(n,t)))return;if(useRec()&&n!=null&&n>=0)return spPlay('g',n,()=>synth(t));synth(t)}
@@ -6277,7 +6279,15 @@ function grQuiz(t){const D=GM&&GM[t.id],used=new Set(),ky=s=>normS(plain(s)).rep
  const a=ch.map((q,k)=>[k/ch.length,q]);o.forEach((q,k)=>a.push([(k+.5)/o.length,q]));const al=shuffle(gaps.filter(k=>!la.some(q=>q.y===k))).slice(0,Math.max(0,N-ch.length-o.length-la.length)).map(k=>{const q=grQ(t,k);return T1(q.gap?'Boşluk doldur':'Doğrusunu seç',q)});
  return[...a.sort((x,y)=>x[0]-y[0]).map(x=>x[1]),...la,...al]}
 const GCL={be:[['am','is','are'],["'m","'s","'re"],["'m not","isn't","aren't"],['am not','is not','are not']],waswere:[['was','were'],["wasn't","weren't"]],there:[['there is','there are'],['is','are'],["there isn't","there aren't"],["isn't","aren't"],['is there','are there']],havegot:[['have got','has got'],['have','has'],["haven't got","hasn't got"],["haven't","hasn't"]],prep:[['in','on','at']],forsince:[['for','since']],reflex:[['myself','yourself','himself','herself','itself','ourselves','yourselves','themselves']]};
-function grTest(){const qs=grQuiz(G.topic);G.qs=qs;G.phase='test';resPre();G.qi=0;G.q=qs[0];G.k=0;G.ok=0;G.bad=0;G.combo=0;G.lost=0;save()}
+/* the questions of the bank: three with choices, then one to type */
+function grBank(t){const b=OR&&OR.t&&OR.t[t.id];if(!b)return[];const cu=x=>x.replace(/'/g,'’');let m=0;return shuffle(b.s.slice()).map(([s,w,tr,r])=>{const p=cu(s).split('*'),gap=p[0]+'___'+p[2],a=p[1],full=fillB(gap,a),x={gt:t.id,orr:b.r[r]||''};
+ if(/^[A-Za-z]{2,}$/.test(a)&&wc(full)>3&&m++%4===3)return{...mkFill([gap,[a],tr]),...x,ht:`ilk harfi <b>${esc(a[0])}</b>`};
+ return grMc(a,[a,...cu(w).split('/')],{...x,gap:1,tag:'Boşluk doldur',ph:`<p class="q-sent">${esc(gap).replace('___','<span class="blank">&nbsp;</span>')}</p>`,trt:tr,sub:'Boşluğa hangisi gelir?',fb:[full,tr],say:grSay(full)})})}
+/* another test every time: first what was not asked yet, then what was asked longest ago */
+function grNew(t){const old=grQuiz(t),bk=grBank(t);if(!bk.length)return old;const N=gqN(),k=q=>normS(plain(q.kind==='fill'?q.right:q.fb[0])).replace(/[^a-z0-9]+/g,' ').trim(),id='gr|'+t.id,sn=GSE9[id]||(GSE9[id]=new Set()),at=new Map([...sn].map((x,j)=>[x,j+1])),us=new Set(),a=[];
+ [...shuffle(old),...bk].forEach(q=>{const x=k(q);if(!us.has(x)){us.add(x);a.push([at.get(x)||0,q,x])}});
+ const o=a.map((x,j)=>[x,j]).sort((x,y)=>x[0][0]-y[0][0]||x[1]-y[1]).slice(0,N).map(x=>x[0]);o.forEach(x=>{sn.delete(x[2]);sn.add(x[2])});return shuffle(o.map(x=>x[1]))}
+function grTest(){const qs=grNew(G.topic);G.qs=qs;G.phase='test';resPre();G.qi=0;G.q=qs[0];G.k=0;G.ok=0;G.bad=0;G.combo=0;G.lost=0;save()}
 
 /* ---------- sentence lessons, dialog lessons, grammar lessons ---------- */
 function startPl(l,j){needData().then(()=>{const x=plSeq(l)[j];if(!x){toast('Ders bulunamadı');return}stopSpeak();
@@ -7118,7 +7128,7 @@ function whWord(q){const i=q.i,w=W[i],k=q.pick,E=`<b>${esc(w[0])}</b>`,T=esc(w[1
 const whMk=s=>esc(s).replace(/\*([^*]+)\*/g,'<b>$1</b>').replace(/&quot;/g,'"');
 function whGram(q){const t=GR.find(x=>x.id===(q.gt||G.topic&&G.topic.id));if(!t)return'';const D=GM&&GM[t.id],G0=G.topic,fill=q.kind==='fill',pick=String(fill?q.typed||'':q.pick!=null?q.o[q.pick]:'').trim(),right=fill?(q.ans||[])[0]||'':q.o?q.o[q.a]:'',tr=q.fb&&q.fb[1]||q.tr||'',full=fill?q.right:q.fb[0];
  const top=whB('',`<p class="whs">${esc(full)}</p>${tr&&tr!==full&&!q.mst?`<p class="m">${esc(tr)}</p>`:''}`,'ok'),y=q.y!=null&&D&&D.y&&D.y[q.y];
- if(y)return top+whB('',whP(whMk(y)));
+ if(y)return top+whB('',whP(whMk(y)));if(q.orr)return top+whB('',whP(whMk(q.orr)));
  if(q.mst){const m=grCards(t).flatMap(c=>c.slice(1)).find(b=>b[0]==='m'&&whKy(b[1])===whKy(pick));return m?whB('Seçtiğin',`<p class="whs">${esc(plain(m[1]))}</p>`,'no')+whB('Doğrusu',`<p class="whs">${esc(plain(m[2]))}</p>`,'ok')+whB('',whP(m[3])):''}
  if(q.ex&&!fill&&!q.gx){const e=grExs(t).find(b=>plain(b[1])===pick||b[2]===pick);return e?whB('Seçtiğin',`<p class="whs">${esc(plain(e[1]))}</p><p class="m">${esc(e[2])}</p>`,'no')+whB('Doğrusu',`<p class="whs">${esc(q.fb[0])}</p><p class="m">${esc(q.fb[1])}</p>`,'ok'):''}
  if(q.ex){let o=top;const d=whD(right,pick);if(fill&&pick&&d.same>=right.length-2&&right.length>3&&d.n<3)o+=whB('Yazımı',`<p class="whl">${d.h}</p>`);
@@ -13106,7 +13116,7 @@ function initCaps(){
  use('dictation').then(d=>{if(!d)return;DICT=d;d.onSus=x=>tnPause(x);d.onVoice=x=>sayVo(x);try{localStorage.setItem(MICK,'1')}catch(e){}try{d.onPartial(({text})=>micHeard(text,false));d.onFinal(x=>micHeard(x.text,true,x));d.onState(({state,reason})=>micState(state,reason));if(d.onWords)d.onWords((i,w)=>{if(MIC&&MIC.i===i)micHeard('',false,{w})});if(d.onLevel){d.onLevel(micLv);d.onLoad(p=>{if(MIC&&MIC.wait){MIC.ld=p;micUI()}})}}catch(e){}refreshCaps()});
  use('sample').then(s=>{if(s)SAMPLE=s});
  (SY0||initSync()).then(ownAuto)}
-window.KS={plSeq:l=>plSeq(l),get pro(){return isPro()},proAsk:k=>proSheet(k),need:k=>need(k),cfgTake:x=>pcTake(x),kodCheck:()=>kodCheck(),lig:LGK,onl:ONL,onOn:()=>onOn(),onc:k=>onCard(k),GR:()=>GR,get S(){return S},set S(v){S=ensure(norm(v));if(W.length)upg()},get W(){return W},get G(){return G},set G(v){G=v},L6,LVN,LVIDX:()=>LVIDX,LORD:()=>LORD,esc,ic,fmt,shuffle,rnd,toast,news,sfx,buzz,confetti,save,touchAll,addXp,checkAch,speak,speakW,sayBtn,plain,distract,mas,avImg,avNet,avFace,GAMES,EXD,IDX,sentForm,gArt:id=>gPrev(id),lsSay:a=>lsSay(a),gTone:id=>gTone(id),RM,
+window.KS={orn:()=>loadOR(),plSeq:l=>plSeq(l),get pro(){return isPro()},proAsk:k=>proSheet(k),need:k=>need(k),cfgTake:x=>pcTake(x),kodCheck:()=>kodCheck(),lig:LGK,onl:ONL,onOn:()=>onOn(),onc:k=>onCard(k),GR:()=>GR,get S(){return S},set S(v){S=ensure(norm(v));if(W.length)upg()},get W(){return W},get G(){return G},set G(v){G=v},L6,LVN,LVIDX:()=>LVIDX,LORD:()=>LORD,esc,ic,fmt,shuffle,rnd,toast,news,sfx,buzz,confetti,save,touchAll,addXp,checkAch,speak,speakW,sayBtn,plain,distract,mas,avImg,avNet,avFace,GAMES,EXD,IDX,sentForm,gArt:id=>gPrev(id),lsSay:a=>lsSay(a),gTone:id=>gTone(id),RM,
  set FB(v){FB=v;olSoon(6000)},get FB(){return FB},refresh:()=>{ensure(S);applySet();imSet();renderDock();top();/* what is being typed on the first pages stays */if(CUR!=='onb'||OB.step>1)refreshView()},hesap:(d,id,nm)=>syUser(d,id,nm),hesapSon:()=>syEnd(),hesapSil:x=>syForget(x),get nat(){return NAT()},ortak:()=>orUser(),bildirim:()=>ntFb(),rizaRow:()=>rizaRow(),rizaOk:()=>rizaOk(),get izin(){return izOk()},ad:()=>lgNm(S.prof.name),route,go,sheet,closeSheet,quitAsk:(t,a,b,yes)=>qtSheet(t,a,b,'closesheet',yes),curLevel,get CUR(){return CUR},stat:k=>{S.st[k]=(S.st[k]||0)+1;touch();save();checkAch()}};
 rotFix();addEventListener('resize',rotFix);if(RMQ.addEventListener)RMQ.addEventListener('change',rotFix);addEventListener('pointerup',lockP,{once:true});
 /* iPhone home-screen app: the system blurs a strip under the status bar, so headers start a little lower */
@@ -13127,7 +13137,7 @@ let SY0=null;const nap9=ms=>new Promise(r=>setTimeout(r,ms));
 /* everything the pages need is fetched right after the cover opens, one after the other so that the page in front stays quick: texts, pictures, the sounds of the lesson that is next, the listener of the microphone */
 const PREI=['cheer','think','trophy','read','star','sleep','wave','speak','listen','fire','heart','teach','run','dance','sad','wow'];
 async function preAll(){const nap=ms=>new Promise(r=>setTimeout(r,ms)),nc=navigator.connection||{},thin=!!nc.saveData||/2g/.test(nc.effectiveType||'');
- await nap(60);spIdx();for(const f of[loadPH,loadGM,loadBooks,loadPar,loadDL,loadSN,loadPT]){try{await f()}catch(e){}await nap(30)}
+ await nap(60);spIdx();for(const f of[loadPH,loadGM,loadOR,loadBooks,loadPar,loadDL,loadSN,loadPT]){try{await f()}catch(e){}await nap(30)}
  if(thin)return;const pic=async a=>{for(let k=0;k<a.length;k+=6)await Promise.all(a.slice(k,k+6).map(u=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=u;setTimeout(r,4000)})))};
  /* the recordings of the next lessons, words and sentences: whole packs, a few at a time. The service worker keeps them */
  const pack=async n=>{const u='a/'+n+'.mp3';try{if(window.caches&&await caches.match(u))return;await(await fetch(u)).arrayBuffer()}catch(e){}};
