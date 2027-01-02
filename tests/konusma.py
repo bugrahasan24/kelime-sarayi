@@ -108,7 +108,8 @@ with sync_playwright() as pw:
   try{const it=t=>(arInt(t)||[])[0];if(it('Can we practise my words')!=='rv'||it('Let’s talk about my grammar')!=='rv'||it('I work with words')||(arInt('kelimelerimi tekrar edelim',1)||[])[0]!=='rv')return 1;
    if(!/journey/.test(rvGo(o,'practise my words').en)||!/Long time/.test(rvGo(o,'my sentences').en)||!/I work here/.test(rvGo(o,'my grammar').en))return 2;
    if(!/^I often use “journey”/.test(arIde(Object.assign(o,{l:[[1,rvQ(Object.assign(o,{ak:new Set()}),'w')[0].split('|')[0],'']],q:rvQ(Object.assign(o,{ak:new Set()}),'w')}))[0]))return 3;
-   S.sn.tlr=0;if(rvSend(o).tek)return 4;S.sn.tlr=1;const k=rvSend(o).tek;if(!k||k.k[0]!=='journey'||k.d[0]!=='Present Simple'||JSON.stringify(k).includes('yolculuk'))return 5;o.openai=1;if(rvSend(o).tek)return 6;o.openai=0;o.ms={};if(rvSend(o).tek)return 7;o.ms=null;o.ai=2;if(it('Can we practise my words'))return 8;return 0
+   S.sn.tlr=0;if(rvSend(o).tek)return 4;S.sn.tlr=1;const k=rvSend(o).tek;if(!k||k.k[0]!=='journey'||k.d[0]!=='Present Simple'||JSON.stringify(k).includes('yolculuk'))return 5;o.openai=1;if(rvSend(o).tek)return 6;o.openai=0;o.ms={};if(rvSend(o).tek)return 7;o.ms=null;o.ai=2;if(it('Can we practise my words'))return 8;
+   Object.assign(o,{ai:0,rvk:0,n:5,ak:new Set()});for(let i=0;i<12;i++)if(/journey|Long time|I work here/.test(arQ(o)))return 9;rvGo(o,'practise my words');o.ak=new Set();if(!/journey/.test(arQ(o)))return 10;return 0
   }finally{S.sn.tlr=sv[3];ARA=sv[4]}})()''')==0
  assert run("""(()=>{const h=arTalk([[0,'my name Ali',2,'My name is Ali.','','',3,''],[0,"I'd like to visit London",2,'','','',1,'']]);return (h.match(/class="bb2"/g)||[]).length===2&&h.includes('arok ipu')?0:h})()""")==0
  # the button opens it, the next thing he says closes it
