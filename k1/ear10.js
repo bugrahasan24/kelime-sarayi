@@ -113,6 +113,25 @@ let FL=null;
 function pump(q){if(q.run)return;q.run=1;alone(async()=>{for(;q===FL;){chew(q,SR);if(q.p+45<=q.nf){if(await eat(q)&&q===FL)post({t:'wl',i:cur,w:[...q.ok]});continue}if(q.end&&!q.fl)continue;break}
   q.run=0;if(q!==FL)return;if(q.fl){FL=null;busy=false;const i=cur;on=false;lateI=i;lateT=Date.now();post({t:'res',i,w:[...q.ok],n:close(q.h)})}else if(q.end)pump(q)}).catch(e=>{q.run=0;if(q===FL){FL=null;busy=false;post({t:'none',m:String(e)})}})}
 
+/* ---------- what is said about a finished talk: one turn, its sound (16 kHz) and its words ----------
+   The words are laid over the sound (best way through the model, every token at its moment). w: [fit, tokens, second it begins, sure] for each word, fit = how much worse than what the model would rather
+   have heard there, 0 = exactly this word; sure = how sure the model is of it (for words that it has written down itself and that therefore always fit). Beside it the plain measures of the voice: a, z = first and last sound, pa = pauses inside [from, length], sn = how far the voice stands above the room (dB),
+   f0 = [second, semitones] where there is a voice, en = loudness, every 10 ms */
+async function fit(x,text){const{y,ws}=plan(text),U=y.length,{E,T}=await encode(prep(x,16000)),c=[0,0,...y];if(!U||T<U)return null;
+ const B=[],K=[],M=[];for(let u=0;u<=U;u++){const d=await dctx(c[u],c[u+1]),D=new Float32Array(T*320);for(let t=0;t<T;t++)D.set(d,t*320);const L=await joint(E,D,T),b=new Float32Array(T),k=new Float32Array(T),m=new Float32Array(T).fill(-1e9);
+  for(let t=0;t<T;t++){const s=t*500;b[t]=L[s];k[t]=u<U?L[s+y[u]]:-1e9;for(let q=0;q<500;q++)if(L[s+q]>m[t])m[t]=L[s+q]}B.push(b);K.push(k);M.push(m)}
+ let a=new Float64Array(U+1).fill(-1e9);a[0]=0;const bk=new Uint8Array((U+1)*T);for(let t=0;t<T;t++){const b=new Float64Array(U+1);for(let u=0;u<=U;u++){const s=a[u]+B[u][t],e=u?a[u-1]+K[u-1][t]:-1e18;if(e>s){b[u]=e;bk[t*(U+1)+u]=1}else b[u]=s}a=b}
+ const at=new Int32Array(U),G=new Float64Array(U),O=new Float64Array(U),wd=new Int16Array(U+1).fill(-1);ws.forEach(([s,e])=>{for(let k=s+1;k<e;k++)wd[k]=k-1});
+ for(let t=T-1,u=U;t>=0;t--){if(bk[t*(U+1)+u]){u--;at[u]=t;G[u]+=K[u][t]-M[u][t];O[u]=K[u][t]}else if(wd[u]>=0)G[wd[u]]+=B[u][t]-M[u][t]}
+ return ws.map(([s,e])=>{let g=0,o=0;for(let k=s;k<e;k++){g+=G[k];o+=O[k]}return[g,e-s,e>s?Math.max(0,at[s]*.04-.1):-1,o]})}
+function voice(x){const H=160,n=Math.floor(x.length/H)-3,db=new Float32Array(Math.max(0,n)),W=640,f0=[];for(let i=0;i<n;i++){let e=0;for(let k=0;k<400;k++){const v=x[i*H+k]||0;e+=v*v}db[i]=10*Math.log10(e/400+1e-10)}
+ const so=[...db].sort((p,q)=>p-q),lo=so[Math.floor(n*.1)]||-90,hi=so[Math.floor(n*.95)]||-90,th=Math.max(lo+Math.min(10,(hi-lo)*.35),hi-32),on=[...db].map(v=>v>th);
+ /* clicks are no voice: at least 60 ms */for(let i=0;i<n;){let j=i;while(j<n&&on[j]===on[i])j++;if(on[i]&&j-i<6)on.fill(false,i,j);i=j}
+ const a=on.indexOf(true),z=on.lastIndexOf(true),pa=[];for(let i=a;i<z&&a>=0;){let j=i;while(j<=z&&on[j]===on[i])j++;if(!on[i]&&j-i>=20)pa.push([i/100,(j-i)/100]);i=j}
+ for(let i=0;i<n;i+=1){if(!on[i]||i*H+W+270>x.length)continue;const s=i*H;let b=0,bl=0,e0=0;for(let k=0;k<W;k+=2)e0+=x[s+k]*x[s+k];const r=[];for(let l=40;l<=266;l++){let c=0,e1=0;for(let k=0;k<W;k+=2){const q=x[s+k+l]||0;c+=x[s+k]*q;e1+=q*q}r[l]=c/Math.sqrt(e0*e1+1e-9);if(r[l]>b){b=r[l];bl=l}}
+  if(b<.6)continue;/* the shortest lag that is nearly as good: not an octave too low */for(let l=41;l<bl;l++)if(r[l]>b*.9&&r[l]>=r[l-1]&&r[l]>=(r[l+1]||0)){bl=l;break}f0.push([i/100+.02,12*Math.log2(16000/bl/100)])}
+ return{a:a/100,z:z/100,pa,sn:hi-lo,f0,en:db,cl:(()=>{let c=0;for(const v of x)if(v>.985||v<-.985)c++;return c/x.length})()}}
+
 /* ---------- microphone side: finds where speech starts and ends ---------- */
 let SR=48000,cur=-1,sen=null,/* free talk: so many hundredths of a second of silence end it; fin = the learner says it is finished */fre=0,fin=0,on=false,mute=false,busy=false,skip=0,buf=[],blen=0,sp=null,nf=-55,rest=new Float32Array(0),lvT=0,lvM=0,dead=0;
 /* what is said while the last piece is still being worked out is kept (late) and heard afterwards. In free talk everything since 'go' is kept as well (all), for a voice too soft for the threshold */
@@ -164,5 +183,6 @@ self.onmessage=e=>{const m=e.data;
  else if(m.t==='ping')post({t:'pong',n:m.n});
  else if(m.t==='fin'){fin=1;if(on&&fre&&!busy&&(!sp||sp.v<14))soft()}
  else if(m.t==='stop'){on=false;cur=-1;late=[];all=[];lateI=-1;reset()}
+ else if(m.t==='ev')init().then(()=>alone(async()=>post({t:'ev',k:m.k,w:await fit(m.x,m.s),b:m.b?(await beam(await encode(prep(m.x,16000)))).x:'',...voice(m.x)}))).catch(e=>post({t:'ev',k:m.k,err:String(e)}));
  else if(m.t==='mute'){mute=m.on;late=[];lateI=-1;reset(m.on?0:180)}
  else if(m.t==='test')init().then(async()=>{const t=performance.now(),r=m.s?await(async()=>{const q=flow(m.s,m.lit);pour(q,m.x);q.end=1;chew(q,m.sr);while(q.p+45<=q.nf)await eat(q);return{w:[...q.ok],n:close(q.h),g:said(q.h).map(([k,g])=>[k,g,q.h.ws[k][1]-q.h.ws[k][0]])}})():await judge(prep(m.x,m.sr),m.i);post({t:'test',k:m.k,ms:performance.now()-t,...r})}).catch(e=>post({t:'test',k:m.k,err:String(e)}))};
