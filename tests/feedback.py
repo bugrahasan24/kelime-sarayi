@@ -72,7 +72,7 @@ with sync_playwright() as pw:
    assert submit(answer)==[True,[True]*3,old+6]
   assert run("document.documentElement.scrollWidth<=innerWidth")
   run("""S.sn.az=0;go('ara');arCall(msBy('is1'));clearTimeout(ART0);
-   ARA.st='me';ARA.mt=1;ARA.n=1;ARA.intro=1;refreshView();arPaint();true""")
+   ARA.l=[[1,'What is your name?','Adın ne?']];ARA.st='me';ARA.mt=1;ARA.n=1;ARA.intro=1;refreshView();arPaint();true""")
   p.locator('.arc [data-act=arhp]').click();p.locator('[data-act=msskip]').click()
   assert run('ARA.mi===1&&!ARA.md[0]&&!ARA.intro&&!ARA.xp')
   assert not errors,errors
