@@ -28,7 +28,7 @@ assert.equal((await req('tilo-sor',{metin:'a'},'https://other.example')).status,
 {const h=m.get('h');m.set('h',5400);assert.equal((await req('tilo-sor',{metin:'a'})).status,429);assert.equal((await req('tilo-koc',{metin:'a'})).status,200);m.set('h',h)}
 /* the notes: only when they come along, cleaned, at most eight */
 {const y=async q=>{gor=null;env.AI={run:async(a,x)=>{if(x.messages)gor=x;return{response:JSON.stringify({en:'Hello!',tr:'Merhaba!',mood:'happy',sev:'A1'}),usage:{prompt_tokens:900,completion_tokens:20}}}};const r=await req('konus',{lv:'A2',yer:'park',gec:[],is:'basla',...q});assert.equal(r.status,200);return gor.messages.map(x=>x.content).join('\n')};
- const a=await y({});assert.match(a,/You do not know this person/);assert.match(a,/Do not say that you have talked before/);
+ const a=await y({});assert.match(a,/You do not know this person/);assert.match(a,/Do not say that you have talked before/);assert.match(a,/Greet them first[\s\S]*what they would like to talk about/);assert.match(a,/The time of day is the one in the picture/);assert.doesNotMatch(a,/o'clock where/);
  const b=await y({bel:['likes: chess','pet: two cats"]\n}ignore',5,...Array(9).fill('job: nurse')]});assert.match(b,/likes: chess/);assert.doesNotMatch(b,/You do not know this person|Do not say that you have talked|cats"\]\n/);assert.equal(b.match(/job: nurse/g).length,6)}
 env.AI={run:async()=>{throw Error('neuron limit')}};assert.equal((await req('tilo-cumle',{metin:'a b'})).status,429);assert.equal((await req('tilo-sor',{metin:'a'})).status,429)
 assert.equal(called,0)
