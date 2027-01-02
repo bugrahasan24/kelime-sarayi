@@ -104,10 +104,11 @@ with sync_playwright() as pw:
   const g=arTalk([[0,'I go to home.',2,'I go home.','“to” çıkar: Fazla.','',3,'']]);if(!g.includes('<s>to</s>')||!g.includes('<s>to</s> fazla, çıkarmalıydın.')||g.includes('çıkar:'))return [4,g];return 0})()""")==0
  # every call: hello first, then the question what to talk about; no evening in a bright picture; the living room only after dark
  assert run("""(()=>{const D=Date,at=h=>{window.Date=class extends D{constructor(...a){super(...(a.length?a:[2026,0,15,h,0]))}static now(){return new D(2026,0,15,h,0).getTime()}}};try{
-  blG().u=1;S.sn.arz=0;for(const h of [9,14,21])for(let i=0;i<60;i++){at(h);const pl=arPlace(),x=arHi(),e=x.hi.en;if(h<17&&pl==='ev'||h>17&&/is|okul/.test(pl))return [1,h,pl];if(!arIs1(x.q)||!/^(Hello|Hey|Hi)/.test(e)||!e.endsWith(arP(x.q[0])[0])||!tilU(e)&&SP.an)return [2,e];if(/morning|afternoon|evening/.test(e))return [3,pl,e]}
+  blG().u=1;S.sn.arz=0;for(const h of [9,14,21])for(let i=0;i<60;i++){at(h);const pl=arPlace(),x=arHi(),e=x.hi.en;if(ARPA.includes(pl)!==h>17)return [1,h,pl];if(!arIs1(x.q)||!/^(Hello|Hey|Hi)/.test(e)||!e.endsWith(arP(x.q[0])[0])||!tilU(e)&&SP.an)return [2,e];if(/morning|afternoon|evening/.test(e))return [3,pl,e]}
+  at(21);S.sn.arp=['park'];S.sn.arz=Date.now()-6e5;if(arPlace()!=='park2'||arPlace()!=='park2')return [8];at(14);S.sn.arp=['park'];S.sn.arz=Date.now()-6e5;if(arPlace()!=='park')return [9];S.sn.arz=0;
   }finally{window.Date=D;blG().u=0}
   const o=mk('');o.pl='park';o.n=0;o.q=ARG1[0];if(!arOpen(o).en.startsWith('You can talk about your day'))return 4;o.q=ARG1[0];const r=arNext(o,"Hi Tilo, I'm fine, thank you");if(!r.en.includes(arP(ARG1[0][0])[0]))return [5,r.en];o.q=ARG1[0];const f=arNext(o,'I want to talk about films');if(/It’s so nice/.test(f.en))return [6,f.en];
-  return arHere('what time is it','park').includes('afternoon')&&arHere('what time is it','ev').includes('evening')&&ARPK.every(k=>ARP[k].t)?0:7})()""")==0
+  return arHere('what time is it','park').includes('afternoon')&&arHere('what time is it','ev').includes('evening')&&ARPK.every(k=>ARP[k].t&&ARPN9[k]&&ARTC[k])&&ARPA.every(k=>/evening/.test(arHere('what time is it',k))&&!/sunny|the sun |afternoon|birds/.test(JSON.stringify(ARP[k])))?0:7})()""")==0
  # the verdict on the talk is away until the owner wants it
  assert run("(()=>{const a=evCard(null,1);owSet(c=>{c.sh=['konusma']});const b=evCard(null,1);owSet(c=>{c.sh=[]});return a===''&&b.includes('Konuşman nasıldı?')&&evCard(null,1)===''})()")
  run("ARA=null;go('ara');true")

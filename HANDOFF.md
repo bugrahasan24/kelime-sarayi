@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`, Android kabuğu `playstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v236`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v237`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -81,6 +81,7 @@
 - Takıldığın cümleyi getir (`tc*`, `.tcr`, `.tcs`): Öğren > Cümleler’in başında; Cümleler kilitliyse Öğren’in açık sekmesinde. Sunucuda `/tilo-cumle`. İzni `S.sn.ts` (Ayarlar > Gizlilik ve koşullar’dan kapanır), günde ücretsiz 3, Pro 15 (`TSN`). Kaydedilenler `S.sn.tk` (en çok 50), tekrar aralığı `TCI` (1, 1, 3, 7, 16, 30 gün).
 
 ## Durum
+- v237 · Aramaya akşam resimleri (kullanıcı isteği): `img/ara-kafe2|park2|sehir2.webp` (Higgsfield, gündüz resimlerinden; 3 kredi). Hava kararınca yalnız akşam resimleri (`ARPA`: ev ve bu üçü), gündüz yalnız aydınlıklar çıkar; kararırken yarım saat içinde yeniden aranırsa aynı yerin akşamı gelir. Metinler `ARP` ve `yerler.js` içinde; yeni cümlelerin Tilo kaydı yok, internetsizken telefon sesi okur. Gerçek telefonda denenmedi.
 - v236 · Kullanıcı tekrar konuşunca bekleyen ses örneği iptal edilir. Geç gelen çeviri ilgili yanıt sırasına bağlı. Yüklemede yalnız baş ve sondaki tam sessizlik kısalır, iki uçta 200 ms pay bırakılır. Orijinal ölçüm korunur. Pro etiket kontrastı düzeltildi. tests/coach.py, konusma.py, store.py, screens.py ve sunucu taklit testi. Gerçek cihaz gecikmesi henüz ölçülmedi.
 - v235 · Tilo’yu ara > Bellek ve konuşma. Seviye, samimiyet, üslup, uzunluk, hız, ipucu ve düzeltme tercihi. Açık seviye beyanı tek görüşmelik. Otomatik kalıcı adım en az üç uygun görüşme, 15 yanıt. Konuşma raporu Sahip ayarına bağlı kalır. Günlük plan, yazıda tekrar kontrolü, Pro açıklaması, kontrast ve odak değişti. Yeni ücretli servis veya paket açılmadı.
 - v235 testleri · tests/coach.py, konusma.py, feedback.py, guide.py, store.py, sinav.py ve AXE_PATH ile screens.py. Worker için node tilo-sunucu/test-openai.mjs. Model yerine sahte servisle yönlendirme sınandı. Gerçek kullanıcı, öğretmen ve fiziksel iPhone doğrulaması bekliyor.
