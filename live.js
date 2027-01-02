@@ -13,7 +13,6 @@ import { createSoru, KONULU } from './grup-soru.js';
 
 const NS = [10, 20, 30]; // seçilebilen soru sayıları
 const MAX = 10;        // odadaki en fazla kişi
-const NEXT = 1300;     // cevaptan sonra bekleme (ms)
 const CH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const LTR = ['A', 'B', 'C', 'D'];
 const DN = 10;          // düello soru sayısı
@@ -56,6 +55,8 @@ export function createLive({ db, KS, getUser, openLogin }) {
   const myAv = () => KS.avNet(); // karakter ve çerçeve tek sayıda
   const link = c => `${location.origin}${location.pathname}?oda=${c}`;
   const soru = createSoru({ KS, phrases: () => loadPH().then(d => d.p), grammar: loadGM });
+  // syn: herkesin aynı soruda birlikte ilerlediği oyunlar (grup oyunu ve düello)
+  const syn = (r = R) => grp(r) || !!(r && r.room && r.room.mode === 'duel');
   const grp = (r = R) => !!(r && r.room && String(r.room.mode).startsWith('g:'));
   const gName = m => { const g = KS.GAMES.find(x => x.id === String(m).slice(2)); return g ? g.n : 'Oyun'; };
   const sorted = () => (R ? R.players.slice().sort((a, b) => b.score - a.score || a.name.localeCompare(b.name)) : []);
@@ -189,7 +190,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
       const m = mine();
       if (m && cur.k < 0 && cur.room && cur.room.state === 'play') begin();
       hostFinish();
-      if (cur.grp && cur.room.state === 'play' && cur.k >= 0 && cur.k < cur.room.qs.length) return gCheck();
+      if (syn(cur) && cur.room.state === 'play' && cur.k >= 0 && cur.k < cur.room.qs.length) return gCheck();
       if (cur.room && cur.room.mode === 'duel' && cur.room.state === 'lobby' && cur.room.host === me().uid && cur.players.length >= 2 && !cur.starting) {
         cur.starting = true;
         updateDoc(roomRef(code), { state: 'play', startAt: serverTimestamp() }).catch(() => { cur.starting = false; });
@@ -201,7 +202,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
   // Herkes bitirince odayı kuran oyunu kapatır.
   function hostFinish() {
     const r = R && R.room;
-    if (!r || r.state !== 'play' || r.host !== me().uid || !R.players.length || grp() && R.k < r.qs.length) return;
+    if (!r || r.state !== 'play' || r.host !== me().uid || !R.players.length || syn() && R.k < r.qs.length) return;
     if (R.players.every(p => p.done)) updateDoc(roomRef(R.code), { state: 'done' }).catch(() => {});
   }
 
@@ -212,59 +213,14 @@ export function createLive({ db, KS, getUser, openLogin }) {
       return;
     }
     const m = mine();
-    if (!m && grp()) return; // kaydım henüz gelmedi
+    if (!m) return; // kaydım henüz gelmedi
     R.k = m ? Math.min(m.k || 0, R.room.qs.length) : 0;
     R.score = m ? m.score || 0 : 0; R.ok = m ? m.ok || 0 : 0;
     if (R.k >= R.room.qs.length) return refresh();
-    if (grp()) return gShow();
-    showQ();
+    gShow();
   }
 
-  function showQ() {
-    clearInterval(tick);
-    if (!R.k) top0();
-    R.q = { t0: Date.now(), pick: null, done: false };
-    refresh();
-    const q = R.room.qs[R.k];
-    if (KS.S.set.auto && q && q.w >= 0) setTimeout(() => { if (R && R.q && !R.q.done && !asking() && R.room.qs[R.k] === q) try { KS.speakW(q.w); } catch (e) {} }, 250);
-    tick = setInterval(() => {
-      if (!R || !R.q || R.q.done) return;
-      const left = Math.max(0, QT() - (Date.now() - R.q.t0));
-      const t = document.getElementById('ltm'), b = document.getElementById('lbar');
-      if (t) t.textContent = Math.ceil(left / 1000);
-      if (b) b.style.width = (left / QT() * 100) + '%';
-      if (!left) answer(-1);
-    }, 200);
-  }
-
-  function answer(j) {
-    if (!R || !R.q || R.q.done) return;
-    if (grp()) return gAnswer(j);
-    clearInterval(tick);
-    const qd = R.room.qs[R.k], q = R.q;
-    q.done = true; q.pick = j; q.ok = j === qd.a;
-    const left = Math.max(0, QT() - (Date.now() - q.t0));
-    q.gain = q.ok ? 100 + Math.round(50 * left / QT()) : 0;
-    R.score += q.gain; if (q.ok) R.ok++;
-    try { KS.sfx(q.ok ? 'ok' : 'no'); if (!q.ok) KS.buzz(30); } catch (e) {}
-    const k = R.k + 1, done = k >= R.room.qs.length;
-    updateDoc(plRef(R.code, me().uid), { score: R.score, ok: R.ok, k, done }).catch(() => {});
-    refresh();
-    const cur = R;
-    nextT = setTimeout(() => {
-      if (R !== cur) return;
-      R.k = k;
-      if (done) {
-        askDone(); award();
-        { // biri oyunu yarıda bırakırsa sonucu yine göster
-          const wait = Math.max(0, ...R.players.filter(p => p.id !== me().uid && !p.done).map(p => (R.room.qs.length - (p.k || 0)) * (QT() + NEXT) + 5000));
-          R.oppDeadline = Date.now() + wait;
-          if (wait) setTimeout(() => { if (R === cur) refresh(); else if (late === cur) settle(cur); }, wait + 100);
-        }
-        refresh(); nextGame();
-      } else showQ();
-    }, NEXT);
-  }
+  function answer(j) { if (R && R.q && !R.q.done && R.ph === 'q') gAnswer(j); }
 
   // Çevrimiçi oyunun XP’si öbür oyunlar gibi level ve lige eklenir. Yarışın XP’si oyun bitince, sonucun XP’si herkes bitirince gelir.
   function award() {
@@ -503,7 +459,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
     await quitDoc(code);
   }
 
-  /* ---------- grup oyunu: soru, doğru cevap, sıralama ---------- */
+  /* ---------- grup oyunu ve düello: soru, doğru cevap, sıralama ---------- */
   const inGame = () => R.players.filter(p => !left(p));
   const allIn = () => { const l = inGame(); return l.length > 0 && l.every(p => (p.k || 0) > R.k); };
 
@@ -579,7 +535,7 @@ export function createLive({ db, KS, getUser, openLogin }) {
       R.q = null; R.ph = ''; askDone(); award();
       if (R.players.some(p => !p.done)) { R.oppDeadline = Date.now() + 8000; setTimeout(() => { if (R === cur) refresh(); else if (late === cur) settle(cur); }, 8100); }
       hostFinish(); refresh(); top0(); nextGame();
-      const m = mine(); if (m && place(m) === 1 && R.players.length > 1) try { KS.confetti(); } catch (e) {}
+      const m = mine(); if (m && (grp() ? place(m) === 1 && R.players.length > 1 : outcome(R).won)) try { KS.confetti(); } catch (e) {}
     }, RANK);
   }
   // Satırlar önce eski yerinde durur. Sonra geçen satır yukarı fırlar; geçilen darbe alır, aşağı düşer ve yere çakılır. Puan sayarak artar.
@@ -643,10 +599,11 @@ export function createLive({ db, KS, getUser, openLogin }) {
     const e = document.createElement('style'); e.id = 'grcss';
     e.textContent = `.lhead .ib[data-act=lvleave]{background:none;box-shadow:none;border:0;width:40px;margin:0 -8px 0 -6px;color:var(--mut)}.lhead .ib[data-act=lvleave] .i{width:27px;height:27px;stroke-width:2.6}
 .lhead #lbar{transition:width .1s linear}
-html .ls.lqf.lqf.lqf{--q:1;min-height:0;height:calc(var(--ah) - var(--mt,10px) - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}html.ios.imm .ls.lqf.lqf.lqf{height:calc(var(--ah) - var(--mt,28px) - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+html .ls.lqf.lqf.lqf{--q:1;min-height:0;height:calc(var(--ah) - var(--mt,10px) - env(safe-area-inset-top) - max(8px,env(safe-area-inset-bottom) - 14px))}html.ios.imm .ls.lqf.lqf.lqf{height:calc(var(--ah) - var(--mt,28px) - env(safe-area-inset-top) - max(8px,env(safe-area-inset-bottom) - 14px))}
+html.imm:not(.rot) main:has(.lqf){padding-bottom:0!important}
 .lqf>.lhead{flex:none;padding-bottom:calc(12px*var(--q))}.lqf>.qz{flex:1 0 auto;gap:calc(14px*var(--q));padding-bottom:0}.lqf .qp{flex:1 0 auto;min-height:0;padding:calc(14px*var(--q)) 14px}.lqf .q-sent{max-width:100%;font-weight:900;overflow-wrap:break-word}.lqf .q-sent.lqb{font-size:calc(28px*var(--fz,1))}.lqf .qp .q-sub{margin-top:calc(10px*var(--q))}
-.lqf .opts{flex:none;margin:0;gap:calc(clamp(7px,var(--ah)*.0143,12px)*var(--q))}.lqf .opts .opt{min-height:calc(clamp(50px,var(--ah)*.094,86px)*var(--q));padding:calc(8px*var(--q)) 14px}.lqf .opt>span:last-child{min-width:0;overflow-wrap:break-word}.lqf .opt .k{flex:none;width:calc(34px*var(--q));height:calc(34px*var(--q))}.lqf .big-say{zoom:var(--q)}.lqf>.lfb{padding-top:calc(8px*var(--q));min-height:calc(52px*var(--q));line-height:1.25}
-.lfb{flex:none;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800}
+.lqf .opts{flex:1.25 0 auto;margin:0;gap:calc(clamp(7px,var(--ah)*.0143,12px)*var(--q))}.lqf .opts .opt{min-height:calc(clamp(50px,var(--ah)*.094,86px)*var(--q));padding:calc(8px*var(--q)) 14px}.lqf .opt>span:last-child{min-width:0;overflow-wrap:break-word}.lqf .opt .k{flex:none;width:calc(34px*var(--q));height:calc(34px*var(--q))}.lqf .big-say{zoom:var(--q)}.lqs{display:grid;width:100%;margin-top:calc(12px*var(--q));font-size:calc(14.5px*var(--fz,1));line-height:1.3;font-weight:800;color:var(--mut)}.lqs p{grid-area:1/1;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.lqs .h{visibility:hidden}.lqs b{font-size:calc(19px*var(--fz,1));font-weight:900}.lqs .y{color:var(--ok)}.lqs .n{color:var(--no)}
+
 .lrs{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}.lrs>.mas{flex:0 1 auto;width:auto;height:min(calc(var(--ah)*.2),180px);min-height:0;margin:0 auto 2px}
 .ltb{--gd:linear-gradient(160deg,#ffe9a3,#e9a92c 32%,#b8741a 52%,#ffd970 76%,#c9861f);position:relative;display:flex;flex-direction:column;border:4px solid transparent;border-radius:28px;background:linear-gradient(var(--card3),var(--card3)) padding-box,var(--gd) border-box;box-shadow:0 14px 34px -14px rgb(120 72 10/.55)}
 .lrs .ltb{flex:1 1 auto;min-height:calc(var(--n)*46px + 116px);max-height:calc(var(--n)*124px + 122px)}
@@ -702,21 +659,30 @@ html .ls.lqf.lqf.lqf{--q:1;min-height:0;height:calc(var(--ah) - var(--mt,10px) -
   // Oyun ekranlarının başı, derslerdeki gibi: çıkış, çubuk, soru sayısı.
   const gHead = (bar, n) => `<div class="lhead"><button class="ib sm" data-act="lvleave" aria-label="Oyundan çık">${KS.ic('x')}</button>${bar}<span class="cnt" aria-label="Soru ${R.k + 1}/${n}">${R.k + 1}/${n}</span></div>`;
 
+  // Oyun sürerken: sıralama ya da soru.
+  function playView() {
+    const n = R.room.qs.length;
+    if (R.ph === 'r') {
+      const x = R.rk.find(y => y.p.id === me().uid), last = R.k + 1 === n;
+      const sub = `${last ? 'Son soru bitti' : `Soru ${R.k + 1}/${n} bitti`}${x && x.st > 1 ? ` · ${x.st} doğru üst üste!` : ''}`;
+      return `<div class="ls">${gHead('<span style="flex:1"></span>', n)}<div class="lrs">${R.rk.length < 5 ? KS.mas('cheer', '') : ''}${rankHTML(sub)}</div></div>`;
+    }
+    return quiz(R.ph === 'a', GQT);
+  }
   // Soru ekranı, iki oyunda da aynı. show: doğru cevap görünüyor.
   function quiz(show, T) {
     const { esc } = KS, n = R.room.qs.length, qd = R.room.qs[R.k], q = R.q, lf = Math.max(0, T - (Date.now() - q.t0)), big = qd.p.length < 28;
     const opts = qd.o.map((x, j) => `<button class="opt ${show ? (j === qd.a ? 'right' : j === q.pick ? 'wrong' : 'dim') : q.done ? (j === q.pick ? 'lpk' : 'dim') : ''}" data-act="lvans" data-j="${j}" ${q.done ? 'disabled' : ''}><span class="k">${LTR[j]}</span><span>${esc(x)}</span></button>`).join('');
     requestAnimationFrame(fit);
     return `<div class="ls lqf">${gHead(`<div class="lbw"><div class="bar lbar9"><i id="lbar" style="width:${show ? 0 : lf / T * 100}%"></i></div></div>`, n)}
-<div class="qz k-mc"><div class="qp">${qd.l ? KS.lsSay('data-act="lvsay"') : ''}${qd.p ? `<p class="q-sent${big ? ' lqb' : ''}">${esc(qd.p).replace(/___/g, '<span class="blank">&nbsp;</span>')}</p>` : ''}<p class="q-sub">${esc(qd.s)}${show ? '' : ` · <span id="ltm">${Math.ceil(lf / 1000)}</span> sn`}</p></div><div class="opts">${opts}</div></div>
-<div class="lfb" aria-live="polite">${show ? `<b style="font-size:calc(18px*var(--fz,1));color:${q.ok ? 'var(--ok)' : 'var(--no)'}">${q.ok ? `Doğru! +${q.gain}` : q.pick < 0 ? 'Süre doldu' : 'Yanlış'}</b>${qd.f ? `<p class="muted" style="margin:3px 0 0;font-weight:800">${esc(qd.f)}</p>` : ''}` : grp() ? `<span class="muted" style="font-weight:800">${q.done ? 'Cevabın alındı, diğerleri bekleniyor' : ''}<br><span id="lcnt">${cntT()}</span></span>` : ''}</div></div>`;
+<div class="qz k-mc"><div class="qp">${qd.l ? KS.lsSay('data-act="lvsay"') : ''}${qd.p ? `<p class="q-sent${big ? ' lqb' : ''}">${esc(qd.p).replace(/___/g, '<span class="blank">&nbsp;</span>')}</p>` : ''}<p class="q-sub">${esc(qd.s)}${show ? '' : ` · <span id="ltm">${Math.ceil(lf / 1000)}</span> sn`}</p><div class="lqs" aria-live="polite"><p${show ? ' class="h" aria-hidden="true"' : ''}><span class="lqw${q.done && !show ? '' : ' h'}">Cevabın alındı</span><span id="lcnt">${cntT()}</span></p><p${show ? '' : ' class="h" aria-hidden="true"'}>${show ? `<b class="${q.ok ? 'y' : 'n'}">${q.ok ? `Doğru! +${q.gain}` : q.pick < 0 ? 'Süre doldu' : 'Yanlış'}</b>` : '<b>&nbsp;</b>'}${qd.f ? `<span>${esc(qd.f)}</span>` : ''}</p></div></div><div class="opts">${opts}</div></div></div>`;
   }
-  // Soru, şıklar ve cevap satırı ekrana sığana kadar yazı (--fz) ve boşluklar (--q) birlikte küçülür. Aynı soruda yeniden büyümez.
+  // Soru ve şıklar ekranın tamamını kaplar; sığana kadar yazı (--fz) ve boşluklar (--q) birlikte küçülür. Aynı soruda yeniden büyümez.
   function fit() {
     const e = document.querySelector('.lqf'), q = R && R.q;
     if (!e || !q) return;
     const f = parseFloat(getComputedStyle(e.parentElement).getPropertyValue('--fz')) || 1, key = `${innerWidth}x${innerHeight}x${f}`;
-    if (q.fk !== key) { q.fk = key; q.fz = 1; }
+    if (q.fk !== key) { q.fk = key; q.fz = innerHeight < 700 ? 1 : 1.16; }
     const set = z => { e.style.setProperty('--q', z); e.style.setProperty('--fz', f * z); };
     const over = () => e.scrollHeight > e.clientHeight + 1 || [...e.querySelectorAll('.qp,.opt')].some(x => x.scrollWidth > x.clientWidth + 1);
     for (set(q.fz); q.fz > .4 && over(); set(q.fz)) q.fz = +(q.fz - .04).toFixed(2);
@@ -756,14 +722,7 @@ ${lab('Soru sayısı')}<div class="chips lgc">${NS.map(n => chip('lvn', n, n ===
   function gameView() {
     const { ic, esc } = KS, r = R.room, n = r.qs.length, name = gName(r.mode), sub = [r.level, r.topic].filter(Boolean).join(' · ');
     if (r.state === 'lobby' || R.k < 0) return `<div class="ls">${head(esc(name))}<div class="lrs" style="text-align:center">${KS.mas('cheer', 'pop')}<h2 style="font-size:calc(24px*var(--fz,1));font-weight:900;margin-top:6px">Hazırlan!</h2><p class="muted" style="margin:4px 0 16px">${esc(sub)} · ${n} soru · soru başına ${GQT / 1000} saniye</p><div class="lpl${R.players.length < 7 ? ' bg' : ''}">${R.players.map(face).join('')}</div></div></div>`;
-    if (R.k < n && R.ph === 'r') {
-      const x = R.rk.find(y => y.p.id === me().uid), last = R.k + 1 === n;
-      const sub = `${last ? 'Son soru bitti' : `Soru ${R.k + 1}/${n} bitti`}${x && x.st > 1 ? ` · ${x.st} doğru üst üste!` : ''}`;
-      return `<div class="ls">${gHead('<span style="flex:1"></span>', n)}<div class="lrs">${R.rk.length < 5 ? KS.mas('cheer', '') : ''}${rankHTML(sub)}</div></div>`;
-    }
-    if (R.k < n && R.q) {
-      return quiz(R.ph === 'a', GQT);
-    }
+    if (R.k < n && R.q) return playView();
     // sonuç
     { const m0 = mine(); if (m0 && R.score < (m0.score || 0)) { R.score = m0.score; R.ok = m0.ok || 0; } }
     const all = settle(R).fin, s = sorted(), mp = mine(), rank = mp ? place(mp) : s.length, tie = mp && s.some(p => p !== mp && (p.score || 0) === (mp.score || 0));
@@ -956,7 +915,7 @@ ${all || R.solo ? xpCard() : ''}
     // oyun
     if (R.k >= 0 && R.k < n && R.q) {
       css();
-      return quiz(R.q.done, QT());
+      return playView();
     }
 
     // sonuç (biten odaya yeniden girilirse sayılar oyuncunun kaydından gelir)
