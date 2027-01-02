@@ -81,6 +81,8 @@ with sync_playwright() as pw:
  run("""clearTimeout(ART0);ARA.st='me';ARA.l.push([1,'Good morning. I am at a small cafe near the park and it smells like fresh bread. What did you have for breakfast today?','Günaydın. Parkın yanında bir kafedeyim ve taze ekmek kokuyor. Bugün kahvaltıda ne yedin?']);refreshView();ARA.sb=1;ARA.sbt=Date.now();ARA.st='t';arPaint();window.t0=bxT();true""")
  assert run("$$('#arsb p').length>1&&$$('#arsb p').every(x=>{const c=x.className;x.className='cur';const n=lnN(x);x.className=c;return n<3})")
  run("ARA.st='me';arPaint();true");b9=p.locator('#arsb .sbs');assert b9.count()==1 and b9.inner_text()=='What did you have for breakfast today?' and run("lnN($('#arsb .sbs'))<3&&$('#arsbt').hidden")
+ # a question of usual length stands in one line
+ run("ARA.l.push([1,'I am fine too. What are you doing today?','Ben de iyiyim. Bugün ne yapıyorsun?']);arPaint();true");assert run("lnN($('#arsb .sbs'))===1");run("ARA.l.pop();arPaint();true")
  b9.click();assert p.locator('#arsbt').inner_text()=='Bugün kahvaltıda ne yedin?' and run("lnN($('#arsbt'))===1&&bxT()===t0")
  assert run("(()=>{const t=$('#tlv').getBoundingClientRect();return $('#arst').getBoundingClientRect().top>=t.bottom-t.height*(TLC+.04)})()")
  b9.click();assert run("$('#arsbt').hidden")
