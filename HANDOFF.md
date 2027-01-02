@@ -2,7 +2,7 @@
 
 ## Kimlik
 - Uygulama: TiloTalk (tek sayfa `index.html`, `sw.js`, veri `*.json`; iOS kabuğu `appstore/`, Android kabuğu `playstore/`)
-- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v221`)
+- Aktif sürüm: v109 + revize paketi (önbellek `tilotalk-v222`)
 - Yayın dalı: `main`
 - Claude sayfası (yalnız sahibine açık): https://claude.ai/artifact/4Nq7Fgs3jha6fxPBx8WgsF
 
@@ -58,7 +58,7 @@
 - Alt sekmelerde çizimin altında kısa ad yazar (`NVT`, `.dkx`): Dersler, Pratik, Öğren, Kitaplık, Canlı, Lig (kullanıcı seçti). Sınav yolu: Yol, Pratik, Konular, Koç, Deneme, Sınavlar; Sana özel: Özel, Kelime, Cümle, Konuş, Yaz, Amacım (şimdilik). Sayfaların içindeki başlıklar değişmedi.
 - Ana ekranda aynı anda tek şey açıktır (`oneIn`, `oneOff`, `oneTap`): ders türü, ders kutucuğu, seviye sırası, günlük görevler ya da üstteki üç bölüm. Biri açıkken dışarı dokunmak yalnız onu kapatır, başka düğme ve kaydırma çalışmaz, haber ve balon gelmez; açık haber ve balon kapanır. Ligde “seni geçti” ve “Geçtiğin: …” haberleri yoktur (kullanıcı kararı).
 - Tilo’nun konuşma balonu ve yukarıdan gelen haber yalnız ana ekranda, hiçbir pencere açık değilken çıkar; haber yukarı kaydırınca kapanır.
-- Pro teklifleri (kullanıcı kararı): sıra solda 1 ay, ortada 6 ay, sağda 1 yıl; “Avantajlı paket” etiketi yılda. Her pencerede 1 aylık plan seçili açılır (`PRP`, `proPop`), kişi dokunmadıkça başka plan önerilmez; 7 günün ardından “ayda sadece” fiyat yazar (`plPay`). Web’de deneme başlamaz: tuş “Şu an ödeme alınamıyor / Çok yakında Pro versiyonu sizlerle!” der, ücretsiz sürüm sürer (`trSheet`). Mağaza sürümünde satın alma açılır.
+- Pro teklifleri (kullanıcı kararı): sıra solda 1 ay, ortada 6 ay, sağda 1 yıl; üç kart aynı boydadır, yıl yalnız açık rengi ve üst kenarındaki “Avantajlı paket” etiketiyle ayrılır. Her pencerede 1 aylık plan seçili açılır (`PRP`, `proPop`), kişi dokunmadıkça başka plan önerilmez; 7 günün ardından “ayda sadece” fiyat yazar (`plPay`). Web’de deneme başlamaz: tuş “Şu an ödeme alınamıyor / Çok yakında Pro versiyonu sizlerle!” der, ücretsiz sürüm sürer (`trSheet`). Mağaza sürümünde satın alma açılır.
 - Mağaza sürümü: `NAT()` iki mağazada da doğru, `AND9()` yalnız Android'de. Mağazada planın gerçekten çekilen toplamı büyük, aylık karşılığı küçük yazar (Apple kuralı); web'de eski düzen kalır. Google Play'de tek abonelik (`tilotalk.pro`), temel planlar `ay`, `uc`, `alti`, `yil`; yalnız tam 7 günlük ücretsiz teklif deneme sayılır.
 - Şikâyet (mağazalar ister): ligde kişiye dokununca “Adını gizle” (`S.ui.gz`, yalnız o telefonda) ve “Adını şikâyet et”; konuşma özetinde “Tilo’nun bir cümlesini şikâyet et”. Firestore `sikayet`; Sahip ayarları > Şikâyetler. Hesap silme sayfası `#belge/hesapsil`.
 - Büyük denemeler (`deneme.json`: `p` metinler, `d` setler): 5 YDT, 5 YDS (80), YÖKDİL 5 ortak set (`kom`, 43) + alan başına 5 (37). İlk şık doğrudur. Adları ve soru sırası değiştirilmez (`tilotalk-den` sıraya bağlı).
@@ -73,6 +73,7 @@
 - Takıldığın cümleyi getir (`tc*`, `.tcr`, `.tcs`): Öğren > Cümleler’in başında; Cümleler kilitliyse Öğren’in açık sekmesinde. Sunucuda `/tilo-cumle`; izin ve günlük hak Tilo’ya sor ile ortaktır. Kaydedilenler `S.sn.tk` (en çok 50), tekrar aralığı `TCI` (1, 1, 3, 7, 16, 30 gün).
 
 ## Durum
+- v222 · Yıllık plan kartı öbür ikisiyle aynı boya indi (kullanıcı isteği). Denendi: 320×568 ve 430×932 gündüz, 390×844 gece. Gerçek telefonda denenmedi.
 - v221 · Web’de 7 günlük deneme artık Pro’yu açmaz, açıklama gösterir; plan sırası ve varsayılan aylık plan (yukarıdaki kural). Daha önce başlamış denemeler süresini doldurur. Denendi: 320×568 ve 430×932 gündüz, 390×844 gece; tests/feedback.py. Gerçek telefonda ve mağaza sürümünde denenmedi.
 - v220 · Yazma bölümünün 48 görevinde tamamlanan ve eksik adımlar dil kontrolünden ayrı gösterilir. Görev şartları ve kelime sınırı sağlanınca ilk tamamlamada XP verilir. tests/feedback.py.
 - v219 · Konuşma görevlerinde adım bazlı yerel kontrol, ad ve mesleği ayrı tamamlama, eksik yanıtta yeniden deneme, Geç ve XP kontrolü. tests/feedback.py ve tests/roles.txt ile 30 senaryo.
