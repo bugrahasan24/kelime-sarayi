@@ -116,6 +116,11 @@ with sync_playwright() as pw:
    S.sn.tlr=0;if(rvSend(o).tek)return 4;S.sn.tlr=1;const k=rvSend(o).tek;if(!k||k.k[0]!=='journey'||k.d[0]!=='Present Simple'||JSON.stringify(k).includes('yolculuk'))return 5;o.openai=1;if(rvSend(o).tek)return 6;o.openai=0;o.ms={};if(rvSend(o).tek)return 7;o.ms=null;o.ai=2;if(it('Can we practise my words'))return 8;
    Object.assign(o,{ai:0,rvk:0,n:5,ak:new Set()});for(let i=0;i<12;i++)if(/journey|Long time|I work here/.test(arQ(o)))return 9;rvGo(o,'practise my words');o.ak=new Set();if(!/journey/.test(arQ(o)))return 10;return 0
   }finally{S.sn.tlr=sv[3];ARA=sv[4]}})()''')==0
+ # the learner's own sentences: on the phone always, to the server only with a leave of their own, never with the name, an address or a number
+ r8=run('''(()=>{const tk=S.sn.tk,nm=S.prof.name;S.prof.name='Can Ada';S.sn.tk=['She has been waiting for ages.','Can is my name.','Write to me: me@example.com','Call me on 0555 123 45 67.','I can swim.'].map(e=>({e,t:'x',n:0,d:0}));S.sn.tlr=1;
+  try{S.sn.tlc=0;if(!rvList({}).s.length||rvList({ai:2}).s.some(x=>x[2])||rvSend({rv:{w:[['a','']],s:[['I can swim.','x',1]],d:[],ph:1}}).tek.c.length)return 1;S.sn.tlc=1;const c=rvSend({ai:2}).tek.c,own=c.filter(x=>S.sn.tk.some(y=>y.e===x)).sort();if(own.join('|')!=='I can swim.|She has been waiting for ages.')return [2,c];
+   delete S.sn.tlc;rvSheet(null);const a=$('#sheet').textContent;rvDo(0);if(!/Kendi cümlelerini de/.test(a)||S.sn.tlr!==1||S.sn.tlc!==0)return 3;S.sn.tlr=0;rvSheet(null);rvDo(1);return S.sn.tlr===1&&S.sn.tlc===1?0:4
+  }finally{S.sn.tk=tk;S.prof.name=nm;delete S.sn.tlr;delete S.sn.tlc;closeSheet()}})()''');assert r8==0,r8
  assert run("""(()=>{const h=arTalk([[0,'my name Ali',2,'My name is Ali.','','',3,''],[0,"I'd like to visit London",2,'','','',1,'']]);return (h.match(/class="bb2"/g)||[]).length===2&&h.includes('arok ipu')?0:h})()""")==0
  # the button opens it, the next thing he says closes it
  assert run("(()=>{const q=window.ck9=[];ARA.st='me';arAgain();q.push(ARA.su);arTilo('Nice. Do you like tea?','Güzel. Çay sever misin?');q.push(ARA.su);return q.join()})()")=='1,0'
